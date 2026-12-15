@@ -178,7 +178,7 @@ namespace STM_AnNinh.Core.Reports
             return a.ToString("0.######", System.Globalization.CultureInfo.InvariantCulture) + ", " + b.ToString("0.######", System.Globalization.CultureInfo.InvariantCulture);
         }
 
-        static string AlertContentName(string c)
+        internal static string AlertContentName(string c)
         {
             switch ((c ?? "").Trim().ToLowerInvariant())
             {
@@ -190,7 +190,7 @@ namespace STM_AnNinh.Core.Reports
             }
         }
 
-        static string ReviewStatusName(object v, string reviewer)
+        internal static string ReviewStatusName(object v, string reviewer)
         {
             if (v == null || v == DBNull.Value) return ReportText.T("Chưa xử lý", "Pending");
             int s = Convert.ToInt32(v);

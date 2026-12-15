@@ -1,5 +1,9 @@
 ﻿using SilverSea.Video.Tools;
 using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using STM_AnNinh.Core.Reports;
+using STM_AnNinh.Forms.Reports.Common;
 using System.Data;
 using System.Drawing;
 using System.Windows.Forms;
@@ -29,162 +33,43 @@ namespace STM_AnNinh.Forms.Records.Details
         //7-Cảnh báo camera bị che
         public int loaiBaoCao = 0;//
         string imageFile = "";
-        string imageFileToanCanh = "";
         string fileAnhGoc = "";
-        string maUID = "";
-        string currentFileAnhTrungKhop = "";
-        string diemDoiChieuHienThi = "";
-        string CameraID = "";
-        string rtspLink = "";
         string tenCam = "";
         string recodingPath = "";
 
         public ThongTinChiTietCanhBao()
         {
             InitializeComponent();
-            if (Screen.PrimaryScreen.Bounds.Width < 1900)
-            {
-                this.WindowState = FormWindowState.Maximized;
-            }
+            ApplyLanguage();
+            Disposed += (s, e) => DisposeImages();
         }
 
-
+        /// <summary>Chữ tiếng Anh khi chạy ở ngôn ngữ en-US (giao diện thiết kế dùng tiếng Việt).</summary>
+        void ApplyLanguage()
+        {
+            if (!ReportText.En) return;
+            Text = "Security event";
+            btnVideo.Text = "Video";
+            btnXacNhanXuLy.Text = "Confirm";
+            btnCopyAnh.Text = "Save image";
+            lblThoiGianKey.Text = "Time";
+            lblMaDoiTuongKey.Text = "ID code";
+            lblDonViKey.Text = "Department";
+            lblGpsKey.Text = "GPS";
+            lblTrangThaiKey.Text = "Status";
+            lblNoteKey.Text = "Note";
+        }
 
         private async void ThongTinDoiTuong_Load(object sender, EventArgs e)
         {
             try
             {
-                int fontSize = 30;
-                Font font = new Font("Arial", fontSize, FontStyle.Bold, GraphicsUnit.Pixel);
-
-                if (loaiBaoCao == 1)
-                {
-                    lblTieuDe.Text = StaticPool.language != "en-US" ? "BIỂN SỐ" : "LICENSE PLATE";
-                }
-                else if (loaiBaoCao == 2)
-                {
-                    lblTieuDe.Text = StaticPool.language != "en-US" ? "CẢNH BÁO ĐÁNH NHAU" : "FIGHT WARNING";
-                }
-                else if (loaiBaoCao == 3)
-                {
-                    lblTieuDe.Text = StaticPool.language != "en-US" ? "CẢNH BÁO NGƯỜI XÂM NHẬP VÙNG CẤM" : "WARNING FOR PEOPLE ENTERING THE PROHIBITED AREA";
-                }
-                else if (loaiBaoCao == 4)
-                {
-                    lblTieuDe.Text = StaticPool.language != "en-US" ? "CẢNH BÁO ĐÁM ĐÔNG" : "CROWD WARNING";
-                }
-                else if (loaiBaoCao == 5)
-                {
-                    lblTieuDe.Text = StaticPool.language != "en-US" ? "CẢNH BÁO VŨ KHÍ" : "WEAPONS WARNING";
-                }
-                else if (loaiBaoCao == 6)
-                {
-                    lblTieuDe.Text = StaticPool.language != "en-US" ? "CẢNH BÁO NGÃ" : "FALL WARNING";
-                }
-                else if (loaiBaoCao == 7)
-                {
-                    lblTieuDe.Text = StaticPool.language != "en-US" ? "CẢNH BÁO KHÓI CHÁY" : "FIRE SMOKE WARNING";
-                }
-                else if (loaiBaoCao == 8)
-                {
-                    lblTieuDe.Text = StaticPool.language != "en-US" ? "CẢNH BÁO CAMERA BỊ CHE" : "WARNING COVERED CAMERA";
-                }
-                else if (loaiBaoCao == 9)
-                {
-                    lblTieuDe.Text = StaticPool.language != "en-US" ? "CẢNH BÁO TAI NẠN" : "ACCIDENT WARNING";
-                }
-                else if (loaiBaoCao == 10)
-                {
-                    lblTieuDe.Text = StaticPool.language != "en-US" ? "XE KHÔNG BIỂN SỐ" : "VEHICLES WITHOUT NUMBER PLATE";
-                }
-                else if (loaiBaoCao == 11)
-                {
-                    lblTieuDe.Text = StaticPool.language != "en-US" ? "XE QUÁ KHỔ" : "OVER-SIZED CAR";
-                }
-
-                FitImageToMap(false);   // chưa biết sự kiện có tọa độ không: ảnh chiếm hết chiều ngang
-
-                //lay du lieu ảnh hiện tại
-                DataTable table = new DataTable();
-                if (loaiBaoCao <= 11)
-                    table = AppState.Database.Try(() => AppState.configs.Repo.Events.GetTableById(tblTenBang, IDEvent), (DataTable)null);
-
-                if (table != null)
-                {
-                    int numRows = table.Rows.Count;
-                    if (numRows > 0)
-                    {
-                        try
-                        {
-                            DataRow dtr = table.Rows[0];
-                            if (loaiBaoCao == 5 || loaiBaoCao == 7)
-                            {
-                                string NoiDungCanhBao = dtr["alert_content"].ToString();
-                                if (NoiDungCanhBao == "sung")
-                                    lblTieuDe.Text += StaticPool.language != "en-US" ? " SÚNG" : "";
-                                else if (NoiDungCanhBao == "dao")
-                                    lblTieuDe.Text += StaticPool.language != "en-US" ? " DAO" : "";
-                                else if (NoiDungCanhBao == "smoke")
-                                    lblTieuDe.Text += StaticPool.language != "en-US" ? " KHÓI" : "";
-                                else if (NoiDungCanhBao == "fire")
-                                    lblTieuDe.Text += StaticPool.language != "en-US" ? " CHÁY" : "";
-                            }
-
-                            DateTime dtTime = Convert.ToDateTime(dtr["event_time"].ToString());
-                            string vitri = dtr["camera_name"].ToString();
-                            if (table.Columns.Contains("latitude") && table.Columns.Contains("longitude"))
-                                FitImageToMap(mapCard.ShowLocation(Convert.ToString(dtr["latitude"]), Convert.ToString(dtr["longitude"])));
-                            lblNgayGio.Text = vitri + " " + dtTime.ToString("dd/MM/yyyy HH:mm:ss");
-
-                            if (loaiBaoCao < 9)
-                            {
-                                imageFile = dtr["image_file"].ToString();
-                                if (imageFile.Contains("100ID"))
-                                {
-                                    int index_view100id = imageFile.IndexOf("100ID");
-                                    string imageFile_crop = imageFile.Substring(index_view100id + 6);
-                                    int index_ = imageFile_crop.IndexOf("_");
-                                    CameraID = imageFile_crop.Substring(0, index_);
-                                }
-                            }
-                            else if (loaiBaoCao == 9 || loaiBaoCao == 10 || loaiBaoCao == 11)
-                            {
-                                imageFile = dtr["VehicleImagePath"].ToString();
-                                string bienso = dtr["plate_number"].ToString();
-                                if (bienso != "")
-                                    lblNgayGio.Text = vitri + " " + dtTime.ToString("dd/MM/yyyy HH:mm:ss") + " " + bienso;
-                                if (imageFile.Contains("100ID"))
-                                {
-                                    int index_view100id = imageFile.IndexOf("100ID");
-                                    string imageFile_crop = imageFile.Substring(index_view100id + 6);
-                                    int index_ = imageFile_crop.IndexOf("_");
-                                    CameraID = imageFile_crop.Substring(0, index_);
-                                }
-                            }
-
-                            fileAnhGoc = imageFile;
-                            recodingPath = imageFile + ".mp4";
-                            // chỉ cảnh báo AI (2..8: đánh nhau, vùng cấm, đám đông, vũ khí, ngã, khói cháy, che camera); khuôn mặt (0), biển số (1, 9..11) không có nút
-                            btnVideo.Visible = !string.IsNullOrEmpty(imageFile) && loaiBaoCao >= 2 && loaiBaoCao <= 8 && AccessManager.Can("video.view");
-                            await ImageService.hienAnh(imageFile, picAnhDoiTuong);
-
-                            if (loaiBaoCao == 7 || loaiBaoCao == 1)
-                            {
-                                picMatDoiTuong0.Image = null;
-                            }
-                            else
-                                await ImageService.hienAnh(imageFile + ".jpg", picMatDoiTuong0);
-                        }
-                        catch (Exception ex)
-                        {
-                        }
-                    }
-                }
-
-                if (picAnhDoiTuong.Image != null)
-                {
-                    ImageService.SaveImage((Bitmap)picAnhDoiTuong.Image, Application.StartupPath + "/XemAnh/XemAnh.jpg");
-                }
+                ShowHeader();
+                DataTable table = AppState.Database.Try(() => AppState.configs.Repo.Events.GetTableById(tblTenBang, IDEvent), (DataTable)null);
+                if (table != null && table.Rows.Count > 0)
+                    await ShowData(table.Rows[0]);
+                else
+                    await ShowData(null);
             }
             catch (Exception ex)
             {
@@ -192,37 +77,150 @@ namespace STM_AnNinh.Forms.Records.Details
             }
         }
 
-        /// <summary>Chừa cột phải cho ô bản đồ; không có bản đồ thì ảnh rộng ra hết cột đó.</summary>
-        void FitImageToMap(bool hasMap)
+        /// <summary>Tiêu đề và tên loại sự kiện theo <see cref="loaiBaoCao"/>.</summary>
+        void ShowHeader()
         {
-            picAnhDoiTuong.Width = (hasMap ? mapCard.Left - 6 : mapCard.Right) - picAnhDoiTuong.Left;
+            if (loaiBaoCao == 0) lblTieuDe.Text = ReportText.T("Sự kiện khuôn mặt", "Face event");
+            else if (loaiBaoCao == 1) lblTieuDe.Text = ReportText.T("Sự kiện biển số", "License plate event");
+            else if (loaiBaoCao >= 9) lblTieuDe.Text = ReportText.T("Sự kiện phương tiện", "Vehicle event");
+            else lblTieuDe.Text = ReportText.T("Sự kiện an ninh", "Security event");
+
+            switch (loaiBaoCao)
+            {
+                case 1: lblTen.Text = ReportText.T("Biển số", "License plate"); break;
+                case 2: lblTen.Text = ReportText.T("Đánh nhau", "Fight"); break;
+                case 3: lblTen.Text = ReportText.T("Xâm nhập vùng cấm", "Restricted area"); break;
+                case 4: lblTen.Text = ReportText.T("Đám đông", "Crowd"); break;
+                case 5: lblTen.Text = ReportText.T("Vũ khí", "Weapon"); break;
+                case 6: lblTen.Text = ReportText.T("Ngã", "Fall"); break;
+                case 7: lblTen.Text = ReportText.T("Khói cháy", "Fire / smoke"); break;
+                case 8: lblTen.Text = ReportText.T("Camera bị che", "Covered camera"); break;
+                case 9: lblTen.Text = ReportText.T("Tai nạn", "Accident"); break;
+                case 10: lblTen.Text = ReportText.T("Xe không biển số", "Vehicle without plate"); break;
+                case 11: lblTen.Text = ReportText.T("Xe quá khổ", "Over-sized vehicle"); break;
+                default: lblTen.Text = "—"; break;
+            }
         }
 
-        private void picAnhDoiTuong_DoubleClick(object sender, EventArgs e)
+        /// <summary>Đổ dòng sự kiện lên form; không đọc được dòng thì các ô để "—".</summary>
+        async Task ShowData(DataRow row)
         {
-            if (picAnhDoiTuong.Image != null)
+            bool face = loaiBaoCao == 0;
+            // mã, đơn vị chỉ có ở sự kiện khuôn mặt
+            icoMaDoiTuong.Visible = lblMaDoiTuongKey.Visible = lblMaDoiTuong.Visible = face;
+            icoDonVi.Visible = lblDonViKey.Visible = lblDonVi.Visible = face;
+
+            // cảnh báo khói cháy, biển số không có ảnh cắt đối tượng
+            bool hasCrop = loaiBaoCao != 7 && loaiBaoCao != 1;
+            ShowCrop(hasCrop);
+            if (row == null) return;
+
+            DateTime time = Convert.ToDateTime(row["event_time"]);
+            tenCam = Text_(row, "camera_name");
+            lblCamera.Text = Or(tenCam);
+            lblThoiGian.Text = time.ToString("dd/MM/yyyy  HH:mm:ss");
+            dtEvent = time;
+
+            string latitude = Text_(row, "latitude"), longitude = Text_(row, "longitude");
+            lblGps.Text = Or(EventItem.FormatGps(latitude, longitude));
+            if (mapCard.ShowLocation(latitude, longitude)) GrowForMap();
+
+            lblTrangThai.Text = EventItem.ReviewStatusName(row.Table.Columns.Contains("review_status") ? row["review_status"] : null, Text_(row, "reviewer"));
+            string note = Text_(row, "review_note");
+            lblNote.Text = Or(note != "" ? note : Text_(row, "note"));
+
+            if (face)
             {
-                frmViewImage frm = new frmViewImage();
-                frm.CurrentImage = picAnhDoiTuong.Image;
-                frm.ShowDialog();
+                bool matched = row.Table.Columns.Contains("is_match_success") && row["is_match_success"] != DBNull.Value && Convert.ToBoolean(row["is_match_success"]);
+                string name = Text_(row, "employee_name");
+                lblTen.Text = matched && name != "" ? name : ReportText.T("Người lạ", "Unknown");
+                lblMaDoiTuong.Text = Or(matched ? Text_(row, "employee_code") : "");
+                lblDonVi.Text = Or(matched ? Text_(row, "department") : "");
             }
+            else if (loaiBaoCao == 5 || loaiBaoCao == 7)
+            {
+                string content = EventItem.AlertContentName(Text_(row, "alert_content"));
+                if (content != "") lblTen.Text += " - " + content;
+            }
+            else if (loaiBaoCao >= 9 && Text_(row, "plate_number") != "")
+                lblTen.Text += " - " + Text_(row, "plate_number");
+
+            imageFile = Text_(row, loaiBaoCao >= 9 ? "VehicleImagePath" : "image_file");
+            fileAnhGoc = imageFile;
+            recodingPath = imageFile + ".mp4";
+            // chỉ cảnh báo AI (2..8: đánh nhau, vùng cấm, đám đông, vũ khí, ngã, khói cháy, che camera); khuôn mặt (0), biển số (1, 9..11) không có nút
+            btnVideo.Visible = imageFile != "" && loaiBaoCao >= 2 && loaiBaoCao <= 8 && AccessManager.Can("video.view");
+            if (imageFile == "") { ShowCrop(false); return; }
+
+            string path = imageFile;
+            Image full = await Task.Run(() => ReportImages.LoadPreferLocal(path));
+            if (IsDisposed) { full?.Dispose(); return; }
+            picAnhToanCanh.Image = full;
+
+            if (!hasCrop) return;
+            Image crop = await Task.Run(() => ReportImages.LoadPreferLocal(path + ".jpg"));
+            if (IsDisposed) { crop?.Dispose(); return; }
+            picDoiTuong.Image = crop;
+            ShowCrop(crop != null);
+        }
+
+        /// <summary>Hàng ảnh đối tượng cao theo tỉ lệ ảnh (như thẻ biển số); không có ảnh cắt thì ẩn hàng.</summary>
+        void ShowCrop(bool visible)
+        {
+            picDoiTuong.Visible = visible;
+            Image img = picDoiTuong.Image;
+            int width = cardObject.Width - cardObject.Padding.Horizontal - picDoiTuong.Margin.Horizontal;
+            int height = img == null || img.Width == 0 ? 180 : width * img.Height / img.Width;
+            cardObject.RowStyles[0].Height = visible ? Math.Max(80, Math.Min(200, height)) + picDoiTuong.Margin.Vertical : 0;
+        }
+
+        /// <summary>Có bản đồ thì cửa sổ cao thêm để cột bên trái không bị che (không vượt quá màn hình).</summary>
+        void GrowForMap()
+        {
+            const int heightWithMap = 930;
+            int height = Math.Min(heightWithMap, Screen.FromControl(this).WorkingArea.Height);
+            if (WindowState != FormWindowState.Normal || Height >= height) return;
+            Height = height;
+            if (Visible) CenterToScreen();
+        }
+
+        static string Text_(DataRow row, string column) { return row.Table.Columns.Contains(column) ? Convert.ToString(row[column]) : ""; }
+
+        static string Or(string value) { return string.IsNullOrWhiteSpace(value) ? "—" : value; }
+
+        void DisposeImages()
+        {
+            picAnhToanCanh.Image?.Dispose();
+            picAnhToanCanh.Image = null;
+            picDoiTuong.Image?.Dispose();
+            picDoiTuong.Image = null;
+        }
+
+        /// <summary>Bấm ảnh đối tượng: xem lớn ảnh sự kiện / ảnh đối tượng.</summary>
+        private void picDoiTuong_Click(object sender, EventArgs e)
+        {
+            if (string.IsNullOrEmpty(imageFile)) return;
+            var images = new[]
+            {
+                new KeyValuePair<string, string>(ReportText.T("Ảnh sự kiện", "Event image"), imageFile),
+                new KeyValuePair<string, string>(ReportText.T("Ảnh đối tượng", "Object"), imageFile + ".jpg"),
+            };
+            using (var frm = new ImageViewerForm(lblTen.Text + " - " + tenCam + " - " + lblThoiGian.Text, images)) frm.ShowDialog(this);
         }
 
         private void btnCopyAnh_Click(object sender, EventArgs e)
         {
             try
             {
-                Bitmap bmp = (Bitmap)picAnhDoiTuong.Image;
+                Bitmap bmp = picAnhToanCanh.Image as Bitmap;
+                if (bmp == null) return;
                 saveFileDialog1.FileName = fileAnhGoc.Substring(fileAnhGoc.LastIndexOf("\\") + 1);
                 if (saveFileDialog1.ShowDialog() == DialogResult.OK)
-                {
-                    // create video source
-                    string copyAdrress = saveFileDialog1.FileName;
-                    ImageService.SaveImage(bmp, copyAdrress);
-                }
+                    ImageService.SaveImage(bmp, saveFileDialog1.FileName);
             }
             catch (Exception ex)
             {
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong btnCopyAnh_Click", ex);
             }
         }
 
@@ -270,22 +268,6 @@ namespace STM_AnNinh.Forms.Records.Details
             catch (Exception) { return false; }
         }
 
-        private void btnBatZoom_Click(object sender, EventArgs e)
-        {
-            if (!panelXemAnh.Visible)
-            {
-                panelXemAnh.Visible = true;
-                StaticPool.MoXemAnh(chromiumWebBrowser1, picAnhDoiTuong.Image);
-                btnBatZoom.Text = StaticPool.language != "en-US" ? "Tắt Zoom" : "Off Zoom";
-            }
-            else
-            {
-                panelXemAnh.Visible = false;
-                chromiumWebBrowser1.LoadUrl("file:///" + Application.StartupPath + "/XemAnh/XemAnh.html");
-                btnBatZoom.Text = StaticPool.language != "en-US" ? "Bật Zoom" : "Zoom";
-            }
-        }
-
         private void btnXacNhanXuLy_Click(object sender, EventArgs e)
         {
             try
@@ -308,7 +290,6 @@ namespace STM_AnNinh.Forms.Records.Details
                         AppState.configs.thongTinObjectKhongHienThi.canhbaoKMBSAN = 3;
                         if (loaiBaoCao == 1)
                         {
-                            lblTieuDe.Text = StaticPool.language != "en-US" ? "BIỂN SỐ" : "License plate number";
                             AppState.configs.thongTinObjectKhongHienThi.loaiCanhBaoChiTiet = "BienSo";
                         }
                         else if (loaiBaoCao == 2)
@@ -365,10 +346,6 @@ namespace STM_AnNinh.Forms.Records.Details
                 AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong btnXacNhanXuLy_Click", ex);
             }
             this.Close();
-        }
-
-        private void btnXemCamera_Click(object sender, EventArgs e)
-        {
         }
     }
 }

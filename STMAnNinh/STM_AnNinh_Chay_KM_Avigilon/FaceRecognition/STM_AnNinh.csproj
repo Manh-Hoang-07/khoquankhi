@@ -1147,15 +1147,6 @@
     <EmbeddedResource Include="Forms\Records\Details\ThongTinAnNinh.vi.resx">
       <DependentUpon>ThongTinAnNinh.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Records\Details\ThongTinChiTietCanhBao.en-US.resx">
-      <DependentUpon>ThongTinChiTietCanhBao.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Records\Details\ThongTinChiTietCanhBao.resx">
-      <DependentUpon>ThongTinChiTietCanhBao.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Records\Details\ThongTinChiTietCanhBao.vi.resx">
-      <DependentUpon>ThongTinChiTietCanhBao.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="Forms\Records\Details\ThongTinKhuonMatGiong.en-US.resx">
       <DependentUpon>ThongTinKhuonMatGiong.cs</DependentUpon>
     </EmbeddedResource>
