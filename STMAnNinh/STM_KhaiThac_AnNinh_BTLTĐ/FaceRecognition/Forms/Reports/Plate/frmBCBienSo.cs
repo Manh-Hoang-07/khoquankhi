@@ -22,6 +22,7 @@ using System.Runtime.InteropServices;
 using SilverSea.VXVideoPlayer;
 using Advantech.Common;
 using STM_KhaiThac_AnNinh.Core;
+using STM_KhaiThac_AnNinh.Core.Plates;
 using STM_KhaiThac_AnNinh.Core.Reports;
 using STM_KhaiThac_AnNinh.Data.Repository;
 using STM_KhaiThac_AnNinh.Forms.Main;
@@ -1695,19 +1696,23 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
                     string idEvent = dataGridView.CurrentRow.Cells["IDEventColumn"].Value.ToString();
                     string bangEvent = dataGridView.CurrentRow.Cells["BangEventColumn"].Value.ToString();
 
-                    var response = AppState.configs.clientES.Update<BienSoLuuES, BienSoLuuES_update>(idEvent, d => d
+                    string plate = PlateReportRepository.NormalizePlate(frm.ThongTin);
+                    bool validFormat = PlateFormat.IsValid(plate);
+
+                    var response = AppState.configs.clientES.Update<BienSoLuuES, BienSoLuuES_PlateUpdate>(idEvent, d => d
                                                                 .Index(bangEvent)
-                                                                .Doc(new BienSoLuuES_update
+                                                                .Doc(new BienSoLuuES_PlateUpdate
                                                                 {
-                                                                    PlateNumber = frm.ThongTin,
-                                                                    XacNhanXoa = false
+                                                                    PlateNumber = plate,
+                                                                    XacNhanXoa = false,
+                                                                    IsDungDinhDangBS = validFormat
                                                                 }));
 
                     if(response.Result == Result.Updated)
                     {
-                        dataGridView.CurrentRow.Cells["PlateNumberColumn"].Value = frm.ThongTin;
+                        dataGridView.CurrentRow.Cells["PlateNumberColumn"].Value = plate;
                         var hit = TimTrongTrang(bangEvent, idEvent);   // giữ trang đang hiển thị khớp với ES
-                        if (hit != null) { hit.Source.PlateNumber = frm.ThongTin; hit.Source.XacNhanXoa = false; }
+                        if (hit != null) { hit.Source.PlateNumber = plate; hit.Source.XacNhanXoa = false; hit.Source.IsDungDinhDangBS = validFormat; }
                     }
                     
                     //ISearchResponse <BienSoLuuES> response = AppState.configs.clientES.Search<BienSoLuuES>(s => s
@@ -1827,12 +1832,13 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
                                 string idEvent = row.Cells["IDEventColumn"].Value.ToString();
                                 string bangEvent = row.Cells["BangEventColumn"].Value.ToString();
                                 string bienso = row.Cells["PlateNumberColumn"].Value.ToString();
-                                var response = AppState.configs.clientES.Update<BienSoLuuES, BienSoLuuES_update>(idEvent, d => d
+                                var response = AppState.configs.clientES.Update<BienSoLuuES, BienSoLuuES_PlateUpdate>(idEvent, d => d
                                 .Index(bangEvent)
-                                .Doc(new BienSoLuuES_update
+                                .Doc(new BienSoLuuES_PlateUpdate
                                 {
                                     PlateNumber = bienso,
-                                    XacNhanXoa = false
+                                    XacNhanXoa = false,
+                                    IsDungDinhDangBS = PlateFormat.IsValid(bienso)
                                 }));
                                 if (response.Result == Result.Updated)
                                 {

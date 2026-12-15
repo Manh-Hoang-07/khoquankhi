@@ -481,6 +481,12 @@ namespace STM_KhaiThac_AnNinh.Models.Results
         public bool XacNhanXoa { get; set; }
     }
 
+    /// <summary>Cập nhật khi sửa biển số hoặc lấy lại dữ liệu: ghi kèm cờ định dạng tính theo biển số.</summary>
+    public class BienSoLuuES_PlateUpdate : BienSoLuuES_update
+    {
+        public bool IsDungDinhDangBS { get; set; }
+    }
+
     public class BienSoLuuES_KiemDuyet
     {
         public int TocDoXe { get; set; }// tuong duong TrangThaiKiemDuyet; -1,0- chua kiem duyet, 1-kiem duyet dung, 2-kiem duyet sai

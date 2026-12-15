@@ -524,6 +524,7 @@
     <Compile Include="Forms\Admin\frmRoleManagement.Designer.cs">
       <DependentUpon>frmRoleManagement.cs</DependentUpon>
     </Compile>
+    <Compile Include="Core\Plates\PlateFormat.cs" />
     <Compile Include="Core\Reports\ReportPeriod.cs" />
     <Compile Include="Core\Reports\ReportSource.cs" />
     <Compile Include="Core\Reports\ReportImages.cs" />
