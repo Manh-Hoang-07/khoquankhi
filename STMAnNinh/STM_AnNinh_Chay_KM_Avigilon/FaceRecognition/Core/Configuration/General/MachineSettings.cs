@@ -31,6 +31,9 @@ namespace STM_AnNinh.Core
         public Dictionary<int, int> oHienThiCamera = new Dictionary<int, int>();
         #endregion
 
+        /// <summary>Địa chỉ máy chủ bản đồ trong mạng LAN; rỗng thì không hiện bản đồ.</summary>
+        public string mapServerUrl = "";
+
         #region bảng khóa cấu hình máy
         sealed class MucCauHinh
         {
@@ -116,6 +119,7 @@ namespace STM_AnNinh.Core
             S("apiBienSoPath", c => c.apiBienSoPath, (c, v) => c.apiBienSoPath = v),
 
             S("ipMayTinh", c => c.ipMayTinh, (c, v) => c.ipMayTinh = v),
+            S("mapServerUrl", c => c.mapServerUrl, (c, v) => c.mapServerUrl = v),
             B("isSuDungTimerChinhXac", c => c.isSuDungTimerChinhXac, (c, v) => c.isSuDungTimerChinhXac = v),
         };
         #endregion

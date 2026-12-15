@@ -1,4 +1,5 @@
 ﻿using System;
+using STM_AnNinh.Core.Maps;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -82,6 +83,10 @@ namespace STM_AnNinh.Forms.Setup.General
                 groupBox13.Text = hdr_groupBox13.Text = "Processing";
                 label6.Text = "Image folder";
                 grpNotify.Text = hdr_grpNotify.Text = "Alert delivery";
+                hdr_grpMap.Text = "Map";
+                lblMapServerUrl.Text = "Map server URL";
+                btnTestMapServer.Text = "Test";
+                lblMapTestResult.Text = "Example: http://192.168.1.115:15020. Leave empty to hide maps.";
                 chkEmail.Text = "Send alerts by email";
                 chkZalo.Text = "Send alerts by Zalo";
                 chkSpeaker.Text = "Send alerts to speaker";
@@ -253,6 +258,7 @@ namespace STM_AnNinh.Forms.Setup.General
                 #region thông tin Option
                 // thông tin về thời gian hiện thị ảnh sau khi quẹt thẻ
 
+                txtMapServerUrl.Text = AppState.configs.mapServerUrl;
                 StaticPool.SetValue(numSoBanGhiPhanTrang, AppState.configs.soBanGhiPhanTrang);
 
                 StaticPool.SetValue(numTGGomNhom, AppState.configs.tgGomNhom);
@@ -542,6 +548,7 @@ namespace STM_AnNinh.Forms.Setup.General
 
             #region các giá trị trong Option
 
+            AppState.configs.mapServerUrl = txtMapServerUrl.Text.Trim();
             AppState.configs.soBanGhiPhanTrang = (int)numSoBanGhiPhanTrang.Value;
             AppState.configs.thoiGianHienCanhBaoPopup = (int)numTGDemNguocCanhBao.Value;
             AppState.configs.hienThiPopup = chkHienThiPopup.Checked;
@@ -584,6 +591,19 @@ namespace STM_AnNinh.Forms.Setup.General
             AppState.configs.UpdateCapNhapThongTin();   
         }        
         #endregion
+
+        private async void btnTestMapServer_Click(object sender, EventArgs e)
+        {
+            bool en = StaticPool.language == "en-US";
+            btnTestMapServer.Enabled = false;
+            lblMapTestResult.ForeColor = Color.Black;
+            lblMapTestResult.Text = en ? "Checking..." : "Đang kiểm tra...";
+            string error = await MapServer.CheckAsync(txtMapServerUrl.Text);
+            if (IsDisposed) return;
+            lblMapTestResult.ForeColor = error == null ? Color.Green : Color.Firebrick;
+            lblMapTestResult.Text = error == null ? (en ? "Map server is reachable." : "Lấy được bản đồ.") : (en ? "Failed: " : "Không được: ") + error;
+            btnTestMapServer.Enabled = true;
+        }
 
         #region company info
         private void btnOpenLogoFile_Click(object sender, EventArgs e)

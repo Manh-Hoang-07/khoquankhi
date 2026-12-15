@@ -9248,4 +9248,49 @@
   <data name="panelMapPlate.Size" type="System.Drawing.Size, System.Drawing">
     <value>113, 214</value>
   </data>
+  <data name="grpMap.Location" type="System.Drawing.Point, System.Drawing">
+    <value>14, 362</value>
+  </data>
+  <data name="grpMap.Size" type="System.Drawing.Size, System.Drawing">
+    <value>961, 96</value>
+  </data>
+  <data name="hdr_grpMap.Location" type="System.Drawing.Point, System.Drawing">
+    <value>3, 0</value>
+  </data>
+  <data name="hdr_grpMap.Text" xml:space="preserve">
+    <value>Bản đồ</value>
+  </data>
+  <data name="line_grpMap.Location" type="System.Drawing.Point, System.Drawing">
+    <value>6, 17</value>
+  </data>
+  <data name="line_grpMap.Size" type="System.Drawing.Size, System.Drawing">
+    <value>949, 1</value>
+  </data>
+  <data name="lblMapServerUrl.Location" type="System.Drawing.Point, System.Drawing">
+    <value>14, 34</value>
+  </data>
+  <data name="lblMapServerUrl.Text" xml:space="preserve">
+    <value>Link máy chủ bản đồ</value>
+  </data>
+  <data name="txtMapServerUrl.Location" type="System.Drawing.Point, System.Drawing">
+    <value>160, 31</value>
+  </data>
+  <data name="txtMapServerUrl.Size" type="System.Drawing.Size, System.Drawing">
+    <value>560, 23</value>
+  </data>
+  <data name="btnTestMapServer.Location" type="System.Drawing.Point, System.Drawing">
+    <value>732, 29</value>
+  </data>
+  <data name="btnTestMapServer.Size" type="System.Drawing.Size, System.Drawing">
+    <value>100, 27</value>
+  </data>
+  <data name="btnTestMapServer.Text" xml:space="preserve">
+    <value>Kiểm tra</value>
+  </data>
+  <data name="lblMapTestResult.Location" type="System.Drawing.Point, System.Drawing">
+    <value>160, 64</value>
+  </data>
+  <data name="lblMapTestResult.Text" xml:space="preserve">
+    <value>Ví dụ: http://192.168.1.115:15020. Để trống thì không hiện bản đồ.</value>
+  </data>
 </root>
