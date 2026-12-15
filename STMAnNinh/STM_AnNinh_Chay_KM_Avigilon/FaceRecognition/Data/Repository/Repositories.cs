@@ -9,19 +9,62 @@ namespace STM_AnNinh.Data.Repository
     {
         public LogRepository(Db db) : base(db) { }
 
-        /// <summary>Ghi 1 dòng nhật ký thao tác.</summary>
+        /// <summary>Ghi 1 dòng nhật ký thao tác (bản cũ, chỉ có mô tả).</summary>
         public bool Write(string computerIp, System.DateTime at, string loginName, string fullName, string description)
         {
-            return Insert(new LogRecord
-            {
-                ComputerIp = computerIp,
-                LoggedAt = at,
-                LoginName = loginName,
-                FullName = fullName,
-                Description = description,
-                Note = ""
-            }) > 0;
+            return Write(new LogEntry { ComputerIp = computerIp, At = at, LoginName = loginName, FullName = fullName, Description = description });
         }
+
+        // Cột có cấu trúc do Database\V003__activity_log.sql thêm. Phần mềm có thể chạy trước khi CSDL được nâng cấp
+        // (CMS-AIS nâng cấp, Khai thác thì không), nên chưa có cột thì ghi theo kiểu cũ.
+        static bool structured;
+        static System.DateTime nextCheck = System.DateTime.MinValue;
+
+        bool HasStructuredColumns()
+        {
+            if (structured) return true;
+            if (System.DateTime.Now < nextCheck) return false;
+            structured = Db.Scalar<bool>("select exists (select 1 from information_schema.columns where table_schema = current_schema() and table_name = 'tbl_logs' and column_name = 'module')");
+            if (!structured) nextCheck = System.DateTime.Now.AddMinutes(5);
+            return structured;
+        }
+
+        /// <summary>Ghi 1 dòng nhật ký hoạt động; ném lỗi nếu CSDL không ghi được (người gọi tự xử lý).</summary>
+        public bool Write(LogEntry e)
+        {
+            if (!HasStructuredColumns())
+                return Db.Execute("insert into tbl_logs (computer_ip, logged_at, login_name, full_name, description, note) values (@ComputerIp, @At, @LoginName, @FullName, @Description, '')", e) > 0;
+
+            return Db.Execute(
+                "insert into tbl_logs (computer_ip, logged_at, login_name, full_name, description, note, module, role_code, role_name, category, action, permission, target, result, detail) " +
+                "values (@ComputerIp, @At, @LoginName, @FullName, @Description, '', @Module, @RoleCode, @RoleName, @Category, @Action, @Permission, @Target, @Result, @Detail)", e) > 0;
+        }
+
+        /// <summary>Xóa nhật ký cũ hơn số tháng giữ (NULL / &lt;= 0 = giữ mãi). Trả số dòng đã xóa.</summary>
+        public int DeleteOlderThanMonths(int? months)
+        {
+            if (months == null || months.Value <= 0) return 0;
+            return Db.Execute("delete from tbl_logs where logged_at < now() - make_interval(months => @m)", new { m = months.Value });
+        }
+    }
+
+    /// <summary>Một dòng nhật ký hoạt động chờ ghi vào tbl_logs.</summary>
+    public class LogEntry
+    {
+        public string ComputerIp { get; set; }
+        public System.DateTime At { get; set; }
+        public string LoginName { get; set; }
+        public string FullName { get; set; }
+        public string Description { get; set; }
+        public string Module { get; set; }
+        public string RoleCode { get; set; }
+        public string RoleName { get; set; }
+        public string Category { get; set; }
+        public string Action { get; set; }
+        public string Permission { get; set; }
+        public string Target { get; set; }
+        public string Result { get; set; }
+        public string Detail { get; set; }
     }
 
     public class EmployeeRepository : EntityRepository<EmployeeRecord>

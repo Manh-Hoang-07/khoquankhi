@@ -16,6 +16,16 @@ namespace STM_KhaiThac_AnNinh.Data.Repository
         public string FullName { get; set; }
         public string Description { get; set; }
         public string Note { get; set; }
+        // cột có cấu trúc (V003__activity_log.sql)
+        public string Module { get; set; }
+        public string RoleCode { get; set; }
+        public string RoleName { get; set; }
+        public string Category { get; set; }
+        public string Action { get; set; }
+        public string Permission { get; set; }
+        public string Target { get; set; }
+        public string Result { get; set; }
+        public string Detail { get; set; }
     }
 
     [Table("tbl_employees")]
