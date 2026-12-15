@@ -7025,4 +7025,142 @@
   <data name="&gt;&gt;panelPlateConfig.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
+  <data name="lblFireMinConfidence.Location" type="System.Drawing.Point, System.Drawing">
+    <value>6, 179</value>
+  </data>
+  <data name="lblFireMinConfidence.Size" type="System.Drawing.Size, System.Drawing">
+    <value>270, 18</value>
+  </data>
+  <data name="lblFireMinConfidence.TabIndex" type="System.Int32, mscorlib">
+    <value>23</value>
+  </data>
+  <data name="lblFireMinConfidence.Text" xml:space="preserve">
+    <value>Độ tin cậy tối thiểu của lửa (0: không lọc)</value>
+  </data>
+  <data name="&gt;&gt;lblFireMinConfidence.Name" xml:space="preserve">
+    <value>lblFireMinConfidence</value>
+  </data>
+  <data name="&gt;&gt;lblFireMinConfidence.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lblFireMinConfidence.Parent" xml:space="preserve">
+    <value>panelFireConfig</value>
+  </data>
+  <data name="&gt;&gt;lblFireMinConfidence.ZOrder" xml:space="preserve">
+    <value>10</value>
+  </data>
+  <data name="numFireMinConfidence.Location" type="System.Drawing.Point, System.Drawing">
+    <value>282, 176</value>
+  </data>
+  <data name="numFireMinConfidence.Size" type="System.Drawing.Size, System.Drawing">
+    <value>76, 23</value>
+  </data>
+  <data name="numFireMinConfidence.TabIndex" type="System.Int32, mscorlib">
+    <value>24</value>
+  </data>
+  <data name="&gt;&gt;numFireMinConfidence.Name" xml:space="preserve">
+    <value>numFireMinConfidence</value>
+  </data>
+  <data name="&gt;&gt;numFireMinConfidence.Type" xml:space="preserve">
+    <value>System.Windows.Forms.NumericUpDown, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;numFireMinConfidence.Parent" xml:space="preserve">
+    <value>panelFireConfig</value>
+  </data>
+  <data name="&gt;&gt;numFireMinConfidence.ZOrder" xml:space="preserve">
+    <value>11</value>
+  </data>
+  <data name="lblFireMinConfidenceUnit.Location" type="System.Drawing.Point, System.Drawing">
+    <value>364, 179</value>
+  </data>
+  <data name="lblFireMinConfidenceUnit.Size" type="System.Drawing.Size, System.Drawing">
+    <value>40, 18</value>
+  </data>
+  <data name="lblFireMinConfidenceUnit.TabIndex" type="System.Int32, mscorlib">
+    <value>25</value>
+  </data>
+  <data name="lblFireMinConfidenceUnit.Text" xml:space="preserve">
+    <value>%</value>
+  </data>
+  <data name="&gt;&gt;lblFireMinConfidenceUnit.Name" xml:space="preserve">
+    <value>lblFireMinConfidenceUnit</value>
+  </data>
+  <data name="&gt;&gt;lblFireMinConfidenceUnit.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lblFireMinConfidenceUnit.Parent" xml:space="preserve">
+    <value>panelFireConfig</value>
+  </data>
+  <data name="&gt;&gt;lblFireMinConfidenceUnit.ZOrder" xml:space="preserve">
+    <value>12</value>
+  </data>
+  <data name="lblSmokeMinConfidence.Location" type="System.Drawing.Point, System.Drawing">
+    <value>6, 209</value>
+  </data>
+  <data name="lblSmokeMinConfidence.Size" type="System.Drawing.Size, System.Drawing">
+    <value>270, 18</value>
+  </data>
+  <data name="lblSmokeMinConfidence.TabIndex" type="System.Int32, mscorlib">
+    <value>26</value>
+  </data>
+  <data name="lblSmokeMinConfidence.Text" xml:space="preserve">
+    <value>Độ tin cậy tối thiểu của khói (0: không lọc)</value>
+  </data>
+  <data name="&gt;&gt;lblSmokeMinConfidence.Name" xml:space="preserve">
+    <value>lblSmokeMinConfidence</value>
+  </data>
+  <data name="&gt;&gt;lblSmokeMinConfidence.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lblSmokeMinConfidence.Parent" xml:space="preserve">
+    <value>panelFireConfig</value>
+  </data>
+  <data name="&gt;&gt;lblSmokeMinConfidence.ZOrder" xml:space="preserve">
+    <value>13</value>
+  </data>
+  <data name="numSmokeMinConfidence.Location" type="System.Drawing.Point, System.Drawing">
+    <value>282, 206</value>
+  </data>
+  <data name="numSmokeMinConfidence.Size" type="System.Drawing.Size, System.Drawing">
+    <value>76, 23</value>
+  </data>
+  <data name="numSmokeMinConfidence.TabIndex" type="System.Int32, mscorlib">
+    <value>27</value>
+  </data>
+  <data name="&gt;&gt;numSmokeMinConfidence.Name" xml:space="preserve">
+    <value>numSmokeMinConfidence</value>
+  </data>
+  <data name="&gt;&gt;numSmokeMinConfidence.Type" xml:space="preserve">
+    <value>System.Windows.Forms.NumericUpDown, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;numSmokeMinConfidence.Parent" xml:space="preserve">
+    <value>panelFireConfig</value>
+  </data>
+  <data name="&gt;&gt;numSmokeMinConfidence.ZOrder" xml:space="preserve">
+    <value>14</value>
+  </data>
+  <data name="lblSmokeMinConfidenceUnit.Location" type="System.Drawing.Point, System.Drawing">
+    <value>364, 209</value>
+  </data>
+  <data name="lblSmokeMinConfidenceUnit.Size" type="System.Drawing.Size, System.Drawing">
+    <value>40, 18</value>
+  </data>
+  <data name="lblSmokeMinConfidenceUnit.TabIndex" type="System.Int32, mscorlib">
+    <value>28</value>
+  </data>
+  <data name="lblSmokeMinConfidenceUnit.Text" xml:space="preserve">
+    <value>%</value>
+  </data>
+  <data name="&gt;&gt;lblSmokeMinConfidenceUnit.Name" xml:space="preserve">
+    <value>lblSmokeMinConfidenceUnit</value>
+  </data>
+  <data name="&gt;&gt;lblSmokeMinConfidenceUnit.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lblSmokeMinConfidenceUnit.Parent" xml:space="preserve">
+    <value>panelFireConfig</value>
+  </data>
+  <data name="&gt;&gt;lblSmokeMinConfidenceUnit.ZOrder" xml:space="preserve">
+    <value>15</value>
+  </data>
 </root>

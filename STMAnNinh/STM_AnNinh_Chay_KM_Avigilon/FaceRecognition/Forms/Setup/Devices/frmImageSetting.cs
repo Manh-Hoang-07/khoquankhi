@@ -760,6 +760,8 @@ namespace STM_AnNinh.Forms.Setup.Devices
             chkFireSplitFrame.Checked = ai.chiaNhoKhungHinh;
             chkFireRecheck.Checked = ai.reCheck;
             chkFireLimitRegion.Checked = btnFireDraw.Visible = ai.gioiHan;
+            StaticPool.SetValue(numFireMinConfidence, ai.fireMinConfidence);
+            StaticPool.SetValue(numSmokeMinConfidence, ai.smokeMinConfidence);
 
             StaticPool.SetValue(numCoveredInterval, ai.timerCameraBiChe);
             StaticPool.SetValue(numCoveredLock, ai.tgKhoaGiua2CBCamCheLienTiep);
@@ -815,6 +817,8 @@ namespace STM_AnNinh.Forms.Setup.Devices
             ai.chiaNhoKhungHinh = chkFireSplitFrame.Checked;
             ai.reCheck = chkFireRecheck.Checked;
             ai.gioiHan = chkFireLimitRegion.Checked;
+            ai.fireMinConfidence = (int)numFireMinConfidence.Value;
+            ai.smokeMinConfidence = (int)numSmokeMinConfidence.Value;
 
             ai.timerCameraBiChe = (int)numCoveredInterval.Value;
             ai.tgKhoaGiua2CBCamCheLienTiep = (int)numCoveredLock.Value;

@@ -872,4 +872,10 @@
   <data name="btnLeaveDraw.Text" xml:space="preserve">
     <value>Draw work area</value>
   </data>
+  <data name="lblFireMinConfidence.Text" xml:space="preserve">
+    <value>Minimum fire confidence (0: no filter)</value>
+  </data>
+  <data name="lblSmokeMinConfidence.Text" xml:space="preserve">
+    <value>Minimum smoke confidence (0: no filter)</value>
+  </data>
 </root>

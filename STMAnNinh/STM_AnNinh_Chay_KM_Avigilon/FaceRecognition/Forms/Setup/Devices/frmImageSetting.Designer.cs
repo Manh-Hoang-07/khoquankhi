@@ -86,6 +86,12 @@
             this.chkFireRecheck = new System.Windows.Forms.CheckBox();
             this.chkFireLimitRegion = new System.Windows.Forms.CheckBox();
             this.btnFireDraw = new System.Windows.Forms.Button();
+            this.lblFireMinConfidence = new System.Windows.Forms.Label();
+            this.numFireMinConfidence = new System.Windows.Forms.NumericUpDown();
+            this.lblFireMinConfidenceUnit = new System.Windows.Forms.Label();
+            this.lblSmokeMinConfidence = new System.Windows.Forms.Label();
+            this.numSmokeMinConfidence = new System.Windows.Forms.NumericUpDown();
+            this.lblSmokeMinConfidenceUnit = new System.Windows.Forms.Label();
             this.panelCoveredConfig = new System.Windows.Forms.Panel();
             this.lblCoveredInterval = new System.Windows.Forms.Label();
             this.numCoveredInterval = new System.Windows.Forms.NumericUpDown();
@@ -145,6 +151,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.numFallLock)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numFireInterval)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numFireLock)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numFireMinConfidence)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numSmokeMinConfidence)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numCoveredInterval)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numCoveredLock)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numCoveredSameColor)).BeginInit();
@@ -2602,6 +2610,36 @@
             this.btnFireDraw.UseVisualStyleBackColor = true;
             this.btnFireDraw.Click += new System.EventHandler(this.btnFireDraw_Click);
             // 
+            // lblFireMinConfidence
+            // 
+            resources.ApplyResources(this.lblFireMinConfidence, "lblFireMinConfidence");
+            this.lblFireMinConfidence.Name = "lblFireMinConfidence";
+            // 
+            // numFireMinConfidence
+            // 
+            resources.ApplyResources(this.numFireMinConfidence, "numFireMinConfidence");
+            this.numFireMinConfidence.Name = "numFireMinConfidence";
+            // 
+            // lblFireMinConfidenceUnit
+            // 
+            resources.ApplyResources(this.lblFireMinConfidenceUnit, "lblFireMinConfidenceUnit");
+            this.lblFireMinConfidenceUnit.Name = "lblFireMinConfidenceUnit";
+            // 
+            // lblSmokeMinConfidence
+            // 
+            resources.ApplyResources(this.lblSmokeMinConfidence, "lblSmokeMinConfidence");
+            this.lblSmokeMinConfidence.Name = "lblSmokeMinConfidence";
+            // 
+            // numSmokeMinConfidence
+            // 
+            resources.ApplyResources(this.numSmokeMinConfidence, "numSmokeMinConfidence");
+            this.numSmokeMinConfidence.Name = "numSmokeMinConfidence";
+            // 
+            // lblSmokeMinConfidenceUnit
+            // 
+            resources.ApplyResources(this.lblSmokeMinConfidenceUnit, "lblSmokeMinConfidenceUnit");
+            this.lblSmokeMinConfidenceUnit.Name = "lblSmokeMinConfidenceUnit";
+            // 
             // panelCoveredConfig
             // 
             resources.ApplyResources(this.panelCoveredConfig, "panelCoveredConfig");
@@ -3049,6 +3087,12 @@
             this.panelFireConfig.Controls.Add(this.chkFireRecheck);
             this.panelFireConfig.Controls.Add(this.chkFireLimitRegion);
             this.panelFireConfig.Controls.Add(this.btnFireDraw);
+            this.panelFireConfig.Controls.Add(this.lblFireMinConfidence);
+            this.panelFireConfig.Controls.Add(this.numFireMinConfidence);
+            this.panelFireConfig.Controls.Add(this.lblFireMinConfidenceUnit);
+            this.panelFireConfig.Controls.Add(this.lblSmokeMinConfidence);
+            this.panelFireConfig.Controls.Add(this.numSmokeMinConfidence);
+            this.panelFireConfig.Controls.Add(this.lblSmokeMinConfidenceUnit);
             this.tabCovered.Controls.Add(this.panelCoveredConfig);
             this.panelCoveredConfig.Controls.Add(this.lblCoveredInterval);
             this.panelCoveredConfig.Controls.Add(this.numCoveredInterval);
@@ -3108,6 +3152,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.numFallLock)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numFireInterval)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numFireLock)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numFireMinConfidence)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numSmokeMinConfidence)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numCoveredInterval)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numCoveredLock)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numCoveredSameColor)).EndInit();
@@ -3394,6 +3440,12 @@
         private System.Windows.Forms.Label lblFireLockUnit;
         private System.Windows.Forms.CheckBox chkFireSplitFrame;
         private System.Windows.Forms.CheckBox chkFireRecheck;
+        private System.Windows.Forms.Label lblFireMinConfidence;
+        private System.Windows.Forms.NumericUpDown numFireMinConfidence;
+        private System.Windows.Forms.Label lblFireMinConfidenceUnit;
+        private System.Windows.Forms.Label lblSmokeMinConfidence;
+        private System.Windows.Forms.NumericUpDown numSmokeMinConfidence;
+        private System.Windows.Forms.Label lblSmokeMinConfidenceUnit;
         private System.Windows.Forms.CheckBox chkFireLimitRegion;
         private System.Windows.Forms.Button btnFireDraw;
         private System.Windows.Forms.Panel panelCoveredConfig;
