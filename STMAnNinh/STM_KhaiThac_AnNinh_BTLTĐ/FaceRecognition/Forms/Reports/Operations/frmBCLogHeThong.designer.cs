@@ -23,6 +23,9 @@
             this.panelFilter = new System.Windows.Forms.Panel();
             this.time = new STM_KhaiThac_AnNinh.Controls.Reports.TimeRangePicker();
             this.cbxUser = new System.Windows.Forms.ComboBox();
+            this.cbxRole = new System.Windows.Forms.ComboBox();
+            this.cbxCategory = new System.Windows.Forms.ComboBox();
+            this.cbxResult = new System.Windows.Forms.ComboBox();
             this.txtSearch = new System.Windows.Forms.TextBox();
             this.btnFind = new System.Windows.Forms.Button();
             this.components = new System.ComponentModel.Container();
@@ -37,6 +40,11 @@
             this.NgayGio = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.TenDangNhap = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.TenDayDu = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.VaiTro = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.PhanMem = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Nhom = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.HanhDong = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.KetQua = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.MoTa = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.panelFooter = new System.Windows.Forms.Panel();
             this.lineFooter = new System.Windows.Forms.Panel();
@@ -52,6 +60,9 @@
             this.panelFilter.Controls.Add(this.btnXuatExcell);
             this.panelFilter.Controls.Add(this.btnFind);
             this.panelFilter.Controls.Add(this.txtSearch);
+            this.panelFilter.Controls.Add(this.cbxResult);
+            this.panelFilter.Controls.Add(this.cbxCategory);
+            this.panelFilter.Controls.Add(this.cbxRole);
             this.panelFilter.Controls.Add(this.cbxUser);
             this.panelFilter.Controls.Add(this.time);
             this.panelFilter.Dock = System.Windows.Forms.DockStyle.Top;
@@ -78,6 +89,33 @@
             this.cbxUser.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.cbxUser.Size = new System.Drawing.Size(220, 25);
             this.cbxUser.TabIndex = 2;
+            //
+            // cbxRole
+            //
+            this.cbxRole.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cbxRole.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.cbxRole.Location = new System.Drawing.Point(600, 14);
+            this.cbxRole.Name = "cbxRole";
+            this.cbxRole.Size = new System.Drawing.Size(220, 25);
+            this.cbxRole.TabIndex = 6;
+            //
+            // cbxCategory
+            //
+            this.cbxCategory.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cbxCategory.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.cbxCategory.Location = new System.Drawing.Point(600, 48);
+            this.cbxCategory.Name = "cbxCategory";
+            this.cbxCategory.Size = new System.Drawing.Size(220, 25);
+            this.cbxCategory.TabIndex = 7;
+            //
+            // cbxResult
+            //
+            this.cbxResult.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cbxResult.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.cbxResult.Location = new System.Drawing.Point(600, 82);
+            this.cbxResult.Name = "cbxResult";
+            this.cbxResult.Size = new System.Drawing.Size(220, 25);
+            this.cbxResult.TabIndex = 8;
             //
             // txtSearch
             //
@@ -183,6 +221,11 @@
             this.NgayGio,
             this.TenDangNhap,
             this.TenDayDu,
+            this.VaiTro,
+            this.PhanMem,
+            this.Nhom,
+            this.HanhDong,
+            this.KetQua,
             this.MoTa});
             this.dataGridView.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dataGridView.EnableHeadersVisualStyles = false;
@@ -203,28 +246,63 @@
             this.STT.Name = "STT";
             this.STT.ReadOnly = true;
             this.STT.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
-            this.STT.Width = 60;
+            this.STT.Width = 50;
             //
             // NgayGio
             //
             this.NgayGio.HeaderText = "Thời gian";
             this.NgayGio.Name = "NgayGio";
             this.NgayGio.ReadOnly = true;
-            this.NgayGio.Width = 170;
+            this.NgayGio.Width = 150;
             //
             // TenDangNhap
             //
             this.TenDangNhap.HeaderText = "Tên đăng nhập";
             this.TenDangNhap.Name = "TenDangNhap";
             this.TenDangNhap.ReadOnly = true;
-            this.TenDangNhap.Width = 170;
+            this.TenDangNhap.Width = 120;
             //
             // TenDayDu
             //
             this.TenDayDu.HeaderText = "Tên tài khoản";
             this.TenDayDu.Name = "TenDayDu";
             this.TenDayDu.ReadOnly = true;
-            this.TenDayDu.Width = 220;
+            this.TenDayDu.Width = 150;
+            //
+            // VaiTro
+            //
+            this.VaiTro.HeaderText = "Vai trò";
+            this.VaiTro.Name = "VaiTro";
+            this.VaiTro.ReadOnly = true;
+            this.VaiTro.Width = 120;
+            //
+            // PhanMem
+            //
+            this.PhanMem.HeaderText = "Phần mềm";
+            this.PhanMem.Name = "PhanMem";
+            this.PhanMem.ReadOnly = true;
+            this.PhanMem.Width = 110;
+            //
+            // Nhom
+            //
+            this.Nhom.HeaderText = "Nhóm";
+            this.Nhom.Name = "Nhom";
+            this.Nhom.ReadOnly = true;
+            this.Nhom.Width = 80;
+            //
+            // HanhDong
+            //
+            this.HanhDong.HeaderText = "Hành động";
+            this.HanhDong.Name = "HanhDong";
+            this.HanhDong.ReadOnly = true;
+            this.HanhDong.Width = 150;
+            //
+            // KetQua
+            //
+            this.KetQua.HeaderText = "Kết quả";
+            this.KetQua.Name = "KetQua";
+            this.KetQua.ReadOnly = true;
+            this.KetQua.Width = 90;
             //
             // MoTa
             //
@@ -232,6 +310,7 @@
             this.MoTa.HeaderText = "Nội dung thao tác";
             this.MoTa.Name = "MoTa";
             this.MoTa.ReadOnly = true;
+            this.MoTa.MinimumWidth = 200;
             //
             // panelFooter
             //
@@ -283,6 +362,9 @@
         private System.Windows.Forms.Panel panelFilter;
         private STM_KhaiThac_AnNinh.Controls.Reports.TimeRangePicker time;
         private System.Windows.Forms.ComboBox cbxUser;
+        private System.Windows.Forms.ComboBox cbxRole;
+        private System.Windows.Forms.ComboBox cbxCategory;
+        private System.Windows.Forms.ComboBox cbxResult;
         private System.Windows.Forms.TextBox txtSearch;
         private System.Windows.Forms.Button btnFind;
         private System.Windows.Forms.Button btnXuatExcell;
@@ -296,6 +378,11 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn NgayGio;
         private System.Windows.Forms.DataGridViewTextBoxColumn TenDangNhap;
         private System.Windows.Forms.DataGridViewTextBoxColumn TenDayDu;
+        private System.Windows.Forms.DataGridViewTextBoxColumn VaiTro;
+        private System.Windows.Forms.DataGridViewTextBoxColumn PhanMem;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Nhom;
+        private System.Windows.Forms.DataGridViewTextBoxColumn HanhDong;
+        private System.Windows.Forms.DataGridViewTextBoxColumn KetQua;
         private System.Windows.Forms.DataGridViewTextBoxColumn MoTa;
         private System.Windows.Forms.Panel panelFooter;
         private System.Windows.Forms.Panel lineFooter;

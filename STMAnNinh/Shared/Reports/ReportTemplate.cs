@@ -11,7 +11,7 @@ namespace STM_Shared.Reports
     public enum ReportField
     {
         Time, Camera, Gps,
-        UserName, AccountName, Action,
+        UserName, AccountName, Role, Module, Category, ActionCode, Result, Action,
         AlertType, Plate, VehicleType, PlateColor, VehicleColor,
         Name, Alias, Group,
         Content, Confidence, Case,
@@ -90,6 +90,11 @@ namespace STM_Shared.Reports
                 case ReportField.Gps: return Col("Tọa độ GPS", "GPS", 1.3f);
                 case ReportField.UserName: return Col("Tên đăng nhập", "Username", 1.3f);
                 case ReportField.AccountName: return Col("Tên tài khoản", "Account name", 1.6f);
+                case ReportField.Role: return Col("Vai trò", "Role", 1.3f);
+                case ReportField.Module: return Col("Phần mềm", "Software", 1.3f);
+                case ReportField.Category: return Col("Nhóm", "Group", 0.9f);
+                case ReportField.ActionCode: return Col("Hành động", "Action code", 1.6f);
+                case ReportField.Result: return Col("Kết quả", "Result", 0.9f);
                 case ReportField.Action: return Col("Nội dung thao tác", "Action", 4f);
                 case ReportField.AlertType: return Col("Loại cảnh báo", "Alert type", 1.3f);
                 case ReportField.Plate: return Col("Biển số", "Plate", 1.1f);

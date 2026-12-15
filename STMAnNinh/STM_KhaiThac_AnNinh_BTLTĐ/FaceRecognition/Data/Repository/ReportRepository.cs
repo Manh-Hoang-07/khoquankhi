@@ -332,14 +332,36 @@ namespace STM_KhaiThac_AnNinh.Data.Repository
         }
 
         // ---- nhật ký hệ thống (tbl_logs) ----
-        /// <summary>Nhật ký trong khoảng thời gian, tên cột cũ (IPMayTinh, NgayGio, TenDangNhap, TenDayDu, MoTa, GhiChu); loginName/keyword rỗng = bỏ qua.</summary>
-        public DataTable Logs(DateTime from, DateTime to, string loginName, string keyword, bool desc)
+        static bool logColumns;   // tbl_logs đã có cột của V003__activity_log.sql (CMS-AIS nâng cấp CSDL, Khai thác không tự nâng)
+        static DateTime logColumnsCheck = DateTime.MinValue;
+
+        bool HasLogColumns()
+        {
+            if (logColumns) return true;
+            if (DateTime.Now < logColumnsCheck) return false;
+            logColumns = db.Scalar<bool>("select exists (select 1 from information_schema.columns where table_schema = current_schema() and table_name = 'tbl_logs' and column_name = 'module')");
+            if (!logColumns) logColumnsCheck = DateTime.Now.AddMinutes(5);
+            return logColumns;
+        }
+
+        /// <summary>Nhật ký trong khoảng thời gian, tên cột cũ (IPMayTinh, NgayGio, TenDangNhap, TenDayDu, MoTa, GhiChu) và cột mới (Module, RoleCode, RoleName, Category, Action, Permission, Target, Result, Detail; NULL nếu CSDL chưa nâng cấp); các điều kiện rỗng = bỏ qua.</summary>
+        public DataTable Logs(DateTime from, DateTime to, string loginName, string keyword, bool desc, string roleCode = null, string category = null, string result = null)
         {
             var p = new Dictionary<string, object> { { "from", from }, { "to", to } };
             string where = "";
+            bool cols = HasLogColumns();
             if (!string.IsNullOrEmpty(loginName)) { where += " and login_name = @login"; p["login"] = loginName; }
-            if (!string.IsNullOrEmpty(keyword)) { where += " and description ilike @kw"; p["kw"] = "%" + keyword + "%"; }
-            return db.GetTable("select " + LegacyColumns.SelectList("tbl_logs") + " from tbl_logs where logged_at >= @from and logged_at <= @to" + where + " order by logged_at " + (desc ? "desc" : "asc"), p);
+            if (!string.IsNullOrEmpty(keyword)) { where += " and (description ilike @kw" + (cols ? " or target ilike @kw or action ilike @kw" : "") + ")"; p["kw"] = "%" + keyword + "%"; }
+            if (cols)
+            {
+                if (!string.IsNullOrEmpty(roleCode)) { where += " and role_code = @role"; p["role"] = roleCode; }
+                if (!string.IsNullOrEmpty(category)) { where += " and category = @cat"; p["cat"] = category; }
+                if (!string.IsNullOrEmpty(result)) { where += " and result = @res"; p["res"] = result; }
+            }
+            string extra = cols
+                ? ", module as \"Module\", role_code as \"RoleCode\", role_name as \"RoleName\", category as \"Category\", action as \"Action\", permission as \"Permission\", target as \"Target\", result as \"Result\", detail as \"Detail\""
+                : ", null::text as \"Module\", null::text as \"RoleCode\", null::text as \"RoleName\", null::text as \"Category\", null::text as \"Action\", null::text as \"Permission\", null::text as \"Target\", null::text as \"Result\", null::text as \"Detail\"";
+            return db.GetTable("select " + LegacyColumns.SelectList("tbl_logs") + extra + " from tbl_logs where logged_at >= @from and logged_at <= @to" + where + " order by logged_at " + (desc ? "desc" : "asc"), p);
         }
 
         // ---- cảnh báo thiết bị (do STM_CanhBao_Server ghi) ----
