@@ -20,6 +20,7 @@
         /// <summary>Required method for Designer support - do not modify the contents of this method with the code editor.</summary>
         private void InitializeComponent()
         {
+            this.mapView = new STM_KhaiThac_AnNinh.Controls.Maps.WebMapView();
             this.map = new GMap.NET.WindowsForms.GMapControl();
             this.lblTieuDe = new System.Windows.Forms.Label();
             this.dataGridView = new System.Windows.Forms.DataGridView();
@@ -205,6 +206,7 @@
             // panelBanDo
             // 
             this.panelBanDo.Controls.Add(this.map);
+            this.panelBanDo.Controls.Add(this.mapView);
             this.panelBanDo.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelBanDo.Name = "panelBanDo";
             this.panelBanDo.Padding = new System.Windows.Forms.Padding(4, 14, 14, 14);
@@ -234,6 +236,12 @@
             this.map.Zoom = 0D;
             this.map.OnMarkerDoubleClick += new GMap.NET.WindowsForms.MarkerDoubleClick(this.map_OnMarkerDoubleClick);
             // 
+            // mapView
+            // 
+            this.mapView.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.mapView.Name = "mapView";
+            this.mapView.Visible = false;
+            // 
             // frmBaoCaoVuViecTracking2
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
@@ -260,6 +268,7 @@
         #endregion
 
         private GMap.NET.WindowsForms.GMapControl map;
+        private STM_KhaiThac_AnNinh.Controls.Maps.WebMapView mapView;
         private System.Windows.Forms.Label lblTieuDe;
         private System.Windows.Forms.DataGridView dataGridView;
         private System.Windows.Forms.Panel panelChiTiet;

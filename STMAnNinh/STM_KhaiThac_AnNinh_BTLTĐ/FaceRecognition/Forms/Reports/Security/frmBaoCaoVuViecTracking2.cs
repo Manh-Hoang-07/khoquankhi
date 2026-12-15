@@ -47,6 +47,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
 
         private void frmEventList_Load(object sender, EventArgs e)
         {
+            InitWebMap();
+            if (!useWebMap)
+            {
             map.MinZoom = 5;//Minimum Zoom
             map.MaxZoom = 100;//Maximum Zoom
             map.Zoom = 12;
@@ -58,6 +61,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
             map.MapProvider = GMapProviders.GoogleMap;
             map.ShowCenter = false;
             map.SetPositionByKeywords("Công an Thành phố Hồ Chí Minh, Vietnam");
+            }
 
             if (listDoiTuongChonTrackings.Count > 0)
             {
@@ -123,7 +127,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
                         PointLatLng point = new PointLatLng(vido, kinhDo);
 
                         Tracking2(point, stt_int);
-                        map.Position = point;
+                        if (!useWebMap) map.Position = point;
                     }
                 }
             }
@@ -256,7 +260,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
         }
         private void LoadMap(PointLatLng point)
         {
-            map.Position = point;
+            if (!useWebMap) map.Position = point;
         }
         GMapOverlay markers = new GMapOverlay("markers");
         string sttCurrentCamSetActive = "";
@@ -547,29 +551,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
 
                     if (item.ToolTipText.Contains(tenCam) && item.ToolTipText.Contains(ngayGio))
                     {
-                        if (listDoiTuongChonTrackings[i].loaiBaoCao == 0)
-                        {
-                            ThongTinDoiTuongKhac frm = new ThongTinDoiTuongKhac();
-                            frm.IDEvent = listDoiTuongChonTrackings[i].idEvent;
-                            frm.dtEvent = listDoiTuongChonTrackings[i].ngaygio;
-                            frm.fileAnhAI = listDoiTuongChonTrackings[i].fileAnhGoc;
-                            frm.loaiBaoCao = listDoiTuongChonTrackings[i].loaiBaoCao;
-                            frm.ShowDialog();
-                        }
-                        else if (listDoiTuongChonTrackings[i].loaiBaoCao == 1)
-                        {
-
-
-                            ThongTinBienSo2 frm = new ThongTinBienSo2();
-
-                            frm.thongtin = listDoiTuongChonTrackings[i].ngaygio.ToString("dd/MM/yyyy HH:mm:ss") + " " + listDoiTuongChonTrackings[i].vitri;
-                            frm.loaiBaoCao = "bs";
-                            frm.tenBang = listDoiTuongChonTrackings[i].tenbang;
-                            frm.idElasticBienSo = listDoiTuongChonTrackings[i].idElasticBienSo;
-                            frm.bienso = listDoiTuongChonTrackings[i].bienSo;
-                            frm.vehicleImagePath = listDoiTuongChonTrackings[i].vehicleimagepath;
-                            frm.ShowDialog();
-                        }
+                        OpenEvent(listDoiTuongChonTrackings[i]);
                         isCoDuLieu = true;
                         break;
                     }
@@ -584,6 +566,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
 
         private void Tracking()
         {
+            if (useWebMap) { ShowWebTrack(""); return; }
             try
             {
                 map.Overlays.Clear();
@@ -718,6 +701,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
 
         private void Tracking2(PointLatLng point_last, int stt)
         {
+            if (useWebMap) { ShowWebTrack(listDoiTuongChonTrackings[stt - 1].stt); return; }
             try
             {
                 map.Overlays.Clear();

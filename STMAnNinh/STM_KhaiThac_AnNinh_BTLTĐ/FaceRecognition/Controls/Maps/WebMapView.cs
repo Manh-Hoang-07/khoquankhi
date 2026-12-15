@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.Drawing;
 using System.IO;
@@ -21,6 +22,7 @@ namespace STM_KhaiThac_AnNinh.Controls.Maps
         PointLatLng point;
         int zoom;
         bool pin, hasTarget, loading, ready;
+        string trackScript; // khác null: đang xem hành trình thay vì một điểm
 
         /// <summary>Ô nhỏ: ẩn các nút trên bản đồ.</summary>
         [DefaultValue(false)]
@@ -36,6 +38,9 @@ namespace STM_KhaiThac_AnNinh.Controls.Maps
         /// <summary>Bấm Esc khi đang thao tác trên bản đồ.</summary>
         public event Action CloseRequested;
 
+        /// <summary>Bấm đúp vào một điểm của hành trình (tham số: TrackPoint.index).</summary>
+        public event Action<int> MarkerOpened;
+
         public WebMapView()
         {
             InitializeComponent();
@@ -46,8 +51,18 @@ namespace STM_KhaiThac_AnNinh.Controls.Maps
         public void ShowPoint(PointLatLng target, int zoomLevel, bool showPin)
         {
             point = target;
+            trackScript = null;
             zoom = zoomLevel;
             pin = showPin;
+            hasTarget = true;
+            if (ready) Move();
+            else LoadPage();
+        }
+
+        /// <summary>Vẽ hành trình: các điểm đánh số, đường nối có mũi tên; active: index của điểm cần làm nổi, -1 nếu không.</summary>
+        public void ShowTrack(IList<TrackPoint> points, int active)
+        {
+            trackScript = MapWebPage.TrackScript(points, active);
             hasTarget = true;
             if (ready) Move();
             else LoadPage();
@@ -108,7 +123,7 @@ namespace STM_KhaiThac_AnNinh.Controls.Maps
         {
             try
             {
-                await browser.EvaluateScriptAsPromiseAsync(MapWebPage.MoveScript(point, zoom, pin));
+                await browser.EvaluateScriptAsPromiseAsync(trackScript ?? MapWebPage.MoveScript(point, zoom, pin));
                 if (!IsDisposed) lblStatus.SendToBack();
             }
             catch (Exception ex)
@@ -141,6 +156,13 @@ namespace STM_KhaiThac_AnNinh.Controls.Maps
             if (message == MapWebPage.CloseMessage)
             {
                 if (CloseRequested != null) CloseRequested();
+                return;
+            }
+            if (message.StartsWith(MapWebPage.OpenPrefix, StringComparison.Ordinal))
+            {
+                int index;
+                if (int.TryParse(message.Substring(MapWebPage.OpenPrefix.Length), out index) && MarkerOpened != null)
+                    MarkerOpened(index);
                 return;
             }
             if (!message.StartsWith(MapWebPage.PickPrefix, StringComparison.Ordinal)) return;

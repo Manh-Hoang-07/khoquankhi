@@ -363,6 +363,9 @@
     <Compile Include="Core\Services\IoModuleService.cs" />
     <Compile Include="Core\Localization\Lang.cs" />
     <EmbeddedResource Include="Core\Localization\en.tsv" />
+    <Compile Include="Forms\Reports\Security\frmBaoCaoVuViecTracking2.WebMap.cs">
+      <DependentUpon>frmBaoCaoVuViecTracking2.cs</DependentUpon>
+    </Compile>
     <Compile Include="Forms\Reports\Security\frmBaoCaoVuViecTracking2.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -954,6 +957,7 @@
     <Compile Include="Core\Maps\MapServer.cs" />
     <Compile Include="Core\Maps\MapView.cs" />
     <Compile Include="Core\Maps\MapWebPage.cs" />
+    <Compile Include="Core\Maps\TrackPoint.cs" />
     <Compile Include="Controls\Maps\WebMapView.cs">
       <SubType>UserControl</SubType>
     </Compile>
