@@ -36,8 +36,9 @@ namespace STM_Monitor.Core
         public static int timeDemNguoc = 20;
 
         public bool isLogin = false;
-        public const string DefaultPassword = "12345";
-        public string PassWord = DefaultPassword;
+        /// <summary>Mật khẩu mặc định của các bản trước, chỉ để nhận ra máy chưa đặt mật khẩu. Không dùng để đăng nhập.</summary>
+        const string LegacyDefaultPassword = "12345";
+        public string PassWord = "";
         public string MasterPassword = "";
 
         public bool isTuDongKhoiDongLaiMayTinh = true;
@@ -195,12 +196,18 @@ namespace STM_Monitor.Core
             SaveSetting();
         }
 
-        /// <summary>Đúng mật khẩu đang đặt hoặc mật khẩu vạn năng. Chưa đổi mật khẩu lần nào thì dùng mật khẩu mặc định.</summary>
+        /// <summary>Máy đã có mật khẩu riêng. false: máy mới cài hoặc còn để mật khẩu mặc định của bản cũ, phải đặt mật khẩu mới.</summary>
+        public bool HasPassword
+        {
+            get { return !string.IsNullOrEmpty(PassWord) && PassWord != LegacyDefaultPassword && PassWord != CryptorEngine.Encrypt(LegacyDefaultPassword, true); }
+        }
+
+        /// <summary>Đúng mật khẩu đang đặt hoặc mật khẩu vạn năng. Chưa đặt mật khẩu thì chỉ mật khẩu vạn năng dùng được.</summary>
         public bool CheckPassword(string input)
         {
             if (string.IsNullOrEmpty(input)) return false;
             if (input == ConnectionStore.Unprotect(MasterPassword)) return true;
-            if (PassWord == "" || PassWord == DefaultPassword) return input == DefaultPassword;
+            if (!HasPassword) return false;
             return CryptorEngine.Encrypt(input, true) == PassWord;
         }
 

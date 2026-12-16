@@ -9,7 +9,7 @@ namespace STM_Monitor.Models.Settings
     public class AppSettings
     {
         /// <summary>Mật khẩu vào phần mềm, lưu như bản cũ.</summary>
-        public string Password { get; set; } = "12345";
+        public string Password { get; set; } = "";
         /// <summary>Mật khẩu vạn năng, để trống là không dùng. Gõ tay dạng rõ, phần mềm tự mã hóa thành "dpapi:..." khi mở.</summary>
         public string MasterPassword { get; set; } = "";
 
