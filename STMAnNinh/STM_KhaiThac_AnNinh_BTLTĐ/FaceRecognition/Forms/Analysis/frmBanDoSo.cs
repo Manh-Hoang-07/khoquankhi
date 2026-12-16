@@ -83,6 +83,11 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
             if (isFullScreen)
                 FullScreen();
 
+            // như Báo cáo cập nhật: ẩn các lựa chọn có chứa nhóm đang tắt trong features.json
+            const TinhNangBaoCao KM = TinhNangBaoCao.KhuonMat, BS = TinhNangBaoCao.BienSo, AN = TinhNangBaoCao.AnNinh;
+            StaticPool.LocComboTheoTinhNang(cbxLoaiHienThi, new[] { KM | BS | AN, KM | BS, KM | AN, BS | AN, KM, BS, AN });
+            chkHienCanhBao.Visible = cbxLoaiHienThi.Items.Count > 0; // tắt hết thì không có cảnh báo để hiện
+
             DatLaiLayoutGiaoDien();
 
             map.MinZoom = 5;//Minimum Zoom
@@ -505,6 +510,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
         {
             try
             {
+                cbxLoaiHienThi.Visible = chkHienCanhBao.Checked; // bộ lọc chỉ dùng cho phần cảnh báo
+
                 TableLayoutRowStyleCollection styles1 = tableLayoutPanel1.RowStyles;
                 RowStyle styleBanDoSo = styles1[0];
                 styleBanDoSo.Height = 100;
@@ -529,6 +536,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
                     live.ReceiveSecurity = false;
                     cbxLoaiHienThi.SelectedIndex = 0;
                 }
+                // mục đang chọn có thể không đổi (không phát sự kiện): chia cột theo mục đang chọn
+                DatLaiLayoutGiaoDienCanhBao();
             }
             catch (Exception ex)
             {

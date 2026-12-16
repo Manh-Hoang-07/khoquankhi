@@ -30,7 +30,7 @@
         {
             this.components = new System.ComponentModel.Container();
             this.map = new GMap.NET.WindowsForms.GMapControl();
-            this.panel1 = new System.Windows.Forms.Panel();
+            this.panel1 = new System.Windows.Forms.TableLayoutPanel();
             this.chkHienCanhBao = new System.Windows.Forms.CheckBox();
             this.label8 = new System.Windows.Forms.Label();
             this.chkIsChonNhieuCam = new System.Windows.Forms.CheckBox();
@@ -39,7 +39,7 @@
             this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
             this.panel2 = new System.Windows.Forms.Panel();
             this.panelCanhBao = new System.Windows.Forms.Panel();
-            this.cbxLoaiHienThi = new System.Windows.Forms.ComboBox();
+            this.cbxLoaiHienThi = new STM_KhaiThac_AnNinh.Core.Common.ComboLoc();
             this.tableLayoutPanelCanhBao = new System.Windows.Forms.TableLayoutPanel();
             this.label1 = new System.Windows.Forms.Label();
             this.flpKMCanhBao = new System.Windows.Forms.FlowLayoutPanel();
@@ -91,99 +91,97 @@
             // 
             // panel1
             // 
-            this.panel1.BackColor = System.Drawing.Color.FromArgb(255, 255, 255);
-            this.panel1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panel1.Controls.Add(this.chkHienCanhBao);
-            this.panel1.Controls.Add(this.label8);
-            this.panel1.Controls.Add(this.chkIsChonNhieuCam);
-            this.panel1.Controls.Add(this.cbxViTriCam);
-            this.panel1.Controls.Add(this.btnHienBanDo);
-            this.panel1.Controls.Add(this.cbxLoaiHienThi);
-                        this.panel1.Location = new System.Drawing.Point(8, 8);
-            this.panel1.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.panel1.AutoSize = true;
+            this.panel1.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.panel1.BackColor = System.Drawing.Color.White;
+            this.panel1.ColumnCount = 3;
+            this.panel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
+            this.panel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
+            this.panel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
+            this.panel1.Controls.Add(this.label8, 0, 0);
+            this.panel1.Controls.Add(this.cbxViTriCam, 1, 0);
+            this.panel1.Controls.Add(this.btnHienBanDo, 2, 0);
+            this.panel1.Controls.Add(this.chkHienCanhBao, 0, 1);
+            this.panel1.Controls.Add(this.cbxLoaiHienThi, 1, 1);
+            this.panel1.Controls.Add(this.chkIsChonNhieuCam, 0, 2);
+            this.panel1.SetColumnSpan(this.cbxLoaiHienThi, 2);
+            this.panel1.SetColumnSpan(this.chkIsChonNhieuCam, 3);
+            this.panel1.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.panel1.Location = new System.Drawing.Point(10, 10);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(520, 122);
+            this.panel1.Padding = new System.Windows.Forms.Padding(12, 10, 12, 8);
+            this.panel1.RowCount = 3;
+            this.panel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 36F));
+            this.panel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 36F));
+            this.panel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 32F));
+            this.panel1.Size = new System.Drawing.Size(500, 122);
             this.panel1.TabIndex = 258;
-                        // 
-            // chkHienCanhBao
             // 
-            this.chkHienCanhBao.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left)));
-            this.chkHienCanhBao.AutoSize = true;
-            this.chkHienCanhBao.BackColor = System.Drawing.Color.White;
-                        this.chkHienCanhBao.ForeColor = System.Drawing.Color.FromArgb(30, 36, 44);
-            this.chkHienCanhBao.Location = new System.Drawing.Point(4, 23);
-            this.chkHienCanhBao.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            this.chkHienCanhBao.Name = "chkHienCanhBao";
-            this.chkHienCanhBao.Size = new System.Drawing.Size(138, 23);
-            this.chkHienCanhBao.TabIndex = 260;
-            this.chkHienCanhBao.Text = "Hiện cảnh báo";
-            this.chkHienCanhBao.UseVisualStyleBackColor = false;
-            this.chkHienCanhBao.CheckedChanged += new System.EventHandler(this.chkHienCanhBao_CheckedChanged);
-                        // 
             // label8
             // 
+            this.label8.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.label8.AutoSize = true;
-            this.label8.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F);
             this.label8.ForeColor = System.Drawing.Color.FromArgb(30, 36, 44);
-            this.label8.Location = new System.Drawing.Point(4, 49);
-            this.label8.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label8.Margin = new System.Windows.Forms.Padding(0, 0, 10, 0);
             this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(76, 24);
-            this.label8.TabIndex = 255;
+            this.label8.TabIndex = 0;
             this.label8.Text = "Camera";
-            this.label8.Font = new System.Drawing.Font("Segoe UI", 10F);
             // 
-            // chkIsChonNhieuCam
-            // 
-            this.chkIsChonNhieuCam.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left)));
-            this.chkIsChonNhieuCam.AutoSize = true;
-            this.chkIsChonNhieuCam.BackColor = System.Drawing.Color.White;
-                        this.chkIsChonNhieuCam.ForeColor = System.Drawing.Color.FromArgb(30, 36, 44);
-            this.chkIsChonNhieuCam.Location = new System.Drawing.Point(4, 0);
-            this.chkIsChonNhieuCam.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            this.chkIsChonNhieuCam.Name = "chkIsChonNhieuCam";
-            this.chkIsChonNhieuCam.Size = new System.Drawing.Size(512, 23);
-            this.chkIsChonNhieuCam.TabIndex = 259;
-            this.chkIsChonNhieuCam.Text = "Ấn phím Shift và Kích, Giữ chuột trái để chọn nhiều vị trí camera";
-            this.chkIsChonNhieuCam.UseVisualStyleBackColor = false;
-            this.chkIsChonNhieuCam.CheckedChanged += new System.EventHandler(this.checkBox1_CheckedChanged);
-                        // 
             // cbxViTriCam
             // 
+            this.cbxViTriCam.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.cbxViTriCam.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cbxViTriCam.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F);
-            this.cbxViTriCam.ForeColor = System.Drawing.Color.Black;
+            this.cbxViTriCam.ForeColor = System.Drawing.Color.FromArgb(30, 36, 44);
             this.cbxViTriCam.FormattingEnabled = true;
             this.cbxViTriCam.Items.AddRange(new object[] {
             "Cam AI (18 vị trí)",
             "An ninh (08 vị trí)",
             "Giao thông (10 vị trí)"});
-            this.cbxViTriCam.Location = new System.Drawing.Point(88, 46);
-            this.cbxViTriCam.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            this.cbxViTriCam.Margin = new System.Windows.Forms.Padding(0, 0, 8, 0);
             this.cbxViTriCam.Name = "cbxViTriCam";
-            this.cbxViTriCam.Size = new System.Drawing.Size(204, 32);
-            this.cbxViTriCam.TabIndex = 256;
-            this.cbxViTriCam.Font = new System.Drawing.Font("Segoe UI", 14F);
+            this.cbxViTriCam.Size = new System.Drawing.Size(210, 25);
+            this.cbxViTriCam.TabIndex = 1;
             // 
             // btnHienBanDo
             // 
-            this.btnHienBanDo.Location = new System.Drawing.Point(299, 45);
-            this.btnHienBanDo.Name = "btnHienBanDo";
-            this.btnHienBanDo.Size = new System.Drawing.Size(149, 33);
-            this.btnHienBanDo.TabIndex = 254;
-            this.btnHienBanDo.Text = "Hiện bản đồ";
-            this.btnHienBanDo.UseVisualStyleBackColor = true;
-            this.btnHienBanDo.Click += new System.EventHandler(this.btnHienBanDo_Click);
-            this.btnHienBanDo.BackColor = System.Drawing.Color.White;
+            this.btnHienBanDo.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            this.btnHienBanDo.BackColor = System.Drawing.Color.FromArgb(0, 79, 159);
             this.btnHienBanDo.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnHienBanDo.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(214, 220, 228);
-            this.btnHienBanDo.FlatAppearance.BorderSize = 1;
-            this.btnHienBanDo.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(232, 240, 251);
+            this.btnHienBanDo.FlatAppearance.BorderSize = 0;
+            this.btnHienBanDo.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(24, 102, 184);
             this.btnHienBanDo.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnHienBanDo.ForeColor = System.Drawing.Color.FromArgb(30, 36, 44);
-            this.btnHienBanDo.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnHienBanDo.ForeColor = System.Drawing.Color.White;
+            this.btnHienBanDo.Margin = new System.Windows.Forms.Padding(0);
+            this.btnHienBanDo.Name = "btnHienBanDo";
+            this.btnHienBanDo.Size = new System.Drawing.Size(120, 28);
+            this.btnHienBanDo.TabIndex = 2;
+            this.btnHienBanDo.Text = "Hiện bản đồ";
+            this.btnHienBanDo.UseVisualStyleBackColor = false;
+            this.btnHienBanDo.Click += new System.EventHandler(this.btnHienBanDo_Click);
+            // 
+            // chkHienCanhBao
+            // 
+            this.chkHienCanhBao.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            this.chkHienCanhBao.AutoSize = true;
+            this.chkHienCanhBao.ForeColor = System.Drawing.Color.FromArgb(30, 36, 44);
+            this.chkHienCanhBao.Margin = new System.Windows.Forms.Padding(0, 0, 10, 0);
+            this.chkHienCanhBao.Name = "chkHienCanhBao";
+            this.chkHienCanhBao.TabIndex = 3;
+            this.chkHienCanhBao.Text = "Hiện cảnh báo";
+            this.chkHienCanhBao.UseVisualStyleBackColor = true;
+            this.chkHienCanhBao.CheckedChanged += new System.EventHandler(this.chkHienCanhBao_CheckedChanged);
+            // 
+            // chkIsChonNhieuCam
+            // 
+            this.chkIsChonNhieuCam.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            this.chkIsChonNhieuCam.AutoSize = true;
+            this.chkIsChonNhieuCam.ForeColor = System.Drawing.Color.FromArgb(90, 98, 110);
+            this.chkIsChonNhieuCam.Margin = new System.Windows.Forms.Padding(0);
+            this.chkIsChonNhieuCam.Name = "chkIsChonNhieuCam";
+            this.chkIsChonNhieuCam.TabIndex = 5;
+            this.chkIsChonNhieuCam.Text = "Chọn nhiều camera (giữ Shift và kéo chuột trái)";
+            this.chkIsChonNhieuCam.UseVisualStyleBackColor = true;
+            this.chkIsChonNhieuCam.CheckedChanged += new System.EventHandler(this.checkBox1_CheckedChanged);
             // 
             // tableLayoutPanel1
             // 
@@ -223,7 +221,9 @@
             // 
             // cbxLoaiHienThi
             // 
+            this.cbxLoaiHienThi.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.cbxLoaiHienThi.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cbxLoaiHienThi.ForeColor = System.Drawing.Color.FromArgb(30, 36, 44);
             this.cbxLoaiHienThi.FormattingEnabled = true;
             this.cbxLoaiHienThi.Items.AddRange(new object[] {
             "Khuôn mặt + Biển số + An ninh",
@@ -233,12 +233,11 @@
             "Khuôn mặt",
             "Biển số",
             "An ninh"});
-            this.cbxLoaiHienThi.Location = new System.Drawing.Point(88, 84);
+            this.cbxLoaiHienThi.Margin = new System.Windows.Forms.Padding(0);
             this.cbxLoaiHienThi.Name = "cbxLoaiHienThi";
-            this.cbxLoaiHienThi.Size = new System.Drawing.Size(360, 26);
-            this.cbxLoaiHienThi.TabIndex = 264;
+            this.cbxLoaiHienThi.Size = new System.Drawing.Size(260, 25);
+            this.cbxLoaiHienThi.TabIndex = 4;
             this.cbxLoaiHienThi.SelectedIndexChanged += new System.EventHandler(this.cbxLoaiHienThi_SelectedIndexChanged);
-            this.cbxLoaiHienThi.Font = new System.Drawing.Font("Segoe UI", 12F);
             // 
             // tableLayoutPanelCanhBao
             // 
@@ -394,7 +393,7 @@
         #endregion
 
         private GMap.NET.WindowsForms.GMapControl map;
-        private System.Windows.Forms.Panel panel1;
+        private System.Windows.Forms.TableLayoutPanel panel1;
         private System.Windows.Forms.Label label8;
         private System.Windows.Forms.ComboBox cbxViTriCam;
         private System.Windows.Forms.Button btnHienBanDo;
@@ -403,7 +402,7 @@
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel1;
         private System.Windows.Forms.Panel panel2;
         private System.Windows.Forms.Panel panelCanhBao;
-        private System.Windows.Forms.ComboBox cbxLoaiHienThi;
+        private STM_KhaiThac_AnNinh.Core.Common.ComboLoc cbxLoaiHienThi;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanelCanhBao;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.FlowLayoutPanel flpKMCanhBao;
