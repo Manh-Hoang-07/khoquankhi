@@ -76,18 +76,7 @@ namespace STM_Monitor.Forms.Main
                 tsMainDatabaseStatus.Text = "CSDL: " + AppState.configs.DatabaseEndpoint.Host + "\\" + AppState.configs.DatabaseEndpoint.Name;
                 Task.Run(() => KetNoiSQL());
 
-                if (AppState.configs.isSetDoPhanGiai && File.Exists("\\SetDoPhanGiai\\SetDoPhanGiai.bat"))
-                {
-                    int h = Screen.PrimaryScreen.Bounds.Height;
-                    int w = Screen.PrimaryScreen.Bounds.Width;
-                    if (h != AppState.configs.chieuCao || w != AppState.configs.chieuRong)
-                    {
-                        //MyTactics.blogspot.com.NewResolution n = new MyTactics.blogspot.com.NewResolution(AppState.configs.chieuRong, AppState.configs.chieuCao);
-                        System.Diagnostics.Process proc = new System.Diagnostics.Process();
-                        proc.StartInfo.FileName = "\\SetDoPhanGiai\\SetDoPhanGiai.bat";
-                        proc.Start();
-                    }
-                }
+                ApplyScreenResolution();
 
                 lblIPMay.Text = "IP " + AppState.configs.IPMayTinh;
                 lblTenMayTinh.Text = AppState.configs.TenMayTinh;
@@ -1163,11 +1152,32 @@ namespace STM_Monitor.Forms.Main
             }
         }
 
+        // Gọi thẳng QRes.exe trong thư mục phần mềm (chỉ quản trị ghi được). Không chạy file bat ở C:\SetDoPhanGiai:
+        // user thường tạo được thư mục đó và đặt file của họ vào để chạy bằng quyền admin.
+        private static void ApplyScreenResolution()
+        {
+            if (!AppState.configs.isSetDoPhanGiai) return;
+            int width = AppState.configs.chieuRong, height = AppState.configs.chieuCao;
+            if (width <= 0 || height <= 0) return;
+            Rectangle screen = Screen.PrimaryScreen.Bounds;
+            if (screen.Width == width && screen.Height == height) return;
+
+            string folder = Path.Combine(Application.StartupPath, "SetDoPhanGiai");
+            string qres = Path.Combine(folder, "QRes.exe");
+            if (!File.Exists(qres)) return;
+            Process.Start(new ProcessStartInfo(qres, "/x:" + width + " /y:" + height)
+            {
+                WorkingDirectory = folder,
+                UseShellExecute = false,
+                CreateNoWindow = true
+            });
+        }
+
         private void restartComputer(string lidoKhoiDongLai)
         {
             AppLog.Add(LogType.Info, LogModule.UI, "Khởi động lại máy tính", data: new { reason = lidoKhoiDongLai });
             System.Diagnostics.Process proc = new System.Diagnostics.Process();
-            proc.StartInfo.FileName = "Restart.lnk";
+            proc.StartInfo.FileName = Path.Combine(Application.StartupPath, "Restart.lnk");
             proc.Start();
         }
 
@@ -1402,18 +1412,7 @@ namespace STM_Monitor.Forms.Main
                     TrangThaiPM3 = "";
                 }
 
-                if (AppState.configs.isSetDoPhanGiai && File.Exists("\\SetDoPhanGiai\\SetDoPhanGiai.bat"))
-                {
-                    int h = Screen.PrimaryScreen.Bounds.Height;
-                    int w = Screen.PrimaryScreen.Bounds.Width;
-                    if (h != AppState.configs.chieuCao || w != AppState.configs.chieuRong)
-                    {
-                        //MyTactics.blogspot.com.NewResolution n = new MyTactics.blogspot.com.NewResolution(AppState.configs.chieuRong, AppState.configs.chieuCao);
-                        System.Diagnostics.Process proc = new System.Diagnostics.Process();
-                        proc.StartInfo.FileName = "\\SetDoPhanGiai\\SetDoPhanGiai.bat";
-                        proc.Start();
-                    }
-                }
+                ApplyScreenResolution();
                 DocDungLuongOCungCPURAM(GiaiThichCBPhanMem);
             }
             catch (Exception ex)
