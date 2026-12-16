@@ -12,7 +12,7 @@ Chuẩn thư mục giống Avigilon (`STM_AnNinh_Chay_KM_Avigilon/README.md`), c
 - **Thiết lập:** `configFile\appsettings.json` cạnh file `.exe`. Máy còn `setting.config` của bản trước thì lần chạy đầu tự chuyển sang rồi đổi tên thành `setting.config.bak`.
 - **Mật khẩu:** chưa đổi lần nào thì là `12345`. Mật khẩu vạn năng (mặc định không có): đóng phần mềm, gõ vào `"masterPassword"` trong `appsettings.json`; lần mở sau phần mềm tự mã hóa thành `dpapi:...`.
 - **Cập nhật máy đã cài:** kết nối CSDL và ElasticSearch phải nhập lại một lần (`database.config`, `dbelasticsearch.json` cũ không được đọc nữa).
-- **Đóng gói:** `Installer\Setup.iss` (Inno Setup 6). Chạy `..\Installer\Build-Package.ps1`: bảo vệ file chạy bằng .NET Reactor (cần license) rồi đóng gói.
+- **Đóng gói:** `Installer\Setup.iss` (Inno Setup 6). Chạy `Installer\Build-Package.ps1`: bảo vệ file chạy bằng .NET Reactor (cần license) rồi đóng gói.
 - **Hướng dẫn cho người dùng:** [file Word](../../docs/user-guides).
 
 ## 1. Thư mục gốc

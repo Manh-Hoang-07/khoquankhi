@@ -2,7 +2,7 @@
 # Chạy:  powershell -ExecutionPolicy Bypass -File build-all-apps.ps1 [-App AvigilonPlate,AvigilonFireSmoke,KhaiThac,Server,Client,Monitor] [-Parallel]
 # -NoProtect: đóng gói bản chưa qua .NET Reactor, chỉ để thử.
 # Cần: Visual Studio (MSBuild), Inno Setup 6, .NET Reactor có license. NuGet đã restore sẵn.
-# Dùng lại các script có sẵn: Avigilon\Installer\build_all.ps1 và STMAnNinh\Installer\Build-Package.ps1.
+# Dùng lại các script có sẵn: Avigilon\Installer\build_all.ps1 và <app>\Installer\Build-Package.ps1.
 param(
     [string[]]$App = @('AvigilonPlate', 'AvigilonFireSmoke', 'KhaiThac', 'Server', 'Client', 'Monitor'),
     [switch]$NoProtect,
@@ -82,7 +82,7 @@ foreach ($key in $sequential) {
         else {
             & $MSBuild (Join-Path $dir $item.Project) -restore:false -nologo -v:m -p:Configuration=Release "-p:Platform=$($item.Platform)"
             if ($LASTEXITCODE -ne 0) { throw "Build $key lỗi" }
-            & (Join-Path $src 'Installer\Build-Package.ps1') -App $item.Name -NoProtect:$NoProtect
+            & (Join-Path $dir 'Installer\Build-Package.ps1') -App $item.Name -NoProtect:$NoProtect
         }
 
         # chỉ lấy bộ cài vừa tạo trong lần chạy này, không lấy nhầm file cũ

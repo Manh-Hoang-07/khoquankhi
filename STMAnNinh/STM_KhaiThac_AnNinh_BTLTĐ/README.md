@@ -9,7 +9,7 @@ Chuẩn thư mục giống Avigilon (`STM_AnNinh_Chay_KM_Avigilon/README.md`), c
 - **Cần trước:** CSDL đã được CMS-AIS tạo.
 - **Build:** `STM_ANNINH_BaoCaoDEV.sln`, Release|x64, restore NuGet trước; DLL ngoài ở `References/`.
 - **Kết nối:** `%ProgramData%\STM\STM_AnNinh_KhaiThac\connections.json`, sửa ở Hệ thống > Cấu hình CSDL (chi tiết ở mục 7).
-- **Đóng gói:** `Installer\CMS-AIS_Client.iss` (Inno Setup 6). Chạy `..\Installer\Build-Package.ps1 -App KhaiThac`: bảo vệ file chạy bằng .NET Reactor (cần license) rồi đóng gói.
+- **Đóng gói:** `Installer\CMS-AIS_Client.iss` (Inno Setup 6). Chạy `Installer\Build-Package.ps1`: bảo vệ file chạy bằng .NET Reactor (cần license) rồi đóng gói.
 
 ## 1. Thư mục gốc
 
