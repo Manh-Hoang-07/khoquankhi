@@ -10,14 +10,14 @@ using STM_KhaiThac_AnNinh.Models.Settings;
 
 namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
 {
-    // Hành trình trên trang bản đồ của máy chủ (khi đã cấu hình link); chưa cấu hình thì dùng bản đồ GMap cũ.
+    // Hành trình trên trang bản đồ của máy chủ khi Tùy chọn chọn bản đồ offline; chọn Google Maps thì dùng GMap.
     public partial class frmBaoCaoVuViecTracking2
     {
         bool useWebMap;
 
         void InitWebMap()
         {
-            useWebMap = MapView.IsConfigured;
+            useWebMap = MapView.UseOffline;
             if (!useWebMap) return;
             map.Visible = false;
             mapView.Visible = true;

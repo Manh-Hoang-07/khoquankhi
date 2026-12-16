@@ -50,17 +50,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
             InitWebMap();
             if (!useWebMap)
             {
-            map.MinZoom = 5;//Minimum Zoom
-            map.MaxZoom = 100;//Maximum Zoom
+            STM_KhaiThac_AnNinh.Core.Maps.GoogleMapSetup.Apply(map);
             map.Zoom = 12;
-
-            GMapProviders.GoogleMap.ApiKey = @"AIzaSyBCUP74RlosyRb1fwtY3o6taoY7sUFaPs8";
-            GMaps.Instance.Mode = AccessMode.ServerAndCache;
-            map.CacheLocation = @"cache";
-            map.DragButton = MouseButtons.Left;
-            map.MapProvider = GMapProviders.GoogleMap;
-            map.ShowCenter = false;
-            map.SetPositionByKeywords("Công an Thành phố Hồ Chí Minh, Vietnam");
+            map.Position = new PointLatLng(10.7630, 106.6830);
             }
 
             if (listDoiTuongChonTrackings.Count > 0)

@@ -43,7 +43,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Sites
 
         bool pickedOnWebMap;
 
-        // Đã cấu hình máy chủ bản đồ: dùng trang bản đồ của máy chủ thay cho Google Maps (cần internet).
+        // Tùy chọn chọn bản đồ offline: dùng trang bản đồ của máy chủ trong mạng LAN.
         void ShowWebMap()
         {
             txtViDo.Text = viDo.ToString();
@@ -70,22 +70,14 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Sites
         private void frmChiTietDIemGS_Gmap_Load(object sender, EventArgs e)
         {
 
-            if (MapView.IsConfigured)
+            if (MapView.UseOffline)
             {
                 ShowWebMap();
                 return;
             }
-            map.MinZoom = 5;//Minimum Zoom
-            map.MaxZoom = 150;//Maximum Zoom
+            STM_KhaiThac_AnNinh.Core.Maps.GoogleMapSetup.Apply(map);
             map.Zoom = 12;
-
-            GMapProviders.GoogleMap.ApiKey = @"AIzaSyBCUP74RlosyRb1fwtY3o6taoY7sUFaPs8";
-            GMaps.Instance.Mode = AccessMode.ServerAndCache;
-            map.CacheLocation = @"cache";
-            map.DragButton = MouseButtons.Left;
-            map.MapProvider = GMapProviders.GoogleMap;
-            map.ShowCenter = false;
-            map.SetPositionByKeywords("Hanoi, Vietnam");
+            map.Position = new PointLatLng(21.0285, 105.8542);
             markers.Markers.Clear();
             map.Overlays.Add(markers);
 
