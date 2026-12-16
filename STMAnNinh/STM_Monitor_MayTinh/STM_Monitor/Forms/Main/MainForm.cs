@@ -1173,12 +1173,20 @@ namespace STM_Monitor.Forms.Main
             });
         }
 
+        // Gọi thẳng shutdown.exe của Windows, không qua Restart.lnk: bộ cài không có file đó nên máy cài mới không khởi động lại được.
+        private static ProcessStartInfo CreateRestartStartInfo()
+        {
+            return new ProcessStartInfo(Path.Combine(Environment.SystemDirectory, "shutdown.exe"), "-r -t 01")
+            {
+                UseShellExecute = false,
+                CreateNoWindow = true
+            };
+        }
+
         private void restartComputer(string lidoKhoiDongLai)
         {
             AppLog.Add(LogType.Info, LogModule.UI, "Khởi động lại máy tính", data: new { reason = lidoKhoiDongLai });
-            System.Diagnostics.Process proc = new System.Diagnostics.Process();
-            proc.StartInfo.FileName = Path.Combine(Application.StartupPath, "Restart.lnk");
-            proc.Start();
+            Process.Start(CreateRestartStartInfo());
         }
 
         bool isDangChayBackupCSDLES = false;
