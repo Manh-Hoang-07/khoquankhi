@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using STM_AnNinh.Controls.Common;
 using STM_AnNinh.Core.Backup;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Logging;
@@ -24,6 +25,10 @@ namespace STM_AnNinh.Forms.Setup.General
         public frmBackup()
         {
             InitializeComponent();
+            AppTheme.StyleGrid(dgvBackups);
+            dgvBackups.ColumnHeadersDefaultCellStyle.Font = AppTheme.BaseFont;
+            dgvBackups.ColumnHeadersHeight = 28;
+            dgvBackups.RowTemplate.Height = 26;
         }
 
         ConnectionConfig Config
@@ -66,18 +71,18 @@ namespace STM_AnNinh.Forms.Setup.General
                     dgvBackups.Rows[i].Tag = f;
                 }
                 BackupFile last = files.FirstOrDefault();
-                lblLast.Text = "Lần gần nhất: " + (last == null ? "chưa có" : last.At.ToString("dd/MM/yyyy HH:mm") + "  (" + SizeText(last.Size) + ")");
+                lblLast.Text = (last == null ? "chưa có" : last.At.ToString("dd/MM/yyyy HH:mm") + "  (" + SizeText(last.Size) + ")");
             }
             catch (Exception ex)
             {
-                lblLast.Text = "Lần gần nhất: không đọc được thư mục";
+                lblLast.Text = "không đọc được thư mục";
                 ShowError("Không đọc được thư mục sao lưu", ex);
             }
 
             if (!settings.Enabled)
-                lblNext.Text = "Lần tiếp theo: máy này chưa bật sao lưu tự động";
+                lblNext.Text = "máy này chưa bật sao lưu tự động";
             else
-                lblNext.Text = "Lần tiếp theo: " + BackupScheduler.LastSlot(DateTime.Now, settings).AddDays(1).ToString("dd/MM/yyyy HH:mm");
+                lblNext.Text = BackupScheduler.LastSlot(DateTime.Now, settings).AddDays(1).ToString("dd/MM/yyyy HH:mm");
         }
 
         static string KindName(BackupKind kind)
@@ -93,6 +98,11 @@ namespace STM_AnNinh.Forms.Setup.General
         static string SizeText(long bytes)
         {
             return bytes >= 1L << 30 ? (bytes / (double)(1L << 30)).ToString("0.0") + " GB" : (bytes / (double)(1L << 20)).ToString("0.0") + " MB";
+        }
+
+        void tabMain_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            btnSave.Visible = tabMain.SelectedTab == tabSettings;
         }
 
         void btnSave_Click(object sender, EventArgs e)
