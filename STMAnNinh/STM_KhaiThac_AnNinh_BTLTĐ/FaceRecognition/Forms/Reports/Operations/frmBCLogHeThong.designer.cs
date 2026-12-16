@@ -297,7 +297,7 @@
             this.Name = "frmBCLogHeThong";
             this.ShowIcon = false;
             this.ShowInTaskbar = false;
-            this.Text = "Báo cáo log";
+            this.Text = "Nhật ký hoạt động";
             this.Load += new System.EventHandler(this.frmBaoCaoLog_Load);
             this.panelFilter.ResumeLayout(false);
             this.panelFilter.PerformLayout();

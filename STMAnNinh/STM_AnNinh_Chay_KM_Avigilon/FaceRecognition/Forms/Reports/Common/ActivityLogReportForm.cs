@@ -13,7 +13,7 @@ using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Forms.Reports.Common
 {
-    /// <summary>Báo cáo log hệ thống: chọn thời gian (chọn nhanh / theo kỳ / tùy chọn), lọc theo nhóm thao tác, kết quả và nội dung.</summary>
+    /// <summary>Nhật ký hoạt động: chọn thời gian (chọn nhanh / theo kỳ / tùy chọn), lọc theo nhóm thao tác, kết quả và nội dung.</summary>
     public partial class ActivityLogReportForm : Form
     {
         static bool En { get { return ReportText.En; } }

@@ -35,9 +35,9 @@ namespace STM_AnNinh.Forms.Main
             icbBC_ThongKe.Tag = statsText;
             miBC_ThongKe.Text = statsText;
             string logText = ReportText.T("Nhật ký hoạt động", "Activity log");
-            icbBC_NhatKy.Text = "   " + logText;
-            icbBC_NhatKy.Tag = logText;
-            miBC_NhatKy.Text = logText;
+            icbHT_NhatKy.Text = "   " + logText;
+            icbHT_NhatKy.Tag = logText;
+            miHT_NhatKy.Text = logText;
         }
 
         private void icbBC_SuKien_Click(object sender, EventArgs e) => ShowReport(sender, () => new EventReportForm());
@@ -46,8 +46,8 @@ namespace STM_AnNinh.Forms.Main
         private void miBC_SuKien_Click(object sender, EventArgs e) => ShowReport(null, () => new EventReportForm());
         private void miBC_Anh_Click(object sender, EventArgs e) => ShowReport(null, () => new ImageReportForm());
         private void miBC_ThongKe_Click(object sender, EventArgs e) => ShowReport(null, () => new StatisticsReportForm());
-        private void icbBC_NhatKy_Click(object sender, EventArgs e) => ShowReport(sender, () => new ActivityLogReportForm());
-        private void miBC_NhatKy_Click(object sender, EventArgs e) => ShowReport(null, () => new ActivityLogReportForm());
+        private void icbHT_NhatKy_Click(object sender, EventArgs e) => ShowReport(sender, () => new ActivityLogReportForm());
+        private void miHT_NhatKy_Click(object sender, EventArgs e) => ShowReport(null, () => new ActivityLogReportForm());
 
         void ToggleReportMenu(object sender)
         {
@@ -133,16 +133,13 @@ namespace STM_AnNinh.Forms.Main
             ShowIf(icbBC_SuKien, ev);
             ShowIf(icbBC_Anh, img);
             ShowIf(icbBC_ThongKe, st);
-            bool lg = user.Has("system_log.view");   // nhật ký hoạt động không phụ thuộc chức năng AI đang bật
-            ShowIf(icbBC_NhatKy, lg);
             FitSubMenu(panelSubMenuBaoCao);
 
             miBC_SuKien.Visible = ev;
             miBC_Anh.Visible = img;
             miBC_ThongKe.Visible = st;
-            miBC_NhatKy.Visible = lg;
 
-            msReport.Enabled = ev || img || st || lg;
+            msReport.Enabled = ev || img || st;
             ShowIf(icbBaoCao, msReport.Enabled);
         }
     }

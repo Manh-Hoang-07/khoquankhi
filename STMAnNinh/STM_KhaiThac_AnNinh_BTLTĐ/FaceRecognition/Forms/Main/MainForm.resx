@@ -1297,7 +1297,7 @@
     <value>10</value>
   </data>
   <data name="icbBCLog.Text" xml:space="preserve">
-    <value>    Báo cáo log</value>
+    <value>    Nhật ký hoạt động</value>
   </data>
   <data name="icbBCLog.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
     <value>MiddleLeft</value>

@@ -290,6 +290,8 @@ namespace STM_AnNinh.Forms.Main
                 ShowIf(icbHT_MayXuLy, mm);
                 // Bộ IO đang ẩn (nút đặt Visible = False); khi dùng thì bỏ chú thích: ShowIf(icbHT_BoIO, user.Has("device.manage"));
                 ShowIf(icbHT_KetNoiCSDL, sc);
+                bool lg = user.Has("system_log.view");   // nhật ký hoạt động
+                ShowIf(icbHT_NhatKy, lg);
 
                 // Du lieu
                 ShowIf(icbDuLieu, emp || sd);
@@ -308,6 +310,7 @@ namespace STM_AnNinh.Forms.Main
                 ShowIf(miOption, so);
                 ShowIf(miMayXuLy, mm);
                 ShowIf(miKetNoiCSDL, sc);
+                ShowIf(miHT_NhatKy, lg);
                 miChangePassword.Enabled = true;
                 miLogin.Enabled = false;
                 miLogout.Enabled = true;
@@ -331,6 +334,7 @@ namespace STM_AnNinh.Forms.Main
                 icbHT_MayXuLy.Enabled = false;
                 icbHT_BoIO.Enabled = false;
                 icbHT_KetNoiCSDL.Enabled = false;
+                icbHT_NhatKy.Enabled = false;
 
                 // Du lieu
                 icbDuLieu.Enabled = false;
@@ -344,6 +348,7 @@ namespace STM_AnNinh.Forms.Main
                 ApplyReportPermissions(null);
 
                 miOperator.Enabled = false;
+                miHT_NhatKy.Enabled = false;
                 miChangePassword.Enabled = false;
                 miLogin.Enabled = true;
                 miLogout.Enabled = false;

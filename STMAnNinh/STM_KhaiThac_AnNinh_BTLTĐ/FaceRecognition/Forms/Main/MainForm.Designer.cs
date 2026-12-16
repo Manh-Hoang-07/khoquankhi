@@ -503,12 +503,12 @@
             resources.ApplyResources(this.icbBCLog, "icbBCLog");
             this.icbBCLog.FlatAppearance.BorderSize = 0;
             this.icbBCLog.ForeColor = System.Drawing.Color.White;
-            this.icbBCLog.IconChar = FontAwesome.Sharp.IconChar.Viber;
+            this.icbBCLog.IconChar = FontAwesome.Sharp.IconChar.ClockRotateLeft;
             this.icbBCLog.IconColor = System.Drawing.Color.White;
             this.icbBCLog.IconFont = FontAwesome.Sharp.IconFont.Auto;
             this.icbBCLog.IconSize = 20;
             this.icbBCLog.Name = "icbBCLog";
-            this.icbBCLog.Tag = "Logs";
+            this.icbBCLog.Tag = "Nhật ký hoạt động";
             this.icbBCLog.UseVisualStyleBackColor = false;
             this.icbBCLog.Click += new System.EventHandler(this.icbBCLog_Click);
             // 

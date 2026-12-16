@@ -14,7 +14,7 @@ using STM_KhaiThac_AnNinh.Core.Logging;
 
 namespace STM_KhaiThac_AnNinh.Forms.Reports.Operations
 {
-    /// <summary>Báo cáo log hệ thống: chọn thời gian (chọn nhanh / theo kỳ / tùy chọn), lọc theo nhóm thao tác, kết quả và nội dung.</summary>
+    /// <summary>Nhật ký hoạt động: chọn thời gian (chọn nhanh / theo kỳ / tùy chọn), lọc theo nhóm thao tác, kết quả và nội dung.</summary>
     public partial class frmBCLogHeThong : Form
     {
         static bool En { get { return ReportText.En; } }
@@ -68,7 +68,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Operations
 
             if (En)
             {
-                Text = "System log report";
+                Text = "Activity log";
                 STM_KhaiThac_AnNinh.Controls.Common.AppTheme.SetPlaceholder(txtSearch, "Search by action content...");
                 btnFind.Text = "Search";
                 btnXuatExcell.Text = "Export file ▾";
@@ -204,8 +204,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Operations
                 var rows = exportRows.ToList();   // giữ nguyên nếu người dùng tìm lại trong lúc đang xuất
                 var conditions = new List<string> { T("Thời gian: ", "Time: ") + new DateRange(searchFrom, searchTo) };
                 conditions.AddRange(exportConditions);
-                await ReportExport.SaveEventList(this, format, T("NhatKyHeThong", "SystemLog"), rows.Count,
-                    limit => ReportTemplate.Build(T("BÁO CÁO LOG HỆ THỐNG", "SYSTEM LOG REPORT"), T("Nhật ký", "Log"), conditions,
+                await ReportExport.SaveEventList(this, format, T("NhatKyHoatDong", "ActivityLog"), rows.Count,
+                    limit => ReportTemplate.Build(T("NHẬT KÝ HOẠT ĐỘNG", "ACTIVITY LOG"), T("Nhật ký", "Log"), conditions,
                         new[] { ReportField.Time, ReportField.UserName, ReportField.AccountName, ReportField.Category, ReportField.Result, ReportField.Action },
                         rows.Take(limit ?? int.MaxValue)));
             }

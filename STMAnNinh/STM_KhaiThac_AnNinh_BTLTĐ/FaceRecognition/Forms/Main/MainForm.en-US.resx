@@ -146,7 +146,7 @@
     <value>   DATA</value>
   </data>
   <data name="icbBCLog.Text" xml:space="preserve">
-    <value>    Log report</value>
+    <value>    Activity log</value>
   </data>
   <data name="icbHT_ConnectionSettings.Text" xml:space="preserve">
     <value>    Database settings</value>
