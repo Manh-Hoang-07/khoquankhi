@@ -337,7 +337,7 @@
     <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="btnClose.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
-    <value>Flat</value>
+    <value>Standard</value>
   </data>
   <data name="tabPageCompany.Size" type="System.Drawing.Size, System.Drawing">
     <value>1070, 446</value>
@@ -539,27 +539,6 @@
   </data>
   <data name="&gt;&gt;txtCompanyAddress.Parent" xml:space="preserve">
     <value>groupBoxCompany</value>
-  </data>
-  <data name="btnClose.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6
-        JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAACXBIWXMAAA68AAAOvAGVvHJJAAADUUlE
-        QVQ4T43Tf0jUdxzH8ff8sT8SywmbdLDJxig2XYNlmb9vklyp3QguJMR+UBDl7EsMqSiH7Q8jJIkrw3YV
-        ERQNs4Ss3A5EPVkq0/zRHdY57/x1eurN08t5orvnuO+Xjf25D7z/+PzxerzffD68RURkvUj8Ab1eKSsq
-        qizbv79SKS6uVEpKKk8dPFh56vBhtb47cuTfMqWllYhIVDir5psuXHAOPnyIvb6eoUePeNPYyO9PnuB6
-        9ozR5mbGrFYmWlqYbG3F097OTG8vtYryk4i8Izvi4g50ms38du0aL69fZ+DGDewWC0O3bzPe1YW7uRnX
-        /fuMPnjAWH094w0NTDQ2MnzvXihOJFG+Ejlpq6igu6qK3kuX6K+uxl5Tw9CVK4RPwOnEXVfHuMXCxK1b
-        eO7cYeruXV6dPs37Il9KiohiPXqUrrNn6Tl3jv7Ll3FbrQxdvKgCbx0OPM+f4+3uZuLqVbxmM7O1tQwW
-        FhIXBlJFlGaTic4TJ+g9f55lv5/Q2hqu6moVWBoYYNFm06YZGWG2qgpfaSmvoqP/AxgMvCguZrqjg1Ao
-        xJjZzJtjxzSgpwePorDU0qLe/TdvMqP7gNcJ8RqQFgYyMvjVaGQ1GCQwOIjDZMJZVMRbm40/6urwHjqE
-        7/hxQsEgy+1tzG7+iOHkTzQgW0T5ecsWuvLz1Q5zTU048vJw7trFaEEBHqORGYOBmU2fsjrsZNX5Gt/2
-        z3Glf6EBuWEgMZGOpCRWFxcJ2O04UlIYTk3FnZzMREICU+9GM73pY/5aWWHF1sr811sZy9umAYYwEBtL
-        W3w8UxaLOsVoeTlDkZG4RJgUYeq99QQeN2i/8n0587vT8BRmaN9YIKL8IkKbCN0bNrDU16c+5PzTp0yX
-        lTF35gzLgwNqONj0WO3u35OJd2+OBuyNijppFaFdhE4R+mNjmaupYc3nU0Phs+Z2EfihAt/2JOZzU/B/
-        k82cKVcDtkZG5r/QbQzZROgS4aUIDhGGIyKY1Onw6jYykxCvvrxv22caYMzCXqhfiBFJCC/TutIPdT/2
-        Z6X/OZKTyag+k0l9Ft6cTHzZGfizM1jYqWdx904CRgML+/bQV5A3tyMm5lsRifhnI9dJeByR9P9RaSKy
-        WUSiw8G/Af91SVTLz0EkAAAAAElFTkSuQmCC
-</value>
   </data>
   <data name="numAPIFacePort.TabIndex" type="System.Int32, mscorlib">
     <value>2</value>
@@ -1814,7 +1793,7 @@
     <value>4</value>
   </data>
   <data name="btnSave.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
-    <value>Flat</value>
+    <value>Standard</value>
   </data>
   <data name="&gt;&gt;btnIO.Type" xml:space="preserve">
     <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
@@ -2403,9 +2382,6 @@
   </data>
   <data name="btnOpenLogoFile.ToolTip" xml:space="preserve">
     <value />
-  </data>
-  <data name="btnSave.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
-    <value>ImageBeforeText</value>
   </data>
   <data name="btnDiemMacDinh.TabIndex" type="System.Int32, mscorlib">
     <value>306</value>
@@ -5277,7 +5253,7 @@
     <value>Gửi cảnh báo qua loa</value>
   </data>
   <data name="btnSave.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Segoe UI, 12pt, style=Bold</value>
+    <value>Segoe UI, 9pt</value>
   </data>
   <data name="chkDatNguongRiengChoMatRoNet.TabIndex" type="System.Int32, mscorlib">
     <value>306</value>
@@ -5392,9 +5368,6 @@
   </data>
   <data name="&gt;&gt;label1.ZOrder" xml:space="preserve">
     <value>3</value>
-  </data>
-  <data name="btnClose.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
-    <value>ImageBeforeText</value>
   </data>
   <data name="trackBar1.TabIndex" type="System.Int32, mscorlib">
     <value>3</value>
@@ -6189,7 +6162,7 @@
     <value>18</value>
   </data>
   <data name="btnClose.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Segoe UI, 12pt, style=Bold</value>
+    <value>Segoe UI, 9pt</value>
   </data>
   <data name="&gt;&gt;label4.Parent" xml:space="preserve">
     <value>grpAlertDisplay</value>
@@ -6211,21 +6184,6 @@
   </data>
   <data name="&gt;&gt;panelSvcHeader.ZOrder" xml:space="preserve">
     <value>0</value>
-  </data>
-  <data name="btnSave.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6
-        JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAACXBIWXMAAA68AAAOvAGVvHJJAAAB9UlE
-        QVQ4T9WQT0iTARjGn8TaKJ1tS8uJimQj9RBq2qUQOlmXKZTQP8whUogsqSZjdDDB4QyrW0F/iCzo29q0
-        7cu1kVjSQh2IO7lDbbmG2QwPGWQ0n9gwbF/RuX7H931+8Lwv8H+hRrZh0OC1uCx++Q55sXT9d7KhNgmm
-        yeBCkLPxWTqC9gVFhaImPaRETvpgjTxsNw1dDI7PvaA/6mcgFuDlcSMVJzYMpGqV6PJb9YOHxqzBs99R
-        Am2arEHhJU9nyBdx0Bd2czTs5TlvM0steIcC7IKqIdNwJ9xCW8zI4Q9m1l4ovfLTlRXKdnaPtkeezt2i
-        GLlH99uH1Iv11PYjhHwUpUIb63C6PbCVwseTdH3qYO+MLg5ArirfVD4w3RIT5610vb/Kx+FrPOauYZkF
-        M8mT1isqoDo4hJUbSzLal/fR8+UU63uU1+++aYp7lowU42YK0S4eH9FyjxWvkQPlurxGQSect5czKCTk
-        tCW20PYtj46vFbR/3s9Hi40881LDyj48Ry6ypG6KrFroukMaenmAPtZxhJV0rm6jsJLL81NqVvfiSfIs
-        qfcrmQ1O5fwEOzhJA1+xmWOJIzRPF3FvDx4kXyUVfqO4Ff33o00cjuvpWmyjeaqM1SbcBJAhzf6RzbtR
-        ddiJ1UYRPPoMiaou9Ekz/yY/AO8X4oi3p+ZPAAAAAElFTkSuQmCC
-</value>
   </data>
   <data name="line_grpAlertDisplay.TabIndex" type="System.Int32, mscorlib">
     <value>1</value>
