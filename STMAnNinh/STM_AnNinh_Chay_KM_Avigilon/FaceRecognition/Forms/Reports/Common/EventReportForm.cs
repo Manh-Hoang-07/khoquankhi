@@ -426,17 +426,17 @@ namespace STM_AnNinh.Forms.Reports.Common
             }
         }
 
-        /// <summary>Mở tọa độ "vĩ độ, kinh độ": bản đồ của máy chủ trong mạng LAN; chưa cấu hình thì mở Google Maps trên trình duyệt.</summary>
+        /// <summary>Mở tọa độ "vĩ độ, kinh độ" bằng loại bản đồ chọn trong Tùy chọn. Chọn offline thì không bao giờ tự mở Google.</summary>
         void OpenMap(string gps)
         {
             try
             {
                 PointLatLng point;
                 var parts = gps.Split(',');
-                if (MapView.IsConfigured && parts.Length == 2 && MapView.TryParsePoint(parts[0], parts[1], out point))
+                if (parts.Length == 2 && MapView.TryParsePoint(parts[0], parts[1], out point))
                     using (var f = new LocationMapForm(point)) f.ShowDialog(this);
                 else
-                    System.Diagnostics.Process.Start("https://www.google.com/maps?q=" + Uri.EscapeDataString(gps.Replace(" ", "")));
+                    MessageBox.Show(this, ReportText.T("Tọa độ không hợp lệ: ", "Invalid coordinates: ") + gps);
             }
             catch (Exception ex) { ShowError(ex); }
         }

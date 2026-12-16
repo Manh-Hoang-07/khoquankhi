@@ -27,7 +27,7 @@ namespace STM_AnNinh.Forms.Tracing
             this.colTime = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colLocation = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.lblSummary = new System.Windows.Forms.Label();
-            this.mapView = new STM_AnNinh.Controls.Maps.WebMapView();
+            this.mapView = new STM_AnNinh.Controls.Maps.MapHost();
             this.panelList.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.grid)).BeginInit();
             this.SuspendLayout();
@@ -137,6 +137,6 @@ namespace STM_AnNinh.Forms.Tracing
         private System.Windows.Forms.DataGridViewTextBoxColumn colTime;
         private System.Windows.Forms.DataGridViewTextBoxColumn colLocation;
         private System.Windows.Forms.Label lblSummary;
-        private STM_AnNinh.Controls.Maps.WebMapView mapView;
+        private STM_AnNinh.Controls.Maps.MapHost mapView;
     }
 }

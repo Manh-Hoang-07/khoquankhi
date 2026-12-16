@@ -61,7 +61,7 @@ namespace STM_AnNinh.Forms.Tracing
         /// </summary>
         public static async Task OpenTrace(Form owner, Control button, DateTime eventTime, string subject, Func<DateTime, DateTime, TraceResult> find)
         {
-            if (!MapView.IsConfigured)
+            if (MapView.UseOffline && !MapView.IsConfigured)
             {
                 Message(owner, ReportText.T("Chưa cấu hình máy chủ bản đồ trong Tùy chọn nên không vẽ được hành trình.",
                                             "No map server is configured in Options, so the journey cannot be drawn."));

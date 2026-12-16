@@ -718,6 +718,10 @@
     <Compile Include="Core\Maps\MapServer.cs" />
     <Compile Include="Core\Maps\MapView.cs" />
     <Compile Include="Core\Maps\MapWebPage.cs" />
+    <Content Include="..\References\Release_X64\x64\SQLite.Interop.dll" Condition="'$(Platform)' == 'x64'">
+      <Link>x64\SQLite.Interop.dll</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <Compile Include="Core\Maps\MapWarmup.cs" />
     <Compile Include="Core\Maps\GoogleMapSetup.cs" />
     <Compile Include="Core\Maps\TrackPoint.cs" />
