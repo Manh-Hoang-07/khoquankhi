@@ -577,6 +577,12 @@
             // 
             // tabMqtt
             // 
+            this.tabMqtt.BackColor = System.Drawing.Color.White;
+            this.tabMqtt.Location = new System.Drawing.Point(4, 24);
+            this.tabMqtt.Name = "tabMqtt";
+            this.tabMqtt.Padding = new System.Windows.Forms.Padding(3);
+            this.tabMqtt.Size = new System.Drawing.Size(532, 332);
+            this.tabMqtt.Text = "MQTT";
             this.tabMqtt.Controls.Add(this.lblMqttHost);
             this.tabMqtt.Controls.Add(this.txtMqttHost);
             this.tabMqtt.Controls.Add(this.numMqttPort);

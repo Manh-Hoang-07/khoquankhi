@@ -1041,6 +1041,14 @@ namespace STM_AnNinh.Forms.Setup.General
             //
             // tabMqtt
             //
+            this.tabMqtt.BackColor = System.Drawing.Color.White;
+            this.tabMqtt.Controls.Add(this.grpMqtt);
+            this.tabMqtt.Location = new System.Drawing.Point(4, 26);
+            this.tabMqtt.Name = "tabMqtt";
+            this.tabMqtt.Padding = new System.Windows.Forms.Padding(8);
+            this.tabMqtt.Size = new System.Drawing.Size(632, 518);
+            this.tabMqtt.TabIndex = 3;
+            this.tabMqtt.Text = "MQTT";
             //
             // grpMqtt
             //
