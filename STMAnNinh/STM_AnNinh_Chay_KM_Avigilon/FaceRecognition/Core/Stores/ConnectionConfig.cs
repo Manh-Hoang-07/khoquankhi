@@ -12,7 +12,7 @@ using STM_AnNinh.Core.Logging;
 namespace STM_AnNinh.Core.Stores
 {
     /// <summary>
-    /// Cấu hình kết nối CSDL và các thông số cục bộ của máy (thay configFile\database.config + machine.config).
+    /// Cấu hình kết nối CSDL và các thông số cục bộ của máy.
     /// Kết nối lưu ở %ProgramData%\STM\STM_AnNinh_KM\connection.json (cùng cấu trúc connections.json của app khai thác);
     /// thiết lập riêng của máy (máy xử lý, thư mục ảnh, nhận dạng, VLC...) ở mục "machine" của configFile\appsettings.json.
     /// Mật khẩu mã hóa DPAPI theo máy (copy file sang máy khác không giải được). Đọc/ghi qua <see cref="ConnectionConfigStore"/>.
@@ -589,54 +589,6 @@ namespace STM_AnNinh.Core.Stores
             WriteAtomic(AppSettingsPath, root.ToString(Formatting.Indented));
         }
         #endregion
-
-        /// <summary>
-        /// Chuyển cấu hình cũ (configFile\database.config + configFile\machine.config) sang <see cref="ConnectionConfig"/>.
-        /// null nếu không có file cũ hoặc đọc lỗi. Không xóa file cũ.
-        /// </summary>
-        public static ConnectionConfig ImportLegacy(string configDir)
-        {
-            string dbFile = Path.Combine(configDir, "database.config");
-            if (!File.Exists(dbFile)) return null;
-
-            string error;
-            if (!Configuration.TryLoadDatabaseConfigFile(dbFile, out error))
-            {
-                AppLog.Add(LogType.Error, LogModule.Db, "Không đọc được", data: new { dbFile = dbFile, error = error });
-                return null;
-            }
-
-            var cfg = new ConnectionConfig
-            {
-                Database = Configuration.databaseName,
-                Username = Configuration.databaseUserName,
-                MachineId = CameraRepository.LoadMachineId(configDir),
-                IPMayChu = Configuration.IPMayChu,
-                ImageFolder = Configuration.imageFolder,
-                NhanDangKM = Configuration.nhanDangKM,
-                TimeDemNguoc = Configuration.timeDemNguoc,
-                UriES = Configuration.uriES,
-                UserES = Configuration.userES,
-                KeyES = Configuration.keyES,
-            };
-            cfg.Password = Configuration.databasePassword;
-            cfg.PassES = Configuration.passES;
-
-            // "host" hoặc "host:port"
-            string host = (Configuration.databaseServerName ?? "localhost").Trim();
-            int i = host.LastIndexOf(':');
-            int p;
-            if (i > 0 && host.IndexOf(':') == i && int.TryParse(host.Substring(i + 1), out p))
-            {
-                cfg.Host = host.Substring(0, i);
-                cfg.Port = p;
-            }
-            else
-            {
-                cfg.Host = host;
-            }
-            return cfg;
-        }
 
         /// <summary>Đưa cấu hình vào các biến tĩnh cũ của <see cref="Configuration"/> (phần còn lại của app vẫn đọc các biến này).</summary>
         public static void ApplyToLegacyStatics(ConnectionConfig cfg)

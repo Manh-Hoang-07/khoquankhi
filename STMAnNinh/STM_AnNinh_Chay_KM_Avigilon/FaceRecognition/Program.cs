@@ -131,7 +131,7 @@ namespace STM_AnNinh
                                 // bật/tắt chức năng AI theo features.json (phải nạp trước khi MainForm đọc các cờ isCo*)
                                 FeatureConfigStore.LoadAndApply();
 
-                                // Đọc connection.json (lần đầu chuyển từ configFile\database.config), kiểm tra kết nối,
+                                // Đọc connection.json, kiểm tra kết nối,
                                 // tự tạo / nâng cấp CSDL theo version, đăng ký máy xử lý. Thiếu/lỗi thì mở form cấu hình CSDL.
                                 AppLog.Add(LogType.Info, LogModule.Db, "Kiểm tra, nâng cấp CSDL (DatabaseBootstrap)");
                                 if (DatabaseBootstrap.Run())

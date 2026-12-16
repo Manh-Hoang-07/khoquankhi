@@ -26,7 +26,7 @@ namespace STM_AnNinh.Core.Startup
 
     /// <summary>
     /// Khởi động CSDL (giống Shared\STM.UI\Settings\DatabaseBootstrap của STM_AnNinh bản Postgres):
-    /// đọc connection.json (lần đầu chuyển từ database.config cũ) → bật dịch vụ PostgreSQL cục bộ → kiểm tra kết nối →
+    /// đọc connection.json → bật dịch vụ PostgreSQL cục bộ → kiểm tra kết nối →
     /// tạo/nâng cấp cấu trúc theo version (Migrator) → tạo partition → đăng ký máy xử lý → nhịp tim.
     /// Thiếu cấu hình hoặc lỗi thì mở <see cref="frmKetNoiCSDL"/> để người dùng sửa ngay trên phần mềm.
     /// </summary>
@@ -51,26 +51,11 @@ namespace STM_AnNinh.Core.Startup
             get { return Scripts.Count == 0 ? 0 : Scripts.Max(s => s.Version); }
         }
 
-        static string LegacyConfigDir
-        {
-            get { return Path.Combine(Application.StartupPath, "configFile"); }
-        }
-
         #region khởi động
         /// <summary>Gọi trong Program.Main trước khi tạo MainForm. false = người dùng hủy / không chạy được, phải thoát.</summary>
         public static bool Run()
         {
             ConnectionConfig cfg = ConnectionConfigStore.Load();
-            if (cfg == null)
-            {
-                cfg = ConnectionConfigStore.ImportLegacy(LegacyConfigDir);
-                if (cfg != null)
-                {
-                    ConnectionConfigStore.Save(cfg);
-                    AppLog.Add(LogType.Info, LogModule.Db, "Đã chuyển cấu hình CSDL từ configFile\\database.config sang", data: new { filePath = ConnectionConfigStore.FilePath });
-                }
-            }
-
             string error = null;
             while (true)
             {

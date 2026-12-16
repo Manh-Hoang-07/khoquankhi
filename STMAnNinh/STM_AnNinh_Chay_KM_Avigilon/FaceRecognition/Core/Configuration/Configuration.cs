@@ -51,7 +51,6 @@ namespace STM_AnNinh.Core
 
         #region config file
         public string duongDanhThuMucChayApp = Application.StartupPath;
-        public static string databaseConfigFile = Application.StartupPath + @"\configFile\database.config";    
 
         private string configDirectory = Application.StartupPath + @"\configFile";
         private string appSettingsFile = Application.StartupPath + @"\configFile\" + AppSettingsFile.FileName;
