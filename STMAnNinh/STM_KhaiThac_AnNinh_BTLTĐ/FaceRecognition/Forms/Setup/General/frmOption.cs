@@ -45,9 +45,10 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
                 toolTip1.SetToolTip(btnFaceKey, "Get key from the service");
                 chkZalo.Text = "Send alerts via Zalo";
                 hdr_grpMap.Text = "Map";
-                lblMapServerUrl.Text = "Map server URL";
+                radMapOffline.Text = "Offline map";
+                lblGoogleApiKey.Text = "API key (needs internet)";
                 btnTestMapServer.Text = "Test";
-                lblMapTestResult.Text = "Example: http://192.168.1.115:15020. Leave empty to hide maps.";
+                lblMapTestResult.Text = "Map server on the LAN, e.g. http://192.168.1.115:15020";
             }
         }
         #endregion
@@ -145,7 +146,10 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
                 txtAPIFaceKey.Text = AppState.configs.apiFaceKey;
                 txtDuongDanVLC.Text = AppState.configs.vlcLink;
                 txtMapServerUrl.Text = AppState.configs.mapServerUrl;
-                txtMapServerUrl.Text = AppState.configs.mapServerUrl;
+                txtGoogleApiKey.Text = AppState.configs.googleMapsApiKey;
+                radMapOffline.Checked = MapView.UseOffline;
+                radMapGoogle.Checked = !MapView.UseOffline;
+                radMap_CheckedChanged(null, null);
                 chkMayNoiBoCATP.Checked = AppState.configs.isMayNoiBoCATP;
                 trackBar1_Scroll(null, null);
                 trackBar2_Scroll(null, null);
@@ -161,6 +165,12 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
             }
         }
         #endregion
+
+        private void radMap_CheckedChanged(object sender, EventArgs e)
+        {
+            txtMapServerUrl.Enabled = btnTestMapServer.Enabled = radMapOffline.Checked;
+            txtGoogleApiKey.Enabled = radMapGoogle.Checked;
+        }
 
         private async void btnTestMapServer_Click(object sender, EventArgs e)
         {
@@ -210,7 +220,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
 
             AppState.configs.vlcLink = txtDuongDanVLC.Text;
             AppState.configs.mapServerUrl = txtMapServerUrl.Text.Trim();
-            AppState.configs.mapServerUrl = txtMapServerUrl.Text.Trim();
+            AppState.configs.googleMapsApiKey = txtGoogleApiKey.Text.Trim();
+            AppState.configs.mapProvider = radMapOffline.Checked ? "offline" : "google";
             AppState.configs.isMayNoiBoCATP = chkMayNoiBoCATP.Checked;
             #endregion
 

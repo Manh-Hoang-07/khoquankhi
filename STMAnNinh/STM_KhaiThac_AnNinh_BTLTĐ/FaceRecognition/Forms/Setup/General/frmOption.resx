@@ -6270,7 +6270,7 @@
     <value>14, 304</value>
   </data>
   <data name="grpMap.Size" type="System.Drawing.Size, System.Drawing">
-    <value>1026, 96</value>
+    <value>1026, 116</value>
   </data>
   <data name="hdr_grpMap.Location" type="System.Drawing.Point, System.Drawing">
     <value>3, 0</value>
@@ -6284,20 +6284,14 @@
   <data name="line_grpMap.Size" type="System.Drawing.Size, System.Drawing">
     <value>1014, 1</value>
   </data>
-  <data name="lblMapServerUrl.Location" type="System.Drawing.Point, System.Drawing">
-    <value>14, 34</value>
-  </data>
-  <data name="lblMapServerUrl.Text" xml:space="preserve">
-    <value>Link máy chủ bản đồ</value>
-  </data>
   <data name="txtMapServerUrl.Location" type="System.Drawing.Point, System.Drawing">
-    <value>160, 31</value>
+    <value>160, 27</value>
   </data>
   <data name="txtMapServerUrl.Size" type="System.Drawing.Size, System.Drawing">
     <value>560, 23</value>
   </data>
   <data name="btnTestMapServer.Location" type="System.Drawing.Point, System.Drawing">
-    <value>732, 29</value>
+    <value>732, 25</value>
   </data>
   <data name="btnTestMapServer.Size" type="System.Drawing.Size, System.Drawing">
     <value>100, 27</value>
@@ -6306,9 +6300,99 @@
     <value>Kiểm tra</value>
   </data>
   <data name="lblMapTestResult.Location" type="System.Drawing.Point, System.Drawing">
-    <value>160, 64</value>
+    <value>160, 54</value>
   </data>
   <data name="lblMapTestResult.Text" xml:space="preserve">
-    <value>Ví dụ: http://192.168.1.115:15020. Để trống thì không hiện bản đồ.</value>
+    <value>Máy chủ bản đồ trong mạng LAN, ví dụ http://192.168.1.115:15020</value>
+  </data>
+  <data name="radMapOffline.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="radMapOffline.Location" type="System.Drawing.Point, System.Drawing">
+    <value>14, 28</value>
+  </data>
+  <data name="radMapOffline.Size" type="System.Drawing.Size, System.Drawing">
+    <value>110, 19</value>
+  </data>
+  <data name="radMapOffline.Text" xml:space="preserve">
+    <value>Bản đồ offline</value>
+  </data>
+  <data name="&gt;&gt;radMapOffline.Name" xml:space="preserve">
+    <value>radMapOffline</value>
+  </data>
+  <data name="&gt;&gt;radMapOffline.Type" xml:space="preserve">
+    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;radMapOffline.Parent" xml:space="preserve">
+    <value>grpMap</value>
+  </data>
+  <data name="&gt;&gt;radMapOffline.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="radMapGoogle.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="radMapGoogle.Location" type="System.Drawing.Point, System.Drawing">
+    <value>14, 84</value>
+  </data>
+  <data name="radMapGoogle.Size" type="System.Drawing.Size, System.Drawing">
+    <value>100, 19</value>
+  </data>
+  <data name="radMapGoogle.Text" xml:space="preserve">
+    <value>Google Maps</value>
+  </data>
+  <data name="&gt;&gt;radMapGoogle.Name" xml:space="preserve">
+    <value>radMapGoogle</value>
+  </data>
+  <data name="&gt;&gt;radMapGoogle.Type" xml:space="preserve">
+    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;radMapGoogle.Parent" xml:space="preserve">
+    <value>grpMap</value>
+  </data>
+  <data name="&gt;&gt;radMapGoogle.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="lblGoogleApiKey.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="lblGoogleApiKey.Location" type="System.Drawing.Point, System.Drawing">
+    <value>729, 86</value>
+  </data>
+  <data name="lblGoogleApiKey.Size" type="System.Drawing.Size, System.Drawing">
+    <value>130, 15</value>
+  </data>
+  <data name="lblGoogleApiKey.Text" xml:space="preserve">
+    <value>API key (cần internet)</value>
+  </data>
+  <data name="&gt;&gt;lblGoogleApiKey.Name" xml:space="preserve">
+    <value>lblGoogleApiKey</value>
+  </data>
+  <data name="&gt;&gt;lblGoogleApiKey.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lblGoogleApiKey.Parent" xml:space="preserve">
+    <value>grpMap</value>
+  </data>
+  <data name="&gt;&gt;lblGoogleApiKey.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="txtGoogleApiKey.Location" type="System.Drawing.Point, System.Drawing">
+    <value>160, 82</value>
+  </data>
+  <data name="txtGoogleApiKey.Size" type="System.Drawing.Size, System.Drawing">
+    <value>560, 23</value>
+  </data>
+  <data name="&gt;&gt;txtGoogleApiKey.Name" xml:space="preserve">
+    <value>txtGoogleApiKey</value>
+  </data>
+  <data name="&gt;&gt;txtGoogleApiKey.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;txtGoogleApiKey.Parent" xml:space="preserve">
+    <value>grpMap</value>
+  </data>
+  <data name="&gt;&gt;txtGoogleApiKey.ZOrder" xml:space="preserve">
+    <value>0</value>
   </data>
 </root>

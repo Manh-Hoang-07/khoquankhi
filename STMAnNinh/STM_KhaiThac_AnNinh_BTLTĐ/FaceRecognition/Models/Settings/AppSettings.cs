@@ -40,7 +40,10 @@ namespace STM_KhaiThac_AnNinh.Models.Settings
 
         public FaceApiSettings FaceApi { get; set; } = new FaceApiSettings();
         public string VlcPath { get; set; } = "C:\\Program Files (x86)\\VideoLAN\\VLC\\vlc.exe";
-        /// <summary>Máy chủ bản đồ trong mạng LAN; trống thì không hiện bản đồ.</summary>
+        /// <summary>Loại bản đồ: offline hoặc google. Trống (file cũ): offline nếu đã có MapServerUrl, ngược lại google.</summary>
+        public string MapProvider { get; set; } = "";
+        public string GoogleMapsApiKey { get; set; } = "";
+        /// <summary>Máy chủ bản đồ trong mạng LAN, dùng khi MapProvider = offline.</summary>
         public string MapServerUrl { get; set; } = "";
         /// <summary>Máy nội bộ CATP (tải ảnh qua máy Thủ Đức).</summary>
         public bool IsCatpInternalMachine { get; set; }

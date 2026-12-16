@@ -14,7 +14,16 @@ namespace STM_KhaiThac_AnNinh.Core.Maps
         public static bool IsConfigured { get { return Template != ""; } }
 
         /// <summary>Các màn hình bản đồ dùng máy chủ bản đồ trong mạng LAN (ngược lại: Google Maps).</summary>
-        public static bool UseOffline { get { return IsConfigured; } }
+        public static bool UseOffline
+        {
+            get
+            {
+                string provider = AppState.configs == null ? "" : AppState.configs.mapProvider;
+                if (provider == "offline") return true;
+                if (provider == "google") return false;
+                return IsConfigured; // chưa chọn: theo việc đã nhập link hay chưa
+            }
+        }
 
         static string Template
         {
