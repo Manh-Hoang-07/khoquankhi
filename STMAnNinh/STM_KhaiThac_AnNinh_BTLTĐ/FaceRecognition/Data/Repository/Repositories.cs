@@ -40,12 +40,6 @@ namespace STM_KhaiThac_AnNinh.Data.Repository
                 "values (@ComputerIp, @At, @LoginName, @FullName, @Description, '', @Module, @RoleCode, @RoleName, @Category, @Action, @Permission, @Target, @Result, @Detail)", e) > 0;
         }
 
-        /// <summary>Xóa nhật ký cũ hơn số tháng giữ (NULL / &lt;= 0 = giữ mãi). Trả số dòng đã xóa.</summary>
-        public int DeleteOlderThanMonths(int? months)
-        {
-            if (months == null || months.Value <= 0) return 0;
-            return Db.Execute("delete from tbl_logs where logged_at < now() - make_interval(months => @m)", new { m = months.Value });
-        }
     }
 
     /// <summary>Một dòng nhật ký hoạt động chờ ghi vào tbl_logs.</summary>

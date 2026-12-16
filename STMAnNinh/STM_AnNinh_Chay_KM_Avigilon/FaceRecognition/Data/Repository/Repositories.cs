@@ -60,19 +60,6 @@ namespace STM_AnNinh.Data.Repository
             return Db.GetTable("select logged_at as \"NgayGio\", login_name as \"TenDangNhap\", full_name as \"TenDayDu\", description as \"MoTa\"" + extra + " from tbl_logs where logged_at >= @from and logged_at <= @to" + where + " order by logged_at " + (desc ? "desc" : "asc"), p);
         }
 
-        /// <summary>Xóa nhật ký quá hạn theo tbl_options.log_retention_months (mặc định 12; NULL / &lt;= 0 = giữ mãi). CSDL chưa có các cột mới thì bỏ qua.</summary>
-        public int PurgeExpired()
-        {
-            if (!HasStructuredColumns()) return 0;
-            return DeleteOlderThanMonths(Db.Scalar<int?>("select log_retention_months from tbl_options where id = 0"));
-        }
-
-        /// <summary>Xóa nhật ký cũ hơn số tháng giữ (NULL / &lt;= 0 = giữ mãi). Trả số dòng đã xóa.</summary>
-        public int DeleteOlderThanMonths(int? months)
-        {
-            if (months == null || months.Value <= 0) return 0;
-            return Db.Execute("delete from tbl_logs where logged_at < now() - make_interval(months => @m)", new { m = months.Value });
-        }
     }
 
     /// <summary>Một dòng nhật ký hoạt động chờ ghi vào tbl_logs.</summary>

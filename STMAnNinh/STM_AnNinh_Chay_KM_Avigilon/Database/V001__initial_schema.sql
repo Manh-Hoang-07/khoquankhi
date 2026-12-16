@@ -154,7 +154,6 @@ CREATE TABLE IF NOT EXISTS tbl_options (
     alert_handling_notes_json                text             DEFAULT '[]',
     post_rest_service                        integer          DEFAULT 5501,
     is_separate_face                         boolean          DEFAULT true,
-    log_retention_months                     integer          DEFAULT 12,    -- số tháng giữ nhật ký hoạt động; NULL / <= 0 = giữ mãi
     event_retention_months                   integer                          -- số tháng giữ sự kiện; NULL / <= 0 = giữ mãi
 );
 
