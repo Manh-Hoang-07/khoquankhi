@@ -672,6 +672,7 @@ namespace STM_AnNinh.Forms.Main
             Task.Run(() => ImageService.DeleteSnapshotTempFiles());
             DatLaiLayoutGiaoDien();
             Task.Run(() => DataMaintenance.Run());
+            STM_AnNinh.Core.Backup.BackupScheduler.Start();
 
             if (!TuDongXoaDuLieuWorker.IsBusy)
             {

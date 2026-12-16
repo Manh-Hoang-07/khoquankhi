@@ -776,6 +776,8 @@
       <Link>Database\V002__initial_data.sql</Link>
       <LogicalName>Migrations.V002__initial_data.sql</LogicalName>
     </EmbeddedResource>
+    <Compile Include="Core\Backup\BackupScheduler.cs" />
+    <Compile Include="Core\Backup\RestoreService.cs" />
     <Compile Include="Core\Backup\BackupService.cs" />
     <Compile Include="Core\Backup\BackupSettings.cs" />
     <Compile Include="Core\Backup\PgTools.cs" />
