@@ -166,6 +166,15 @@ namespace STM_KhaiThac_AnNinh.Data.Repository
             if (account == null || string.IsNullOrEmpty(account.Login))
                 throw new InvalidOperationException(Lang.T("Chưa có tài khoản của camera ") + ip + Lang.T(" trong bảng tbl_cameras. Khai báo camera này ở phần mềm nhận dạng."));
 
+            if (!string.IsNullOrEmpty(account.Password))
+            {
+                try { account.Password = STM.Shared.Security.DbSecrets.Reveal(db, account.Password); }
+                catch (STM.Shared.Security.SecretKeyException ex)
+                {
+                    throw new InvalidOperationException(Lang.T("Không lấy được mật khẩu của camera ") + ip + ". " + Lang.T(ex.Message), ex);
+                }
+            }
+
             int port = cam.Port.HasValue && cam.Port.Value > 0 ? cam.Port.Value : 554;
             return "rtsp://" + Uri.EscapeDataString(account.Login) + ":" + Uri.EscapeDataString(account.Password ?? "") +
                 "@" + ip + ":" + port + "/" + path.TrimStart('/');

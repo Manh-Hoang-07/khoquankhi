@@ -12,6 +12,8 @@ using System.Text.RegularExpressions;
 using System.Xml.Linq;
 using Pg;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
+using STM.Shared.Security;
 using SilverSea.AccessControl;
 using SilverSea.IODevice;
 using SilverSea.Video.Tools;
@@ -191,6 +193,7 @@ namespace STM_AnNinh.Data.Repository
             foreach (DataRow row in dt.Rows)
             {
                 Dictionary<string, string> values = ParseJson(row["settings_json"]);
+                RevealSecrets(db, values, row["id"]);
 
                 // các cột riêng được ưu tiên hơn json
                 values["enable"] = Convert.ToBoolean(row["enable"]).ToString();
@@ -279,6 +282,8 @@ namespace STM_AnNinh.Data.Repository
 
             try
             {
+                // không có key đúng thì không lưu gì: mật khẩu đọc lên đang rỗng, ghi lại là mất
+                DbSecrets.RequireKey(db);
                 db.InTransaction(tx =>
                 {
                     // giu chỉ gồm số nguyên nên ghép thẳng vào câu lệnh
@@ -290,6 +295,7 @@ namespace STM_AnNinh.Data.Repository
                         Camera cam = list[i];
                         var values = ReadValues(cam, CameraMap);
                         values.Remove("id"); // id chỉ lưu ở cột
+                        ProtectSecrets(db, values);
                         var p = new
                         {
                             id = cam.ID,
@@ -334,6 +340,12 @@ namespace STM_AnNinh.Data.Repository
                     }
                 });
             }
+            catch (SecretKeyException ex)
+            {
+                AppLog.Add(LogType.Error, LogModule.Db, "CameraRepository.SaveAll", ex);
+                STM_AnNinh.Core.Common.ErrorReporter.Show("Chưa lưu được camera. " + ex.Message);
+                return false;
+            }
             catch (Exception ex)
             {
                 AppLog.Add(LogType.Error, LogModule.Db, "CameraRepository.SaveAll", ex);
@@ -344,6 +356,45 @@ namespace STM_AnNinh.Data.Repository
             for (int i = 0; i < list.Count; i++)
                 list[i].ID = idMoi[i];
             return true;
+        }
+        #endregion
+
+        #region giá trị mật
+        // Trong settings_json: "password" và "linkGhiHinh" (rtsp://user:pass@...) nằm trong chuỗi JSON của khóa "gps".
+        const string PasswordKey = "password", AiSettingsKey = "gps", RecordingLinkKey = "linkGhiHinh";
+
+        static void ProtectSecrets(Db db, Dictionary<string, string> values)
+        {
+            string password = Get(values, PasswordKey);
+            if (!string.IsNullOrEmpty(password))
+                values[PasswordKey] = DbSecrets.Protect(db, password);
+            MapRecordingLink(values, link => DbSecrets.Protect(db, link));
+        }
+
+        static void RevealSecrets(Db db, Dictionary<string, string> values, object cameraId)
+        {
+            string password = Get(values, PasswordKey);
+            if (!string.IsNullOrEmpty(password))
+                values[PasswordKey] = DbSecrets.RevealOrEmpty(db, password, "mật khẩu camera " + cameraId);
+            MapRecordingLink(values, link => DbSecrets.RevealOrEmpty(db, link, "link ghi hình camera " + cameraId));
+        }
+
+        static void MapRecordingLink(Dictionary<string, string> values, Func<string, string> map)
+        {
+            string json = Get(values, AiSettingsKey);
+            if (string.IsNullOrWhiteSpace(json) || !json.TrimStart().StartsWith("{")) return;
+            JObject ai;
+            try { ai = JObject.Parse(json); }
+            catch (JsonReaderException)
+            {
+                // không đọc được thì không biết có link hay không
+                if (json.IndexOf(RecordingLinkKey, StringComparison.OrdinalIgnoreCase) >= 0) values[AiSettingsKey] = "";
+                return;
+            }
+            JProperty p = ai.Property(RecordingLinkKey, StringComparison.OrdinalIgnoreCase);
+            if (p == null || p.Value.Type != JTokenType.String || (string)p.Value == "") return;
+            p.Value = map((string)p.Value);
+            values[AiSettingsKey] = ai.ToString(Formatting.Indented);
         }
         #endregion
 
