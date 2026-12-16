@@ -2,6 +2,7 @@ using System;
 using System.Drawing;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using STM_CanhBao.Core.Common;
 using STM_CanhBao.Core.Logging;
 using STM_CanhBao.Core.Startup;
 using STM_CanhBao.Core.Stores;
@@ -33,6 +34,50 @@ namespace STM_CanhBao.Forms.Setup.General
             txtUsername.Text = d.Username;
             lblPasswordHint.Visible = current != null && !string.IsNullOrEmpty(current.Password);
             if (!string.IsNullOrEmpty(error)) ShowStatus(error, Color.Firebrick);
+
+            string loadError;
+            AppConnections saved = ConnectionStore.Load(out loadError);
+            savedMqtt = saved != null ? saved.Mqtt : null;
+            if (savedMqtt == null && AppState.configs != null && AppState.configs.isDaySuKienLenMQTT)
+                savedMqtt = ConnectionStore.LoadMqtt(AppState.configs.ipMQTTServer, AppState.configs.portMQTTServer);
+            MqttEndpoint m = savedMqtt ?? new MqttEndpoint();
+            txtMqttHost.Text = m.Host;
+            numMqttPort.Value = m.Port > 0 && m.Port <= numMqttPort.Maximum ? m.Port : 1883;
+            txtMqttUser.Text = m.Username;
+            txtMqttPassword.Text = ConnectionStore.Unprotect(m.Password);
+            chkMqttTls.Checked = m.UseTls;
+        }
+
+        MqttEndpoint savedMqtt;
+
+        MqttEndpoint ReadMqtt()
+        {
+            if (savedMqtt == null && txtMqttHost.Text.Trim() == "") return null;
+            return new MqttEndpoint
+            {
+                Host = txtMqttHost.Text.Trim(),
+                Port = (int)numMqttPort.Value,
+                Username = txtMqttUser.Text.Trim(),
+                Password = ConnectionStore.Protect(txtMqttPassword.Text),
+                UseTls = chkMqttTls.Checked,
+            };
+        }
+
+        async Task TestMqttAsync()
+        {
+            string host = txtMqttHost.Text.Trim();
+            if (host == "")
+            {
+                ShowStatus("Hãy nhập địa chỉ máy chủ MQTT.", Color.Firebrick);
+                return;
+            }
+            btnTest.Enabled = btnSave.Enabled = false;
+            ShowStatus("Đang kết nối...", SystemColors.ControlText);
+            string testError = await STM_CanhBao.Integration.Mqtt.MqttClient_Publisher.TestConnectionAsync(host, (int)numMqttPort.Value, txtMqttUser.Text.Trim(), txtMqttPassword.Text, chkMqttTls.Checked);
+            if (IsDisposed) return;
+            btnTest.Enabled = btnSave.Enabled = true;
+            if (testError == null) ShowStatus("Kết nối được.", Color.Green);
+            else ShowStatus("Không kết nối được: " + testError, Color.Firebrick);
         }
 
         /// <summary>
@@ -83,12 +128,13 @@ namespace STM_CanhBao.Forms.Setup.General
 
         private async void btnTest_Click(object sender, EventArgs e)
         {
-            if (CheckInput()) await TestAsync(ReadInput());
+            if (tabs.SelectedTab == tabMqtt) await TestMqttAsync();
+            else if (CheckInput()) await TestAsync(ReadInput());
         }
 
         private async void btnSave_Click(object sender, EventArgs e)
         {
-            if (!CheckInput()) return;
+            if (!CheckInput()) { tabs.SelectedTab = tabDatabase; return; }
             DatabaseEndpoint d = ReadInput();
             ConnectionTestResult result = await TestAsync(d);
             if (IsDisposed) return;
@@ -101,6 +147,7 @@ namespace STM_CanhBao.Forms.Setup.General
                 string loadError;
                 AppConnections connections = ConnectionStore.Load(out loadError) ?? new AppConnections();
                 connections.Database = d;
+                connections.Mqtt = ReadMqtt() ?? connections.Mqtt;
                 ConnectionStore.Save(connections);
             }
             catch (Exception ex)

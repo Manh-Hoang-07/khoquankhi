@@ -19,6 +19,19 @@ namespace STM_CanhBao.Core.Stores
 
         public int Version { get; set; } = CurrentVersion;
         public DatabaseEndpoint Database { get; set; }
+        /// <summary>Máy chủ sự kiện thời gian thực (MQTT); null = chưa cấu hình.</summary>
+        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+        public MqttEndpoint Mqtt { get; set; }
+    }
+
+    /// <summary>Máy chủ MQTT. Tài khoản để trống = kết nối không đăng nhập; mật khẩu mã hóa DPAPI.</summary>
+    public class MqttEndpoint
+    {
+        public string Host { get; set; } = "";
+        public int Port { get; set; } = 1883;
+        public string Username { get; set; } = "";
+        public string Password { get; set; } = "";
+        public bool UseTls { get; set; }
     }
 
     public class DatabaseEndpoint
@@ -74,6 +87,30 @@ namespace STM_CanhBao.Core.Stores
                 AppLog.Add(LogType.Error, LogModule.App, "Lỗi đọc file kết nối", ex, new { file = FilePath });
                 return null;
             }
+        }
+
+        /// <summary>
+        /// Máy chủ MQTT trong connections.json. File chưa có mục "mqtt" (bản cũ lưu IP, cổng trong appsettings.json và viết cứng tài khoản)
+        /// thì ghi IP, cổng cũ kèm tài khoản cũ vào file để cập nhật phần mềm không mất kết nối. null = chưa cấu hình.
+        /// </summary>
+        public static MqttEndpoint LoadMqtt(string legacyHost, int legacyPort)
+        {
+            string error;
+            AppConnections c = Load(out error);
+            if (c == null) return null;
+            if (c.Mqtt != null || string.IsNullOrWhiteSpace(legacyHost)) return c.Mqtt;
+
+            c.Mqtt = new MqttEndpoint { Host = legacyHost.Trim(), Port = legacyPort, Username = "username", Password = Protect("password") };
+            try
+            {
+                Save(c);
+                AppLog.Add(LogType.Info, LogModule.App, "Đã chuyển cấu hình MQTT sang connections.json", data: new { host = c.Mqtt.Host, port = c.Mqtt.Port });
+            }
+            catch (Exception ex)
+            {
+                AppLog.Add(LogType.Error, LogModule.App, "Không ghi được cấu hình MQTT", ex);
+            }
+            return c.Mqtt;
         }
 
         /// <summary>Ghi file tạm rồi thay thế để mất điện giữa chừng không hỏng file. Lỗi thì ném.</summary>

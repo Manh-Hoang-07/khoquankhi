@@ -83,10 +83,19 @@ namespace STM_CanhBao.Forms.Main
             if (AppState.configs.isDaySuKienLenMQTT)
             {
                 // mqtt pulisher
-                AppState.mqtt_Subscriber.ServerIP = AppState.configs.ipMQTTServer;
-                AppState.mqtt_Subscriber.serverPort = AppState.configs.portMQTTServer;
+                var mqtt = STM_CanhBao.Core.Stores.ConnectionStore.LoadMqtt(AppState.configs.ipMQTTServer, AppState.configs.portMQTTServer);
+                if (mqtt == null || string.IsNullOrWhiteSpace(mqtt.Host))
+                    AppLog.Add(LogType.Warning, LogModule.UI, "Đã bật sự kiện thời gian thực nhưng chưa nhập máy chủ MQTT trong Cấu hình kết nối");
+                else
+                {
+                    AppState.mqtt_Subscriber.ServerIP = mqtt.Host;
+                    AppState.mqtt_Subscriber.serverPort = mqtt.Port;
+                    AppState.mqtt_Subscriber.ServerUserName = mqtt.Username;
+                    AppState.mqtt_Subscriber.ServerPassword = STM_CanhBao.Core.Stores.ConnectionStore.Unprotect(mqtt.Password);
+                    AppState.mqtt_Subscriber.UseTls = mqtt.UseTls;
+                }
                 AppState.mqtt_Subscriber.NewAIEvent += Mqtt_Subscriber_NewAIEvent;            
-                AppState.mqtt_Subscriber.Start();
+                if (mqtt != null && !string.IsNullOrWhiteSpace(mqtt.Host)) AppState.mqtt_Subscriber.Start();
                 for (int i = 0; i < CabinetService.tuKyThuats.Count; i++)
                 {
                     AppState.mqtt_Subscriber.Subscribe("TuKyThuat" + CabinetService.tuKyThuats[i].MaTu);
