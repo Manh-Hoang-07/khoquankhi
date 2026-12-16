@@ -53,7 +53,7 @@ Một CSDL dùng chung cho mọi phần mềm. Định nghĩa bảng, cột, ind
 
 ## Phân quyền
 
-Tài khoản → vai trò → quyền. Mã quyền dạng `<đối tượng>.<hành động>` (ví dụ `employee.update`). Vai trò `owner` có mọi quyền; `admin` có mọi quyền trừ `role.manage`, `system.connection`, `system_data.manage` và `system.restore`. Quyền thêm ở phiên bản sau phải gán cho `owner` trong chính script thêm quyền.
+Tài khoản → vai trò → quyền. Mã quyền dạng `<đối tượng>.<hành động>` (ví dụ `employee.update`). Vai trò `owner` có mọi quyền; `admin` có mọi quyền trừ `role.manage`, `system.connection`, `system_data.manage`, `machine.manage`, `system.backup` và `system.restore`. `machine.manage`, `system.backup`, `system.restore` mặc định chỉ `owner` có. Quyền thêm ở phiên bản sau phải gán cho `owner` trong chính script thêm quyền.
 
 Mật khẩu lưu dạng băm PBKDF2-SHA256, mọi phần mềm và web dùng chung. Chưa có khóa tài khoản khi nhập sai nhiều lần, chưa bắt đổi mật khẩu mặc định.
 

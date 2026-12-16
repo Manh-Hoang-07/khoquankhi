@@ -93,23 +93,23 @@ ON CONFLICT (code) DO NOTHING;
 
 -- 5. Vai trò mặc định
 INSERT INTO tbl_roles (code, name, description, is_system, module) VALUES
- ('admin',       'Quản trị hệ thống', 'Mọi quyền trừ vai trò, cấu hình CSDL, phục hồi CSDL và dữ liệu hệ thống',                                                         true,  'common'),
+ ('admin',       'Quản trị hệ thống', 'Mọi quyền trừ vai trò, cấu hình CSDL, máy xử lý, sao lưu / phục hồi CSDL và dữ liệu hệ thống',                                                         true,  'common'),
  ('owner',       'Chủ sở hữu',        'Tất cả quyền, gồm vai trò, cấu hình CSDL và dữ liệu hệ thống',                                                     true,  'common'),
  ('khaithac',    'Quản lý khai thác', 'Quản lý dữ liệu người / xe, điểm giám sát; xử lý, xóa sự kiện; mọi báo cáo, xuất dữ liệu',        false, 'anninh'),
- ('caidat',      'Cài đặt',           'Cấu hình CSDL, máy xử lý, camera; tùy chọn, thông báo; khai báo người / xe, điểm giám sát',   false, 'anninh'),
+ ('caidat',      'Cài đặt',           'Cấu hình CSDL, camera; tùy chọn, thông báo; khai báo người / xe, điểm giám sát',   false, 'anninh'),
  ('sudung',      'Trực ban',          'Nhận và xử lý cảnh báo, xem báo cáo và video; không xuất, không xóa, không khai báo dữ liệu',  false, 'anninh'),
  ('chixem',      'Chỉ xem',           'Xem báo cáo, dữ liệu, video và nhận cảnh báo; không sửa, xóa, xuất dữ liệu',                  false, 'anninh'),
  ('nhancanhbao', 'Chỉ nhận cảnh báo', 'Chỉ màn hình cảnh báo trực tiếp (báo cáo cập nhật, trạng thái thiết bị)',                     false, 'anninh'),
  ('canhbao',     'Giám sát thiết bị', 'Báo cáo cảnh báo thiết bị, khai báo thiết bị, tùy chọn (phần mềm Cảnh báo)',                  false, 'canhbao')
 ON CONFLICT (code) DO NOTHING;
 
--- 6. Quyền của vai trò mặc định (owner: mọi quyền; admin: mọi quyền trừ vai trò, cấu hình CSDL, phục hồi CSDL và dữ liệu hệ thống).
+-- 6. Quyền của vai trò mặc định (owner: mọi quyền; admin: mọi quyền trừ vai trò, cấu hình CSDL, máy xử lý, sao lưu / phục hồi CSDL và dữ liệu hệ thống).
 --    Quyền thêm sau này phải gán cho owner trong chính script thêm quyền đó.
 INSERT INTO tbl_role_permissions (role_id, permission_id)
 SELECT r.id, p.id
 FROM tbl_roles r
 JOIN tbl_permissions p ON r.code = 'owner'
-   OR (r.code = 'admin' AND p.code NOT IN ('role.manage', 'system.connection', 'system_data.manage', 'system.restore'))
+   OR (r.code = 'admin' AND p.code NOT IN ('role.manage', 'system.connection', 'system_data.manage', 'machine.manage', 'system.backup', 'system.restore'))
    OR (r.code, p.code) IN (
         ('khaithac', 'alert.view'), ('khaithac', 'video.view'), ('khaithac', 'digital_map.view'),
         ('khaithac', 'employee.view'), ('khaithac', 'employee.create'), ('khaithac', 'employee.update'), ('khaithac', 'employee.delete'),
@@ -120,7 +120,7 @@ JOIN tbl_permissions p ON r.code = 'owner'
 
         ('caidat', 'alert.view'), ('caidat', 'video.view'),
         ('caidat', 'employee.view'), ('caidat', 'employee.create'), ('caidat', 'employee.update'), ('caidat', 'employee.delete'),
-        ('caidat', 'checkpoint.manage'), ('caidat', 'system.option'), ('caidat', 'notify.manage'), ('caidat', 'system.connection'), ('caidat', 'machine.manage'),
+        ('caidat', 'checkpoint.manage'), ('caidat', 'system.option'), ('caidat', 'notify.manage'), ('caidat', 'system.connection'),
         ('caidat', 'camera.manage'), ('caidat', 'system_log.view'),
 
         ('sudung', 'alert.view'), ('sudung', 'video.view'), ('sudung', 'digital_map.view'), ('sudung', 'employee.view'),
