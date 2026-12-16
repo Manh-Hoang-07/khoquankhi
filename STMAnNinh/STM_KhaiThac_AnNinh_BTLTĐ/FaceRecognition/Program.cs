@@ -127,6 +127,7 @@ namespace STM_KhaiThac_AnNinh
 
                                     if (dbOk)
                                     {
+                                        Configuration.DatabaseReady = true;
                                         // mở lại sau khi đổi ngôn ngữ thì không đếm ngược nữa
                                         if (Configuration.timeDemNguoc > 0 && !Environment.GetCommandLineArgs().Contains(LanguageRestartArgument))
                                         {

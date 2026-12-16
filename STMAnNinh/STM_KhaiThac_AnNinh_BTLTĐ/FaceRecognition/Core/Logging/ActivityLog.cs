@@ -169,7 +169,7 @@ namespace STM_KhaiThac_AnNinh.Core.Logging
         #region dựng dòng log
         static LogEntry Build(string category, string action, string description, string target, string permission, string result, object detail, string asLogin)
         {
-            Configuration configs = AppState.configs;
+            Configuration configs = Configuration.DatabaseReady ? AppState.configs : null;
             User user = AccessManager.currentUser;
             bool self = asLogin == null && user != null;
 
@@ -296,7 +296,8 @@ namespace STM_KhaiThac_AnNinh.Core.Logging
 
         static void WriteDb(LogEntry e)
         {
-            Configuration configs = AppState.configs;
+            // chưa kết nối được lúc khởi động thì giữ lại ghi bù: AppState.configs sẽ báo lỗi và thoát phần mềm
+            Configuration configs = Configuration.DatabaseReady ? AppState.configs : null;
             if (configs == null || configs.Repo == null) throw new InvalidOperationException("Chưa kết nối CSDL");
             configs.Repo.Logs.Write(e);
         }

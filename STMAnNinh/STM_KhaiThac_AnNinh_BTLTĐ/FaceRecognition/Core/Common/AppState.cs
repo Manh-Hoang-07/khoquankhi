@@ -7,6 +7,10 @@ namespace STM_KhaiThac_AnNinh.Core.Common
     /// </summary>
     public static class AppState
     {
+        // Giữ hàm tạo tĩnh rỗng: không có nó (beforefieldinit), .NET tạo configs ngay khi JIT một hàm có nhắc tới AppState,
+        // kể cả nhánh không chạy. Configuration() kết nối CSDL và thoát phần mềm nếu lỗi.
+        static AppState() { }
+
         public static Configuration configs = new Configuration();
 
         /// <summary>CSDL chính (kết nối do Configuration tạo lúc khởi động).</summary>

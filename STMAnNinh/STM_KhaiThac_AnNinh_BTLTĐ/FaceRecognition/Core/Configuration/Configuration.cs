@@ -138,6 +138,8 @@ namespace STM_KhaiThac_AnNinh.Core
         public static int databaseAuthentication = 0;
         public static string databaseUserName = "";
         public static string databasePassword = "";
+        /// <summary>Đã kết nối được CSDL lúc khởi động (Program.Main). Trước đó không được chạm vào AppState.configs.</summary>
+        public static bool DatabaseReady = false;
         public static bool databaseEnableMARS = false;
 
         public static int databaseType_Cam = 0; // 0: sql server, 1: ms access
