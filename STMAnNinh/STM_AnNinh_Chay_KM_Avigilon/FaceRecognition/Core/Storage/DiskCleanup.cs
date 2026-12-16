@@ -44,7 +44,6 @@ namespace STM_AnNinh.Core.Storage
     /// </summary>
     public static class StorageFolders
     {
-        public const string FolderName = "DuLieuAnh";
         const char Separator = '|';
 
         public static string Normalize(string folder)

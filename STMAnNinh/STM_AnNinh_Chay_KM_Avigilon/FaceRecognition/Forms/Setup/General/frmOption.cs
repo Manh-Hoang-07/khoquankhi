@@ -617,14 +617,6 @@ namespace STM_AnNinh.Forms.Setup.General
                 lvStorageFolders.Items.Add(item);
             }
 
-            // mỗi ổ một thư mục: chỉ liệt kê ổ cứng chưa có thư mục nào trong danh sách
-            cboStorageDrive.Items.Clear();
-            var used = new HashSet<string>(storageFolders.Select(DiskCleanup.DriveRootOf), StringComparer.OrdinalIgnoreCase);
-            foreach (DriveInfo drive in DriveInfo.GetDrives())
-                if (drive.DriveType == DriveType.Fixed && drive.IsReady && !used.Contains(drive.Name))
-                    cboStorageDrive.Items.Add(drive.Name + StorageFolders.FolderName);
-            if (cboStorageDrive.Items.Count > 0) cboStorageDrive.SelectedIndex = 0;
-            btnAddStorageFolder.Enabled = cboStorageDrive.Items.Count > 0;
             lvStorageFolders_SelectedIndexChanged(null, null);
         }
 
@@ -644,11 +636,41 @@ namespace STM_AnNinh.Forms.Setup.General
 
         private void btnAddStorageFolder_Click(object sender, EventArgs e)
         {
-            string folder = cboStorageDrive.SelectedItem as string;
-            if (folder == null) return;
+            bool en = StaticPool.language == "en-US";
+            string folder;
+            using (var dialog = new FolderBrowserDialog())
+            {
+                dialog.Description = en ? "Choose a folder to store images and videos" : "Chọn thư mục để lưu ảnh, video";
+                dialog.ShowNewFolderButton = true;
+                if (dialog.ShowDialog(this) != DialogResult.OK) return;
+                folder = StorageFolders.Normalize(dialog.SelectedPath);
+            }
+
+            string problem = StorageFolderProblem(folder, en);
+            if (problem != null) { MessageBox.Show(problem); return; }
             storageFolders.Add(folder);
             ShowStorageFolders();
         }
+
+        /// <summary>Lý do không thêm được thư mục này; null là thêm được.</summary>
+        string StorageFolderProblem(string folder, bool en)
+        {
+            string root = Path.GetPathRoot(folder) ?? "";
+            if (root.Length != 3 || root[1] != ':')
+                return en ? "Choose a folder on a drive of this computer." : "Hãy chọn thư mục nằm trên ổ đĩa của máy này.";
+            if (folder.Length <= root.Length)
+                return en ? "Choose a folder inside the drive, not the drive itself." : "Hãy chọn một thư mục trong ổ, không chọn cả ổ đĩa.";
+            foreach (string existing in storageFolders.Select(StorageFolders.Normalize))
+            {
+                if (StorageFolders.Same(existing, folder))
+                    return en ? "This folder is already in the list." : "Thư mục này đã có trong danh sách.";
+                string a = existing + "\\", b = folder + "\\";
+                if (a.StartsWith(b, StringComparison.OrdinalIgnoreCase) || b.StartsWith(a, StringComparison.OrdinalIgnoreCase))
+                    return (en ? "Storage folders cannot be inside one another:\n" : "Các thư mục lưu không được nằm lồng trong nhau:\n") + existing;
+            }
+            return null;
+        }
+
 
         private void btnRemoveStorageFolder_Click(object sender, EventArgs e)
         {

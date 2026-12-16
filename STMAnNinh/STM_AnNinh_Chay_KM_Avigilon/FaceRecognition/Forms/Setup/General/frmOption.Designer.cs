@@ -67,8 +67,6 @@
             this.colStorageFree = new System.Windows.Forms.ColumnHeader();
             this.colStorageCameras = new System.Windows.Forms.ColumnHeader();
             this.colStorageDefault = new System.Windows.Forms.ColumnHeader();
-            this.lblStorageDrive = new System.Windows.Forms.Label();
-            this.cboStorageDrive = new System.Windows.Forms.ComboBox();
             this.btnAddStorageFolder = new System.Windows.Forms.Button();
             this.btnRemoveStorageFolder = new System.Windows.Forms.Button();
             this.btnSetDefaultStorage = new System.Windows.Forms.Button();
@@ -1468,8 +1466,6 @@
             // grpStorageFolders
             // 
             this.grpStorageFolders.Controls.Add(this.lvStorageFolders);
-            this.grpStorageFolders.Controls.Add(this.lblStorageDrive);
-            this.grpStorageFolders.Controls.Add(this.cboStorageDrive);
             this.grpStorageFolders.Controls.Add(this.btnAddStorageFolder);
             this.grpStorageFolders.Controls.Add(this.btnRemoveStorageFolder);
             this.grpStorageFolders.Controls.Add(this.btnSetDefaultStorage);
@@ -1517,20 +1513,6 @@
             resources.ApplyResources(this.colStorageFree, "colStorageFree");
             resources.ApplyResources(this.colStorageCameras, "colStorageCameras");
             resources.ApplyResources(this.colStorageDefault, "colStorageDefault");
-            // 
-            // lblStorageDrive
-            // 
-            this.lblStorageDrive.Font = new System.Drawing.Font("Segoe UI", 9F);
-            resources.ApplyResources(this.lblStorageDrive, "lblStorageDrive");
-            this.lblStorageDrive.Name = "lblStorageDrive";
-            // 
-            // cboStorageDrive
-            // 
-            this.cboStorageDrive.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cboStorageDrive.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.cboStorageDrive.FormattingEnabled = true;
-            resources.ApplyResources(this.cboStorageDrive, "cboStorageDrive");
-            this.cboStorageDrive.Name = "cboStorageDrive";
             // 
             // btnAddStorageFolder
             // 
@@ -3660,8 +3642,6 @@
         private System.Windows.Forms.ColumnHeader colStorageFree;
         private System.Windows.Forms.ColumnHeader colStorageCameras;
         private System.Windows.Forms.ColumnHeader colStorageDefault;
-        private System.Windows.Forms.Label lblStorageDrive;
-        private System.Windows.Forms.ComboBox cboStorageDrive;
         private System.Windows.Forms.Button btnAddStorageFolder;
         private System.Windows.Forms.Button btnRemoveStorageFolder;
         private System.Windows.Forms.Button btnSetDefaultStorage;

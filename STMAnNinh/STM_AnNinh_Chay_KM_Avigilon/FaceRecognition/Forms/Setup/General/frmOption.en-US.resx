@@ -2789,11 +2789,8 @@
   <data name="colStorageDefault.Text" xml:space="preserve">
     <value>Default</value>
   </data>
-  <data name="lblStorageDrive.Text" xml:space="preserve">
-    <value>Add drive</value>
-  </data>
   <data name="btnAddStorageFolder.Text" xml:space="preserve">
-    <value>Add</value>
+    <value>Add folder...</value>
   </data>
   <data name="btnRemoveStorageFolder.Text" xml:space="preserve">
     <value>Remove</value>

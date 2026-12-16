@@ -9290,29 +9290,14 @@
   <data name="colStorageDefault.Width" type="System.Int32, mscorlib">
     <value>130</value>
   </data>
-  <data name="lblStorageDrive.Location" type="System.Drawing.Point, System.Drawing">
-    <value>14, 209</value>
-  </data>
-  <data name="lblStorageDrive.Size" type="System.Drawing.Size, System.Drawing">
-    <value>92, 20</value>
-  </data>
-  <data name="lblStorageDrive.Text" xml:space="preserve">
-    <value>Thêm ổ đĩa</value>
-  </data>
-  <data name="cboStorageDrive.Location" type="System.Drawing.Point, System.Drawing">
-    <value>110, 205</value>
-  </data>
-  <data name="cboStorageDrive.Size" type="System.Drawing.Size, System.Drawing">
-    <value>260, 25</value>
-  </data>
   <data name="btnAddStorageFolder.Location" type="System.Drawing.Point, System.Drawing">
-    <value>380, 203</value>
+    <value>14, 203</value>
   </data>
   <data name="btnAddStorageFolder.Size" type="System.Drawing.Size, System.Drawing">
-    <value>90, 30</value>
+    <value>150, 30</value>
   </data>
   <data name="btnAddStorageFolder.Text" xml:space="preserve">
-    <value>Thêm</value>
+    <value>Thêm thư mục...</value>
   </data>
   <data name="btnRemoveStorageFolder.Location" type="System.Drawing.Point, System.Drawing">
     <value>656, 203</value>
