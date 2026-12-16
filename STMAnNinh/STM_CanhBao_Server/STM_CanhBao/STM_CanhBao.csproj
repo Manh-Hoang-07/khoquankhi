@@ -263,6 +263,12 @@
     <Compile Include="Models\Domain\TuKyThuatCollection.cs" />
     <Compile Include="Models\Domain\TuKyThuatObject.cs" />
     <Compile Include="Core\Common\AppState.cs" />
+    <Compile Include="..\..\Shared\Security\SecretCipher.cs">
+      <Link>Core\Security\Shared\SecretCipher.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Shared\Security\MasterKey.cs">
+      <Link>Core\Security\Shared\MasterKey.cs</Link>
+    </Compile>
     <Compile Include="Core\Stores\ConnectionStore.cs" />
     <Compile Include="Core\Stores\AppSettingsStore.cs" />
     <Compile Include="Models\Settings\AppSettings.cs" />

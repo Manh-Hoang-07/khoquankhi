@@ -35,6 +35,14 @@ namespace STM_CanhBao
             // Add the event handler for handling non-UI thread exceptions to the event.
             Thread.GetDomain().UnhandledException += new UnhandledExceptionEventHandler(CurrentDomain_UnhandledException);
             Application.SetCompatibleTextRenderingDefault(false);
+
+                string keyProblem = STM.Shared.Security.MasterKey.Problem(STM_CanhBao.Core.Stores.ConnectionStore.FilePath);
+                if (keyProblem != null)
+                {
+                    AppLog.Add(LogType.Error, LogModule.App, "Dừng khởi động vì master.key", data: new { error = keyProblem });
+                    MessageBox.Show(keyProblem, "master.key", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
             //Application.Run(new MainForm());
             bool ownmutex;
             using (Mutex mutex = new Mutex(true, Application.ProductName, out ownmutex))
