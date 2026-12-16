@@ -6,7 +6,13 @@ using System.Runtime.InteropServices;
 // set of attributes. Change these attribute values to modify the information
 // associated with an assembly.
 //[assembly: AssemblyTitle("FaceRecognition_T17")]
-[assembly: AssemblyTitle("CMS-AIS")]
+#if EDITION_PLATE
+[assembly: AssemblyTitle("CMS-AIS - Nhận diện biển số")]
+#elif EDITION_FIRESMOKE
+[assembly: AssemblyTitle("CMS-AIS - Nhận dạng khói, cháy")]
+#else
+[assembly: AssemblyTitle("CMS-AIS - Xử lý")]
+#endif
 [assembly: AssemblyDescription("Silver Sea Software")]
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("Silver Sea Software")]

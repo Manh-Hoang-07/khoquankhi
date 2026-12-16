@@ -5,12 +5,12 @@ using System.Runtime.InteropServices;
 // General Information about an assembly is controlled through the following 
 // set of attributes. Change these attribute values to modify the information
 // associated with an assembly.
-[assembly: AssemblyTitle("CMS_AIS_Monitor")]
+[assembly: AssemblyTitle("CMS-AIS - Monitor")]
 [assembly: AssemblyDescription("CMS_AIS_Monitor")]
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("Silver Sea Software")]
 [assembly: AssemblyProduct("CMS_AIS_Monitor")]
-[assembly: AssemblyCopyright("Copyright © 2024")]
+[assembly: AssemblyCopyright("Copyright © Silver Sea Software 2010 - 2026")]
 [assembly: AssemblyTrademark("Silver Sea Software")]
 [assembly: AssemblyCulture("")]
 

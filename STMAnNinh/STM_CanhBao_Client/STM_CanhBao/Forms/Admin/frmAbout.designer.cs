@@ -81,7 +81,7 @@
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(187, 15);
             this.label2.TabIndex = 3;
-            this.label2.Text = "Copyright © 2024-2025 SILVERSEA";
+            this.label2.Text = "Copyright © Silver Sea Software 2010 - 2026";
             // 
             // label3
             // 
