@@ -201,13 +201,38 @@ namespace STM_AnNinh.Core.Storage
             catch { return false; }
         }
 
-        public static void xoaFileTheoDungLuong(bool isHienMessageBox)
+        /// <summary>Nhóm các thư mục lưu theo ổ chứa chúng.</summary>
+        public static Dictionary<string, List<string>> GroupByDrive(IEnumerable<string> folders)
+        {
+            var byDrive = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
+            foreach (string folder in folders)
+            {
+                string drive = DriveRootOf(folder);
+                List<string> list;
+                if (!byDrive.TryGetValue(drive, out list)) byDrive[drive] = list = new List<string>();
+                list.Add(folder);
+            }
+            return byDrive;
+        }
+
+        /// <summary>Xét riêng từng ổ: ổ nào còn trống dưới ngưỡng thì xóa dữ liệu cũ nhất trong các thư mục lưu trên ổ đó.</summary>
+        public static void DeleteOldestOnFullDrives(int limitGb)
+        {
+            foreach (var drive in GroupByDrive(StorageFolders.All()))
+            {
+                double free = 0;
+                if (CheckDungLuongFreeOCung(drive.Key, ref free) && free <= limitGb)
+                    xoaFileTheoDungLuong(false, drive.Value);
+            }
+        }
+
+        public static void xoaFileTheoDungLuong(bool isHienMessageBox, List<string> roots)
         {
             try
             {
-                string imageFolderOriginal = Configuration.imageFolder;
-                //lay tat ca thu muc yyyy_Thang_MM
-                string[] folders = System.IO.Directory.GetDirectories(imageFolderOriginal, "*", System.IO.SearchOption.TopDirectoryOnly);
+                //lay tat ca thu muc yyyy_Thang_MM cua cac thu muc luu tren o nay
+                string[] folders = roots.Where(Directory.Exists)
+                    .SelectMany(root => System.IO.Directory.GetDirectories(root, "*", System.IO.SearchOption.TopDirectoryOnly)).ToArray();
                 //lay thu muc dau tien
                 if (folders.Length > 0)
                 {

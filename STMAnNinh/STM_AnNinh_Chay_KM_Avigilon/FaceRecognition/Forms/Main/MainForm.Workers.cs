@@ -363,18 +363,28 @@ namespace STM_AnNinh.Forms.Main
                 if (!worker.CancellationPending)
                 {
                     //đưa danh sách thư mục xóa vào hàng đợi
-                    string imageFolderOriginal = Configuration.imageFolder;
                     //xoa du lieu theo ngay
                     if (AppState.configs.CheDoXoaDuLieu == 1)
                     {
                         DateTime deleteTo = DateTime.Now.AddDays(-AppState.configs.soNgayTuDongXoaDuLieu);
 
                         // quét mọi thư mục ngày đã quá hạn, kể cả các ngày bị lỡ khi máy tắt lâu
-                        foreach (string imageFolder in DiskCleanup.FindExpiredDayFolders(imageFolderOriginal, deleteTo))
+                        foreach (string root in StorageFolders.All())
                         {
-                            AppState.recycleController.AddFolder(imageFolder);
-                            AppLog.Add(LogType.Info, LogModule.UI, "Xoa du lieu tu dong theo thoi gian", data: new { imageFolder = imageFolder });
-                            ActivityLog.Record("data", "data.auto_delete", "Xóa dữ liệu tự động theo thời gian: " + imageFolder, target: imageFolder, detail: new { mode = "by_days", days = AppState.configs.soNgayTuDongXoaDuLieu });
+                            try
+                            {
+                                foreach (string imageFolder in DiskCleanup.FindExpiredDayFolders(root, deleteTo))
+                                {
+                                    AppState.recycleController.AddFolder(imageFolder);
+                                    AppLog.Add(LogType.Info, LogModule.UI, "Xoa du lieu tu dong theo thoi gian", data: new { imageFolder = imageFolder });
+                                    ActivityLog.Record("data", "data.auto_delete", "Xóa dữ liệu tự động theo thời gian: " + imageFolder, target: imageFolder, detail: new { mode = "by_days", days = AppState.configs.soNgayTuDongXoaDuLieu });
+                                }
+                            }
+                            catch (Exception ex)
+                            {
+                                // một ổ lỗi không được chặn việc dọn các ổ còn lại
+                                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi xóa dữ liệu theo thời gian", ex, new { root });
+                            }
                         }
                     }
                     //xoa tran du lieu theo dung luong
@@ -382,16 +392,7 @@ namespace STM_AnNinh.Forms.Main
                     {
                         try
                         {
-                            string tenOCung = DiskCleanup.DriveRootOf(imageFolderOriginal);
-
-                            double freespace = 0;
-                            if (DiskCleanup.CheckDungLuongFreeOCung(tenOCung, ref freespace))
-                            {
-                                if (freespace <= AppState.configs.dungLuongXoaTran)
-                                {
-                                    DiskCleanup.xoaFileTheoDungLuong(false);
-                                }
-                            }
+                            DiskCleanup.DeleteOldestOnFullDrives(AppState.configs.dungLuongXoaTran);
                         }
                         catch (Exception ex)
                         {
