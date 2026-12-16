@@ -189,7 +189,7 @@ namespace STM_Monitor.Core
         /// <summary>Mật khẩu vạn năng vừa gõ tay vào file thì mã hóa rồi ghi lại.</summary>
         void ProtectMasterPassword()
         {
-            if (MasterPassword == "" || MasterPassword.StartsWith(ConnectionStore.SecretPrefix, StringComparison.Ordinal)) return;
+            if (!STM.Shared.Security.MasterKey.IsPlain(MasterPassword)) return;
             MasterPassword = ConnectionStore.Protect(MasterPassword);
             SaveSetting();
         }

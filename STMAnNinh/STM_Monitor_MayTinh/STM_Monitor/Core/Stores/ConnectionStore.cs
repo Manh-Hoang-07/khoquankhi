@@ -11,7 +11,7 @@ namespace STM_Monitor.Core.Stores
 {
     /// <summary>
     /// %ProgramData%\STM\&lt;tên phần mềm&gt;\connections.json: các kết nối hạ tầng, cùng cấu trúc với app Avigilon và khai thác.
-    /// Mật khẩu lưu dạng "dpapi:..." (mã hóa theo máy, chép file sang máy khác phải nhập lại); gõ tay dạng rõ cũng được.
+    /// Mật khẩu lưu dạng "mk:v1:..." (mã hóa bằng key\master.key, chép file sang máy khác phải kèm master.key); gõ tay dạng rõ cũng được.
     /// </summary>
     public class AppConnections
     {
@@ -63,9 +63,6 @@ namespace STM_Monitor.Core.Stores
     public static class ConnectionStore
     {
         const string AppFolder = "STM_Monitor";
-        public const string SecretPrefix = "dpapi:";
-        // cùng entropy với app Avigilon và khai thác
-        static readonly byte[] entropy = Encoding.UTF8.GetBytes("STM_AnNinh_KM.ConnectionConfig.v1");
 
         static readonly JsonSerializerSettings json = new JsonSerializerSettings
         {
@@ -108,26 +105,13 @@ namespace STM_Monitor.Core.Stores
 
         public static string Protect(string plain)
         {
-            if (string.IsNullOrEmpty(plain)) return "";
-            byte[] data = ProtectedData.Protect(Encoding.UTF8.GetBytes(plain), entropy, DataProtectionScope.LocalMachine);
-            return SecretPrefix + Convert.ToBase64String(data);
+            return STM.Shared.Security.MasterKey.Protect(plain, FilePath);
         }
 
-        /// <summary>Bản rõ; chuỗi không có "dpapi:" coi là gõ tay dạng rõ. Không giải mã được thì trả rỗng và ghi log.</summary>
+        /// <summary>Bản rõ; chuỗi gõ tay dạng rõ trả nguyên. Không giải mã được thì trả rỗng và ghi log.</summary>
         public static string Unprotect(string stored)
         {
-            if (string.IsNullOrEmpty(stored)) return "";
-            if (!stored.StartsWith(SecretPrefix, StringComparison.Ordinal)) return stored;
-            try
-            {
-                byte[] data = ProtectedData.Unprotect(Convert.FromBase64String(stored.Substring(SecretPrefix.Length)), entropy, DataProtectionScope.LocalMachine);
-                return Encoding.UTF8.GetString(data);
-            }
-            catch (Exception ex)
-            {
-                AppLog.Add(LogType.Error, LogModule.App, "Không giải mã được mật khẩu trong file cấu hình (file chép từ máy khác?)", ex);
-                return "";
-            }
+            return STM.Shared.Security.MasterKey.Unprotect(stored, ex => AppLog.Add(LogType.Error, LogModule.App, "Không giải mã được mật khẩu trong file cấu hình", ex));
         }
     }
 }

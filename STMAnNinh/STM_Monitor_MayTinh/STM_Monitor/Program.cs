@@ -30,6 +30,14 @@ namespace STM_Monitor
 
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
+
+                string keyProblem = STM.Shared.Security.MasterKey.Problem(STM_Monitor.Core.Stores.ConnectionStore.FilePath, STM_Monitor.Core.Stores.AppSettingsStore.FilePath, System.IO.Path.Combine(Application.StartupPath, "configFile", "dongbothoigian.config"));
+                if (keyProblem != null)
+                {
+                    AppLog.Add(LogType.Error, LogModule.App, "Dừng khởi động vì master.key", data: new { error = keyProblem });
+                    MessageBox.Show(keyProblem, "master.key", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
             //bool ownmutex;
             //using (Mutex mutex = new Mutex(true, Application.ProductName, out ownmutex))
             //{

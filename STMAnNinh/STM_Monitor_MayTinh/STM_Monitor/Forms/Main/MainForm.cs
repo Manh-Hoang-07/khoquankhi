@@ -1689,7 +1689,7 @@ namespace STM_Monitor.Forms.Main
             bool changed = false;
             foreach (ObjectDongBoThoiGianCam cam in cameras)
             {
-                if (string.IsNullOrEmpty(cam.password) || cam.password.StartsWith(STM_Monitor.Core.Stores.ConnectionStore.SecretPrefix, StringComparison.Ordinal)) continue;
+                if (!STM.Shared.Security.MasterKey.IsPlain(cam.password)) continue;
                 cam.password = STM_Monitor.Core.Stores.ConnectionStore.Protect(cam.password);
                 changed = true;
             }
