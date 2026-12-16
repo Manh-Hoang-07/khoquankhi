@@ -528,7 +528,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
                 mu => mu.Match(m => m.Field(f => f.XacNhanXoa).Query(xoa)),
                 mu => mu.Match(m => m.Field(f => f.IsDoiChieuThanhCong).Query(doiChieu)),
                 mu => mu.Match(m => m.Field(f => f.IsDungDinhDangBS).Query(dungDinhDang)),
-                mu => mu.QueryString(qs => qs.DefaultField(f => f.ViTri).Query(cam).DefaultOperator(Operator.And)),
+                mu => mu.Match(m => m.Field(f => f.ViTri).Query(cam).Operator(Operator.And)),
                 mu => mu.DateRange(r => r.Field(f => f.EventDateTime).GreaterThanOrEquals(tu).LessThanOrEquals(den).TimeZone("+07:00"))
             ));
         }
