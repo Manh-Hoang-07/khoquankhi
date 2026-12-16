@@ -25,7 +25,6 @@ namespace STM_KhaiThac_AnNinh
         static void Main(string[] args)
         {
             AppLog.Init();
-            STM.Shared.Security.DbSecrets.KeyFilePath = () => STM_KhaiThac_AnNinh.Core.Configuration.connectionsFile;
             STM.Shared.Security.DbSecrets.LogError = (message, ex) => AppLog.Add(LogType.Error, LogModule.App, message, ex);
             ErrorReporter.Show = message => MessageBox.Show(message, Lang.T("Thông báo"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
             AppLog.Add(LogType.Info, LogModule.App, "Khởi động chương trình", data: new { version = Application.ProductVersion, machine = Environment.MachineName });

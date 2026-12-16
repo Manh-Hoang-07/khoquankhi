@@ -20,15 +20,10 @@ namespace STM_KhaiThac_AnNinh.Core.Stores
             return STM.Shared.Security.MasterKey.Protect(plain, Configuration.connectionsFile);
         }
 
-        /// <summary>Bản rõ; chuỗi gõ tay dạng rõ trả nguyên. Không giải mã được thì trả rỗng và ghi log.</summary>
+        /// <summary>Bản rõ. Không giải mã được thì trả rỗng và ghi log.</summary>
         public static string Unprotect(string stored)
         {
             return STM.Shared.Security.MasterKey.Unprotect(stored, ex => AppLog.Add(LogType.Error, LogModule.App, "Không giải mã được mật khẩu trong connections.json", ex));
-        }
-
-        public static bool IsPlain(string stored)
-        {
-            return STM.Shared.Security.MasterKey.IsPlain(stored);
         }
     }
 
@@ -60,13 +55,7 @@ namespace STM_KhaiThac_AnNinh.Core.Stores
                     return null;
                 }
 
-                AppConnections c = JsonConfigFile.Load<AppConnections>(FilePath, out error);
-                if (c != null && ProtectPlainSecrets(c))
-                {
-                    try { Save(c); }
-                    catch (Exception ex) { AppLog.Add(LogType.Error, LogModule.App, "Không ghi lại được mật khẩu đã mã hóa", ex); }
-                }
-                return c;
+                return JsonConfigFile.Load<AppConnections>(FilePath, out error);
             }
         }
 
@@ -84,8 +73,6 @@ namespace STM_KhaiThac_AnNinh.Core.Stores
             lock (gate)
             {
                 c.Version = AppConnections.CurrentVersion;
-                // key chỉ do DbSecrets ghi: luôn giữ giá trị đang có trong file
-                c.DataKey = STM.Shared.Security.DbSecrets.ReadStoredKey(FilePath);
                 JsonConfigFile.Save(FilePath, c);
             }
         }
@@ -110,23 +97,6 @@ namespace STM_KhaiThac_AnNinh.Core.Stores
             if (d.ConnectTimeoutSeconds > 0) o.ConnectTimeoutSeconds = d.ConnectTimeoutSeconds.Value;
             if (d.CommandTimeoutSeconds >= 0) o.CommandTimeoutSeconds = d.CommandTimeoutSeconds.Value;
             return o;
-        }
-
-        static bool ProtectPlainSecrets(AppConnections c)
-        {
-            bool changed = false;
-            Func<string, string> protect = s =>
-            {
-                if (!ConnectionSecret.IsPlain(s)) return s;
-                changed = true;
-                return ConnectionSecret.Protect(s);
-            };
-            if (c.Database != null) c.Database.Password = protect(c.Database.Password);
-            if (c.Vms != null && c.Vms.Database != null) c.Vms.Database.Password = protect(c.Vms.Database.Password);
-            if (c.Vms != null && c.Vms.Server != null) c.Vms.Server.Password = protect(c.Vms.Server.Password);
-            if (c.Elasticsearch != null) c.Elasticsearch.Password = protect(c.Elasticsearch.Password);
-            if (c.Mqtt != null) c.Mqtt.Password = protect(c.Mqtt.Password);
-            return changed;
         }
     }
 }

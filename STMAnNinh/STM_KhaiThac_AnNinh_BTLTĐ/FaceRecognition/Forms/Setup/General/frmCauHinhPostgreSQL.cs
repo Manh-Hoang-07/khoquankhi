@@ -207,11 +207,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
         private async void btnTest_Click(object sender, EventArgs e)
         {
             var tests = new List<Func<string>>();
-            if (tabs.SelectedTab == tabKey)
-            {
-                await RunKeyActionAsync(null);
-                return;
-            }
             if (tabs.SelectedTab == tabMqtt)
             {
                 string host = txtMqttHost.Text.Trim(), user = txtMqttUser.Text.Trim(), password = txtMqttPassword.Text;
@@ -354,69 +349,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
         {
             lblKetQua.ForeColor = ok ? Color.ForestGreen : Color.Firebrick;
             lblKetQua.Text = text;
-        }
-        #endregion
-
-        #region key mã hóa
-        private async void tabKey_Enter(object sender, EventArgs e)
-        {
-            await RunKeyActionAsync(null);
-        }
-
-        private async void btnImportKey_Click(object sender, EventArgs e)
-        {
-            string path;
-            using (var dlg = new OpenFileDialog { Filter = "Key (*.key)|*.key|*.*|*.*" })
-            {
-                if (dlg.ShowDialog(this) != DialogResult.OK) return;
-                path = dlg.FileName;
-            }
-            await RunKeyActionAsync(db => DbSecrets.ImportKey(db, System.IO.File.ReadAllText(path)));
-        }
-
-        private async void btnExportKey_Click(object sender, EventArgs e)
-        {
-            string path;
-            using (var dlg = new SaveFileDialog { Filter = "Key (*.key)|*.key", FileName = "stm-anninh.key" })
-            {
-                if (dlg.ShowDialog(this) != DialogResult.OK) return;
-                path = dlg.FileName;
-            }
-            if (await RunKeyActionAsync(db => System.IO.File.WriteAllText(path, DbSecrets.ExportKey(db))))
-                STM_KhaiThac_AnNinh.Core.Logging.ActivityLog.Record("config", "system.key.export", "Xuất key mã hóa", permission: "system.connection");
-        }
-
-        /// <summary>Chạy một thao tác với key trên CSDL đang nhập trong form rồi hiện trạng thái. action = null: chỉ kiểm tra.</summary>
-        async Task<bool> RunKeyActionAsync(Action<Db> action)
-        {
-            DatabaseEndpoint d = ReadDatabase();
-            tabKey.Enabled = false;
-            btnSave.Enabled = false;
-            string error = null;
-            try
-            {
-                await Task.Run(() =>
-                {
-                    var db = new Db(ConnectionStore.ToPgOptions(d, "STM-KhaiThac-Config"));
-                    DbSecrets.Reset();
-                    if (action != null) action(db);
-                    DbSecrets.RequireKey(db);
-                });
-            }
-            catch (Exception ex)
-            {
-                error = ex.Message;
-            }
-            finally
-            {
-                DbSecrets.Reset();   // CSDL đang nhập trong form có thể khác CSDL phần mềm đang dùng
-            }
-            if (IsDisposed) return false;
-            tabKey.Enabled = true;
-            btnSave.Enabled = true;
-            lblKeyStatus.Text = error == null ? Lang.T("Máy này đã có key, khớp với CSDL.") : Lang.T(error);
-            lblKeyStatus.ForeColor = error == null ? Color.ForestGreen : Color.Firebrick;
-            return error == null;
         }
         #endregion
 

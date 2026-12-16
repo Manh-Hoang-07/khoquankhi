@@ -168,7 +168,7 @@ namespace STM_KhaiThac_AnNinh.Data.Repository
 
             if (!string.IsNullOrEmpty(account.Password))
             {
-                try { account.Password = STM.Shared.Security.DbSecrets.Reveal(db, account.Password); }
+                try { account.Password = STM.Shared.Security.DbSecrets.Reveal(account.Password); }
                 catch (STM.Shared.Security.SecretKeyException ex)
                 {
                     throw new InvalidOperationException(Lang.T("Không lấy được mật khẩu của camera ") + ip + ". " + Lang.T(ex.Message), ex);

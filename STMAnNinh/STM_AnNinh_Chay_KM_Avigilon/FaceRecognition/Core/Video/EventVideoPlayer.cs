@@ -76,7 +76,6 @@ namespace STM_AnNinh.Core.Video
             DateTime at = e.Time;
             try
             {
-                SaveProtectedSecrets(cfg);
                 var repo = new RecordingFileRepository(AppState.configs.db, VmsDb(cfg));
                 RecordingFile file = await Task.Run(() => repo.GetLatestBefore(point, camera, at));
                 // máy VMS = máy chủ khai báo ở tab "VMS (xem video)" của Cấu hình cơ sở dữ liệu
@@ -195,26 +194,6 @@ namespace STM_AnNinh.Core.Video
                 vmsDbKey = key;
             }
             return vmsDb;
-        }
-
-        /// <summary>Mật khẩu gõ dạng rõ vào connection.json: mã hóa DPAPI rồi ghi lại file.</summary>
-        static void SaveProtectedSecrets(VideoPlaybackConfig cfg)
-        {
-            if (!cfg.HasPlainSecrets) return;
-            try
-            {
-                cfg.ProtectSecrets();
-                ConnectionConfig onDisk = ConnectionConfigStore.Load();
-                if (onDisk != null && onDisk.Video != null)
-                {
-                    onDisk.Video.ProtectSecrets();
-                    ConnectionConfigStore.Save(onDisk);
-                }
-            }
-            catch (Exception ex)
-            {
-                AppLog.Add(LogType.Error, LogModule.App, "[XemVideo] Không mã hóa lại được mật khẩu trong connection.json", ex);
-            }
         }
 
         static string FindVlc(string configured)

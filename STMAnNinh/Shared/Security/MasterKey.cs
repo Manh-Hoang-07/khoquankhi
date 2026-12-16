@@ -13,17 +13,15 @@ namespace STM.Shared.Security
     }
 
     /// <summary>
-    /// Mã hóa mật khẩu trong các file cấu hình bằng key ở &lt;thư mục phần mềm&gt;\key\master.key, không phụ thuộc máy:
-    /// chép file cấu hình kèm master.key sang máy khác là đọc được. Dạng lưu: "mk:v1:" + base64 (AES-256-GCM).
-    /// Bộ cài chép sẵn một master.key; chưa có thì tự sinh, trừ khi file cấu hình đã có giá trị mã hóa bằng key khác.
+    /// Mã hóa mật khẩu trong file cấu hình và trong CSDL bằng key ở &lt;thư mục phần mềm&gt;\key\master.key, không phụ thuộc máy.
+    /// Dạng lưu: base64 (AES-256-GCM), không có tiền tố: các chỗ lưu mật khẩu mặc định là đã mã hóa.
+    /// Bộ cài chép sẵn một master.key; chưa có thì tự sinh, trừ khi file cấu hình đã có mật khẩu mã hóa.
     /// Nội dung master.key là chuỗi bất kỳ từ 16 ký tự, key dùng để mã hóa là SHA-256 của chuỗi đó.
     /// </summary>
     public static class MasterKey
     {
-        public const string Prefix = "mk:v1:";
-        const string OldPrefix = "dpapi:";
         const int MinLength = 16;
-        static readonly Regex Values = new Regex(@"mk:v1:[A-Za-z0-9+/=]+", RegexOptions.Compiled);
+        static readonly Regex Values = new Regex("\"[^\"]*(?:password|passES)[^\"]*\"\\s*:\\s*\"([^\"]*)\"", RegexOptions.Compiled | RegexOptions.IgnoreCase);
 
         static string keyPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "key", "master.key");
         public static string KeyPath
@@ -32,10 +30,32 @@ namespace STM.Shared.Security
             set { keyPath = value; }
         }
 
-        /// <summary>Giá trị người dùng gõ tay dạng rõ vào file, cần mã hóa lại.</summary>
+        /// <summary>
+        /// Giá trị không có dạng bản mã. Chỉ dùng cho các mật khẩu không có form nhập (người cài gõ thẳng vào file)
+        /// để mã hóa lại ở lần đọc đầu.
+        /// </summary>
         public static bool IsPlain(string stored)
         {
-            return !string.IsNullOrEmpty(stored) && !stored.StartsWith(Prefix, StringComparison.Ordinal) && !stored.StartsWith(OldPrefix, StringComparison.Ordinal);
+            return !string.IsNullOrEmpty(stored) && !LooksEncrypted(stored);
+        }
+
+        static bool LooksEncrypted(string stored)
+        {
+            if (string.IsNullOrEmpty(stored)) return false;
+            try { return Convert.FromBase64String(stored).Length > 28; }   // nonce 12 + tag 16 + ít nhất 1 byte
+            catch (FormatException) { return false; }
+        }
+
+        static System.Collections.Generic.List<string> EncryptedValues(string file)
+        {
+            var list = new System.Collections.Generic.List<string>();
+            if (string.IsNullOrEmpty(file) || !File.Exists(file)) return list;
+            foreach (Match m in Values.Matches(File.ReadAllText(file, Encoding.UTF8)))
+            {
+                string v = m.Groups[1].Value.Replace("\\/", "/");
+                if (LooksEncrypted(v)) list.Add(v);
+            }
+            return list;
         }
 
         /// <summary>Mã hóa để ghi vào <paramref name="file"/>. Rỗng giữ nguyên rỗng.</summary>
@@ -48,22 +68,19 @@ namespace STM.Shared.Security
                 if (HasValues(file)) throw new MasterKeyException(MissingMessage(file));
                 key = Create();
             }
-            return Prefix + SecretCipher.Encrypt(key, plain).Substring(SecretCipher.Prefix.Length);
+            return SecretCipher.Encrypt(key, plain);
         }
 
-        /// <summary>Bản rõ. Chuỗi gõ tay dạng rõ trả nguyên. Không giải mã được thì gọi <paramref name="log"/> và trả rỗng.</summary>
+        /// <summary>Bản rõ. Không giải mã được thì gọi <paramref name="log"/> và trả rỗng.</summary>
         public static string Unprotect(string stored, Action<Exception> log)
         {
             if (string.IsNullOrEmpty(stored)) return "";
-            if (IsPlain(stored)) return stored;
             try
             {
-                if (!stored.StartsWith(Prefix, StringComparison.Ordinal))
-                    throw new MasterKeyException("Mật khẩu lưu theo cách cũ (DPAPI), cần nhập lại.");
                 byte[] key = Read();
                 if (key == null) throw new MasterKeyException("Không có file " + KeyPath);
                 string plain;
-                if (!TryDecrypt(key, stored, out plain)) throw new MasterKeyException("master.key không khớp hoặc giá trị đã bị sửa.");
+                if (!SecretCipher.TryDecrypt(key, stored, out plain)) throw new MasterKeyException("master.key không khớp hoặc giá trị đã bị sửa.");
                 return plain;
             }
             catch (Exception ex)
@@ -83,13 +100,14 @@ namespace STM.Shared.Security
             {
                 try
                 {
-                    if (!HasValues(file)) continue;
+                    var values = EncryptedValues(file);
+                    if (values.Count == 0) continue;
                     byte[] key = Read();
                     if (key == null) return MissingMessage(file);
                     bool opened = false;
                     string plain;
-                    foreach (Match m in Values.Matches(File.ReadAllText(file, Encoding.UTF8).Replace("\\/", "/")))
-                        if (TryDecrypt(key, m.Value, out plain)) { opened = true; break; }
+                    foreach (string v in values)
+                        if (SecretCipher.TryDecrypt(key, v, out plain)) { opened = true; break; }
                     if (!opened)
                         return "master.key không đúng với file cấu hình này.\n\nFile key: " + KeyPath + "\nFile cấu hình: " + file +
                                "\n\nHãy chép master.key từ máy đã tạo file cấu hình vào đúng đường dẫn trên rồi mở lại phần mềm." +
@@ -110,12 +128,7 @@ namespace STM.Shared.Security
 
         static bool HasValues(string file)
         {
-            return !string.IsNullOrEmpty(file) && File.Exists(file) && File.ReadAllText(file, Encoding.UTF8).Contains(Prefix);
-        }
-
-        static bool TryDecrypt(byte[] key, string stored, out string plain)
-        {
-            return SecretCipher.TryDecrypt(key, SecretCipher.Prefix + stored.Substring(Prefix.Length), out plain);
+            return EncryptedValues(file).Count > 0;
         }
 
         /// <summary>null nếu chưa có file.</summary>

@@ -91,7 +91,6 @@ namespace STM_AnNinh.Data.Repository
         private const int IODeviceCount = 10;
 
         // camera trong bộ nhớ được nạp lúc chưa có key: mật khẩu đang rỗng, lưu lại sẽ xóa mật khẩu trong CSDL
-        static bool loadedWithoutSecrets;
 
         // [tên thuộc tính trong XML cũ / json, tên property của Camera]
         private static readonly string[][] CameraMap = new string[][]
@@ -192,9 +191,6 @@ namespace STM_AnNinh.Data.Repository
             if (dt == null)
                 return false;
 
-            loadedWithoutSecrets = !DbSecrets.HasKey(db) &&
-                dt.Rows.Cast<DataRow>().Any(r => (Convert.ToString(r["settings_json"]) ?? "").Contains("enc:v1:"));
-
             int i = 0;
             foreach (DataRow row in dt.Rows)
             {
@@ -288,10 +284,6 @@ namespace STM_AnNinh.Data.Repository
 
             try
             {
-                // không có key đúng thì không lưu gì: mật khẩu đọc lên đang rỗng, ghi lại là mất
-                DbSecrets.RequireKey(db);
-                if (loadedWithoutSecrets)
-                    throw new SecretKeyException("Camera được nạp lúc máy này chưa có key mã hóa. Khởi động lại phần mềm rồi lưu.");
                 db.InTransaction(tx =>
                 {
                     // giu chỉ gồm số nguyên nên ghép thẳng vào câu lệnh
@@ -375,16 +367,16 @@ namespace STM_AnNinh.Data.Repository
         {
             string password = Get(values, PasswordKey);
             if (!string.IsNullOrEmpty(password))
-                values[PasswordKey] = DbSecrets.Protect(db, password);
-            MapRecordingLink(values, link => DbSecrets.Protect(db, link));
+                values[PasswordKey] = DbSecrets.Protect(password);
+            MapRecordingLink(values, link => DbSecrets.Protect(link));
         }
 
         static void RevealSecrets(Db db, Dictionary<string, string> values, object cameraId)
         {
             string password = Get(values, PasswordKey);
             if (!string.IsNullOrEmpty(password))
-                values[PasswordKey] = DbSecrets.RevealOrEmpty(db, password, "mật khẩu camera " + cameraId);
-            MapRecordingLink(values, link => DbSecrets.RevealOrEmpty(db, link, "link ghi hình camera " + cameraId));
+                values[PasswordKey] = DbSecrets.RevealOrEmpty(password, "mật khẩu camera " + cameraId);
+            MapRecordingLink(values, link => DbSecrets.RevealOrEmpty(link, "link ghi hình camera " + cameraId));
         }
 
         static void MapRecordingLink(Dictionary<string, string> values, Func<string, string> map)

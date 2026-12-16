@@ -23,9 +23,6 @@ namespace STM_KhaiThac_AnNinh.Models.Settings
         /// <summary>Máy chủ sự kiện thời gian thực (MQTT); null = chưa cấu hình.</summary>
         [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
         public MqttEndpoint Mqtt { get; set; }
-        /// <summary>Key mã hóa các giá trị mật trong CSDL, bọc DPAPI (xem DbSecrets).</summary>
-        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
-        public string DataKey { get; set; }
     }
 
     /// <summary>Máy chủ MQTT. Tài khoản để trống = kết nối không đăng nhập; mật khẩu mã hóa DPAPI.</summary>

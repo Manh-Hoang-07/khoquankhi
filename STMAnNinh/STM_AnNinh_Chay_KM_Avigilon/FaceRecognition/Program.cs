@@ -48,7 +48,6 @@ namespace STM_AnNinh
         static void Main()
         {
             AppLog.Init();
-            STM.Shared.Security.DbSecrets.KeyFilePath = () => STM_AnNinh.Core.Stores.ConnectionConfigStore.FilePath;
             STM.Shared.Security.DbSecrets.LogError = (message, ex) => AppLog.Add(LogType.Error, LogModule.Db, message, ex);
             ErrorReporter.Show = message => MessageBox.Show(message, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             AppLog.Add(LogType.Info, LogModule.App, "Khởi động chương trình", data: new { version = Application.ProductVersion, machine = Environment.MachineName });

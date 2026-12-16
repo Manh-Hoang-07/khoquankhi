@@ -31,7 +31,7 @@ namespace STM_AnNinh.Core.Stores
         public string Database { get; set; } = "dbstmanninh";
         public string Username { get; set; } = "postgres";
 
-        /// <summary>Mật khẩu đã mã hóa ("mk:v1:" + base64). Dùng <see cref="Password"/> để đọc/ghi bản rõ.</summary>
+        /// <summary>Mật khẩu đã mã hóa (base64). Dùng <see cref="Password"/> để đọc/ghi bản rõ.</summary>
         [JsonProperty("password")]
         public string PasswordProtected { get; set; }
 
@@ -111,7 +111,7 @@ namespace STM_AnNinh.Core.Stores
 
     /// <summary>
     /// Mục "video" của connection.json: CSDL ghi hình ViewPro/VMS (tra file video theo thời điểm sự kiện), tài khoản đăng nhập máy VMS
-    /// (lấy token phát video) và trình phát VLC. Mật khẩu có thể gõ dạng rõ vào file, lần đọc đầu sẽ mã hóa rồi ghi lại.
+    /// (lấy token phát video) và trình phát VLC.
     /// </summary>
     public class VideoPlaybackConfig
     {
@@ -156,25 +156,6 @@ namespace STM_AnNinh.Core.Stores
         {
             get { return ConnectionConfig.Unprotect(VmsPasswordProtected); }
             set { VmsPasswordProtected = ConnectionConfig.Protect(value); }
-        }
-
-        /// <summary>Có mật khẩu đang để dạng rõ trong file (người vận hành gõ tay) cần mã hóa lại.</summary>
-        [JsonIgnore]
-        public bool HasPlainSecrets
-        {
-            get { return IsPlain(VmsDbPasswordProtected) || IsPlain(VmsPasswordProtected); }
-        }
-
-        static bool IsPlain(string stored)
-        {
-            return STM.Shared.Security.MasterKey.IsPlain(stored);
-        }
-
-        /// <summary>Mã hóa các mật khẩu đang để dạng rõ.</summary>
-        public void ProtectSecrets()
-        {
-            if (IsPlain(VmsDbPasswordProtected)) VmsDbPassword = VmsDbPasswordProtected;
-            if (IsPlain(VmsPasswordProtected)) VmsPassword = VmsPasswordProtected;
         }
 
         /// <summary>Đã khai báo CSDL ghi hình.</summary>
@@ -280,7 +261,6 @@ namespace STM_AnNinh.Core.Stores
                 {
                     // cấu trúc phẳng cũ: đọc như trước rồi ghi lại theo cấu trúc mới
                     var old = JsonConvert.DeserializeObject<ConnectionConfig>(text);
-                    ProtectPlainSecrets(old);
                     try
                     {
                         File.Copy(FilePath, FilePath + ".bak", true);
@@ -296,11 +276,6 @@ namespace STM_AnNinh.Core.Stores
 
                 ConnectionConfig cfg = FromFile(root);
                 ReadMachine(cfg);
-                if (ProtectPlainSecrets(cfg))
-                {
-                    try { Save(cfg); }
-                    catch (Exception ex) { AppLog.Add(LogType.Error, LogModule.Db, "Không ghi lại được mật khẩu đã mã hóa", ex); }
-                }
                 return cfg;
             }
             catch (Exception ex)
@@ -332,8 +307,6 @@ namespace STM_AnNinh.Core.Stores
         static MqttEndpointConfig ReadMqtt(JObject o)
         {
             string password = Text(o, "password", "");
-            if (STM.Shared.Security.MasterKey.IsPlain(password))
-                password = ConnectionConfig.Protect(password);   // gõ tay dạng rõ: lần ghi sau sẽ là bản mã hóa
             return new MqttEndpointConfig
             {
                 Host = Text(o, "host", ""), Port = Number(o, "port", 1883), Username = Text(o, "username", ""),
@@ -357,8 +330,6 @@ namespace STM_AnNinh.Core.Stores
             // ghi phần riêng của máy trước: lỗi thì giữ nguyên connection.json đang có
             WriteMachine(cfg);
             JObject file = ToFile(cfg);
-            string dataKey = STM.Shared.Security.DbSecrets.ReadStoredKey(FilePath);
-            if (dataKey != null) file[STM.Shared.Security.DbSecrets.FileProperty] = dataKey;
             WriteAtomic(FilePath, file.ToString(Formatting.Indented));
         }
 
@@ -371,25 +342,6 @@ namespace STM_AnNinh.Core.Stores
                 File.Replace(tmp, path, null);
             else
                 File.Move(tmp, path);
-        }
-
-        static bool ProtectPlainSecrets(ConnectionConfig c)
-        {
-            bool changed = false;
-            Func<string, string> protect = v =>
-            {
-                if (!STM.Shared.Security.MasterKey.IsPlain(v)) return v;
-                changed = true;
-                return ConnectionConfig.Protect(v);
-            };
-            c.PasswordProtected = protect(c.PasswordProtected);
-            c.PassESProtected = protect(c.PassESProtected);
-            if (c.Video != null && c.Video.HasPlainSecrets)
-            {
-                c.Video.ProtectSecrets();
-                changed = true;
-            }
-            return changed;
         }
 
         #region cấu trúc file

@@ -7,12 +7,11 @@ using System.Text;
 namespace STM.Shared.Security
 {
     /// <summary>
-    /// AES-256-GCM cho các giá trị mật lưu trong CSDL. Dạng lưu: "enc:v1:" + base64(nonce 12 byte | tag 16 byte | bản mã).
+    /// AES-256-GCM cho các giá trị mật trong file cấu hình và CSDL. Dạng lưu: base64(nonce 12 byte | tag 16 byte | bản mã).
     /// .NET Framework 4.8 không có lớp AesGcm nên gọi CNG của Windows (bcrypt.dll).
     /// </summary>
     public static class SecretCipher
     {
-        public const string Prefix = "enc:v1:";
         public const int KeySize = 32;
         const int NonceSize = 12, TagSize = 16;
 
@@ -32,16 +31,16 @@ namespace STM.Shared.Security
             Buffer.BlockCopy(nonce, 0, all, 0, NonceSize);
             Buffer.BlockCopy(tag, 0, all, NonceSize, TagSize);
             Buffer.BlockCopy(cipher, 0, all, NonceSize + TagSize, cipher.Length);
-            return Prefix + Convert.ToBase64String(all);
+            return Convert.ToBase64String(all);
         }
 
         /// <summary>false nếu không phải giá trị đã mã hóa, sai key hoặc dữ liệu bị sửa.</summary>
         public static bool TryDecrypt(byte[] key, string stored, out string plain)
         {
             plain = null;
-            if (key == null || stored == null || !stored.StartsWith(Prefix, StringComparison.Ordinal)) return false;
+            if (key == null || stored == null) return false;
             byte[] all;
-            try { all = Convert.FromBase64String(stored.Substring(Prefix.Length)); }
+            try { all = Convert.FromBase64String(stored); }
             catch (FormatException) { return false; }
             if (all.Length < NonceSize + TagSize) return false;
 

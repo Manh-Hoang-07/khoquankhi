@@ -479,7 +479,7 @@ namespace STM_AnNinh.Forms.Setup.General
             this.lblKeyHint.Location = new System.Drawing.Point(11, 446);
             this.lblKeyHint.Name = "lblKeyHint";
             this.lblKeyHint.Size = new System.Drawing.Size(610, 50);
-            this.lblKeyHint.Text = "Bản sao lưu không chứa key mã hóa. Hãy xuất key ở Cấu hình CSDL > Key mã hóa và cất riêng, nếu không khi phục hồi trên máy khác sẽ không đọc được mật khẩu camera, SMTP, Zalo. Ảnh và video cảnh báo cũng không nằm trong bản sao lưu.";
+            this.lblKeyHint.Text = "Bản sao lưu không chứa key mã hóa. Hãy cất riêng file key\\master.key trong thư mục phần mềm, nếu không khi phục hồi trên máy khác sẽ không đọc được mật khẩu camera, SMTP, Zalo. Ảnh và video cảnh báo cũng không nằm trong bản sao lưu.";
             this.lblKeyHint.ForeColor = System.Drawing.Color.DimGray;
             //
             // panelFooter

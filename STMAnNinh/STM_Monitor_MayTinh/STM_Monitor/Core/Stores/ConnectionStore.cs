@@ -11,7 +11,7 @@ namespace STM_Monitor.Core.Stores
 {
     /// <summary>
     /// %ProgramData%\STM\&lt;tên phần mềm&gt;\connections.json: các kết nối hạ tầng, cùng cấu trúc với app Avigilon và khai thác.
-    /// Mật khẩu lưu dạng "mk:v1:..." (mã hóa bằng key\master.key, chép file sang máy khác phải kèm master.key); gõ tay dạng rõ cũng được.
+    /// Mật khẩu mã hóa bằng key\master.key (chép file sang máy khác phải kèm master.key).
     /// </summary>
     public class AppConnections
     {
@@ -108,7 +108,7 @@ namespace STM_Monitor.Core.Stores
             return STM.Shared.Security.MasterKey.Protect(plain, FilePath);
         }
 
-        /// <summary>Bản rõ; chuỗi gõ tay dạng rõ trả nguyên. Không giải mã được thì trả rỗng và ghi log.</summary>
+        /// <summary>Bản rõ. Không giải mã được thì trả rỗng và ghi log.</summary>
         public static string Unprotect(string stored)
         {
             return STM.Shared.Security.MasterKey.Unprotect(stored, ex => AppLog.Add(LogType.Error, LogModule.App, "Không giải mã được mật khẩu trong file cấu hình", ex));

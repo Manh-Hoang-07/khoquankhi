@@ -153,9 +153,6 @@ namespace STM_AnNinh.Core
             return key.EndsWith("Key", StringComparison.Ordinal);
         }
 
-        /// <summary>API key đã được nạp bằng key mã hóa đúng. Chưa thì không ghi các khóa mật, tránh đè bằng chuỗi rỗng.</summary>
-        bool secretSettingsLoaded;
-
         /// <summary>Ghi cấu hình máy, API key ở dạng mã hóa. Trả về lý do nếu có API key chưa ghi được; null = đã ghi đủ.</summary>
         string SaveMachineSettings(int machineId)
         {
@@ -167,9 +164,7 @@ namespace STM_AnNinh.Core
                 string plain = values[m.Key];
                 try
                 {
-                    if (!secretSettingsLoaded)
-                        throw new SecretKeyException("Cấu hình máy được nạp lúc máy này chưa có key mã hóa. Khởi động lại phần mềm rồi lưu.");
-                    values[m.Key] = DbSecrets.Protect(db, plain);
+                    values[m.Key] = DbSecrets.Protect(plain);
                 }
                 catch (SecretKeyException ex)
                 {
@@ -222,9 +217,6 @@ namespace STM_AnNinh.Core
             try
             {
                 Dictionary<string, string> d = Repo.MachineSettings.GetAll(id.Value);
-                bool anyProtected = false;
-                foreach (string v in d.Values) anyProtected |= DbSecrets.IsProtected(v);
-                secretSettingsLoaded = !anyProtected || DbSecrets.HasKey(db);
                 if (d.Count == 0)
                 {
                     SaveMachineSettings(id.Value);
@@ -236,7 +228,7 @@ namespace STM_AnNinh.Core
                     {
                         string v;
                         if (d.TryGetValue(m.Key, out v))
-                            m.Set(this, IsSecretSetting(m.Key) ? DbSecrets.RevealOrEmpty(db, v, m.Key) : v);
+                            m.Set(this, IsSecretSetting(m.Key) ? DbSecrets.RevealOrEmpty(v, m.Key) : v);
                     }
                     // khóa CSDL chưa có: ghi luôn để không mất khi bỏ khỏi file
                     if (Array.Exists(CauHinhMay, m => !d.ContainsKey(m.Key)))

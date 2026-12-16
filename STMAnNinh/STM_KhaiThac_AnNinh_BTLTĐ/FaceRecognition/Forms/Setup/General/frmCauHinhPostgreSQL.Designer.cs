@@ -17,12 +17,6 @@
 
         private void InitializeComponent()
         {
-            this.tabKey = new System.Windows.Forms.TabPage();
-            this.lblKeyHint = new System.Windows.Forms.Label();
-            this.lblKeyStatus = new System.Windows.Forms.Label();
-            this.btnImportKey = new System.Windows.Forms.Button();
-            this.btnExportKey = new System.Windows.Forms.Button();
-            this.tabKey.SuspendLayout();
             this.tabs = new System.Windows.Forms.TabControl();
             this.tabDatabase = new System.Windows.Forms.TabPage();
             this.lblServer = new System.Windows.Forms.Label();
@@ -105,7 +99,6 @@
             this.tabs.Controls.Add(this.tabVms);
             this.tabs.Controls.Add(this.tabServers);
             this.tabs.Controls.Add(this.tabMqtt);
-            this.tabs.Controls.Add(this.tabKey);
             this.tabs.Location = new System.Drawing.Point(10, 10);
             this.tabs.Name = "tabs";
             this.tabs.SelectedIndex = 0;
@@ -593,63 +586,6 @@
             this.tabMqtt.Controls.Add(this.txtMqttPassword);
             this.tabMqtt.Controls.Add(this.chkMqttTls);
             // 
-            // tabKey
-            // 
-            this.tabKey.BackColor = System.Drawing.Color.White;
-            this.tabKey.Controls.Add(this.lblKeyHint);
-            this.tabKey.Controls.Add(this.lblKeyStatus);
-            this.tabKey.Controls.Add(this.btnImportKey);
-            this.tabKey.Controls.Add(this.btnExportKey);
-            this.tabKey.Location = new System.Drawing.Point(4, 24);
-            this.tabKey.Name = "tabKey";
-            this.tabKey.Padding = new System.Windows.Forms.Padding(8);
-            this.tabKey.Size = new System.Drawing.Size(532, 300);
-            this.tabKey.TabIndex = 40;
-            this.tabKey.Text = "Key mã hóa";
-            this.tabKey.Enter += new System.EventHandler(this.tabKey_Enter);
-            // 
-            // lblKeyHint
-            // 
-            this.lblKeyHint.Location = new System.Drawing.Point(16, 16);
-            this.lblKeyHint.Name = "lblKeyHint";
-            this.lblKeyHint.Size = new System.Drawing.Size(492, 84);
-            this.lblKeyHint.TabIndex = 0;
-            this.lblKeyHint.Text = "Mật khẩu camera, mật khẩu email, token Zalo và các API key được mã hóa trước khi lưu vào CSDL. Cả hệ thống dùng chung một key: tạo một lần, các máy khác nhập lại key đó.\r\nXuất key ra file và cất ở nơi an toàn. Mất key là phải nhập lại toàn bộ các mật khẩu trên.";
-            // 
-            // btnImportKey
-            // 
-            this.btnImportKey.Location = new System.Drawing.Point(16, 112);
-            this.btnImportKey.Name = "btnImportKey";
-            this.btnImportKey.Size = new System.Drawing.Size(158, 30);
-            this.btnImportKey.TabIndex = 1;
-            this.btnImportKey.Text = "Nhập key từ file...";
-            this.btnImportKey.UseVisualStyleBackColor = true;
-            this.btnImportKey.Click += new System.EventHandler(this.btnImportKey_Click);
-            // 
-            // btnExportKey
-            // 
-            this.btnExportKey.Location = new System.Drawing.Point(184, 112);
-            this.btnExportKey.Name = "btnExportKey";
-            this.btnExportKey.Size = new System.Drawing.Size(158, 30);
-            this.btnExportKey.TabIndex = 2;
-            this.btnExportKey.Text = "Xuất key ra file...";
-            this.btnExportKey.UseVisualStyleBackColor = true;
-            this.btnExportKey.Click += new System.EventHandler(this.btnExportKey_Click);
-            // 
-            // lblKeyStatus
-            // 
-            this.lblKeyStatus.Location = new System.Drawing.Point(16, 158);
-            this.lblKeyStatus.Name = "lblKeyStatus";
-            this.lblKeyStatus.Size = new System.Drawing.Size(492, 70);
-            this.lblKeyStatus.TabIndex = 5;
-            this.tabKey.ResumeLayout(false);
-            this.tabMqtt.BackColor = System.Drawing.Color.White;
-            this.tabMqtt.Location = new System.Drawing.Point(4, 24);
-            this.tabMqtt.Name = "tabMqtt";
-            this.tabMqtt.Padding = new System.Windows.Forms.Padding(3);
-            this.tabMqtt.Size = new System.Drawing.Size(532, 332);
-            this.tabMqtt.Text = "MQTT";
-            // 
             // lblMqttHost
             // 
             this.lblMqttHost.AutoSize = true;
@@ -853,11 +789,6 @@
         private System.Windows.Forms.TextBox txtImageHost;
         private System.Windows.Forms.NumericUpDown numImagePort;
         private System.Windows.Forms.TabPage tabMqtt;
-        private System.Windows.Forms.TabPage tabKey;
-        private System.Windows.Forms.Label lblKeyHint;
-        private System.Windows.Forms.Label lblKeyStatus;
-        private System.Windows.Forms.Button btnImportKey;
-        private System.Windows.Forms.Button btnExportKey;
         private System.Windows.Forms.Label lblMqttHost;
         private System.Windows.Forms.TextBox txtMqttHost;
         private System.Windows.Forms.NumericUpDown numMqttPort;

@@ -43,7 +43,7 @@ namespace STM_AnNinh.Forms.Setup.Notifications
         {
             JObject cfg = ReadStored(db, channel);
             foreach (string field in SecretFields(channel))
-                if (cfg[field] != null) cfg[field] = DbSecrets.RevealOrEmpty(db, (string)cfg[field], channel + "." + field);
+                if (cfg[field] != null) cfg[field] = DbSecrets.RevealOrEmpty((string)cfg[field], channel + "." + field);
             return cfg;
         }
 
@@ -56,7 +56,7 @@ namespace STM_AnNinh.Forms.Setup.Notifications
             try { cfg = JObject.Parse(json); }
             catch (JsonReaderException) { return json; }
             foreach (string field in SecretFields(channel))
-                if (cfg[field] != null) cfg[field] = DbSecrets.Reveal(db, (string)cfg[field]);
+                if (cfg[field] != null) cfg[field] = DbSecrets.Reveal((string)cfg[field]);
             return cfg.ToString(Formatting.None);
         }
 
@@ -64,11 +64,9 @@ namespace STM_AnNinh.Forms.Setup.Notifications
         public static void Save(Db db, string channel, JObject values)
         {
             string[] secrets = SecretFields(channel);
-            // không có key đúng thì không lưu: các ô mật trên form đang rỗng, ghi lại là mất
-            if (secrets.Length > 0) DbSecrets.RequireKey(db);
             JObject cfg = ReadStored(db, channel);
             foreach (var p in values.Properties())
-                cfg[p.Name] = Array.IndexOf(secrets, p.Name) >= 0 ? DbSecrets.Protect(db, (string)p.Value) : p.Value;
+                cfg[p.Name] = Array.IndexOf(secrets, p.Name) >= 0 ? DbSecrets.Protect((string)p.Value) : p.Value;
             Write(db, channel, cfg);
         }
 
