@@ -49,9 +49,12 @@ namespace STM_KhaiThac_AnNinh.Core.Security
         // Quyền là mã thật trong tbl_permissions (vd. "employee.view"); quyền đi theo vai trò, không lưu riêng từng người dùng.
 
         // Ứng dụng khai thác (client giám sát): quyền, vai trò, người dùng dùng chung + giám sát
-        public static readonly string[] AppModules = { "common", "giamsat" };
+        /// <summary>Module của phần mềm này.</summary>
+        public const string AppModule = "anninh_khaithac";
+        // Module mà phần mềm này thấy quyền, vai trò. Giá trị cuối là tên cũ (trước V004), giữ để chạy được với CSDL chưa nâng cấp.
+        public static readonly string[] AppModules = { "common", "anninh", AppModule, "giamsat" };
         // module gán cho vai trò tạo mới trong ứng dụng này
-        const string OwnModule = "giamsat";
+        const string OwnModule = "anninh";
 
         static void ShowTryError(string action)
         {

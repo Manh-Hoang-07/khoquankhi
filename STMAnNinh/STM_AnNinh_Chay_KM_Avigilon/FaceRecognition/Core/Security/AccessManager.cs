@@ -33,9 +33,12 @@ namespace STM_AnNinh.Core.Security
     public static class AccessManager
     {
         // Server giám sát: quyền, vai trò, người dùng dùng chung + giám sát + chỉ có ở server (thiết lập camera)
-        public static readonly string[] AppModules = { "common", "giamsat", "giamsat_server" };
+        /// <summary>Module của phần mềm này.</summary>
+        public const string AppModule = "anninh_xuly";
+        // Module mà phần mềm này thấy quyền, vai trò. Giá trị cuối là tên cũ (trước V004), giữ để chạy được với CSDL chưa nâng cấp.
+        public static readonly string[] AppModules = { "common", "anninh", AppModule, "giamsat", "giamsat_server" };
         // module gán cho vai trò tạo mới trong ứng dụng này
-        const string OwnModule = "giamsat";
+        const string OwnModule = "anninh";
 
         public static UserCollection users = new UserCollection();
         public static NhomUserCollection nhomUsers = new NhomUserCollection();

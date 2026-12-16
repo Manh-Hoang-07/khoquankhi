@@ -38,7 +38,10 @@ namespace STM_CanhBao.Core.Security
         public static User currentUser = null;
 
         // Quyền, vai trò, người dùng thuộc các module này mới hiển thị / đăng nhập được trong ứng dụng
-        public static readonly string[] AppModules = { "common", "canhbao" };
+        /// <summary>Module của phần mềm này.</summary>
+        public const string AppModule = "canhbao_khaithac";
+        // Module mà phần mềm này thấy quyền, vai trò.
+        public static readonly string[] AppModules = { "common", "canhbao", AppModule };
 
         // users collection
         public static readonly UserCollection users = new UserCollection();     

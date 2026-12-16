@@ -22,7 +22,7 @@ namespace STM_KhaiThac_AnNinh.Core.Logging
     public static class ActivityLog
     {
         /// <summary>Phần mềm ghi (cột module): anninh_xuly = CMS-AIS, anninh_khaithac = Khai thác.</summary>
-        public const string ModuleName = "anninh_khaithac";
+        public const string ModuleName = STM_KhaiThac_AnNinh.Core.Security.AccessManager.AppModule;
 
         public const string Ok = "ok";
         public const string Fail = "fail";

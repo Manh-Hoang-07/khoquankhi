@@ -13,7 +13,7 @@ namespace STM_KhaiThac_AnNinh.Data.Repository
         public string Code { get; set; }
         public string Resource { get; set; }
         public string Action { get; set; }
-        /// <summary>Nhóm chức năng của quyền (common, giamsat, giamsat_server, canhbao...) để mỗi ứng dụng chỉ hiển thị quyền của nó.</summary>
+        /// <summary>Nhóm chức năng của quyền (common, anninh, anninh_xuly, anninh_khaithac, canhbao...) để mỗi ứng dụng chỉ hiển thị quyền của nó.</summary>
         public string Module { get; set; }
         public string Description { get; set; }
     }
