@@ -2,10 +2,12 @@ using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
+using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Logging;
+using STM_AnNinh.Core.Plates;
 using STM_AnNinh.Core.Reports;
 using STM_AnNinh.Forms.Employees;
 using STM_AnNinh.Forms.Vehicles;
@@ -104,13 +106,18 @@ namespace STM_AnNinh.Forms.QuickAdd
             {
                 List<RecognizedPlate> found = await Task.Run(() => PlateRecognitionClient.Recognize(path, plateOptions));
                 if (current != session || IsDisposed) return;
-                plates = found;
+                // chỉ lấy biển đúng định dạng, cùng quy tắc với lúc camera tự nhận dạng
+                plates = found.Where(p => PlateFormat.GetVehicleType(p.Plate) != "").ToList();
                 for (int i = 0; i < plates.Count; i++)
                 {
                     using (Bitmap crop = Crop(plates[i].PlateRect))
                         AddItem(lvPlates, ilPlates, crop, plates[i].Plate);
                 }
-                lblPlateStatus.Text = plates.Count == 0 ? ReportText.T("Không thấy biển số.", "No plate found.") : "";
+                int skipped = found.Count - plates.Count;
+                if (skipped > 0)
+                    lblPlateStatus.Text = ReportText.T("Đã bỏ qua " + skipped + " biển sai định dạng.", "Skipped " + skipped + " plate(s) with an invalid format.");
+                else
+                    lblPlateStatus.Text = plates.Count == 0 ? ReportText.T("Không thấy biển số.", "No plate found.") : "";
                 picFrame.Invalidate();
             }
             catch (Exception ex)
