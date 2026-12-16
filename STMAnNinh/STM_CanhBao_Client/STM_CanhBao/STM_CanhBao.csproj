@@ -71,9 +71,6 @@
     <Reference Include="AutoUpdater.NET">
       <HintPath>..\References\AutoUpdater.NET.dll</HintPath>
     </Reference>
-    <Reference Include="log4net">
-      <HintPath>..\References\log4net.dll</HintPath>
-    </Reference>
     <Reference Include="Microsoft.VisualBasic" />
     <Reference Include="MQTTnet, Version=3.1.2.0, Culture=neutral, PublicKeyToken=b69712f52770c0a7, processorArchitecture=MSIL">
       <HintPath>..\packages\MQTTnet.3.1.2\lib\net461\MQTTnet.dll</HintPath>
@@ -427,10 +424,6 @@
   <ItemGroup>
     <None Include="Resources\NG_.png" />
     <Content Include="STMCanhBao.ico" />
-    <None Include="..\References\log4netsetting.config">
-      <Link>log4netsetting.config</Link>
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
     <None Include="Resources\Settings.ico" />
     <None Include="Resources\logoclock.png" />
     <None Include="Resources\LOGO_BB_1.png" />

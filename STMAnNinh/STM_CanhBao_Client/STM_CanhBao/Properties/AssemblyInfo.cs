@@ -34,4 +34,3 @@ using System.Runtime.InteropServices;
 // [assembly: AssemblyVersion("1.0.*")]
 [assembly: AssemblyVersion("11.02.5.2")]
 [assembly: AssemblyFileVersion("11.02.5.2")]
-[assembly: log4net.Config.XmlConfigurator(ConfigFile = "log4netsetting.config", Watch = true)]
