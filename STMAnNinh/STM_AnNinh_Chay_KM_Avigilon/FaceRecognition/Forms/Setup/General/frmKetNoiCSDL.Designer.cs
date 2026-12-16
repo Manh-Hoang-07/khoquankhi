@@ -29,6 +29,13 @@ namespace STM_AnNinh.Forms.Setup.General
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
+            this.tabKey = new System.Windows.Forms.TabPage();
+            this.lblKeyHint = new System.Windows.Forms.Label();
+            this.lblKeyStatus = new System.Windows.Forms.Label();
+            this.btnCreateKey = new System.Windows.Forms.Button();
+            this.btnImportKey = new System.Windows.Forms.Button();
+            this.btnExportKey = new System.Windows.Forms.Button();
+            this.tabKey.SuspendLayout();
             this.tabMain = new System.Windows.Forms.TabControl();
             this.tabKetNoi = new System.Windows.Forms.TabPage();
             this.grpMay = new System.Windows.Forms.GroupBox();
@@ -162,6 +169,7 @@ namespace STM_AnNinh.Forms.Setup.General
             this.tabMain.Controls.Add(this.tabKhac);
             this.tabMain.Controls.Add(this.tabVms);
             this.tabMain.Controls.Add(this.tabMqtt);
+            this.tabMain.Controls.Add(this.tabKey);
             this.tabMain.Location = new System.Drawing.Point(12, 12);
             this.tabMain.Name = "tabMain";
             this.tabMain.SelectedIndex = 0;
@@ -1041,6 +1049,68 @@ namespace STM_AnNinh.Forms.Setup.General
             //
             // tabMqtt
             //
+            // 
+            // tabKey
+            // 
+            this.tabKey.BackColor = System.Drawing.Color.White;
+            this.tabKey.Controls.Add(this.lblKeyHint);
+            this.tabKey.Controls.Add(this.lblKeyStatus);
+            this.tabKey.Controls.Add(this.btnCreateKey);
+            this.tabKey.Controls.Add(this.btnImportKey);
+            this.tabKey.Controls.Add(this.btnExportKey);
+            this.tabKey.Location = new System.Drawing.Point(4, 26);
+            this.tabKey.Name = "tabKey";
+            this.tabKey.Padding = new System.Windows.Forms.Padding(8);
+            this.tabKey.Size = new System.Drawing.Size(632, 300);
+            this.tabKey.TabIndex = 40;
+            this.tabKey.Text = "Key mã hóa";
+            this.tabKey.Enter += new System.EventHandler(this.tabKey_Enter);
+            // 
+            // lblKeyHint
+            // 
+            this.lblKeyHint.Location = new System.Drawing.Point(16, 16);
+            this.lblKeyHint.Name = "lblKeyHint";
+            this.lblKeyHint.Size = new System.Drawing.Size(592, 84);
+            this.lblKeyHint.TabIndex = 0;
+            this.lblKeyHint.Text = "Mật khẩu camera, mật khẩu email, token Zalo và các API key được mã hóa trước khi lưu vào CSDL. Cả hệ thống dùng chung một key: tạo một lần, các máy khác nhập lại key đó.\r\nXuất key ra file và cất ở nơi an toàn. Mất key là phải nhập lại toàn bộ các mật khẩu trên.";
+            // 
+            // btnCreateKey
+            // 
+            this.btnCreateKey.Location = new System.Drawing.Point(16, 112);
+            this.btnCreateKey.Name = "btnCreateKey";
+            this.btnCreateKey.Size = new System.Drawing.Size(158, 30);
+            this.btnCreateKey.TabIndex = 1;
+            this.btnCreateKey.Text = "Tạo key";
+            this.btnCreateKey.UseVisualStyleBackColor = true;
+            this.btnCreateKey.Click += new System.EventHandler(this.btnCreateKey_Click);
+            // 
+            // btnImportKey
+            // 
+            this.btnImportKey.Location = new System.Drawing.Point(184, 112);
+            this.btnImportKey.Name = "btnImportKey";
+            this.btnImportKey.Size = new System.Drawing.Size(158, 30);
+            this.btnImportKey.TabIndex = 2;
+            this.btnImportKey.Text = "Nhập key từ file...";
+            this.btnImportKey.UseVisualStyleBackColor = true;
+            this.btnImportKey.Click += new System.EventHandler(this.btnImportKey_Click);
+            // 
+            // btnExportKey
+            // 
+            this.btnExportKey.Location = new System.Drawing.Point(352, 112);
+            this.btnExportKey.Name = "btnExportKey";
+            this.btnExportKey.Size = new System.Drawing.Size(158, 30);
+            this.btnExportKey.TabIndex = 3;
+            this.btnExportKey.Text = "Xuất key ra file...";
+            this.btnExportKey.UseVisualStyleBackColor = true;
+            this.btnExportKey.Click += new System.EventHandler(this.btnExportKey_Click);
+            // 
+            // lblKeyStatus
+            // 
+            this.lblKeyStatus.Location = new System.Drawing.Point(16, 158);
+            this.lblKeyStatus.Name = "lblKeyStatus";
+            this.lblKeyStatus.Size = new System.Drawing.Size(592, 70);
+            this.lblKeyStatus.TabIndex = 5;
+            this.tabKey.ResumeLayout(false);
             this.tabMqtt.BackColor = System.Drawing.Color.White;
             this.tabMqtt.Controls.Add(this.grpMqtt);
             this.tabMqtt.Location = new System.Drawing.Point(4, 26);
@@ -1378,6 +1448,12 @@ namespace STM_AnNinh.Forms.Setup.General
         private System.Windows.Forms.Label lblGiaySau;
         private System.Windows.Forms.NumericUpDown numGiaySau;
         private System.Windows.Forms.TabPage tabMqtt;
+        private System.Windows.Forms.TabPage tabKey;
+        private System.Windows.Forms.Label lblKeyHint;
+        private System.Windows.Forms.Label lblKeyStatus;
+        private System.Windows.Forms.Button btnCreateKey;
+        private System.Windows.Forms.Button btnImportKey;
+        private System.Windows.Forms.Button btnExportKey;
         private System.Windows.Forms.GroupBox grpMqtt;
         private System.Windows.Forms.Label lblMqttHost;
         private System.Windows.Forms.TextBox txtMqttHost;

@@ -937,6 +937,12 @@
     </Compile>
     <Compile Include="Data\Pg\Db.cs" />
     <Compile Include="Data\Pg\PgOptions.cs" />
+    <Compile Include="..\..\Shared\Security\SecretCipher.cs">
+      <Link>Core\Security\Shared\SecretCipher.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Shared\Security\DbSecrets.cs">
+      <Link>Core\Security\Shared\DbSecrets.cs</Link>
+    </Compile>
     <Compile Include="Core\Stores\ConnectionStore.cs" />
     <Compile Include="Data\Pg\PgSetup.cs" />
     <Compile Include="Data\Pg\Crud\EntityMap.cs" />

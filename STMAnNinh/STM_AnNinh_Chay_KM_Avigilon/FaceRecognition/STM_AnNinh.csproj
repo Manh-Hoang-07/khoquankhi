@@ -776,6 +776,10 @@
       <Link>Database\V002__initial_data.sql</Link>
       <LogicalName>Migrations.V002__initial_data.sql</LogicalName>
     </EmbeddedResource>
+    <EmbeddedResource Include="..\Database\V003__encryption_info.sql">
+      <Link>Database\V003__encryption_info.sql</Link>
+      <LogicalName>Migrations.V003__encryption_info.sql</LogicalName>
+    </EmbeddedResource>
     <Compile Include="Data\Repository\CameraRepository.cs" />
     <Compile Include="Data\Repository\EventReportRepository.cs" />
     <Compile Include="Data\Repository\PlateEventSearch.cs" />
@@ -901,6 +905,12 @@
     <Compile Include="Data\Pg\DbBootstrapper.cs" />
     <Compile Include="Data\Repository\MachineRepository.cs" />
     <Compile Include="Data\Repository\MachineLayoutRepository.cs" />
+    <Compile Include="..\..\Shared\Security\SecretCipher.cs">
+      <Link>Core\Security\Shared\SecretCipher.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Shared\Security\DbSecrets.cs">
+      <Link>Core\Security\Shared\DbSecrets.cs</Link>
+    </Compile>
     <Compile Include="Core\Stores\ConnectionConfig.cs" />
     <Compile Include="Controls\Panels\ucServiceHeader.cs">
       <SubType>UserControl</SubType>

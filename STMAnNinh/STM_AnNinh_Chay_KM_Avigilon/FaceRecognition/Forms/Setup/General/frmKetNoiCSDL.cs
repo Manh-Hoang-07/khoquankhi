@@ -6,6 +6,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using Pg;
+using STM.Shared.Security;
 using STM_AnNinh.Core;
 using STM_AnNinh.Data.Repository;
 using STM_AnNinh.Core.Startup;
@@ -605,6 +606,73 @@ namespace STM_AnNinh.Forms.Setup.General
             lblMqttStatus.Text = text;
             lblMqttStatus.ForeColor = color;
             toolTip.SetToolTip(lblMqttStatus, text);
+        }
+        #endregion
+
+        #region key mã hóa
+        private async void tabKey_Enter(object sender, EventArgs e)
+        {
+            await RunKeyActionAsync(null);
+        }
+
+        private async void btnCreateKey_Click(object sender, EventArgs e)
+        {
+            await RunKeyActionAsync(db => DbSecrets.CreateKey(db));
+        }
+
+        private async void btnImportKey_Click(object sender, EventArgs e)
+        {
+            string path;
+            using (var dlg = new OpenFileDialog { Filter = "Key (*.key)|*.key|Tất cả|*.*" })
+            {
+                if (dlg.ShowDialog(this) != DialogResult.OK) return;
+                path = dlg.FileName;
+            }
+            await RunKeyActionAsync(db => DbSecrets.ImportKey(db, System.IO.File.ReadAllText(path)));
+        }
+
+        private async void btnExportKey_Click(object sender, EventArgs e)
+        {
+            string path;
+            using (var dlg = new SaveFileDialog { Filter = "Key (*.key)|*.key", FileName = "stm-anninh.key" })
+            {
+                if (dlg.ShowDialog(this) != DialogResult.OK) return;
+                path = dlg.FileName;
+            }
+            if (await RunKeyActionAsync(db => System.IO.File.WriteAllText(path, DbSecrets.ExportKey(db))))
+                ActivityLog.Record("config", "system.key.export", "Xuất key mã hóa", permission: "system.connection");
+        }
+
+        /// <summary>Chạy một thao tác với key trên CSDL đang nhập trong form rồi hiện trạng thái. action = null: chỉ kiểm tra.</summary>
+        async Task<bool> RunKeyActionAsync(Action<Db> action)
+        {
+            ConnectionConfig cfg = BuildConfig();
+            SetBusy(true);
+            tabKey.Enabled = false;
+            string error = null;
+            try
+            {
+                await Task.Run(() =>
+                {
+                    Db db = DatabaseBootstrap.OpenSetupDb(cfg);
+                    DbSecrets.Reset();
+                    if (action != null) action(db);
+                    DbSecrets.RequireKey(db);
+                });
+            }
+            catch (Exception ex)
+            {
+                error = ex.Message;
+            }
+            finally
+            {
+                DbSecrets.Reset();   // CSDL đang nhập trong form có thể khác CSDL phần mềm đang dùng
+                tabKey.Enabled = true;
+                SetBusy(false);
+            }
+            lblKeyStatus.Text = error ?? "Máy này đã có key, khớp với CSDL.";
+            lblKeyStatus.ForeColor = error == null ? MauOk : MauLoi;
+            return error == null;
         }
         #endregion
 

@@ -380,7 +380,10 @@ namespace STM_AnNinh.Core.Stores
             if (cfg.Mqtt == null) cfg.Mqtt = LoadMqtt(null, 0);
             // ghi phần riêng của máy trước: lỗi thì giữ nguyên connection.json đang có
             WriteMachine(cfg);
-            WriteAtomic(FilePath, ToFile(cfg).ToString(Formatting.Indented));
+            JObject file = ToFile(cfg);
+            string dataKey = STM.Shared.Security.DbSecrets.ReadStoredKey(FilePath);
+            if (dataKey != null) file[STM.Shared.Security.DbSecrets.FileProperty] = dataKey;
+            WriteAtomic(FilePath, file.ToString(Formatting.Indented));
         }
 
         static void WriteAtomic(string path, string text)

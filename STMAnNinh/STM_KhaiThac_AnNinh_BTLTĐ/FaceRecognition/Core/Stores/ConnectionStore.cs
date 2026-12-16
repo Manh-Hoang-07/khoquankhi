@@ -122,6 +122,8 @@ namespace STM_KhaiThac_AnNinh.Core.Stores
             lock (gate)
             {
                 c.Version = AppConnections.CurrentVersion;
+                // key chỉ do DbSecrets ghi: luôn giữ giá trị đang có trong file
+                c.DataKey = STM.Shared.Security.DbSecrets.ReadStoredKey(FilePath);
                 JsonConfigFile.Save(FilePath, c);
             }
         }
