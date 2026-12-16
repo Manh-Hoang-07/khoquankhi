@@ -13,6 +13,7 @@ using Newtonsoft.Json.Linq;
 using Pg;
 using STM_AnNinh.Core;
 using STM_AnNinh.Core.Logging;
+using STM_AnNinh.Forms.Setup.Notifications;
 
 namespace STM_AnNinh.Integration.Notify
 {
@@ -233,7 +234,7 @@ namespace STM_AnNinh.Integration.Notify
         {
             lock (tokenLock)
             {
-                string json = db.Scalar<string>("select config_json from tbl_notify_channel_config where channel = 'zalo'");
+                string json = NotifyConfigStore.GetForSend(db, NotifyConfigStore.Zalo);
                 JObject c = EmailChannel.ParseConfig(json, "zalo");
                 string access = (string)c["access_token"];
                 DateTime expires;
@@ -259,7 +260,7 @@ namespace STM_AnNinh.Integration.Notify
                 string newAccess = (string)t["access_token"];
                 string newRefresh = (string)t["refresh_token"];
                 if (string.IsNullOrEmpty(newAccess) || string.IsNullOrEmpty(newRefresh))
-                    throw new NotifyPermanentException("Làm mới token Zalo thất bại: " + text);
+                    throw new NotifyPermanentException("Làm mới token Zalo thất bại: " + (string)t["error"] + " " + (string)t["error_name"]);   // không nối response: có thể chứa token
 
                 int seconds = 3600;
                 int.TryParse((string)t["expires_in"], out seconds);
@@ -267,7 +268,10 @@ namespace STM_AnNinh.Integration.Notify
                 c["refresh_token"] = newRefresh;
                 c["expires_at"] = DateTime.UtcNow.AddSeconds(seconds > 0 ? seconds : 3600).ToString("o");
                 // Ghi ngay: refresh_token cũ đã bị vô hiệu, mất token mới là phải cấp lại bằng tay.
-                db.Execute("update tbl_notify_channel_config set config_json = @j, updated_at = now() where channel = 'zalo'", new { j = c.ToString(Formatting.None) });
+                NotifyConfigStore.Save(db, NotifyConfigStore.Zalo, new JObject
+                {
+                    ["access_token"] = newAccess, ["refresh_token"] = newRefresh, ["expires_at"] = c["expires_at"]
+                });
                 return newAccess;
             }
         }

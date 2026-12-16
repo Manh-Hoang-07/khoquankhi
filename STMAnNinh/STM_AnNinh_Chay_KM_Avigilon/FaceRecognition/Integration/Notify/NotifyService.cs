@@ -232,7 +232,7 @@ namespace STM_AnNinh.Integration.Notify
                 {
                     INotifyChannel ch;
                     if (!channels.TryGetValue(item.Channel ?? "", out ch)) throw new NotifyPermanentException("Kênh không hỗ trợ: " + item.Channel);
-                    string cfg = db.Scalar<string>("select config_json from tbl_notify_channel_config where channel = @c", new { c = ch.Name });
+                    string cfg = STM_AnNinh.Forms.Setup.Notifications.NotifyConfigStore.GetForSend(db, ch.Name);
                     // Ảnh có thể ở máy xử lý khác: lấy về máy này trước; không lấy được thì vẫn gửi chữ
                     item.ImagePath = NotifyQueue.ImageForSend(item.ImagePath);
                     ch.Send(item, cfg);

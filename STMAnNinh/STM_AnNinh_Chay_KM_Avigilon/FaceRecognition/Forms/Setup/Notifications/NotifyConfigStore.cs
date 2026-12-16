@@ -2,6 +2,7 @@ using System;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using Pg;
+using STM.Shared.Security;
 
 namespace STM_AnNinh.Forms.Setup.Notifications
 {
@@ -13,30 +14,73 @@ namespace STM_AnNinh.Forms.Setup.Notifications
     {
         public const string Email = "email", Zalo = "zalo", Sms = "sms", Speaker = "speaker";
 
-        public static JObject Get(Db db, string channel)
+        /// <summary>Các khóa được mã hóa trước khi ghi CSDL.</summary>
+        static string[] SecretFields(string channel)
         {
-            string json = db.Scalar<string>("select config_json from tbl_notify_channel_config where channel = @channel", new { channel });
+            switch (channel)
+            {
+                case Email: return new[] { "password" };
+                case Zalo: return new[] { "secret_key", "access_token", "refresh_token" };
+                default: return new string[0];
+            }
+        }
+
+        static string ReadJson(Db db, string channel)
+        {
+            return db.Scalar<string>("select config_json from tbl_notify_channel_config where channel = @channel", new { channel });
+        }
+
+        // nguyên như trong CSDL, giá trị mật còn mã hóa
+        static JObject ReadStored(Db db, string channel)
+        {
+            string json = ReadJson(db, channel);
             try { return string.IsNullOrWhiteSpace(json) ? new JObject() : JObject.Parse(json); }
             catch (Exception) { return new JObject(); }
+        }
+
+        /// <summary>Cấu hình với giá trị mật đã giải mã; giá trị không giải được (chưa có key) trả rỗng.</summary>
+        public static JObject Get(Db db, string channel)
+        {
+            JObject cfg = ReadStored(db, channel);
+            foreach (string field in SecretFields(channel))
+                if (cfg[field] != null) cfg[field] = DbSecrets.RevealOrEmpty(db, (string)cfg[field], channel + "." + field);
+            return cfg;
+        }
+
+        /// <summary>Cấu hình để gửi tin: null nếu kênh chưa cấu hình; không giải mã được thì ném <see cref="SecretKeyException"/>.</summary>
+        public static string GetForSend(Db db, string channel)
+        {
+            string json = ReadJson(db, channel);
+            if (string.IsNullOrWhiteSpace(json)) return json;
+            JObject cfg;
+            try { cfg = JObject.Parse(json); }
+            catch (JsonReaderException) { return json; }
+            foreach (string field in SecretFields(channel))
+                if (cfg[field] != null) cfg[field] = DbSecrets.Reveal(db, (string)cfg[field]);
+            return cfg.ToString(Formatting.None);
         }
 
         /// <summary>Ghi cấu hình: các khóa trong <paramref name="values"/> đè lên cấu hình cũ, khóa khác (enabled, expires_at...) giữ nguyên.</summary>
         public static void Save(Db db, string channel, JObject values)
         {
-            JObject cfg = Get(db, channel);
-            foreach (var p in values.Properties()) cfg[p.Name] = p.Value;
+            string[] secrets = SecretFields(channel);
+            // không có key đúng thì không lưu: các ô mật trên form đang rỗng, ghi lại là mất
+            if (secrets.Length > 0) DbSecrets.RequireKey(db);
+            JObject cfg = ReadStored(db, channel);
+            foreach (var p in values.Properties())
+                cfg[p.Name] = Array.IndexOf(secrets, p.Name) >= 0 ? DbSecrets.Protect(db, (string)p.Value) : p.Value;
             Write(db, channel, cfg);
         }
 
         public static bool IsEnabled(Db db, string channel)
         {
-            JObject c = Get(db, channel);
+            JObject c = ReadStored(db, channel);
             return c["enabled"] != null && c["enabled"].Type == JTokenType.Boolean && (bool)c["enabled"];
         }
 
         public static void SetEnabled(Db db, string channel, bool enabled)
         {
-            JObject cfg = Get(db, channel);
+            JObject cfg = ReadStored(db, channel);
             cfg["enabled"] = enabled;
             Write(db, channel, cfg);
         }
