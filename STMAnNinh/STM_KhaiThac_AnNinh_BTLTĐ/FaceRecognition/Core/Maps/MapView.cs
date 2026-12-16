@@ -13,6 +13,9 @@ namespace STM_KhaiThac_AnNinh.Core.Maps
         /// <summary>Đã cấu hình máy chủ bản đồ trong Tùy chọn hay chưa.</summary>
         public static bool IsConfigured { get { return Template != ""; } }
 
+        /// <summary>Các màn hình bản đồ dùng máy chủ bản đồ trong mạng LAN (ngược lại: Google Maps).</summary>
+        public static bool UseOffline { get { return IsConfigured; } }
+
         static string Template
         {
             get { return AppState.configs == null ? "" : MapServer.TileTemplate(AppState.configs.mapServerUrl); }

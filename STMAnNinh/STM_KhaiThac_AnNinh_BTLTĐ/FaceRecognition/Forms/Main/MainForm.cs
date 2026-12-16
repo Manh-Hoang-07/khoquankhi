@@ -123,6 +123,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
             timerStatus.Start();
 
             AppState.configs.LoadAppSettingFile();
+            // Chromium của bản đồ offline khởi động sẵn trong lúc người dùng đăng nhập
+            Core.Maps.MapWarmup.Start(this);
 
             #region login
             Login(null);
