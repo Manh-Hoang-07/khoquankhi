@@ -9,6 +9,7 @@ Một CSDL dùng chung cho mọi phần mềm. Định nghĩa bảng, cột, ind
 | `V001__initial_schema.sql` | Cấu trúc |
 | `V002__initial_data.sql` | Quyền, vai trò, tài khoản, danh mục, cấu hình |
 | `V003__activity_log.sql` | Nhật ký hoạt động: thêm cột có cấu trúc cho `tbl_logs`, `tbl_options.log_retention_months` |
+| `V004__module_names.sql` | Đổi tên module của quyền và vai trò cho thống nhất (xem mục "Giá trị module") |
 
 - CMS-AIS nhúng các file này và tự chạy; `tao_db.ps1` chạy cùng file khi dựng tay. Lịch sử ở `tbl_schema_versions` (module `anninh_xuly`).
 - **Không sửa file đã phát hành** (kiểm tra checksum). Thay đổi mới đặt ở file `Vxxx__*.sql` tiếp theo và khai `<EmbeddedResource>` trong `STM_AnNinh.csproj`.
@@ -75,3 +76,18 @@ CMS-AIS và Khai thác cùng ghi vào bảng này; mỗi dòng là một thao t�
 | `description` | câu mô tả tiếng Việt cho người đọc (có từ trước, dòng cũ chỉ có cột này) |
 
 Số tháng giữ log ở `tbl_options.log_retention_months` (mặc định 12; NULL hoặc <= 0 là giữ mãi). CMS-AIS tự xóa log quá hạn trong lượt bảo trì dữ liệu (`DataMaintenance`); chưa có ô chỉnh trên giao diện, đổi thẳng trong CSDL.
+
+## Giá trị module
+
+Cột `module` của `tbl_permissions`, `tbl_roles` và `tbl_logs` dùng chung một bộ tên: `common` là mọi phần mềm, `<sản phẩm>` là cả hai app của sản phẩm, `<sản phẩm>_xuly` và `<sản phẩm>_khaithac` là riêng một app.
+
+| Phần mềm | Module của app (ghi vào `tbl_logs`) | Thấy quyền, vai trò của module | Tên cũ còn nhận |
+|---|---|---|---|
+| CMS-AIS | `anninh_xuly` | `common`, `anninh`, `anninh_xuly` | `giamsat`, `giamsat_server` |
+| Khai thác | `anninh_khaithac` | `common`, `anninh`, `anninh_khaithac` | `giamsat` |
+| Cảnh báo Server | `canhbao_xuly` | `common`, `canhbao`, `canhbao_xuly` | `canhbao_server` |
+| Cảnh báo Client | `canhbao_khaithac` | `common`, `canhbao`, `canhbao_khaithac` | |
+
+- Mỗi app khai báo cứng `AppModule` và `AppModules` trong `Core/Security/AccessManager.cs`.
+- Quyền và vai trò có thể mang tên sản phẩm (ví dụ `report.export` là `anninh`). Log luôn ghi tên app, không ghi `common` hay tên sản phẩm.
+- `tbl_schema_versions.module` là khóa lịch sử migrate, không thuộc bộ tên này và không được đổi.
