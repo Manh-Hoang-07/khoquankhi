@@ -74,11 +74,9 @@ namespace STM_CanhBao.Core.Security
             bool owner = IsOwner;
             return VisibleRoles().Where(r => owner || r.Code != RbacRepository.OwnerRoleCode).ToList();
         }
-        // Load Users (đăng nhập và mật khẩu lưu mã hóa bằng CryptorEngine; quyền lấy từ vai trò)
+        // Load Users (mật khẩu lưu dạng băm PBKDF2; quyền lấy từ vai trò)
         public static void LoadUser()
         {
-            UpgradeLegacyCredentials();
-
             users.Clear();
             try
             {
@@ -159,42 +157,11 @@ namespace STM_CanhBao.Core.Security
             }
         }
 
-        /// <summary>Chuyển login/mật khẩu cũ (mã hóa hai chiều của CryptorEngine) sang login chữ thường + mật khẩu PBKDF2; chạy khi nạp người dùng. Lỗi chỉ ghi log.</summary>
-        static void UpgradeLegacyCredentials()
-        {
-            try
-            {
-                int n = Repo.Rbac.UpgradeLegacyCredentials(s => CryptorEngine.Decrypt(s, true));
-                if (n > 0) AppLog.Add(LogType.Info, LogModule.App, "Đã chuyển tài khoản sang định dạng mới (login chữ thường, mật khẩu PBKDF2).", data: new { n = n });
-            }
-            catch (Exception ex)
-            {
-                AppLog.Add(LogType.Error, LogModule.App, "Không nâng cấp được mật khẩu người dùng", ex);
-            }
-        }
-
-        /// <summary>
-        /// Kiểm tra mật khẩu của người dùng đã nạp. Mật khẩu được so với chuỗi băm PBKDF2; mật khẩu cũ chưa được nâng cấp
-        /// (ví dụ DB vừa chuyển sang) vẫn so được và được băm lại ngay khi đúng.
-        /// </summary>
+        /// <summary>Kiểm tra mật khẩu của người dùng đã nạp, so với chuỗi băm PBKDF2.</summary>
         public static bool CheckPassword(User user, string password)
         {
             if (user == null || password == null) return false;
-            if (PasswordHasher.IsHash(user.PasswordHash)) return PasswordHasher.Verify(password, user.PasswordHash);
-
-            string plain = CryptorEngine.Decrypt(user.PasswordHash ?? "", true);
-            if (plain == "" || plain != password) return false;
-            try
-            {
-                string hash = PasswordHasher.Hash(password);
-                Repo.Rbac.ChangePassword(user.ID, hash);
-                user.PasswordHash = hash;
-            }
-            catch (Exception ex)
-            {
-                AppLog.Add(LogType.Error, LogModule.App, "Không băm lại được mật khẩu người dùng", ex, new { userID = user.ID });
-            }
-            return true;
+            return PasswordHasher.IsHash(user.PasswordHash) && PasswordHasher.Verify(password, user.PasswordHash);
         }
 
         /// <summary>Đăng nhập: trả người dùng nếu đúng tên đăng nhập và mật khẩu, ngược lại null.</summary>

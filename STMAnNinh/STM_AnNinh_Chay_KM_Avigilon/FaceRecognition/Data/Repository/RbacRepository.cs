@@ -261,50 +261,6 @@ namespace STM_AnNinh.Data.Repository
             db.Execute("delete from tbl_users where id = @id", new { id });
         }
 
-        /// <summary>
-        /// Chuyển tài khoản cũ sang định dạng mới: login (chuỗi mã hóa 3DES của CryptorEngine) về chữ thường, mật khẩu (mã hóa hai chiều) về băm PBKDF2.
-        /// <paramref name="legacyDecrypt"/> giải mã chuỗi cũ, trả rỗng nếu không phải chuỗi mã hóa (login/mật khẩu đã ở định dạng mới thì giữ nguyên).
-        /// Chạy được nhiều lần / nhiều máy cùng lúc: chỉ cập nhật dòng còn nguyên giá trị cũ. Trả số tài khoản đã chuyển.
-        /// </summary>
-        public int UpgradeLegacyCredentials(Func<string, string> legacyDecrypt)
-        {
-            int n = 0;
-            foreach (var row in db.Query<LegacyUserRow>("select id as Id, login as Login, password as Password from tbl_users order by id"))
-            {
-                string newLogin = null, newPassword = null;
-
-                string plainLogin = legacyDecrypt(row.Login ?? "");
-                if (IsPlainText(plainLogin) && plainLogin != row.Login) newLogin = plainLogin;
-
-                if (!string.IsNullOrEmpty(row.Password) && !PasswordHasher.IsHash(row.Password))
-                {
-                    string plain = legacyDecrypt(row.Password);
-                    if (!string.IsNullOrEmpty(plain)) newPassword = PasswordHasher.Hash(plain);
-                }
-                if (newLogin == null && newPassword == null) continue;
-
-                try
-                {
-                    n += db.Execute("update tbl_users set login = coalesce(@newLogin::varchar, login), password = coalesce(@newPassword::text, password), updated_at = now() " +
-                                    "where id = @id and login = @oldLogin and password = @oldPassword",
-                        new { newLogin, newPassword, id = row.Id, oldLogin = row.Login, oldPassword = row.Password });
-                }
-                catch (Npgsql.PostgresException)
-                {
-                    // ví dụ login sau khi giải mã trùng một tài khoản khác: bỏ qua dòng này (lỗi đã được ghi log), tài khoản còn lại vẫn được chuyển
-                }
-            }
-            return n;
-        }
-
-        // kết quả giải mã hợp lệ là chuỗi chữ thường: không rỗng, không có ký tự lỗi/điều khiển (tránh nhầm login chữ vô tình giải mã "được")
-        static bool IsPlainText(string s)
-        {
-            return !string.IsNullOrEmpty(s) && !s.Any(c => c == '\uFFFD' || char.IsControl(c));
-        }
-
-        class LegacyUserRow { public int Id { get; set; } public string Login { get; set; } public string Password { get; set; } }
-
         public void ChangePassword(int userId, string passwordHash)
         {
             db.Execute("update tbl_users set password = @p, updated_at = now() where id = @id", new { p = passwordHash, id = userId });
