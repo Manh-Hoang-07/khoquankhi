@@ -776,6 +776,9 @@
       <Link>Database\V002__initial_data.sql</Link>
       <LogicalName>Migrations.V002__initial_data.sql</LogicalName>
     </EmbeddedResource>
+    <Compile Include="Core\Backup\BackupService.cs" />
+    <Compile Include="Core\Backup\BackupSettings.cs" />
+    <Compile Include="Core\Backup\PgTools.cs" />
     <Compile Include="Data\Repository\CameraRepository.cs" />
     <Compile Include="Data\Repository\EventReportRepository.cs" />
     <Compile Include="Data\Repository\PlateEventSearch.cs" />

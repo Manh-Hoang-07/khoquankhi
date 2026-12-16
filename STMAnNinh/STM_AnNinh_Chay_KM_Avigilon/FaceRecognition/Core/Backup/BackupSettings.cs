@@ -1,0 +1,43 @@
+using System;
+using System.IO;
+using System.Text;
+using Newtonsoft.Json;
+using STM_AnNinh.Core.Common;
+
+namespace STM_AnNinh.Core.Backup
+{
+    /// <summary>Thiết lập sao lưu CSDL của riêng máy này, lưu ở backup.json cạnh file kết nối.</summary>
+    public class BackupSettings
+    {
+        /// <summary>Máy này tự sao lưu theo lịch. Chỉ bật trên một máy.</summary>
+        public bool Enabled { get; set; }
+        public int Hour { get; set; } = 2;
+        public int Minute { get; set; }
+        public string Folder { get; set; } = "";
+        /// <summary>Nơi chép thêm một bản (ổ khác, NAS); để trống là không chép.</summary>
+        public string CopyFolder { get; set; } = "";
+        public int KeepDaily { get; set; } = 14;
+        public int KeepMonthly { get; set; } = 12;
+
+        public static string FilePath
+        {
+            get { return Path.Combine(Edition.ConfigDir, "backup.json"); }
+        }
+
+        /// <summary>Chưa có file thì trả mặc định (tắt). File hỏng thì ném lỗi, không âm thầm coi là tắt.</summary>
+        public static BackupSettings Load()
+        {
+            if (!File.Exists(FilePath)) return new BackupSettings();
+            return JsonConvert.DeserializeObject<BackupSettings>(File.ReadAllText(FilePath, Encoding.UTF8)) ?? new BackupSettings();
+        }
+
+        public void Save()
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(FilePath));
+            string tmp = FilePath + ".tmp";
+            File.WriteAllText(tmp, JsonConvert.SerializeObject(this, Formatting.Indented), new UTF8Encoding(false));
+            if (File.Exists(FilePath)) File.Replace(tmp, FilePath, null);
+            else File.Move(tmp, FilePath);
+        }
+    }
+}
