@@ -54,7 +54,7 @@ namespace STM_KhaiThac_AnNinh.Integration.Mqtt
             try
             {
                 StopMQTT_Subcriber();
-                MqttEndpoint mqtt = ConnectionStore.LoadMqtt(AppState.configs.thongTinMQTTServer.serverIP, AppState.configs.thongTinMQTTServer.serverPort);
+                MqttEndpoint mqtt = ConnectionStore.LoadMqtt();
                 if (mqtt == null || string.IsNullOrWhiteSpace(mqtt.Host))
                 {
                     AppLog.Add(LogType.Warning, LogModule.App, "Chưa nhập máy chủ MQTT trong Cấu hình CSDL, không nhận sự kiện thời gian thực");

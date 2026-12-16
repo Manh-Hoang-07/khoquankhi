@@ -86,31 +86,12 @@ namespace STM_KhaiThac_AnNinh.Core.Stores
             }
         }
 
-        /// <summary>
-        /// Máy chủ MQTT trong connections.json. File chưa có mục "mqtt" (bản cũ lấy IP, cổng từ CSDL và viết cứng tài khoản)
-        /// thì ghi IP, cổng cũ kèm tài khoản cũ vào file để cập nhật phần mềm không mất kết nối. null = chưa cấu hình.
-        /// </summary>
-        public static MqttEndpoint LoadMqtt(string legacyHost, int legacyPort)
+        /// <summary>Máy chủ và tài khoản MQTT, chỉ lấy từ mục "mqtt" trong connections.json. null = chưa cấu hình.</summary>
+        public static MqttEndpoint LoadMqtt()
         {
-            lock (gate)
-            {
-                string error;
-                AppConnections c = Load(out error);
-                if (c == null) return null;
-                if (c.Mqtt != null || string.IsNullOrWhiteSpace(legacyHost)) return c.Mqtt;
-
-                c.Mqtt = new MqttEndpoint { Host = legacyHost.Trim(), Port = legacyPort, Username = "username", Password = ConnectionSecret.Protect("password") };
-                try
-                {
-                    Save(c);
-                    AppLog.Add(LogType.Info, LogModule.App, "Đã chuyển cấu hình MQTT sang connections.json", data: new { host = c.Mqtt.Host, port = c.Mqtt.Port });
-                }
-                catch (Exception ex)
-                {
-                    AppLog.Add(LogType.Error, LogModule.App, "Không ghi được cấu hình MQTT", ex);
-                }
-                return c.Mqtt;
-            }
+            string error;
+            AppConnections c = Load(out error);
+            return c != null ? c.Mqtt : null;
         }
 
         /// <summary>Ghi file. Lỗi thì ném.</summary>

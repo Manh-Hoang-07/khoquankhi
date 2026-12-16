@@ -280,7 +280,7 @@ namespace STM_AnNinh.Forms.Main
                 if (AppState.configs.thongTinMQTTServer.isSuDungMQTT)
                 {
                     // mqtt pulisher
-                    var mqtt = STM_AnNinh.Core.Stores.ConnectionConfigStore.LoadMqtt(AppState.configs.thongTinMQTTServer.serverIP, AppState.configs.thongTinMQTTServer.serverPort);
+                    var mqtt = STM_AnNinh.Core.Stores.ConnectionConfigStore.LoadMqtt();
                     if (mqtt == null || string.IsNullOrWhiteSpace(mqtt.Host))
                     {
                         AppLog.Add(LogType.Warning, LogModule.UI, "Đã bật đẩy sự kiện lên MQ nhưng chưa nhập máy chủ MQTT trong Cấu hình CSDL");

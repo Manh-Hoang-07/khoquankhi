@@ -38,8 +38,6 @@ namespace STM_CanhBao.Forms.Setup.General
             string loadError;
             AppConnections saved = ConnectionStore.Load(out loadError);
             savedMqtt = saved != null ? saved.Mqtt : null;
-            if (savedMqtt == null && AppState.configs != null && AppState.configs.isDaySuKienLenMQTT)
-                savedMqtt = ConnectionStore.LoadMqtt(AppState.configs.ipMQTTServer, AppState.configs.portMQTTServer);
             MqttEndpoint m = savedMqtt ?? new MqttEndpoint();
             txtMqttHost.Text = m.Host;
             numMqttPort.Value = m.Port > 0 && m.Port <= numMqttPort.Maximum ? m.Port : 1883;

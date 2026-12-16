@@ -327,24 +327,16 @@ namespace STM_AnNinh.Core.Stores
         }
 
         /// <summary>
-        /// Máy chủ MQTT trong connection.json. File chưa có mục "mqtt" (bản cũ lưu IP, cổng trong CSDL và viết cứng tài khoản)
-        /// thì ghi IP, cổng cũ kèm tài khoản cũ vào file để cập nhật phần mềm không mất kết nối. null = chưa cấu hình.
+        /// Máy chủ và tài khoản MQTT, chỉ lấy từ mục "mqtt" trong connection.json. null = chưa cấu hình.
         /// </summary>
-        public static MqttEndpointConfig LoadMqtt(string legacyHost, int legacyPort)
+        public static MqttEndpointConfig LoadMqtt()
         {
             try
             {
                 if (!File.Exists(FilePath)) return null;
                 JObject root = JObject.Parse(File.ReadAllText(FilePath, Encoding.UTF8));
                 JObject section = Section(root, "mqtt");
-                if (section != null) return ReadMqtt(section);
-                if (string.IsNullOrWhiteSpace(legacyHost) || root.GetValue("version", StringComparison.OrdinalIgnoreCase) == null) return null;
-
-                var m = new MqttEndpointConfig { Host = legacyHost.Trim(), Port = legacyPort, Username = "username", Password = "password" };
-                root["mqtt"] = MqttToFile(m);
-                WriteAtomic(FilePath, root.ToString(Formatting.Indented));
-                AppLog.Add(LogType.Info, LogModule.Db, "Đã chuyển cấu hình MQTT sang connection.json", data: new { host = m.Host, port = m.Port });
-                return m;
+                return section != null ? ReadMqtt(section) : null;
             }
             catch (Exception ex)
             {
@@ -376,8 +368,8 @@ namespace STM_AnNinh.Core.Stores
 
         public static void Save(ConnectionConfig cfg)
         {
-            // cấu hình trong bộ nhớ có thể nạp trước khi mục "mqtt" được chuyển sang file: không làm mất mục đó
-            if (cfg.Mqtt == null) cfg.Mqtt = LoadMqtt(null, 0);
+            // cấu hình trong bộ nhớ không có mục "mqtt": giữ mục đang có trong file
+            if (cfg.Mqtt == null) cfg.Mqtt = LoadMqtt();
             // ghi phần riêng của máy trước: lỗi thì giữ nguyên connection.json đang có
             WriteMachine(cfg);
             JObject file = ToFile(cfg);

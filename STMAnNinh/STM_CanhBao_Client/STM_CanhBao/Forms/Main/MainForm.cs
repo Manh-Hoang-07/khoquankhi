@@ -80,7 +80,7 @@ namespace STM_CanhBao.Forms.Main
             if (AppState.configs.isDaySuKienLenMQTT)
             {
                 // mqtt pulisher
-                var mqtt = STM_CanhBao.Core.Stores.ConnectionStore.LoadMqtt(AppState.configs.ipMQTTServer, AppState.configs.portMQTTServer);
+                var mqtt = STM_CanhBao.Core.Stores.ConnectionStore.LoadMqtt();
                 if (mqtt == null || string.IsNullOrWhiteSpace(mqtt.Host))
                     AppLog.Add(LogType.Warning, LogModule.UI, "Đã bật sự kiện thời gian thực nhưng chưa nhập máy chủ MQTT trong Cấu hình kết nối");
                 else
