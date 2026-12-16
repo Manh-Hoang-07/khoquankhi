@@ -63,7 +63,7 @@
             this.panelFilter.Dock = System.Windows.Forms.DockStyle.Top;
             this.panelFilter.Location = new System.Drawing.Point(0, 0);
             this.panelFilter.Name = "panelFilter";
-            this.panelFilter.Size = new System.Drawing.Size(1180, 156);
+            this.panelFilter.Size = new System.Drawing.Size(1180, 191);
             this.panelFilter.TabIndex = 0;
             //
             // time
@@ -89,51 +89,51 @@
             //
             this.cbxCategory.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cbxCategory.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.cbxCategory.Location = new System.Drawing.Point(600, 14);
+            this.cbxCategory.Location = new System.Drawing.Point(246, 112);
             this.cbxCategory.Name = "cbxCategory";
             this.cbxCategory.Size = new System.Drawing.Size(220, 25);
-            this.cbxCategory.TabIndex = 7;
+            this.cbxCategory.TabIndex = 3;
             //
             // cbxResult
             //
             this.cbxResult.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cbxResult.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.cbxResult.Location = new System.Drawing.Point(600, 48);
+            this.cbxResult.Location = new System.Drawing.Point(476, 112);
             this.cbxResult.Name = "cbxResult";
             this.cbxResult.Size = new System.Drawing.Size(220, 25);
-            this.cbxResult.TabIndex = 8;
+            this.cbxResult.TabIndex = 4;
             //
             // txtSearch
             //
-            this.txtSearch.Location = new System.Drawing.Point(246, 112);
+            this.txtSearch.Location = new System.Drawing.Point(16, 147);
             this.txtSearch.Name = "txtSearch";
             STM_KhaiThac_AnNinh.Controls.Common.AppTheme.SetPlaceholder(this.txtSearch, "Tìm theo nội dung thao tác...");
             this.txtSearch.AutoSize = false;
-            this.txtSearch.Size = new System.Drawing.Size(320, 25);
-            this.txtSearch.TabIndex = 3;
+            this.txtSearch.Size = new System.Drawing.Size(450, 25);
+            this.txtSearch.TabIndex = 5;
             this.txtSearch.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtSearch_KeyPress);
             //
             // btnFind
             //
-            this.btnFind.Location = new System.Drawing.Point(576, 112);
+            this.btnFind.Location = new System.Drawing.Point(476, 147);
             this.btnFind.Name = "btnFind";
             this.btnFind.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(79)))), ((int)(((byte)(159)))));
             this.btnFind.FlatAppearance.BorderSize = 0;
             this.btnFind.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnFind.ForeColor = System.Drawing.Color.White;
             this.btnFind.UseVisualStyleBackColor = false;
-            this.btnFind.Size = new System.Drawing.Size(140, 25);
-            this.btnFind.TabIndex = 4;
+            this.btnFind.Size = new System.Drawing.Size(105, 25);
+            this.btnFind.TabIndex = 6;
             this.btnFind.Text = "Tìm kiếm";
             this.btnFind.Click += new System.EventHandler(this.btnFind_Click);
             //
             // btnXuatExcell
             //
-            this.btnXuatExcell.Location = new System.Drawing.Point(724, 112);
+            this.btnXuatExcell.Location = new System.Drawing.Point(591, 147);
             this.btnXuatExcell.Name = "btnXuatExcell";
             this.btnXuatExcell.UseVisualStyleBackColor = true;
-            this.btnXuatExcell.Size = new System.Drawing.Size(130, 25);
-            this.btnXuatExcell.TabIndex = 5;
+            this.btnXuatExcell.Size = new System.Drawing.Size(105, 25);
+            this.btnXuatExcell.TabIndex = 7;
             this.btnXuatExcell.Text = "Xuất file ▾";
             this.btnXuatExcell.Click += new System.EventHandler(this.btnXuatExcell_Click);
             //
@@ -167,10 +167,10 @@
             //
             this.panelBody.Controls.Add(this.dataGridView);
             this.panelBody.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panelBody.Location = new System.Drawing.Point(0, 156);
+            this.panelBody.Location = new System.Drawing.Point(0, 191);
             this.panelBody.Name = "panelBody";
             this.panelBody.Padding = new System.Windows.Forms.Padding(16, 0, 16, 0);
-            this.panelBody.Size = new System.Drawing.Size(1180, 360);
+            this.panelBody.Size = new System.Drawing.Size(1180, 361);
             this.panelBody.TabIndex = 1;
             //
             // dataGridView
@@ -220,7 +220,7 @@
             this.dataGridView.RowHeadersVisible = false;
             this.dataGridView.RowTemplate.Height = 34;
             this.dataGridView.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dataGridView.Size = new System.Drawing.Size(1148, 360);
+            this.dataGridView.Size = new System.Drawing.Size(1148, 361);
             this.dataGridView.TabIndex = 0;
             //
             // STT
