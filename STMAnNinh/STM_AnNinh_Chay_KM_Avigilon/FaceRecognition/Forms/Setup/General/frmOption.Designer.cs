@@ -158,7 +158,6 @@
             this.chkAutoStartWithWindows = new System.Windows.Forms.CheckBox();
             this.tabElasticSearch = new System.Windows.Forms.TabControl();
             this.tabPage3 = new System.Windows.Forms.TabPage();
-            this.lblMqSection = new System.Windows.Forms.Label();
             this.lblServiceSection = new System.Windows.Forms.Label();
             this.lblSvcKM = new System.Windows.Forms.Label();
             this.lblSvcEMO = new System.Windows.Forms.Label();
@@ -167,12 +166,7 @@
             this.lblSvcFIGHT = new System.Windows.Forms.Label();
             this.lblSvcPOSE = new System.Windows.Forms.Label();
             this.lblSvcPLATE = new System.Windows.Forms.Label();
-            this.groupBox12 = new System.Windows.Forms.Panel();
             this.chkDaySuKienLenMQTT = new System.Windows.Forms.CheckBox();
-            this.label46 = new System.Windows.Forms.Label();
-            this.numPortServerMQ = new System.Windows.Forms.NumericUpDown();
-            this.txtIPServerMQ = new System.Windows.Forms.TextBox();
-            this.label50 = new System.Windows.Forms.Label();
             this.groupBoxBienSo = new System.Windows.Forms.Panel();
             this.txtBienSoPath = new System.Windows.Forms.TextBox();
             this.btnBrowseBienSoPath = new FontAwesome.Sharp.IconButton();
@@ -389,8 +383,6 @@
             this.groupBox2.SuspendLayout();
             this.tabElasticSearch.SuspendLayout();
             this.tabPage3.SuspendLayout();
-            this.groupBox12.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numPortServerMQ)).BeginInit();
             this.groupBoxBienSo.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numAPIBienSoPort)).BeginInit();
             this.groupBoxKhungXuong.SuspendLayout();
@@ -1344,6 +1336,7 @@
             this.grpNotify.Controls.Add(this.chkSpeaker);
             this.grpNotify.Controls.Add(this.chkZalo);
             this.grpNotify.Controls.Add(this.chkEmail);
+            this.grpNotify.Controls.Add(this.chkDaySuKienLenMQTT);
             this.grpNotify.Name = "grpNotify";
             this.grpNotify.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.grpNotify.Controls.Add(this.hdr_grpNotify);
@@ -1483,9 +1476,6 @@
             // 
             // groupBox12
             // 
-            resources.ApplyResources(this.groupBox12, "groupBox12");
-            this.groupBox12.Name = "groupBox12";
-            this.groupBox12.TabStop = false;
             // 
             // chkDaySuKienLenMQTT
             // 
@@ -1498,42 +1488,15 @@
             // 
             // label46
             // 
-            resources.ApplyResources(this.label46, "label46");
-            this.label46.ForeColor = System.Drawing.Color.Black;
-            this.label46.Name = "label46";
-            this.label46.Font = new System.Drawing.Font("Segoe UI", 9F);
             // 
             // numPortServerMQ
             // 
-            resources.ApplyResources(this.numPortServerMQ, "numPortServerMQ");
-            this.numPortServerMQ.ForeColor = System.Drawing.Color.Black;
-            this.numPortServerMQ.Maximum = new decimal(new int[] {
-            10000,
-            0,
-            0,
-            0});
-            this.numPortServerMQ.Name = "numPortServerMQ";
-            this.numPortServerMQ.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.numPortServerMQ.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
-            this.numPortServerMQ.Value = new decimal(new int[] {
-            1883,
-            0,
-            0,
-            0});
             // 
             // txtIPServerMQ
             // 
-            resources.ApplyResources(this.txtIPServerMQ, "txtIPServerMQ");
-            this.txtIPServerMQ.Name = "txtIPServerMQ";
-            this.txtIPServerMQ.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.txtIPServerMQ.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
-            this.txtIPServerMQ.AutoSize = false;
             // 
             // label50
             // 
-            resources.ApplyResources(this.label50, "label50");
-            this.label50.Name = "label50";
-            this.label50.Font = new System.Drawing.Font("Segoe UI", 9F);
             // 
             // groupBoxBienSo
             // 
@@ -2910,25 +2873,8 @@
             this.tabElasticSearch.ResumeLayout(false);
             // ===== Tab "Thông tin máy chủ": MQ + danh sách service dạng bảng cuộn =====
             this.tabPage3.AutoScroll = false;
-            this.tabPage3.Controls.Add(this.lblMqSection);
-            this.tabPage3.Controls.Add(this.groupBox12);
             this.tabPage3.Controls.Add(this.lblServiceSection);
             this.tabPage3.Controls.Add(this.tabFeatures);
-            this.lblMqSection.AutoSize = true;
-            this.lblMqSection.ForeColor = System.Drawing.Color.FromArgb(0, 79, 159);
-            resources.ApplyResources(this.lblMqSection, "lblMqSection");
-            this.lblMqSection.Name = "lblMqSection";
-            this.lblMqSection.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.groupBox12.BackColor = System.Drawing.Color.White;
-            this.groupBox12.Controls.Add(this.label50);
-            this.groupBox12.Controls.Add(this.txtIPServerMQ);
-            this.groupBox12.Controls.Add(this.label46);
-            this.groupBox12.Controls.Add(this.numPortServerMQ);
-            this.groupBox12.Controls.Add(this.chkDaySuKienLenMQTT);
-            this.label50.AutoSize = true;
-            this.label50.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
-            this.label46.AutoSize = true;
-            this.label46.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
             this.chkDaySuKienLenMQTT.AutoSize = true;
             this.chkDaySuKienLenMQTT.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
             this.lblServiceSection.AutoSize = true;
@@ -3453,9 +3399,6 @@
             resources.ApplyResources(this.panelMapPlate, "panelMapPlate");
             this.numValDamDong.Enabled = false;
             this.tabPage3.ResumeLayout(false);
-            this.groupBox12.ResumeLayout(false);
-            this.groupBox12.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numPortServerMQ)).EndInit();
             this.groupBoxBienSo.ResumeLayout(false);
             this.groupBoxBienSo.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numAPIBienSoPort)).EndInit();
@@ -3690,7 +3633,6 @@
         private System.Windows.Forms.NumericUpDown numCongServiceKhauTrang;
         private System.Windows.Forms.Label label15;
         private System.Windows.Forms.TabPage tabPage3;
-        private System.Windows.Forms.Label lblMqSection;
         private System.Windows.Forms.Label lblServiceSection;
         private System.Windows.Forms.Label lblSvcKM;
         private System.Windows.Forms.Label lblSvcEMO;
@@ -3699,11 +3641,7 @@
         private System.Windows.Forms.Label lblSvcFIGHT;
         private System.Windows.Forms.Label lblSvcPOSE;
         private System.Windows.Forms.Label lblSvcPLATE;
-        private System.Windows.Forms.Label label50;
-        private System.Windows.Forms.TextBox txtIPServerMQ;
         private System.Windows.Forms.CheckBox chkDaySuKienLenMQTT;
-        private System.Windows.Forms.NumericUpDown numPortServerMQ;
-        private System.Windows.Forms.Label label46;
         private System.Windows.Forms.Panel groupBoxKM;
         private System.Windows.Forms.NumericUpDown numAPIFacePort;
         private System.Windows.Forms.TextBox txtAPIFaceKey;
@@ -3785,7 +3723,6 @@
         private System.Windows.Forms.NumericUpDown numSoCotLuoi;
         private System.Windows.Forms.Label lblSoOLuoi;
         private System.Windows.Forms.Panel groupBox13;
-        private System.Windows.Forms.Panel groupBox12;
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.Label labelFreeSpace;
         private System.Windows.Forms.Label labelImageFolder;

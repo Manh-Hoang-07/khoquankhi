@@ -108,11 +108,28 @@ namespace STM_AnNinh.Forms.Setup.General
             this.numGiayTruoc = new System.Windows.Forms.NumericUpDown();
             this.lblGiaySau = new System.Windows.Forms.Label();
             this.numGiaySau = new System.Windows.Forms.NumericUpDown();
+            this.tabMqtt = new System.Windows.Forms.TabPage();
+            this.grpMqtt = new System.Windows.Forms.GroupBox();
+            this.lblMqttHost = new System.Windows.Forms.Label();
+            this.txtMqttHost = new System.Windows.Forms.TextBox();
+            this.lblMqttPort = new System.Windows.Forms.Label();
+            this.numMqttPort = new System.Windows.Forms.NumericUpDown();
+            this.lblMqttUser = new System.Windows.Forms.Label();
+            this.txtMqttUser = new System.Windows.Forms.TextBox();
+            this.lblMqttPassword = new System.Windows.Forms.Label();
+            this.txtMqttPassword = new System.Windows.Forms.TextBox();
+            this.chkMqttTls = new System.Windows.Forms.CheckBox();
+            this.btnTestMqtt = new System.Windows.Forms.Button();
+            this.lblMqttStatus = new System.Windows.Forms.Label();
+            this.lblMqttHint = new System.Windows.Forms.Label();
             this.btnLuu = new System.Windows.Forms.Button();
             this.btnHuy = new System.Windows.Forms.Button();
             this.lblDuongDan = new System.Windows.Forms.Label();
             this.progressBar = new System.Windows.Forms.ProgressBar();
             this.toolTip = new System.Windows.Forms.ToolTip(this.components);
+            this.tabMqtt.SuspendLayout();
+            this.grpMqtt.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.numMqttPort)).BeginInit();
             this.tabMain.SuspendLayout();
             this.tabKetNoi.SuspendLayout();
             this.grpMay.SuspendLayout();
@@ -144,6 +161,7 @@ namespace STM_AnNinh.Forms.Setup.General
             this.tabMain.Controls.Add(this.tabKetNoi);
             this.tabMain.Controls.Add(this.tabKhac);
             this.tabMain.Controls.Add(this.tabVms);
+            this.tabMain.Controls.Add(this.tabMqtt);
             this.tabMain.Location = new System.Drawing.Point(12, 12);
             this.tabMain.Name = "tabMain";
             this.tabMain.SelectedIndex = 0;
@@ -1021,6 +1039,140 @@ namespace STM_AnNinh.Forms.Setup.General
             this.numGiaySau.TabIndex = 6;
             this.numGiaySau.Value = new decimal(new int[] { 10, 0, 0, 0 });
             //
+            // tabMqtt
+            //
+            this.tabMqtt.BackColor = System.Drawing.Color.White;
+            this.tabMqtt.Controls.Add(this.grpMqtt);
+            this.tabMqtt.Location = new System.Drawing.Point(4, 26);
+            this.tabMqtt.Name = "tabMqtt";
+            this.tabMqtt.Padding = new System.Windows.Forms.Padding(8);
+            this.tabMqtt.Size = new System.Drawing.Size(632, 518);
+            this.tabMqtt.TabIndex = 3;
+            this.tabMqtt.Text = "MQTT";
+            //
+            // grpMqtt
+            //
+            this.grpMqtt.Controls.Add(this.lblMqttHost);
+            this.grpMqtt.Controls.Add(this.txtMqttHost);
+            this.grpMqtt.Controls.Add(this.lblMqttPort);
+            this.grpMqtt.Controls.Add(this.numMqttPort);
+            this.grpMqtt.Controls.Add(this.lblMqttUser);
+            this.grpMqtt.Controls.Add(this.txtMqttUser);
+            this.grpMqtt.Controls.Add(this.lblMqttPassword);
+            this.grpMqtt.Controls.Add(this.txtMqttPassword);
+            this.grpMqtt.Controls.Add(this.chkMqttTls);
+            this.grpMqtt.Controls.Add(this.btnTestMqtt);
+            this.grpMqtt.Controls.Add(this.lblMqttStatus);
+            this.grpMqtt.Controls.Add(this.lblMqttHint);
+            this.grpMqtt.Location = new System.Drawing.Point(11, 8);
+            this.grpMqtt.Name = "grpMqtt";
+            this.grpMqtt.Size = new System.Drawing.Size(610, 290);
+            this.grpMqtt.TabIndex = 0;
+            this.grpMqtt.TabStop = false;
+            this.grpMqtt.Text = "Máy chủ sự kiện thời gian thực (MQTT)";
+            //
+            // lblMqttHost
+            //
+            this.lblMqttHost.AutoSize = true;
+            this.lblMqttHost.Location = new System.Drawing.Point(16, 37);
+            this.lblMqttHost.Name = "lblMqttHost";
+            this.lblMqttHost.TabIndex = 0;
+            this.lblMqttHost.Text = "Máy chủ:";
+            //
+            // txtMqttHost
+            //
+            this.txtMqttHost.Location = new System.Drawing.Point(150, 33);
+            this.txtMqttHost.Name = "txtMqttHost";
+            this.txtMqttHost.Size = new System.Drawing.Size(300, 24);
+            this.txtMqttHost.TabIndex = 1;
+
+            //
+            // lblMqttPort
+            //
+            this.lblMqttPort.AutoSize = true;
+            this.lblMqttPort.Location = new System.Drawing.Point(16, 73);
+            this.lblMqttPort.Name = "lblMqttPort";
+            this.lblMqttPort.TabIndex = 2;
+            this.lblMqttPort.Text = "Cổng:";
+            //
+            // numMqttPort
+            //
+            this.numMqttPort.Location = new System.Drawing.Point(150, 69);
+            this.numMqttPort.Name = "numMqttPort";
+            this.numMqttPort.Size = new System.Drawing.Size(100, 24);
+            this.numMqttPort.TabIndex = 3;
+            this.numMqttPort.Maximum = new decimal(new int[] { 65535, 0, 0, 0 });
+            this.numMqttPort.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
+            this.numMqttPort.Value = new decimal(new int[] { 1883, 0, 0, 0 });
+            //
+            // lblMqttUser
+            //
+            this.lblMqttUser.AutoSize = true;
+            this.lblMqttUser.Location = new System.Drawing.Point(16, 109);
+            this.lblMqttUser.Name = "lblMqttUser";
+            this.lblMqttUser.TabIndex = 4;
+            this.lblMqttUser.Text = "Tài khoản:";
+            //
+            // txtMqttUser
+            //
+            this.txtMqttUser.Location = new System.Drawing.Point(150, 105);
+            this.txtMqttUser.Name = "txtMqttUser";
+            this.txtMqttUser.Size = new System.Drawing.Size(300, 24);
+            this.txtMqttUser.TabIndex = 5;
+
+            //
+            // lblMqttPassword
+            //
+            this.lblMqttPassword.AutoSize = true;
+            this.lblMqttPassword.Location = new System.Drawing.Point(16, 145);
+            this.lblMqttPassword.Name = "lblMqttPassword";
+            this.lblMqttPassword.TabIndex = 6;
+            this.lblMqttPassword.Text = "Mật khẩu:";
+            //
+            // txtMqttPassword
+            //
+            this.txtMqttPassword.Location = new System.Drawing.Point(150, 141);
+            this.txtMqttPassword.Name = "txtMqttPassword";
+            this.txtMqttPassword.Size = new System.Drawing.Size(300, 24);
+            this.txtMqttPassword.TabIndex = 7;
+            this.txtMqttPassword.UseSystemPasswordChar = true;
+            //
+            // chkMqttTls
+            //
+            this.chkMqttTls.AutoSize = true;
+            this.chkMqttTls.Location = new System.Drawing.Point(150, 177);
+            this.chkMqttTls.Name = "chkMqttTls";
+            this.chkMqttTls.TabIndex = 8;
+            this.chkMqttTls.Text = "Kết nối mã hóa TLS";
+            this.chkMqttTls.UseVisualStyleBackColor = true;
+            //
+            // btnTestMqtt
+            //
+            this.btnTestMqtt.Location = new System.Drawing.Point(150, 210);
+            this.btnTestMqtt.Name = "btnTestMqtt";
+            this.btnTestMqtt.Size = new System.Drawing.Size(140, 28);
+            this.btnTestMqtt.TabIndex = 9;
+            this.btnTestMqtt.Text = "Kiểm tra kết nối";
+            this.btnTestMqtt.UseVisualStyleBackColor = true;
+            this.btnTestMqtt.Click += new System.EventHandler(this.btnTestMqtt_Click);
+            //
+            // lblMqttStatus
+            //
+            this.lblMqttStatus.AutoEllipsis = true;
+            this.lblMqttStatus.Location = new System.Drawing.Point(16, 248);
+            this.lblMqttStatus.Name = "lblMqttStatus";
+            this.lblMqttStatus.Size = new System.Drawing.Size(580, 34);
+            this.lblMqttStatus.TabIndex = 10;
+            //
+            // lblMqttHint
+            //
+            this.lblMqttHint.AutoSize = true;
+            this.lblMqttHint.ForeColor = System.Drawing.Color.DimGray;
+            this.lblMqttHint.Location = new System.Drawing.Point(300, 216);
+            this.lblMqttHint.Name = "lblMqttHint";
+            this.lblMqttHint.TabIndex = 11;
+            this.lblMqttHint.Text = "Bật / tắt ở Tùy chọn > Thiết lập chung";
+            //
             // btnLuu
             //
             this.btnLuu.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
@@ -1120,6 +1272,10 @@ namespace STM_AnNinh.Forms.Setup.General
             ((System.ComponentModel.ISupportInitialize)(this.numVmsPort)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numGiayTruoc)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numGiaySau)).EndInit();
+            this.tabMqtt.ResumeLayout(false);
+            this.grpMqtt.ResumeLayout(false);
+            this.grpMqtt.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.numMqttPort)).EndInit();
             this.tabMain.ResumeLayout(false);
             this.tabKetNoi.ResumeLayout(false);
             this.grpMay.ResumeLayout(false);
@@ -1221,6 +1377,20 @@ namespace STM_AnNinh.Forms.Setup.General
         private System.Windows.Forms.NumericUpDown numGiayTruoc;
         private System.Windows.Forms.Label lblGiaySau;
         private System.Windows.Forms.NumericUpDown numGiaySau;
+        private System.Windows.Forms.TabPage tabMqtt;
+        private System.Windows.Forms.GroupBox grpMqtt;
+        private System.Windows.Forms.Label lblMqttHost;
+        private System.Windows.Forms.TextBox txtMqttHost;
+        private System.Windows.Forms.Label lblMqttPort;
+        private System.Windows.Forms.NumericUpDown numMqttPort;
+        private System.Windows.Forms.Label lblMqttUser;
+        private System.Windows.Forms.TextBox txtMqttUser;
+        private System.Windows.Forms.Label lblMqttPassword;
+        private System.Windows.Forms.TextBox txtMqttPassword;
+        private System.Windows.Forms.CheckBox chkMqttTls;
+        private System.Windows.Forms.Button btnTestMqtt;
+        private System.Windows.Forms.Label lblMqttStatus;
+        private System.Windows.Forms.Label lblMqttHint;
         private System.Windows.Forms.Button btnLuu;
         private System.Windows.Forms.Button btnHuy;
         private System.Windows.Forms.Label lblDuongDan;

@@ -12,6 +12,7 @@ using STM_AnNinh.Core.Startup;
 using STM_AnNinh.Core.Stores;
 using STM_AnNinh.Core.Logging;
 using STM_AnNinh.Data.Connection;
+using STM_AnNinh.Core.Common;
 
 namespace STM_AnNinh.Forms.Setup.General
 {
@@ -92,6 +93,10 @@ namespace STM_AnNinh.Forms.Setup.General
             txtKeyES.Text = c.KeyES;
 
             NapCauHinhVms(c.Video ?? new VideoPlaybackConfig());
+            var legacyMqtt = AppState.configs != null ? AppState.configs.thongTinMQTTServer : null;
+            bool migrate = legacyMqtt != null && legacyMqtt.isSuDungMQTT;
+            original.Mqtt = ConnectionConfigStore.LoadMqtt(migrate ? legacyMqtt.serverIP : null, migrate ? legacyMqtt.serverPort : 0) ?? original.Mqtt;
+            FillMqtt(original.Mqtt ?? new MqttEndpointConfig());
 
             lblDuongDan.Text = "Tệp cấu hình: " + ConnectionConfigStore.FilePath;
             toolTip.SetToolTip(lblDuongDan, ConnectionConfigStore.FilePath);
@@ -132,6 +137,7 @@ namespace STM_AnNinh.Forms.Setup.General
             c.PassES = txtPassES.Text;
             c.KeyES = txtKeyES.Text.Trim();
             c.Video = BuildVideoConfig();
+            c.Mqtt = BuildMqttConfig();
             return c;
         }
         #endregion
@@ -151,6 +157,7 @@ namespace STM_AnNinh.Forms.Setup.General
             grpMay.Enabled = !value;
             tabKhac.Enabled = !value;
             tabVms.Enabled = !value;
+            tabMqtt.Enabled = !value;
             btnHuy.Enabled = !value;
             progressBar.Visible = value;
             UseWaitCursor = value;
@@ -543,6 +550,64 @@ namespace STM_AnNinh.Forms.Setup.General
         }
         #endregion
 
+        #region MQTT
+        void FillMqtt(MqttEndpointConfig m)
+        {
+            txtMqttHost.Text = m.Host;
+            numMqttPort.Value = Clamp(m.Port, numMqttPort);
+            txtMqttUser.Text = m.Username;
+            txtMqttPassword.Text = m.Password;
+            chkMqttTls.Checked = m.UseTls;
+        }
+
+        MqttEndpointConfig BuildMqttConfig()
+        {
+            if (original.Mqtt == null && txtMqttHost.Text.Trim().Length == 0) return null;
+            return new MqttEndpointConfig
+            {
+                Host = txtMqttHost.Text.Trim(),
+                Port = (int)numMqttPort.Value,
+                Username = txtMqttUser.Text.Trim(),
+                Password = txtMqttPassword.Text,
+                UseTls = chkMqttTls.Checked,
+            };
+        }
+
+        private async void btnTestMqtt_Click(object sender, EventArgs e)
+        {
+            string host = txtMqttHost.Text.Trim();
+            if (host.Length == 0)
+            {
+                ShowMqttStatus("Nhập địa chỉ máy chủ MQTT.", MauLoi);
+                return;
+            }
+
+            SetBusy(true);
+            ShowMqttStatus("Đang kết nối...", SystemColors.ControlText);
+            string error;
+            try
+            {
+                error = await STM_AnNinh.Integration.Mqtt.MqttClient_Publisher.TestConnectionAsync(host, (int)numMqttPort.Value, txtMqttUser.Text.Trim(), txtMqttPassword.Text, chkMqttTls.Checked);
+            }
+            finally
+            {
+                SetBusy(false);
+            }
+
+            if (error != null)
+                ShowMqttStatus("Không kết nối được: " + error, MauLoi);
+            else
+                ShowMqttStatus("Kết nối thành công.", MauOk);
+        }
+
+        void ShowMqttStatus(string text, Color color)
+        {
+            lblMqttStatus.Text = text;
+            lblMqttStatus.ForeColor = color;
+            toolTip.SetToolTip(lblMqttStatus, text);
+        }
+        #endregion
+
         #region lưu / đóng
         private void chkHienMatKhau_CheckedChanged(object sender, EventArgs e)
         {
@@ -582,7 +647,8 @@ namespace STM_AnNinh.Forms.Setup.General
             ActivityLog.Record("config", "system.connection.update", "Lưu cấu hình kết nối CSDL", permission: "system.connection", detail: new { changes = ActivityLog.Diff(original, cfg) });
             ConnectionChanged = cfg.Host != original.Host || cfg.Port != original.Port || cfg.Database != original.Database ||
                                 cfg.Username != original.Username || cfg.Password != original.Password ||
-                                cfg.MachineId != original.MachineId;
+                                cfg.MachineId != original.MachineId ||
+                                (cfg.Mqtt != null && !cfg.Mqtt.SameAs(original.Mqtt));
             Config = cfg;
             DialogResult = DialogResult.OK;
             Close();

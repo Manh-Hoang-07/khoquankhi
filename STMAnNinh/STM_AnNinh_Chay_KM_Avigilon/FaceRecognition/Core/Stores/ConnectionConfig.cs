@@ -58,6 +58,9 @@ namespace STM_AnNinh.Core.Stores
         /// <summary>Xem lại video sự kiện từ máy ghi hình VMS (nút "Xem video" trong báo cáo); null = chưa cấu hình.</summary>
         public VideoPlaybackConfig Video { get; set; }
 
+        /// <summary>Máy chủ sự kiện MQTT (mục "mqtt"); null = chưa cấu hình.</summary>
+        public MqttEndpointConfig Mqtt { get; set; }
+
         [JsonIgnore]
         public string Password
         {
@@ -214,6 +217,28 @@ namespace STM_AnNinh.Core.Stores
         }
     }
 
+    /// <summary>Mục "mqtt" của connection.json: máy chủ sự kiện thời gian thực. Tài khoản để trống = kết nối không đăng nhập.</summary>
+    public class MqttEndpointConfig
+    {
+        public string Host { get; set; } = "";
+        public int Port { get; set; } = 1883;
+        public string Username { get; set; } = "";
+        public string PasswordProtected { get; set; }
+        public bool UseTls { get; set; }
+
+        public string Password
+        {
+            get { return ConnectionConfig.Unprotect(PasswordProtected); }
+            set { PasswordProtected = ConnectionConfig.Protect(value); }
+        }
+
+        public bool SameAs(MqttEndpointConfig o)
+        {
+            if (o == null) return string.IsNullOrEmpty(Host);
+            return Host == o.Host && Port == o.Port && Username == o.Username && Password == o.Password && UseTls == o.UseTls;
+        }
+    }
+
     /// <summary>Đọc/ghi <see cref="ConnectionConfig"/>. Ghi nguyên tử (file tạm rồi thay thế) để mất điện giữa chừng không hỏng file.</summary>
     public static class ConnectionConfigStore
     {
@@ -301,8 +326,58 @@ namespace STM_AnNinh.Core.Stores
             }
         }
 
+        /// <summary>
+        /// Máy chủ MQTT trong connection.json. File chưa có mục "mqtt" (bản cũ lưu IP, cổng trong CSDL và viết cứng tài khoản)
+        /// thì ghi IP, cổng cũ kèm tài khoản cũ vào file để cập nhật phần mềm không mất kết nối. null = chưa cấu hình.
+        /// </summary>
+        public static MqttEndpointConfig LoadMqtt(string legacyHost, int legacyPort)
+        {
+            try
+            {
+                if (!File.Exists(FilePath)) return null;
+                JObject root = JObject.Parse(File.ReadAllText(FilePath, Encoding.UTF8));
+                JObject section = Section(root, "mqtt");
+                if (section != null) return ReadMqtt(section);
+                if (string.IsNullOrWhiteSpace(legacyHost) || root.GetValue("version", StringComparison.OrdinalIgnoreCase) == null) return null;
+
+                var m = new MqttEndpointConfig { Host = legacyHost.Trim(), Port = legacyPort, Username = "username", Password = "password" };
+                root["mqtt"] = MqttToFile(m);
+                WriteAtomic(FilePath, root.ToString(Formatting.Indented));
+                AppLog.Add(LogType.Info, LogModule.Db, "Đã chuyển cấu hình MQTT sang connection.json", data: new { host = m.Host, port = m.Port });
+                return m;
+            }
+            catch (Exception ex)
+            {
+                AppLog.Add(LogType.Error, LogModule.Db, "Đọc cấu hình MQTT lỗi", ex, new { file = FilePath });
+                return null;
+            }
+        }
+
+        static MqttEndpointConfig ReadMqtt(JObject o)
+        {
+            string password = Text(o, "password", "");
+            if (password.Length > 0 && !password.StartsWith(ConnectionConfig.Prefix, StringComparison.Ordinal))
+                password = ConnectionConfig.Protect(password);   // gõ tay dạng rõ: lần ghi sau sẽ là bản mã hóa
+            return new MqttEndpointConfig
+            {
+                Host = Text(o, "host", ""), Port = Number(o, "port", 1883), Username = Text(o, "username", ""),
+                PasswordProtected = password, UseTls = Flag(o, "useTls", false),
+            };
+        }
+
+        static JObject MqttToFile(MqttEndpointConfig m)
+        {
+            return new JObject
+            {
+                { "host", m.Host ?? "" }, { "port", m.Port }, { "username", m.Username ?? "" },
+                { "password", m.PasswordProtected ?? "" }, { "useTls", m.UseTls },
+            };
+        }
+
         public static void Save(ConnectionConfig cfg)
         {
+            // cấu hình trong bộ nhớ có thể nạp trước khi mục "mqtt" được chuyển sang file: không làm mất mục đó
+            if (cfg.Mqtt == null) cfg.Mqtt = LoadMqtt(null, 0);
             // ghi phần riêng của máy trước: lỗi thì giữ nguyên connection.json đang có
             WriteMachine(cfg);
             WriteAtomic(FilePath, ToFile(cfg).ToString(Formatting.Indented));
@@ -379,6 +454,7 @@ namespace STM_AnNinh.Core.Stores
                 { "certificateFingerprint", c.KeyES ?? "" },
             });
             root.Add("imageServer", new JObject { { "host", c.IPMayChu ?? "" }, { "port", c.ImageServerPort } });
+            if (c.Mqtt != null) root.Add("mqtt", MqttToFile(c.Mqtt));
             return root;
         }
 
@@ -425,6 +501,9 @@ namespace STM_AnNinh.Core.Stores
             JObject image = Section(root, "imageServer");
             c.IPMayChu = Text(image, "host", c.IPMayChu);
             c.ImageServerPort = Number(image, "port", c.ImageServerPort);
+
+            JObject mqtt = Section(root, "mqtt");
+            if (mqtt != null) c.Mqtt = ReadMqtt(mqtt);
             return c;
         }
 

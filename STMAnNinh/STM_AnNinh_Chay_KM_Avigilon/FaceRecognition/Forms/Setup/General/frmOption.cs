@@ -34,10 +34,7 @@ namespace STM_AnNinh.Forms.Setup.General
             InitializeComponent();
 
             bool en = StaticPool.language == "en-US";
-            lblMqSection.Text = en ? "Event server (MQ)" : "Máy chủ sự kiện (MQ)";
             lblServiceSection.Text = en ? "Recognition by feature" : "Nhận dạng theo chức năng";
-            label50.Text = en ? "Server IP" : "IP máy chủ";
-            label46.Text = en ? "Port" : "Cổng";
             lblSvcKM.Text = en ? "Face recognition (local)" : "Nhận dạng khuôn mặt (máy local)";
             lblSvcEMO.Text = en ? "Beard & glasses" : "Nhận dạng râu, kính";
             lblSvcHEAD.Text = en ? "Person, head" : "Người, đầu người";
@@ -52,7 +49,7 @@ namespace STM_AnNinh.Forms.Setup.General
             foreach (var b in new[] { btnBrowseFacePath, btnBrowseEmotionPath, btnBrowseHeadPath, btnBrowseVuKhiPath, btnBrowsDanhNhauPath, btnBrowsePosePath, btnBrowseBienSoPath,
                 btnPersonBrowseRestrictedArea, btnPersonBrowseFall, btnPersonBrowseLeftPosition, btnWeaponBrowse })
                 tip.SetToolTip(b, en ? "Browse..." : "Chọn đường dẫn...");
-            foreach (var row in new Control[] { groupBoxKM, groupBoxRauKinh, groupBoxNguoi, groupBoxKhoiChayVuKhi, groupBoxDanhNhau, groupBoxKhungXuong, groupBoxBienSo, groupBox12,
+            foreach (var row in new Control[] { groupBoxKM, groupBoxRauKinh, groupBoxNguoi, groupBoxKhoiChayVuKhi, groupBoxDanhNhau, groupBoxKhungXuong, groupBoxBienSo, 
                 rowPersonRestrictedArea, rowPersonFall, rowPersonLeftPosition, rowWeapon })
                 row.Paint += (s2, e2) =>
                 {
@@ -293,8 +290,6 @@ namespace STM_AnNinh.Forms.Setup.General
                 chkFaceKhauTrang.Checked = AppState.configs.isFaceKhauTrangKinhRau;
            
                 chkDaySuKienLenMQTT.Checked = AppState.configs.thongTinMQTTServer.isSuDungMQTT;
-                txtIPServerMQ.Text = AppState.configs.thongTinMQTTServer.serverIP;
-                StaticPool.SetValue(numPortServerMQ, AppState.configs.thongTinMQTTServer.serverPort);
 
                 StaticPool.SetValue(numGHSoHangDoiGuiDenAi, AppState.configs.gioiHanSoHangDoiGuiDenAi);
                 StaticPool.SetValue(numGioiHanTongThoiGianAi, AppState.configs.gioiHanTongThoiGianNhanDang);
@@ -586,8 +581,6 @@ namespace STM_AnNinh.Forms.Setup.General
             AppState.configs.isFaceKhauTrangKinhRau = chkFaceKhauTrang.Checked;
    
             AppState.configs.thongTinMQTTServer.isSuDungMQTT = chkDaySuKienLenMQTT.Checked;
-            AppState.configs.thongTinMQTTServer.serverIP = txtIPServerMQ.Text;
-            AppState.configs.thongTinMQTTServer.serverPort = (int)numPortServerMQ.Value;
             #endregion
 
             // update database

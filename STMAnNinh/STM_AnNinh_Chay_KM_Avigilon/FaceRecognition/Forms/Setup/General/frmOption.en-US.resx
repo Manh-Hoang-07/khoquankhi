@@ -326,18 +326,9 @@
     <value>Push real-time events to MQTT</value>
   </data>
   
-  <data name="label46.Text" xml:space="preserve">
-    <value>Port</value>
-  </data>
   
   
   
-  <data name="label50.Text" xml:space="preserve">
-    <value>MQTT Server</value>
-  </data>
-  <data name="groupBox12.Text" xml:space="preserve">
-    <value>MQTT</value>
-  </data>
   
   <data name="label21.Text" xml:space="preserve">
     <value>Path</value>

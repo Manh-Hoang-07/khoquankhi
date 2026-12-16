@@ -280,8 +280,17 @@ namespace STM_AnNinh.Forms.Main
                 if (AppState.configs.thongTinMQTTServer.isSuDungMQTT)
                 {
                     // mqtt pulisher
-                    mqtt_publisher.ServerIP = AppState.configs.thongTinMQTTServer.serverIP;
-                    mqtt_publisher.serverPort = AppState.configs.thongTinMQTTServer.serverPort;
+                    var mqtt = STM_AnNinh.Core.Stores.ConnectionConfigStore.LoadMqtt(AppState.configs.thongTinMQTTServer.serverIP, AppState.configs.thongTinMQTTServer.serverPort);
+                    if (mqtt == null || string.IsNullOrWhiteSpace(mqtt.Host))
+                    {
+                        AppLog.Add(LogType.Warning, LogModule.UI, "Đã bật đẩy sự kiện lên MQ nhưng chưa nhập máy chủ MQTT trong Cấu hình CSDL");
+                        return;
+                    }
+                    mqtt_publisher.ServerIP = mqtt.Host;
+                    mqtt_publisher.serverPort = mqtt.Port;
+                    mqtt_publisher.ServerUserName = mqtt.Username;
+                    mqtt_publisher.ServerPassword = mqtt.Password;
+                    mqtt_publisher.UseTls = mqtt.UseTls;
                     mqtt_publisher.Start();
                 }
             }

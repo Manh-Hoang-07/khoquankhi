@@ -2650,7 +2650,7 @@
     <value>NoControl</value>
   </data>
   <data name="chkDaySuKienLenMQTT.Location" type="System.Drawing.Point, System.Drawing">
-    <value>452, 14</value>
+    <value>17, 138</value>
   </data>
   <data name="chkDaySuKienLenMQTT.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>4, 4, 4, 4</value>
@@ -2671,150 +2671,9 @@
     <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;chkDaySuKienLenMQTT.Parent" xml:space="preserve">
-    <value>groupBox12</value>
+    <value>grpNotify</value>
   </data>
   <data name="&gt;&gt;chkDaySuKienLenMQTT.ZOrder" xml:space="preserve">
-    <value>0</value>
-  </data>
-  <data name="label46.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="label46.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Segoe UI, 9.75pt</value>
-  </data>
-  <data name="label46.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="label46.Location" type="System.Drawing.Point, System.Drawing">
-    <value>296, 13</value>
-  </data>
-  <data name="label46.Size" type="System.Drawing.Size, System.Drawing">
-    <value>84, 17</value>
-  </data>
-  <data name="label46.TabIndex" type="System.Int32, mscorlib">
-    <value>296</value>
-  </data>
-  <data name="label46.Text" xml:space="preserve">
-    <value>Cổng</value>
-  </data>
-  <data name="&gt;&gt;label46.Name" xml:space="preserve">
-    <value>label46</value>
-  </data>
-  <data name="&gt;&gt;label46.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;label46.Parent" xml:space="preserve">
-    <value>groupBox12</value>
-  </data>
-  <data name="&gt;&gt;label46.ZOrder" xml:space="preserve">
-    <value>1</value>
-  </data>
-  <data name="numPortServerMQ.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Segoe UI, 9.75pt</value>
-  </data>
-  <data name="numPortServerMQ.Location" type="System.Drawing.Point, System.Drawing">
-    <value>342, 12</value>
-  </data>
-  <data name="numPortServerMQ.Size" type="System.Drawing.Size, System.Drawing">
-    <value>80, 25</value>
-  </data>
-  <data name="numPortServerMQ.TabIndex" type="System.Int32, mscorlib">
-    <value>297</value>
-  </data>
-  <data name="&gt;&gt;numPortServerMQ.Name" xml:space="preserve">
-    <value>numPortServerMQ</value>
-  </data>
-  <data name="&gt;&gt;numPortServerMQ.Type" xml:space="preserve">
-    <value>System.Windows.Forms.NumericUpDown, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;numPortServerMQ.Parent" xml:space="preserve">
-    <value>groupBox12</value>
-  </data>
-  <data name="&gt;&gt;numPortServerMQ.ZOrder" xml:space="preserve">
-    <value>2</value>
-  </data>
-  <data name="txtIPServerMQ.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Segoe UI, 9.75pt</value>
-  </data>
-  <data name="txtIPServerMQ.Location" type="System.Drawing.Point, System.Drawing">
-    <value>90, 12</value>
-  </data>
-  <data name="txtIPServerMQ.Size" type="System.Drawing.Size, System.Drawing">
-    <value>180, 25</value>
-  </data>
-  <data name="txtIPServerMQ.TabIndex" type="System.Int32, mscorlib">
-    <value>310</value>
-  </data>
-  <data name="txtIPServerMQ.Text" xml:space="preserve">
-    <value>127.0.0.1</value>
-  </data>
-  <data name="&gt;&gt;txtIPServerMQ.Name" xml:space="preserve">
-    <value>txtIPServerMQ</value>
-  </data>
-  <data name="&gt;&gt;txtIPServerMQ.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;txtIPServerMQ.Parent" xml:space="preserve">
-    <value>groupBox12</value>
-  </data>
-  <data name="&gt;&gt;txtIPServerMQ.ZOrder" xml:space="preserve">
-    <value>3</value>
-  </data>
-  <data name="label50.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="label50.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Segoe UI, 9.75pt</value>
-  </data>
-  <data name="label50.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="label50.Location" type="System.Drawing.Point, System.Drawing">
-    <value>8, 13</value>
-  </data>
-  <data name="label50.Size" type="System.Drawing.Size, System.Drawing">
-    <value>149, 17</value>
-  </data>
-  <data name="label50.TabIndex" type="System.Int32, mscorlib">
-    <value>309</value>
-  </data>
-  <data name="label50.Text" xml:space="preserve">
-    <value>IP máy chủ</value>
-  </data>
-  <data name="&gt;&gt;label50.Name" xml:space="preserve">
-    <value>label50</value>
-  </data>
-  <data name="&gt;&gt;label50.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;label50.Parent" xml:space="preserve">
-    <value>groupBox12</value>
-  </data>
-  <data name="&gt;&gt;label50.ZOrder" xml:space="preserve">
-    <value>4</value>
-  </data>
-  <data name="groupBox12.Location" type="System.Drawing.Point, System.Drawing">
-    <value>16, 42</value>
-  </data>
-  <data name="groupBox12.Size" type="System.Drawing.Size, System.Drawing">
-    <value>957, 52</value>
-  </data>
-  <data name="groupBox12.TabIndex" type="System.Int32, mscorlib">
-    <value>321</value>
-  </data>
-  <data name="groupBox12.Text" xml:space="preserve">
-    <value>Máy chủ sự kiện</value>
-  </data>
-  <data name="&gt;&gt;groupBox12.Name" xml:space="preserve">
-    <value>groupBox12</value>
-  </data>
-  <data name="&gt;&gt;groupBox12.Type" xml:space="preserve">
-    <value>System.Windows.Forms.GroupBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;groupBox12.Parent" xml:space="preserve">
-    <value>tabPage3</value>
-  </data>
-  <data name="&gt;&gt;groupBox12.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
   <data name="txtBienSoPath.Font" type="System.Drawing.Font, System.Drawing">
@@ -8660,14 +8519,8 @@
   <data name="line_groupBox14.Size" type="System.Drawing.Size, System.Drawing">
     <value>937, 1</value>
   </data>
-  <data name="lblMqSection.Location" type="System.Drawing.Point, System.Drawing">
-    <value>16, 12</value>
-  </data>
-  <data name="lblMqSection.Text" xml:space="preserve">
-    <value>Máy chủ sự kiện (MQ)</value>
-  </data>
   <data name="lblServiceSection.Location" type="System.Drawing.Point, System.Drawing">
-    <value>16, 108</value>
+    <value>16, 12</value>
   </data>
   <data name="lblServiceSection.Text" xml:space="preserve">
     <value>Nhận dạng theo chức năng</value>
@@ -8751,10 +8604,10 @@
     <value>6, 17</value>
   </data>
   <data name="tabFeatures.Location" type="System.Drawing.Point, System.Drawing">
-    <value>16, 134</value>
+    <value>16, 38</value>
   </data>
   <data name="tabFeatures.Size" type="System.Drawing.Size, System.Drawing">
-    <value>957, 448</value>
+    <value>957, 544</value>
   </data>
   <data name="tabFace.Text" xml:space="preserve">
     <value>Khuôn mặt</value>

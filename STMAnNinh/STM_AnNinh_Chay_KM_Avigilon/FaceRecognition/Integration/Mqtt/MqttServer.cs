@@ -35,14 +35,14 @@ namespace STM_AnNinh.Integration.Mqtt
             set { serverPort = value; }
         }
 
-        private string serverUserName = "username";
+        private string serverUserName = "";
         public string ServerUserName
         {
             get { return serverUserName; }
             set { serverUserName = value; }
         }
 
-        private string serverPassword = "password";
+        private string serverPassword = "";
         public string ServerPassword
         {
             get { return serverPassword; }
