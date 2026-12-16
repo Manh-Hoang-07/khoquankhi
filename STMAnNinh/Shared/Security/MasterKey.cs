@@ -145,7 +145,7 @@ namespace STM.Shared.Security
         {
             Directory.CreateDirectory(Path.GetDirectoryName(KeyPath));
             string tmp = KeyPath + "." + Guid.NewGuid().ToString("N") + ".tmp";
-            File.WriteAllText(tmp, Convert.ToBase64String(SecretCipher.NewKey()));
+            File.WriteAllText(tmp, NewKeyText());
             try { File.Move(tmp, KeyPath); }   // không đè: tiến trình khác vừa tạo trước thì dùng key của nó
             catch (IOException)
             {
@@ -153,6 +153,21 @@ namespace STM.Shared.Security
                 if (!File.Exists(KeyPath)) throw;
             }
             return Read();
+        }
+
+        /// <summary>8 nhóm 4 ký tự in hoa, vd XXXX-XXXX-...; bỏ 0, O, 1, I cho khỏi đọc nhầm (160 bit ngẫu nhiên).</summary>
+        static string NewKeyText()
+        {
+            const string alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";   // 32 ký tự: byte % 32 không lệch
+            var bytes = new byte[32];
+            using (var rng = RandomNumberGenerator.Create()) rng.GetBytes(bytes);
+            var text = new StringBuilder();
+            for (int i = 0; i < bytes.Length; i++)
+            {
+                if (i > 0 && i % 4 == 0) text.Append('-');
+                text.Append(alphabet[bytes[i] % alphabet.Length]);
+            }
+            return text.ToString();
         }
     }
 }
