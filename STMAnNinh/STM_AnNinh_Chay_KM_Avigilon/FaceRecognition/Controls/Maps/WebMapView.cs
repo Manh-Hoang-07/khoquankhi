@@ -43,6 +43,7 @@ namespace STM_AnNinh.Controls.Maps
 
         public WebMapView()
         {
+            if (LicenseManager.UsageMode != LicenseUsageMode.Designtime) MapWarmup.InitializeCef();
             InitializeComponent();
             browser.JavascriptMessageReceived += Browser_JavascriptMessageReceived;
         }
