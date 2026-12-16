@@ -2771,4 +2771,7 @@
   <data name="hdr_groupBox6.Text" xml:space="preserve">
     <value>Delete image data</value>
   </data>
+  <data name="tabStorage.Text" xml:space="preserve">
+    <value>Storage</value>
+  </data>
 </root>

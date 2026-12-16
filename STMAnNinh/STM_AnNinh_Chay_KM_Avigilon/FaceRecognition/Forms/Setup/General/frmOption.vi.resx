@@ -126,4 +126,7 @@
   
   
   
+  <data name="tabStorage.Text" xml:space="preserve">
+    <value>Lưu trữ</value>
+  </data>
 </root>

@@ -58,6 +58,7 @@
             this.btnOpenLogoFile = new System.Windows.Forms.Button();
             this.picCompanyLogo = new System.Windows.Forms.PictureBox();
             this.tabPageSetting1 = new System.Windows.Forms.TabPage();
+            this.tabStorage = new System.Windows.Forms.TabPage();
             this.groupBox11 = new System.Windows.Forms.Panel();
             this.hdr_groupBox11 = new System.Windows.Forms.Label();
             this.line_groupBox11 = new System.Windows.Forms.Panel();
@@ -607,7 +608,6 @@
             // 
             this.tabPageSetting1.BackColor = System.Drawing.Color.White;
             this.tabPageSetting1.Controls.Add(this.groupBox13);
-            this.tabPageSetting1.Controls.Add(this.groupBox6);
             this.tabPageSetting1.Controls.Add(this.groupBox2);
             this.tabPageSetting1.Controls.Add(this.grpNotify);
             this.tabPageSetting1.Controls.Add(this.grpMap);
@@ -1460,6 +1460,7 @@
             // 
             this.tabElasticSearch.Controls.Add(this.tabPageSetting1);
             this.tabElasticSearch.Controls.Add(this.tabDisplay);
+            this.tabElasticSearch.Controls.Add(this.tabStorage);
             this.tabElasticSearch.Controls.Add(this.tabPage3);
             this.tabElasticSearch.Controls.Add(this.tabPageCompany);
             resources.ApplyResources(this.tabElasticSearch, "tabElasticSearch");
@@ -1467,6 +1468,13 @@
             this.tabElasticSearch.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.tabElasticSearch.SelectedIndex = 0;
             this.tabElasticSearch.SelectedIndexChanged += new System.EventHandler(this.tabControl1_SelectedIndexChanged);
+            // 
+            // tabStorage
+            // 
+            this.tabStorage.BackColor = System.Drawing.Color.White;
+            this.tabStorage.Controls.Add(this.groupBox6);
+            resources.ApplyResources(this.tabStorage, "tabStorage");
+            this.tabStorage.Name = "tabStorage";
             // 
             // tabPage3
             // 
@@ -3556,6 +3564,7 @@
         private System.Windows.Forms.Button btnOpenLogoFile;
         private System.Windows.Forms.PictureBox picCompanyLogo;
         private System.Windows.Forms.TabPage tabPageSetting1;
+        private System.Windows.Forms.TabPage tabStorage;
         private System.Windows.Forms.NumericUpDown numSoKMCanhBaoHienThi;
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.NumericUpDown numSoKMXuLyHienThi;
