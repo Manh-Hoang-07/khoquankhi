@@ -16,7 +16,7 @@ namespace STM_AnNinh.Data.Repository
         public string FullName { get; set; }
         public string Description { get; set; }
         public string Note { get; set; }
-        // cột có cấu trúc (V003__activity_log.sql)
+        // cột có cấu trúc (V001__initial_schema.sql)
         public string Module { get; set; }
         public string RoleCode { get; set; }
         public string RoleName { get; set; }

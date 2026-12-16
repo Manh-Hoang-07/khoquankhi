@@ -64,48 +64,49 @@ INSERT INTO tbl_permissions (code, resource, action, module, description) VALUES
  ('user.manage',            'user',              'manage', 'common',         'Quản trị tài khoản'),
  ('role.manage',            'role',              'manage', 'common',         'Quản trị vai trò và quyền'),
  ('system.option',          'system',            'option',     'common',     'Tùy chọn hệ thống'),
- ('system.connection',      'system',            'connection', 'giamsat_server', 'Cấu hình CSDL'),
- ('machine.manage',         'machine',           'manage', 'giamsat_server', 'Danh mục máy xử lý'),
- ('notify.manage',          'notify',            'manage', 'giamsat',        'Cài đặt Email / SMS / Zalo, người nhận cảnh báo'),
- ('system_log.view',        'system_log',        'view',   'giamsat',        'Báo cáo nhật ký hệ thống'),
- ('checkpoint.manage',      'checkpoint',        'manage', 'giamsat',        'Điểm giám sát, dữ liệu hệ thống (địa điểm, lịch)'),
+ ('system.connection',      'system',            'connection', 'anninh_xuly',    'Cấu hình CSDL'),
+ ('machine.manage',         'machine',           'manage', 'anninh_xuly',    'Danh mục máy xử lý'),
+ ('notify.manage',          'notify',            'manage', 'anninh',        'Cài đặt Email / SMS / Zalo, người nhận cảnh báo'),
+ ('system_log.view',        'system_log',        'view',   'anninh',        'Báo cáo nhật ký hệ thống'),
+ ('checkpoint.manage',      'checkpoint',        'manage', 'anninh',        'Điểm giám sát'),
+ ('system_data.manage',     'system_data',       'manage', 'anninh',         'Dữ liệu hệ thống: nhóm, ghi chú xử lý cảnh báo'),
  ('device_alert_report.view', 'device_alert_report', 'view', 'canhbao',      'Báo cáo cảnh báo thiết bị'),
  ('device.manage',          'device',            'manage', 'canhbao',        'Khai báo bộ IO, tủ kỹ thuật, máy tính giám sát'),
- ('employee.view',          'employee',          'view',   'giamsat',        'Xem dữ liệu người / xe'),
- ('employee.create',        'employee',          'create', 'giamsat',        'Thêm người / xe'),
- ('employee.update',        'employee',          'update', 'giamsat',        'Sửa người / xe'),
- ('employee.delete',        'employee',          'delete', 'giamsat',        'Xóa người / xe'),
- ('event_report.view',      'event_report',      'view',   'giamsat',        'Xem báo cáo sự kiện, báo cáo cập nhật'),
- ('event_report.update',    'event_report',      'update', 'giamsat',        'Xử lý cảnh báo, sửa sự kiện'),
- ('event_report.delete',    'event_report',      'delete', 'giamsat',        'Xóa sự kiện'),
- ('thumbnail_report.view',  'thumbnail_report',  'view',   'giamsat',        'Xem báo cáo ảnh'),
- ('match_report.view',      'match_report',      'view',   'giamsat',        'Xem báo cáo đối chiếu'),
- ('statistics_report.view', 'statistics_report', 'view',   'giamsat',        'Xem báo cáo thống kê (ngày, tuần, tháng, quý, năm, biển số)'),
- ('alert.view',             'alert',             'view',   'giamsat',        'Nhận cảnh báo trực tiếp (báo cáo cập nhật, trạng thái thiết bị, âm thanh)'),
- ('report.export',          'report',            'export', 'giamsat',        'Xuất dữ liệu: Excel, PDF, in báo cáo / danh sách'),
- ('video.view',             'video',             'view',   'giamsat',        'Xem video ghi hình, camera trực tiếp'),
- ('camera.manage',          'camera',            'manage', 'giamsat_server', 'Thiết lập camera, bộ IO, loa (CMS-AIS)')
+ ('employee.view',          'employee',          'view',   'anninh',        'Xem dữ liệu người / xe'),
+ ('employee.create',        'employee',          'create', 'anninh',        'Thêm người / xe'),
+ ('employee.update',        'employee',          'update', 'anninh',        'Sửa người / xe'),
+ ('employee.delete',        'employee',          'delete', 'anninh',        'Xóa người / xe'),
+ ('event_report.view',      'event_report',      'view',   'anninh',        'Xem báo cáo sự kiện, báo cáo cập nhật'),
+ ('event_report.update',    'event_report',      'update', 'anninh',        'Xử lý cảnh báo, sửa sự kiện'),
+ ('event_report.delete',    'event_report',      'delete', 'anninh',        'Xóa sự kiện'),
+ ('thumbnail_report.view',  'thumbnail_report',  'view',   'anninh',        'Xem báo cáo ảnh'),
+ ('match_report.view',      'match_report',      'view',   'anninh',        'Xem báo cáo đối chiếu'),
+ ('statistics_report.view', 'statistics_report', 'view',   'anninh',        'Xem báo cáo thống kê (ngày, tuần, tháng, quý, năm, biển số)'),
+ ('alert.view',             'alert',             'view',   'anninh',        'Nhận cảnh báo trực tiếp (báo cáo cập nhật, trạng thái thiết bị, âm thanh)'),
+ ('report.export',          'report',            'export', 'anninh',        'Xuất dữ liệu: Excel, PDF, in báo cáo / danh sách'),
+ ('video.view',             'video',             'view',   'anninh',        'Xem video ghi hình, camera trực tiếp'),
+ ('camera.manage',          'camera',            'manage', 'anninh_xuly',    'Thiết lập camera, bộ IO, loa (CMS-AIS)')
 ON CONFLICT (code) DO NOTHING;
 
 -- 5. Vai trò mặc định
 INSERT INTO tbl_roles (code, name, description, is_system, module) VALUES
- ('admin',       'Quản trị hệ thống', 'Mọi quyền trừ vai trò và cấu hình CSDL',                                                         true,  'common'),
- ('owner',       'Chủ sở hữu',        'Tất cả quyền, gồm vai trò và cấu hình CSDL',                                                     true,  'common'),
- ('khaithac',    'Quản lý khai thác', 'Quản lý dữ liệu người / xe, điểm giám sát; xử lý, xóa sự kiện; mọi báo cáo, xuất dữ liệu',        false, 'giamsat'),
- ('caidat',      'Cài đặt',           'Cấu hình CSDL, máy xử lý, camera; tùy chọn, thông báo; khai báo người / xe, điểm giám sát',   false, 'giamsat'),
- ('sudung',      'Trực ban',          'Nhận và xử lý cảnh báo, xem báo cáo và video; không xuất, không xóa, không khai báo dữ liệu',  false, 'giamsat'),
- ('chixem',      'Chỉ xem',           'Xem báo cáo, dữ liệu, video và nhận cảnh báo; không sửa, xóa, xuất dữ liệu',                  false, 'giamsat'),
- ('nhancanhbao', 'Chỉ nhận cảnh báo', 'Chỉ màn hình cảnh báo trực tiếp (báo cáo cập nhật, trạng thái thiết bị)',                     false, 'giamsat'),
+ ('admin',       'Quản trị hệ thống', 'Mọi quyền trừ vai trò, cấu hình CSDL và dữ liệu hệ thống',                                                         true,  'common'),
+ ('owner',       'Chủ sở hữu',        'Tất cả quyền, gồm vai trò, cấu hình CSDL và dữ liệu hệ thống',                                                     true,  'common'),
+ ('khaithac',    'Quản lý khai thác', 'Quản lý dữ liệu người / xe, điểm giám sát; xử lý, xóa sự kiện; mọi báo cáo, xuất dữ liệu',        false, 'anninh'),
+ ('caidat',      'Cài đặt',           'Cấu hình CSDL, máy xử lý, camera; tùy chọn, thông báo; khai báo người / xe, điểm giám sát',   false, 'anninh'),
+ ('sudung',      'Trực ban',          'Nhận và xử lý cảnh báo, xem báo cáo và video; không xuất, không xóa, không khai báo dữ liệu',  false, 'anninh'),
+ ('chixem',      'Chỉ xem',           'Xem báo cáo, dữ liệu, video và nhận cảnh báo; không sửa, xóa, xuất dữ liệu',                  false, 'anninh'),
+ ('nhancanhbao', 'Chỉ nhận cảnh báo', 'Chỉ màn hình cảnh báo trực tiếp (báo cáo cập nhật, trạng thái thiết bị)',                     false, 'anninh'),
  ('canhbao',     'Giám sát thiết bị', 'Báo cáo cảnh báo thiết bị, khai báo thiết bị, tùy chọn (phần mềm Cảnh báo)',                  false, 'canhbao')
 ON CONFLICT (code) DO NOTHING;
 
--- 6. Quyền của vai trò mặc định (owner: mọi quyền; admin: mọi quyền trừ vai trò và cấu hình CSDL).
+-- 6. Quyền của vai trò mặc định (owner: mọi quyền; admin: mọi quyền trừ vai trò, cấu hình CSDL và dữ liệu hệ thống).
 --    Quyền thêm sau này phải gán cho owner trong chính script thêm quyền đó.
 INSERT INTO tbl_role_permissions (role_id, permission_id)
 SELECT r.id, p.id
 FROM tbl_roles r
 JOIN tbl_permissions p ON r.code = 'owner'
-   OR (r.code = 'admin' AND p.code NOT IN ('role.manage', 'system.connection'))
+   OR (r.code = 'admin' AND p.code NOT IN ('role.manage', 'system.connection', 'system_data.manage'))
    OR (r.code, p.code) IN (
         ('khaithac', 'alert.view'), ('khaithac', 'video.view'),
         ('khaithac', 'employee.view'), ('khaithac', 'employee.create'), ('khaithac', 'employee.update'), ('khaithac', 'employee.delete'),

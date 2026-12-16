@@ -769,14 +769,6 @@
       <Link>Database\V002__initial_data.sql</Link>
       <LogicalName>Migrations.V002__initial_data.sql</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="..\Database\V003__activity_log.sql">
-      <Link>Database\V003__activity_log.sql</Link>
-      <LogicalName>Migrations.V003__activity_log.sql</LogicalName>
-    </EmbeddedResource>
-    <EmbeddedResource Include="..\Database\V004__module_names.sql">
-      <Link>Database\V004__module_names.sql</Link>
-      <LogicalName>Migrations.V004__module_names.sql</LogicalName>
-    </EmbeddedResource>
     <Compile Include="Data\Repository\CameraRepository.cs" />
     <Compile Include="Data\Repository\EventReportRepository.cs" />
     <Compile Include="Data\Repository\PlateEventSearch.cs" />

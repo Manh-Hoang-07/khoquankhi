@@ -332,7 +332,7 @@ namespace STM_KhaiThac_AnNinh.Data.Repository
         }
 
         // ---- nhật ký hệ thống (tbl_logs) ----
-        static bool logColumns;   // tbl_logs đã có cột của V003__activity_log.sql (CMS-AIS nâng cấp CSDL, Khai thác không tự nâng)
+        static bool logColumns;   // tbl_logs đã có cột của V001__initial_schema.sql (CMS-AIS nâng cấp CSDL, Khai thác không tự nâng)
         static DateTime logColumnsCheck = DateTime.MinValue;
 
         bool HasLogColumns()

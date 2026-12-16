@@ -41,7 +41,7 @@ namespace STM_CanhBao.Core.Security
         // Quyền, vai trò, người dùng thuộc các module này mới hiển thị / đăng nhập được trong ứng dụng
         /// <summary>Module của phần mềm này.</summary>
         public const string AppModule = "canhbao_xuly";
-        // Module mà phần mềm này thấy quyền, vai trò. Giá trị cuối là tên cũ (trước V004), giữ để chạy được với CSDL chưa nâng cấp.
+        // Module mà phần mềm này thấy quyền, vai trò. Giá trị cuối là tên cũ, giữ để chạy được với CSDL chưa nâng cấp.
         public static readonly string[] AppModules = { "common", "canhbao", AppModule, "canhbao_server" };
 
         // users collection

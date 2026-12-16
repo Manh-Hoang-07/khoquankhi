@@ -15,7 +15,7 @@ namespace STM_AnNinh.Data.Repository
             return Write(new LogEntry { ComputerIp = computerIp, At = at, LoginName = loginName, FullName = fullName, Description = description });
         }
 
-        // Cột có cấu trúc do Database\V003__activity_log.sql thêm. Phần mềm có thể chạy trước khi CSDL được nâng cấp
+        // Cột có cấu trúc do Database\V001__initial_schema.sql thêm. Phần mềm có thể chạy trước khi CSDL được nâng cấp
         // (CMS-AIS nâng cấp, Khai thác thì không), nên chưa có cột thì ghi theo kiểu cũ.
         static bool structured;
         static System.DateTime nextCheck = System.DateTime.MinValue;
@@ -60,7 +60,7 @@ namespace STM_AnNinh.Data.Repository
             return Db.GetTable("select logged_at as \"NgayGio\", login_name as \"TenDangNhap\", full_name as \"TenDayDu\", description as \"MoTa\"" + extra + " from tbl_logs where logged_at >= @from and logged_at <= @to" + where + " order by logged_at " + (desc ? "desc" : "asc"), p);
         }
 
-        /// <summary>Xóa nhật ký quá hạn theo tbl_options.log_retention_months (mặc định 12; NULL / &lt;= 0 = giữ mãi). CSDL chưa nâng cấp lên V003 thì bỏ qua.</summary>
+        /// <summary>Xóa nhật ký quá hạn theo tbl_options.log_retention_months (mặc định 12; NULL / &lt;= 0 = giữ mãi). CSDL chưa có các cột mới thì bỏ qua.</summary>
         public int PurgeExpired()
         {
             if (!HasStructuredColumns()) return 0;

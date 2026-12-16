@@ -51,7 +51,7 @@ namespace STM_KhaiThac_AnNinh.Core.Security
         // Ứng dụng khai thác (client giám sát): quyền, vai trò, người dùng dùng chung + giám sát
         /// <summary>Module của phần mềm này.</summary>
         public const string AppModule = "anninh_khaithac";
-        // Module mà phần mềm này thấy quyền, vai trò. Giá trị cuối là tên cũ (trước V004), giữ để chạy được với CSDL chưa nâng cấp.
+        // Module mà phần mềm này thấy quyền, vai trò. Giá trị cuối là tên cũ, giữ để chạy được với CSDL chưa nâng cấp.
         public static readonly string[] AppModules = { "common", "anninh", AppModule, "giamsat" };
         // module gán cho vai trò tạo mới trong ứng dụng này
         const string OwnModule = "anninh";

@@ -8,8 +8,6 @@ Một CSDL dùng chung cho mọi phần mềm. Định nghĩa bảng, cột, ind
 |---|---|
 | `V001__initial_schema.sql` | Cấu trúc |
 | `V002__initial_data.sql` | Quyền, vai trò, tài khoản, danh mục, cấu hình |
-| `V003__activity_log.sql` | Nhật ký hoạt động: thêm cột có cấu trúc cho `tbl_logs`, `tbl_options.log_retention_months` |
-| `V004__module_names.sql` | Đổi tên module của quyền và vai trò cho thống nhất (xem mục "Giá trị module") |
 
 - CMS-AIS nhúng các file này và tự chạy; `tao_db.ps1` chạy cùng file khi dựng tay. Lịch sử ở `tbl_schema_versions` (module `anninh_xuly`).
 - **Không sửa file đã phát hành** (kiểm tra checksum). Thay đổi mới đặt ở file `Vxxx__*.sql` tiếp theo và khai `<EmbeddedResource>` trong `STM_AnNinh.csproj`.
