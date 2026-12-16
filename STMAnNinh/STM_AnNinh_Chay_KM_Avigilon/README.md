@@ -27,8 +27,6 @@ powershell -ExecutionPolicy Bypass -File Installer\build_all.ps1
 | Công cụ | Việc |
 |---|---|
 | `Tests\chay_test.ps1` | Test repository trên PostgreSQL thật (database tạm) |
-| `Tools\DbMigrator` | Chuyển dữ liệu từ SQL Server cũ sang PostgreSQL |
-| `Tools\MaHoaMatKhauDB.ps1` | Mã hóa mật khẩu ghi vào `database.config` của các app |
 | `Tools\ServeAnh.ps1` | Mở thư mục ảnh cảnh báo qua HTTP (cổng 85) |
 
 ## 1. Cây thư mục
