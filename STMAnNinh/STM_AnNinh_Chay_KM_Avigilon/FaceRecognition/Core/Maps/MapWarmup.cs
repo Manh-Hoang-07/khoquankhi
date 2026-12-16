@@ -1,0 +1,59 @@
+using System;
+using System.Drawing;
+using System.Windows.Forms;
+using CefSharp.WinForms;
+using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Logging;
+
+namespace STM_AnNinh.Core.Maps
+{
+    /// <summary>
+    /// Khởi động sẵn trình duyệt nhúng của bản đồ offline. Lần đầu trong phiên, Chromium mất khoảng 5 giây để khởi động;
+    /// làm trước lúc mở app thì lần đầu người dùng xem bản đồ chỉ còn khoảng nửa giây.
+    /// </summary>
+    public static class MapWarmup
+    {
+        static Form holder;
+
+        public static void Start(Form owner)
+        {
+            if (holder != null || !MapView.UseOffline) return;
+            string url = MapWebPage.Url(AppState.configs.mapServerUrl);
+            if (url == "") return;
+            try
+            {
+                // trình duyệt chỉ chạy khi control đã được tạo thật: đặt trong một cửa sổ nằm ngoài màn hình
+                holder = new OffscreenForm { Owner = owner };
+                holder.Controls.Add(new ChromiumWebBrowser(url) { Dock = DockStyle.Fill });
+                holder.Show();
+            }
+            catch (Exception ex)
+            {
+                AppLog.Add(LogType.Error, LogModule.UI, "Không khởi động sẵn được bản đồ", ex);
+            }
+        }
+
+        class OffscreenForm : Form
+        {
+            public OffscreenForm()
+            {
+                FormBorderStyle = FormBorderStyle.None;
+                ShowInTaskbar = false;
+                StartPosition = FormStartPosition.Manual;
+                Bounds = new Rectangle(-32000, -32000, 300, 200);
+            }
+
+            protected override bool ShowWithoutActivation { get { return true; } }
+
+            protected override CreateParams CreateParams
+            {
+                get
+                {
+                    var p = base.CreateParams;
+                    p.ExStyle |= 0x08000080; // WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW: không lấy tiêu điểm, không hiện trong Alt+Tab
+                    return p;
+                }
+            }
+        }
+    }
+}

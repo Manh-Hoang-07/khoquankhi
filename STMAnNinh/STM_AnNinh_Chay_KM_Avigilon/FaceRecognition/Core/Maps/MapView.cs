@@ -10,6 +10,18 @@ namespace STM_AnNinh.Core.Maps
     {
         public const int EventZoom = 16;
 
+        /// <summary>Các màn hình bản đồ dùng máy chủ bản đồ trong mạng LAN (ngược lại: Google Maps). Chưa chọn thì theo việc đã nhập link hay chưa.</summary>
+        public static bool UseOffline
+        {
+            get
+            {
+                string provider = AppState.configs == null ? "" : AppState.configs.mapProvider;
+                if (provider == "offline") return true;
+                if (provider == "google") return false;
+                return IsConfigured;
+            }
+        }
+
         /// <summary>Đã cấu hình máy chủ bản đồ trong Tùy chọn hay chưa.</summary>
         public static bool IsConfigured { get { return Template != ""; } }
 
