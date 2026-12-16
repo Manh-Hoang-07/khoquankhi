@@ -65,6 +65,12 @@ namespace STM.Shared.Security
             }
         }
 
+        public static bool HasKey(Db db)
+        {
+            try { RequireKey(db); return true; }
+            catch (SecretKeyException) { return false; }
+        }
+
         public static byte[] RequireKey(Db db)
         {
             lock (gate)

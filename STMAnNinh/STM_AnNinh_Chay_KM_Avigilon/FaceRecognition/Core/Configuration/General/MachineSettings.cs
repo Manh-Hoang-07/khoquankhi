@@ -4,6 +4,7 @@ using System.Globalization;
 using STM_AnNinh.Data.Repository;
 using STM_AnNinh.Core.Startup;
 using STM_AnNinh.Core.Logging;
+using STM.Shared.Security;
 
 namespace STM_AnNinh.Core
 {
@@ -143,6 +144,40 @@ namespace STM_AnNinh.Core
             }
         }
 
+        /// <summary>API key: mã hóa trước khi ghi tbl_machine_settings.</summary>
+        static bool IsSecretSetting(string key)
+        {
+            return key.EndsWith("Key", StringComparison.Ordinal);
+        }
+
+        /// <summary>API key đã được nạp bằng key mã hóa đúng. Chưa thì không ghi các khóa mật, tránh đè bằng chuỗi rỗng.</summary>
+        bool secretSettingsLoaded;
+
+        /// <summary>Ghi cấu hình máy, API key ở dạng mã hóa. Trả về lý do nếu có API key chưa ghi được; null = đã ghi đủ.</summary>
+        string SaveMachineSettings(int machineId)
+        {
+            Dictionary<string, string> values = LayCauHinhMay();
+            string skipped = null;
+            foreach (MucCauHinh m in CauHinhMay)
+            {
+                if (!IsSecretSetting(m.Key)) continue;
+                string plain = values[m.Key];
+                try
+                {
+                    if (!secretSettingsLoaded)
+                        throw new SecretKeyException("Cấu hình máy được nạp lúc máy này chưa có key mã hóa. Khởi động lại phần mềm rồi lưu.");
+                    values[m.Key] = DbSecrets.Protect(db, plain);
+                }
+                catch (SecretKeyException ex)
+                {
+                    values.Remove(m.Key);
+                    if (!string.IsNullOrEmpty(plain)) skipped = ex.Message;
+                }
+            }
+            Repo.MachineSettings.SaveAll(machineId, values);
+            return skipped;
+        }
+
         Dictionary<string, string> LayCauHinhMay()
         {
             var d = new Dictionary<string, string>(StringComparer.Ordinal);
@@ -184,9 +219,12 @@ namespace STM_AnNinh.Core
             try
             {
                 Dictionary<string, string> d = Repo.MachineSettings.GetAll(id.Value);
+                bool anyProtected = false;
+                foreach (string v in d.Values) anyProtected |= DbSecrets.IsProtected(v);
+                secretSettingsLoaded = !anyProtected || DbSecrets.HasKey(db);
                 if (d.Count == 0)
                 {
-                    Repo.MachineSettings.SaveAll(id.Value, LayCauHinhMay());
+                    SaveMachineSettings(id.Value);
                     AppLog.Add(LogType.Info, LogModule.App, "Đã chép cấu hình máy (appsettings.json) lên CSDL cho máy xử lý", data: new { value = id.Value });
                 }
                 else
@@ -195,11 +233,11 @@ namespace STM_AnNinh.Core
                     {
                         string v;
                         if (d.TryGetValue(m.Key, out v))
-                            m.Set(this, v);
+                            m.Set(this, IsSecretSetting(m.Key) ? DbSecrets.RevealOrEmpty(db, v, m.Key) : v);
                     }
                     // khóa CSDL chưa có: ghi luôn để không mất khi bỏ khỏi file
                     if (Array.Exists(CauHinhMay, m => !d.ContainsKey(m.Key)))
-                        Repo.MachineSettings.SaveAll(id.Value, LayCauHinhMay());
+                        SaveMachineSettings(id.Value);
                 }
 
                 MachineLayoutRecord l = Repo.Layouts.Get(id.Value);
@@ -240,8 +278,14 @@ namespace STM_AnNinh.Core
 
             try
             {
-                Repo.MachineSettings.SaveAll(id.Value, LayCauHinhMay());
+                string skipped = SaveMachineSettings(id.Value);
                 Repo.Layouts.Save(LayBoCuc(id.Value));
+                if (skipped != null)
+                {
+                    AppLog.Add(LogType.Error, LogModule.App, "Chưa lưu được API key lên CSDL", data: new { error = skipped });
+                    STM_AnNinh.Core.Common.ErrorReporter.Show("Chưa lưu được API key. " + skipped);
+                    return false;
+                }
                 return true;
             }
             catch (Exception ex)
