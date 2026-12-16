@@ -41,7 +41,7 @@ namespace STM_AnNinh.Data.Repository
         }
 
         /// <summary>Tìm nhật ký trong khoảng thời gian cho báo cáo; cột trả về đặt tên như báo cáo Khai thác (NgayGio, TenDangNhap, TenDayDu, MoTa, Module, RoleCode, RoleName, Category, Action, Permission, Target, Result, Detail). Điều kiện rỗng = bỏ qua.</summary>
-        public DataTable Search(System.DateTime from, System.DateTime to, string loginName, string keyword, bool desc, string roleCode = null, string category = null, string result = null)
+        public DataTable Search(System.DateTime from, System.DateTime to, string loginName, string keyword, bool desc, string module, string category = null, string result = null)
         {
             var p = new Dictionary<string, object> { { "from", from }, { "to", to } };
             string where = "";
@@ -50,7 +50,7 @@ namespace STM_AnNinh.Data.Repository
             if (!string.IsNullOrEmpty(keyword)) { where += " and (description ilike @kw" + (cols ? " or target ilike @kw or action ilike @kw" : "") + ")"; p["kw"] = "%" + keyword + "%"; }
             if (cols)
             {
-                if (!string.IsNullOrEmpty(roleCode)) { where += " and role_code = @role"; p["role"] = roleCode; }
+                where += " and (module = @module or coalesce(module, '') = '')"; p["module"] = module;   // chỉ log của phần mềm đang chạy; dòng cũ chưa ghi module vẫn hiện
                 if (!string.IsNullOrEmpty(category)) { where += " and category = @cat"; p["cat"] = category; }
                 if (!string.IsNullOrEmpty(result)) { where += " and result = @res"; p["res"] = result; }
             }
