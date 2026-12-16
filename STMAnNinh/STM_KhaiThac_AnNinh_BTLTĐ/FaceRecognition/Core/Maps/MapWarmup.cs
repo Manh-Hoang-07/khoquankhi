@@ -29,6 +29,8 @@ namespace STM_KhaiThac_AnNinh.Core.Maps
                 RootCachePath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
                     "CMS-AIS", "Chromium", Path.GetFileNameWithoutExtension(Application.ExecutablePath))
             };
+            // phần mềm chạy bằng quyền quản trị: không có cờ này Chromium tự mở lại phần mềm ở quyền thường và không khởi tạo
+            settings.CefCommandLineArgs.Add("do-not-de-elevate");
             if (!Cef.Initialize(settings))
                 AppLog.Add(LogType.Error, LogModule.UI, "Không khởi tạo được Chromium cho bản đồ");
         }
