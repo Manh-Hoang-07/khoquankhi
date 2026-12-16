@@ -36,7 +36,6 @@ namespace STM_Monitor.Core.Startup
             try
             {
                 PgOptions options = endpoint.ToPgOptions();
-                options.ConnectTimeoutSeconds = 5;
                 var builder = new NpgsqlConnectionStringBuilder(options.Build()) { Pooling = false };
                 using (var connection = new NpgsqlConnection(builder.ConnectionString))
                 {

@@ -270,7 +270,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
             try
             {
                 PgOptions o = ConnectionStore.ToPgOptions(d, "STM-KhaiThac-Config");
-                o.ConnectTimeoutSeconds = 5;
                 string error;
                 return new Db(o).Ping(out error) ? null : error;
             }

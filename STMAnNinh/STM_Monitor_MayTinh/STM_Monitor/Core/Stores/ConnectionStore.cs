@@ -50,9 +50,9 @@ namespace STM_Monitor.Core.Stores
                 Database = (Name ?? "").Trim(),
                 Username = Username ?? "",
                 Password = ConnectionStore.Unprotect(Password),
-                // Monitor chỉ ghi trạng thái máy: ít kết nối, chờ ngắn
+                // Monitor chỉ ghi trạng thái máy: ít kết nối. Chờ kết nối 15 giây như các app khác
                 MaxPoolSize = 2,
-                ConnectTimeoutSeconds = 5,
+                ConnectTimeoutSeconds = 15,
                 CommandTimeoutSeconds = 10,
                 ApplicationName = "STM_Monitor",
             };
