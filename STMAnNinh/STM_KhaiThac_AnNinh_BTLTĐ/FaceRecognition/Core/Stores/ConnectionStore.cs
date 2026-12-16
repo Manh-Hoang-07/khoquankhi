@@ -89,6 +89,33 @@ namespace STM_KhaiThac_AnNinh.Core.Stores
             }
         }
 
+        /// <summary>
+        /// Máy chủ MQTT trong connections.json. File chưa có mục "mqtt" (bản cũ lấy IP, cổng từ CSDL và viết cứng tài khoản)
+        /// thì ghi IP, cổng cũ kèm tài khoản cũ vào file để cập nhật phần mềm không mất kết nối. null = chưa cấu hình.
+        /// </summary>
+        public static MqttEndpoint LoadMqtt(string legacyHost, int legacyPort)
+        {
+            lock (gate)
+            {
+                string error;
+                AppConnections c = Load(out error);
+                if (c == null) return null;
+                if (c.Mqtt != null || string.IsNullOrWhiteSpace(legacyHost)) return c.Mqtt;
+
+                c.Mqtt = new MqttEndpoint { Host = legacyHost.Trim(), Port = legacyPort, Username = "username", Password = ConnectionSecret.Protect("password") };
+                try
+                {
+                    Save(c);
+                    AppLog.Add(LogType.Info, LogModule.App, "Đã chuyển cấu hình MQTT sang connections.json", data: new { host = c.Mqtt.Host, port = c.Mqtt.Port });
+                }
+                catch (Exception ex)
+                {
+                    AppLog.Add(LogType.Error, LogModule.App, "Không ghi được cấu hình MQTT", ex);
+                }
+                return c.Mqtt;
+            }
+        }
+
         /// <summary>Ghi file. Lỗi thì ném.</summary>
         public static void Save(AppConnections c)
         {
@@ -134,6 +161,7 @@ namespace STM_KhaiThac_AnNinh.Core.Stores
             if (c.Vms != null && c.Vms.Database != null) c.Vms.Database.Password = protect(c.Vms.Database.Password);
             if (c.Vms != null && c.Vms.Server != null) c.Vms.Server.Password = protect(c.Vms.Server.Password);
             if (c.Elasticsearch != null) c.Elasticsearch.Password = protect(c.Elasticsearch.Password);
+            if (c.Mqtt != null) c.Mqtt.Password = protect(c.Mqtt.Password);
             return changed;
         }
 

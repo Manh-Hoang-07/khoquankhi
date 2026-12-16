@@ -1457,12 +1457,14 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
 
             AppConnections saved = null;
             bool databaseChanged = false;
+            bool mqttChanged = false;
             using (var frm = new frmCauHinhPostgreSQL(true))
             {
                 if (frm.ShowDialog(this) == DialogResult.OK)
                 {
                     saved = frm.Saved;
                     databaseChanged = frm.DatabaseChanged;
+                    mqttChanged = frm.MqttChanged;
                 }
             }
 
@@ -1470,6 +1472,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
             {
                 Configuration.ApplyServiceConnections(saved);
                 AppState.configs.ResetVmsDatabase();
+                if (mqttChanged) STM_KhaiThac_AnNinh.Integration.Mqtt.EventSubscription.StartMQTT_Subcriber();
                 string error;
                 if (saved.Elasticsearch == null) AppState.configs.clientES = null;
                 else if (!ElasticConnection.ConnectElasticsearch(out error))

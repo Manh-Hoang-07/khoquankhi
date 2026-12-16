@@ -51,14 +51,16 @@ namespace STM_KhaiThac_AnNinh.Integration.Mqtt
             set { serverPort = value; }
         }
 
-        private string serverUserName = "username";
+        public bool UseTls { get; set; }
+
+        private string serverUserName = "";
         public string ServerUserName
         {
             get { return serverUserName; }
             set { serverUserName = value; }
         }
 
-        private string serverPassword = "password";
+        private string serverPassword = "";
         public string ServerPassword
         {
             get { return serverPassword; }
@@ -128,16 +130,14 @@ namespace STM_KhaiThac_AnNinh.Integration.Mqtt
                             Port = serverPort,
                             TlsOptions = new MqttClientTlsOptions
                             {
-                                UseTls = false,
-                                IgnoreCertificateChainErrors = true,
-                                IgnoreCertificateRevocationErrors = true,
-                                AllowUntrustedCertificates = true
+                                UseTls = UseTls,
+                                IgnoreCertificateRevocationErrors = true   // mạng nội bộ thường không có CRL; chứng chỉ vẫn phải hợp lệ
                             }
                         },
-                        Credentials = new MqttClientCredentials
+                        Credentials = string.IsNullOrEmpty(serverUserName) ? null : new MqttClientCredentials
                         {
                             Username = serverUserName,
-                            Password = Encoding.UTF8.GetBytes(serverPassword)
+                            Password = Encoding.UTF8.GetBytes(serverPassword ?? "")
                         },
                         CleanSession = true,
                         KeepAlivePeriod = TimeSpan.FromSeconds(5)

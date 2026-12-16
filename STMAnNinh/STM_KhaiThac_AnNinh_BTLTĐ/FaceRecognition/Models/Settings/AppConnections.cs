@@ -20,6 +20,19 @@ namespace STM_KhaiThac_AnNinh.Models.Settings
         public ElasticsearchConnection Elasticsearch { get; set; }
         /// <summary>Máy chủ ảnh (web ảnh sự kiện, ảnh khuôn mặt).</summary>
         public ServerEndpoint ImageServer { get; set; } = new ServerEndpoint { Port = 85 };
+        /// <summary>Máy chủ sự kiện thời gian thực (MQTT); null = chưa cấu hình.</summary>
+        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+        public MqttEndpoint Mqtt { get; set; }
+    }
+
+    /// <summary>Máy chủ MQTT. Tài khoản để trống = kết nối không đăng nhập; mật khẩu mã hóa DPAPI.</summary>
+    public class MqttEndpoint
+    {
+        public string Host { get; set; } = "";
+        public int Port { get; set; } = 1883;
+        public string Username { get; set; } = "";
+        public string Password { get; set; } = "";
+        public bool UseTls { get; set; }
     }
 
     public class DatabaseEndpoint

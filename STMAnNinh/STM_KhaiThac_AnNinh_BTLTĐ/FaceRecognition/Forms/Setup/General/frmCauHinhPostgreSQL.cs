@@ -26,6 +26,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
 
         /// <summary>Đã đổi máy chủ / CSDL / tài khoản của CSDL chính (cần khởi động lại).</summary>
         public bool DatabaseChanged { get; private set; }
+        /// <summary>Đã đổi máy chủ / tài khoản MQTT.</summary>
+        public bool MqttChanged { get; private set; }
         /// <summary>Cấu hình vừa lưu.</summary>
         public AppConnections Saved { get; private set; }
 
@@ -84,6 +86,34 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
             ServerEndpoint image = c.ImageServer ?? new ServerEndpoint { Host = "", Port = 85 };
             txtImageHost.Text = image.Host;
             SetPort(numImagePort, image.Port);
+
+            MqttEndpoint mqtt = c.Mqtt ?? new MqttEndpoint();
+            txtMqttHost.Text = mqtt.Host;
+            SetPort(numMqttPort, mqtt.Port);
+            txtMqttUser.Text = mqtt.Username;
+            txtMqttPassword.Text = ConnectionSecret.Unprotect(mqtt.Password);
+            chkMqttTls.Checked = mqtt.UseTls;
+        }
+
+        MqttEndpoint ReadMqtt()
+        {
+            if (original.Mqtt == null && txtMqttHost.Text.Trim() == "") return null;
+            return new MqttEndpoint
+            {
+                Host = txtMqttHost.Text.Trim(),
+                Port = (int)numMqttPort.Value,
+                Username = txtMqttUser.Text.Trim(),
+                Password = ConnectionSecret.Protect(txtMqttPassword.Text),
+                UseTls = chkMqttTls.Checked,
+            };
+        }
+
+        bool IsMqttChanged(MqttEndpoint m)
+        {
+            MqttEndpoint old = original.Mqtt;
+            if (m == null || old == null) return m != old;
+            return m.Host != old.Host || m.Port != old.Port || m.Username != old.Username || m.UseTls != old.UseTls
+                || txtMqttPassword.Text != ConnectionSecret.Unprotect(old.Password);
         }
 
         static void SetPort(NumericUpDown box, int port)
@@ -160,6 +190,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
                 Vms = new VmsConnection { Database = ReadVmsDatabase(), Server = ReadVmsServer() },
                 Elasticsearch = ReadElasticsearch(),
                 ImageServer = new ServerEndpoint { Host = txtImageHost.Text.Trim(), Port = (int)numImagePort.Value },
+                Mqtt = ReadMqtt(),
             };
         }
 
@@ -175,7 +206,14 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
         private async void btnTest_Click(object sender, EventArgs e)
         {
             var tests = new List<Func<string>>();
-            if (tabs.SelectedTab == tabDatabase)
+            if (tabs.SelectedTab == tabMqtt)
+            {
+                string host = txtMqttHost.Text.Trim(), user = txtMqttUser.Text.Trim(), password = txtMqttPassword.Text;
+                int port = (int)numMqttPort.Value;
+                bool tls = chkMqttTls.Checked;
+                if (host != "") tests.Add(() => Result("MQTT", STM_KhaiThac_AnNinh.Integration.Mqtt.MqttClient_Publisher.TestConnectionAsync(host, port, user, password, tls).GetAwaiter().GetResult()));
+            }
+            else if (tabs.SelectedTab == tabDatabase)
             {
                 DatabaseEndpoint d = ReadDatabase();
                 tests.Add(() => TestDatabase("CSDL", d));
@@ -365,6 +403,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
                 return;
             }
             Saved = c;
+            MqttChanged = IsMqttChanged(c.Mqtt);
             DatabaseChanged = changed;
             STM_KhaiThac_AnNinh.Core.Logging.ActivityLog.Record("config", "system.connection.update", "Lưu cấu hình kết nối CSDL", permission: "system.connection", detail: new { databaseChanged = changed });
             DialogResult = DialogResult.OK;

@@ -54,10 +54,14 @@ namespace STM_KhaiThac_AnNinh.Integration.Mqtt
             try
             {
                 StopMQTT_Subcriber();
-                AppLog.Add(LogType.Info, LogModule.App, "start MQTT", data: new { serverIP = AppState.configs.thongTinMQTTServer.serverIP.ToString() });
-                AppState.configs.mqtt_Subscriber.ServerIP = AppState.configs.thongTinMQTTServer.serverIP;
-
-                AppState.configs.mqtt_Subscriber.serverPort = AppState.configs.thongTinMQTTServer.serverPort;//1883;
+                MqttEndpoint mqtt = ConnectionStore.LoadMqtt(AppState.configs.thongTinMQTTServer.serverIP, AppState.configs.thongTinMQTTServer.serverPort);
+                if (mqtt == null || string.IsNullOrWhiteSpace(mqtt.Host))
+                {
+                    AppLog.Add(LogType.Warning, LogModule.App, "Chưa nhập máy chủ MQTT trong Cấu hình CSDL, không nhận sự kiện thời gian thực");
+                    return;
+                }
+                AppLog.Add(LogType.Info, LogModule.App, "start MQTT", data: new { serverIP = mqtt.Host });
+                Apply(AppState.configs.mqtt_Subscriber, mqtt);
                 AppState.configs.mqtt_Subscriber.NewAIEvent += Mqtt_Subscriber_NewAIEvent;
                 AppState.configs.mqtt_Subscriber.Start();
 
@@ -70,8 +74,7 @@ namespace STM_KhaiThac_AnNinh.Integration.Mqtt
                 MqttClient_Subscriber device = AppState.configs.mqtt_Subscriber_Device;
                 bool deviceDangChay = device.IsStarted;
                 if (deviceDangChay) device.Stop();
-                device.ServerIP = AppState.configs.thongTinMQTTServer.serverIP;
-                device.serverPort = AppState.configs.thongTinMQTTServer.serverPort;//1883;
+                Apply(device, mqtt);
                 if (deviceDangChay) device.Start();
             }
             catch (Exception ex)
@@ -80,6 +83,15 @@ namespace STM_KhaiThac_AnNinh.Integration.Mqtt
             }
 
         }
+        static void Apply(MqttClient_Subscriber client, MqttEndpoint mqtt)
+        {
+            client.ServerIP = mqtt.Host;
+            client.serverPort = mqtt.Port;
+            client.ServerUserName = mqtt.Username;
+            client.ServerPassword = ConnectionSecret.Unprotect(mqtt.Password);
+            client.UseTls = mqtt.UseTls;
+        }
+
         public static void StopMQTT_Subcriber()
         {
             AppState.configs.mqtt_Subscriber.NewAIEvent -= Mqtt_Subscriber_NewAIEvent;
