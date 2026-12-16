@@ -54,7 +54,7 @@ namespace STM_AnNinh.Core.Common
         public static string SystemName = Edition.SystemName;
         public static string SystemDescription = "CMS-AIS Software";
         public static string copyright = "Copyright © Silver Sea Software 2010 - 2026";
-        public static string buildDate = "Buid Date: 26/11/2026";
+        public static string buildDate = "Build Date: " + System.IO.File.GetLastWriteTime(System.Windows.Forms.Application.ExecutablePath).ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture);
         public static string Information = "Thông báo";
         public static string License = "";
 

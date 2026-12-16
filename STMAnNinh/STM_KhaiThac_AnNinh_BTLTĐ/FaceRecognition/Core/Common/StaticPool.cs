@@ -44,7 +44,7 @@ namespace STM_KhaiThac_AnNinh.Core.Common
         static string systemDescription = "Phần mềm tích hợp, khai thác dữ liệu AI";
         public static string SystemDescription { get { return Lang.T(systemDescription); } set { systemDescription = value; } }
         public static string copyright = "Copyright © Silver Sea Software 2010 - 2026";
-        public static string buildDate = "Buid Date: 03/12/2026";
+        public static string buildDate = "Build Date: " + System.IO.File.GetLastWriteTime(System.Windows.Forms.Application.ExecutablePath).ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture);
         public static string Information = "Thông báo";
         public static string License = "";
 

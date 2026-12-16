@@ -50,7 +50,6 @@ namespace STM_AnNinh.Core
                 StaticPool.SystemName = "STM AI AN NINH BIỂN BẠC";
                 StaticPool.SystemDescription = "PHẦN MỀM NHẬN DẠNG AI AN NINH";
                 StaticPool.copyright = "Copyright © Silver Sea Software 2010 - 2026";
-                StaticPool.buildDate = "Buid Date: 19/04/2023";
             }
 
             else if (oemInfo == "MOBIFONE")
@@ -58,7 +57,6 @@ namespace STM_AnNinh.Core
                 StaticPool.SystemName = "mFACE RECOGNITION";
                 StaticPool.SystemDescription = "PHẦN MỀM NHẬN DẠNG AI AN NINH";
                 StaticPool.copyright = "Copyright © Mobifone Global - 2023";
-                StaticPool.buildDate = "Buid Date: 19/04/2023";
             }
         }
 
