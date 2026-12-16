@@ -958,6 +958,7 @@
     <Compile Include="Core\Maps\MapView.cs" />
     <Compile Include="Core\Maps\MapWebPage.cs" />
     <Compile Include="Core\Maps\MapWarmup.cs" />
+    <Compile Include="Core\Maps\CameraPoint.cs" />
     <Compile Include="Core\Maps\GoogleMapSetup.cs" />
     <Compile Include="Core\Maps\TrackPoint.cs" />
     <Compile Include="Core\Tracing\TraceService.cs" />

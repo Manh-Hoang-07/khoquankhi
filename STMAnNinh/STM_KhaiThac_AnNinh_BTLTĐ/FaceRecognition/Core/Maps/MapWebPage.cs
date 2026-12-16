@@ -21,6 +21,21 @@ namespace STM_KhaiThac_AnNinh.Core.Maps
         /// <summary>Đầu tin nhắn trang gửi về khi bấm đúp vào một điểm hành trình: "open:index".</summary>
         public const string OpenPrefix = "open:";
 
+        /// <summary>Đầu tin nhắn trang gửi về khi khoanh vùng camera (Shift + kéo chuột trái): "area:index,index".</summary>
+        public const string AreaPrefix = "area:";
+
+        /// <summary>Vẽ các camera (thay các camera đang có) và thu phóng cho vừa.</summary>
+        public static string CamerasScript(IList<CameraPoint> points)
+        {
+            return "return window.appCameras(" + JsonConvert.SerializeObject(points) + ");";
+        }
+
+        /// <summary>Bật/tắt khoanh vùng camera bằng Shift + kéo chuột trái.</summary>
+        public static string AreaSelectScript(bool enabled)
+        {
+            return "return window.appAreaSelect(" + (enabled ? "true" : "false") + ");";
+        }
+
         /// <summary>Địa chỉ trang bản đồ (gốc của máy chủ); chuỗi rỗng khi chưa cấu hình.</summary>
         public static string Url(string address)
         {
@@ -37,7 +52,7 @@ namespace STM_KhaiThac_AnNinh.Core.Maps
         public static string PrepareScript(bool compact, bool pickable)
         {
             return Prepare.Replace("$compact", compact ? "true" : "false").Replace("$pickable", pickable ? "true" : "false")
-                .Replace("$close", CloseMessage).Replace("$pick", PickPrefix).Replace("$open", OpenPrefix);
+                .Replace("$close", CloseMessage).Replace("$pick", PickPrefix).Replace("$open", OpenPrefix).Replace("$area", AreaPrefix);
         }
 
         /// <summary>Vẽ hành trình lên bản đồ (thay hành trình đang có).</summary>
@@ -201,6 +216,84 @@ return new Promise(function (resolve) {
                 }, 50);
             });
         };
+        // ----- camera -----
+        var cameras = [], cameraMarkers = [], areaSelect = false;
+        window.appAreaSelect = function (on) {
+            areaSelect = on;
+            if (on) m.boxZoom.disable(); else m.boxZoom.enable();
+            return true;
+        };
+        window.appCameras = function (points) {
+            m.resize();
+            window.appPin(null);
+            cameraMarkers.forEach(function (t) { t.remove(); });
+            cameraMarkers = [];
+            cameras = points;
+            function el(tag, style, text) {
+                var e = document.createElement(tag);
+                e.style.cssText = style;
+                if (text) e.textContent = text;
+                return e;
+            }
+            function add(marker) { cameraMarkers.push(marker.addTo(m)); }
+
+            [[111.6033, 16.5369, 'Quần đảo Hoàng Sa\n(Đà Nẵng, Việt Nam)'], [111.92, 8.63, 'Quần đảo Trường Sa\n(Khánh Hòa, Việt Nam)']].forEach(function (island) {
+                var box = el('div', 'display:flex;flex-direction:column;align-items:center;pointer-events:none;');
+                box.appendChild(el('div', 'background:rgba(230,20,20,.88);color:#ff0;border:2px solid #ff0;border-radius:6px;padding:3px 8px;'
+                    + 'font:bold 11px Arial,sans-serif;text-align:center;white-space:pre;', island[2]));
+                box.appendChild(el('div', 'width:12px;height:12px;border-radius:6px;background:#e53935;border:2px solid #fff;margin-top:3px;'));
+                add(new maplibregl.Marker({ element: box, anchor: 'bottom', offset: [0, 7] }).setLngLat([island[0], island[1]]));
+            });
+
+            points.forEach(function (p) {
+                var icon = el('img', 'cursor:pointer;');
+                icon.src = p.icon;
+                icon.title = p.title;
+                icon.draggable = false;
+                icon.ondblclick = function (e) { e.stopPropagation(); CefSharp.PostMessage('$open' + p.index); };
+                add(new maplibregl.Marker({ element: icon, anchor: 'bottom' }).setLngLat([p.lng, p.lat]));
+            });
+
+            if (points.length) {
+                var bounds = new maplibregl.LngLatBounds();
+                points.forEach(function (p) { bounds.extend([p.lng, p.lat]); });
+                m.fitBounds(bounds, { padding: 80, maxZoom: 15, animate: false });
+            } else m.jumpTo({ center: [106.1946, 21.2731], zoom: 12 });
+
+            return new Promise(function (done) {
+                var n = 0, wait = setInterval(function () {
+                    if (m.loaded() || ++n > 100) { clearInterval(wait); done(true); }
+                }, 50);
+            });
+        };
+        m.getContainer().addEventListener('mousedown', function (e) {
+            if (!areaSelect || !e.shiftKey || e.button !== 0) return;
+            e.stopPropagation();
+            e.preventDefault();
+            var frame = m.getContainer().getBoundingClientRect();
+            var x0 = e.clientX - frame.left, y0 = e.clientY - frame.top, x1 = x0, y1 = y0;
+            var box = document.createElement('div');
+            box.style.cssText = 'position:absolute;z-index:10;pointer-events:none;border:1px solid #4169e1;background:rgba(65,105,225,.15);';
+            m.getContainer().appendChild(box);
+            function move(ev) {
+                x1 = ev.clientX - frame.left; y1 = ev.clientY - frame.top;
+                box.style.left = Math.min(x0, x1) + 'px'; box.style.top = Math.min(y0, y1) + 'px';
+                box.style.width = Math.abs(x1 - x0) + 'px'; box.style.height = Math.abs(y1 - y0) + 'px';
+            }
+            function up(ev) {
+                document.removeEventListener('mousemove', move, true);
+                document.removeEventListener('mouseup', up, true);
+                move(ev);
+                box.remove();
+                var found = cameras.filter(function (p) {
+                    var q = m.project([p.lng, p.lat]);
+                    return q.x >= Math.min(x0, x1) && q.x <= Math.max(x0, x1) && q.y >= Math.min(y0, y1) && q.y <= Math.max(y0, y1);
+                }).map(function (p) { return p.index; });
+                if (found.length) CefSharp.PostMessage('$area' + found.join(','));
+            }
+            document.addEventListener('mousemove', move, true);
+            document.addEventListener('mouseup', up, true);
+        }, true);
         document.addEventListener('keydown', function (e) { if (e.key === 'Escape') CefSharp.PostMessage('$close'); });
         if ($pickable) m.on('contextmenu', function (e) {
             window.appPin(e.lngLat);

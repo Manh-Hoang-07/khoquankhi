@@ -30,6 +30,7 @@
         {
             this.components = new System.ComponentModel.Container();
             this.map = new GMap.NET.WindowsForms.GMapControl();
+            this.webMap = new STM_KhaiThac_AnNinh.Controls.Maps.WebMapView();
             this.panel1 = new System.Windows.Forms.TableLayoutPanel();
             this.chkHienCanhBao = new System.Windows.Forms.CheckBox();
             this.label8 = new System.Windows.Forms.Label();
@@ -204,6 +205,14 @@
             // 
             this.panel2.Controls.Add(this.panel1);
             this.panel2.Controls.Add(this.map);
+            this.panel2.Controls.Add(this.webMap);
+            //
+            // webMap
+            //
+            this.webMap.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.webMap.Name = "webMap";
+            this.webMap.TabIndex = 1;
+            this.webMap.Visible = false;
             this.panel2.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panel2.Location = new System.Drawing.Point(3, 3);
             this.panel2.Name = "panel2";
@@ -394,6 +403,7 @@
 
         private GMap.NET.WindowsForms.GMapControl map;
         private System.Windows.Forms.TableLayoutPanel panel1;
+        private STM_KhaiThac_AnNinh.Controls.Maps.WebMapView webMap;
         private System.Windows.Forms.Label label8;
         private System.Windows.Forms.ComboBox cbxViTriCam;
         private System.Windows.Forms.Button btnHienBanDo;

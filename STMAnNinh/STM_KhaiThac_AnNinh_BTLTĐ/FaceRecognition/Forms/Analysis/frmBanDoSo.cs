@@ -39,6 +39,8 @@ using STM_KhaiThac_AnNinh.Core.Logging;
 using STM_KhaiThac_AnNinh.Core.Services;
 using STM_KhaiThac_AnNinh.Core.Imaging;
 using STM_KhaiThac_AnNinh.Core.Security;
+using STM_KhaiThac_AnNinh.Core.Maps;
+using MapView = STM_KhaiThac_AnNinh.Core.Maps.MapView;
 
 namespace STM_KhaiThac_AnNinh.Forms.Analysis
 {
@@ -90,19 +92,21 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
 
             DatLaiLayoutGiaoDien();
 
-            map.MinZoom = 5;//Minimum Zoom
-            map.MaxZoom = 100;//Maximum Zoom
-            map.Zoom = 12;
-
-
-            GMapProviders.GoogleMap.ApiKey = @"AIzaSyBCUP74RlosyRb1fwtY3o6taoY7sUFaPs8";
-            GMaps.Instance.Mode = AccessMode.ServerAndCache;
-            map.CacheLocation = @"cache";
-            map.DragButton = MouseButtons.Left;
-            map.MapProvider = GMapProviders.GoogleMap;
-            map.ShowCenter = false;
-            
-            map.SetPositionByKeywords("Bacgiang, Vietnam");
+            // loại bản đồ theo Tùy chọn: máy chủ trong mạng LAN hoặc Google Maps
+            useOffline = MapView.UseOffline;
+            map.Visible = !useOffline;
+            webMap.Visible = useOffline;
+            if (useOffline)
+            {
+                webMap.MarkerOpened += index => OpenCameras(new[] { index });
+                webMap.AreaSelected += OpenCameras;
+            }
+            else
+            {
+                GoogleMapSetup.Apply(map);
+                map.Zoom = 12;
+                map.Position = new PointLatLng(21.2731, 106.1946); // Bắc Giang
+            }
 
             MonitorPointService.LoadDiemGiamSat_AnNinh(ref diemGiamSats_AN);
             MonitorPointService.LoadDiemGiamSat_GiaoThong(ref diemGiamSats_GT);
@@ -168,70 +172,55 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
         }
         GMapOverlay markers = new GMapOverlay("markers");
 
-        //private void AddMarker(PointLatLng pointToAdd, string ipCam, string tenCam, GMarkerGoogleType markerType = GMarkerGoogleType.arrow)
-        private void AddMarker(PointLatLng pointToAdd, string idCam, string tenCam, Bitmap bmpMarker, string loaiCam)
+        bool useOffline;
+
+        // camera đang vẽ trên bản đồ; chấm trên bản đồ (cả hai loại) tham chiếu bằng vị trí trong danh sách này
+        class ShownCamera
         {
-            var marker = new GMarkerGoogle(pointToAdd, bmpMarker)
-            {
-                ToolTipText = $"{tenCam}, \n{loaiCam}, ID: {idCam}"
-            };
-           
-            var toolTip = new GMapToolTip(marker)
-            {
-                Fill = new SolidBrush(Color.DarkBlue),
-                Foreground = new SolidBrush(Color.White),
-                Offset = new Point(30, -30),
-                Stroke = new Pen(new SolidBrush(Color.Red))
-            };
-
-            marker.ToolTip = toolTip;
-
-            markers.Markers.Add(marker);
+            public string Id, Name, VmsIp;
         }
+        readonly List<ShownCamera> shownCameras = new List<ShownCamera>();
 
         private void hienViTri(int loaiHienThi)//0: tat ca, 1:an ninh, 2:giao thong
         {
             try
             {
+                shownCameras.Clear();
+                var points = new List<CameraPoint>();
+                var drawn = new HashSet<string>();
+                if (loaiHienThi == 0 || loaiHienThi == 1)
+                    CollectCameras(diemGiamSats_AN, Properties.Resources.blue, "Cam an ninh", points, drawn);
+                if (loaiHienThi == 0 || loaiHienThi == 2)
+                    CollectCameras(diemGiamSats_GT, Properties.Resources.camred, Lang.T("Cam giao thông"), points, drawn);
+
+                if (useOffline)
+                {
+                    webMap.ShowCameras(points);
+                    return;
+                }
+
                 map.Overlays.Clear();
                 markers.Clear();
-
-                if (loaiHienThi == 0 || loaiHienThi == 1)
+                foreach (CameraPoint p in points)
                 {
-                    for (int i = 0; i < diemGiamSats_AN.Count; i++)
+                    var marker = new GMarkerGoogle(new PointLatLng(p.lat, p.lng), p.bitmap)
                     {
-                        if (diemGiamSats_AN[i].ViDo != "" && diemGiamSats_AN[i].KinhDo != "")
-                        {
-                            Bitmap bmp = Properties.Resources.blue;
-
-                            double vido = Convert.ToDouble(diemGiamSats_AN[i].ViDo);
-                            double kinhDo = Convert.ToDouble(diemGiamSats_AN[i].KinhDo);
-                            PointLatLng point = new PointLatLng(vido, kinhDo);
-
-                            AddMarker(point, diemGiamSats_AN[i].MaSoDiemGS.ToString(), diemGiamSats_AN[i].MoTaDiemGS, bmp, "Cam an ninh");
-                        }
-                    }
-                }
-                if (loaiHienThi == 0 || loaiHienThi == 2)
-                {
-                    for (int i = 0; i < diemGiamSats_GT.Count; i++)
+                        ToolTipText = p.title,
+                        Tag = p.index
+                    };
+                    marker.ToolTip = new GMapToolTip(marker)
                     {
-                        if (diemGiamSats_GT[i].ViDo != "" && diemGiamSats_GT[i].KinhDo != "")
-                        {
-                            Bitmap bmp = Properties.Resources.camred;
-
-                            double vido = Convert.ToDouble(diemGiamSats_GT[i].ViDo);
-                            double kinhDo = Convert.ToDouble(diemGiamSats_GT[i].KinhDo);
-                            PointLatLng point = new PointLatLng(vido, kinhDo);
-
-                            AddMarker(point, diemGiamSats_GT[i].MaSoDiemGS.ToString(), diemGiamSats_GT[i].MoTaDiemGS, bmp, Lang.T("Cam giao thông"));
-                        }
-                    }
+                        Fill = new SolidBrush(Color.DarkBlue),
+                        Foreground = new SolidBrush(Color.White),
+                        Offset = new Point(30, -30),
+                        Stroke = new Pen(new SolidBrush(Color.Red))
+                    };
+                    markers.Markers.Add(marker);
                 }
+                map.Overlays.Add(SovereigntyOverlay());
                 map.Overlays.Add(markers);
-                map.ZoomAndCenterMarkers("markers");
+                if (markers.Markers.Count > 0) map.ZoomAndCenterMarkers("markers");
                 RefreshMap();
-             
             }
             catch (Exception ex)
             {
@@ -239,59 +228,95 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
             }
         }
 
-        private void map_OnMarkerDoubleClick(GMapMarker item, MouseEventArgs e)
+
+        void CollectCameras(DiemGiamSatCollection list, Bitmap icon, string kind, List<CameraPoint> points, HashSet<string> drawn)
+        {
+            string iconUrl = null;
+            for (int i = 0; i < list.Count; i++)
+            {
+                PointLatLng point;
+                if (!MapView.TryParsePoint(list[i].ViDo, list[i].KinhDo, out point)) continue;
+                string id = list[i].MaSoDiemGS.ToString();
+                if (!drawn.Add(id)) continue; // camera đã vẽ ở nhóm trước
+
+                if (useOffline && iconUrl == null)
+                    using (var stream = new MemoryStream())
+                    {
+                        icon.Save(stream, System.Drawing.Imaging.ImageFormat.Png);
+                        iconUrl = "data:image/png;base64," + Convert.ToBase64String(stream.ToArray());
+                    }
+
+                points.Add(new CameraPoint
+                {
+                    index = shownCameras.Count,
+                    lat = point.Lat,
+                    lng = point.Lng,
+                    title = list[i].MoTaDiemGS + ", \n" + kind + ", ID: " + id,
+                    icon = iconUrl,
+                    bitmap = icon
+                });
+                shownCameras.Add(new ShownCamera { Id = id, Name = list[i].MoTaDiemGS, VmsIp = list[i].IPMayVMS });
+            }
+        }
+
+        static GMapOverlay SovereigntyOverlay()
+        {
+            var overlay = new GMapOverlay("sovereignty");
+            AddIsland(overlay, new PointLatLng(16.5369, 111.6033), "Quần đảo Hoàng Sa\n(Đà Nẵng, Việt Nam)");
+            AddIsland(overlay, new PointLatLng(8.63, 111.92), "Quần đảo Trường Sa\n(Khánh Hòa, Việt Nam)");
+            return overlay;
+        }
+
+        static void AddIsland(GMapOverlay overlay, PointLatLng point, string text)
+        {
+            var marker = new GMarkerGoogle(point, GMarkerGoogleType.red_pushpin)
+            {
+                ToolTipText = text,
+                ToolTipMode = MarkerTooltipMode.Always
+            };
+            marker.ToolTip = new GMapToolTip(marker)
+            {
+                Fill = new SolidBrush(Color.FromArgb(220, 230, 20, 20)),
+                Foreground = new SolidBrush(Color.Yellow),
+                Offset = new Point(10, -40),
+                Stroke = new Pen(Color.Yellow, 2),
+                Font = new Font("Arial", 9, FontStyle.Bold)
+            };
+            overlay.Markers.Add(marker);
+        }
+
+        // mở một camera, hoặc lưới 4/9/16 camera
+        void OpenCameras(int[] indexes)
         {
             if (!PermissionGuard.Demand(PermissionGuard.VideoView)) return;
             try
             {
-                int indexID = item.ToolTipText.IndexOf("ID:");
-                string idcamstring = item.ToolTipText.Substring(indexID + 4);
+                List<ObjectCamera> cameras = indexes.Where(i => i >= 0 && i < shownCameras.Count).Select(i => new ObjectCamera
+                {
+                    tenCam = "Cam an ninh " + shownCameras[i].Name,
+                    linkRTSP = "rtsp://" + shownCameras[i].VmsIp + ":8554/view100/cam" + shownCameras[i].Id
+                }).ToList();
 
-                if (item.ToolTipText.Contains("Cam an ninh"))
-                {
-                    string ipMayVMS = "";
-                    string tenCam = "";
-                    for (int i = 0; i < diemGiamSats_AN.Count; i++)
-                    {
-                        if (idcamstring == diemGiamSats_AN[i].MaSoDiemGS.ToString())
-                        {
-                            ipMayVMS = diemGiamSats_AN[i].IPMayVMS;
-                            tenCam = diemGiamSats_AN[i].MoTaDiemGS;
-                            break;
-                        }
-                    }
-                    frmViewCamera frm = new frmViewCamera();                    
-                    ObjectCamera ob = new ObjectCamera();               
-                    ob.tenCam = "Cam an ninh " + tenCam;
-                    ob.linkRTSP = "rtsp://" + ipMayVMS + ":8554/view100/cam" + idcamstring;
-                    frm.objectCamera = ob;
-                    frm.ShowDialog();
-                }
+                if (cameras.Count == 0 || cameras.Count > 16) return;
+                if (cameras.Count == 1)
+                    using (var frm = new frmViewCamera { objectCamera = cameras[0] }) frm.ShowDialog();
+                else if (cameras.Count <= 4)
+                    using (var frm = new frmViewCamera4 { listObjectCameras = cameras }) frm.ShowDialog();
+                else if (cameras.Count <= 9)
+                    using (var frm = new frmViewCamera9 { listObjectCameras = cameras }) frm.ShowDialog();
                 else
-                {
-                    string ipMayVMS = "";
-                    string tenCam = "";
-                    for (int i = 0; i < diemGiamSats_GT.Count; i++)
-                    {
-                        if (idcamstring == diemGiamSats_GT[i].MaSoDiemGS.ToString())
-                        {
-                            ipMayVMS = diemGiamSats_GT[i].IPMayVMS;
-                            tenCam = diemGiamSats_GT[i].MoTaDiemGS;
-                            break;
-                        }
-                    }
-                    frmViewCamera frm = new frmViewCamera();
-                    ObjectCamera ob = new ObjectCamera();
-                    ob.tenCam = "Cam an ninh " + tenCam;
-                    ob.linkRTSP = "rtsp://" + ipMayVMS + ":8554/view100/cam" + idcamstring;
-                    frm.objectCamera = ob;
-                    frm.ShowDialog();
-                }
+                    using (var frm = new frmViewCamera16 { listObjectCameras = cameras }) frm.ShowDialog();
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Không mở được camera từ bản đồ", ex);
+                MessageBox.Show(ex.Message);
             }
+        }
+
+        private void map_OnMarkerDoubleClick(GMapMarker item, MouseEventArgs e)
+        {
+            if (item.Tag is int) OpenCameras(new[] { (int)item.Tag });
         }
 
         private void map_OnMapDrag()
@@ -306,91 +331,10 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
         {
             if (map.SelectedArea.WidthLng > 0 && map.SelectedArea.HeightLat > 0)
             {
-                if (!PermissionGuard.Demand(PermissionGuard.VideoView)) return;
-                List<ObjectCamera> listObjectCameras = new List<ObjectCamera>();
-
-                foreach (GMapMarker item in markers.Markers)
-                {
-                    if (map.SelectedArea.Contains(item.Position))
-                    {
-                        try
-                        {
-                            int indexID = item.ToolTipText.IndexOf("ID:");
-                            string idcamstring = item.ToolTipText.Substring(indexID + 4);
-
-                            if (item.ToolTipText.Contains("Cam an ninh"))
-                            {
-                                string ipMayVMS = "";
-                                string tenCam = "";
-                                for (int i = 0; i < diemGiamSats_AN.Count; i++)
-                                {
-                                    if (idcamstring == diemGiamSats_AN[i].MaSoDiemGS.ToString())
-                                    {
-                                        ipMayVMS = diemGiamSats_AN[i].IPMayVMS;
-                                        tenCam = diemGiamSats_AN[i].MoTaDiemGS;
-                                        break;
-                                    }
-                                }
-
-                                ObjectCamera ob = new ObjectCamera();
-                                ob.tenCam = "Cam an ninh " + tenCam;
-                                ob.linkRTSP = "rtsp://" + ipMayVMS + ":8554/view100/cam" + idcamstring;
-                                listObjectCameras.Add(ob);
-                            }
-                            else
-                            {
-                                string ipMayVMS = "";
-                                string tenCam = "";
-                                for (int i = 0; i < diemGiamSats_GT.Count; i++)
-                                {
-                                    if (idcamstring == diemGiamSats_GT[i].MaSoDiemGS.ToString())
-                                    {
-                                        ipMayVMS = diemGiamSats_GT[i].IPMayVMS;
-                                        tenCam = diemGiamSats_GT[i].MoTaDiemGS;
-                                        break;
-                                    }
-                                }
-
-                                ObjectCamera ob = new ObjectCamera();
-                                ob.tenCam = "Cam an ninh " + tenCam;
-                                ob.linkRTSP = "rtsp://" + ipMayVMS + ":8554/view100/cam" + idcamstring;
-                                listObjectCameras.Add(ob);
-                            }
-                        }
-                        catch (Exception ex)
-                        {
-                            MessageBox.Show(ex.ToString());
-                        }
-                    }
-                }
-
-                if (listObjectCameras.Count > 0)
-                {
-                    if (listObjectCameras.Count == 1)
-                    {
-                        frmViewCamera frm = new frmViewCamera();
-                        frm.objectCamera = listObjectCameras[0];
-                        frm.ShowDialog();
-                    }
-                    else if (listObjectCameras.Count <= 4)
-                    {
-                        frmViewCamera4 frm = new frmViewCamera4();
-                        frm.listObjectCameras = listObjectCameras;
-                        frm.ShowDialog();
-                    }
-                    else if (listObjectCameras.Count <= 9)
-                    {
-                        frmViewCamera9 frm = new frmViewCamera9();
-                        frm.listObjectCameras = listObjectCameras;
-                        frm.ShowDialog();
-                    }
-                    else if (listObjectCameras.Count <= 16)
-                    {
-                        frmViewCamera16 frm = new frmViewCamera16();
-                        frm.listObjectCameras = listObjectCameras;
-                        frm.ShowDialog();
-                    }
-                }
+                int[] inside = markers.Markers.Where(m => m.Tag is int && map.SelectedArea.Contains(m.Position)).Select(m => (int)m.Tag).ToArray();
+                if (inside.Length == 0) return;
+                map.SelectedArea = new RectLatLng();
+                OpenCameras(inside);
             }
         }
 
@@ -409,6 +353,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
                 map.DragButton = MouseButtons.Left;
 
             map.SelectedArea = new RectLatLng();
+            webMap.SetAreaSelect(chkIsChonNhieuCam.Checked);
         }
 
         private void cbxLoaiHienThi_SelectedIndexChanged(object sender, EventArgs e)

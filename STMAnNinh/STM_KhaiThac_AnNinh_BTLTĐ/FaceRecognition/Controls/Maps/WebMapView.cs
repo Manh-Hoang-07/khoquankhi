@@ -21,7 +21,7 @@ namespace STM_KhaiThac_AnNinh.Controls.Maps
     {
         PointLatLng point;
         int zoom;
-        bool pin, hasTarget, loading, ready;
+        bool pin, hasTarget, loading, ready, areaSelect;
         string trackScript; // khác null: đang xem hành trình thay vì một điểm
 
         /// <summary>Ô nhỏ: ẩn các nút trên bản đồ.</summary>
@@ -40,6 +40,9 @@ namespace STM_KhaiThac_AnNinh.Controls.Maps
 
         /// <summary>Bấm đúp vào một điểm của hành trình (tham số: TrackPoint.index).</summary>
         public event Action<int> MarkerOpened;
+
+        /// <summary>Đã khoanh vùng camera (tham số: CameraPoint.index của các camera trong vùng).</summary>
+        public event Action<int[]> AreaSelected;
 
         public WebMapView()
         {
@@ -66,6 +69,24 @@ namespace STM_KhaiThac_AnNinh.Controls.Maps
             hasTarget = true;
             if (ready) Move();
             else LoadPage();
+        }
+
+        /// <summary>Vẽ các camera kèm Hoàng Sa, Trường Sa.</summary>
+        public void ShowCameras(IList<CameraPoint> points)
+        {
+            trackScript = MapWebPage.CamerasScript(points);
+            hasTarget = true;
+            if (ready) Move();
+            else LoadPage();
+        }
+
+        /// <summary>Bật/tắt khoanh vùng camera bằng Shift + kéo chuột trái.</summary>
+        public async void SetAreaSelect(bool enabled)
+        {
+            areaSelect = enabled;
+            if (!ready) return;
+            try { await browser.EvaluateScriptAsPromiseAsync(MapWebPage.AreaSelectScript(enabled)); }
+            catch (Exception ex) { AppLog.Add(LogType.Error, LogModule.UI, "Không bật được chế độ chọn nhiều camera", ex); }
         }
 
         /// <summary>Ảnh phần bản đồ đang hiện, kèm ghim; null nếu bản đồ chưa vẽ được.</summary>
@@ -105,7 +126,11 @@ namespace STM_KhaiThac_AnNinh.Controls.Maps
                     if (IsDisposed) return;
                     ready = result.Success && Equals(result.Result, true);
                 }
-                if (ready) Move();
+                if (ready)
+                {
+                    Move();
+                    if (areaSelect) SetAreaSelect(true);
+                }
                 else ShowFailed();
             }
             catch (Exception ex)
@@ -163,6 +188,17 @@ namespace STM_KhaiThac_AnNinh.Controls.Maps
                 int index;
                 if (int.TryParse(message.Substring(MapWebPage.OpenPrefix.Length), out index) && MarkerOpened != null)
                     MarkerOpened(index);
+                return;
+            }
+            if (message.StartsWith(MapWebPage.AreaPrefix, StringComparison.Ordinal))
+            {
+                var indexes = new List<int>();
+                foreach (var part in message.Substring(MapWebPage.AreaPrefix.Length).Split(','))
+                {
+                    int i;
+                    if (int.TryParse(part, out i)) indexes.Add(i);
+                }
+                if (indexes.Count > 0 && AreaSelected != null) AreaSelected(indexes.ToArray());
                 return;
             }
             if (!message.StartsWith(MapWebPage.PickPrefix, StringComparison.Ordinal)) return;
