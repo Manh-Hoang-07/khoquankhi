@@ -20,7 +20,6 @@ namespace STM_AnNinh.Data.Repository
         public OptionRepository Options { get; private set; }
         public CompanyInfoRepository Company { get; private set; }
         public EventRepository Events { get; private set; }
-        public RawSqlRepository Raw { get; private set; }
         public MachineRepository Machines { get; private set; }
         public MachineLayoutRepository Layouts { get; private set; }
         public MachineSettingRepository MachineSettings { get; private set; }
@@ -38,7 +37,6 @@ namespace STM_AnNinh.Data.Repository
             Options = new OptionRepository(db);
             Company = new CompanyInfoRepository(db);
             Events = new EventRepository(db);
-            Raw = new RawSqlRepository(db);
             Machines = new MachineRepository(db);
             Layouts = new MachineLayoutRepository(db);
             MachineSettings = new MachineSettingRepository(db);

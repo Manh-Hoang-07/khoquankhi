@@ -20,7 +20,6 @@ namespace STM_KhaiThac_AnNinh.Data.Repository
         public OptionRepository Options { get; private set; }
         public CompanyInfoRepository Company { get; private set; }
         public EventRepository Events { get; private set; }
-        public RawSqlRepository Raw { get; private set; }
         public CameraNameRepository Cameras { get; private set; }
         public ReportRepository Reports { get; private set; }
         public RecordingFileRepository RecordingFiles { get; private set; }
@@ -41,7 +40,6 @@ namespace STM_KhaiThac_AnNinh.Data.Repository
             Options = new OptionRepository(db);
             Company = new CompanyInfoRepository(db);
             Events = new EventRepository(db);
-            Raw = new RawSqlRepository(db);
             Cameras = new CameraNameRepository(db);
             Reports = new ReportRepository(db);
             RecordingFiles = new RecordingFileRepository(db, vmsProvider);

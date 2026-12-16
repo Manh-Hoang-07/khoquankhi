@@ -46,7 +46,6 @@ namespace STM_AnNinh.Core
         #region variable
         public string oemInfo = "";
         public string oemLogoFilePath = Application.StartupPath + @"\oemLogo.jpg";
-        public static string ResServer = Application.StartupPath + @"\STMAnNinh_RestServer.txt";
 
         public static string oemInfoFilePath = Application.StartupPath + @"\oemInfo.txt";
 

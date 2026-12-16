@@ -124,7 +124,7 @@ Ngoại lệ có chủ đích:
 - Tiền tố loại: `frm` = Form, `uc` / `panel` = UserControl. Collection đặt `XxxCollection`.
 - Class lớn chia bằng partial: `Lop.ChucNang.cs` (ví dụ `ucCamera.BienSo.cs`), cùng thư mục với file chính và khai báo `<DependentUpon>`; `ucCamera` chia vào thư mục con nên không khai báo. Riêng `Configuration`: các file trong thư mục con của `Core/Configuration/` chỉ đặt tên theo chức năng (`Options.cs`), không lặp tên class.
 - Một file nên dưới khoảng 500-700 dòng; quá thì tách theo chức năng, không theo số dòng.
-  Hiện còn vượt: `frmDuLieuHeThong` (~1300), `CustomizeControls` (~1200, gồm nhiều control, nên mỗi control một file), `frmDanhSachNguoiCB` (~1170), `ucCamera.cs` (~1130), `frmImageSetting` (~1060), `RESTServer` (~980).
+  Hiện còn vượt: `frmDuLieuHeThong` (~1300), `CustomizeControls` (~1200, gồm nhiều control, nên mỗi control một file), `frmDanhSachNguoiCB` (~1170), `ucCamera.cs` (~1130), `frmImageSetting` (~1060).
 - Thư mục là namespace nên **không đặt trùng tên kiểu**: trong namespace `STM_AnNinh.*`, tên thư mục `Camera` che mất kiểu `Camera` của SilverSea, `Process` che `System.Diagnostics.Process`, `NhanVien` che class `NhanVien`. Vì vậy dùng `Cameras`, `Models/Domain` (không đặt thư mục `NhanVien`), và đặt `AIServer` / `NodeJSServer` trong `Integration/Servers/`. Tương tự: `Forms/Setup` chứ không `Forms/Settings` (che `Properties.Settings`), `Forms/Admin` chứ không `Forms/System` (che namespace `System`).
 
 ## 4. File mới nên đặt ở đâu

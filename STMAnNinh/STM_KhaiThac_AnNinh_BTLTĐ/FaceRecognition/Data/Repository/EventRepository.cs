@@ -119,32 +119,4 @@ namespace STM_KhaiThac_AnNinh.Data.Repository
         #endregion
     }
 
-    /// <summary>
-    /// Cổng SQL thô cho máy trạm/tool gửi lệnh về trung tâm qua REST (câu lệnh do bên gửi soạn, đã mã hóa).
-    /// Chỉ dùng cho đúng việc này; mã của ứng dụng không được viết SQL mới qua đây.
-    /// </summary>
-    public class RawSqlRepository
-    {
-        readonly Db db;
-
-        public RawSqlRepository(Db db)
-        {
-            this.db = db;
-        }
-
-        public int Execute(string sql)
-        {
-            return db.Execute(sql);
-        }
-
-        public object Scalar(string sql)
-        {
-            return db.Scalar<object>(sql);
-        }
-
-        public DataTable GetTable(string sql)
-        {
-            return db.GetTable(sql);
-        }
-    }
 }

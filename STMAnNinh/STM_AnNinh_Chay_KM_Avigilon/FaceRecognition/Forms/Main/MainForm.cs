@@ -49,7 +49,6 @@ namespace STM_AnNinh.Forms.Main
     public partial class MainForm : Form
     {
         #region variable
-        public static Grapevine.Server.RestServer restServer = new Grapevine.Server.RestServer();
         // worker to reconnect sql server
         private int databaseReconnectIndex = 0;
 
