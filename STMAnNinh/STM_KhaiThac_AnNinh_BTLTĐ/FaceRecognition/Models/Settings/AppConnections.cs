@@ -89,34 +89,4 @@ namespace STM_KhaiThac_AnNinh.Models.Settings
         public string Host { get; set; } = "127.0.0.1";
         public int Port { get; set; }
     }
-
-    #region cấu trúc cũ (chưa có "version"), chỉ dùng để chuyển sang cấu trúc mới
-
-    public class LegacyConnections
-    {
-        public LegacyDatabase Database { get; set; }
-        public LegacyDatabase VmsDatabase { get; set; }
-        public LegacyElasticsearch Elasticsearch { get; set; }
-        public string MainServerIp { get; set; } = "127.0.0.1";
-        public string FaceServerIp { get; set; } = "127.0.0.1";
-    }
-
-    public class LegacyDatabase
-    {
-        /// <summary>"host" hoặc "host:port".</summary>
-        public string Server { get; set; } = "localhost";
-        public string Database { get; set; } = "";
-        public string UserNameEncrypted { get; set; } = "";
-        public string PasswordEncrypted { get; set; } = "";
-    }
-
-    public class LegacyElasticsearch
-    {
-        public string Uri { get; set; } = "http://127.0.0.1:9200";
-        public string UserEncrypted { get; set; } = "";
-        public string PasswordEncrypted { get; set; } = "";
-        public string CertificateFingerprintEncrypted { get; set; } = "";
-    }
-
-    #endregion
 }

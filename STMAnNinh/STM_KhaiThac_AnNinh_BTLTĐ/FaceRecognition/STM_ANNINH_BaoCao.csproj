@@ -1466,7 +1466,6 @@
     <Compile Include="Core\Ui\ImageHelper.cs" />
     <Compile Include="Core\Ui\HiddenFormTimers.cs" />
     <Compile Include="Core\Stores\JsonConfigFile.cs" />
-    <Compile Include="Core\Startup\LegacyConfigMigration.cs" />
     <Compile Include="Models\Settings\AppSettings.cs" />
     <Compile Include="Models\Settings\AppConnections.cs" />
     <Compile Include="Core\Live\LiveEventHub.cs" />

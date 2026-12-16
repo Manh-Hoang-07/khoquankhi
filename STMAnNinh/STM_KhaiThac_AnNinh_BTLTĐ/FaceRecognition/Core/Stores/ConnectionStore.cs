@@ -7,7 +7,6 @@ using Pg;
 using SilverSea.Registration;
 using STM_KhaiThac_AnNinh.Data.Repository;
 using STM_KhaiThac_AnNinh.Models.Settings;
-using STM_KhaiThac_AnNinh.Core.Startup;
 using STM_KhaiThac_AnNinh.Core.Logging;
 using STM_KhaiThac_AnNinh.Core.Security;
 
@@ -50,8 +49,7 @@ namespace STM_KhaiThac_AnNinh.Core.Stores
     }
 
     /// <summary>
-    /// Đọc/ghi %ProgramData%\STM\STM_AnNinh_KhaiThac\connections.json. File cấu trúc cũ (chưa có "version") được chuyển sang cấu trúc mới ở lần đọc đầu,
-    /// bản cũ giữ lại thành connections.json.bak.
+    /// Đọc/ghi %ProgramData%\STM\STM_AnNinh_KhaiThac\connections.json.
     /// </summary>
     public static class ConnectionStore
     {
@@ -64,13 +62,12 @@ namespace STM_KhaiThac_AnNinh.Core.Stores
         {
             lock (gate)
             {
-                LegacyConfigMigration.Run(Configuration.configFolder, FilePath, Configuration.appSettingsFile);
                 error = null;
                 if (!File.Exists(FilePath)) return null;
 
                 try
                 {
-                    if (!IsCurrentFormat(FilePath)) Upgrade();
+                    if (!IsCurrentFormat(FilePath)) throw new InvalidOperationException(Lang.T("File có cấu trúc cũ, phần mềm không còn đọc được. Hãy xóa file này rồi cấu hình lại kết nối."));
                 }
                 catch (Exception ex)
                 {
@@ -166,104 +163,5 @@ namespace STM_KhaiThac_AnNinh.Core.Stores
             if (c.Mqtt != null) c.Mqtt.Password = protect(c.Mqtt.Password);
             return changed;
         }
-
-        #region chuyển cấu trúc cũ
-        static void Upgrade()
-        {
-            string error;
-            LegacyConnections old = JsonConfigFile.Load<LegacyConnections>(FilePath, out error);
-            if (old == null) throw new InvalidOperationException(error);
-
-            // tài khoản máy VMS trước đây nằm trong appsettings.json (mục "vms")
-            AppSettings app = JsonConfigFile.Load<AppSettings>(Configuration.appSettingsFile, out error);
-            VmsAccountSettings account = app != null ? app.Vms : null;
-
-            var c = new AppConnections();
-            if (old.Database != null) c.Database = Convert(old.Database, true);
-
-            string imageHost = (old.MainServerIp ?? "").Trim();
-            c.ImageServer.Host = imageHost;
-            string faceHost = (old.FaceServerIp ?? "").Trim();
-            if (faceHost != "" && faceHost != imageHost)
-                AppLog.Add(LogType.Warning, LogModule.App, "faceServerIp khác mainServerIp, cấu trúc mới chỉ dùng một máy chủ ảnh", data: new { faceHost = faceHost, imageHost = imageHost });
-
-            if (old.VmsDatabase != null || account != null)
-            {
-                c.Vms = new VmsConnection();
-                if (old.VmsDatabase != null) c.Vms.Database = Convert(old.VmsDatabase, false);
-                c.Vms.Server.Host = c.Vms.Database != null ? c.Vms.Database.Host : imageHost;
-                if (account != null)
-                {
-                    if (!string.IsNullOrEmpty(account.User)) c.Vms.Server.Username = account.User;
-                    string pass = !string.IsNullOrEmpty(account.Password) ? account.Password : LocalSecret.Unprotect(account.PasswordProtected);
-                    c.Vms.Server.Password = ConnectionSecret.Protect(pass);
-                }
-            }
-
-            if (old.Elasticsearch != null)
-            {
-                c.Elasticsearch = new ElasticsearchConnection
-                {
-                    Uri = old.Elasticsearch.Uri ?? "",
-                    Username = TextCrypto.Decrypt(old.Elasticsearch.UserEncrypted),
-                    Password = ConnectionSecret.Protect(TextCrypto.Decrypt(old.Elasticsearch.PasswordEncrypted)),
-                    CertificateFingerprint = TextCrypto.Decrypt(old.Elasticsearch.CertificateFingerprintEncrypted),
-                };
-            }
-
-            File.Copy(FilePath, FilePath + ".bak", true);
-            Save(c);
-            AppLog.Add(LogType.Info, LogModule.App, "Đã chuyển connections.json sang cấu trúc mới, bản cũ đổi đuôi .bak", data: new { file = FilePath });
-
-            // đã chuyển tài khoản VMS sang connections.json thì bỏ khỏi appsettings.json (giữ bản sao)
-            if (account != null)
-            {
-                File.Copy(Configuration.appSettingsFile, Configuration.appSettingsFile + ".bak", true);
-                app.Vms = null;
-                JsonConfigFile.Save(Configuration.appSettingsFile, app);
-            }
-        }
-
-        static DatabaseEndpoint Convert(LegacyDatabase old, bool main)
-        {
-            var d = new DatabaseEndpoint { Name = old.Database ?? "" };
-            SplitServer(old.Server, d);
-            try
-            {
-                d.Username = DecryptOld(old.UserNameEncrypted);
-                d.Password = ConnectionSecret.Protect(DecryptOld(old.PasswordEncrypted));
-            }
-            catch (Exception ex)
-            {
-                AppLog.Add(LogType.Error, LogModule.App, "Không giải mã được tài khoản CSDL trong file cũ, cần nhập lại", ex, new { dName = d.Name });
-            }
-            if (main)
-            {
-                d.PoolMax = 50;
-                d.ConnectTimeoutSeconds = 15;
-                d.CommandTimeoutSeconds = 60;
-            }
-            return d;
-        }
-
-        /// <summary>"host" hoặc "host:port" → Host, Port.</summary>
-        public static void SplitServer(string server, DatabaseEndpoint d)
-        {
-            string host = (server ?? "").Trim();
-            int i = host.LastIndexOf(':');
-            int port;
-            if (i > 0 && host.IndexOf(':') == i && int.TryParse(host.Substring(i + 1), out port))
-            {
-                d.Host = host.Substring(0, i);
-                d.Port = port;
-            }
-            else d.Host = host;
-        }
-
-        static string DecryptOld(string encrypted)
-        {
-            return string.IsNullOrEmpty(encrypted) ? "" : CryptorEngine.Decrypt(encrypted, true);
-        }
-        #endregion
     }
 }

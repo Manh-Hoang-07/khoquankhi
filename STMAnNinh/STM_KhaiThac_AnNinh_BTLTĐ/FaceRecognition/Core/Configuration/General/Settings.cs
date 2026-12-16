@@ -33,7 +33,6 @@ using static System.Windows.Forms.VisualStyles.VisualStyleElement.TrackBar;
 using STM_KhaiThac_AnNinh.Data.Repository;
 using STM_KhaiThac_AnNinh.Models.Settings;
 using RestSharp;
-using STM_KhaiThac_AnNinh.Core.Startup;
 using STM_KhaiThac_AnNinh.Core.Stores;
 using STM_KhaiThac_AnNinh.Core.Common;
 using STM_KhaiThac_AnNinh.Core.Logging;
@@ -44,12 +43,11 @@ namespace STM_KhaiThac_AnNinh.Core
     public partial class Configuration
     {
         #region app setting
-        // configFile\appsettings.json (xem Models/Settings/AppSettings.cs); file setting_BaoCao.config cũ được tự chuyển sang (LegacyConfigMigration).
+        // configFile\appsettings.json (xem Models/Settings/AppSettings.cs).
 
-        // đọc appsettings.json, chuyển file cấu hình cũ trước nếu còn. Không có file: null, error = null
+        // đọc appsettings.json. Không có file: null, error = null
         static AppSettings ReadAppSettingsFile(out string error)
         {
-            LegacyConfigMigration.Run(configFolder, connectionsFile, appSettingsFile);
             return JsonConfigFile.Load<AppSettings>(appSettingsFile, out error);
         }
 

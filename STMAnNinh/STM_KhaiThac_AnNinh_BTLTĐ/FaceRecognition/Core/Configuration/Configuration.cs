@@ -62,8 +62,6 @@ namespace STM_KhaiThac_AnNinh.Core
 
         public string duongDanhThuMucChayApp = Application.StartupPath;
     
-        // File cấu hình (JSON) trong configFile; các file cũ (database_AnNinh.config, database_Cam.config, dbelasticsearch.json,
-        // setting_BaoCao.config) được tự chuyển sang 2 file này ở lần chạy đầu (LegacyConfigMigration)
         public static readonly string configFolder = Path.Combine(Application.StartupPath, "configFile");
         /// <summary>Kết nối: CSDL chính, máy ghi hình VMS, Elasticsearch, máy chủ ảnh (Models/Settings/AppConnections.cs).</summary>
         public static readonly string connectionsFile = Path.Combine(
