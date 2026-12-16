@@ -91,7 +91,7 @@ namespace STM_KhaiThac_AnNinh.Controls.Maps
         {
             if (!hasTarget || loading || ready || !IsHandleCreated) return;
             string url = MapWebPage.Url(AppState.configs.mapServerUrl);
-            if (url == "") return;
+            if (url == "") { ShowFailed(); return; } // chọn bản đồ offline nhưng chưa nhập link
 
             loading = true;
             ShowStatus(StaticPool.language == "en-US" ? "Loading map..." : "Đang tải bản đồ...");

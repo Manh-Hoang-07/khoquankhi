@@ -958,6 +958,7 @@
     <Compile Include="Core\Maps\MapView.cs" />
     <Compile Include="Core\Maps\MapWebPage.cs" />
     <Compile Include="Core\Maps\MapWarmup.cs" />
+    <Compile Include="Core\Maps\GoogleMapSetup.cs" />
     <Compile Include="Core\Maps\TrackPoint.cs" />
     <Compile Include="Core\Tracing\TraceService.cs" />
     <Compile Include="Forms\Tracing\frmTraceRange.cs">
@@ -971,6 +972,12 @@
     </Compile>
     <Compile Include="Controls\Maps\WebMapView.Designer.cs">
       <DependentUpon>WebMapView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\Maps\MapHost.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\Maps\MapHost.Designer.cs">
+      <DependentUpon>MapHost.cs</DependentUpon>
     </Compile>
     <Compile Include="Controls\Maps\LocationMapCard.cs">
       <SubType>UserControl</SubType>

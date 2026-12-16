@@ -29,7 +29,7 @@ namespace STM_KhaiThac_AnNinh.Controls.Maps
         /// </summary>
         public bool ShowLocation(string latitude, string longitude)
         {
-            bool show = MapView.TryParsePoint(latitude, longitude, out point) && MapView.IsConfigured;
+            bool show = MapView.TryParsePoint(latitude, longitude, out point) && (!MapView.UseOffline || MapView.IsConfigured);
             hasLocation = show;
             Visible = show;
             if (!show)
@@ -39,6 +39,7 @@ namespace STM_KhaiThac_AnNinh.Controls.Maps
             }
 
             lblCoordinates.Text = MapView.Format(point);
+            lblAttribution.Visible = MapView.UseOffline; // dòng ghi nguồn của bản đồ offline; Google tự ghi nguồn
             mapView.ShowPoint(point, MapView.EventZoom, true);
             FitScroll();
             GrowWindow();

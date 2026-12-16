@@ -21,7 +21,7 @@ namespace STM_KhaiThac_AnNinh.Controls.Maps
         private void InitializeComponent()
         {
             this.card = new STM_KhaiThac_AnNinh.Controls.Common.CardTable();
-            this.mapView = new STM_KhaiThac_AnNinh.Controls.Maps.WebMapView();
+            this.mapView = new STM_KhaiThac_AnNinh.Controls.Maps.MapHost();
             this.lblCoordinates = new System.Windows.Forms.Label();
             this.btnEnlarge = new STM_KhaiThac_AnNinh.Controls.Common.RoundButton();
             this.lblAttribution = new System.Windows.Forms.Label();
@@ -114,7 +114,7 @@ namespace STM_KhaiThac_AnNinh.Controls.Maps
         #endregion
 
         private STM_KhaiThac_AnNinh.Controls.Common.CardTable card;
-        private STM_KhaiThac_AnNinh.Controls.Maps.WebMapView mapView;
+        private STM_KhaiThac_AnNinh.Controls.Maps.MapHost mapView;
         private System.Windows.Forms.Label lblCoordinates;
         private STM_KhaiThac_AnNinh.Controls.Common.RoundButton btnEnlarge;
         private System.Windows.Forms.Label lblAttribution;
