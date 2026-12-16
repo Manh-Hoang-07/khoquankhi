@@ -294,7 +294,7 @@ namespace STM_AnNinh.Core.Imaging
                     if (!File.Exists(path))
                     {
                         string url = path;
-                        string path2 = url.Substring(13);
+                        string path2 = STM_AnNinh.Core.Reports.ReportImages.RelativeToImageRoot(url) ?? url.Substring(13);
 
 
                         path2 = "http://" + ipMayXuLy + ":" + Configuration.imageServerPort + "/" + path2;

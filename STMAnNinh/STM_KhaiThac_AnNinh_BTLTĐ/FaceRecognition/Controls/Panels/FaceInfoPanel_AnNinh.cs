@@ -113,8 +113,8 @@ namespace STM_KhaiThac_AnNinh.Controls.Panels
                 if (ipMayXuLy != "")
                 {
                     string path = value;
-                    string path1 = path.Substring(13);
-                    string path2 = path.Substring(15);
+                    string path1 = STM_KhaiThac_AnNinh.Core.Imaging.ImageService.RelativeImagePath(path);
+                    string path2 = STM_KhaiThac_AnNinh.Core.Imaging.ImageService.RelativeImagePath(path, 15);
 
                     if (char.IsDigit(path1[0]))
                         path2 = path1;

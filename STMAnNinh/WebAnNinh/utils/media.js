@@ -34,7 +34,12 @@ function signHost(host) {
 // http://<máy xử lý>:85/<phần sau thư mục DuLieuAnh*>, ở đây web tải hộ qua /remote-media (xem routes/media.js).
 function imageLink(path, host) {
     if (typeof path !== 'string' || !path) return '';
-    var m = path.match(/^[A-Za-z]:[\\/]+DuLieuAnh[A-Za-z]*[\\/]+(.+)$/i);
+    // thư mục lưu do người dùng chọn, tên gì cũng được: lấy từ thư mục tháng trở đi
+    var m = path.match(/^([A-Za-z]:(?:[\\/]+[^\\/]+)*?)[\\/]+((?:AnhDangKy[\\/]+)?\d{4}_Thang_\d{2}[\\/].+)$/i);
+    if (m) {
+        roots.add(m[1].replace(/[\\/]+/g, '\\'));
+        m = [m[0], m[2]];
+    } else m = path.match(/^[A-Za-z]:[\\/]+DuLieuAnh[A-Za-z]*[\\/]+(.+)$/i);
     if (!m) return path;
     var server = imageServer();
     host = server || String(host || '').trim();
@@ -49,9 +54,29 @@ function diskPath(link, root) {
     try { rel = decodeURIComponent(rel); } catch (e) { /* tên file có dấu % */ }
     rel = rel.replace(/\//g, '\\');
     if (fs.existsSync(root + rel) || rel.split('\\').indexOf('..') !== -1) return root + rel;
-    // ảnh của camera lưu ở ổ khác: tìm trong <ổ>:\DuLieuAnh
-    var drive = 'CDEFGHIJKLMNOPQRSTUVWXYZ'.split('').find(function (d) { return fs.existsSync(d + ':\\DuLieuAnh\\' + rel); });
-    return drive ? drive + ':\\DuLieuAnh\\' + rel : root + rel;
+    var found = findFile(rel);
+    return found || root + rel;
+}
+
+// các thư mục lưu ảnh đã gặp trong đường dẫn sự kiện
+var roots = new Set();
+
+function findFile(rel) {
+    for (var dir of roots) {
+        if (fs.existsSync(dir + '\\' + rel)) return dir + '\\' + rel;
+    }
+    return null;
+}
+
+// phát ảnh, video nằm trong thư mục lưu tùy chọn; chỉ nhận đường dẫn bắt đầu bằng thư mục tháng
+function serveStored(req, res, next) {
+    if (req.method !== 'GET' && req.method !== 'HEAD') return next();
+    var rel;
+    try { rel = decodeURIComponent(req.path).replace(/^\/+/, '').replace(/\//g, '\\'); } catch (e) { return next(); }
+    if (!/^(AnhDangKy\\)?\d{4}_Thang_\d{2}\\.+\.(jpe?g|png|bmp|mp4)$/i.test(rel) || rel.split('\\').indexOf('..') !== -1) return next();
+    var file = findFile(rel);
+    if (!file) return next();
+    res.sendFile(file);
 }
 
 // "vĩ độ, kinh độ"; rỗng khi thiếu hoặc bằng 0 (camera chưa gắn tọa độ)
@@ -67,4 +92,4 @@ function videoOfImage(imageLink) {
     return imageLink ? imageLink + '.mp4' : '';
 }
 
-module.exports = { formatGps, videoOfImage, imageLink, diskPath, signHost };
+module.exports = { formatGps, videoOfImage, imageLink, diskPath, signHost, serveStored };

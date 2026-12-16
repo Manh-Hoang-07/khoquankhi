@@ -242,13 +242,26 @@ namespace STM_KhaiThac_AnNinh.Core.Imaging
                 return img;
             }
         }
+        static readonly System.Text.RegularExpressions.Regex DatedPath = new System.Text.RegularExpressions.Regex(
+            @"[\\/]((?:AnhDangKy[\\/])?\d{4}_Thang_\d{2}[\\/].+)$", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+
+        /// <summary>
+        /// Phần đường dẫn dùng để ghép link máy chủ ảnh. Thư mục lưu do người dùng chọn (D:\DuLieuAnh, E:\Data\Anh...)
+        /// nên lấy từ thư mục tháng trở đi; đường dẫn không có thư mục tháng thì cắt như cũ (bỏ "D:\DuLieuAnh\").
+        /// </summary>
+        public static string RelativeImagePath(string path, int legacyPrefix = 13)
+        {
+            var m = DatedPath.Match(path);
+            return m.Success ? m.Groups[1].Value : path.Substring(legacyPrefix);
+        }
+
         public static string layLinkAnh(string path, string ipMayXuLy = "127.0.0.1")
         {
             try
             {
                 if (path != "" && path.Length > 13)
                 {
-                    string path2 = path.Substring(13);
+                    string path2 = STM_KhaiThac_AnNinh.Core.Imaging.ImageService.RelativeImagePath(path);
 
 
                     path2 = "http://" + ipMayXuLy + ":" + Configuration.imageServerPort + "/" + path2;
@@ -271,7 +284,7 @@ namespace STM_KhaiThac_AnNinh.Core.Imaging
             {
                 if (path != "" && path.Length > 15)
                 {
-                    string path2 = path.Substring(13);
+                    string path2 = STM_KhaiThac_AnNinh.Core.Imaging.ImageService.RelativeImagePath(path);
 
                     path2 = "http://" + ipMayXuLy + ":" + Configuration.imageServerPort + "/" + path2;
                     return path2;
@@ -301,7 +314,7 @@ namespace STM_KhaiThac_AnNinh.Core.Imaging
                         string path2 = path;
                         if (ipMayXuLy != "" && ipMayXuLy != "127.0.0.1")
                         {
-                            path2 = path.Substring(13);
+                            path2 = STM_KhaiThac_AnNinh.Core.Imaging.ImageService.RelativeImagePath(path);
 
 
 
@@ -408,7 +421,7 @@ namespace STM_KhaiThac_AnNinh.Core.Imaging
                     string path2 = path;
                     if (ipMayXuLy != "" && ipMayXuLy != "127.0.0.1")
                     {
-                        path2 = path.Substring(13);
+                        path2 = STM_KhaiThac_AnNinh.Core.Imaging.ImageService.RelativeImagePath(path);
 
 
 
@@ -441,8 +454,8 @@ namespace STM_KhaiThac_AnNinh.Core.Imaging
                     if (path != "" && path.Length > 15)
                     {
 
-                        string path1 = path.Substring(13);
-                        string path2 = path.Substring(15);
+                        string path1 = STM_KhaiThac_AnNinh.Core.Imaging.ImageService.RelativeImagePath(path);
+                        string path2 = STM_KhaiThac_AnNinh.Core.Imaging.ImageService.RelativeImagePath(path, 15);
 
                         if (char.IsDigit(path1[0]) || path.Contains("BienSoVideo"))
                             path2 = path1;
@@ -544,7 +557,7 @@ namespace STM_KhaiThac_AnNinh.Core.Imaging
                     {
                         //D:\DuLieuAnh\2023_Thang_03\13_03_2023\Cam4\044053_000_Cam4_50_1BBAIBS1.jpg
                         string url = path;
-                        string path2 = url.Substring(13);
+                        string path2 = STM_KhaiThac_AnNinh.Core.Imaging.ImageService.RelativeImagePath(url);
 
 
                         path2 = "http://" + ipMayXuLy + ":" + Configuration.imageServerPort + "/" + path2;
@@ -682,7 +695,7 @@ namespace STM_KhaiThac_AnNinh.Core.Imaging
                             string path2 = path;
                             if (ipMayXuLy != "" && ipMayXuLy != "127.0.0.1")
                             {
-                                path2 = path.Substring(13);
+                                path2 = STM_KhaiThac_AnNinh.Core.Imaging.ImageService.RelativeImagePath(path);
 
 
 
@@ -723,7 +736,7 @@ namespace STM_KhaiThac_AnNinh.Core.Imaging
                             string path2 = path;
                             if (ipMayXuLy != "" && ipMayXuLy != "127.0.0.1")
                             {
-                                path2 = path.Substring(13);
+                                path2 = STM_KhaiThac_AnNinh.Core.Imaging.ImageService.RelativeImagePath(path);
 
 
 

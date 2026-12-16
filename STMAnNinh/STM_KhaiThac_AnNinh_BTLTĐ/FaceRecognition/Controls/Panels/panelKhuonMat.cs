@@ -37,7 +37,7 @@ namespace STM_KhaiThac_AnNinh.Controls.Panels
                 if (ipMayXuLy != "" && ipMayXuLy != "127.0.0.1")
                 {
                     string path = value;
-                    string path2 = path.Substring(13);
+                    string path2 = STM_KhaiThac_AnNinh.Core.Imaging.ImageService.RelativeImagePath(path);
 
 
                     path2 = "http://" + ipMayXuLy + ":" + Configuration.imageServerPort + "/" + path2;

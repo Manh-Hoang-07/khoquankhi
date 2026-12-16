@@ -85,9 +85,13 @@ namespace STM_AnNinh.Core.Reports
         }
 
         /// <summary>Phần đường dẫn sau thư mục gốc chứa ảnh (D:\DuLieuAnh\ -> 2026_Thang_12\...); null nếu không nhận ra.</summary>
-        static string RelativeToImageRoot(string path)
+        public static string RelativeToImageRoot(string path)
         {
             string p = path.Replace('/', '\\');
+
+            // thư mục lưu do người dùng chọn, tên gì cũng được: phần cần lấy bắt đầu từ thư mục tháng
+            var dated = System.Text.RegularExpressions.Regex.Match(p, @"\\((?:AnhDangKy\\)?\d{4}_Thang_\d{2}\\.+)$", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+            if (dated.Success) return dated.Groups[1].Value;
             string leaf = "";
             try { leaf = Path.GetFileName((Configuration.imageFolder ?? "").TrimEnd('\\', '/')); } catch { }
             foreach (string name in new[] { leaf, "DuLieuAnh" })

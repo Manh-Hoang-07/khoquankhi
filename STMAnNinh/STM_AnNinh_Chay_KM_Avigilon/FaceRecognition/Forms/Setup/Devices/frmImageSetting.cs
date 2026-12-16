@@ -73,8 +73,8 @@ namespace STM_AnNinh.Forms.Setup.Devices
 
             storageChoices.Add("");
             cboStorageFolder.Items.Add((en ? "Default" : "Mặc định") + " (" + STM_AnNinh.Core.Storage.StorageFolders.Normalize(folders[0]) + ")");
-            int index = selected == "" ? 0 : -1;
-            foreach (string folder in folders)
+            int index = selected == "" || STM_AnNinh.Core.Storage.StorageFolders.Same(selected, folders[0]) ? 0 : -1;
+            foreach (string folder in folders.Skip(1))
             {
                 if (index < 0 && STM_AnNinh.Core.Storage.StorageFolders.Same(folder, selected)) index = storageChoices.Count;
                 storageChoices.Add(folder);
