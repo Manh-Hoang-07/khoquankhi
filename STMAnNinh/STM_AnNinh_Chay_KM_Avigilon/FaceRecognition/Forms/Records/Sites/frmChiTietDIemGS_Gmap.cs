@@ -47,9 +47,9 @@ namespace STM_AnNinh.Forms.Records.Sites
             var center = hasPoint ? new PointLatLng(viDo, kinhDo) : new PointLatLng(21.0285, 105.8542);
             int zoom = hasPoint ? MapView.EventZoom : 12;
 
-            map.Visible = !MapView.IsConfigured;
-            mapView.Visible = MapView.IsConfigured;
-            if (MapView.IsConfigured)
+            map.Visible = !MapView.UseOffline;
+            mapView.Visible = MapView.UseOffline;
+            if (MapView.UseOffline)
             {
                 mapView.Pickable = !onlyDisplayInform;
                 mapView.PointPicked += SetPoint;
@@ -58,15 +58,8 @@ namespace STM_AnNinh.Forms.Records.Sites
                 return;
             }
 
-            // chưa cấu hình máy chủ bản đồ: dùng Google Maps (cần internet)
-            GMapProviders.GoogleMap.ApiKey = @"AIzaSyBCUP74RlosyRb1fwtY3o6taoY7sUFaPs8";
-            GMaps.Instance.Mode = AccessMode.ServerAndCache;
-            map.CacheLocation = @"cache";
-            map.MapProvider = GMapProviders.GoogleMap;
-            map.MinZoom = 5;
-            map.MaxZoom = 150;
-            map.DragButton = MouseButtons.Left;
-            map.ShowCenter = false;
+            // Tùy chọn chọn Google Maps (cần internet)
+            GoogleMapSetup.Apply(map);
             map.Position = center;
             map.Zoom = zoom;
             map.Overlays.Add(markers);
@@ -104,7 +97,7 @@ namespace STM_AnNinh.Forms.Records.Sites
             try
             {
                 if (kinhDo != 0.0 && viDo != 0.0)
-                    imageGmap = MapView.IsConfigured ? await mapView.CaptureAsync() : map.ToImage();
+                    imageGmap = MapView.UseOffline ? await mapView.CaptureAsync() : map.ToImage();
             }
             catch (Exception ex)
             {

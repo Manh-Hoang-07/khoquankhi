@@ -20,7 +20,7 @@ namespace STM_AnNinh.Forms.Maps
         /// <summary>Required method for Designer support - do not modify the contents of this method with the code editor.</summary>
         private void InitializeComponent()
         {
-            this.mapView = new STM_AnNinh.Controls.Maps.WebMapView();
+            this.mapView = new STM_AnNinh.Controls.Maps.MapHost();
             this.panelBottom = new System.Windows.Forms.Panel();
             this.lblCoordinates = new System.Windows.Forms.Label();
             this.panelBottom.SuspendLayout();
@@ -72,7 +72,7 @@ namespace STM_AnNinh.Forms.Maps
 
         #endregion
 
-        private STM_AnNinh.Controls.Maps.WebMapView mapView;
+        private STM_AnNinh.Controls.Maps.MapHost mapView;
         private System.Windows.Forms.Panel panelBottom;
         private System.Windows.Forms.Label lblCoordinates;
     }
