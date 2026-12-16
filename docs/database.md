@@ -57,6 +57,17 @@ Tài khoản → vai trò → quyền. Mã quyền dạng `<đối tượng>.<h�
 
 Mật khẩu lưu dạng băm PBKDF2-SHA256, mọi phần mềm và web dùng chung. Chưa có khóa tài khoản khi nhập sai nhiều lần, chưa bắt đổi mật khẩu mặc định.
 
+## Sao lưu và phục hồi
+
+CMS-AIS > Hệ thống > **Sao lưu & phục hồi** (quyền `system.backup`; phục hồi cần thêm `system.restore`).
+
+- Thiết lập theo từng máy, lưu ở `backup.json` cạnh `connection.json`. Chỉ bật tự động trên một máy. Lịch chạy khi CMS-AIS đang mở, lỡ giờ thì chạy bù.
+- Sao lưu bằng `pg_dump -Fc`, đọc kiểm tra file rồi mới nhận. Chỉ bản tự động bị xoay vòng.
+- Phục hồi nạp vào CSDL tạm, kiểm tra xong mới đổi tên vào chỗ CSDL đang dùng. CSDL cũ còn lại với tên `<csdl>_before_restore_<thời điểm>`, xóa tay khi không cần. Tài khoản kết nối cần quyền tạo, đổi tên CSDL và ngắt kết nối khác (ví dụ `postgres`).
+- Cần `pg_dump`, `pg_restore`, `psql`: lấy từ thư mục `pgtools` cạnh exe (bộ cài lấy từ `Installer\pgtools\`, không nằm trong git), không có thì tìm trong `C:\Program Files\PostgreSQL\*\bin`.
+- PostgreSQL 18 bản mới ghi tùy chọn cột `pg_attver` vào bản dump, bản cũ hơn không nhận. Phần phục hồi tự bỏ các dòng này; nếu phục hồi tay bằng `pg_restore` thì phải tự lọc.
+- Không nằm trong bản sao lưu: key mã hóa (xuất riêng ở Cấu hình CSDL > Key mã hóa), ảnh và video, Elasticsearch.
+
 ## Nhật ký hoạt động (`tbl_logs`)
 
 CMS-AIS và Khai thác cùng ghi vào bảng này; mỗi dòng là một thao tác của người dùng.
