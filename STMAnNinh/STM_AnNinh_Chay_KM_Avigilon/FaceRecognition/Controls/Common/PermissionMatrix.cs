@@ -231,6 +231,10 @@ namespace STM_AnNinh.Controls.Common
                     label = En ? "Face comparison report" : "Báo cáo đối chiếu khuôn mặt";
                     tip = other;
                     break;
+                case "digital_map":
+                    label = En ? "Digital map" : "Bản đồ số";
+                    tip = En ? "Opens: Report > Digital map (exploitation application)." : "Mở: Báo cáo > Bản đồ số (phần mềm Khai Thác).";
+                    break;
                 case "alert":
                     label = En ? "Live alerts" : "Nhận cảnh báo trực tiếp";
                     tip = other;

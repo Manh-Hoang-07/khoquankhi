@@ -207,6 +207,10 @@ namespace STM_KhaiThac_AnNinh.Controls.Common
                         ? "View: opens the Data menu (system data, monitoring points, face list, plate list). Add/Edit/Delete: manage people and vehicles, also when adding people from reports."
                         : "Xem: mở menu Dữ liệu (dữ liệu hệ thống, điểm giám sát, danh sách khuôn mặt, danh sách biển số). Thêm/Sửa/Xóa: quản lý người, xe, kể cả thêm người từ màn hình báo cáo.";
                     break;
+                case "digital_map":
+                    label = En ? "Digital map" : "Bản đồ số";
+                    tip = En ? "View: opens Report > Digital map." : "Xem: mở Báo cáo > Bản đồ số.";
+                    break;
                 case "alert":
                     label = En ? "Live alerts" : "Nhận cảnh báo trực tiếp";
                     tip = En
