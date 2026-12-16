@@ -22,7 +22,6 @@
             System.Windows.Forms.DataGridViewCellStyle cellStyle = new System.Windows.Forms.DataGridViewCellStyle();
             this.panelFilter = new System.Windows.Forms.Panel();
             this.time = new STM_KhaiThac_AnNinh.Controls.Reports.TimeRangePicker();
-            this.cbxUser = new System.Windows.Forms.ComboBox();
             this.cbxCategory = new System.Windows.Forms.ComboBox();
             this.cbxResult = new System.Windows.Forms.ComboBox();
             this.txtSearch = new System.Windows.Forms.TextBox();
@@ -58,12 +57,11 @@
             this.panelFilter.Controls.Add(this.txtSearch);
             this.panelFilter.Controls.Add(this.cbxResult);
             this.panelFilter.Controls.Add(this.cbxCategory);
-            this.panelFilter.Controls.Add(this.cbxUser);
             this.panelFilter.Controls.Add(this.time);
             this.panelFilter.Dock = System.Windows.Forms.DockStyle.Top;
             this.panelFilter.Location = new System.Drawing.Point(0, 0);
             this.panelFilter.Name = "panelFilter";
-            this.panelFilter.Size = new System.Drawing.Size(1180, 191);
+            this.panelFilter.Size = new System.Drawing.Size(1180, 156);
             this.panelFilter.TabIndex = 0;
             //
             // time
@@ -77,63 +75,55 @@
             this.time.Size = new System.Drawing.Size(560, 90);
             this.time.TabIndex = 1;
             //
-            // cbxUser
-            //
-            this.cbxUser.Location = new System.Drawing.Point(16, 112);
-            this.cbxUser.Name = "cbxUser";
-            this.cbxUser.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.cbxUser.Size = new System.Drawing.Size(220, 25);
-            this.cbxUser.TabIndex = 2;
-            //
             // cbxCategory
             //
             this.cbxCategory.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cbxCategory.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.cbxCategory.Location = new System.Drawing.Point(246, 112);
+            this.cbxCategory.Location = new System.Drawing.Point(16, 112);
             this.cbxCategory.Name = "cbxCategory";
-            this.cbxCategory.Size = new System.Drawing.Size(220, 25);
-            this.cbxCategory.TabIndex = 3;
+            this.cbxCategory.Size = new System.Drawing.Size(200, 25);
+            this.cbxCategory.TabIndex = 2;
             //
             // cbxResult
             //
             this.cbxResult.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cbxResult.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.cbxResult.Location = new System.Drawing.Point(476, 112);
+            this.cbxResult.Location = new System.Drawing.Point(226, 112);
             this.cbxResult.Name = "cbxResult";
-            this.cbxResult.Size = new System.Drawing.Size(220, 25);
-            this.cbxResult.TabIndex = 4;
+            this.cbxResult.Size = new System.Drawing.Size(150, 25);
+            this.cbxResult.TabIndex = 3;
             //
             // txtSearch
             //
-            this.txtSearch.Location = new System.Drawing.Point(16, 147);
+            this.txtSearch.Location = new System.Drawing.Point(386, 112);
             this.txtSearch.Name = "txtSearch";
             STM_KhaiThac_AnNinh.Controls.Common.AppTheme.SetPlaceholder(this.txtSearch, "Tìm theo nội dung thao tác...");
             this.txtSearch.AutoSize = false;
-            this.txtSearch.Size = new System.Drawing.Size(450, 25);
-            this.txtSearch.TabIndex = 5;
+            this.txtSearch.Size = new System.Drawing.Size(300, 25);
+            this.txtSearch.TabIndex = 4;
             this.txtSearch.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtSearch_KeyPress);
             //
             // btnFind
             //
-            this.btnFind.Location = new System.Drawing.Point(476, 147);
+            this.btnFind.Location = new System.Drawing.Point(696, 112);
             this.btnFind.Name = "btnFind";
             this.btnFind.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(79)))), ((int)(((byte)(159)))));
             this.btnFind.FlatAppearance.BorderSize = 0;
             this.btnFind.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnFind.ForeColor = System.Drawing.Color.White;
             this.btnFind.UseVisualStyleBackColor = false;
-            this.btnFind.Size = new System.Drawing.Size(105, 25);
-            this.btnFind.TabIndex = 6;
+            this.btnFind.Size = new System.Drawing.Size(110, 25);
+            this.btnFind.TabIndex = 5;
             this.btnFind.Text = "Tìm kiếm";
             this.btnFind.Click += new System.EventHandler(this.btnFind_Click);
             //
             // btnXuatExcell
             //
-            this.btnXuatExcell.Location = new System.Drawing.Point(591, 147);
+            this.btnXuatExcell.Location = new System.Drawing.Point(816, 112);
             this.btnXuatExcell.Name = "btnXuatExcell";
             this.btnXuatExcell.UseVisualStyleBackColor = true;
-            this.btnXuatExcell.Size = new System.Drawing.Size(105, 25);
-            this.btnXuatExcell.TabIndex = 7;
+            this.btnXuatExcell.Size = new System.Drawing.Size(115, 25);
+            this.btnXuatExcell.TabIndex = 6;
             this.btnXuatExcell.Text = "Xuất file ▾";
             this.btnXuatExcell.Click += new System.EventHandler(this.btnXuatExcell_Click);
             //
@@ -167,10 +157,10 @@
             //
             this.panelBody.Controls.Add(this.dataGridView);
             this.panelBody.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panelBody.Location = new System.Drawing.Point(0, 191);
+            this.panelBody.Location = new System.Drawing.Point(0, 156);
             this.panelBody.Name = "panelBody";
             this.panelBody.Padding = new System.Windows.Forms.Padding(16, 0, 16, 0);
-            this.panelBody.Size = new System.Drawing.Size(1180, 361);
+            this.panelBody.Size = new System.Drawing.Size(1180, 396);
             this.panelBody.TabIndex = 1;
             //
             // dataGridView
@@ -220,7 +210,7 @@
             this.dataGridView.RowHeadersVisible = false;
             this.dataGridView.RowTemplate.Height = 34;
             this.dataGridView.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dataGridView.Size = new System.Drawing.Size(1148, 361);
+            this.dataGridView.Size = new System.Drawing.Size(1148, 396);
             this.dataGridView.TabIndex = 0;
             //
             // STT
@@ -323,7 +313,6 @@
 
         private System.Windows.Forms.Panel panelFilter;
         private STM_KhaiThac_AnNinh.Controls.Reports.TimeRangePicker time;
-        private System.Windows.Forms.ComboBox cbxUser;
         private System.Windows.Forms.ComboBox cbxCategory;
         private System.Windows.Forms.ComboBox cbxResult;
         private System.Windows.Forms.TextBox txtSearch;

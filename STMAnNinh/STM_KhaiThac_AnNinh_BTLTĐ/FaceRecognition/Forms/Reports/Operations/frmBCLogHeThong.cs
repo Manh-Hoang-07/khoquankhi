@@ -14,13 +14,12 @@ using STM_KhaiThac_AnNinh.Core.Logging;
 
 namespace STM_KhaiThac_AnNinh.Forms.Reports.Operations
 {
-    /// <summary>Báo cáo log hệ thống: chọn thời gian (chọn nhanh / theo kỳ / tùy chọn), lọc theo tài khoản và nội dung.</summary>
+    /// <summary>Báo cáo log hệ thống: chọn thời gian (chọn nhanh / theo kỳ / tùy chọn), lọc theo nhóm thao tác, kết quả và nội dung.</summary>
     public partial class frmBCLogHeThong : Form
     {
         static bool En { get { return ReportText.En; } }
         static string T(string vi, string en) { return En ? en : vi; }
 
-        readonly List<string> userLogins = new List<string>();   // userLogins[i] = tên đăng nhập của mục i+1 trong cbxUser (mục 0 = tất cả)
         static readonly string[] categoryCodes = { "auth", "app", "screen", "report", "user", "role", "employee", "vehicle", "point", "camera", "config", "data", "device" };   // ứng với mục i+1 trong cbxCategory
         static readonly string[] resultCodes = { "ok", "fail", "denied" };
 
@@ -87,21 +86,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Operations
         {
             dataGridView.EnableDoubleBuffer();   // bớt nháy khi cuộn và nạp dữ liệu
 
-            cbxUser.Items.Add(T("Tất cả tài khoản", "All accounts"));
-            try
-            {
-                foreach (var u in AccessManager.VisibleUsers().OrderBy(x => x.Name, StringComparer.CurrentCulture))
-                {
-                    cbxUser.Items.Add(string.IsNullOrEmpty(u.Name) ? u.Login : u.Name + " (" + u.Login + ")");
-                    userLogins.Add(u.Login);
-                }
-            }
-            catch (Exception ex)
-            {
-                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong frmBaoCaoLog_Load", ex);
-            }
-            cbxUser.SelectedIndex = 0;
-
             cbxCategory.Items.Add(T("Tất cả nhóm thao tác", "All action groups"));
             foreach (string c in categoryCodes) cbxCategory.Items.Add(CategoryLabel(c));
             cbxCategory.SelectedIndex = 0;
@@ -131,20 +115,17 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Operations
             {
                 Cursor = Cursors.WaitCursor;
                 DateTime dateFrom = time.From, dateTo = time.To;
-                string login = cbxUser.SelectedIndex > 0 ? userLogins[cbxUser.SelectedIndex - 1] : "";
-
                 searchFrom = dateFrom; searchTo = dateTo;
                 string keyword = (txtSearch.Text ?? "").Trim();
                 string category = cbxCategory.SelectedIndex > 0 ? categoryCodes[cbxCategory.SelectedIndex - 1] : "";
                 string result = cbxResult.SelectedIndex > 0 ? resultCodes[cbxResult.SelectedIndex - 1] : "";
-                ActivityLog.RecordReportView(this, dateFrom, dateTo, PermissionGuard.SystemLogView, new { account = login, category = category, result = result, keyword = keyword });
+                ActivityLog.RecordReportView(this, dateFrom, dateTo, PermissionGuard.SystemLogView, new { category = category, result = result, keyword = keyword });
                 exportConditions.Clear();
-                if (cbxUser.SelectedIndex > 0) exportConditions.Add(T("Tài khoản: ", "Account: ") + cbxUser.Text);
                 if (category != "") exportConditions.Add(T("Nhóm thao tác: ", "Action group: ") + cbxCategory.Text);
                 if (result != "") exportConditions.Add(T("Kết quả: ", "Result: ") + cbxResult.Text);
                 if (keyword != "") exportConditions.Add(T("Nội dung chứa: ", "Action contains: ") + keyword);
 
-                DataTable dtLog = AppState.configs.Repo.Reports.Logs(dateFrom, dateTo, login, keyword, true, ActivityLog.ModuleName, category, result);
+                DataTable dtLog = AppState.configs.Repo.Reports.Logs(dateFrom, dateTo, "", keyword, true, ActivityLog.ModuleName, category, result);
                 baoCaoLog(dataGridView, dtLog);
             }
             catch (Exception ex)
