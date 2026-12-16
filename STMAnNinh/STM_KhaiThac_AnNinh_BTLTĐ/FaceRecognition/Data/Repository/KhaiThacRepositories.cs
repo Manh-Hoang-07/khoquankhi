@@ -123,6 +123,54 @@ namespace STM_KhaiThac_AnNinh.Data.Repository
 
         class PointInfo { public string Ip { get; set; } public string Name { get; set; } }
 
+        class VmsCameraAddress
+        {
+            public string Ip { get; set; }
+            public int? Port { get; set; }
+            public string Type { get; set; }
+            public string Path1 { get; set; }
+            public string Path2 { get; set; }
+        }
+
+        class CameraAccount { public string Login { get; set; } public string Password { get; set; } }
+
+        /// <summary>
+        /// Link RTSP xem trực tiếp camera của điểm giám sát, nối thẳng tới camera: IP, cổng RTSP lấy ở vms.tbl_cameras,
+        /// tài khoản lấy ở tbl_cameras của CSDL chính (khai báo trong phần mềm nhận dạng, khớp theo IP camera).
+        /// Kết quả chứa mật khẩu: không hiển thị, không ghi log nguyên văn.
+        /// </summary>
+        public string GetLiveStreamUrl(int pointCode, bool subStream)
+        {
+            Db v = vmsProvider != null ? vmsProvider() : null;
+            if (v == null)
+                throw new InvalidOperationException(Lang.T("Chưa cấu hình kết nối CSDL ghi hình (VMS) nên không lấy được địa chỉ camera."));
+
+            VmsCameraAddress cam = v.QueryFirstOrDefault<VmsCameraAddress>(
+                "select ip_address as Ip, rtsp_port as Port, camera_type as Type, video_path1 as Path1, video_path2 as Path2 from tbl_cameras where id = @id",
+                new { id = FindVmsCamera(v, pointCode) });
+            string ip = cam == null ? "" : (cam.Ip ?? "").Trim();
+            if (ip == "")
+                throw new InvalidOperationException(Lang.T("Camera của điểm giám sát số ") + pointCode + Lang.T(" chưa khai báo IP trong VMS."));
+
+            string path = ((subStream ? cam.Path2 : cam.Path1) ?? "").Trim();
+            if (path == "")
+            {
+                if ((cam.Type ?? "").IndexOf("panasonic", StringComparison.OrdinalIgnoreCase) < 0)
+                    throw new InvalidOperationException(Lang.T("Camera của điểm giám sát số ") + pointCode + Lang.T(" chưa khai báo đường dẫn luồng video (video_path) trong VMS."));
+                path = subStream ? "Src/MediaInput/stream_2" : "Src/MediaInput/stream_1";
+            }
+
+            CameraAccount account = db.QueryFirstOrDefault<CameraAccount>(
+                "select settings_json::json->>'login' as Login, settings_json::json->>'password' as Password from tbl_cameras " +
+                "where split_part(video_source, ':', 1) = @ip order by enable desc, id limit 1", new { ip });
+            if (account == null || string.IsNullOrEmpty(account.Login))
+                throw new InvalidOperationException(Lang.T("Chưa có tài khoản của camera ") + ip + Lang.T(" trong bảng tbl_cameras. Khai báo camera này ở phần mềm nhận dạng."));
+
+            int port = cam.Port.HasValue && cam.Port.Value > 0 ? cam.Port.Value : 554;
+            return "rtsp://" + Uri.EscapeDataString(account.Login) + ":" + Uri.EscapeDataString(account.Password ?? "") +
+                "@" + ip + ":" + port + "/" + path.TrimStart('/');
+        }
+
         /// <summary>File ghi hình gần nhất của camera có thời điểm bắt đầu &lt;= thời điểm sự kiện. Cột trả về theo tên cũ: ID, CameraID, CreationTime, LastWriteTime, Location, VideoSize, IsProtected, Description, RecordingServerID.</summary>
         public DataTable GetLatestBefore(int cameraId, DateTime at, string cameraName = null)
         {

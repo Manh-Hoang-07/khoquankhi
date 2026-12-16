@@ -41,8 +41,10 @@ namespace STM_KhaiThac_AnNinh.Controls.Devices
         {
             try
             {
-                picFullScreen.Visible = isChoPhepKichDup;
+                btnFullScreen.Visible = isChoPhepKichDup;
                 lblTieuDe.Text = ob.tenCam;
+                // đường dẫn tương đối: trình nạp FFmpeg dùng API ANSI, để tự nó ghép đường dẫn đầy đủ thì hỏng khi thư mục cài có dấu tiếng Việt
+                Utils.RegisterFFmpeg(@"FFmpeg\x64");
                 vxVideoPayer1 = new VXVideoPlayer();
                 vxVideoPayer1.Dock = DockStyle.Fill;
                 panel1.Controls.Add(vxVideoPayer1);
@@ -59,6 +61,7 @@ namespace STM_KhaiThac_AnNinh.Controls.Devices
             }
             catch (Exception ex)
             {
+                Core.Logging.AppLog.Add(Core.Logging.LogType.Error, Core.Logging.LogModule.Camera, "Không mở được trình phát camera", ex);
                 MessageBox.Show(ex.ToString());
             }
         }
@@ -119,8 +122,9 @@ namespace STM_KhaiThac_AnNinh.Controls.Devices
         private Point endPos = new Point();
         private bool drawing = false;
 
-        private void picHome_Click(object sender, EventArgs e)
+        private void btnHome_Click(object sender, EventArgs e)
         {
+            zoomRatio = 0;
             vxVideoPayer1.ResetDPTZ();
         }
 

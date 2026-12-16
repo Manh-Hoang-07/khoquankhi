@@ -365,6 +365,7 @@
     <EmbeddedResource Include="Core\Localization\en.tsv" />
     <Compile Include="Forms\Reports\Security\frmBaoCaoVuViecTracking2.WebMap.cs">
       <DependentUpon>frmBaoCaoVuViecTracking2.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Forms\Reports\Security\frmBaoCaoVuViecTracking2.cs">
       <SubType>Form</SubType>
@@ -1436,6 +1437,11 @@
     </Content>
     <Content Include="..\SampleFile\BaoCaoKhuonMat.xlsx">
       <Link>SampleFile\BaoCaoKhuonMat.xlsx</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <!-- SilverSea.VXVideoPlayer nạp FFmpeg từ thư mục FFmpeg\x64 cạnh file exe -->
+    <Content Include="..\References\Release_X64\FFmpeg\x64\*.dll">
+      <Link>FFmpeg\x64\%(Filename)%(Extension)</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <None Include="app.manifest" />

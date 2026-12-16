@@ -43,7 +43,7 @@
             // 
             // tableLayoutPanel1
             // 
-            this.tableLayoutPanel1.CellBorderStyle = System.Windows.Forms.TableLayoutPanelCellBorderStyle.Single;
+            this.tableLayoutPanel1.BackColor = System.Drawing.Color.FromArgb(40, 40, 40);
             this.tableLayoutPanel1.ColumnCount = 3;
             this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 33.33F));
             this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 33.33F));
@@ -60,6 +60,7 @@
             this.tableLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tableLayoutPanel1.Location = new System.Drawing.Point(0, 0);
             this.tableLayoutPanel1.Name = "tableLayoutPanel1";
+            this.tableLayoutPanel1.Padding = new System.Windows.Forms.Padding(2);
             this.tableLayoutPanel1.RowCount = 3;
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 33.33F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 33.33F));
@@ -70,6 +71,7 @@
             // panel1
             // 
             this.panel1.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panel1.Margin = new System.Windows.Forms.Padding(2);
             this.panel1.Location = new System.Drawing.Point(4, 4);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(520, 286);
@@ -78,6 +80,7 @@
             // panel2
             // 
             this.panel2.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panel2.Margin = new System.Windows.Forms.Padding(2);
             this.panel2.Location = new System.Drawing.Point(531, 4);
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(520, 286);
@@ -86,6 +89,7 @@
             // panel3
             // 
             this.panel3.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panel3.Margin = new System.Windows.Forms.Padding(2);
             this.panel3.Location = new System.Drawing.Point(1058, 4);
             this.panel3.Name = "panel3";
             this.panel3.Size = new System.Drawing.Size(522, 286);
@@ -94,6 +98,7 @@
             // panel4
             // 
             this.panel4.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panel4.Margin = new System.Windows.Forms.Padding(2);
             this.panel4.Location = new System.Drawing.Point(4, 297);
             this.panel4.Name = "panel4";
             this.panel4.Size = new System.Drawing.Size(520, 286);
@@ -102,6 +107,7 @@
             // panel5
             // 
             this.panel5.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panel5.Margin = new System.Windows.Forms.Padding(2);
             this.panel5.Location = new System.Drawing.Point(531, 297);
             this.panel5.Name = "panel5";
             this.panel5.Size = new System.Drawing.Size(520, 286);
@@ -110,6 +116,7 @@
             // panel6
             // 
             this.panel6.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panel6.Margin = new System.Windows.Forms.Padding(2);
             this.panel6.Location = new System.Drawing.Point(1058, 297);
             this.panel6.Name = "panel6";
             this.panel6.Size = new System.Drawing.Size(522, 286);
@@ -118,6 +125,7 @@
             // panel7
             // 
             this.panel7.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panel7.Margin = new System.Windows.Forms.Padding(2);
             this.panel7.Location = new System.Drawing.Point(4, 590);
             this.panel7.Name = "panel7";
             this.panel7.Size = new System.Drawing.Size(520, 287);
@@ -126,6 +134,7 @@
             // panel8
             // 
             this.panel8.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panel8.Margin = new System.Windows.Forms.Padding(2);
             this.panel8.Location = new System.Drawing.Point(531, 590);
             this.panel8.Name = "panel8";
             this.panel8.Size = new System.Drawing.Size(520, 287);
@@ -134,6 +143,7 @@
             // panel9
             // 
             this.panel9.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panel9.Margin = new System.Windows.Forms.Padding(2);
             this.panel9.Location = new System.Drawing.Point(1058, 590);
             this.panel9.Name = "panel9";
             this.panel9.Size = new System.Drawing.Size(522, 287);
@@ -141,19 +151,16 @@
             // 
             // frmViewCamera9
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.SystemColors.Control;
-            this.ClientSize = new System.Drawing.Size(1584, 881);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
+            this.BackColor = System.Drawing.Color.FromArgb(40, 40, 40);
+            this.ClientSize = new System.Drawing.Size(1440, 810);
             this.Controls.Add(this.tableLayoutPanel1);
-            this.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
-            this.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.MaximizeBox = false;
-            this.MinimizeBox = false;
+            this.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.MinimumSize = new System.Drawing.Size(800, 500);
+            this.ShowIcon = false;
             this.Name = "frmViewCamera9";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "CAMERA";
+            this.Text = "Camera";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.frmViewCamera_FormClosing);
             this.Load += new System.EventHandler(this.frmBlackList_Load);
             this.tableLayoutPanel1.ResumeLayout(false);

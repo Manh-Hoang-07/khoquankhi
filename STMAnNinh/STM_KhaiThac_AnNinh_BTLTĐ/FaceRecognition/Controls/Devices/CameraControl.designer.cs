@@ -28,117 +28,118 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.panel2 = new System.Windows.Forms.Panel();
-            this.picFullScreen = new System.Windows.Forms.PictureBox();
-            this.picHome = new System.Windows.Forms.PictureBox();
-            this.panel1 = new System.Windows.Forms.Panel();
+            this.components = new System.ComponentModel.Container();
+            this.toolTip = new System.Windows.Forms.ToolTip(this.components);
+            this.panelHeader = new System.Windows.Forms.Panel();
             this.lblTieuDe = new System.Windows.Forms.Label();
-            this.pictureBoxFaceImage = new System.Windows.Forms.PictureBox();
-            this.panel2.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.picFullScreen)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.picHome)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBoxFaceImage)).BeginInit();
+            this.btnHome = new FontAwesome.Sharp.IconButton();
+            this.btnFullScreen = new FontAwesome.Sharp.IconButton();
+            this.panel1 = new System.Windows.Forms.Panel();
+            this.panelHeader.SuspendLayout();
             this.SuspendLayout();
             // 
-            // panel2
+            // panelHeader
             // 
-            this.panel2.BackColor = System.Drawing.Color.Gray;
-            this.panel2.Controls.Add(this.picFullScreen);
-            this.panel2.Controls.Add(this.picHome);
-            this.panel2.Controls.Add(this.panel1);
-            this.panel2.Controls.Add(this.lblTieuDe);
-            this.panel2.Controls.Add(this.pictureBoxFaceImage);
-            this.panel2.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panel2.Location = new System.Drawing.Point(0, 0);
-            this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(217, 206);
-            this.panel2.TabIndex = 2;
+            this.panelHeader.BackColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            this.panelHeader.Controls.Add(this.lblTieuDe);
+            this.panelHeader.Controls.Add(this.btnHome);
+            this.panelHeader.Controls.Add(this.btnFullScreen);
+            this.panelHeader.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panelHeader.Location = new System.Drawing.Point(0, 0);
+            this.panelHeader.Name = "panelHeader";
+            this.panelHeader.Size = new System.Drawing.Size(217, 30);
+            this.panelHeader.TabIndex = 0;
             // 
-            // picFullScreen
+            // lblTieuDe
             // 
-            this.picFullScreen.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.picFullScreen.Image = global::STM_KhaiThac_AnNinh.Properties.Resources.fullscreen;
-            this.picFullScreen.Location = new System.Drawing.Point(186, 0);
-            this.picFullScreen.Name = "picFullScreen";
-            this.picFullScreen.Size = new System.Drawing.Size(31, 30);
-            this.picFullScreen.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.picFullScreen.TabIndex = 163;
-            this.picFullScreen.TabStop = false;
-            this.picFullScreen.Click += new System.EventHandler(this.kichDupChuot);
+            this.lblTieuDe.AutoEllipsis = true;
+            this.lblTieuDe.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.lblTieuDe.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.lblTieuDe.ForeColor = System.Drawing.Color.White;
+            this.lblTieuDe.Location = new System.Drawing.Point(0, 0);
+            this.lblTieuDe.Name = "lblTieuDe";
+            this.lblTieuDe.Padding = new System.Windows.Forms.Padding(10, 0, 4, 0);
+            this.lblTieuDe.Size = new System.Drawing.Size(145, 30);
+            this.lblTieuDe.TabIndex = 0;
+            this.lblTieuDe.Text = "Camera";
+            this.lblTieuDe.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblTieuDe.UseMnemonic = false;
+            this.lblTieuDe.DoubleClick += new System.EventHandler(this.kichDupChuot);
             // 
-            // picHome
+            // btnHome
             // 
-            this.picHome.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(2)))), ((int)(((byte)(68)))), ((int)(((byte)(141)))));
-            this.picHome.Image = global::STM_KhaiThac_AnNinh.Properties.Resources.home;
-            this.picHome.Location = new System.Drawing.Point(0, 0);
-            this.picHome.Name = "picHome";
-            this.picHome.Size = new System.Drawing.Size(31, 30);
-            this.picHome.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.picHome.TabIndex = 162;
-            this.picHome.TabStop = false;
-            this.picHome.Click += new System.EventHandler(this.picHome_Click);
+            this.btnHome.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnHome.Dock = System.Windows.Forms.DockStyle.Right;
+            this.btnHome.FlatAppearance.BorderSize = 0;
+            this.btnHome.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(0, 60, 122);
+            this.btnHome.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(31, 108, 186);
+            this.btnHome.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnHome.IconChar = FontAwesome.Sharp.IconChar.MagnifyingGlassMinus;
+            this.btnHome.IconColor = System.Drawing.Color.White;
+            this.btnHome.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            this.btnHome.IconSize = 17;
+            this.btnHome.Location = new System.Drawing.Point(145, 0);
+            this.btnHome.Name = "btnHome";
+            this.btnHome.Size = new System.Drawing.Size(36, 30);
+            this.btnHome.TabIndex = 1;
+            this.btnHome.TabStop = false;
+            this.toolTip.SetToolTip(this.btnHome, "Thu về toàn cảnh");
+            this.btnHome.UseVisualStyleBackColor = false;
+            this.btnHome.Click += new System.EventHandler(this.btnHome_Click);
+            // 
+            // btnFullScreen
+            // 
+            this.btnFullScreen.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnFullScreen.Dock = System.Windows.Forms.DockStyle.Right;
+            this.btnFullScreen.FlatAppearance.BorderSize = 0;
+            this.btnFullScreen.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(0, 60, 122);
+            this.btnFullScreen.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(31, 108, 186);
+            this.btnFullScreen.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnFullScreen.IconChar = FontAwesome.Sharp.IconChar.Expand;
+            this.btnFullScreen.IconColor = System.Drawing.Color.White;
+            this.btnFullScreen.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            this.btnFullScreen.IconSize = 17;
+            this.btnFullScreen.Location = new System.Drawing.Point(181, 0);
+            this.btnFullScreen.Name = "btnFullScreen";
+            this.btnFullScreen.Size = new System.Drawing.Size(36, 30);
+            this.btnFullScreen.TabIndex = 2;
+            this.btnFullScreen.TabStop = false;
+            this.btnFullScreen.UseVisualStyleBackColor = false;
+            this.btnFullScreen.Click += new System.EventHandler(this.kichDupChuot);
             // 
             // panel1
             // 
+            this.panel1.BackColor = System.Drawing.Color.Black;
             this.panel1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panel1.Location = new System.Drawing.Point(0, 30);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(217, 176);
-            this.panel1.TabIndex = 161;
+            this.panel1.TabIndex = 1;
             this.panel1.DoubleClick += new System.EventHandler(this.kichDupChuot);
-            // 
-            // lblTieuDe
-            // 
-            this.lblTieuDe.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(2)))), ((int)(((byte)(68)))), ((int)(((byte)(141)))));
-            this.lblTieuDe.Dock = System.Windows.Forms.DockStyle.Top;
-            this.lblTieuDe.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Bold);
-            this.lblTieuDe.ForeColor = System.Drawing.Color.White;
-            this.lblTieuDe.Location = new System.Drawing.Point(0, 0);
-            this.lblTieuDe.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lblTieuDe.Name = "lblTieuDe";
-            this.lblTieuDe.Size = new System.Drawing.Size(217, 30);
-            this.lblTieuDe.TabIndex = 160;
-            this.lblTieuDe.Text = "THÔNG TIN";
-            this.lblTieuDe.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.lblTieuDe.DoubleClick += new System.EventHandler(this.kichDupChuot);
-            // 
-            // pictureBoxFaceImage
-            // 
-            this.pictureBoxFaceImage.BackColor = System.Drawing.Color.Gray;
-            this.pictureBoxFaceImage.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pictureBoxFaceImage.Location = new System.Drawing.Point(0, 0);
-            this.pictureBoxFaceImage.Name = "pictureBoxFaceImage";
-            this.pictureBoxFaceImage.Size = new System.Drawing.Size(217, 206);
-            this.pictureBoxFaceImage.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.pictureBoxFaceImage.TabIndex = 0;
-            this.pictureBoxFaceImage.TabStop = false;
-            this.pictureBoxFaceImage.DoubleClick += new System.EventHandler(this.kichDupChuot);
             // 
             // CameraControl
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
-            this.BackColor = System.Drawing.Color.Gray;
-            this.Controls.Add(this.panel2);
+            this.BackColor = System.Drawing.Color.Black;
+            this.Controls.Add(this.panel1);
+            this.Controls.Add(this.panelHeader);
             this.MinimumSize = new System.Drawing.Size(80, 100);
             this.Name = "CameraControl";
             this.Size = new System.Drawing.Size(217, 206);
             this.Load += new System.EventHandler(this.CameraControl_Load);
             this.DoubleClick += new System.EventHandler(this.kichDupChuot);
-            this.panel2.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.picFullScreen)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.picHome)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBoxFaceImage)).EndInit();
+            this.panelHeader.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
 
         #endregion
 
-        private System.Windows.Forms.PictureBox pictureBoxFaceImage;
-        private System.Windows.Forms.Panel panel2;
-        private System.Windows.Forms.PictureBox picHome;
+        private System.Windows.Forms.ToolTip toolTip;
+        private System.Windows.Forms.Panel panelHeader;
+        private FontAwesome.Sharp.IconButton btnHome;
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.Label lblTieuDe;
-        private System.Windows.Forms.PictureBox picFullScreen;
+        private FontAwesome.Sharp.IconButton btnFullScreen;
     }
 }

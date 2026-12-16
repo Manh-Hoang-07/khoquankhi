@@ -32,7 +32,6 @@ namespace STM_KhaiThac_AnNinh.Forms.CameraView
                     {
                         CameraControl cameraControl = new CameraControl();
                         cameraControl.Dock = DockStyle.Fill;
-                        listObjectCameras[i].linkRTSP = listObjectCameras[i].linkRTSP + "_sub";
                         cameraControl.ob = listObjectCameras[i];
                         panel1.Controls.Add(cameraControl);
                     }
@@ -40,7 +39,6 @@ namespace STM_KhaiThac_AnNinh.Forms.CameraView
                     {
                         CameraControl cameraControl = new CameraControl();
                         cameraControl.Dock = DockStyle.Fill;
-                        listObjectCameras[i].linkRTSP = listObjectCameras[i].linkRTSP + "_sub";
                         cameraControl.ob = listObjectCameras[i];
                         panel2.Controls.Add(cameraControl);
                     }
@@ -48,7 +46,6 @@ namespace STM_KhaiThac_AnNinh.Forms.CameraView
                     {
                         CameraControl cameraControl = new CameraControl();
                         cameraControl.Dock = DockStyle.Fill;
-                        listObjectCameras[i].linkRTSP = listObjectCameras[i].linkRTSP + "_sub";
                         cameraControl.ob = listObjectCameras[i];
                         panel3.Controls.Add(cameraControl);
                     }
@@ -56,7 +53,6 @@ namespace STM_KhaiThac_AnNinh.Forms.CameraView
                     {
                         CameraControl cameraControl = new CameraControl();
                         cameraControl.Dock = DockStyle.Fill;
-                        listObjectCameras[i].linkRTSP = listObjectCameras[i].linkRTSP + "_sub";
                         cameraControl.ob = listObjectCameras[i];
                         panel4.Controls.Add(cameraControl);
                     }
@@ -64,7 +60,6 @@ namespace STM_KhaiThac_AnNinh.Forms.CameraView
                     {
                         CameraControl cameraControl = new CameraControl();
                         cameraControl.Dock = DockStyle.Fill;
-                        listObjectCameras[i].linkRTSP = listObjectCameras[i].linkRTSP + "_sub";
                         cameraControl.ob = listObjectCameras[i];
                         panel5.Controls.Add(cameraControl);
                     }
@@ -72,7 +67,6 @@ namespace STM_KhaiThac_AnNinh.Forms.CameraView
                     {
                         CameraControl cameraControl = new CameraControl();
                         cameraControl.Dock = DockStyle.Fill;
-                        listObjectCameras[i].linkRTSP = listObjectCameras[i].linkRTSP + "_sub";
                         cameraControl.ob = listObjectCameras[i];
                         panel6.Controls.Add(cameraControl);
                     }
@@ -80,7 +74,6 @@ namespace STM_KhaiThac_AnNinh.Forms.CameraView
                     {
                         CameraControl cameraControl = new CameraControl();
                         cameraControl.Dock = DockStyle.Fill;
-                        listObjectCameras[i].linkRTSP = listObjectCameras[i].linkRTSP + "_sub";
                         cameraControl.ob = listObjectCameras[i];
                         panel7.Controls.Add(cameraControl);
                     }
@@ -88,7 +81,6 @@ namespace STM_KhaiThac_AnNinh.Forms.CameraView
                     {
                         CameraControl cameraControl = new CameraControl();
                         cameraControl.Dock = DockStyle.Fill;
-                        listObjectCameras[i].linkRTSP = listObjectCameras[i].linkRTSP + "_sub";
                         cameraControl.ob = listObjectCameras[i];
                         panel8.Controls.Add(cameraControl);
                     }
@@ -96,7 +88,6 @@ namespace STM_KhaiThac_AnNinh.Forms.CameraView
                     {
                         CameraControl cameraControl = new CameraControl();
                         cameraControl.Dock = DockStyle.Fill;
-                        listObjectCameras[i].linkRTSP = listObjectCameras[i].linkRTSP + "_sub";
                         cameraControl.ob = listObjectCameras[i];
                         panel9.Controls.Add(cameraControl);
                     }

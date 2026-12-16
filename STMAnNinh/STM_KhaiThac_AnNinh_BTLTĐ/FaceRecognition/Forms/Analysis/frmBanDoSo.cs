@@ -177,7 +177,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
         // camera đang vẽ trên bản đồ; chấm trên bản đồ (cả hai loại) tham chiếu bằng vị trí trong danh sách này
         class ShownCamera
         {
-            public string Id, Name, VmsIp;
+            public int PointCode;
+            public string Name;
         }
         readonly List<ShownCamera> shownCameras = new List<ShownCamera>();
 
@@ -255,7 +256,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
                     icon = iconUrl,
                     bitmap = icon
                 });
-                shownCameras.Add(new ShownCamera { Id = id, Name = list[i].MoTaDiemGS, VmsIp = list[i].IPMayVMS });
+                shownCameras.Add(new ShownCamera { PointCode = list[i].MaSoDiemGS, Name = list[i].MoTaDiemGS });
             }
         }
 
@@ -291,13 +292,29 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
             if (!PermissionGuard.Demand(PermissionGuard.VideoView)) return;
             try
             {
-                List<ObjectCamera> cameras = indexes.Where(i => i >= 0 && i < shownCameras.Count).Select(i => new ObjectCamera
-                {
-                    tenCam = "Cam an ninh " + shownCameras[i].Name,
-                    linkRTSP = "rtsp://" + shownCameras[i].VmsIp + ":8554/view100/cam" + shownCameras[i].Id
-                }).ToList();
+                List<ShownCamera> selected = indexes.Where(i => i >= 0 && i < shownCameras.Count).Select(i => shownCameras[i]).ToList();
+                if (selected.Count == 0 || selected.Count > 16) return;
 
-                if (cameras.Count == 0 || cameras.Count > 16) return;
+                // lưới 9, 16 ô dùng luồng phụ cho nhẹ; camera nào không lấy được link thì báo, vẫn mở các camera còn lại
+                bool subStream = selected.Count > 4;
+                var cameras = new List<ObjectCamera>();
+                var errors = new List<string>();
+                foreach (ShownCamera camera in selected)
+                    try
+                    {
+                        cameras.Add(new ObjectCamera
+                        {
+                            tenCam = "Cam an ninh " + camera.Name,
+                            linkRTSP = AppState.configs.Repo.RecordingFiles.GetLiveStreamUrl(camera.PointCode, subStream)
+                        });
+                    }
+                    catch (Exception ex)
+                    {
+                        AppLog.Add(LogType.Error, LogModule.Camera, "Không lấy được link xem camera", ex, new { pointCode = camera.PointCode });
+                        errors.Add(camera.Name + ": " + ex.Message);
+                    }
+                if (errors.Count > 0) MessageBox.Show(string.Join("\n", errors));
+                if (cameras.Count == 0) return;
                 if (cameras.Count == 1)
                     using (var frm = new frmViewCamera { objectCamera = cameras[0] }) frm.ShowDialog();
                 else if (cameras.Count <= 4)
