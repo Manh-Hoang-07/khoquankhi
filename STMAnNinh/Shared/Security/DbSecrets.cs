@@ -44,10 +44,14 @@ namespace STM.Shared.Security
             return string.IsNullOrEmpty(plain) ? "" : SecretCipher.Encrypt(key, plain);
         }
 
-        /// <summary>Giải mã giá trị đọc từ CSDL. Ném <see cref="SecretKeyException"/> nếu không giải được.</summary>
+        /// <summary>
+        /// Giải mã giá trị đọc từ CSDL. Giá trị không có tiền tố mã hóa là dữ liệu ghi từ trước khi có mã hóa, trả nguyên
+        /// (lần lưu sau sẽ được mã hóa). Ném <see cref="SecretKeyException"/> nếu giá trị đã mã hóa mà không giải được.
+        /// </summary>
         public static string Reveal(Db db, string stored)
         {
             if (string.IsNullOrEmpty(stored)) return "";
+            if (!IsProtected(stored)) return stored;
             string plain;
             if (!SecretCipher.TryDecrypt(RequireKey(db), stored, out plain))
                 throw new SecretKeyException("Giá trị trong CSDL không giải mã được (không phải dạng mã hóa hoặc đã bị sửa). Hãy nhập lại giá trị đó.");

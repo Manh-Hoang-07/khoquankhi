@@ -226,6 +226,14 @@ namespace STM_AnNinh.Core.Startup
                 AppLog.Add(LogType.Info, LogModule.Db, "Đã tạo CSDL mới", data: new { database = cfg.Database });
 
             Db db = OpenSetupDb(cfg);
+            if (HasPreMergeHistory(db))
+            {
+                report("Tạo partition bảng sự kiện...");
+                db.Execute("select fn_create_all_event_partitions(12)");
+                report("Hoàn tất: CSDL ở phiên bản " + LatestVersion + " (lịch sử trước khi gộp V003).");
+                return new MigrationResult { CurrentVersion = LatestVersion };
+            }
+
             int cur = Migrator.GetCurrentVersion(db, Module);
             if (cur > LatestVersion)
                 throw new SchemaTooNewException(cur, LatestVersion);
@@ -244,10 +252,32 @@ namespace STM_AnNinh.Core.Startup
             return r;
         }
 
+        /// <summary>
+        /// Lịch sử của CSDL dựng trước khi các V003 được gộp vào V001, V002: V001, V002 bản cũ + V003__digital_map_permission.
+        /// Cấu trúc tương đương V002 hiện tại (riêng tbl_encryption_info và quyền sao lưu / phục hồi được thêm bằng tay).
+        /// Không ghi lại lịch sử, vì phần mềm bản cũ còn chạy trên CSDL này kiểm đúng các checksum đó khi khởi động.
+        /// </summary>
+        static readonly string[] PreMergeHistory =
+        {
+            "1:3ff670b0b47372b04766d6fd8c15cdfc4513cdffdca8c022c3563e9c90fcaeca",
+            "2:2d5a71b96d87d3b1b3077952ed146656fe65700ec80cd946f4585990a93d8a87",
+            "3:5570b184490126dd5c327d75983d2be99e099f7dddb4583fd66e41a0db637226",
+        };
+
+        static bool HasPreMergeHistory(Db db)
+        {
+            // có script mới hơn V002 thì không còn coi là tương đương: phải xử lý lịch sử trước
+            if (LatestVersion != 2 || !db.Scalar<bool>("select to_regclass('tbl_schema_versions') is not null"))
+                return false;
+            List<string> rows = db.Query<string>("select version || ':' || checksum from tbl_schema_versions where module = @m order by version", new { m = Module });
+            return rows.SequenceEqual(PreMergeHistory);
+        }
+
         /// <summary>Phiên bản cấu trúc hiện tại của module (0 nếu chưa có).</summary>
         public static int GetSchemaVersion(ConnectionConfig cfg)
         {
-            return Migrator.GetCurrentVersion(OpenSetupDb(cfg), Module);
+            Db db = OpenSetupDb(cfg);
+            return HasPreMergeHistory(db) ? LatestVersion : Migrator.GetCurrentVersion(db, Module);
         }
 
         /// <summary>Lịch sử migrate của module: version, name, applied_at (mới nhất trước).</summary>
