@@ -86,10 +86,19 @@ namespace STM_CanhBao.Forms.Main
             if (AppState.configs.isDaySuKienLenMQTT)
             {
                 // mqtt pulisher
-                AppState.mqtt_publisher_WebBaoCao.ServerIP = AppState.configs.ipMQTTServer;
-                AppState.mqtt_publisher_WebBaoCao.serverPort = AppState.configs.portMQTTServer;
+                var mqtt = STM_CanhBao.Core.Stores.ConnectionStore.LoadMqtt(AppState.configs.ipMQTTServer, AppState.configs.portMQTTServer);
+                if (mqtt == null || string.IsNullOrWhiteSpace(mqtt.Host))
+                    AppLog.Add(LogType.Warning, LogModule.UI, "Đã bật sự kiện thời gian thực nhưng chưa nhập máy chủ MQTT trong Cấu hình kết nối");
+                else
+                {
+                    AppState.mqtt_publisher_WebBaoCao.ServerIP = mqtt.Host;
+                    AppState.mqtt_publisher_WebBaoCao.serverPort = mqtt.Port;
+                    AppState.mqtt_publisher_WebBaoCao.ServerUserName = mqtt.Username;
+                    AppState.mqtt_publisher_WebBaoCao.ServerPassword = STM_CanhBao.Core.Stores.ConnectionStore.Unprotect(mqtt.Password);
+                    AppState.mqtt_publisher_WebBaoCao.UseTls = mqtt.UseTls;
+                }
                 AppState.mqtt_publisher_WebBaoCao.Topic = "TuKyThuat01";
-                AppState.mqtt_publisher_WebBaoCao.Start();
+                if (mqtt != null && !string.IsNullOrWhiteSpace(mqtt.Host)) AppState.mqtt_publisher_WebBaoCao.Start();
             }
         }
 

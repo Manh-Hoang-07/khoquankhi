@@ -18,6 +18,18 @@ namespace STM_CanhBao.Forms.Setup.General
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
+            this.tabs = new System.Windows.Forms.TabControl();
+            this.tabDatabase = new System.Windows.Forms.TabPage();
+            this.tabMqtt = new System.Windows.Forms.TabPage();
+            this.lblMqttHost = new System.Windows.Forms.Label();
+            this.txtMqttHost = new System.Windows.Forms.TextBox();
+            this.lblMqttPort = new System.Windows.Forms.Label();
+            this.numMqttPort = new System.Windows.Forms.NumericUpDown();
+            this.lblMqttUser = new System.Windows.Forms.Label();
+            this.txtMqttUser = new System.Windows.Forms.TextBox();
+            this.lblMqttPassword = new System.Windows.Forms.Label();
+            this.txtMqttPassword = new System.Windows.Forms.TextBox();
+            this.chkMqttTls = new System.Windows.Forms.CheckBox();
             this.lblHost = new System.Windows.Forms.Label();
             this.txtHost = new System.Windows.Forms.TextBox();
             this.lblPort = new System.Windows.Forms.Label();
@@ -35,7 +47,123 @@ namespace STM_CanhBao.Forms.Setup.General
             this.btnCancel = new System.Windows.Forms.Button();
             this.toolTip = new System.Windows.Forms.ToolTip(this.components);
             ((System.ComponentModel.ISupportInitialize)(this.numPort)).BeginInit();
+            this.tabs.SuspendLayout();
+            this.tabDatabase.SuspendLayout();
+            this.tabMqtt.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.numMqttPort)).BeginInit();
             this.SuspendLayout();
+            //
+            // tabs
+            //
+            this.tabs.Controls.Add(this.tabDatabase);
+            this.tabs.Controls.Add(this.tabMqtt);
+            this.tabs.Location = new System.Drawing.Point(8, 8);
+            this.tabs.Name = "tabs";
+            this.tabs.SelectedIndex = 0;
+            this.tabs.Size = new System.Drawing.Size(464, 236);
+            this.tabs.TabIndex = 0;
+            //
+            // tabDatabase
+            //
+            this.tabDatabase.Controls.Add(this.lblHost);
+            this.tabDatabase.Controls.Add(this.txtHost);
+            this.tabDatabase.Controls.Add(this.lblPort);
+            this.tabDatabase.Controls.Add(this.numPort);
+            this.tabDatabase.Controls.Add(this.lblDatabase);
+            this.tabDatabase.Controls.Add(this.txtDatabase);
+            this.tabDatabase.Controls.Add(this.lblUsername);
+            this.tabDatabase.Controls.Add(this.txtUsername);
+            this.tabDatabase.Controls.Add(this.lblPassword);
+            this.tabDatabase.Controls.Add(this.txtPassword);
+            this.tabDatabase.Controls.Add(this.lblPasswordHint);
+            this.tabDatabase.Location = new System.Drawing.Point(4, 24);
+            this.tabDatabase.Name = "tabDatabase";
+            this.tabDatabase.Size = new System.Drawing.Size(456, 208);
+            this.tabDatabase.Text = "CSDL";
+            this.tabDatabase.UseVisualStyleBackColor = true;
+            //
+            // tabMqtt
+            //
+            this.tabMqtt.Controls.Add(this.lblMqttHost);
+            this.tabMqtt.Controls.Add(this.txtMqttHost);
+            this.tabMqtt.Controls.Add(this.lblMqttPort);
+            this.tabMqtt.Controls.Add(this.numMqttPort);
+            this.tabMqtt.Controls.Add(this.lblMqttUser);
+            this.tabMqtt.Controls.Add(this.txtMqttUser);
+            this.tabMqtt.Controls.Add(this.lblMqttPassword);
+            this.tabMqtt.Controls.Add(this.txtMqttPassword);
+            this.tabMqtt.Controls.Add(this.chkMqttTls);
+            this.tabMqtt.Location = new System.Drawing.Point(4, 24);
+            this.tabMqtt.Name = "tabMqtt";
+            this.tabMqtt.Size = new System.Drawing.Size(456, 208);
+            this.tabMqtt.Text = "MQTT";
+            this.tabMqtt.UseVisualStyleBackColor = true;
+            //
+            // lblMqttHost
+            //
+            this.lblMqttHost.AutoSize = true;
+            this.lblMqttHost.Location = new System.Drawing.Point(20, 23);
+            this.lblMqttHost.Name = "lblMqttHost";
+            this.lblMqttHost.Text = "Máy chủ";
+            //
+            // txtMqttHost
+            //
+            this.txtMqttHost.Location = new System.Drawing.Point(120, 20);
+            this.txtMqttHost.Name = "txtMqttHost";
+            this.txtMqttHost.Size = new System.Drawing.Size(320, 23);
+
+            //
+            // lblMqttPort
+            //
+            this.lblMqttPort.AutoSize = true;
+            this.lblMqttPort.Location = new System.Drawing.Point(20, 57);
+            this.lblMqttPort.Name = "lblMqttPort";
+            this.lblMqttPort.Text = "Cổng";
+            //
+            // numMqttPort
+            //
+            this.numMqttPort.Location = new System.Drawing.Point(120, 54);
+            this.numMqttPort.Name = "numMqttPort";
+            this.numMqttPort.Size = new System.Drawing.Size(90, 23);
+            this.numMqttPort.Maximum = new decimal(new int[] { 65535, 0, 0, 0 });
+            this.numMqttPort.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
+            this.numMqttPort.Value = new decimal(new int[] { 1883, 0, 0, 0 });
+            //
+            // lblMqttUser
+            //
+            this.lblMqttUser.AutoSize = true;
+            this.lblMqttUser.Location = new System.Drawing.Point(20, 91);
+            this.lblMqttUser.Name = "lblMqttUser";
+            this.lblMqttUser.Text = "Tài khoản";
+            //
+            // txtMqttUser
+            //
+            this.txtMqttUser.Location = new System.Drawing.Point(120, 88);
+            this.txtMqttUser.Name = "txtMqttUser";
+            this.txtMqttUser.Size = new System.Drawing.Size(320, 23);
+
+            //
+            // lblMqttPassword
+            //
+            this.lblMqttPassword.AutoSize = true;
+            this.lblMqttPassword.Location = new System.Drawing.Point(20, 125);
+            this.lblMqttPassword.Name = "lblMqttPassword";
+            this.lblMqttPassword.Text = "Mật khẩu";
+            //
+            // txtMqttPassword
+            //
+            this.txtMqttPassword.Location = new System.Drawing.Point(120, 122);
+            this.txtMqttPassword.Name = "txtMqttPassword";
+            this.txtMqttPassword.Size = new System.Drawing.Size(320, 23);
+            this.txtMqttPassword.UseSystemPasswordChar = true;
+            //
+            // chkMqttTls
+            //
+            this.chkMqttTls.AutoSize = true;
+            this.chkMqttTls.Location = new System.Drawing.Point(120, 158);
+            this.chkMqttTls.Name = "chkMqttTls";
+            this.chkMqttTls.Text = "Kết nối mã hóa TLS";
+            this.chkMqttTls.UseVisualStyleBackColor = true;
             //
             // lblHost
             //
@@ -135,14 +263,14 @@ namespace STM_CanhBao.Forms.Setup.General
             // lblStatus
             //
             this.lblStatus.AutoEllipsis = true;
-            this.lblStatus.Location = new System.Drawing.Point(20, 204);
+            this.lblStatus.Location = new System.Drawing.Point(20, 250);
             this.lblStatus.Name = "lblStatus";
-            this.lblStatus.Size = new System.Drawing.Size(420, 48);
+            this.lblStatus.Size = new System.Drawing.Size(440, 48);
             this.lblStatus.TabIndex = 11;
             //
             // btnTest
             //
-            this.btnTest.Location = new System.Drawing.Point(20, 262);
+            this.btnTest.Location = new System.Drawing.Point(20, 308);
             this.btnTest.Name = "btnTest";
             this.btnTest.Size = new System.Drawing.Size(120, 30);
             this.btnTest.TabIndex = 12;
@@ -152,7 +280,7 @@ namespace STM_CanhBao.Forms.Setup.General
             //
             // btnSave
             //
-            this.btnSave.Location = new System.Drawing.Point(234, 262);
+            this.btnSave.Location = new System.Drawing.Point(254, 308);
             this.btnSave.Name = "btnSave";
             this.btnSave.Size = new System.Drawing.Size(100, 30);
             this.btnSave.TabIndex = 13;
@@ -163,7 +291,7 @@ namespace STM_CanhBao.Forms.Setup.General
             // btnCancel
             //
             this.btnCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.btnCancel.Location = new System.Drawing.Point(340, 262);
+            this.btnCancel.Location = new System.Drawing.Point(360, 308);
             this.btnCancel.Name = "btnCancel";
             this.btnCancel.Size = new System.Drawing.Size(100, 30);
             this.btnCancel.TabIndex = 14;
@@ -176,18 +304,8 @@ namespace STM_CanhBao.Forms.Setup.General
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.CancelButton = this.btnCancel;
-            this.ClientSize = new System.Drawing.Size(460, 308);
-            this.Controls.Add(this.lblHost);
-            this.Controls.Add(this.txtHost);
-            this.Controls.Add(this.lblPort);
-            this.Controls.Add(this.numPort);
-            this.Controls.Add(this.lblDatabase);
-            this.Controls.Add(this.txtDatabase);
-            this.Controls.Add(this.lblUsername);
-            this.Controls.Add(this.txtUsername);
-            this.Controls.Add(this.lblPassword);
-            this.Controls.Add(this.txtPassword);
-            this.Controls.Add(this.lblPasswordHint);
+            this.ClientSize = new System.Drawing.Size(480, 354);
+            this.Controls.Add(this.tabs);
             this.Controls.Add(this.lblStatus);
             this.Controls.Add(this.btnTest);
             this.Controls.Add(this.btnSave);
@@ -198,15 +316,33 @@ namespace STM_CanhBao.Forms.Setup.General
             this.MinimizeBox = false;
             this.Name = "frmDatabaseSettings";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "Cấu hình kết nối CSDL";
+            this.Text = "Cấu hình kết nối";
             this.Load += new System.EventHandler(this.frmDatabaseSettings_Load);
             ((System.ComponentModel.ISupportInitialize)(this.numPort)).EndInit();
+            this.tabs.ResumeLayout(false);
+            this.tabDatabase.ResumeLayout(false);
+            this.tabDatabase.PerformLayout();
+            this.tabMqtt.ResumeLayout(false);
+            this.tabMqtt.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.numMqttPort)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
         }
 
         #endregion
 
+        private System.Windows.Forms.TabControl tabs;
+        private System.Windows.Forms.TabPage tabDatabase;
+        private System.Windows.Forms.TabPage tabMqtt;
+        private System.Windows.Forms.Label lblMqttHost;
+        private System.Windows.Forms.TextBox txtMqttHost;
+        private System.Windows.Forms.Label lblMqttPort;
+        private System.Windows.Forms.NumericUpDown numMqttPort;
+        private System.Windows.Forms.Label lblMqttUser;
+        private System.Windows.Forms.TextBox txtMqttUser;
+        private System.Windows.Forms.Label lblMqttPassword;
+        private System.Windows.Forms.TextBox txtMqttPassword;
+        private System.Windows.Forms.CheckBox chkMqttTls;
         private System.Windows.Forms.Label lblHost;
         private System.Windows.Forms.TextBox txtHost;
         private System.Windows.Forms.Label lblPort;

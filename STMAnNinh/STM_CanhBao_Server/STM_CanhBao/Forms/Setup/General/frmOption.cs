@@ -22,8 +22,6 @@ namespace STM_CanhBao.Forms.Setup.General
         {                        
             chkDaySuKienLenMQTT.Checked = AppState.configs.isDaySuKienLenMQTT;
             chkKhoiDongLai.Checked = AppState.configs.isKhoiDongLai;
-            txtIPServerMQ.Text = AppState.configs.ipMQTTServer;
-            numPortServerMQ.Value = AppState.configs.portMQTTServer;
         }
 
         private void btnOK_Click(object sender, EventArgs e)
@@ -31,8 +29,6 @@ namespace STM_CanhBao.Forms.Setup.General
 
             AppState.configs.isDaySuKienLenMQTT = chkDaySuKienLenMQTT.Checked;
             AppState.configs.isKhoiDongLai = chkKhoiDongLai.Checked;
-            AppState.configs.ipMQTTServer = txtIPServerMQ.Text;
-            AppState.configs.portMQTTServer = (int)numPortServerMQ.Value;
 
             AppState.configs.SaveAppSettingFile();
             this.Close();

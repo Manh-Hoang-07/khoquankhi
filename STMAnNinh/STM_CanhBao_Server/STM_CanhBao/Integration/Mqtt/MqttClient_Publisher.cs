@@ -45,14 +45,16 @@ namespace STM_CanhBao.Integration.Mqtt
             set { serverPort = value; }
         }
 
-        private string serverUserName = "username";
+        public bool UseTls { get; set; }
+
+        private string serverUserName = "";
         public string ServerUserName
         {
             get { return serverUserName; }
             set { serverUserName = value; }
         }
 
-        private string serverPassword = "password";
+        private string serverPassword = "";
         public string ServerPassword
         {
             get { return serverPassword; }
@@ -85,6 +87,54 @@ namespace STM_CanhBao.Integration.Mqtt
             this.serverPort = serverPort;
         }
 
+        /// <summary>Thử kết nối máy chủ MQTT (nút "Kiểm tra kết nối"). null = kết nối được, ngược lại là lý do.</summary>
+        public static async System.Threading.Tasks.Task<string> TestConnectionAsync(string host, int port, string username, string password, bool useTls)
+        {
+            var client = new MqttFactory().CreateMqttClient();
+            try
+            {
+                var options = new MqttClientOptions
+                {
+                    ClientId = "ConnectionTest_" + Guid.NewGuid().ToString("N"),
+                    ProtocolVersion = MqttProtocolVersion.V311,
+                    CleanSession = true,
+                    ChannelOptions = new MqttClientTcpOptions
+                    {
+                        Server = host,
+                        Port = port,
+                        TlsOptions = new MqttClientTlsOptions { UseTls = useTls, IgnoreCertificateRevocationErrors = true }
+                    }
+                };
+                if (!string.IsNullOrEmpty(username))
+                    options.Credentials = new MqttClientCredentials { Username = username, Password = Encoding.UTF8.GetBytes(password ?? "") };
+
+                using (var timeout = new System.Threading.CancellationTokenSource(TimeSpan.FromSeconds(6)))
+                {
+                    var connect = client.ConnectAsync(options, timeout.Token);
+                    if (await System.Threading.Tasks.Task.WhenAny(connect, System.Threading.Tasks.Task.Delay(7000)) != connect)
+                        return "quá thời gian chờ.";
+                    var result = await connect;
+                    if (result.ResultCode != MQTTnet.Client.Connecting.MqttClientConnectResultCode.Success)
+                        return result.ResultCode.ToString();
+                }
+                try { await client.DisconnectAsync(new MQTTnet.Client.Disconnecting.MqttClientDisconnectOptions(), System.Threading.CancellationToken.None); } catch { }
+                return null;
+            }
+            catch (OperationCanceledException)
+            {
+                return "quá thời gian chờ.";
+            }
+            catch (Exception ex)
+            {
+                var inner = ex.GetBaseException();
+                return inner.Message;
+            }
+            finally
+            {
+                client.Dispose();
+            }
+        }
+
         public async void Start()
         {
             if (string.IsNullOrEmpty(clientID))
@@ -98,10 +148,8 @@ namespace STM_CanhBao.Integration.Mqtt
 
                 var tlsOptions = new MqttClientTlsOptions
                 {
-                    UseTls = false,
-                    IgnoreCertificateChainErrors = true,
-                    IgnoreCertificateRevocationErrors = true,
-                    AllowUntrustedCertificates = true
+                    UseTls = UseTls,
+                    IgnoreCertificateRevocationErrors = true   // mạng nội bộ thường không có CRL; chứng chỉ vẫn phải hợp lệ
                 };
 
                 var options = new MqttClientOptions
@@ -121,10 +169,11 @@ namespace STM_CanhBao.Integration.Mqtt
                     throw new InvalidOperationException();
                 }
 
-                options.Credentials = new MqttClientCredentials
+                if (!string.IsNullOrEmpty(serverUserName))
+                    options.Credentials = new MqttClientCredentials
                 {
                     Username = serverUserName,
-                    Password = Encoding.UTF8.GetBytes(serverPassword)
+                    Password = Encoding.UTF8.GetBytes(serverPassword ?? "")
                 };
 
                 options.CleanSession = true;
