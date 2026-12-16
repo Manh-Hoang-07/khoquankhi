@@ -781,10 +781,6 @@
       <Link>Database\V002__initial_data.sql</Link>
       <LogicalName>Migrations.V002__initial_data.sql</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="..\Database\V003__digital_map_permission.sql">
-      <Link>Database\V003__digital_map_permission.sql</Link>
-      <LogicalName>Migrations.V003__digital_map_permission.sql</LogicalName>
-    </EmbeddedResource>
     <Compile Include="Data\Repository\CameraRepository.cs" />
     <Compile Include="Data\Repository\EventReportRepository.cs" />
     <Compile Include="Data\Repository\PlateEventSearch.cs" />

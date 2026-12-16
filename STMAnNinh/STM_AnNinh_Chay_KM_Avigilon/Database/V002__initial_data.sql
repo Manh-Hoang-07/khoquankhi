@@ -3,7 +3,7 @@
 -- Chỉ gồm dữ liệu hệ thống cần để phần mềm chạy được:
 --   * một dòng cấu hình (tbl_options, tbl_company_infos, tbl_notify_settings; giá trị theo mặc định của cột)
 --   * danh mục: loại sự kiện camera AI, mẫu bộ IO
---   * phân quyền: 24 quyền, 8 vai trò mặc định và quyền của từng vai trò
+--   * phân quyền: 26 quyền, 8 vai trò mặc định và quyền của từng vai trò
 --   * mỗi vai trò một tài khoản, tên đăng nhập = mã vai trò, mật khẩu 123456 (đổi ngay sau khi cài đặt)
 -- Không có dữ liệu mẫu (camera, người, xe, thiết bị...): người dùng tự khai báo trong phần mềm.
 --
@@ -85,6 +85,7 @@ INSERT INTO tbl_permissions (code, resource, action, module, description) VALUES
  ('alert.view',             'alert',             'view',   'anninh',        'Nhận cảnh báo trực tiếp (báo cáo cập nhật, trạng thái thiết bị, âm thanh)'),
  ('report.export',          'report',            'export', 'anninh',        'Xuất dữ liệu: Excel, PDF, in báo cáo / danh sách'),
  ('video.view',             'video',             'view',   'anninh',        'Xem video ghi hình, camera trực tiếp'),
+ ('digital_map.view',       'digital_map',       'view',   'anninh',        'Xem bản đồ số: vị trí điểm giám sát, cảnh báo biển số'),
  ('camera.manage',          'camera',            'manage', 'anninh_xuly',    'Thiết lập camera, bộ IO, loa (CMS-AIS)')
 ON CONFLICT (code) DO NOTHING;
 
@@ -108,7 +109,7 @@ FROM tbl_roles r
 JOIN tbl_permissions p ON r.code = 'owner'
    OR (r.code = 'admin' AND p.code NOT IN ('role.manage', 'system.connection', 'system_data.manage'))
    OR (r.code, p.code) IN (
-        ('khaithac', 'alert.view'), ('khaithac', 'video.view'),
+        ('khaithac', 'alert.view'), ('khaithac', 'video.view'), ('khaithac', 'digital_map.view'),
         ('khaithac', 'employee.view'), ('khaithac', 'employee.create'), ('khaithac', 'employee.update'), ('khaithac', 'employee.delete'),
         ('khaithac', 'checkpoint.manage'),
         ('khaithac', 'event_report.view'), ('khaithac', 'event_report.update'), ('khaithac', 'event_report.delete'),
@@ -120,11 +121,11 @@ JOIN tbl_permissions p ON r.code = 'owner'
         ('caidat', 'checkpoint.manage'), ('caidat', 'system.option'), ('caidat', 'notify.manage'), ('caidat', 'system.connection'), ('caidat', 'machine.manage'),
         ('caidat', 'camera.manage'), ('caidat', 'system_log.view'),
 
-        ('sudung', 'alert.view'), ('sudung', 'video.view'), ('sudung', 'employee.view'),
+        ('sudung', 'alert.view'), ('sudung', 'video.view'), ('sudung', 'digital_map.view'), ('sudung', 'employee.view'),
         ('sudung', 'event_report.view'), ('sudung', 'event_report.update'),
         ('sudung', 'thumbnail_report.view'), ('sudung', 'match_report.view'), ('sudung', 'statistics_report.view'),
 
-        ('chixem', 'alert.view'), ('chixem', 'video.view'), ('chixem', 'employee.view'),
+        ('chixem', 'alert.view'), ('chixem', 'video.view'), ('chixem', 'digital_map.view'), ('chixem', 'employee.view'),
         ('chixem', 'event_report.view'), ('chixem', 'thumbnail_report.view'), ('chixem', 'match_report.view'), ('chixem', 'statistics_report.view'),
 
         ('nhancanhbao', 'alert.view'),
