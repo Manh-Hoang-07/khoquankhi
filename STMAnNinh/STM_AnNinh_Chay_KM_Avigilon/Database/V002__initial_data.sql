@@ -3,7 +3,7 @@
 -- Chỉ gồm dữ liệu hệ thống cần để phần mềm chạy được:
 --   * một dòng cấu hình (tbl_options, tbl_company_infos, tbl_notify_settings; giá trị theo mặc định của cột)
 --   * danh mục: loại sự kiện camera AI, mẫu bộ IO
---   * phân quyền: 26 quyền, 8 vai trò mặc định và quyền của từng vai trò
+--   * phân quyền: 28 quyền, 8 vai trò mặc định và quyền của từng vai trò
 --   * mỗi vai trò một tài khoản, tên đăng nhập = mã vai trò, mật khẩu 123456 (đổi ngay sau khi cài đặt)
 -- Không có dữ liệu mẫu (camera, người, xe, thiết bị...): người dùng tự khai báo trong phần mềm.
 --
@@ -65,6 +65,8 @@ INSERT INTO tbl_permissions (code, resource, action, module, description) VALUES
  ('role.manage',            'role',              'manage', 'common',         'Quản trị vai trò và quyền'),
  ('system.option',          'system',            'option',     'common',     'Tùy chọn hệ thống'),
  ('system.connection',      'system',            'connection', 'anninh_xuly',    'Cấu hình CSDL'),
+ ('system.backup',          'system',            'backup',     'anninh_xuly',    'Sao lưu CSDL: xem, đặt lịch, sao lưu ngay'),
+ ('system.restore',         'system',            'restore',    'anninh_xuly',    'Phục hồi CSDL từ bản sao lưu'),
  ('machine.manage',         'machine',           'manage', 'anninh_xuly',    'Danh mục máy xử lý'),
  ('notify.manage',          'notify',            'manage', 'anninh',        'Cài đặt Email / SMS / Zalo, người nhận cảnh báo'),
  ('system_log.view',        'system_log',        'view',   'anninh',        'Báo cáo nhật ký hệ thống'),
@@ -91,7 +93,7 @@ ON CONFLICT (code) DO NOTHING;
 
 -- 5. Vai trò mặc định
 INSERT INTO tbl_roles (code, name, description, is_system, module) VALUES
- ('admin',       'Quản trị hệ thống', 'Mọi quyền trừ vai trò, cấu hình CSDL và dữ liệu hệ thống',                                                         true,  'common'),
+ ('admin',       'Quản trị hệ thống', 'Mọi quyền trừ vai trò, cấu hình CSDL, phục hồi CSDL và dữ liệu hệ thống',                                                         true,  'common'),
  ('owner',       'Chủ sở hữu',        'Tất cả quyền, gồm vai trò, cấu hình CSDL và dữ liệu hệ thống',                                                     true,  'common'),
  ('khaithac',    'Quản lý khai thác', 'Quản lý dữ liệu người / xe, điểm giám sát; xử lý, xóa sự kiện; mọi báo cáo, xuất dữ liệu',        false, 'anninh'),
  ('caidat',      'Cài đặt',           'Cấu hình CSDL, máy xử lý, camera; tùy chọn, thông báo; khai báo người / xe, điểm giám sát',   false, 'anninh'),
@@ -101,13 +103,13 @@ INSERT INTO tbl_roles (code, name, description, is_system, module) VALUES
  ('canhbao',     'Giám sát thiết bị', 'Báo cáo cảnh báo thiết bị, khai báo thiết bị, tùy chọn (phần mềm Cảnh báo)',                  false, 'canhbao')
 ON CONFLICT (code) DO NOTHING;
 
--- 6. Quyền của vai trò mặc định (owner: mọi quyền; admin: mọi quyền trừ vai trò, cấu hình CSDL và dữ liệu hệ thống).
+-- 6. Quyền của vai trò mặc định (owner: mọi quyền; admin: mọi quyền trừ vai trò, cấu hình CSDL, phục hồi CSDL và dữ liệu hệ thống).
 --    Quyền thêm sau này phải gán cho owner trong chính script thêm quyền đó.
 INSERT INTO tbl_role_permissions (role_id, permission_id)
 SELECT r.id, p.id
 FROM tbl_roles r
 JOIN tbl_permissions p ON r.code = 'owner'
-   OR (r.code = 'admin' AND p.code NOT IN ('role.manage', 'system.connection', 'system_data.manage'))
+   OR (r.code = 'admin' AND p.code NOT IN ('role.manage', 'system.connection', 'system_data.manage', 'system.restore'))
    OR (r.code, p.code) IN (
         ('khaithac', 'alert.view'), ('khaithac', 'video.view'), ('khaithac', 'digital_map.view'),
         ('khaithac', 'employee.view'), ('khaithac', 'employee.create'), ('khaithac', 'employee.update'), ('khaithac', 'employee.delete'),

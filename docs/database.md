@@ -23,7 +23,7 @@ Một CSDL dùng chung cho mọi phần mềm. Định nghĩa bảng, cột, ind
 | Nhóm | Bảng |
 |---|---|
 | Tài khoản, phân quyền | `tbl_users`, `tbl_roles`, `tbl_permissions`, `tbl_role_permissions`, `tbl_user_roles` |
-| Cấu hình chung | `tbl_options`, `tbl_company_infos` |
+| Cấu hình chung | `tbl_options`, `tbl_company_infos`, `tbl_encryption_info` |
 | Nhật ký hoạt động | `tbl_logs` (xem mục cuối) |
 | Đối tượng | `tbl_employees`, `tbl_vehicles`, `tbl_door_schedules`, `tbl_monitoring_points` |
 | Máy xử lý, camera, IO | `tbl_processing_machines`, `tbl_cameras`, `tbl_io_devices`, `tbl_speaker_relays`, `tbl_machine_layouts`, `tbl_machine_settings` |
@@ -53,7 +53,7 @@ Một CSDL dùng chung cho mọi phần mềm. Định nghĩa bảng, cột, ind
 
 ## Phân quyền
 
-Tài khoản → vai trò → quyền. Mã quyền dạng `<đối tượng>.<hành động>` (ví dụ `employee.update`). Vai trò `owner` có mọi quyền; `admin` có mọi quyền trừ `role.manage` và `system.connection`. Quyền thêm ở phiên bản sau phải gán cho `owner` trong chính script thêm quyền.
+Tài khoản → vai trò → quyền. Mã quyền dạng `<đối tượng>.<hành động>` (ví dụ `employee.update`). Vai trò `owner` có mọi quyền; `admin` có mọi quyền trừ `role.manage`, `system.connection`, `system_data.manage` và `system.restore`. Quyền thêm ở phiên bản sau phải gán cho `owner` trong chính script thêm quyền.
 
 Mật khẩu lưu dạng băm PBKDF2-SHA256, mọi phần mềm và web dùng chung. Chưa có khóa tài khoản khi nhập sai nhiều lần, chưa bắt đổi mật khẩu mặc định.
 
