@@ -136,7 +136,10 @@
             this.grpMap = new System.Windows.Forms.Panel();
             this.hdr_grpMap = new System.Windows.Forms.Label();
             this.line_grpMap = new System.Windows.Forms.Panel();
-            this.lblMapServerUrl = new System.Windows.Forms.Label();
+            this.radMapOffline = new System.Windows.Forms.RadioButton();
+            this.radMapGoogle = new System.Windows.Forms.RadioButton();
+            this.lblGoogleApiKey = new System.Windows.Forms.Label();
+            this.txtGoogleApiKey = new System.Windows.Forms.TextBox();
             this.txtMapServerUrl = new System.Windows.Forms.TextBox();
             this.btnTestMapServer = new System.Windows.Forms.Button();
             this.lblMapTestResult = new System.Windows.Forms.Label();
@@ -2760,7 +2763,10 @@
             //
             // grpMap: máy chủ bản đồ trong mạng LAN
             //
-            this.grpMap.Controls.Add(this.lblMapServerUrl);
+            this.grpMap.Controls.Add(this.radMapOffline);
+            this.grpMap.Controls.Add(this.radMapGoogle);
+            this.grpMap.Controls.Add(this.lblGoogleApiKey);
+            this.grpMap.Controls.Add(this.txtGoogleApiKey);
             this.grpMap.Controls.Add(this.txtMapServerUrl);
             this.grpMap.Controls.Add(this.btnTestMapServer);
             this.grpMap.Controls.Add(this.lblMapTestResult);
@@ -2784,12 +2790,35 @@
             resources.ApplyResources(this.line_grpMap, "line_grpMap");
             this.line_grpMap.Name = "line_grpMap";
             //
-            // lblMapServerUrl
+            // radMapOffline
             //
-            this.lblMapServerUrl.AutoSize = true;
-            this.lblMapServerUrl.ForeColor = System.Drawing.Color.Black;
-            resources.ApplyResources(this.lblMapServerUrl, "lblMapServerUrl");
-            this.lblMapServerUrl.Name = "lblMapServerUrl";
+            this.radMapOffline.AutoSize = true;
+            this.radMapOffline.ForeColor = System.Drawing.Color.Black;
+            resources.ApplyResources(this.radMapOffline, "radMapOffline");
+            this.radMapOffline.Name = "radMapOffline";
+            this.radMapOffline.UseVisualStyleBackColor = true;
+            this.radMapOffline.CheckedChanged += new System.EventHandler(this.radMap_CheckedChanged);
+            //
+            // radMapGoogle
+            //
+            this.radMapGoogle.AutoSize = true;
+            this.radMapGoogle.ForeColor = System.Drawing.Color.Black;
+            resources.ApplyResources(this.radMapGoogle, "radMapGoogle");
+            this.radMapGoogle.Name = "radMapGoogle";
+            this.radMapGoogle.UseVisualStyleBackColor = true;
+            this.radMapGoogle.CheckedChanged += new System.EventHandler(this.radMap_CheckedChanged);
+            //
+            // lblGoogleApiKey
+            //
+            this.lblGoogleApiKey.AutoSize = true;
+            resources.ApplyResources(this.lblGoogleApiKey, "lblGoogleApiKey");
+            this.lblGoogleApiKey.Name = "lblGoogleApiKey";
+            //
+            // txtGoogleApiKey
+            //
+            resources.ApplyResources(this.txtGoogleApiKey, "txtGoogleApiKey");
+            this.txtGoogleApiKey.Name = "txtGoogleApiKey";
+            this.txtGoogleApiKey.UseSystemPasswordChar = true;
             //
             // txtMapServerUrl
             //
@@ -3608,7 +3637,10 @@
         private System.Windows.Forms.Panel grpMap;
         private System.Windows.Forms.Label hdr_grpMap;
         private System.Windows.Forms.Panel line_grpMap;
-        private System.Windows.Forms.Label lblMapServerUrl;
+        private System.Windows.Forms.RadioButton radMapOffline;
+        private System.Windows.Forms.RadioButton radMapGoogle;
+        private System.Windows.Forms.Label lblGoogleApiKey;
+        private System.Windows.Forms.TextBox txtGoogleApiKey;
         private System.Windows.Forms.TextBox txtMapServerUrl;
         private System.Windows.Forms.Button btnTestMapServer;
         private System.Windows.Forms.Label lblMapTestResult;

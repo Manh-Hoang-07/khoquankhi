@@ -85,9 +85,10 @@ namespace STM_AnNinh.Forms.Setup.General
                 label6.Text = "Image folder";
                 grpNotify.Text = hdr_grpNotify.Text = "Alert delivery";
                 hdr_grpMap.Text = "Map";
-                lblMapServerUrl.Text = "Map server URL";
+                radMapOffline.Text = "Custom";
+                lblGoogleApiKey.Text = "Google Maps API key, needs internet";
                 btnTestMapServer.Text = "Test";
-                lblMapTestResult.Text = "Example: http://192.168.1.115:15020. Leave empty to hide maps.";
+                lblMapTestResult.Text = "Map server on the LAN, e.g. http://192.168.1.115:15020";
                 chkEmail.Text = "Send alerts by email";
                 chkZalo.Text = "Send alerts by Zalo";
                 chkSpeaker.Text = "Send alerts to speaker";
@@ -260,6 +261,10 @@ namespace STM_AnNinh.Forms.Setup.General
                 // thông tin về thời gian hiện thị ảnh sau khi quẹt thẻ
 
                 txtMapServerUrl.Text = AppState.configs.mapServerUrl;
+                txtGoogleApiKey.Text = AppState.configs.googleMapsApiKey;
+                radMapOffline.Checked = STM_AnNinh.Core.Maps.MapView.UseOffline;
+                radMapGoogle.Checked = !STM_AnNinh.Core.Maps.MapView.UseOffline;
+                radMap_CheckedChanged(null, null);
                 StaticPool.SetValue(numSoBanGhiPhanTrang, AppState.configs.soBanGhiPhanTrang);
 
                 StaticPool.SetValue(numTGGomNhom, AppState.configs.tgGomNhom);
@@ -551,6 +556,8 @@ namespace STM_AnNinh.Forms.Setup.General
             #region các giá trị trong Option
 
             AppState.configs.mapServerUrl = txtMapServerUrl.Text.Trim();
+            AppState.configs.googleMapsApiKey = txtGoogleApiKey.Text.Trim();
+            AppState.configs.mapProvider = radMapOffline.Checked ? "offline" : "google";
             AppState.configs.soBanGhiPhanTrang = (int)numSoBanGhiPhanTrang.Value;
             AppState.configs.thoiGianHienCanhBaoPopup = (int)numTGDemNguocCanhBao.Value;
             AppState.configs.hienThiPopup = chkHienThiPopup.Checked;
@@ -594,6 +601,12 @@ namespace STM_AnNinh.Forms.Setup.General
             ActivityLog.Record("config", "system.option.update", "Cập nhật tùy chọn hệ thống", permission: "system.option", detail: new { changes = ActivityLog.Diff(settingsBefore, AppState.configs.SnapshotSettings()) });
         }        
         #endregion
+
+        private void radMap_CheckedChanged(object sender, EventArgs e)
+        {
+            txtMapServerUrl.Visible = btnTestMapServer.Visible = lblMapTestResult.Visible = radMapOffline.Checked;
+            txtGoogleApiKey.Visible = lblGoogleApiKey.Visible = radMapGoogle.Checked;
+        }
 
         private async void btnTestMapServer_Click(object sender, EventArgs e)
         {
