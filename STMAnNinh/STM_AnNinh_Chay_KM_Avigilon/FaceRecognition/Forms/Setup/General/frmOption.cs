@@ -79,7 +79,6 @@ namespace STM_AnNinh.Forms.Setup.General
                 label61.Text = "Face";
                 label75.Text = "Security";
                 groupBox13.Text = hdr_groupBox13.Text = "Processing";
-                label6.Text = "Image folder";
                 grpNotify.Text = hdr_grpNotify.Text = "Alert delivery";
                 hdr_grpMap.Text = "Map";
                 radMapOffline.Text = "Custom";
@@ -378,11 +377,7 @@ namespace STM_AnNinh.Forms.Setup.General
                 StaticPool.SetValue(numSoCotLuoi, AppState.configs.soCotLuoiCamera);
                 CapNhatGoiYLuoi();
 
-                labelImageFolder.Text = Configuration.imageFolder;
-
-                DriveInfo dri = new DriveInfo(Configuration.imageFolder);
-                double freeSpaceInGB = (double)dri.AvailableFreeSpace / 1024.0 / 1024.0 / 1024.0;
-                labelFreeSpace.Text = "Trống: " + freeSpaceInGB.ToString("F2") + " (GB)";
+                LoadStorageFolders();
 
                 trackBar1_Scroll(null, null);
                 trackBar2_Scroll(null, null);
@@ -583,6 +578,8 @@ namespace STM_AnNinh.Forms.Setup.General
             AppState.configs.thongTinMQTTServer.isSuDungMQTT = chkDaySuKienLenMQTT.Checked;
             #endregion
 
+            if (!ApplyStorageFolders()) return;
+
             // update database
             AppState.configs.SaveAppSettingFile();            
             AppState.configs.UpdateOption();
@@ -593,6 +590,130 @@ namespace STM_AnNinh.Forms.Setup.General
             AppState.configs.UpdateCapNhapThongTin();
             ActivityLog.Record("config", "system.option.update", "Cập nhật tùy chọn hệ thống", permission: "system.option", detail: new { changes = ActivityLog.Diff(settingsBefore, AppState.configs.SnapshotSettings()) });
         }        
+        #endregion
+
+        #region thư mục lưu ảnh, video
+        // danh sách đang sửa trên form, chỉ áp dụng khi bấm Lưu; phần tử đầu là thư mục mặc định
+        List<string> storageFolders = new List<string>();
+
+        void LoadStorageFolders()
+        {
+            storageFolders = StorageFolders.All();
+            ShowStorageFolders();
+        }
+
+        void ShowStorageFolders()
+        {
+            var selections = AppState.configs.cameras.Select(c => StorageFolders.SelectedBy(c.GPS)).ToList();
+            lvStorageFolders.Items.Clear();
+            for (int i = 0; i < storageFolders.Count; i++)
+            {
+                string folder = storageFolders[i];
+                int cameras = selections.Count(s => s == "" ? i == 0 : StorageFolders.Same(s, folder));
+                var item = new ListViewItem(StorageFolders.Normalize(folder));
+                item.SubItems.Add(FreeSpaceText(folder));
+                item.SubItems.Add(cameras.ToString());
+                item.SubItems.Add(i == 0 ? "✓" : "");
+                lvStorageFolders.Items.Add(item);
+            }
+
+            // mỗi ổ một thư mục: chỉ liệt kê ổ cứng chưa có thư mục nào trong danh sách
+            cboStorageDrive.Items.Clear();
+            var used = new HashSet<string>(storageFolders.Select(DiskCleanup.DriveRootOf), StringComparer.OrdinalIgnoreCase);
+            foreach (DriveInfo drive in DriveInfo.GetDrives())
+                if (drive.DriveType == DriveType.Fixed && drive.IsReady && !used.Contains(drive.Name))
+                    cboStorageDrive.Items.Add(drive.Name + StorageFolders.FolderName);
+            if (cboStorageDrive.Items.Count > 0) cboStorageDrive.SelectedIndex = 0;
+            btnAddStorageFolder.Enabled = cboStorageDrive.Items.Count > 0;
+            lvStorageFolders_SelectedIndexChanged(null, null);
+        }
+
+        static string FreeSpaceText(string folder)
+        {
+            double free = 0;
+            if (!DiskCleanup.CheckDungLuongFreeOCung(DiskCleanup.DriveRootOf(folder), ref free))
+                return StaticPool.language == "en-US" ? "Drive not available" : "Không thấy ổ đĩa";
+            return free.ToString("N1") + " GB";
+        }
+
+        private void lvStorageFolders_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            int i = lvStorageFolders.SelectedIndices.Count > 0 ? lvStorageFolders.SelectedIndices[0] : -1;
+            btnRemoveStorageFolder.Enabled = btnSetDefaultStorage.Enabled = i > 0;
+        }
+
+        private void btnAddStorageFolder_Click(object sender, EventArgs e)
+        {
+            string folder = cboStorageDrive.SelectedItem as string;
+            if (folder == null) return;
+            storageFolders.Add(folder);
+            ShowStorageFolders();
+        }
+
+        private void btnRemoveStorageFolder_Click(object sender, EventArgs e)
+        {
+            if (lvStorageFolders.SelectedIndices.Count == 0 || lvStorageFolders.SelectedIndices[0] == 0) return;
+            string folder = storageFolders[lvStorageFolders.SelectedIndices[0]];
+            bool en = StaticPool.language == "en-US";
+
+            var users = AppState.configs.cameras
+                .Where(c => { string s = StorageFolders.SelectedBy(c.GPS); return s != "" && StorageFolders.Same(s, folder); })
+                .Select(c => "- Camera " + c.ID + (string.IsNullOrEmpty(c.LaneLocation) ? "" : " (" + c.LaneLocation + ")"))
+                .ToList();
+            if (users.Count > 0)
+            {
+                MessageBox.Show((en ? "These cameras are saving to this folder. Pick another folder for them first:" : "Các camera sau đang lưu vào thư mục này. Hãy chọn thư mục khác cho chúng trước:")
+                    + Environment.NewLine + string.Join(Environment.NewLine, users));
+                return;
+            }
+            string question = en
+                ? "Remove " + folder + " from the list?\nFiles on disk are kept, but this folder will no longer be cleaned up automatically."
+                : "Bỏ " + folder + " khỏi danh sách?\nFile trên đĩa vẫn giữ nguyên, nhưng thư mục này sẽ không còn được tự động xóa dữ liệu cũ.";
+            if (MessageBox.Show(question, "", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes) return;
+            storageFolders.Remove(folder);
+            ShowStorageFolders();
+        }
+
+        private void btnSetDefaultStorage_Click(object sender, EventArgs e)
+        {
+            if (lvStorageFolders.SelectedIndices.Count == 0 || lvStorageFolders.SelectedIndices[0] == 0) return;
+            int i = lvStorageFolders.SelectedIndices[0];
+            string folder = storageFolders[i];
+            storageFolders.RemoveAt(i);
+            storageFolders.Insert(0, folder);
+            ShowStorageFolders();
+        }
+
+        /// <summary>Đưa danh sách trên form vào cấu hình. false = chưa áp dụng được, không lưu tiếp.</summary>
+        bool ApplyStorageFolders()
+        {
+            if (storageFolders.Count == 0) return true;   // form chưa nạp được danh sách: giữ cấu hình cũ
+            try
+            {
+                foreach (string folder in storageFolders.Skip(1))
+                    if (!StorageFolders.All().Any(f => StorageFolders.Same(f, folder)))
+                        Directory.CreateDirectory(folder);
+
+                string newDefault = storageFolders[0];
+                if (!StorageFolders.Same(newDefault, Configuration.imageFolder))
+                {
+                    Directory.CreateDirectory(newDefault);
+                    var onDisk = STM_AnNinh.Core.Stores.ConnectionConfigStore.Load();
+                    if (onDisk == null) throw new InvalidOperationException("appsettings.json");
+                    onDisk.ImageFolder = newDefault;
+                    STM_AnNinh.Core.Stores.ConnectionConfigStore.Save(onDisk);
+                    Configuration.imageFolder = newDefault;
+                }
+                AppState.configs.storageFolders = StorageFolders.Join(storageFolders.Skip(1));
+                return true;
+            }
+            catch (Exception ex)
+            {
+                AppLog.Add(LogType.Error, LogModule.Storage, "Không lưu được danh sách thư mục lưu ảnh", ex);
+                MessageBox.Show((StaticPool.language == "en-US" ? "Could not save the storage folders: " : "Không lưu được thư mục lưu trữ: ") + ex.Message);
+                return false;
+            }
+        }
         #endregion
 
         private void radMap_CheckedChanged(object sender, EventArgs e)

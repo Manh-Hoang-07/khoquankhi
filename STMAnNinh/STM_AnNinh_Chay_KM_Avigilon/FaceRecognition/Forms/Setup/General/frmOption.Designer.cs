@@ -59,6 +59,20 @@
             this.picCompanyLogo = new System.Windows.Forms.PictureBox();
             this.tabPageSetting1 = new System.Windows.Forms.TabPage();
             this.tabStorage = new System.Windows.Forms.TabPage();
+            this.grpStorageFolders = new System.Windows.Forms.Panel();
+            this.hdr_grpStorageFolders = new System.Windows.Forms.Label();
+            this.line_grpStorageFolders = new System.Windows.Forms.Panel();
+            this.lvStorageFolders = new System.Windows.Forms.ListView();
+            this.colStorageFolder = new System.Windows.Forms.ColumnHeader();
+            this.colStorageFree = new System.Windows.Forms.ColumnHeader();
+            this.colStorageCameras = new System.Windows.Forms.ColumnHeader();
+            this.colStorageDefault = new System.Windows.Forms.ColumnHeader();
+            this.lblStorageDrive = new System.Windows.Forms.Label();
+            this.cboStorageDrive = new System.Windows.Forms.ComboBox();
+            this.btnAddStorageFolder = new System.Windows.Forms.Button();
+            this.btnRemoveStorageFolder = new System.Windows.Forms.Button();
+            this.btnSetDefaultStorage = new System.Windows.Forms.Button();
+            this.lblStorageHint = new System.Windows.Forms.Label();
             this.groupBox11 = new System.Windows.Forms.Panel();
             this.hdr_groupBox11 = new System.Windows.Forms.Label();
             this.line_groupBox11 = new System.Windows.Forms.Panel();
@@ -120,9 +134,6 @@
             this.groupBox6 = new System.Windows.Forms.Panel();
             this.hdr_groupBox6 = new System.Windows.Forms.Label();
             this.line_groupBox6 = new System.Windows.Forms.Panel();
-            this.labelFreeSpace = new System.Windows.Forms.Label();
-            this.labelImageFolder = new System.Windows.Forms.Label();
-            this.label6 = new System.Windows.Forms.Label();
             this.radKhongXoa = new System.Windows.Forms.RadioButton();
             this.radXoaTran = new System.Windows.Forms.RadioButton();
             this.label10 = new System.Windows.Forms.Label();
@@ -1196,9 +1207,6 @@
             // 
             // groupBox6
             // 
-            this.groupBox6.Controls.Add(this.labelFreeSpace);
-            this.groupBox6.Controls.Add(this.labelImageFolder);
-            this.groupBox6.Controls.Add(this.label6);
             this.groupBox6.Controls.Add(this.radKhongXoa);
             this.groupBox6.Controls.Add(this.radXoaTran);
             this.groupBox6.Controls.Add(this.label10);
@@ -1212,26 +1220,6 @@
             this.groupBox6.Controls.Add(this.hdr_groupBox6);
             this.groupBox6.Controls.Add(this.line_groupBox6);
             this.groupBox6.TabStop = false;
-            // 
-            // labelFreeSpace
-            // 
-            resources.ApplyResources(this.labelFreeSpace, "labelFreeSpace");
-            this.labelFreeSpace.ForeColor = System.Drawing.Color.DarkBlue;
-            this.labelFreeSpace.Name = "labelFreeSpace";
-            this.labelFreeSpace.Font = new System.Drawing.Font("Segoe UI", 9F);
-            // 
-            // labelImageFolder
-            // 
-            resources.ApplyResources(this.labelImageFolder, "labelImageFolder");
-            this.labelImageFolder.ForeColor = System.Drawing.Color.DarkBlue;
-            this.labelImageFolder.Name = "labelImageFolder";
-            // 
-            // label6
-            // 
-            resources.ApplyResources(this.label6, "label6");
-            this.label6.ForeColor = System.Drawing.Color.DarkBlue;
-            this.label6.Name = "label6";
-            this.label6.Font = new System.Drawing.Font("Segoe UI", 9F);
             // 
             // radKhongXoa
             // 
@@ -1472,9 +1460,108 @@
             // tabStorage
             // 
             this.tabStorage.BackColor = System.Drawing.Color.White;
+            this.tabStorage.Controls.Add(this.grpStorageFolders);
             this.tabStorage.Controls.Add(this.groupBox6);
             resources.ApplyResources(this.tabStorage, "tabStorage");
             this.tabStorage.Name = "tabStorage";
+            // 
+            // grpStorageFolders
+            // 
+            this.grpStorageFolders.Controls.Add(this.lvStorageFolders);
+            this.grpStorageFolders.Controls.Add(this.lblStorageDrive);
+            this.grpStorageFolders.Controls.Add(this.cboStorageDrive);
+            this.grpStorageFolders.Controls.Add(this.btnAddStorageFolder);
+            this.grpStorageFolders.Controls.Add(this.btnRemoveStorageFolder);
+            this.grpStorageFolders.Controls.Add(this.btnSetDefaultStorage);
+            this.grpStorageFolders.Controls.Add(this.lblStorageHint);
+            this.grpStorageFolders.Controls.Add(this.hdr_grpStorageFolders);
+            this.grpStorageFolders.Controls.Add(this.line_grpStorageFolders);
+            resources.ApplyResources(this.grpStorageFolders, "grpStorageFolders");
+            this.grpStorageFolders.Name = "grpStorageFolders";
+            // 
+            // hdr_grpStorageFolders
+            // 
+            this.hdr_grpStorageFolders.AutoSize = true;
+            this.hdr_grpStorageFolders.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.hdr_grpStorageFolders.ForeColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            resources.ApplyResources(this.hdr_grpStorageFolders, "hdr_grpStorageFolders");
+            this.hdr_grpStorageFolders.Name = "hdr_grpStorageFolders";
+            // 
+            // line_grpStorageFolders
+            // 
+            this.line_grpStorageFolders.BackColor = System.Drawing.Color.FromArgb(213, 216, 222);
+            resources.ApplyResources(this.line_grpStorageFolders, "line_grpStorageFolders");
+            this.line_grpStorageFolders.Name = "line_grpStorageFolders";
+            // 
+            // lvStorageFolders
+            // 
+            this.lvStorageFolders.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
+            this.colStorageFolder,
+            this.colStorageFree,
+            this.colStorageCameras,
+            this.colStorageDefault});
+            this.lvStorageFolders.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lvStorageFolders.FullRowSelect = true;
+            this.lvStorageFolders.GridLines = true;
+            this.lvStorageFolders.HideSelection = false;
+            resources.ApplyResources(this.lvStorageFolders, "lvStorageFolders");
+            this.lvStorageFolders.MultiSelect = false;
+            this.lvStorageFolders.Name = "lvStorageFolders";
+            this.lvStorageFolders.UseCompatibleStateImageBehavior = false;
+            this.lvStorageFolders.View = System.Windows.Forms.View.Details;
+            this.lvStorageFolders.SelectedIndexChanged += new System.EventHandler(this.lvStorageFolders_SelectedIndexChanged);
+            // 
+            // columns
+            // 
+            resources.ApplyResources(this.colStorageFolder, "colStorageFolder");
+            resources.ApplyResources(this.colStorageFree, "colStorageFree");
+            resources.ApplyResources(this.colStorageCameras, "colStorageCameras");
+            resources.ApplyResources(this.colStorageDefault, "colStorageDefault");
+            // 
+            // lblStorageDrive
+            // 
+            this.lblStorageDrive.Font = new System.Drawing.Font("Segoe UI", 9F);
+            resources.ApplyResources(this.lblStorageDrive, "lblStorageDrive");
+            this.lblStorageDrive.Name = "lblStorageDrive";
+            // 
+            // cboStorageDrive
+            // 
+            this.cboStorageDrive.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cboStorageDrive.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.cboStorageDrive.FormattingEnabled = true;
+            resources.ApplyResources(this.cboStorageDrive, "cboStorageDrive");
+            this.cboStorageDrive.Name = "cboStorageDrive";
+            // 
+            // btnAddStorageFolder
+            // 
+            this.btnAddStorageFolder.Font = new System.Drawing.Font("Segoe UI", 9F);
+            resources.ApplyResources(this.btnAddStorageFolder, "btnAddStorageFolder");
+            this.btnAddStorageFolder.Name = "btnAddStorageFolder";
+            this.btnAddStorageFolder.UseVisualStyleBackColor = true;
+            this.btnAddStorageFolder.Click += new System.EventHandler(this.btnAddStorageFolder_Click);
+            // 
+            // btnRemoveStorageFolder
+            // 
+            this.btnRemoveStorageFolder.Font = new System.Drawing.Font("Segoe UI", 9F);
+            resources.ApplyResources(this.btnRemoveStorageFolder, "btnRemoveStorageFolder");
+            this.btnRemoveStorageFolder.Name = "btnRemoveStorageFolder";
+            this.btnRemoveStorageFolder.UseVisualStyleBackColor = true;
+            this.btnRemoveStorageFolder.Click += new System.EventHandler(this.btnRemoveStorageFolder_Click);
+            // 
+            // btnSetDefaultStorage
+            // 
+            this.btnSetDefaultStorage.Font = new System.Drawing.Font("Segoe UI", 9F);
+            resources.ApplyResources(this.btnSetDefaultStorage, "btnSetDefaultStorage");
+            this.btnSetDefaultStorage.Name = "btnSetDefaultStorage";
+            this.btnSetDefaultStorage.UseVisualStyleBackColor = true;
+            this.btnSetDefaultStorage.Click += new System.EventHandler(this.btnSetDefaultStorage_Click);
+            // 
+            // lblStorageHint
+            // 
+            this.lblStorageHint.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblStorageHint.ForeColor = System.Drawing.Color.DimGray;
+            resources.ApplyResources(this.lblStorageHint, "lblStorageHint");
+            this.lblStorageHint.Name = "lblStorageHint";
             // 
             // tabPage3
             // 
@@ -3565,6 +3652,20 @@
         private System.Windows.Forms.PictureBox picCompanyLogo;
         private System.Windows.Forms.TabPage tabPageSetting1;
         private System.Windows.Forms.TabPage tabStorage;
+        private System.Windows.Forms.Panel grpStorageFolders;
+        private System.Windows.Forms.Label hdr_grpStorageFolders;
+        private System.Windows.Forms.Panel line_grpStorageFolders;
+        private System.Windows.Forms.ListView lvStorageFolders;
+        private System.Windows.Forms.ColumnHeader colStorageFolder;
+        private System.Windows.Forms.ColumnHeader colStorageFree;
+        private System.Windows.Forms.ColumnHeader colStorageCameras;
+        private System.Windows.Forms.ColumnHeader colStorageDefault;
+        private System.Windows.Forms.Label lblStorageDrive;
+        private System.Windows.Forms.ComboBox cboStorageDrive;
+        private System.Windows.Forms.Button btnAddStorageFolder;
+        private System.Windows.Forms.Button btnRemoveStorageFolder;
+        private System.Windows.Forms.Button btnSetDefaultStorage;
+        private System.Windows.Forms.Label lblStorageHint;
         private System.Windows.Forms.NumericUpDown numSoKMCanhBaoHienThi;
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.NumericUpDown numSoKMXuLyHienThi;
@@ -3732,9 +3833,6 @@
         private System.Windows.Forms.NumericUpDown numSoCotLuoi;
         private System.Windows.Forms.Label lblSoOLuoi;
         private System.Windows.Forms.Panel groupBox13;
-        private System.Windows.Forms.Label label6;
-        private System.Windows.Forms.Label labelFreeSpace;
-        private System.Windows.Forms.Label labelImageFolder;
         private System.Windows.Forms.TextBox txtFacePath;
         private FontAwesome.Sharp.IconButton btnBrowseFacePath;
         private System.Windows.Forms.Label label7;

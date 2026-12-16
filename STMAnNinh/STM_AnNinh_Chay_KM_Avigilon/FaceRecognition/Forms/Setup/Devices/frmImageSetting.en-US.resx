@@ -878,4 +878,13 @@
   <data name="lblSmokeMinConfidence.Text" xml:space="preserve">
     <value>Minimum smoke confidence (0: no filter)</value>
   </data>
+  <data name="tabStorage.Text" xml:space="preserve">
+    <value>Storage</value>
+  </data>
+  <data name="lblStorageFolder.Text" xml:space="preserve">
+    <value>Save to</value>
+  </data>
+  <data name="lblStorageFolderHint.Text" xml:space="preserve">
+    <value>Images and alert videos of this camera are saved to the selected folder. Add folders in Options, Storage tab.</value>
+  </data>
 </root>

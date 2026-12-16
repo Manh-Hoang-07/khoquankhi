@@ -895,7 +895,7 @@ namespace STM_AnNinh.Cameras
                             if (isCoChupAnhKM || isCoChupAnhDD || isCoChupAnhKC || isCoChupAnhBS || isCoChupAnhVungCam || isCoChupAnhDanhNhau || isCoChupAnhNga || isCoChupAnhRoiDi || isCoChupAnhVK)
                             {
                                 // create image folder
-                                string imageFolder = ImageService.CreateImageFolder("Cam" + currentCamera.ID);
+                                string imageFolder = ImageService.CreateImageFolder("Cam" + currentCamera.ID, hieuUngAIs.storageFolder);
                                 string anhGoc = imageFolder + "\\" + ngayGio.ToString("HHmmss_fff") + "_Cam" + currentCamera.ID.ToString() + "_View100ID_" + currentCamera.Chanel.ToString() + "_" + hieuUngAIs.maSoDiemGS.ToString() + "_" + hieuUngAIs.maSoHuongGS.ToString() + "BBAI.jpg";
                                 if (System.Windows.Forms.Application.ProductName.ToUpper().Contains("KM"))
                                 {

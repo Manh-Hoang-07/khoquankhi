@@ -66,11 +66,11 @@ namespace STM_AnNinh.Core.Imaging
         #endregion
 
         #region tạo thư mục lưu trữ ảnh theo các làn
-        public static string CreateImageFolder(string tenCam)
+        public static string CreateImageFolder(string tenCam, string storageFolder)
         {
             try
             {
-                string imageFolder_save = Configuration.imageFolder;
+                string imageFolder_save = STM_AnNinh.Core.Storage.StorageFolders.Resolve(storageFolder);
 
                 // thư mục gốc chưa có thì tự tạo (CreateDirectory tạo cả các cấp cha); nếu không, hàm trả "" và
                 // tên file ảnh bị ghép thành "\xxx.jpg" tức là ghi thẳng vào gốc ổ đĩa -> UnauthorizedAccessException

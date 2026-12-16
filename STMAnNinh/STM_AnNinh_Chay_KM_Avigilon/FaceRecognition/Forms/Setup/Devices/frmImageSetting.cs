@@ -60,6 +60,34 @@ namespace STM_AnNinh.Forms.Setup.Devices
             cbxFontColor.Items.AddRange(colorNames);
         }
         DiemGS diemGS_current = new DiemGS();
+
+        // giá trị lưu ứng với từng dòng của cboStorageFolder; "" là theo thư mục mặc định
+        readonly List<string> storageChoices = new List<string>();
+
+        void LoadStorageFolderChoices(string selected)
+        {
+            bool en = StaticPool.language == "en-US";
+            var folders = STM_AnNinh.Core.Storage.StorageFolders.All();
+            storageChoices.Clear();
+            cboStorageFolder.Items.Clear();
+
+            storageChoices.Add("");
+            cboStorageFolder.Items.Add((en ? "Default" : "Mặc định") + " (" + STM_AnNinh.Core.Storage.StorageFolders.Normalize(folders[0]) + ")");
+            int index = selected == "" ? 0 : -1;
+            foreach (string folder in folders)
+            {
+                if (index < 0 && STM_AnNinh.Core.Storage.StorageFolders.Same(folder, selected)) index = storageChoices.Count;
+                storageChoices.Add(folder);
+                cboStorageFolder.Items.Add(STM_AnNinh.Core.Storage.StorageFolders.Normalize(folder));
+            }
+            if (index < 0)
+            {
+                index = storageChoices.Count;
+                storageChoices.Add(selected);
+                cboStorageFolder.Items.Add(selected + (en ? " (not in the list, saving to default)" : " (không có trong danh sách, đang lưu vào mặc định)"));
+            }
+            cboStorageFolder.SelectedIndex = index;
+        }
         HieuUngAI hieuUngAI_current = new HieuUngAI();
         /// <summary>Hiện tab "Ghi video" khi camera có ít nhất một chức năng cảnh báo AI được bật, ẩn khi không.</summary>
         void CapNhatTabGhiVideo()
@@ -203,6 +231,8 @@ namespace STM_AnNinh.Forms.Setup.Devices
                     btnConfigMotion.Enabled = true;
                     StaticPool.SetValue(numMotionAlarmLevel, currentCamera.MotionAlarmLevel);
                     StaticPool.SetValue(numMotionDetectionInterval, currentCamera.MotionDetectionInterval);
+
+                    LoadStorageFolderChoices(STM_AnNinh.Core.Storage.StorageFolders.SelectedBy(currentCamera.GPS));
 
                     if (currentCamera.GPS != "")
                     {                        
@@ -502,6 +532,8 @@ namespace STM_AnNinh.Forms.Setup.Devices
                     }
                     hieuUngAI.linkGhiHinh = txtLinkGhiHinh.Text;
                     hieuUngAI.recordSeconds = (int)numRecordSeconds.Value;
+                    if (cboStorageFolder.SelectedIndex >= 0)
+                        hieuUngAI.storageFolder = storageChoices[cboStorageFolder.SelectedIndex];
 
                     hieuUngAI.isChayAiKM2 = chkChayAi2.Checked;
 

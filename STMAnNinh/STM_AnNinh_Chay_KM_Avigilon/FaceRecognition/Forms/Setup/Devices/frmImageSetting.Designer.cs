@@ -311,6 +311,10 @@
             this.groupBox6 = new System.Windows.Forms.Panel();
             this.hdr_groupBox6 = new System.Windows.Forms.Label();
             this.line_groupBox6 = new System.Windows.Forms.Panel();
+            this.tabStorage = new System.Windows.Forms.TabPage();
+            this.lblStorageFolder = new System.Windows.Forms.Label();
+            this.cboStorageFolder = new System.Windows.Forms.ComboBox();
+            this.lblStorageFolderHint = new System.Windows.Forms.Label();
             this.tabPage3 = new System.Windows.Forms.TabPage();
             this.groupBox9 = new System.Windows.Forms.Panel();
             this.hdr_groupBox9 = new System.Windows.Forms.Label();
@@ -1140,6 +1144,7 @@
             resources.ApplyResources(this.tabControl1, "tabControl1");
             this.tabControl1.Controls.Add(this.tabPage1);
             this.tabControl1.Controls.Add(this.tabPage2);
+            this.tabControl1.Controls.Add(this.tabStorage);
             this.tabControl1.Controls.Add(this.tabPage3);
             this.tabControl1.Name = "tabControl1";
             this.tabControl1.SelectedIndex = 0;
@@ -1554,6 +1559,37 @@
             this.groupBox6.Controls.Add(this.hdr_groupBox6);
             this.groupBox6.Controls.Add(this.line_groupBox6);
             this.groupBox6.TabStop = false;
+            // 
+            // tabPage3
+            // 
+            resources.ApplyResources(this.tabStorage, "tabStorage");
+            this.tabStorage.BackColor = System.Drawing.Color.White;
+            this.tabStorage.Controls.Add(this.lblStorageFolder);
+            this.tabStorage.Controls.Add(this.cboStorageFolder);
+            this.tabStorage.Controls.Add(this.lblStorageFolderHint);
+            this.tabStorage.Name = "tabStorage";
+            // 
+            // lblStorageFolder
+            // 
+            resources.ApplyResources(this.lblStorageFolder, "lblStorageFolder");
+            this.lblStorageFolder.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblStorageFolder.Name = "lblStorageFolder";
+            // 
+            // cboStorageFolder
+            // 
+            resources.ApplyResources(this.cboStorageFolder, "cboStorageFolder");
+            this.cboStorageFolder.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cboStorageFolder.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.cboStorageFolder.FormattingEnabled = true;
+            this.cboStorageFolder.Name = "cboStorageFolder";
+            this.cboStorageFolder.SelectedIndexChanged += new System.EventHandler(this.chkFlipX_CheckedChanged);
+            // 
+            // lblStorageFolderHint
+            // 
+            resources.ApplyResources(this.lblStorageFolderHint, "lblStorageFolderHint");
+            this.lblStorageFolderHint.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblStorageFolderHint.ForeColor = System.Drawing.Color.DimGray;
+            this.lblStorageFolderHint.Name = "lblStorageFolderHint";
             // 
             // tabPage3
             // 
@@ -3365,6 +3401,10 @@
         private System.Windows.Forms.TabControl tabControl1;
         private System.Windows.Forms.TabPage tabPage1;
         private System.Windows.Forms.TabPage tabPage2;
+        private System.Windows.Forms.TabPage tabStorage;
+        private System.Windows.Forms.Label lblStorageFolder;
+        private System.Windows.Forms.ComboBox cboStorageFolder;
+        private System.Windows.Forms.Label lblStorageFolderHint;
         private System.Windows.Forms.TabPage tabPage3;
         private System.Windows.Forms.Panel groupBox2;
         private System.Windows.Forms.Label label27;

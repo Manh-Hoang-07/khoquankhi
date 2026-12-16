@@ -7163,4 +7163,40 @@
   <data name="&gt;&gt;lblSmokeMinConfidenceValue.ZOrder" xml:space="preserve">
     <value>15</value>
   </data>
+  <data name="tabStorage.Location" type="System.Drawing.Point, System.Drawing">
+    <value>4, 25</value>
+  </data>
+  <data name="tabStorage.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>3, 3, 3, 3</value>
+  </data>
+  <data name="tabStorage.Size" type="System.Drawing.Size, System.Drawing">
+    <value>687, 585</value>
+  </data>
+  <data name="tabStorage.Text" xml:space="preserve">
+    <value>Lưu trữ</value>
+  </data>
+  <data name="lblStorageFolder.Location" type="System.Drawing.Point, System.Drawing">
+    <value>20, 30</value>
+  </data>
+  <data name="lblStorageFolder.Size" type="System.Drawing.Size, System.Drawing">
+    <value>120, 22</value>
+  </data>
+  <data name="lblStorageFolder.Text" xml:space="preserve">
+    <value>Thư mục lưu</value>
+  </data>
+  <data name="cboStorageFolder.Location" type="System.Drawing.Point, System.Drawing">
+    <value>145, 27</value>
+  </data>
+  <data name="cboStorageFolder.Size" type="System.Drawing.Size, System.Drawing">
+    <value>420, 25</value>
+  </data>
+  <data name="lblStorageFolderHint.Location" type="System.Drawing.Point, System.Drawing">
+    <value>142, 62</value>
+  </data>
+  <data name="lblStorageFolderHint.Size" type="System.Drawing.Size, System.Drawing">
+    <value>500, 60</value>
+  </data>
+  <data name="lblStorageFolderHint.Text" xml:space="preserve">
+    <value>Ảnh và video cảnh báo của camera này sẽ lưu vào thư mục đã chọn. Thêm thư mục ở Tùy chọn, tab Lưu trữ.</value>
+  </data>
 </root>

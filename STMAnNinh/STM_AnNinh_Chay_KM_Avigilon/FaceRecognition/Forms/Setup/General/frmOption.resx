@@ -2230,7 +2230,7 @@
     <value>NoControl</value>
   </data>
   <data name="radKhongXoa.Location" type="System.Drawing.Point, System.Drawing">
-    <value>17, 62</value>
+    <value>17, 34</value>
   </data>
   <data name="radKhongXoa.Size" type="System.Drawing.Size, System.Drawing">
     <value>88, 21</value>
@@ -2266,7 +2266,7 @@
     <value>NoControl</value>
   </data>
   <data name="radXoaTran.Location" type="System.Drawing.Point, System.Drawing">
-    <value>17, 118</value>
+    <value>17, 90</value>
   </data>
   <data name="radXoaTran.Size" type="System.Drawing.Size, System.Drawing">
     <value>237, 21</value>
@@ -2299,7 +2299,7 @@
     <value>NoControl</value>
   </data>
   <data name="label10.Location" type="System.Drawing.Point, System.Drawing">
-    <value>336, 120</value>
+    <value>396, 92</value>
   </data>
   <data name="label10.Size" type="System.Drawing.Size, System.Drawing">
     <value>24, 17</value>
@@ -2335,7 +2335,7 @@
     <value>NoControl</value>
   </data>
   <data name="radXoaTheoNgay.Location" type="System.Drawing.Point, System.Drawing">
-    <value>17, 90</value>
+    <value>17, 62</value>
   </data>
   <data name="radXoaTheoNgay.Size" type="System.Drawing.Size, System.Drawing">
     <value>133, 21</value>
@@ -2362,7 +2362,7 @@
     <value>Segoe UI, 9.75pt</value>
   </data>
   <data name="numDungLuongXoaTran.Location" type="System.Drawing.Point, System.Drawing">
-    <value>240, 118</value>
+    <value>300, 90</value>
   </data>
   <data name="numDungLuongXoaTran.Size" type="System.Drawing.Size, System.Drawing">
     <value>90, 23</value>
@@ -2386,7 +2386,7 @@
     <value>Segoe UI, 9.75pt</value>
   </data>
   <data name="numSoNgayXoaDuLieuTuDong.Location" type="System.Drawing.Point, System.Drawing">
-    <value>240, 90</value>
+    <value>300, 62</value>
   </data>
   <data name="numSoNgayXoaDuLieuTuDong.Size" type="System.Drawing.Size, System.Drawing">
     <value>90, 23</value>
@@ -2416,7 +2416,7 @@
     <value>NoControl</value>
   </data>
   <data name="label11.Location" type="System.Drawing.Point, System.Drawing">
-    <value>336, 92</value>
+    <value>396, 64</value>
   </data>
   <data name="label11.Size" type="System.Drawing.Size, System.Drawing">
     <value>39, 17</value>
@@ -2443,10 +2443,10 @@
     <value>Segoe UI, 9.75pt, style=Bold</value>
   </data>
   <data name="groupBox6.Location" type="System.Drawing.Point, System.Drawing">
-    <value>14, 12</value>
+    <value>14, 302</value>
   </data>
   <data name="groupBox6.Size" type="System.Drawing.Size, System.Drawing">
-    <value>420, 152</value>
+    <value>961, 132</value>
   </data>
   <data name="groupBox6.TabIndex" type="System.Int32, mscorlib">
     <value>90</value>
@@ -9054,7 +9054,7 @@
     <value>408, 1</value>
   </data>
   <data name="line_groupBox6.Size" type="System.Drawing.Size, System.Drawing">
-    <value>408, 1</value>
+    <value>949, 1</value>
   </data>
   <data name="grpNotify.Location" type="System.Drawing.Point, System.Drawing">
     <value>460, 12</value>
@@ -9241,5 +9241,104 @@
   </data>
   <data name="tabStorage.Text" xml:space="preserve">
     <value>Lưu trữ</value>
+  </data>
+  <data name="grpStorageFolders.Location" type="System.Drawing.Point, System.Drawing">
+    <value>14, 12</value>
+  </data>
+  <data name="grpStorageFolders.Size" type="System.Drawing.Size, System.Drawing">
+    <value>961, 280</value>
+  </data>
+  <data name="hdr_grpStorageFolders.Location" type="System.Drawing.Point, System.Drawing">
+    <value>3, 0</value>
+  </data>
+  <data name="hdr_grpStorageFolders.Text" xml:space="preserve">
+    <value>Thư mục lưu ảnh, video</value>
+  </data>
+  <data name="line_grpStorageFolders.Location" type="System.Drawing.Point, System.Drawing">
+    <value>6, 17</value>
+  </data>
+  <data name="line_grpStorageFolders.Size" type="System.Drawing.Size, System.Drawing">
+    <value>949, 1</value>
+  </data>
+  <data name="lvStorageFolders.Location" type="System.Drawing.Point, System.Drawing">
+    <value>17, 32</value>
+  </data>
+  <data name="lvStorageFolders.Size" type="System.Drawing.Size, System.Drawing">
+    <value>927, 160</value>
+  </data>
+  <data name="colStorageFolder.Text" xml:space="preserve">
+    <value>Thư mục</value>
+  </data>
+  <data name="colStorageFolder.Width" type="System.Int32, mscorlib">
+    <value>470</value>
+  </data>
+  <data name="colStorageFree.Text" xml:space="preserve">
+    <value>Còn trống</value>
+  </data>
+  <data name="colStorageFree.Width" type="System.Int32, mscorlib">
+    <value>170</value>
+  </data>
+  <data name="colStorageCameras.Text" xml:space="preserve">
+    <value>Số camera</value>
+  </data>
+  <data name="colStorageCameras.Width" type="System.Int32, mscorlib">
+    <value>130</value>
+  </data>
+  <data name="colStorageDefault.Text" xml:space="preserve">
+    <value>Mặc định</value>
+  </data>
+  <data name="colStorageDefault.Width" type="System.Int32, mscorlib">
+    <value>130</value>
+  </data>
+  <data name="lblStorageDrive.Location" type="System.Drawing.Point, System.Drawing">
+    <value>14, 209</value>
+  </data>
+  <data name="lblStorageDrive.Size" type="System.Drawing.Size, System.Drawing">
+    <value>92, 20</value>
+  </data>
+  <data name="lblStorageDrive.Text" xml:space="preserve">
+    <value>Thêm ổ đĩa</value>
+  </data>
+  <data name="cboStorageDrive.Location" type="System.Drawing.Point, System.Drawing">
+    <value>110, 205</value>
+  </data>
+  <data name="cboStorageDrive.Size" type="System.Drawing.Size, System.Drawing">
+    <value>260, 25</value>
+  </data>
+  <data name="btnAddStorageFolder.Location" type="System.Drawing.Point, System.Drawing">
+    <value>380, 203</value>
+  </data>
+  <data name="btnAddStorageFolder.Size" type="System.Drawing.Size, System.Drawing">
+    <value>90, 30</value>
+  </data>
+  <data name="btnAddStorageFolder.Text" xml:space="preserve">
+    <value>Thêm</value>
+  </data>
+  <data name="btnRemoveStorageFolder.Location" type="System.Drawing.Point, System.Drawing">
+    <value>656, 203</value>
+  </data>
+  <data name="btnRemoveStorageFolder.Size" type="System.Drawing.Size, System.Drawing">
+    <value>90, 30</value>
+  </data>
+  <data name="btnRemoveStorageFolder.Text" xml:space="preserve">
+    <value>Xóa</value>
+  </data>
+  <data name="btnSetDefaultStorage.Location" type="System.Drawing.Point, System.Drawing">
+    <value>754, 203</value>
+  </data>
+  <data name="btnSetDefaultStorage.Size" type="System.Drawing.Size, System.Drawing">
+    <value>190, 30</value>
+  </data>
+  <data name="btnSetDefaultStorage.Text" xml:space="preserve">
+    <value>Đặt làm mặc định</value>
+  </data>
+  <data name="lblStorageHint.Location" type="System.Drawing.Point, System.Drawing">
+    <value>14, 242</value>
+  </data>
+  <data name="lblStorageHint.Size" type="System.Drawing.Size, System.Drawing">
+    <value>930, 34</value>
+  </data>
+  <data name="lblStorageHint.Text" xml:space="preserve">
+    <value>Chọn thư mục lưu cho từng camera trong Thiết lập camera, tab Lưu trữ. Thay đổi ở đây có hiệu lực sau khi bấm Lưu.</value>
   </data>
 </root>

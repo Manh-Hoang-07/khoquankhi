@@ -38,6 +38,98 @@ using STM_AnNinh.Models.Settings;
 
 namespace STM_AnNinh.Core.Storage
 {
+    /// <summary>
+    /// Các thư mục lưu ảnh của máy xử lý này: thư mục mặc định (appsettings.json) và các thư mục thêm ở Tùy chọn → Lưu trữ
+    /// (tbl_machine_settings, khóa storageFolders). Camera chọn một trong số đó, khóa storageFolder trong cấu hình camera.
+    /// </summary>
+    public static class StorageFolders
+    {
+        public const string FolderName = "DuLieuAnh";
+        const char Separator = '|';
+
+        public static string Normalize(string folder)
+        {
+            string full = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, folder ?? ""));
+            return full.Length > 3 ? full.TrimEnd('\\', '/') : full;
+        }
+
+        public static bool Same(string a, string b)
+        {
+            return string.Equals(Normalize(a), Normalize(b), StringComparison.OrdinalIgnoreCase);
+        }
+
+        public static List<string> Parse(string value)
+        {
+            return (value ?? "").Split(new[] { Separator }, StringSplitOptions.RemoveEmptyEntries)
+                .Select(p => p.Trim()).Where(p => p != "").ToList();
+        }
+
+        public static string Join(IEnumerable<string> folders)
+        {
+            return string.Join(Separator.ToString(), folders);
+        }
+
+        /// <summary>Thư mục mặc định đứng đầu, sau đó là các thư mục thêm; không trùng.</summary>
+        public static List<string> All()
+        {
+            var all = new List<string> { Configuration.imageFolder };
+            foreach (string folder in Parse(AppState.configs.storageFolders))
+                if (!all.Any(f => Same(f, folder)))
+                    all.Add(folder);
+            return all;
+        }
+
+        /// <summary>Thư mục camera đã chọn; rỗng là theo mặc định. cameraSettings là JSON cấu hình camera (Camera.GPS).</summary>
+        public static string SelectedBy(string cameraSettings)
+        {
+            if (string.IsNullOrWhiteSpace(cameraSettings)) return "";
+            try
+            {
+                var token = Newtonsoft.Json.Linq.JObject.Parse(cameraSettings)["storageFolder"];
+                return token == null ? "" : ((string)token ?? "");
+            }
+            catch (JsonException)
+            {
+                return "";
+            }
+        }
+
+        static readonly Dictionary<string, DateTime> lastWarning = new Dictionary<string, DateTime>(StringComparer.OrdinalIgnoreCase);
+
+        /// <summary>Thư mục gốc để lưu ảnh lúc này. Thư mục đã chọn không còn trong danh sách hoặc ổ đang mất thì trả về mặc định.</summary>
+        public static string Resolve(string selected)
+        {
+            if (string.IsNullOrWhiteSpace(selected)) return Configuration.imageFolder;
+            try
+            {
+                string folder = All().FirstOrDefault(f => Same(f, selected));
+                if (folder != null)
+                {
+                    Directory.CreateDirectory(folder);
+                    return folder;
+                }
+                Warn(selected, "Thư mục lưu của camera không còn trong danh sách, đang lưu vào thư mục mặc định", null);
+            }
+            catch (Exception ex)
+            {
+                Warn(selected, "Không dùng được thư mục lưu của camera, đang lưu tạm vào thư mục mặc định", ex);
+            }
+            return Configuration.imageFolder;
+        }
+
+        // gọi ở mỗi lần chụp nên chỉ ghi log 10 phút một lần cho mỗi thư mục
+        static void Warn(string folder, string message, Exception ex)
+        {
+            lock (lastWarning)
+            {
+                DateTime last;
+                if (lastWarning.TryGetValue(folder, out last) && DateTime.UtcNow - last < TimeSpan.FromMinutes(10)) return;
+                lastWarning[folder] = DateTime.UtcNow;
+            }
+            AppLog.Add(LogType.Warning, LogModule.Storage, message, ex, new { folder });
+        }
+    }
+
     public static class DiskCleanup
     {
         /// <summary>Gốc ổ đĩa chứa thư mục (vd D:\). Đường dẫn tương đối tính từ thư mục phần mềm.</summary>

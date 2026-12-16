@@ -2774,4 +2774,34 @@
   <data name="tabStorage.Text" xml:space="preserve">
     <value>Storage</value>
   </data>
+  <data name="hdr_grpStorageFolders.Text" xml:space="preserve">
+    <value>Image and video folders</value>
+  </data>
+  <data name="colStorageFolder.Text" xml:space="preserve">
+    <value>Folder</value>
+  </data>
+  <data name="colStorageFree.Text" xml:space="preserve">
+    <value>Free space</value>
+  </data>
+  <data name="colStorageCameras.Text" xml:space="preserve">
+    <value>Cameras</value>
+  </data>
+  <data name="colStorageDefault.Text" xml:space="preserve">
+    <value>Default</value>
+  </data>
+  <data name="lblStorageDrive.Text" xml:space="preserve">
+    <value>Add drive</value>
+  </data>
+  <data name="btnAddStorageFolder.Text" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="btnRemoveStorageFolder.Text" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="btnSetDefaultStorage.Text" xml:space="preserve">
+    <value>Set as default</value>
+  </data>
+  <data name="lblStorageHint.Text" xml:space="preserve">
+    <value>Pick the folder of each camera in Camera setup, Storage tab. Changes here take effect after you click Save.</value>
+  </data>
 </root>
