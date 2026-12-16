@@ -38,6 +38,7 @@ using STM_KhaiThac_AnNinh.Models.Settings;
 using STM_KhaiThac_AnNinh.Core.Logging;
 using STM_KhaiThac_AnNinh.Core.Services;
 using STM_KhaiThac_AnNinh.Core.Imaging;
+using STM_KhaiThac_AnNinh.Core.Security;
 
 namespace STM_KhaiThac_AnNinh.Forms.Analysis
 {
@@ -235,8 +236,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
 
         private void map_OnMarkerDoubleClick(GMapMarker item, MouseEventArgs e)
         {
+            if (!PermissionGuard.Demand(PermissionGuard.VideoView)) return;
             try
-            {              
+            {
                 int indexID = item.ToolTipText.IndexOf("ID:");
                 string idcamstring = item.ToolTipText.Substring(indexID + 4);
 
@@ -299,6 +301,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
         {
             if (map.SelectedArea.WidthLng > 0 && map.SelectedArea.HeightLat > 0)
             {
+                if (!PermissionGuard.Demand(PermissionGuard.VideoView)) return;
                 List<ObjectCamera> listObjectCameras = new List<ObjectCamera>();
 
                 foreach (GMapMarker item in markers.Markers)

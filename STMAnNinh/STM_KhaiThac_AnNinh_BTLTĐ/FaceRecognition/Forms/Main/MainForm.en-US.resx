@@ -187,6 +187,9 @@
   <data name="icbBCCapNhat.Text" xml:space="preserve">
     <value>    Realtime</value>
   </data>
+  <data name="icbBCBanDoSo.Text" xml:space="preserve">
+    <value>    Digital map</value>
+  </data>
   <data name="icbBaoCao.Text" xml:space="preserve">
     <value>   REPORTS</value>
   </data>

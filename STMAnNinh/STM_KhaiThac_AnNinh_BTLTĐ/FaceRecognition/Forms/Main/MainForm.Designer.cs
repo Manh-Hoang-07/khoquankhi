@@ -50,6 +50,7 @@
             this.icbKMDoiChieu = new FontAwesome.Sharp.IconButton();
             this.icbKMSuKien = new FontAwesome.Sharp.IconButton();
             this.icbBCCapNhat = new FontAwesome.Sharp.IconButton();
+            this.icbBCBanDoSo = new FontAwesome.Sharp.IconButton();
             this.icbNon = new FontAwesome.Sharp.IconButton();
             this.icbBaoCao = new FontAwesome.Sharp.IconButton();
             this.panelSubMenuDuLieu = new System.Windows.Forms.Panel();
@@ -222,6 +223,7 @@
             this.panelSubMenuBaoCao.Controls.Add(this.icbKMAnh);
             this.panelSubMenuBaoCao.Controls.Add(this.icbKMDoiChieu);
             this.panelSubMenuBaoCao.Controls.Add(this.icbKMSuKien);
+            this.panelSubMenuBaoCao.Controls.Add(this.icbBCBanDoSo);
             this.panelSubMenuBaoCao.Controls.Add(this.icbBCCapNhat);
             this.panelSubMenuBaoCao.Name = "panelSubMenuBaoCao";
             // 
@@ -355,7 +357,22 @@
             this.icbBCCapNhat.Tag = "Realtime";
             this.icbBCCapNhat.UseVisualStyleBackColor = false;
             this.icbBCCapNhat.Click += new System.EventHandler(this.icbBCCapNhat_Click);
-            // 
+            //
+            // icbBCBanDoSo
+            //
+            this.icbBCBanDoSo.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
+            resources.ApplyResources(this.icbBCBanDoSo, "icbBCBanDoSo");
+            this.icbBCBanDoSo.FlatAppearance.BorderSize = 0;
+            this.icbBCBanDoSo.ForeColor = System.Drawing.Color.White;
+            this.icbBCBanDoSo.IconChar = FontAwesome.Sharp.IconChar.MapLocationDot;
+            this.icbBCBanDoSo.IconColor = System.Drawing.Color.White;
+            this.icbBCBanDoSo.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            this.icbBCBanDoSo.IconSize = 20;
+            this.icbBCBanDoSo.Name = "icbBCBanDoSo";
+            this.icbBCBanDoSo.Tag = "Digital map";
+            this.icbBCBanDoSo.UseVisualStyleBackColor = false;
+            this.icbBCBanDoSo.Click += new System.EventHandler(this.icbBCBanDoSo_Click);
+            //
             // icbNon
             // 
             this.icbNon.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(79)))), ((int)(((byte)(159)))));
@@ -943,6 +960,7 @@
         private System.Windows.Forms.Label label1;
         private FontAwesome.Sharp.IconButton icbBCLog;
         private FontAwesome.Sharp.IconButton icbBCCapNhat;
+        private FontAwesome.Sharp.IconButton icbBCBanDoSo;
         private System.Windows.Forms.PictureBox pictureBox1;
     }
 }

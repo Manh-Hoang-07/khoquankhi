@@ -381,11 +381,13 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                 bool sc = user.Has(PermissionGuard.SystemConnection);
                 bool sd = user.Has(PermissionGuard.SystemDataManage);
                 bool al = user.Has(PermissionGuard.AlertView);   // nhận cảnh báo trực tiếp
+                bool map = user.Has(PermissionGuard.DigitalMapView);
                 bool km = StaticPool.isCoKhuonMat, bs = StaticPool.isCoBienSo, an = StaticPool.isCoAnNinh;
 
                 // Bao cao (nhóm Báo cáo hiện khi có ít nhất 1 quyền xem báo cáo hoặc nhận cảnh báo)
-                ShowIf(icbBaoCao, ev || th || ma || al);
+                ShowIf(icbBaoCao, ev || th || ma || al || map);
                 ShowIf(icbBCCapNhat, al);            // Báo cáo cập nhật = màn cảnh báo trực tiếp
+                ShowIf(icbBCBanDoSo, map);
                 ShowIf(icbKMSuKien, ev && km);
                 ShowIf(icbBSSuKien, ev && bs);
                 ShowIf(icbANSuKien, ev && an);
@@ -419,7 +421,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                 icbHome_Click(this.icbTrangChu, null);
 
                 // vai trò chỉ nhận cảnh báo: mở thẳng màn cảnh báo trực tiếp
-                if (al && !(ev || th || ma || lg || emp || um || so || sc || sd))
+                if (al && !(ev || th || ma || map || lg || emp || um || so || sc || sd))
                     icbBCCapNhat_Click(icbBCCapNhat, EventArgs.Empty);
 
             }
@@ -428,6 +430,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                 // Bao cao
                 icbBaoCao.Enabled = false;
                 icbBCCapNhat.Enabled = false;
+                icbBCBanDoSo.Enabled = false;
                 icbKMSuKien.Enabled = false;
                 icbKMDoiChieu.Enabled = false;
                 icbKMAnh.Enabled = false;
@@ -1538,6 +1541,34 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
             if (!exist)
             {
                 frmBCCapNhat f = new frmBCCapNhat();
+                f.TopLevel = false;
+                f.FormBorderStyle = FormBorderStyle.None;
+                f.Dock = DockStyle.Fill;
+                panelBaoCao.Controls.Add(f);
+                f.Show();
+            }
+        }
+
+        private void icbBCBanDoSo_Click(object sender, EventArgs e)
+        {
+            if (!PermissionGuard.Demand(PermissionGuard.DigitalMapView)) return;
+            ActivateSubMenuButton(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);
+            AppState.configs.isDangChayBaoCaoBieuDo = false;
+
+            bool exist = false;
+            foreach (Form frm in panelBaoCao.Controls)
+            {
+                if (frm is frmBanDoSo)
+                {
+                    frm.Show();
+                    exist = true;
+                }
+                else frm.Hide();
+            }
+            if (!exist)
+            {
+                frmBanDoSo f = new frmBanDoSo();
+                f.isFullScreen = false; // nhúng trong màn chính, không phóng toàn màn hình
                 f.TopLevel = false;
                 f.FormBorderStyle = FormBorderStyle.None;
                 f.Dock = DockStyle.Fill;
