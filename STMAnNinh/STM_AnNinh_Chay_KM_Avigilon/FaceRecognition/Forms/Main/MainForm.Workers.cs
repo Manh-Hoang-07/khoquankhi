@@ -369,16 +369,12 @@ namespace STM_AnNinh.Forms.Main
                     {
                         DateTime deleteTo = DateTime.Now.AddDays(-AppState.configs.soNgayTuDongXoaDuLieu);
 
-                        for (int i = 0; i < 5; i++)
+                        // quét mọi thư mục ngày đã quá hạn, kể cả các ngày bị lỡ khi máy tắt lâu
+                        foreach (string imageFolder in DiskCleanup.FindExpiredDayFolders(imageFolderOriginal, deleteTo))
                         {
-                            DateTime datetimeDel = deleteTo.AddDays(-i);
-                            string imageFolder = imageFolderOriginal + @"\" + datetimeDel.ToString("yyyy") + "_Thang_" + datetimeDel.ToString("MM") + @"\" + datetimeDel.ToString("dd_MM_yyyy");
-                            if (System.IO.Directory.Exists(imageFolder))
-                            {
-                                AppState.recycleController.AddFolder(imageFolder);
-                                AppLog.Add(LogType.Info, LogModule.UI, "Xoa du lieu tu dong theo thoi gian", data: new { imageFolder = imageFolder });
-                                ActivityLog.Record("data", "data.auto_delete", "Xóa dữ liệu tự động theo thời gian: " + imageFolder, target: imageFolder, detail: new { mode = "by_days", days = AppState.configs.soNgayTuDongXoaDuLieu });
-                            }
+                            AppState.recycleController.AddFolder(imageFolder);
+                            AppLog.Add(LogType.Info, LogModule.UI, "Xoa du lieu tu dong theo thoi gian", data: new { imageFolder = imageFolder });
+                            ActivityLog.Record("data", "data.auto_delete", "Xóa dữ liệu tự động theo thời gian: " + imageFolder, target: imageFolder, detail: new { mode = "by_days", days = AppState.configs.soNgayTuDongXoaDuLieu });
                         }
                     }
                     //xoa tran du lieu theo dung luong
@@ -386,7 +382,7 @@ namespace STM_AnNinh.Forms.Main
                     {
                         try
                         {
-                            string tenOCung = imageFolderOriginal.Substring(0, 1).ToUpper();
+                            string tenOCung = DiskCleanup.DriveRootOf(imageFolderOriginal);
 
                             double freespace = 0;
                             if (DiskCleanup.CheckDungLuongFreeOCung(tenOCung, ref freespace))

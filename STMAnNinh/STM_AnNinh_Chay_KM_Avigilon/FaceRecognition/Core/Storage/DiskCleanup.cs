@@ -40,6 +40,38 @@ namespace STM_AnNinh.Core.Storage
 {
     public static class DiskCleanup
     {
+        /// <summary>Gốc ổ đĩa chứa thư mục (vd D:\). Đường dẫn tương đối tính từ thư mục phần mềm.</summary>
+        public static string DriveRootOf(string folder)
+        {
+            return Path.GetPathRoot(Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, folder ?? "")));
+        }
+
+        /// <summary>Các thư mục ngày (yyyy_Thang_MM\dd_MM_yyyy) trong root có ngày &lt;= deleteTo. Thư mục tên khác dạng không bao giờ được trả về.</summary>
+        public static List<string> FindExpiredDayFolders(string root, DateTime deleteTo)
+        {
+            var expired = new List<string>();
+            if (string.IsNullOrEmpty(root) || !Directory.Exists(root)) return expired;
+
+            foreach (string month in Directory.GetDirectories(root))
+            {
+                if (!Regex.IsMatch(Path.GetFileName(month), @"^\d{4}_Thang_\d{1,2}$")) continue;
+                string[] days = Directory.GetDirectories(month);
+                foreach (string day in days)
+                {
+                    DateTime date;
+                    if (DateTime.TryParseExact(Path.GetFileName(day), "dd_MM_yyyy", System.Globalization.CultureInfo.InvariantCulture,
+                            System.Globalization.DateTimeStyles.None, out date) && date <= deleteTo.Date)
+                        expired.Add(day);
+                }
+                // tháng cũ đã xóa hết ngày ở các lượt trước: bỏ luôn thư mục rỗng
+                if (days.Length == 0 && Directory.GetLastWriteTime(month) < deleteTo)
+                {
+                    try { Directory.Delete(month); } catch (IOException) { } catch (UnauthorizedAccessException) { }
+                }
+            }
+            return expired;
+        }
+
         public static bool CheckDungLuongFreeOCung(string tenOCung, ref double freespace)
         {
             try

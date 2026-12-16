@@ -487,7 +487,7 @@ namespace STM_AnNinh.Forms.Setup.General
             AppState.configs.dungLuongXoaTran = (int)numDungLuongXoaTran.Value;
             if (AppState.configs.dungLuongXoaTran > 100) //100gb
             {
-                string tenOCung = "D";
+                string tenOCung = DiskCleanup.DriveRootOf(Configuration.imageFolder);
                 double fullspace = 0;
                 if (DiskCleanup.CheckDungLuongFullOCung(tenOCung, ref fullspace))
                 {
