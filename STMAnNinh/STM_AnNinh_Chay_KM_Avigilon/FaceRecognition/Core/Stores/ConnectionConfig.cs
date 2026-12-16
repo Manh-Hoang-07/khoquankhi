@@ -15,7 +15,7 @@ namespace STM_AnNinh.Core.Stores
     /// Cấu hình kết nối CSDL và các thông số cục bộ của máy.
     /// Kết nối lưu ở %ProgramData%\STM\STM_AnNinh_KM\connection.json (cùng cấu trúc connections.json của app khai thác);
     /// thiết lập riêng của máy (máy xử lý, thư mục ảnh, nhận dạng, VLC...) ở mục "machine" của configFile\appsettings.json.
-    /// Mật khẩu mã hóa DPAPI theo máy (copy file sang máy khác không giải được). Đọc/ghi qua <see cref="ConnectionConfigStore"/>.
+    /// Mật khẩu mã hóa bằng key\master.key (chép file sang máy khác phải kèm master.key). Đọc/ghi qua <see cref="ConnectionConfigStore"/>.
     /// </summary>
     public class ConnectionConfig
     {
@@ -31,7 +31,7 @@ namespace STM_AnNinh.Core.Stores
         public string Database { get; set; } = "dbstmanninh";
         public string Username { get; set; } = "postgres";
 
-        /// <summary>Mật khẩu đã mã hóa ("dpapi:" + base64). Dùng <see cref="Password"/> để đọc/ghi bản rõ.</summary>
+        /// <summary>Mật khẩu đã mã hóa ("mk:v1:" + base64). Dùng <see cref="Password"/> để đọc/ghi bản rõ.</summary>
         [JsonProperty("password")]
         public string PasswordProtected { get; set; }
 
@@ -96,38 +96,22 @@ namespace STM_AnNinh.Core.Stores
             return (ConnectionConfig)MemberwiseClone();
         }
 
-        #region DPAPI
-        static readonly byte[] Entropy = Encoding.UTF8.GetBytes("STM_AnNinh_KM.ConnectionConfig.v1");
-        internal const string Prefix = "dpapi:";
-
+        #region mã hóa mật khẩu
         internal static string Protect(string plain)
         {
-            if (string.IsNullOrEmpty(plain)) return "";
-            byte[] data = ProtectedData.Protect(Encoding.UTF8.GetBytes(plain), Entropy, DataProtectionScope.LocalMachine);
-            return Prefix + Convert.ToBase64String(data);
+            return STM.Shared.Security.MasterKey.Protect(plain, ConnectionConfigStore.FilePath);
         }
 
         internal static string Unprotect(string stored)
         {
-            if (string.IsNullOrEmpty(stored)) return "";
-            if (!stored.StartsWith(Prefix, StringComparison.Ordinal)) return stored;   // sửa tay bằng bản rõ
-            try
-            {
-                byte[] data = ProtectedData.Unprotect(Convert.FromBase64String(stored.Substring(Prefix.Length)), Entropy, DataProtectionScope.LocalMachine);
-                return Encoding.UTF8.GetString(data);
-            }
-            catch (Exception ex)
-            {
-                AppLog.Add(LogType.Error, LogModule.Db, "Không giải mã được mật khẩu trong connection.json (file chép từ máy khác?)", ex);
-                return "";
-            }
+            return STM.Shared.Security.MasterKey.Unprotect(stored, ex => AppLog.Add(LogType.Error, LogModule.Db, "Không giải mã được mật khẩu trong connection.json", ex));
         }
         #endregion
     }
 
     /// <summary>
     /// Mục "video" của connection.json: CSDL ghi hình ViewPro/VMS (tra file video theo thời điểm sự kiện), tài khoản đăng nhập máy VMS
-    /// (lấy token phát video) và trình phát VLC. Mật khẩu có thể gõ dạng rõ vào file, lần đọc đầu sẽ mã hóa DPAPI rồi ghi lại.
+    /// (lấy token phát video) và trình phát VLC. Mật khẩu có thể gõ dạng rõ vào file, lần đọc đầu sẽ mã hóa rồi ghi lại.
     /// </summary>
     public class VideoPlaybackConfig
     {
@@ -183,7 +167,7 @@ namespace STM_AnNinh.Core.Stores
 
         static bool IsPlain(string stored)
         {
-            return !string.IsNullOrEmpty(stored) && !stored.StartsWith(ConnectionConfig.Prefix, StringComparison.Ordinal);
+            return STM.Shared.Security.MasterKey.IsPlain(stored);
         }
 
         /// <summary>Mã hóa các mật khẩu đang để dạng rõ.</summary>
@@ -348,7 +332,7 @@ namespace STM_AnNinh.Core.Stores
         static MqttEndpointConfig ReadMqtt(JObject o)
         {
             string password = Text(o, "password", "");
-            if (password.Length > 0 && !password.StartsWith(ConnectionConfig.Prefix, StringComparison.Ordinal))
+            if (STM.Shared.Security.MasterKey.IsPlain(password))
                 password = ConnectionConfig.Protect(password);   // gõ tay dạng rõ: lần ghi sau sẽ là bản mã hóa
             return new MqttEndpointConfig
             {
@@ -394,7 +378,7 @@ namespace STM_AnNinh.Core.Stores
             bool changed = false;
             Func<string, string> protect = v =>
             {
-                if (string.IsNullOrEmpty(v) || v.StartsWith(ConnectionConfig.Prefix, StringComparison.Ordinal)) return v;
+                if (!STM.Shared.Security.MasterKey.IsPlain(v)) return v;
                 changed = true;
                 return ConnectionConfig.Protect(v);
             };

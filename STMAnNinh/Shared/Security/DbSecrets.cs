@@ -16,14 +16,13 @@ namespace STM.Shared.Security
 
     /// <summary>
     /// Mã hóa / giải mã các giá trị mật trong CSDL (mật khẩu camera, SMTP, token Zalo, API key).
-    /// Key chung cả hệ thống, trên mỗi máy nằm ở mục "dataKey" của file kết nối (bọc DPAPI). tbl_encryption_info giữ
+    /// Key chung cả hệ thống, trên mỗi máy nằm ở mục "dataKey" của file kết nối (mã hóa bằng master.key). tbl_encryption_info giữ
     /// một giá trị kiểm tra: chỉ key giải được giá trị đó mới được dùng, nên máy nhập sai key không ghi được gì.
     /// </summary>
     public static class DbSecrets
     {
         public const string FileProperty = "dataKey";
         const string CheckPlain = "stm-key-check";
-        static readonly byte[] entropy = Encoding.UTF8.GetBytes("STM_AnNinh.DataKey.v1");
         static readonly object gate = new object();
         static byte[] verified;
 
@@ -45,13 +44,12 @@ namespace STM.Shared.Security
         }
 
         /// <summary>
-        /// Giải mã giá trị đọc từ CSDL. Giá trị không có tiền tố mã hóa là dữ liệu ghi từ trước khi có mã hóa, trả nguyên
-        /// (lần lưu sau sẽ được mã hóa). Ném <see cref="SecretKeyException"/> nếu giá trị đã mã hóa mà không giải được.
+        /// Giải mã giá trị đọc từ CSDL. Ném <see cref="SecretKeyException"/> nếu giá trị chưa được mã hóa hoặc không giải được.
         /// </summary>
         public static string Reveal(Db db, string stored)
         {
             if (string.IsNullOrEmpty(stored)) return "";
-            if (!IsProtected(stored)) return stored;
+            if (!IsProtected(stored)) throw new SecretKeyException("Giá trị trong CSDL chưa được mã hóa. Hãy nhập lại giá trị đó trên phần mềm.");
             string plain;
             if (!SecretCipher.TryDecrypt(RequireKey(db), stored, out plain))
                 throw new SecretKeyException("Giá trị trong CSDL không giải mã được (không phải dạng mã hóa hoặc đã bị sửa). Hãy nhập lại giá trị đó.");
@@ -171,11 +169,14 @@ namespace STM.Shared.Security
             {
                 string stored = ReadStoredKey(path);
                 if (string.IsNullOrEmpty(stored)) return null;
-                return ProtectedData.Unprotect(Convert.FromBase64String(stored), entropy, DataProtectionScope.LocalMachine);
+                Exception error = null;
+                string text = MasterKey.Unprotect(stored.StartsWith(MasterKey.Prefix, StringComparison.Ordinal) ? stored : "dpapi:", ex => error = ex);
+                if (error != null) throw error;
+                return Convert.FromBase64String(text);
             }
             catch (Exception ex)
             {
-                throw new SecretKeyException("Không đọc được key mã hóa trong " + path + " (file chép từ máy khác?). Hãy nhập lại key.", ex);
+                throw new SecretKeyException("Không đọc được key mã hóa trong " + path + " (sai master.key, hoặc key lưu theo cách cũ). Hãy nhập lại key.", ex);
             }
         }
 
@@ -184,7 +185,7 @@ namespace STM.Shared.Security
             string path = KeyFilePath();
             if (!File.Exists(path)) throw new SecretKeyException("Chưa có file cấu hình kết nối. Hãy lưu cấu hình kết nối CSDL trước.");
             JObject root = JObject.Parse(File.ReadAllText(path, Encoding.UTF8));
-            root[FileProperty] = Convert.ToBase64String(ProtectedData.Protect(key, entropy, DataProtectionScope.LocalMachine));
+            root[FileProperty] = MasterKey.Protect(Convert.ToBase64String(key), path);
             string tmp = path + ".tmp";
             File.WriteAllText(tmp, root.ToString(Formatting.Indented), new UTF8Encoding(false));
             File.Replace(tmp, path, null);

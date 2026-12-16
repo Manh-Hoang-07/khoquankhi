@@ -905,6 +905,9 @@
     <Compile Include="Data\Pg\DbBootstrapper.cs" />
     <Compile Include="Data\Repository\MachineRepository.cs" />
     <Compile Include="Data\Repository\MachineLayoutRepository.cs" />
+    <Compile Include="..\..\Shared\Security\MasterKey.cs">
+      <Link>Core\Security\Shared\MasterKey.cs</Link>
+    </Compile>
     <Compile Include="..\..\Shared\Security\SecretCipher.cs">
       <Link>Core\Security\Shared\SecretCipher.cs</Link>
     </Compile>

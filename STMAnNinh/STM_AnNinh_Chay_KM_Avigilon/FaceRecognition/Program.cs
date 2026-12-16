@@ -82,6 +82,14 @@ namespace STM_AnNinh
                 Application.EnableVisualStyles();
                 Application.SetCompatibleTextRenderingDefault(false);
 
+                string keyProblem = STM.Shared.Security.MasterKey.Problem(STM_AnNinh.Core.Stores.ConnectionConfigStore.FilePath);
+                if (keyProblem != null)
+                {
+                    AppLog.Add(LogType.Error, LogModule.App, "Dừng khởi động vì master.key", data: new { error = keyProblem });
+                    MessageBox.Show(keyProblem, "master.key", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+
                 bool ownmutex;
                 using (Mutex mutex = new Mutex(true, Edition.InstanceName, out ownmutex))
                 {
