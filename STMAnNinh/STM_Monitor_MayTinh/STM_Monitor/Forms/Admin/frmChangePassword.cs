@@ -56,7 +56,7 @@ namespace STM_Monitor.Forms.Admin
                 return;
             }
             //luu lai mat khau moi
-            AppState.configs.PassWord = CryptorEngine.Encrypt(txtNewPassword.Text, true);
+            AppState.configs.PassWord = STM_Monitor.Core.Security.PasswordHasher.Hash(txtNewPassword.Text);
             AppState.configs.SaveSetting();
             MessageBox.Show("Đã đổi mật khẩu.");
             DialogResult = DialogResult.OK;

@@ -274,6 +274,7 @@
       <DependentUpon>Settings.settings</DependentUpon>
     </Compile>
     <Compile Include="Core\Common\AppState.cs" />
+    <Compile Include="Core\Security\PasswordHasher.cs" />
     <Compile Include="Core\Stores\ConnectionStore.cs" />
     <Compile Include="Core\Stores\AppSettingsStore.cs" />
     <Compile Include="Models\Settings\AppSettings.cs" />
