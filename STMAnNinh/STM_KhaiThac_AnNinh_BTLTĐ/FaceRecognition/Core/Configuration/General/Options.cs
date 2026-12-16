@@ -201,10 +201,10 @@ namespace STM_KhaiThac_AnNinh.Core
                     DataRow dtr = dt.Rows[0];
 
                     // read setting
-                    companyName = SilverSea.Registration.CryptorEngine.Decrypt(dtr["company_name"].ToString(), true);
-                    companyAddress = SilverSea.Registration.CryptorEngine.Decrypt(dtr["company_address"].ToString(), true);
+                    companyName = dtr["company_name"].ToString();
+                    companyAddress = dtr["company_address"].ToString();
                     companyTel = dtr["company_tel"].ToString();
-                    companyWebsite = SilverSea.Registration.CryptorEngine.Decrypt(dtr["website"].ToString(), true);
+                    companyWebsite = dtr["website"].ToString();
                     if (dtr["logo_company_image"] != DBNull.Value)
                     {
                         logoCompanyImage = byteArrayToImage((byte[])dtr["logo_company_image"]);
@@ -212,8 +212,8 @@ namespace STM_KhaiThac_AnNinh.Core
                     else
                         logoCompanyImage = null;
 
-                    companyNameReport = SilverSea.Registration.CryptorEngine.Decrypt(dtr["company_name_report"].ToString(), true);
-                    companyAddressReport = SilverSea.Registration.CryptorEngine.Decrypt(dtr["company_address_report"].ToString(), true);
+                    companyNameReport = dtr["company_name_report"].ToString();
+                    companyAddressReport = dtr["company_address_report"].ToString();
                 }
             }
             catch (Exception ex)
@@ -239,17 +239,12 @@ namespace STM_KhaiThac_AnNinh.Core
         public void UpdateCompanyInfo(string companyName, string companyAddress, string tel, string website, Image logoImage, string companyNameReport, string companyAddressReport)
         {
             #region company info
-            string companyName1 = SilverSea.Registration.CryptorEngine.Encrypt(companyName, true);
-            string companyAddress1 = SilverSea.Registration.CryptorEngine.Encrypt(companyAddress, true);
-            string website1 = SilverSea.Registration.CryptorEngine.Encrypt(website, true);
 
-            string companyNameReport1 = SilverSea.Registration.CryptorEngine.Encrypt(companyNameReport, true);
-            string companyAddressReport1 = SilverSea.Registration.CryptorEngine.Encrypt(companyAddressReport, true);
 
             byte[] logoCompanyByte = SilverSea.Untilities.ByteUntils.GetByteArray(logoImage);
             #endregion
 
-            if (Database.Try(() => { Repo.Company.Update(companyName1, companyAddress1, tel, website1, logoCompanyByte, companyNameReport1, companyAddressReport1); return true; }))
+            if (Database.Try(() => { Repo.Company.Update(companyName, companyAddress, tel, website, logoCompanyByte, companyNameReport, companyAddressReport); return true; }))
             {
                 this.companyName = companyName;
                 this.companyAddress = companyAddress;
