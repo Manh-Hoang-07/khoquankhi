@@ -545,7 +545,6 @@ namespace STM_AnNinh.Forms.Main
                 miNguoiNhanCB.Text = "Alert recipients";
                 icbTroGiup.Tag = "SUPPORT";
                 icbTG_HDSD.Tag = "User manual";
-                icbTG_HoTroOnline.Tag = "Online support";
                 icbTG_GioiThieu.Tag = "About";
             }
             else
@@ -565,7 +564,6 @@ namespace STM_AnNinh.Forms.Main
                 miNguoiNhanCB.Text = "Người nhận cảnh báo";
                 icbTroGiup.Tag = "TRỢ GIÚP";
                 icbTG_HDSD.Tag = "Hướng dẫn sử dụng";
-                icbTG_HoTroOnline.Tag = "Hỗ trợ online";
                 icbTG_GioiThieu.Tag = "Giới thiệu";
             }
 

@@ -37,7 +37,6 @@
             this.leftBoderBtn = new System.Windows.Forms.Panel();
             this.panelSubMenuTroGiup = new System.Windows.Forms.Panel();
             this.icbTG_GioiThieu = new FontAwesome.Sharp.IconButton();
-            this.icbTG_HoTroOnline = new FontAwesome.Sharp.IconButton();
             this.icbTG_HDSD = new FontAwesome.Sharp.IconButton();
             this.icbTroGiup = new FontAwesome.Sharp.IconButton();
             this.panelSubMenuBaoCao = new System.Windows.Forms.Panel();
@@ -147,7 +146,6 @@
             resources.ApplyResources(this.panelSubMenuTroGiup, "panelSubMenuTroGiup");
             this.panelSubMenuTroGiup.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
             this.panelSubMenuTroGiup.Controls.Add(this.icbTG_GioiThieu);
-            this.panelSubMenuTroGiup.Controls.Add(this.icbTG_HoTroOnline);
             this.panelSubMenuTroGiup.Controls.Add(this.icbTG_HDSD);
             this.panelSubMenuTroGiup.Name = "panelSubMenuTroGiup";
             // 
@@ -165,21 +163,6 @@
             this.icbTG_GioiThieu.Tag = "About";
             this.icbTG_GioiThieu.UseVisualStyleBackColor = false;
             this.icbTG_GioiThieu.Click += new System.EventHandler(this.icbTG_GioiThieu_Click);
-            // 
-            // icbTG_HoTroOnline
-            // 
-            this.icbTG_HoTroOnline.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
-            resources.ApplyResources(this.icbTG_HoTroOnline, "icbTG_HoTroOnline");
-            this.icbTG_HoTroOnline.FlatAppearance.BorderSize = 0;
-            this.icbTG_HoTroOnline.ForeColor = System.Drawing.Color.White;
-            this.icbTG_HoTroOnline.IconChar = FontAwesome.Sharp.IconChar.PhoneSquare;
-            this.icbTG_HoTroOnline.IconColor = System.Drawing.Color.White;
-            this.icbTG_HoTroOnline.IconFont = FontAwesome.Sharp.IconFont.Auto;
-            this.icbTG_HoTroOnline.IconSize = 20;
-            this.icbTG_HoTroOnline.Name = "icbTG_HoTroOnline";
-            this.icbTG_HoTroOnline.Tag = "Online support";
-            this.icbTG_HoTroOnline.UseVisualStyleBackColor = false;
-            this.icbTG_HoTroOnline.Click += new System.EventHandler(this.icbTG_HoTroOnline_Click);
             // 
             // icbTG_HDSD
             // 
@@ -947,7 +930,6 @@
         private FontAwesome.Sharp.IconButton icbHT_QuantriNguoiDung;
         private System.Windows.Forms.Panel panelSubMenuTroGiup;
         private FontAwesome.Sharp.IconButton icbTG_GioiThieu;
-        private FontAwesome.Sharp.IconButton icbTG_HoTroOnline;
         private FontAwesome.Sharp.IconButton icbTG_HDSD;
         private FontAwesome.Sharp.IconButton icbTroGiup;
         private FontAwesome.Sharp.IconButton icbANAnh;

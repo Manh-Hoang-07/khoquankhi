@@ -880,9 +880,6 @@
   <data name="icbTG_GioiThieu.Text" xml:space="preserve">
     <value>   About</value>
   </data>
-    <data name="icbTG_HoTroOnline.Text" xml:space="preserve">
-    <value>   Online support</value>
-  </data>
   <data name="icbTG_HDSD.Text" xml:space="preserve">
     <value>   User manual</value>
   </data>
@@ -990,12 +987,6 @@
   </data>
   <data name="miHelp.Text" xml:space="preserve">
     <value>User Guide</value>
-  </data>
-  <data name="miSupportOnline.Size" type="System.Drawing.Size, System.Drawing">
-    <value>164, 22</value>
-  </data>
-  <data name="miSupportOnline.Text" xml:space="preserve">
-    <value>Online Support</value>
   </data>
   <data name="miAbout.Size" type="System.Drawing.Size, System.Drawing">
     <value>164, 22</value>

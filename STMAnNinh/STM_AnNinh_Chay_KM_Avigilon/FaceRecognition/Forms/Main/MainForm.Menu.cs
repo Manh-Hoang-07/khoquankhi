@@ -418,14 +418,6 @@ namespace STM_AnNinh.Forms.Main
         {
         }
 
-        private void miSupportOnline_Click(object sender, EventArgs e)
-        {
-            if (System.IO.File.Exists("TeamViewerQS_vi.exe"))
-            {
-                System.Diagnostics.Process.Start("TeamViewerQS_vi.exe");
-            }
-        }
-
         #region about
         private void miAbout_Click(object sender, EventArgs e)
         {
@@ -647,14 +639,6 @@ namespace STM_AnNinh.Forms.Main
         #region Menu con trong mục Trợ giúp
         private void icbTG_HDSD_Click(object sender, EventArgs e)
         {
-        }
-
-        private void icbTG_HoTroOnline_Click(object sender, EventArgs e)
-        {
-            if (System.IO.File.Exists("TeamViewerQS_vi.exe"))
-            {
-                System.Diagnostics.Process.Start("TeamViewerQS_vi.exe");
-            }
         }
 
         private void icbTG_GioiThieu_Click(object sender, EventArgs e)

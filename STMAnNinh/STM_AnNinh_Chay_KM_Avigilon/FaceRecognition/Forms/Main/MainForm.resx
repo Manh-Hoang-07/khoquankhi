@@ -1353,54 +1353,6 @@
   <data name="&gt;&gt;icbTG_GioiThieu.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
-  <data name="icbTG_HoTroOnline.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Top</value>
-  </data>
-  <data name="icbTG_HoTroOnline.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
-    <value>Flat</value>
-  </data>
-  <data name="icbTG_HoTroOnline.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Arial, 10pt, style=Bold</value>
-  </data>
-  <data name="icbTG_HoTroOnline.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleLeft</value>
-  </data>
-  <data name="icbTG_HoTroOnline.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="icbTG_HoTroOnline.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 40</value>
-  </data>
-  <data name="icbTG_HoTroOnline.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>15, 0, 0, 0</value>
-  </data>
-  <data name="icbTG_HoTroOnline.Size" type="System.Drawing.Size, System.Drawing">
-    <value>230, 40</value>
-  </data>
-  <data name="icbTG_HoTroOnline.TabIndex" type="System.Int32, mscorlib">
-    <value>20</value>
-  </data>
-  <data name="icbTG_HoTroOnline.Text" xml:space="preserve">
-    <value>   Hỗ trợ online</value>
-  </data>
-  <data name="icbTG_HoTroOnline.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleLeft</value>
-  </data>
-  <data name="icbTG_HoTroOnline.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
-    <value>ImageBeforeText</value>
-  </data>
-  <data name="&gt;&gt;icbTG_HoTroOnline.Name" xml:space="preserve">
-    <value>icbTG_HoTroOnline</value>
-  </data>
-  <data name="&gt;&gt;icbTG_HoTroOnline.Type" xml:space="preserve">
-    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
-  </data>
-  <data name="&gt;&gt;icbTG_HoTroOnline.Parent" xml:space="preserve">
-    <value>panelSubMenuTroGiup</value>
-  </data>
-  <data name="&gt;&gt;icbTG_HoTroOnline.ZOrder" xml:space="preserve">
-    <value>1</value>
-  </data>
   <data name="icbTG_HDSD.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Top</value>
   </data>
@@ -1456,7 +1408,7 @@
     <value>0, 864</value>
   </data>
   <data name="panelSubMenuTroGiup.Size" type="System.Drawing.Size, System.Drawing">
-    <value>230, 120</value>
+    <value>230, 80</value>
   </data>
   <data name="panelSubMenuTroGiup.TabIndex" type="System.Int32, mscorlib">
     <value>31</value>
@@ -2057,12 +2009,6 @@
   </data>
   <data name="miHelp.Text" xml:space="preserve">
     <value>Hướng dẫn sử dụng</value>
-  </data>
-  <data name="miSupportOnline.Size" type="System.Drawing.Size, System.Drawing">
-    <value>235, 22</value>
-  </data>
-  <data name="miSupportOnline.Text" xml:space="preserve">
-    <value>Hỗ trợ Online (Teamviewer)</value>
   </data>
   <data name="miAbout.Size" type="System.Drawing.Size, System.Drawing">
     <value>235, 22</value>
@@ -3958,12 +3904,6 @@
     <value>miHelp</value>
   </data>
   <data name="&gt;&gt;miHelp.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;miSupportOnline.Name" xml:space="preserve">
-    <value>miSupportOnline</value>
-  </data>
-  <data name="&gt;&gt;miSupportOnline.Type" xml:space="preserve">
     <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;miAbout.Name" xml:space="preserve">

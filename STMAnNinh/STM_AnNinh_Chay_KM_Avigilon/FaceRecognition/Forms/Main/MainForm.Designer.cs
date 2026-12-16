@@ -77,7 +77,6 @@ namespace STM_AnNinh.Forms.Main
             this.icbTroGiup = new FontAwesome.Sharp.IconButton();
             this.panelSubMenuTroGiup = new System.Windows.Forms.Panel();
             this.icbTG_GioiThieu = new FontAwesome.Sharp.IconButton();
-            this.icbTG_HoTroOnline = new FontAwesome.Sharp.IconButton();
             this.icbTG_HDSD = new FontAwesome.Sharp.IconButton();
             this.icbNon = new FontAwesome.Sharp.IconButton();
             this.panelMenu = new System.Windows.Forms.Panel();
@@ -127,7 +126,6 @@ namespace STM_AnNinh.Forms.Main
             this.miBC_NhatKy = new System.Windows.Forms.ToolStripMenuItem();
             this.msHelp = new System.Windows.Forms.ToolStripMenuItem();
             this.miHelp = new System.Windows.Forms.ToolStripMenuItem();
-            this.miSupportOnline = new System.Windows.Forms.ToolStripMenuItem();
             this.miAbout = new System.Windows.Forms.ToolStripMenuItem();
             this.panelTilebar = new System.Windows.Forms.Panel();
             this._MinButton = new STM_AnNinh.Controls.Common.ButtonZ();
@@ -679,7 +677,6 @@ namespace STM_AnNinh.Forms.Main
             // 
             this.panelSubMenuTroGiup.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
             this.panelSubMenuTroGiup.Controls.Add(this.icbTG_GioiThieu);
-            this.panelSubMenuTroGiup.Controls.Add(this.icbTG_HoTroOnline);
             this.panelSubMenuTroGiup.Controls.Add(this.icbTG_HDSD);
             resources.ApplyResources(this.panelSubMenuTroGiup, "panelSubMenuTroGiup");
             this.panelSubMenuTroGiup.Name = "panelSubMenuTroGiup";
@@ -698,21 +695,6 @@ namespace STM_AnNinh.Forms.Main
             this.icbTG_GioiThieu.Tag = "Giới thiệu";
             this.icbTG_GioiThieu.UseVisualStyleBackColor = false;
             this.icbTG_GioiThieu.Click += new System.EventHandler(this.icbTG_GioiThieu_Click);
-            // 
-            // icbTG_HoTroOnline
-            // 
-            this.icbTG_HoTroOnline.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
-            resources.ApplyResources(this.icbTG_HoTroOnline, "icbTG_HoTroOnline");
-            this.icbTG_HoTroOnline.FlatAppearance.BorderSize = 0;
-            this.icbTG_HoTroOnline.ForeColor = System.Drawing.Color.White;
-            this.icbTG_HoTroOnline.IconChar = FontAwesome.Sharp.IconChar.PhoneSquare;
-            this.icbTG_HoTroOnline.IconColor = System.Drawing.Color.White;
-            this.icbTG_HoTroOnline.IconFont = FontAwesome.Sharp.IconFont.Auto;
-            this.icbTG_HoTroOnline.IconSize = 20;
-            this.icbTG_HoTroOnline.Name = "icbTG_HoTroOnline";
-            this.icbTG_HoTroOnline.Tag = "Hỗ trợ online";
-            this.icbTG_HoTroOnline.UseVisualStyleBackColor = false;
-            this.icbTG_HoTroOnline.Click += new System.EventHandler(this.icbTG_HoTroOnline_Click);
             // 
             // icbTG_HDSD
             // 
@@ -1102,7 +1084,6 @@ namespace STM_AnNinh.Forms.Main
             // 
             this.msHelp.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.miHelp,
-            this.miSupportOnline,
             this.miAbout});
             this.msHelp.Name = "msHelp";
             resources.ApplyResources(this.msHelp, "msHelp");
@@ -1112,12 +1093,6 @@ namespace STM_AnNinh.Forms.Main
             this.miHelp.Name = "miHelp";
             resources.ApplyResources(this.miHelp, "miHelp");
             this.miHelp.Click += new System.EventHandler(this.miHelp_Click);
-            // 
-            // miSupportOnline
-            // 
-            this.miSupportOnline.Name = "miSupportOnline";
-            resources.ApplyResources(this.miSupportOnline, "miSupportOnline");
-            this.miSupportOnline.Click += new System.EventHandler(this.miSupportOnline_Click);
             // 
             // miAbout
             // 
@@ -1437,7 +1412,6 @@ namespace STM_AnNinh.Forms.Main
         private FontAwesome.Sharp.IconButton icbTroGiup;
         private System.Windows.Forms.Panel panelSubMenuTroGiup;
         private FontAwesome.Sharp.IconButton icbTG_GioiThieu;
-        private FontAwesome.Sharp.IconButton icbTG_HoTroOnline;
         private FontAwesome.Sharp.IconButton icbTG_HDSD;
         private FontAwesome.Sharp.IconButton icbNon;
         private System.Windows.Forms.Panel panelMenu;
@@ -1485,7 +1459,6 @@ namespace STM_AnNinh.Forms.Main
         private System.Windows.Forms.ToolStripMenuItem miBC_NhatKy;
         private System.Windows.Forms.ToolStripMenuItem msHelp;
         private System.Windows.Forms.ToolStripMenuItem miHelp;
-        private System.Windows.Forms.ToolStripMenuItem miSupportOnline;
         private System.Windows.Forms.ToolStripMenuItem miAbout;
         private ButtonZ _CloseButton;
         private MinMaxButton _MaxButton;

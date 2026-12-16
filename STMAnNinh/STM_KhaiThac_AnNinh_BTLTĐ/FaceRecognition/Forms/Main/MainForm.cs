@@ -1376,18 +1376,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
 
         }
 
-        private void icbTG_HoTroOnline_Click(object sender, EventArgs e)
-        {
-            ActivateSubMenuButton(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);
-            foreach (Form f in panelBaoCao.Controls) { f.Hide(); }
-            if (System.IO.File.Exists("TeamViewerQS_vi.exe"))
-            {
-                System.Diagnostics.Process.Start("TeamViewerQS_vi.exe");
-            }
-            icbHome_Click(this.icbTrangChu, null);
-
-        }
-
         private void icbTG_GioiThieu_Click(object sender, EventArgs e)
         {
             ActivateSubMenuButton(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);
