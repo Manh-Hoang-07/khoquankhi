@@ -171,6 +171,16 @@ namespace STM_AnNinh.Controls.Common
                     label = En ? "Database settings" : "Cấu hình CSDL";
                     tip = En ? "Database connection settings." : "Cấu hình kết nối cơ sở dữ liệu.";
                     break;
+                case "system.backup":
+                    group = "system";
+                    label = En ? "Database backup" : "Sao lưu CSDL";
+                    tip = En ? "View backups, set the schedule, back up now." : "Xem bản sao lưu, đặt lịch, sao lưu ngay.";
+                    break;
+                case "system.restore":
+                    group = "system";
+                    label = En ? "Database restore" : "Phục hồi CSDL";
+                    tip = En ? "Replace the database with a backup." : "Thay dữ liệu CSDL bằng một bản sao lưu.";
+                    break;
                 case "notify":
                     group = "system";
                     label = En ? "Notifications & recipients" : "Thông báo, người nhận";

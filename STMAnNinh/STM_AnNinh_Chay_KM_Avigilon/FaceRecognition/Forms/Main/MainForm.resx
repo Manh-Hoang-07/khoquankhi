@@ -3918,4 +3918,61 @@
   <data name="&gt;&gt;$this.Type" xml:space="preserve">
     <value>System.Windows.Forms.Form, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
+  <data name="icbHT_Backup.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="icbHT_Backup.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
+  </data>
+  <data name="icbHT_Backup.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Arial, 10pt, style=Bold</value>
+  </data>
+  <data name="icbHT_Backup.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="icbHT_Backup.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 280</value>
+  </data>
+  <data name="icbHT_Backup.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>15, 0, 0, 0</value>
+  </data>
+  <data name="icbHT_Backup.Size" type="System.Drawing.Size, System.Drawing">
+    <value>230, 40</value>
+  </data>
+  <data name="icbHT_Backup.TabIndex" type="System.Int32, mscorlib">
+    <value>16</value>
+  </data>
+  <data name="icbHT_Backup.Text" xml:space="preserve">
+    <value>   Sao lưu &amp;&amp; phục hồi</value>
+  </data>
+  <data name="icbHT_Backup.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="icbHT_Backup.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
+    <value>ImageBeforeText</value>
+  </data>
+  <data name="&gt;&gt;icbHT_Backup.Name" xml:space="preserve">
+    <value>icbHT_Backup</value>
+  </data>
+  <data name="&gt;&gt;icbHT_Backup.Type" xml:space="preserve">
+    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
+  </data>
+  <data name="&gt;&gt;icbHT_Backup.Parent" xml:space="preserve">
+    <value>panelSubMenuHeThong</value>
+  </data>
+  <data name="&gt;&gt;icbHT_Backup.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="miBackup.Size" type="System.Drawing.Size, System.Drawing">
+    <value>219, 22</value>
+  </data>
+  <data name="miBackup.Text" xml:space="preserve">
+    <value>Sao lưu &amp;&amp; phục hồi</value>
+  </data>
+  <data name="&gt;&gt;miBackup.Name" xml:space="preserve">
+    <value>miBackup</value>
+  </data>
+  <data name="&gt;&gt;miBackup.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
 </root>

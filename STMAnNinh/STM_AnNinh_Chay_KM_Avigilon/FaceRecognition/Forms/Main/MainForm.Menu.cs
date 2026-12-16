@@ -132,6 +132,32 @@ namespace STM_AnNinh.Forms.Main
             MoCauHinhCSDL();
         }
 
+        private void miBackup_Click(object sender, EventArgs e)
+        {
+            OpenBackup();
+        }
+
+        private void icbHT_Backup_Click(object sender, EventArgs e)
+        {
+            ActivateSubMenuButton(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);
+            OpenBackup();
+        }
+
+        private void OpenBackup()
+        {
+            if (DatabaseBootstrap.Current == null || !AccessManager.Can("system.backup")) return;
+            using (var frm = new frmBackup())
+                frm.ShowDialog(this);
+        }
+
+        private void timerBackupWarning_Tick(object sender, EventArgs e)
+        {
+            string warning = STM_AnNinh.Core.Backup.BackupScheduler.Warning;
+            tsBackupWarning.Visible = warning.Length > 0;
+            tsBackupWarning.Text = warning.Length > 90 ? warning.Substring(0, 90) + "..." : warning;
+            tsBackupWarning.ToolTipText = warning;
+        }
+
         private void miMayXuLy_Click(object sender, EventArgs e)
         {
             MoDanhMucMayXuLy();
@@ -290,6 +316,7 @@ namespace STM_AnNinh.Forms.Main
                 ShowIf(icbHT_MayXuLy, mm);
                 // Bộ IO đang ẩn (nút đặt Visible = False); khi dùng thì bỏ chú thích: ShowIf(icbHT_BoIO, user.Has("device.manage"));
                 ShowIf(icbHT_KetNoiCSDL, sc);
+                ShowIf(icbHT_Backup, user.Has("system.backup"));
                 bool lg = user.Has("system_log.view");   // nhật ký hoạt động
                 ShowIf(icbHT_NhatKy, lg);
 
@@ -310,6 +337,7 @@ namespace STM_AnNinh.Forms.Main
                 ShowIf(miOption, so);
                 ShowIf(miMayXuLy, mm);
                 ShowIf(miKetNoiCSDL, sc);
+                ShowIf(miBackup, user.Has("system.backup"));
                 ShowIf(miHT_NhatKy, lg);
                 miChangePassword.Enabled = true;
                 miLogin.Enabled = false;
@@ -334,6 +362,7 @@ namespace STM_AnNinh.Forms.Main
                 icbHT_MayXuLy.Enabled = false;
                 icbHT_BoIO.Enabled = false;
                 icbHT_KetNoiCSDL.Enabled = false;
+                icbHT_Backup.Enabled = false;
                 icbHT_NhatKy.Enabled = false;
 
                 // Du lieu
@@ -356,6 +385,7 @@ namespace STM_AnNinh.Forms.Main
                 miOption.Enabled = false;
                 miMayXuLy.Enabled = false;
                 miKetNoiCSDL.Enabled = false;
+                miBackup.Enabled = false;
 
             }
         }

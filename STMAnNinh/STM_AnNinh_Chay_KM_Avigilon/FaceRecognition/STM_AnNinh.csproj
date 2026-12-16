@@ -922,6 +922,12 @@
     <Compile Include="Core\Stores\FeatureConfig.cs" />
     <Compile Include="Core\Common\Edition.cs" />
     <Compile Include="Core\Startup\DatabaseBootstrap.cs" />
+    <Compile Include="Forms\Setup\General\frmBackup.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Setup\General\frmBackup.Designer.cs">
+      <DependentUpon>frmBackup.cs</DependentUpon>
+    </Compile>
     <Compile Include="Forms\Setup\General\frmKetNoiCSDL.cs">
       <SubType>Form</SubType>
     </Compile>

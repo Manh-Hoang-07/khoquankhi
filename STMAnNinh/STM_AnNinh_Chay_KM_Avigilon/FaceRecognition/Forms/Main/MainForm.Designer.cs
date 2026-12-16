@@ -54,6 +54,9 @@ namespace STM_AnNinh.Forms.Main
             this.icbTrangChu = new FontAwesome.Sharp.IconButton();
             this.panelSubMenuHeThong = new System.Windows.Forms.Panel();
             this.icbHT_KetNoiCSDL = new FontAwesome.Sharp.IconButton();
+            this.icbHT_Backup = new FontAwesome.Sharp.IconButton();
+            this.tsBackupWarning = new System.Windows.Forms.ToolStripStatusLabel();
+            this.timerBackupWarning = new System.Windows.Forms.Timer(this.components);
             this.icbHT_MayXuLy = new FontAwesome.Sharp.IconButton();
             this.icbHT_BoIO = new FontAwesome.Sharp.IconButton();
             this.icbCamSetting = new FontAwesome.Sharp.IconButton();
@@ -111,6 +114,7 @@ namespace STM_AnNinh.Forms.Main
             this.miOption = new System.Windows.Forms.ToolStripMenuItem();
             this.miMayXuLy = new System.Windows.Forms.ToolStripMenuItem();
             this.miKetNoiCSDL = new System.Windows.Forms.ToolStripMenuItem();
+            this.miBackup = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripSeparator4 = new System.Windows.Forms.ToolStripSeparator();
             this.miExit = new System.Windows.Forms.ToolStripMenuItem();
             this.msData = new System.Windows.Forms.ToolStripMenuItem();
@@ -188,6 +192,7 @@ namespace STM_AnNinh.Forms.Main
             this.tsANPRServer,
             this.tsHeadServer,
             this.tsCountFileChoXoa,
+            this.tsBackupWarning,
             this.tsStatus,
             this.tsDateTime});
             this.statusStrip1.Name = "statusStrip1";
@@ -200,6 +205,19 @@ namespace STM_AnNinh.Forms.Main
             this.tsMainDatabaseStatus.ForeColor = System.Drawing.Color.White;
             this.tsMainDatabaseStatus.Name = "tsMainDatabaseStatus";
             resources.ApplyResources(this.tsMainDatabaseStatus, "tsMainDatabaseStatus");
+            //
+            // tsBackupWarning
+            //
+            this.tsBackupWarning.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(108)))), ((int)(((byte)(182)))));
+            this.tsBackupWarning.ForeColor = System.Drawing.Color.Yellow;
+            this.tsBackupWarning.Name = "tsBackupWarning";
+            this.tsBackupWarning.Visible = false;
+            //
+            // timerBackupWarning
+            //
+            this.timerBackupWarning.Enabled = true;
+            this.timerBackupWarning.Interval = 15000;
+            this.timerBackupWarning.Tick += new System.EventHandler(this.timerBackupWarning_Tick);
             // 
             // tsTrangThaiES
             // 
@@ -333,6 +351,7 @@ namespace STM_AnNinh.Forms.Main
             // 
             this.panelSubMenuHeThong.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
             this.panelSubMenuHeThong.Controls.Add(this.icbHT_NhatKy);
+            this.panelSubMenuHeThong.Controls.Add(this.icbHT_Backup);
             this.panelSubMenuHeThong.Controls.Add(this.icbHT_KetNoiCSDL);
             this.panelSubMenuHeThong.Controls.Add(this.icbHT_MayXuLy);
             this.panelSubMenuHeThong.Controls.Add(this.icbHT_BoIO);
@@ -343,6 +362,21 @@ namespace STM_AnNinh.Forms.Main
             this.panelSubMenuHeThong.Controls.Add(this.icbHT_Roles);
             resources.ApplyResources(this.panelSubMenuHeThong, "panelSubMenuHeThong");
             this.panelSubMenuHeThong.Name = "panelSubMenuHeThong";
+            //
+            // icbHT_Backup
+            //
+            this.icbHT_Backup.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
+            resources.ApplyResources(this.icbHT_Backup, "icbHT_Backup");
+            this.icbHT_Backup.FlatAppearance.BorderSize = 0;
+            this.icbHT_Backup.ForeColor = System.Drawing.Color.White;
+            this.icbHT_Backup.IconChar = FontAwesome.Sharp.IconChar.Save;
+            this.icbHT_Backup.IconColor = System.Drawing.Color.White;
+            this.icbHT_Backup.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            this.icbHT_Backup.IconSize = 20;
+            this.icbHT_Backup.Name = "icbHT_Backup";
+            this.icbHT_Backup.Tag = "Sao lưu & phục hồi";
+            this.icbHT_Backup.UseVisualStyleBackColor = false;
+            this.icbHT_Backup.Click += new System.EventHandler(this.icbHT_Backup_Click);
             // 
             // icbHT_KetNoiCSDL
             // 
@@ -929,6 +963,7 @@ namespace STM_AnNinh.Forms.Main
             this.miOption,
             this.miMayXuLy,
             this.miKetNoiCSDL,
+            this.miBackup,
             this.miHT_NhatKy,
             this.toolStripSeparator4,
             this.miExit});
@@ -993,6 +1028,12 @@ namespace STM_AnNinh.Forms.Main
             this.miKetNoiCSDL.Name = "miKetNoiCSDL";
             resources.ApplyResources(this.miKetNoiCSDL, "miKetNoiCSDL");
             this.miKetNoiCSDL.Click += new System.EventHandler(this.miKetNoiCSDL_Click);
+            //
+            // miBackup
+            //
+            this.miBackup.Name = "miBackup";
+            resources.ApplyResources(this.miBackup, "miBackup");
+            this.miBackup.Click += new System.EventHandler(this.miBackup_Click);
             // 
             // toolStripSeparator4
             // 
@@ -1398,6 +1439,9 @@ namespace STM_AnNinh.Forms.Main
         private FontAwesome.Sharp.IconButton icbHT_MayXuLy;
         private FontAwesome.Sharp.IconButton icbHT_BoIO;
         private FontAwesome.Sharp.IconButton icbHT_KetNoiCSDL;
+        private FontAwesome.Sharp.IconButton icbHT_Backup;
+        private System.Windows.Forms.ToolStripStatusLabel tsBackupWarning;
+        private System.Windows.Forms.Timer timerBackupWarning;
         private FontAwesome.Sharp.IconButton icbHT_DoiMatKhau;
         private FontAwesome.Sharp.IconButton icbHT_QuantriNguoiDung;
         private FontAwesome.Sharp.IconButton icbHT_Roles;
@@ -1444,6 +1488,7 @@ namespace STM_AnNinh.Forms.Main
         private System.Windows.Forms.ToolStripMenuItem miOption;
         private System.Windows.Forms.ToolStripMenuItem miMayXuLy;
         private System.Windows.Forms.ToolStripMenuItem miKetNoiCSDL;
+        private System.Windows.Forms.ToolStripMenuItem miBackup;
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator4;
         private System.Windows.Forms.ToolStripMenuItem miExit;
         private System.Windows.Forms.ToolStripMenuItem msData;

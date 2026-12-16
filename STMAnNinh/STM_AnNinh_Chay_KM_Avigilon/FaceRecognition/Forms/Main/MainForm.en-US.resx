@@ -1837,4 +1837,10 @@
   <data name="icbHT_BoIO.Text" xml:space="preserve">
     <value>    IO modules</value>
   </data>
+  <data name="icbHT_Backup.Text" xml:space="preserve">
+    <value>   Backup &amp;&amp; restore</value>
+  </data>
+  <data name="miBackup.Text" xml:space="preserve">
+    <value>Backup &amp;&amp; restore</value>
+  </data>
 </root>
