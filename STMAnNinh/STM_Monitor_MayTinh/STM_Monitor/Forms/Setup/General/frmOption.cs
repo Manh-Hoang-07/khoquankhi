@@ -335,30 +335,6 @@ namespace STM_Monitor.Forms.Setup.General
             MessageBox.Show("Kiểm tra tại " + output);
         }
 
-        private void button1_Click(object sender, EventArgs e)
-        {
-            try
-            {
-                //string command = "xcopy " + configs.inputES + " " + output + " /c /s";
-                string command = "Remove-Item " + txtInputES.Text + " -Force -Recurse";
-
-                var startInfo = new ProcessStartInfo()
-                {
-                    FileName = "powershell.exe",
-                    //Arguments = $"-NoProfile -ExecutionPolicy ByPass -File \"{ps1File}\"",
-                    Arguments = $"-NoProfile -ExecutionPolicy ByPass -command " + command,
-                    CreateNoWindow = true,
-                    UseShellExecute = false
-                };
-                Process.Start(startInfo);
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(ex.ToString());
-            }
-
-        }
-
         private void chkEnableIRControl_CheckedChanged(object sender, EventArgs e)
         {
             dtpTimeStartIRControl.Enabled = dtpTimeStopIRControl.Enabled = chkEnableIRControl.Checked;

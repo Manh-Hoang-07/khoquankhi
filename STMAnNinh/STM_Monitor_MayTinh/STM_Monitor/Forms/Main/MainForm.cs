@@ -723,18 +723,7 @@ namespace STM_Monitor.Forms.Main
                 {
                     for (int i = 0; i < listFolderCanXoas.Count; i++)
                     {
-                        //string command = "xcopy " + AppState.configs.inputES + " " + output + " /c /s";
-                        string command = "Remove-Item " + listFolderCanXoas[i] + " -Force -Recurse";
-
-                        var startInfo = new ProcessStartInfo()
-                        {
-                            FileName = "powershell.exe",
-                            //Arguments = $"-NoProfile -ExecutionPolicy ByPass -File \"{ps1File}\"",
-                            Arguments = $"-NoProfile -ExecutionPolicy ByPass -command " + command,
-                            CreateNoWindow = true,
-                            UseShellExecute = false
-                        };
-                        Process.Start(startInfo);
+                        DeleteImageFolder(listFolderCanXoas[i]);
                     }
                     listFolderCanXoas.Clear();
 
@@ -753,6 +742,69 @@ namespace STM_Monitor.Forms.Main
             // Không cần trả về vì gốc đồng bộ trả về void, đồng bộ sẽ trả về Task
         }
  
+
+        // Xóa bằng .NET, không ghép đường dẫn vào câu lệnh: tên thư mục có thể chứa ; & $ và sẽ bị chạy như lệnh (quyền admin).
+        private static void DeleteImageFolder(string path)
+        {
+            try
+            {
+                var folder = new DirectoryInfo(Path.GetFullPath(path));
+                if (!folder.Exists) return;
+
+                string[] roots = { AppState.configs.tenFolderAnh, AppState.configs.tenFolderAnh2, AppState.configs.tenFolderAnh3 };
+                bool inside = roots.Any(root => !string.IsNullOrWhiteSpace(root)
+                    && folder.FullName.StartsWith(Path.GetFullPath(root).TrimEnd('\\') + "\\", StringComparison.OrdinalIgnoreCase));
+                if (!inside)
+                {
+                    AppLog.Add(LogType.Warning, LogModule.UI, "Không xóa thư mục nằm ngoài thư mục ảnh đã cấu hình", data: new { path = folder.FullName });
+                    return;
+                }
+                DeleteTree(folder);
+            }
+            catch (Exception ex)
+            {
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong DeleteImageFolder: " + path, ex);
+            }
+        }
+
+        // Một file bị khóa không làm dừng cả lượt xóa. Junction / symlink chỉ gỡ liên kết, không đi vào xóa dữ liệu bên kia.
+        private static void DeleteTree(DirectoryInfo folder)
+        {
+            if ((folder.Attributes & FileAttributes.ReparsePoint) == 0)
+            {
+                foreach (FileInfo file in folder.GetFiles())
+                {
+                    try
+                    {
+                        if (file.IsReadOnly) file.IsReadOnly = false;
+                        file.Delete();
+                    }
+                    catch (Exception ex)
+                    {
+                        AppLog.Add(LogType.Error, LogModule.UI, "Không xóa được file: " + file.FullName, ex);
+                    }
+                }
+                foreach (DirectoryInfo child in folder.GetDirectories())
+                    DeleteTree(child);
+            }
+            try
+            {
+                folder.Attributes &= ~FileAttributes.ReadOnly;
+                folder.Delete();
+            }
+            catch (Exception ex)
+            {
+                AppLog.Add(LogType.Error, LogModule.UI, "Không xóa được thư mục: " + folder.FullName, ex);
+            }
+        }
+
+        // Đường dẫn Windows không chứa dấu " nên bọc trong ngoặc kép là đủ; bỏ \ cuối để không thoát mất dấu ngoặc.
+        private static string QuotePath(string path)
+        {
+            string p = path.Replace("\"", "").TrimEnd('\\');
+            if (p.EndsWith(":")) p += "\\.";
+            return "\"" + p + "\"";
+        }
 
         List<string> listFolderCanXoas = new List<string>();
         private void xoaFileTheoDungLuong(bool isHienMessageBox, string imageFolderOriginal)
@@ -1133,13 +1185,11 @@ namespace STM_Monitor.Forms.Main
                 output = output + "\\" + tenFolderBackup;
                 DiskHelper.CreateDirectory(output);
 
-                string command = "xcopy " + AppState.configs.inputES + " " + output + " /c /s";
-       
+                // gọi thẳng xcopy, không qua PowerShell; /i /y để không dừng lại hỏi khi chạy ẩn
                 var startInfo = new ProcessStartInfo()
                 {
-                    FileName = "powershell.exe",
-                    //Arguments = $"-NoProfile -ExecutionPolicy ByPass -File \"{ps1File}\"",
-                    Arguments = $"-NoProfile -ExecutionPolicy ByPass -command " + command,
+                    FileName = Path.Combine(Environment.SystemDirectory, "xcopy.exe"),
+                    Arguments = QuotePath(AppState.configs.inputES) + " " + QuotePath(output) + " /c /s /i /y",
                     CreateNoWindow = true,
                     UseShellExecute = false
                 };
