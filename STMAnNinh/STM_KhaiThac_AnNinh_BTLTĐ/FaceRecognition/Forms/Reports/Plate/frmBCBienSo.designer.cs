@@ -116,7 +116,6 @@
             this.panelViewAnh = new System.Windows.Forms.Panel();
             this.picAnh = new STM_KhaiThac_AnNinh.Controls.Reports.ZoomPictureBox();
             this.panelXemAnh = new System.Windows.Forms.Panel();
-            this.chromiumWebBrowser1 = new CefSharp.WinForms.ChromiumWebBrowser();
             this.panelPlate = new System.Windows.Forms.Panel();
             this.picBienSo = new System.Windows.Forms.PictureBox();
             this.lblChiTietBS = new System.Windows.Forms.Label();
@@ -1070,16 +1069,7 @@
             this.panelXemAnh.Location = new System.Drawing.Point(0, 0);
             this.panelXemAnh.Size = new System.Drawing.Size(442, 300);
             this.panelXemAnh.Visible = false;
-            this.panelXemAnh.Controls.Add(this.chromiumWebBrowser1);
             this.panelXemAnh.Name = "panelXemAnh";
-            // 
-            // chromiumWebBrowser1
-            // 
-            this.chromiumWebBrowser1.ActivateBrowserOnCreation = false;
-            this.chromiumWebBrowser1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.chromiumWebBrowser1.Location = new System.Drawing.Point(0, 0);
-            this.chromiumWebBrowser1.Size = new System.Drawing.Size(442, 300);
-            this.chromiumWebBrowser1.Name = "chromiumWebBrowser1";
             // 
             // panelPlate
             // 
@@ -1845,7 +1835,6 @@
         private System.Windows.Forms.Panel panelViewAnh;
         private STM_KhaiThac_AnNinh.Controls.Reports.ZoomPictureBox picAnh;
         private System.Windows.Forms.Panel panelXemAnh;
-        private CefSharp.WinForms.ChromiumWebBrowser chromiumWebBrowser1;
         private System.Windows.Forms.Panel panelPlate;
         private System.Windows.Forms.PictureBox picBienSo;
         private System.Windows.Forms.Label lblChiTietBS;

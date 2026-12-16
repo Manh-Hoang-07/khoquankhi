@@ -155,9 +155,6 @@
   <data name="$this.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>3, 4, 3, 4</value>
   </data>
-  <data name="&gt;&gt;chromiumWebBrowser1.ZOrder" xml:space="preserve">
-    <value>0</value>
-  </data>
   <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
   <data name="btnCopyAnhGoc.Font" type="System.Drawing.Font, System.Drawing">
     <value>Arial, 9pt</value>
@@ -680,9 +677,6 @@
   <data name="&gt;&gt;dataGridView.Type" xml:space="preserve">
     <value>System.Windows.Forms.DataGridView, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="&gt;&gt;chromiumWebBrowser1.Parent" xml:space="preserve">
-    <value>panelXemAnh</value>
-  </data>
   <data name="label12.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
@@ -832,9 +826,6 @@
   </data>
   <data name="&gt;&gt;panelXemAnh.Type" xml:space="preserve">
     <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;chromiumWebBrowser1.Name" xml:space="preserve">
-    <value>chromiumWebBrowser1</value>
   </data>
   <data name="Column3.HeaderText" xml:space="preserve">
     <value>IP máy xử lý</value>
@@ -1016,9 +1007,6 @@
   <data name="picAnh.SizeMode" type="System.Windows.Forms.PictureBoxSizeMode, System.Windows.Forms">
     <value>StretchImage</value>
   </data>
-  <data name="chromiumWebBrowser1.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 0</value>
-  </data>
   <data name="&gt;&gt;btnFirst.Name" xml:space="preserve">
     <value>btnFirst</value>
   </data>
@@ -1072,9 +1060,6 @@
   </data>
   <data name="&gt;&gt;Column2.Type" xml:space="preserve">
     <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="chromiumWebBrowser1.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Fill</value>
   </data>
   <data name="&gt;&gt;btnVideo.Type" xml:space="preserve">
     <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
@@ -1463,9 +1448,6 @@
   <data name="txtVuViec.TabIndex" type="System.Int32, mscorlib">
     <value>134</value>
   </data>
-  <data name="&gt;&gt;chromiumWebBrowser1.Type" xml:space="preserve">
-    <value>CefSharp.WinForms.ChromiumWebBrowser, CefSharp.WinForms, Version=104.4.180.0, Culture=neutral, PublicKeyToken=40c4b6fc221f4138</value>
-  </data>
   <data name="IDColumn.HeaderText" xml:space="preserve">
     <value>STT</value>
   </data>
@@ -1633,9 +1615,6 @@
   </data>
   <data name="txtDonViCanCanhBao.Location" type="System.Drawing.Point, System.Drawing">
     <value>120, 260</value>
-  </data>
-  <data name="chromiumWebBrowser1.Size" type="System.Drawing.Size, System.Drawing">
-    <value>586, 646</value>
   </data>
   <data name="&gt;&gt;label1.ZOrder" xml:space="preserve">
     <value>2</value>
@@ -1912,9 +1891,6 @@
   </data>
   <data name="picKhuonMatDK.SizeMode" type="System.Windows.Forms.PictureBoxSizeMode, System.Windows.Forms">
     <value>StretchImage</value>
-  </data>
-  <data name="chromiumWebBrowser1.TabIndex" type="System.Int32, mscorlib">
-    <value>0</value>
   </data>
   <data name="Column3.Width" type="System.Int32, mscorlib">
     <value>120</value>

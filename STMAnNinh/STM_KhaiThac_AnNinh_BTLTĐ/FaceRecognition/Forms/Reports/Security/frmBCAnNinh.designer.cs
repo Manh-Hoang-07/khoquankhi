@@ -74,7 +74,6 @@
             this.picLoading = new System.Windows.Forms.PictureBox();
             this.picAnh = new STM_KhaiThac_AnNinh.Controls.Reports.ZoomPictureBox();
             this.panelXemAnh = new System.Windows.Forms.Panel();
-            this.chromiumWebBrowser1 = new CefSharp.WinForms.ChromiumWebBrowser();
             this.btnBatZoom = new FontAwesome.Sharp.IconButton();
             this.panelViewAnh = new System.Windows.Forms.Panel();
             this.btnCopyAnhGoc = new System.Windows.Forms.ToolStripMenuItem();
@@ -567,18 +566,10 @@
             // 
             resources.ApplyResources(this.panelXemAnh, "panelXemAnh");
             this.panelXemAnh.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panelXemAnh.Controls.Add(this.chromiumWebBrowser1);
             this.panelXemAnh.Name = "panelXemAnh";
             this.panelXemAnh.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelXemAnh.Location = new System.Drawing.Point(0, 0);
             this.panelXemAnh.Margin = new System.Windows.Forms.Padding(0);
-            // 
-            // chromiumWebBrowser1
-            // 
-            resources.ApplyResources(this.chromiumWebBrowser1, "chromiumWebBrowser1");
-            this.chromiumWebBrowser1.ActivateBrowserOnCreation = false;
-            this.chromiumWebBrowser1.Name = "chromiumWebBrowser1";
-            this.chromiumWebBrowser1.Dock = System.Windows.Forms.DockStyle.Fill;
             // 
             // btnBatZoom
             // 
@@ -1228,7 +1219,6 @@
         private System.Windows.Forms.CheckBox chkDuLieuLuuTam;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Panel panelXemAnh;
-        private CefSharp.WinForms.ChromiumWebBrowser chromiumWebBrowser1;
         private FontAwesome.Sharp.IconButton btnBatZoom;
         private System.Windows.Forms.NumericUpDown numDoTinCay;
         private System.Windows.Forms.ToolStripMenuItem cmiXacNhanXuLy;

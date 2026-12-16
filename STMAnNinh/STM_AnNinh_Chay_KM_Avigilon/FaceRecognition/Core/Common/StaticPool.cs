@@ -76,54 +76,6 @@ namespace STM_AnNinh.Core.Common
 
         #endregion
 
-        #region Xem ảnh (zoom)
-
-        /// <summary>
-        /// Mở trang zoom ảnh (XemAnh.html) cho đúng ảnh của form gọi. Trước đây mọi form ghi chung 1 file XemAnh.jpg lúc mở form,
-        /// nên khi có nhiều popup cảnh báo thì ảnh popup sau đè ảnh popup trước (bấm Zoom ra ảnh khác), và trình duyệt còn cache lại ảnh cũ.
-        /// Mỗi lần bấm Zoom giờ tạo cặp file tên duy nhất XemAnh_xxx.jpg / XemAnh_xxx.html (không trùng, không dính cache).
-        /// </summary>
-        public static void MoXemAnh(CefSharp.WinForms.ChromiumWebBrowser browser, Image anh)
-        {
-            try
-            {
-                if (browser == null || anh == null) return;
-
-                string dir = Path.Combine(Application.StartupPath, "XemAnh");
-                string mau = Path.Combine(dir, "XemAnh.html");
-                if (!File.Exists(mau)) return;
-
-                // dọn file tạm cũ (quá 1 giờ)
-                try
-                {
-                    foreach (string f in Directory.GetFiles(dir, "XemAnh_*.*"))
-                        if (File.GetLastWriteTime(f) < DateTime.Now.AddHours(-1))
-                            File.Delete(f);
-                }
-                catch { }
-
-                string id = Guid.NewGuid().ToString("N");
-                string fileAnh = "XemAnh_" + id + ".jpg";
-                string fileHtml = Path.Combine(dir, "XemAnh_" + id + ".html");
-
-                using (Bitmap copy = new Bitmap(anh))
-                {
-                    copy.Save(Path.Combine(dir, fileAnh), System.Drawing.Imaging.ImageFormat.Jpeg);
-                }
-
-                string html = File.ReadAllText(mau, Encoding.UTF8).Replace("./XemAnh.jpg", "./" + fileAnh);
-                File.WriteAllText(fileHtml, html, new UTF8Encoding(false));
-
-                browser.LoadUrl("file:///" + Application.StartupPath.Replace('\\', '/') + "/XemAnh/XemAnh_" + id + ".html");
-            }
-            catch (Exception ex)
-            {
-                try { AppLog.Add(LogType.Error, LogModule.App, "Lỗi MoXemAnh", ex); } catch { }
-            }
-        }
-
-        #endregion
-
         #region Kill process
 
         public static void KillProcess(string processName)

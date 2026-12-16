@@ -80,7 +80,6 @@
             this.btnCopyAnhGoc = new System.Windows.Forms.ToolStripMenuItem();
             this.btnBatZoom = new FontAwesome.Sharp.IconButton();
             this.panelXemAnh = new System.Windows.Forms.Panel();
-            this.chromiumWebBrowser1 = new CefSharp.WinForms.ChromiumWebBrowser();
             this.dataGridView = new System.Windows.Forms.DataGridView();
             this.IDColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.ChonColumn = new System.Windows.Forms.DataGridViewCheckBoxColumn();
@@ -690,18 +689,10 @@
             //
             resources.ApplyResources(this.panelXemAnh, "panelXemAnh");
             this.panelXemAnh.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.panelXemAnh.Controls.Add(this.chromiumWebBrowser1);
             this.panelXemAnh.Name = "panelXemAnh";
             this.panelXemAnh.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelXemAnh.Location = new System.Drawing.Point(0, 0);
             this.panelXemAnh.Margin = new System.Windows.Forms.Padding(0);
-            //
-            // chromiumWebBrowser1
-            //
-            resources.ApplyResources(this.chromiumWebBrowser1, "chromiumWebBrowser1");
-            this.chromiumWebBrowser1.ActivateBrowserOnCreation = false;
-            this.chromiumWebBrowser1.Name = "chromiumWebBrowser1";
-            this.chromiumWebBrowser1.Dock = System.Windows.Forms.DockStyle.Fill;
             //
             // panelViewAnh
             //
@@ -1421,7 +1412,6 @@
         private System.Windows.Forms.Panel panelXemAnh;
         private System.Windows.Forms.DataGridView dataGridView;
         private System.Windows.Forms.ToolStripMenuItem cmiXacNhanXuLy;
-        private CefSharp.WinForms.ChromiumWebBrowser chromiumWebBrowser1;
         private System.Windows.Forms.Panel panelViewAnh;
         private FontAwesome.Sharp.IconButton btnVideo;
         private System.Windows.Forms.Label label2;
