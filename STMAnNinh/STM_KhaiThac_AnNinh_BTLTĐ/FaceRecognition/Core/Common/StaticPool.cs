@@ -100,7 +100,7 @@ namespace STM_KhaiThac_AnNinh.Core.Common
         /// Đọc configFile\features.json, mỗi tính năng / loại cảnh báo một dòng true (hiện) / false (ẩn):
         /// face, plate, fireSmoke, crowd, restrictedArea, restrictedAreaFace, fight. Thiếu khóa = hiện.
         /// Vẫn đọc được file cũ baocao.json (khóa khuonMat, bienSo, anNinh...) nếu chưa có features.json.
-        /// Không có file nào thì tạo features.json bật hết (máy mới cài); file lỗi -> giữ mặc định (hiện hết).
+        /// Không có file nào thì tạo features.json chỉ bật plate và fireSmoke; file lỗi -> giữ mặc định (hiện hết).
         /// </summary>
         public static void LoadBaoCaoConfig()
         {
@@ -114,12 +114,14 @@ namespace STM_KhaiThac_AnNinh.Core.Common
                     string oldRoot = Path.Combine(Application.StartupPath, "baocao.json");
                     if (!File.Exists(old) && !File.Exists(oldRoot))
                     {
-                        // máy mới: tạo features.json bật hết (đúng như mặc định) để có sẵn file mà sửa
-                        JsonConfigFile.Save(path, new { face = true, plate = true, fireSmoke = true, crowd = true, restrictedArea = true, restrictedAreaFace = true, fight = true });
-                        return;
+                        // máy mới: tạo features.json chỉ bật biển số và khói cháy (giống file trong bộ cài), rồi đọc như thường
+                        JsonConfigFile.Save(path, new { face = false, plate = true, fireSmoke = true, crowd = false, restrictedArea = false, restrictedAreaFace = false, fight = false });
                     }
-                    path = File.Exists(old) ? old : oldRoot;   // file cũ
-                    legacy = true;
+                    else
+                    {
+                        path = File.Exists(old) ? old : oldRoot;   // file cũ
+                        legacy = true;
+                    }
                 }
                 var cfg = Newtonsoft.Json.Linq.JObject.Parse(File.ReadAllText(path));
 
