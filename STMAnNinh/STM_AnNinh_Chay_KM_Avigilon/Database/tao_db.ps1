@@ -44,7 +44,10 @@ function Invoke-Psql([string]$db, [string[]]$extra) {
 
 $scripts = Get-ChildItem $PSScriptRoot -Filter "V*__*.sql" | ForEach-Object {
     if ($_.Name -match '^V(\d+)__(.+)\.sql$') {
-        [pscustomobject]@{ Version = [int]$Matches[1]; Name = $Matches[2]; Path = $_.FullName; Checksum = Get-ScriptChecksum $_.FullName }
+        # tên được ghép vào câu SQL và lệnh \echo của psql (psql chạy lệnh shell trong dấu `): chỉ nhận chữ, số, gạch dưới
+        $version, $name = [int]$Matches[1], $Matches[2]
+        if ($name -notmatch '\A[A-Za-z0-9_]+\z') { throw "Tên file '$($_.Name)' không hợp lệ: phần sau V<số>__ chỉ gồm chữ không dấu, số và gạch dưới." }
+        [pscustomobject]@{ Version = $version; Name = $name; Path = $_.FullName; Checksum = Get-ScriptChecksum $_.FullName }
     }
 } | Sort-Object Version
 if (-not $scripts) { throw "Không có file Vxxx__*.sql trong $PSScriptRoot" }
@@ -90,7 +93,7 @@ try {
         [void]$sb.AppendLine("create table if not exists tbl_schema_versions (module varchar(50) not null, version integer not null, name varchar(200) not null, checksum varchar(64) not null, applied_at timestamp not null default now(), primary key (module, version));")
         foreach ($s in $pending) {
             [void]$sb.AppendLine("\echo Áp dụng V$('{0:000}' -f $s.Version)__$($s.Name)")
-            [void]$sb.AppendLine("\i '$($s.Path.Replace('\', '/'))'")
+            [void]$sb.AppendLine("\i '$($s.Path.Replace('\', '/').Replace("'", "''"))'")
             [void]$sb.AppendLine("insert into tbl_schema_versions (module, version, name, checksum) values ('$Module', $($s.Version), '$($s.Name)', '$($s.Checksum)');")
         }
         [void]$sb.AppendLine("commit;")
