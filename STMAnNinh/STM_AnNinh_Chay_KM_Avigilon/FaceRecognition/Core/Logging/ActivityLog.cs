@@ -169,7 +169,7 @@ namespace STM_AnNinh.Core.Logging
         #region dựng dòng log
         static LogEntry Build(string category, string action, string description, string target, string permission, string result, object detail, string asLogin)
         {
-            Configuration configs = AppState.configs;
+            Configuration configs = DatabaseReady ? AppState.configs : null;
             User user = AccessManager.currentUser;
             bool self = asLogin == null && user != null;
 
@@ -294,9 +294,15 @@ namespace STM_AnNinh.Core.Logging
             }
         }
 
+        // AppState.configs tự kết nối CSDL ở lần chạm đầu và thoát phần mềm nếu lỗi: chỉ dùng sau khi DatabaseBootstrap xong
+        static bool DatabaseReady
+        {
+            get { return STM_AnNinh.Core.Startup.DatabaseBootstrap.Current != null; }
+        }
+
         static void WriteDb(LogEntry e)
         {
-            Configuration configs = AppState.configs;
+            Configuration configs = DatabaseReady ? AppState.configs : null;
             if (configs == null || configs.Repo == null) throw new InvalidOperationException("Chưa kết nối CSDL");
             configs.Repo.Logs.Write(e);
         }

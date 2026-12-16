@@ -94,7 +94,8 @@ namespace STM_AnNinh.Forms.Setup.General
             txtKeyES.Text = c.KeyES;
 
             NapCauHinhVms(c.Video ?? new VideoPlaybackConfig());
-            var legacyMqtt = AppState.configs != null ? AppState.configs.thongTinMQTTServer : null;
+            // lúc khởi động chưa có CSDL: chạm vào AppState.configs sẽ tạo Configuration, báo lỗi kết nối và thoát phần mềm
+            var legacyMqtt = !isStartup && AppState.configs != null ? AppState.configs.thongTinMQTTServer : null;
             bool migrate = legacyMqtt != null && legacyMqtt.isSuDungMQTT;
             original.Mqtt = ConnectionConfigStore.LoadMqtt(migrate ? legacyMqtt.serverIP : null, migrate ? legacyMqtt.serverPort : 0) ?? original.Mqtt;
             FillMqtt(original.Mqtt ?? new MqttEndpointConfig());
