@@ -102,7 +102,8 @@ namespace STM_AnNinh.Core.Video
                     return;
                 }
 
-                string url = ("http://" + vmsIp + ":" + cfg.RecordPort + "/record/" + file.Location).Replace(@"\", "/");
+                string url = ("http://" + vmsIp + ":" + cfg.RecordPort + "/record/" + file.Location).Replace(@"\", "/")
+                    .Replace("\"", "%22");   // dữ liệu bản ghi: không cho dấu " thoát khỏi tham số của ffmpeg và VLC
                 double second = (at - file.CreationTime).TotalSeconds;
                 int start = (int)Math.Max(0, Math.Floor(second - Math.Max(0, cfg.SecondsBefore)));
                 int stop = (int)Math.Ceiling(Math.Max(second, 0) + Math.Max(1, cfg.SecondsAfter));

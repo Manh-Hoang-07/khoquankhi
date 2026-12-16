@@ -129,6 +129,8 @@ namespace STM_KhaiThac_AnNinh.Core.Video
                 fileVideo = "http://" + ipView100 + ":" + Configuration.vmsRecordPort + "/record/" + fileVideo;
 
                 fileVideo = fileVideo.Replace(@"\", "/");
+                // đường dẫn lấy từ dữ liệu bản ghi: mã hóa dấu " để nó không thoát khỏi tham số của ffmpeg và VLC
+                fileVideo = fileVideo.Replace("\"", "%22");
 
                 // VMS mới yêu cầu token cho /record/ (không có token trả 401). Lấy ở luồng nền để không treo giao diện.
                 string host = ipView100;
@@ -165,14 +167,15 @@ namespace STM_KhaiThac_AnNinh.Core.Video
                 AppLog.Add(LogType.Info, LogModule.App, "[XemVideo] Mở trình phát VLC", data: new { vlc = AppState.configs.vlcLink, exists = File.Exists(AppState.configs.vlcLink), ip = ipView100, hasToken = !string.IsNullOrEmpty(token) });
                 Process process = new Process();
                 ProcessStartInfo startInfo = new ProcessStartInfo();
-                startInfo.WindowStyle = ProcessWindowStyle.Hidden;
                 startInfo.WorkingDirectory = Path.GetDirectoryName(AppState.configs.vlcLink);
-                startInfo.FileName = "cmd.exe";
-                startInfo.Arguments = "/c vlc.exe " + thamSo;
+                // chạy thẳng vlc.exe, không qua cmd: & | trong đường dẫn sẽ bị cmd hiểu là lệnh
+                startInfo.FileName = Path.Combine(startInfo.WorkingDirectory, "vlc.exe");
+                startInfo.UseShellExecute = false;
+                startInfo.Arguments = thamSo;
 
                 process.StartInfo = startInfo;
                 process.Start();
-                AppLog.Add(LogType.Info, LogModule.App, "[XemVideo] Đã chạy cmd", data: new { pid = process.Id });
+                AppLog.Add(LogType.Info, LogModule.App, "[XemVideo] Đã mở VLC", data: new { pid = process.Id });
             }
             catch (Exception ex)
             {
