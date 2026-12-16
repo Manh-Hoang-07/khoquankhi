@@ -12,13 +12,29 @@ namespace STM_AnNinh.Core.Backup
     /// <summary>Gọi pg_dump / pg_restore / psql với kết nối của phần mềm. Mật khẩu truyền qua biến môi trường, không nằm trên dòng lệnh.</summary>
     public static class PgTools
     {
-        /// <summary>Ưu tiên bản đi kèm bộ cài (thư mục pgtools cạnh exe), sau đó bản PostgreSQL mới nhất cài trên máy.</summary>
+        /// <summary>Tìm công cụ theo thư mục đã thiết lập trên máy này (backup.json).</summary>
         public static string Find(string exeName)
         {
-            var dirs = new List<string> { Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "pgtools") };
-            foreach (var folder in new[] { Environment.SpecialFolder.ProgramFiles, Environment.SpecialFolder.ProgramFilesX86 })
+            return Find(exeName, BackupSettings.Load().PgToolsFolder);
+        }
+
+        /// <summary>
+        /// Có chỉ định thư mục thì chỉ lấy ở đó, sai thì báo lỗi chứ không tự dùng bản khác.
+        /// Để trống thì lấy bản PostgreSQL mới nhất cài trên máy. Phần mềm không kèm các công cụ này.
+        /// </summary>
+        public static string Find(string exeName, string folder)
+        {
+            if (!string.IsNullOrWhiteSpace(folder))
             {
-                string root = Path.Combine(Environment.GetFolderPath(folder), "PostgreSQL");
+                string configured = Path.Combine(folder.Trim(), exeName);
+                if (File.Exists(configured)) return configured;
+                throw new InvalidOperationException("Không tìm thấy " + exeName + " trong thư mục công cụ PostgreSQL đã thiết lập: " + folder);
+            }
+
+            var dirs = new List<string>();
+            foreach (var special in new[] { Environment.SpecialFolder.ProgramFiles, Environment.SpecialFolder.ProgramFilesX86 })
+            {
+                string root = Path.Combine(Environment.GetFolderPath(special), "PostgreSQL");
                 if (!Directory.Exists(root)) continue;
                 dirs.AddRange(Directory.GetDirectories(root)
                     .OrderByDescending(d => { int v; return int.TryParse(Path.GetFileName(d), out v) ? v : 0; })
@@ -29,7 +45,7 @@ namespace STM_AnNinh.Core.Backup
                 string path = Path.Combine(d, exeName);
                 if (File.Exists(path)) return path;
             }
-            throw new InvalidOperationException("Không tìm thấy " + exeName + ". Cài PostgreSQL (hoặc bộ công cụ dòng lệnh) trên máy này, hoặc chép vào thư mục pgtools cạnh phần mềm.");
+            throw new InvalidOperationException("Không tìm thấy " + exeName + ". Cài PostgreSQL trên máy này, hoặc chọn thư mục chứa " + exeName + " ở tab Cài đặt của Sao lưu & phục hồi.");
         }
 
         /// <summary>Chạy công cụ và chờ xong; mã thoát khác 0 thì ném lỗi kèm phần cuối của stderr.</summary>

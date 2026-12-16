@@ -18,6 +18,8 @@ namespace STM_AnNinh.Core.Backup
         public string CopyFolder { get; set; } = "";
         public int KeepDaily { get; set; } = 14;
         public int KeepMonthly { get; set; } = 12;
+        /// <summary>Thư mục chứa pg_dump, pg_restore, psql; để trống là lấy từ bản PostgreSQL mới nhất cài trên máy.</summary>
+        public string PgToolsFolder { get; set; } = "";
 
         public static string FilePath
         {

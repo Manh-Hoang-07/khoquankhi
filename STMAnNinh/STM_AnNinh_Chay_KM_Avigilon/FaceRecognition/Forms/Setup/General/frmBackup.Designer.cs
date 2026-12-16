@@ -18,6 +18,12 @@ namespace STM_AnNinh.Forms.Setup.General
         private void InitializeComponent()
         {
             this.tabMain = new System.Windows.Forms.TabControl();
+            this.grpPgTools = new System.Windows.Forms.GroupBox();
+            this.lblPgTools = new System.Windows.Forms.Label();
+            this.txtPgTools = new System.Windows.Forms.TextBox();
+            this.btnBrowsePgTools = new System.Windows.Forms.Button();
+            this.lblPgToolsHint = new System.Windows.Forms.Label();
+            this.grpPgTools.SuspendLayout();
             this.tabBackups = new System.Windows.Forms.TabPage();
             this.grpStatus = new System.Windows.Forms.GroupBox();
             this.lblLastCaption = new System.Windows.Forms.Label();
@@ -84,7 +90,7 @@ namespace STM_AnNinh.Forms.Setup.General
             this.tabMain.Controls.Add(this.tabSettings);
             this.tabMain.Location = new System.Drawing.Point(12, 12);
             this.tabMain.Name = "tabMain";
-            this.tabMain.Size = new System.Drawing.Size(640, 458);
+            this.tabMain.Size = new System.Drawing.Size(640, 550);
             this.tabMain.SelectedIndex = 0;
             this.tabMain.SelectedIndexChanged += new System.EventHandler(this.tabMain_SelectedIndexChanged);
             //
@@ -167,7 +173,7 @@ namespace STM_AnNinh.Forms.Setup.General
             this.grpList.Controls.Add(this.dgvBackups);
             this.grpList.Location = new System.Drawing.Point(11, 128);
             this.grpList.Name = "grpList";
-            this.grpList.Size = new System.Drawing.Size(610, 190);
+            this.grpList.Size = new System.Drawing.Size(610, 282);
             this.grpList.Text = "Các bản sao lưu";
             this.grpList.TabStop = false;
             //
@@ -180,7 +186,7 @@ namespace STM_AnNinh.Forms.Setup.General
             this.colFile});
             this.dgvBackups.Location = new System.Drawing.Point(16, 24);
             this.dgvBackups.Name = "dgvBackups";
-            this.dgvBackups.Size = new System.Drawing.Size(580, 154);
+            this.dgvBackups.Size = new System.Drawing.Size(580, 246);
             this.dgvBackups.AllowUserToAddRows = false;
             this.dgvBackups.AllowUserToDeleteRows = false;
             this.dgvBackups.AllowUserToResizeRows = false;
@@ -197,7 +203,7 @@ namespace STM_AnNinh.Forms.Setup.General
             this.grpRestore.Controls.Add(this.txtPassword);
             this.grpRestore.Controls.Add(this.btnRestoreSelected);
             this.grpRestore.Controls.Add(this.btnRestoreFile);
-            this.grpRestore.Location = new System.Drawing.Point(11, 324);
+            this.grpRestore.Location = new System.Drawing.Point(11, 416);
             this.grpRestore.Name = "grpRestore";
             this.grpRestore.Size = new System.Drawing.Size(610, 98);
             this.grpRestore.Text = "Phục hồi";
@@ -243,6 +249,7 @@ namespace STM_AnNinh.Forms.Setup.General
             this.tabSettings.Controls.Add(this.grpSchedule);
             this.tabSettings.Controls.Add(this.grpStorage);
             this.tabSettings.Controls.Add(this.grpKeep);
+            this.tabSettings.Controls.Add(this.grpPgTools);
             this.tabSettings.Controls.Add(this.lblKeyHint);
             this.tabSettings.Location = new System.Drawing.Point(4, 24);
             this.tabSettings.Name = "tabSettings";
@@ -421,9 +428,55 @@ namespace STM_AnNinh.Forms.Setup.General
             this.numKeepMonthly.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
             this.numKeepMonthly.Value = new decimal(new int[] { 12, 0, 0, 0 });
             //
+            // grpPgTools
+            //
+            this.grpPgTools.Controls.Add(this.lblPgTools);
+            this.grpPgTools.Controls.Add(this.txtPgTools);
+            this.grpPgTools.Controls.Add(this.btnBrowsePgTools);
+            this.grpPgTools.Controls.Add(this.lblPgToolsHint);
+            this.grpPgTools.Location = new System.Drawing.Point(11, 350);
+            this.grpPgTools.Size = new System.Drawing.Size(610, 86);
+            this.grpPgTools.Name = "grpPgTools";
+            this.grpPgTools.TabStop = false;
+            this.grpPgTools.Text = "Công cụ PostgreSQL";
+            //
+            // lblPgTools
+            //
+            this.lblPgTools.Location = new System.Drawing.Point(16, 27);
+            this.lblPgTools.Size = new System.Drawing.Size(90, 15);
+            this.lblPgTools.AutoSize = true;
+            this.lblPgTools.Name = "lblPgTools";
+            this.lblPgTools.Text = "Thư mục công cụ:";
+            //
+            // txtPgTools
+            //
+            this.txtPgTools.AutoSize = false;
+            this.txtPgTools.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtPgTools.Location = new System.Drawing.Point(140, 24);
+            this.txtPgTools.Size = new System.Drawing.Size(370, 25);
+            this.txtPgTools.Name = "txtPgTools";
+            //
+            // btnBrowsePgTools
+            //
+            this.btnBrowsePgTools.Location = new System.Drawing.Point(516, 24);
+            this.btnBrowsePgTools.Size = new System.Drawing.Size(80, 25);
+            this.btnBrowsePgTools.Name = "btnBrowsePgTools";
+            this.btnBrowsePgTools.Text = "Chọn...";
+            this.btnBrowsePgTools.UseVisualStyleBackColor = true;
+            this.btnBrowsePgTools.Click += new System.EventHandler(this.btnBrowsePgTools_Click);
+            //
+            // lblPgToolsHint
+            //
+            this.lblPgToolsHint.Location = new System.Drawing.Point(140, 55);
+            this.lblPgToolsHint.Size = new System.Drawing.Size(90, 15);
+            this.lblPgToolsHint.AutoSize = true;
+            this.lblPgToolsHint.ForeColor = System.Drawing.Color.DimGray;
+            this.lblPgToolsHint.Name = "lblPgToolsHint";
+            this.lblPgToolsHint.Text = "Để trống: dùng bản PostgreSQL mới nhất cài trên máy này.";
+            //
             // lblKeyHint
             //
-            this.lblKeyHint.Location = new System.Drawing.Point(11, 354);
+            this.lblKeyHint.Location = new System.Drawing.Point(11, 446);
             this.lblKeyHint.Name = "lblKeyHint";
             this.lblKeyHint.Size = new System.Drawing.Size(610, 50);
             this.lblKeyHint.Text = "Bản sao lưu không chứa key mã hóa. Hãy xuất key ở Cấu hình CSDL > Key mã hóa và cất riêng, nếu không khi phục hồi trên máy khác sẽ không đọc được mật khẩu camera, SMTP, Zalo. Ảnh và video cảnh báo cũng không nằm trong bản sao lưu.";
@@ -436,7 +489,7 @@ namespace STM_AnNinh.Forms.Setup.General
             this.panelFooter.Controls.Add(this.btnClose);
             this.panelFooter.Controls.Add(this.progressBar);
             this.panelFooter.Controls.Add(this.lblStatus);
-            this.panelFooter.Location = new System.Drawing.Point(0, 482);
+            this.panelFooter.Location = new System.Drawing.Point(0, 574);
             this.panelFooter.Name = "panelFooter";
             this.panelFooter.Size = new System.Drawing.Size(664, 48);
             this.panelFooter.BackColor = System.Drawing.Color.FromArgb(240, 240, 240);
@@ -526,7 +579,7 @@ namespace STM_AnNinh.Forms.Setup.General
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
             this.CancelButton = this.btnClose;
-            this.ClientSize = new System.Drawing.Size(664, 530);
+            this.ClientSize = new System.Drawing.Size(664, 622);
             this.Controls.Add(this.tabMain);
             this.Controls.Add(this.panelFooter);
             this.Font = new System.Drawing.Font("Segoe UI", 9F);
@@ -560,12 +613,19 @@ namespace STM_AnNinh.Forms.Setup.General
             ((System.ComponentModel.ISupportInitialize)(this.dgvBackups)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numKeepDaily)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numKeepMonthly)).EndInit();
+            this.grpPgTools.ResumeLayout(false);
+            this.grpPgTools.PerformLayout();
             this.ResumeLayout(false);
         }
 
         #endregion
 
         private System.Windows.Forms.TabControl tabMain;
+        private System.Windows.Forms.GroupBox grpPgTools;
+        private System.Windows.Forms.Label lblPgTools;
+        private System.Windows.Forms.TextBox txtPgTools;
+        private System.Windows.Forms.Button btnBrowsePgTools;
+        private System.Windows.Forms.Label lblPgToolsHint;
         private System.Windows.Forms.TabPage tabBackups;
         private System.Windows.Forms.GroupBox grpStatus;
         private System.Windows.Forms.Label lblLastCaption;

@@ -64,7 +64,7 @@ CMS-AIS > Hệ thống > **Sao lưu & phục hồi** (quyền `system.backup`; p
 - Thiết lập theo từng máy, lưu ở `backup.json` cạnh `connection.json`. Chỉ bật tự động trên một máy. Lịch chạy khi CMS-AIS đang mở, lỡ giờ thì chạy bù.
 - Sao lưu bằng `pg_dump -Fc`, đọc kiểm tra file rồi mới nhận. Chỉ bản tự động bị xoay vòng.
 - Phục hồi nạp vào CSDL tạm, kiểm tra xong mới đổi tên vào chỗ CSDL đang dùng. CSDL cũ còn lại với tên `<csdl>_before_restore_<thời điểm>`, xóa tay khi không cần. Tài khoản kết nối cần quyền tạo, đổi tên CSDL và ngắt kết nối khác (ví dụ `postgres`).
-- Cần `pg_dump`, `pg_restore`, `psql`: lấy từ thư mục `pgtools` cạnh exe (bộ cài lấy từ `Installer\pgtools\`, không nằm trong git), không có thì tìm trong `C:\Program Files\PostgreSQL\*\bin`.
+- Cần `pg_dump`, `pg_restore`, `psql`, cùng hoặc mới hơn phiên bản máy chủ. Bộ cài không kèm các công cụ này: phần mềm lấy từ thư mục chọn ở tab Cài đặt (`PgToolsFolder` trong `backup.json`), để trống thì lấy bản mới nhất trong `C:\Program Files\PostgreSQL\*\bin`. Máy làm sao lưu phải cài PostgreSQL hoặc có bộ công cụ này.
 - PostgreSQL 18 bản mới ghi tùy chọn cột `pg_attver` vào bản dump, bản cũ hơn không nhận. Phần phục hồi tự bỏ các dòng này; nếu phục hồi tay bằng `pg_restore` thì phải tự lọc.
 - Không nằm trong bản sao lưu: key mã hóa (xuất riêng ở Cấu hình CSDL > Key mã hóa), ảnh và video, Elasticsearch.
 

@@ -52,6 +52,7 @@ namespace STM_AnNinh.Forms.Setup.General
             dtpTime.Value = DateTime.Today.AddHours(settings.Hour).AddMinutes(settings.Minute);
             txtFolder.Text = settings.Folder;
             txtCopyFolder.Text = settings.CopyFolder;
+            txtPgTools.Text = settings.PgToolsFolder;
             numKeepDaily.Value = Math.Min(numKeepDaily.Maximum, Math.Max(numKeepDaily.Minimum, settings.KeepDaily));
             numKeepMonthly.Value = Math.Min(numKeepMonthly.Maximum, Math.Max(numKeepMonthly.Minimum, settings.KeepMonthly));
             grpRestore.Visible = AccessManager.Can(RestorePermission);
@@ -117,6 +118,7 @@ namespace STM_AnNinh.Forms.Setup.General
                 CopyFolder = txtCopyFolder.Text.Trim(),
                 KeepDaily = (int)numKeepDaily.Value,
                 KeepMonthly = (int)numKeepMonthly.Value,
+                PgToolsFolder = txtPgTools.Text.Trim(),
             };
             try
             {
@@ -127,11 +129,9 @@ namespace STM_AnNinh.Forms.Setup.General
                 if (edited.CopyFolder.Length > 0 && string.Equals(Path.GetFullPath(edited.CopyFolder).TrimEnd('\\'), Path.GetFullPath(edited.Folder).TrimEnd('\\'), StringComparison.OrdinalIgnoreCase))
                     throw new InvalidOperationException("Nơi chép thêm đang trùng với thư mục lưu.");
                 Directory.CreateDirectory(edited.Folder);
-                if (edited.Enabled)
-                {
-                    PgTools.Find("pg_dump.exe");
-                    PgTools.Find("pg_restore.exe");
-                }
+                if (edited.Enabled || edited.PgToolsFolder.Length > 0)
+                    foreach (string tool in new[] { "pg_dump.exe", "pg_restore.exe", "psql.exe" })
+                        PgTools.Find(tool, edited.PgToolsFolder);
                 edited.Save();
             }
             catch (Exception ex)
@@ -251,6 +251,11 @@ namespace STM_AnNinh.Forms.Setup.General
         void btnBrowseCopyFolder_Click(object sender, EventArgs e)
         {
             Browse(txtCopyFolder);
+        }
+
+        void btnBrowsePgTools_Click(object sender, EventArgs e)
+        {
+            Browse(txtPgTools);
         }
 
         void Browse(TextBox target)
