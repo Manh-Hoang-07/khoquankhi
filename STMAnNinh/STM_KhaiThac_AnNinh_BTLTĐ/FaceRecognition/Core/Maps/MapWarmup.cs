@@ -1,6 +1,8 @@
 using System;
 using System.Drawing;
+using System.IO;
 using System.Windows.Forms;
+using CefSharp;
 using CefSharp.WinForms;
 using STM_KhaiThac_AnNinh.Core.Common;
 using STM_KhaiThac_AnNinh.Core.Logging;
@@ -15,6 +17,22 @@ namespace STM_KhaiThac_AnNinh.Core.Maps
     {
         static Form holder;
 
+        /// <summary>
+        /// Khởi tạo Chromium với thư mục dữ liệu riêng cho phần mềm này, gọi trước khi tạo trình duyệt nhúng đầu tiên.
+        /// Chromium khóa thư mục dữ liệu: để mặc định thì hai phần mềm mở cùng lúc sẽ giành nhau, một bên không hiện bản đồ.
+        /// </summary>
+        public static void InitializeCef()
+        {
+            if (Cef.IsInitialized == true) return;
+            var settings = new CefSettings
+            {
+                RootCachePath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                    "CMS-AIS", "Chromium", Path.GetFileNameWithoutExtension(Application.ExecutablePath))
+            };
+            if (!Cef.Initialize(settings))
+                AppLog.Add(LogType.Error, LogModule.UI, "Không khởi tạo được Chromium cho bản đồ");
+        }
+
         public static void Start(Form owner)
         {
             if (holder != null || !MapView.UseOffline) return;
@@ -23,6 +41,7 @@ namespace STM_KhaiThac_AnNinh.Core.Maps
             try
             {
                 // trình duyệt chỉ chạy khi control đã được tạo thật: đặt trong một cửa sổ nằm ngoài màn hình
+                InitializeCef();
                 holder = new OffscreenForm { Owner = owner };
                 holder.Controls.Add(new ChromiumWebBrowser(url) { Dock = DockStyle.Fill });
                 holder.Show();
