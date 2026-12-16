@@ -6270,7 +6270,7 @@
     <value>14, 304</value>
   </data>
   <data name="grpMap.Size" type="System.Drawing.Size, System.Drawing">
-    <value>1026, 116</value>
+    <value>1026, 96</value>
   </data>
   <data name="hdr_grpMap.Location" type="System.Drawing.Point, System.Drawing">
     <value>3, 0</value>
@@ -6285,13 +6285,13 @@
     <value>1014, 1</value>
   </data>
   <data name="txtMapServerUrl.Location" type="System.Drawing.Point, System.Drawing">
-    <value>160, 27</value>
+    <value>230, 31</value>
   </data>
   <data name="txtMapServerUrl.Size" type="System.Drawing.Size, System.Drawing">
-    <value>560, 23</value>
+    <value>490, 23</value>
   </data>
   <data name="btnTestMapServer.Location" type="System.Drawing.Point, System.Drawing">
-    <value>732, 25</value>
+    <value>732, 29</value>
   </data>
   <data name="btnTestMapServer.Size" type="System.Drawing.Size, System.Drawing">
     <value>100, 27</value>
@@ -6300,7 +6300,7 @@
     <value>Kiểm tra</value>
   </data>
   <data name="lblMapTestResult.Location" type="System.Drawing.Point, System.Drawing">
-    <value>160, 54</value>
+    <value>230, 62</value>
   </data>
   <data name="lblMapTestResult.Text" xml:space="preserve">
     <value>Máy chủ bản đồ trong mạng LAN, ví dụ http://192.168.1.115:15020</value>
@@ -6309,13 +6309,13 @@
     <value>True</value>
   </data>
   <data name="radMapOffline.Location" type="System.Drawing.Point, System.Drawing">
-    <value>14, 28</value>
+    <value>134, 33</value>
   </data>
   <data name="radMapOffline.Size" type="System.Drawing.Size, System.Drawing">
-    <value>110, 19</value>
+    <value>75, 19</value>
   </data>
   <data name="radMapOffline.Text" xml:space="preserve">
-    <value>Bản đồ offline</value>
+    <value>Tùy chọn</value>
   </data>
   <data name="&gt;&gt;radMapOffline.Name" xml:space="preserve">
     <value>radMapOffline</value>
@@ -6333,7 +6333,7 @@
     <value>True</value>
   </data>
   <data name="radMapGoogle.Location" type="System.Drawing.Point, System.Drawing">
-    <value>14, 84</value>
+    <value>14, 33</value>
   </data>
   <data name="radMapGoogle.Size" type="System.Drawing.Size, System.Drawing">
     <value>100, 19</value>
@@ -6357,13 +6357,13 @@
     <value>True</value>
   </data>
   <data name="lblGoogleApiKey.Location" type="System.Drawing.Point, System.Drawing">
-    <value>729, 86</value>
+    <value>230, 62</value>
   </data>
   <data name="lblGoogleApiKey.Size" type="System.Drawing.Size, System.Drawing">
     <value>130, 15</value>
   </data>
   <data name="lblGoogleApiKey.Text" xml:space="preserve">
-    <value>API key (cần internet)</value>
+    <value>API key Google Maps, cần internet</value>
   </data>
   <data name="&gt;&gt;lblGoogleApiKey.Name" xml:space="preserve">
     <value>lblGoogleApiKey</value>
@@ -6378,10 +6378,10 @@
     <value>0</value>
   </data>
   <data name="txtGoogleApiKey.Location" type="System.Drawing.Point, System.Drawing">
-    <value>160, 82</value>
+    <value>230, 31</value>
   </data>
   <data name="txtGoogleApiKey.Size" type="System.Drawing.Size, System.Drawing">
-    <value>560, 23</value>
+    <value>490, 23</value>
   </data>
   <data name="&gt;&gt;txtGoogleApiKey.Name" xml:space="preserve">
     <value>txtGoogleApiKey</value>

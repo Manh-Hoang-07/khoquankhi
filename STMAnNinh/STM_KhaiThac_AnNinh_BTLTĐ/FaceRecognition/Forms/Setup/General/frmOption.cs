@@ -45,8 +45,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
                 toolTip1.SetToolTip(btnFaceKey, "Get key from the service");
                 chkZalo.Text = "Send alerts via Zalo";
                 hdr_grpMap.Text = "Map";
-                radMapOffline.Text = "Offline map";
-                lblGoogleApiKey.Text = "API key (needs internet)";
+                radMapOffline.Text = "Custom";
+                lblGoogleApiKey.Text = "Google Maps API key, needs internet";
                 btnTestMapServer.Text = "Test";
                 lblMapTestResult.Text = "Map server on the LAN, e.g. http://192.168.1.115:15020";
             }
@@ -168,8 +168,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
 
         private void radMap_CheckedChanged(object sender, EventArgs e)
         {
-            txtMapServerUrl.Enabled = btnTestMapServer.Enabled = radMapOffline.Checked;
-            txtGoogleApiKey.Enabled = radMapGoogle.Checked;
+            txtMapServerUrl.Visible = btnTestMapServer.Visible = lblMapTestResult.Visible = radMapOffline.Checked;
+            txtGoogleApiKey.Visible = lblGoogleApiKey.Visible = radMapGoogle.Checked;
         }
 
         private async void btnTestMapServer_Click(object sender, EventArgs e)
