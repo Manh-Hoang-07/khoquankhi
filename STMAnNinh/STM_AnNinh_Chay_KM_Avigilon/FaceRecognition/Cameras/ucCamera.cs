@@ -236,7 +236,7 @@ namespace STM_AnNinh.Cameras
                     DongBoMaDiemGS();
 
                     {
-                        KhoiDongCamera.Chay(currentCamera);
+                        currentCamera.Start();
                         if (currentCamera.videoSourcePlayer != null)
                         {
                             ((Control)currentCamera.videoSourcePlayer).Name = "videoSourcePlayer";
@@ -259,8 +259,7 @@ namespace STM_AnNinh.Cameras
                     else
                         labelCameraName.SafeInvoke(d => d.ForeColor = Color.Red);
 
-                    labelDetectionTime1.SafeInvoke(d => d.Visible = currentCamera.CaptureMode == 1);
-                    lblMotionLevel1.SafeInvoke(d => d.Visible = currentCamera.CaptureMode == 1);
+                    pnlInfoText.SafeInvoke(d => ShowMotionInfo(currentCamera.CaptureMode == 1));
 
                     saveESTimer.Start();
                 }
@@ -341,7 +340,6 @@ namespace STM_AnNinh.Cameras
             {
                 if (currentCamera != null)
                 {
-                    KhoiDongCamera.ChuanBiNgat(currentCamera);
                     currentCamera.SignalToStop();
                 }
             }
@@ -367,7 +365,6 @@ namespace STM_AnNinh.Cameras
                         ((Control)currentCamera.videoSourcePlayer).DoubleClick -= new EventHandler(videoSourcePlayer_DoubleClick);
                         this.panelCamera.Controls.Remove((Control)currentCamera.videoSourcePlayer);
                     }
-                    KhoiDongCamera.ChuanBiNgat(currentCamera);
                     currentCamera.SignalToStop();
                     currentCamera.Stop();
                     currentCamera.CameraError -= new CameraErrorEventHandler(camera_CameraError);
@@ -1082,6 +1079,49 @@ namespace STM_AnNinh.Cameras
         }
         #endregion
 
+        #region thông tin chuyển động ở chân ô camera
+        private bool showMotionInfo = true;
+        private bool arrangingInfoLabels;
+
+        private void ShowMotionInfo(bool show)
+        {
+            showMotionInfo = show;
+            ArrangeInfoLabels();
+        }
+
+        private void infoLabel_TextChanged(object sender, EventArgs e)
+        {
+            ArrangeInfoLabels();
+        }
+
+        private void pnlInfoText_Layout(object sender, LayoutEventArgs e)
+        {
+            ArrangeInfoLabels();
+        }
+
+        // DT và M nằm trong pnlInfoText nên không đè lên các nút; thiếu chỗ thì ẩn DT trước để còn thấy M
+        private void ArrangeInfoLabels()
+        {
+            if (arrangingInfoLabels) return;
+            arrangingInfoLabels = true;
+            try
+            {
+                int left = TextRenderer.MeasureText(labelCameraName.Text, labelCameraName.Font).Width;
+                int dtWidth = labelDetectionTime1.PreferredWidth + 2;
+                bool showDt = showMotionInfo && left + dtWidth + lblMotionLevel1.PreferredWidth <= pnlInfoText.ClientSize.Width;
+
+                labelDetectionTime1.Visible = showDt;
+                lblMotionLevel1.Visible = showMotionInfo;
+                labelDetectionTime1.Left = left;
+                lblMotionLevel1.Left = showDt ? left + dtWidth : left;
+            }
+            finally
+            {
+                arrangingInfoLabels = false;
+            }
+        }
+        #endregion
+
         private void btnImageSetting_Click(object sender, EventArgs e)
         {
             if (AccessManager.currentUser != null)
@@ -1129,8 +1169,7 @@ namespace STM_AnNinh.Cameras
                         else
                             labelCameraName.SafeInvoke(d => d.ForeColor = Color.Red);
 
-                        labelDetectionTime1.SafeInvoke(d => d.Visible = currentCamera.CaptureMode == 1);
-                        lblMotionLevel1.SafeInvoke(d => d.Visible = currentCamera.CaptureMode == 1);
+                        pnlInfoText.SafeInvoke(d => ShowMotionInfo(currentCamera.CaptureMode == 1));
 
                         StartAnalyze();
                     }

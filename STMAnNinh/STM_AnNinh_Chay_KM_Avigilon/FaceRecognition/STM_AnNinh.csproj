@@ -660,8 +660,6 @@
     <Compile Include="Controls\Dialogs\SilverSeaMessageBox.cs" />
     <Compile Include="Cameras\Support\VeNhanhOCamera.cs" />
     <Compile Include="Integration\Api\HangGuiNen.cs" />
-    <Compile Include="Cameras\Support\KhoiDongCamera.cs" />
-    <Compile Include="Cameras\Support\RtspQuaHttpRelay.cs" />
     <Compile Include="Controls\Common\CustomizeControls.cs">
       <SubType>Component</SubType>
     </Compile>

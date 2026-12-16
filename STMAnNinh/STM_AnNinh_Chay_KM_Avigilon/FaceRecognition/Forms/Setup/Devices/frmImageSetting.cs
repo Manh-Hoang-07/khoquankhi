@@ -276,7 +276,7 @@ namespace STM_AnNinh.Forms.Setup.Devices
                         fastRenderingCu = currentCamera.FastRendering;
                         currentCamera.FastRendering = false;
                         if (stopcameraOnClosing)
-                            KhoiDongCamera.Chay(currentCamera);
+                            currentCamera.Start();
                         if (currentCamera.videoSourcePlayer != null)
                         {
                             ((Control)currentCamera.videoSourcePlayer).Dock = DockStyle.Fill;
@@ -416,7 +416,6 @@ namespace STM_AnNinh.Forms.Setup.Devices
 
                     if (stopcameraOnClosing)
                     {
-                        KhoiDongCamera.ChuanBiNgat(currentCamera);
                         currentCamera.SignalToStop();
                         currentCamera.Stop();
                     }

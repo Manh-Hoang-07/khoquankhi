@@ -30,6 +30,7 @@
         {
             this.panelCamera = new System.Windows.Forms.Panel();
             this.panelInfo = new System.Windows.Forms.Panel();
+            this.pnlInfoText = new System.Windows.Forms.Panel();
             this.lblMotionLevel1 = new System.Windows.Forms.Label();
             this.labelDetectionTime1 = new System.Windows.Forms.Label();
             this.labelCameraName = new System.Windows.Forms.Label();
@@ -40,6 +41,7 @@
             this.SaveBSDatabaseWorker = new System.ComponentModel.BackgroundWorker();
             this.backgroundWorkerMotion1 = new System.ComponentModel.BackgroundWorker();
             this.panelInfo.SuspendLayout();
+            this.pnlInfoText.SuspendLayout();
             this.SuspendLayout();
             // 
             // panelCamera
@@ -52,9 +54,7 @@
             // 
             // panelInfo
             // 
-            this.panelInfo.Controls.Add(this.lblMotionLevel1);
-            this.panelInfo.Controls.Add(this.labelDetectionTime1);
-            this.panelInfo.Controls.Add(this.labelCameraName);
+            this.panelInfo.Controls.Add(this.pnlInfoText);
             this.panelInfo.Controls.Add(this.btnQuickAdd);
             this.panelInfo.Controls.Add(this.pnlButtonGap);
             this.panelInfo.Controls.Add(this.btnImageSetting);
@@ -63,7 +63,19 @@
             this.panelInfo.Name = "panelInfo";
             this.panelInfo.Size = new System.Drawing.Size(220, 16);
             this.panelInfo.TabIndex = 1;
-            // 
+            //
+            // pnlInfoText
+            //
+            this.pnlInfoText.Controls.Add(this.lblMotionLevel1);
+            this.pnlInfoText.Controls.Add(this.labelDetectionTime1);
+            this.pnlInfoText.Controls.Add(this.labelCameraName);
+            this.pnlInfoText.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlInfoText.Location = new System.Drawing.Point(0, 0);
+            this.pnlInfoText.Name = "pnlInfoText";
+            this.pnlInfoText.Size = new System.Drawing.Size(180, 16);
+            this.pnlInfoText.TabIndex = 0;
+            this.pnlInfoText.Layout += new System.Windows.Forms.LayoutEventHandler(this.pnlInfoText_Layout);
+            //
             // lblMotionLevel1
             // 
             this.lblMotionLevel1.AutoSize = true;
@@ -72,6 +84,7 @@
             this.lblMotionLevel1.Size = new System.Drawing.Size(38, 13);
             this.lblMotionLevel1.TabIndex = 3;
             this.lblMotionLevel1.Text = "m: 0/0";
+            this.lblMotionLevel1.TextChanged += new System.EventHandler(this.infoLabel_TextChanged);
             // 
             // labelDetectionTime1
             // 
@@ -81,15 +94,17 @@
             this.labelDetectionTime1.Size = new System.Drawing.Size(28, 13);
             this.labelDetectionTime1.TabIndex = 2;
             this.labelDetectionTime1.Text = "dt: 0";
+            this.labelDetectionTime1.TextChanged += new System.EventHandler(this.infoLabel_TextChanged);
             // 
             // labelCameraName
             // 
             this.labelCameraName.Dock = System.Windows.Forms.DockStyle.Fill;
             this.labelCameraName.Location = new System.Drawing.Point(0, 0);
             this.labelCameraName.Name = "labelCameraName";
-            this.labelCameraName.Size = new System.Drawing.Size(204, 16);
+            this.labelCameraName.Size = new System.Drawing.Size(180, 16);
             this.labelCameraName.TabIndex = 0;
             this.labelCameraName.Text = "cam1";
+            this.labelCameraName.TextChanged += new System.EventHandler(this.infoLabel_TextChanged);
             this.labelCameraName.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // btnImageSetting
@@ -148,8 +163,9 @@
             this.Name = "ucCamera";
             this.Size = new System.Drawing.Size(220, 214);
             this.Load += new System.EventHandler(this.ucCamera_Load);
+            this.pnlInfoText.ResumeLayout(false);
+            this.pnlInfoText.PerformLayout();
             this.panelInfo.ResumeLayout(false);
-            this.panelInfo.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -158,6 +174,7 @@
 
         private System.Windows.Forms.Panel panelCamera;
         private System.Windows.Forms.Panel panelInfo;
+        private System.Windows.Forms.Panel pnlInfoText;
         private System.Windows.Forms.Label labelCameraName;
         private System.Windows.Forms.Button btnImageSetting;
         private FontAwesome.Sharp.IconButton btnQuickAdd;
