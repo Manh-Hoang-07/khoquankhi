@@ -1185,9 +1185,6 @@
   <data name="&gt;&gt;icbDL_DSDiemGS.ZOrder" xml:space="preserve">
     <value>3</value>
   </data>
-  <data name="icbDL_DuLieuHeThong.Visible" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
   <data name="icbDL_DuLieuHeThong.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Top</value>
   </data>
@@ -1243,7 +1240,7 @@
     <value>0, 494</value>
   </data>
   <data name="panelSubMenuDuLieu.Size" type="System.Drawing.Size, System.Drawing">
-    <value>230, 170</value>
+    <value>230, 200</value>
   </data>
   <data name="panelSubMenuDuLieu.TabIndex" type="System.Int32, mscorlib">
     <value>30</value>
@@ -2000,9 +1997,6 @@
   </data>
   <data name="msSystem.Text" xml:space="preserve">
     <value>Hệ thống</value>
-  </data>
-  <data name="miDuLieuHeThong.Visible" type="System.Boolean, mscorlib">
-    <value>False</value>
   </data>
   <data name="miDuLieuHeThong.Size" type="System.Drawing.Size, System.Drawing">
     <value>259, 22</value>

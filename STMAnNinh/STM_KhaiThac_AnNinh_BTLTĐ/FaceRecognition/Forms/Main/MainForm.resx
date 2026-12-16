@@ -1140,9 +1140,6 @@
   <data name="&gt;&gt;icbDL_DSDiemGS.ZOrder" xml:space="preserve">
     <value>3</value>
   </data>
-  <data name="icbDL_DuLieuHeThong.Visible" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
   <data name="icbDL_DuLieuHeThong.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Top</value>
   </data>

@@ -138,7 +138,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
 
         #endregion
 
-        static bool CanEdit { get { return PermissionGuard.Has(PermissionGuard.CheckpointManage); } }
+        static bool CanEdit { get { return PermissionGuard.Has(PermissionGuard.SystemDataManage); } }
 
         private void frmDuLieuHeThong_Load(object sender, EventArgs e)
         {
@@ -165,7 +165,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
             AppState.configs.dsGhiChuXuLyCanhBao = GridItems(dgvGhiChu);
 
             AppState.configs.UpdateOption();
-            STM_KhaiThac_AnNinh.Core.Logging.ActivityLog.Record("data", "lists.update", "Cập nhật danh mục nhóm, ghi chú xử lý cảnh báo", permission: "system.option");
+            STM_KhaiThac_AnNinh.Core.Logging.ActivityLog.Record("data", "lists.update", "Cập nhật danh mục nhóm, ghi chú xử lý cảnh báo", permission: "system_data.manage");
 
             if (listSuaNhom.Count > 0)
             {

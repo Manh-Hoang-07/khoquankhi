@@ -56,7 +56,7 @@ namespace STM_AnNinh.Forms.Setup.General
             tabControl1.SelectedIndexChanged += (s, e) => UpdateCount();
         }
 
-        static bool CanEdit { get { return AccessManager.Can("checkpoint.manage"); } }
+        static bool CanEdit { get { return AccessManager.Can("system_data.manage"); } }
 
         private void frmDuLieuHeThong_Load(object sender, EventArgs e)
         {
@@ -82,7 +82,7 @@ namespace STM_AnNinh.Forms.Setup.General
             AppState.configs.dsNhom = GridItems(dgvNhom);
             AppState.configs.dsGhiChuXuLyCanhBao = GridItems(dgvGhiChu);
             AppState.configs.UpdateOption();
-            ActivityLog.Record("data", "lists.update", "Cập nhật danh mục nhóm, ghi chú xử lý cảnh báo", permission: "system.option", detail: new { groups = AppState.configs.dsNhom.Count, notes = AppState.configs.dsGhiChuXuLyCanhBao.Count });
+            ActivityLog.Record("data", "lists.update", "Cập nhật danh mục nhóm, ghi chú xử lý cảnh báo", permission: "system_data.manage", detail: new { groups = AppState.configs.dsNhom.Count, notes = AppState.configs.dsGhiChuXuLyCanhBao.Count });
             ApplyGroupRenames();
         }
 

@@ -20,6 +20,8 @@ namespace STM_KhaiThac_AnNinh.Core.Security
         public const string NotifyManage = "notify.manage";
         public const string SystemLogView = "system_log.view";
         public const string CheckpointManage = "checkpoint.manage";
+        /// <summary>Menu Dữ liệu hệ thống: nhóm, ghi chú xử lý cảnh báo.</summary>
+        public const string SystemDataManage = "system_data.manage";
         public const string EmployeeView = "employee.view";
         public const string EventReportView = "event_report.view";
         public const string ThumbnailReportView = "thumbnail_report.view";
@@ -92,7 +94,8 @@ namespace STM_KhaiThac_AnNinh.Core.Security
                 case SystemConnection: return En ? "Database settings" : "Cấu hình CSDL";
                 case NotifyManage: return En ? "Notifications & recipients" : "Thông báo, người nhận";
                 case SystemLogView: return En ? "System log report" : "Báo cáo nhật ký hệ thống";
-                case CheckpointManage: return En ? "Monitoring points & system data" : "Điểm giám sát, dữ liệu hệ thống";
+                case CheckpointManage: return En ? "Monitoring points" : "Điểm giám sát";
+                case SystemDataManage: return En ? "System data" : "Dữ liệu hệ thống";
                 case UserManage: return En ? "Account management" : "Quản trị tài khoản";
                 default: return code;
             }

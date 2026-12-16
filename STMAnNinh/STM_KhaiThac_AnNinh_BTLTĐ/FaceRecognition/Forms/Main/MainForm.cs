@@ -379,6 +379,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                 bool lg = user.Has("system_log.view"), emp = user.Has("employee.view");
                 bool um = user.Has("user.manage"), so = user.Has("system.option"), nm = user.Has("notify.manage");
                 bool sc = user.Has(PermissionGuard.SystemConnection);
+                bool sd = user.Has(PermissionGuard.SystemDataManage);
                 bool al = user.Has(PermissionGuard.AlertView);   // nhận cảnh báo trực tiếp
                 bool km = StaticPool.isCoKhuonMat, bs = StaticPool.isCoBienSo, an = StaticPool.isCoAnNinh;
 
@@ -402,8 +403,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                 ShowIf(icbHT_ConnectionSettings, sc);
 
                 // Du lieu
-                ShowIf(icbDuLieu, emp);
-                // "Dữ liệu hệ thống" đang ẩn (nút đặt Visible = False)
+                ShowIf(icbDuLieu, emp || sd);
+                ShowIf(icbDL_DuLieuHeThong, sd);
                 ShowIf(icbDL_NguoiNhanCB, emp && nm);
                 ShowIf(icbDL_DSDiemGS, emp);
                 ShowIf(icbDL_DSKhuonMatCB, emp && km);
@@ -418,7 +419,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                 icbHome_Click(this.icbTrangChu, null);
 
                 // vai trò chỉ nhận cảnh báo: mở thẳng màn cảnh báo trực tiếp
-                if (al && !(ev || th || ma || lg || emp || um || so || sc))
+                if (al && !(ev || th || ma || lg || emp || um || so || sc || sd))
                     icbBCCapNhat_Click(icbBCCapNhat, EventArgs.Empty);
 
             }

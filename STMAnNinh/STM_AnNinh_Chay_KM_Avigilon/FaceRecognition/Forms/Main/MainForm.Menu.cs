@@ -277,6 +277,7 @@ namespace STM_AnNinh.Forms.Main
                 // (khuôn mặt / biển số) vẫn ẩn nếu tính năng đó đang tắt trong cấu hình.
                 bool so = user.Has("system.option"), sc = user.Has("system.connection"), nm = user.Has("notify.manage");
                 bool um = user.Has("user.manage"), rm = user.Has("role.manage"), mm = user.Has("machine.manage"), cam = user.Has("camera.manage"), emp = user.Has("employee.view");
+                bool sd = user.Has("system_data.manage");   // Dữ liệu hệ thống
                 bool km = StaticPool.isCoKhuonMat, bs = StaticPool.isCoBienSo;
 
                 // He thong
@@ -291,8 +292,8 @@ namespace STM_AnNinh.Forms.Main
                 ShowIf(icbHT_KetNoiCSDL, sc);
 
                 // Du lieu
-                ShowIf(icbDuLieu, emp);
-                // "Dữ liệu hệ thống" đang ẩn (nút và mục menu đặt Visible = False)
+                ShowIf(icbDuLieu, emp || sd);
+                ShowIf(icbDL_DuLieuHeThong, sd);
                 ShowIf(icbDL_DSDiemGS, emp);
                 ShowIf(icbDL_DSKhuonMatCB, emp && km);
                 ShowIf(icbDL_DSBienSoCB, emp && bs);
@@ -312,7 +313,8 @@ namespace STM_AnNinh.Forms.Main
                 miLogout.Enabled = true;
 
                 // Du lieu
-                ShowIf(msData, emp);
+                ShowIf(msData, emp || sd);
+                ShowIf(miDuLieuHeThong, sd);
                 ShowIf(miNguoiNhanCB, nm);
 
                 // Bao cao: từng báo cáo theo quyền (MainForm.Reports.cs)

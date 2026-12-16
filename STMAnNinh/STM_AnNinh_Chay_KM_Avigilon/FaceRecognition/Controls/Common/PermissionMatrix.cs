@@ -188,8 +188,13 @@ namespace STM_AnNinh.Controls.Common
                     break;
                 case "checkpoint":
                     group = "data";
-                    label = En ? "Monitoring points & system data" : "Điểm giám sát, dữ liệu hệ thống";
-                    tip = En ? "Add, edit, delete monitoring points, locations, schedules." : "Thêm, sửa, xóa điểm giám sát, địa điểm, lịch.";
+                    label = En ? "Monitoring points" : "Điểm giám sát";
+                    tip = En ? "Add, edit, delete monitoring points." : "Thêm, sửa, xóa điểm giám sát.";
+                    break;
+                case "system_data":
+                    group = "data";
+                    label = En ? "System data" : "Dữ liệu hệ thống";
+                    tip = En ? "Opens: Data > System data (watchlist groups, alert handling notes)." : "Mở: Dữ liệu > Dữ liệu hệ thống (nhóm, ghi chú xử lý cảnh báo).";
                     break;
                 case "device":
                     group = "data";
