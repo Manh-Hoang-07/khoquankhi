@@ -1,10 +1,10 @@
-﻿# Build 6 phần mềm và gom bộ cài vào thư mục Dist\ ở gốc kho.
-# Chạy:  powershell -ExecutionPolicy Bypass -File build-all-apps.ps1 [-App AvigilonPlate,AvigilonFireSmoke,KhaiThac,Server,Client,Monitor] [-Parallel]
+﻿# Build 7 phần mềm và gom bộ cài vào thư mục Dist\ ở gốc kho.
+# Chạy:  powershell -ExecutionPolicy Bypass -File build-all-apps.ps1 [-App AvigilonFull,AvigilonPlate,AvigilonFireSmoke,KhaiThac,Server,Client,Monitor] [-Parallel]
 # -NoProtect: đóng gói bản chưa qua .NET Reactor, chỉ để thử.
 # Cần: Visual Studio (MSBuild), Inno Setup 6, .NET Reactor có license. NuGet đã restore sẵn.
 # Dùng lại các script có sẵn: Avigilon\Installer\build_all.ps1 và STMAnNinh\Installer\Build-Package.ps1.
 param(
-    [string[]]$App = @('AvigilonPlate', 'AvigilonFireSmoke', 'KhaiThac', 'Server', 'Client', 'Monitor'),
+    [string[]]$App = @('AvigilonFull', 'AvigilonPlate', 'AvigilonFireSmoke', 'KhaiThac', 'Server', 'Client', 'Monitor'),
     [switch]$NoProtect,
     [switch]$Parallel,   # build cùng lúc, log riêng từng nhóm ở Dist\logs\
     [string]$MSBuild = 'C:\Program Files\Microsoft Visual Studio\18\Insiders\MSBuild\Current\Bin\MSBuild.exe',
@@ -20,6 +20,8 @@ New-Item -ItemType Directory -Force $dist | Out-Null
 
 # Edition: bản tách của Avigilon. Name: tên dùng cho Build-Package.ps1.
 $apps = @{
+    # AvigilonFull: phần mềm Xử lý (bản gộp). Build trước vì bin\x64\Release là nguồn file native cho hai bản tách.
+    AvigilonFull      = @{ Dir = 'STM_AnNinh_Chay_KM_Avigilon'; Edition = 'Full' }
     AvigilonPlate     = @{ Dir = 'STM_AnNinh_Chay_KM_Avigilon'; Edition = 'Plate' }
     AvigilonFireSmoke = @{ Dir = 'STM_AnNinh_Chay_KM_Avigilon'; Edition = 'FireSmoke' }
     KhaiThac          = @{ Dir = 'STM_KhaiThac_AnNinh_BTL*'; Name = 'KhaiThac'; Project = 'FaceRecognition\STM_ANNINH_BaoCao.csproj'; Platform = 'x64' }
@@ -38,7 +40,7 @@ $sequential = $App
 
 if ($Parallel) {
     $sequential = @()
-    # Hai bản Avigilon chung project và thư mục obj nên nằm cùng một nhóm, chạy nối tiếp nhau.
+    # Ba bản Avigilon chung project và thư mục obj nên nằm cùng một nhóm, chạy nối tiếp nhau.
     $groups = $App | Group-Object { if ($apps[$_].Edition) { 'Avigilon' } else { $_ } }
     $logs = Join-Path $dist 'logs'
     New-Item -ItemType Directory -Force $logs | Out-Null
