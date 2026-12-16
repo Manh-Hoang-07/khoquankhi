@@ -49,11 +49,14 @@ namespace STM_AnNinh.Core.Reports
         {
             try
             {
-                string root = Configuration.imageFolder;
-                if (string.IsNullOrEmpty(root)) return null;
                 string rel = Uri.UnescapeDataString(new Uri(url).AbsolutePath).TrimStart('/').Replace('/', '\\');
-                string file = Path.Combine(root, rel);
-                return File.Exists(file) ? file : null;
+                foreach (string root in STM_AnNinh.Core.Storage.StorageFolders.All())
+                {
+                    if (string.IsNullOrEmpty(root)) continue;
+                    string file = Path.Combine(root, rel);
+                    if (File.Exists(file)) return file;
+                }
+                return null;
             }
             catch
             {

@@ -41,11 +41,12 @@ app.use(express.static(path.join(__dirname, 'public')));
     app.use('/node_modules/' + dir, express.static(path.join(__dirname, 'node_modules', dir)));
 });
 //day file anh su kien len mang
-app.use(express.static('C:/DuLieuAnh/'));
-app.use(express.static('D:/DuLieuAnh/'));
+// máy xử lý lưu ảnh được ở nhiều ổ, mỗi ổ một thư mục <ổ>:\DuLieuAnh
+'CDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(function (drive) {
+    app.use(express.static(drive + ':/DuLieuAnh/'));
+});
 app.use(express.static('D:/DuLieuAnhBS/'));
 app.use(express.static('D:/DuLieuAnhKM/'));
-app.use(express.static('E:/DuLieuAnh/'));
 app.use(express.static('E:/DuLieuAnhBS/'));
 app.use(express.static('E:/DuLieuAnhKM/'));
 

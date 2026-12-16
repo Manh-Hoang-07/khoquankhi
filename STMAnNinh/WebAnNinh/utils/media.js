@@ -1,6 +1,7 @@
 // Ảnh, video và tọa độ của một sự kiện, dùng chung cho các báo cáo.
 const crypto = require('crypto');
 const os = require('os');
+const fs = require('fs');
 
 // máy đang chạy web (ảnh nằm ngay trên đĩa, được app.js phát trực tiếp)
 function isThisMachine(ip) {
@@ -46,7 +47,11 @@ function diskPath(link, root) {
     if (!link || /^[A-Za-z]:/.test(link)) return link;
     var rel = String(link).replace(/^\/remote-media\/[^/]+\/[a-f0-9]+\//, '').replace(/^https?:\/\/[^/\\]+/, '').replace(/^[\\/]+/, '');
     try { rel = decodeURIComponent(rel); } catch (e) { /* tên file có dấu % */ }
-    return root + rel.replace(/\//g, '\\');
+    rel = rel.replace(/\//g, '\\');
+    if (fs.existsSync(root + rel) || rel.split('\\').indexOf('..') !== -1) return root + rel;
+    // ảnh của camera lưu ở ổ khác: tìm trong <ổ>:\DuLieuAnh
+    var drive = 'CDEFGHIJKLMNOPQRSTUVWXYZ'.split('').find(function (d) { return fs.existsSync(d + ':\\DuLieuAnh\\' + rel); });
+    return drive ? drive + ':\\DuLieuAnh\\' + rel : root + rel;
 }
 
 // "vĩ độ, kinh độ"; rỗng khi thiếu hoặc bằng 0 (camera chưa gắn tọa độ)
