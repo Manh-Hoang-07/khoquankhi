@@ -202,7 +202,7 @@ namespace STM_AnNinh.Forms.Setup.Devices
                 lblLoi.Text = loi;
                 return;
             }
-            STM_AnNinh.Core.Logging.ActivityLog.Record("device", "device.io_module.save", "Lưu bộ IO", permission: "device.manage");
+            STM_AnNinh.Core.Logging.ActivityLog.Record("device", "device.io_module.save", "Lưu bộ IO", permission: "camera.manage");
             this.DialogResult = DialogResult.OK;
         }
     }
