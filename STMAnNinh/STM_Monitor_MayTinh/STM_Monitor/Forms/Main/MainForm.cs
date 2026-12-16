@@ -1675,6 +1675,29 @@ namespace STM_Monitor.Forms.Main
             Task.Run(() => DongBoThoiGianCamera());
         }
 
+        // Mật khẩu gõ tay vào file ở dạng rõ: mã hóa DPAPI rồi ghi lại. Ghi lỗi thì vẫn đồng bộ giờ, lần sau thử lại.
+        private static void ProtectCameraSyncFile(List<ObjectDongBoThoiGianCam> cameras)
+        {
+            bool changed = false;
+            foreach (ObjectDongBoThoiGianCam cam in cameras)
+            {
+                if (string.IsNullOrEmpty(cam.password) || cam.password.StartsWith(STM_Monitor.Core.Stores.ConnectionStore.SecretPrefix, StringComparison.Ordinal)) continue;
+                cam.password = STM_Monitor.Core.Stores.ConnectionStore.Protect(cam.password);
+                changed = true;
+            }
+            if (!changed) return;
+            try
+            {
+                string path = AppState.configs.dongboThoiGianFile, tmp = path + ".tmp";
+                File.WriteAllText(tmp, JsonConvert.SerializeObject(cameras, Newtonsoft.Json.Formatting.Indented));
+                File.Replace(tmp, path, null);
+            }
+            catch (Exception ex)
+            {
+                AppLog.Add(LogType.Error, LogModule.UI, "Không ghi lại được file đồng bộ giờ với mật khẩu đã mã hóa", ex);
+            }
+        }
+
         private void DongBoThoiGianCamera()
         {
             try
@@ -1685,6 +1708,7 @@ namespace STM_Monitor.Forms.Main
                     if (thongTin != "" && thongTin.Contains("[") && thongTin.Contains("]"))
                     {
                         List<ObjectDongBoThoiGianCam> listDongBoThoiGianCams = JsonConvert.DeserializeObject<List<ObjectDongBoThoiGianCam>>(thongTin);
+                        ProtectCameraSyncFile(listDongBoThoiGianCams);
                         if (listDongBoThoiGianCams.Count > 0)
                         {
                             for (int i = 0; i < listDongBoThoiGianCams.Count; i++)
@@ -1693,11 +1717,11 @@ namespace STM_Monitor.Forms.Main
                                 if (ob.loaiCam == 0)
                                 {
                                     string linkCommand = ob.linkHTTP + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
-                                    Task.Run(() => SendHTTPCommand(linkCommand, ob.username, ob.password));
+                                    Task.Run(() => SendHTTPCommand(linkCommand, ob.username, STM_Monitor.Core.Stores.ConnectionStore.Unprotect(ob.password)));
                                 }
                                 else
                                 {
-                                    Task.Run(() => SendHIKCommand(ob.linkHTTP, ob.username, ob.password));
+                                    Task.Run(() => SendHIKCommand(ob.linkHTTP, ob.username, STM_Monitor.Core.Stores.ConnectionStore.Unprotect(ob.password)));
                                 }    
                                 //SendHTTPCommand(ob.linkHTTP, ob.username, ob.password);
                             }
