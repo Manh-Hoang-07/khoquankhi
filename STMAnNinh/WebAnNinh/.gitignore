@@ -3,3 +3,6 @@
 
 # bật/tắt chức năng theo từng nơi cài (mẫu: configFile/features.example.json)
 configFile/features.json
+
+# ban build .exe (build-exe.ps1)
+dist/

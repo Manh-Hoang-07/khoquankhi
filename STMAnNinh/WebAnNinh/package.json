@@ -2,7 +2,24 @@
   "name": "stmweb",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "app.js",
+  "bin": "app.js",
+  "pkg": {
+    "assets": [
+      "views/**/*",
+      "public/**/*",
+      "node_modules/bootstrap/dist/**/*",
+      "node_modules/font-awesome/css/**/*",
+      "node_modules/font-awesome/fonts/**/*",
+      "node_modules/magnificent/src/**/*",
+      "node_modules/toastr/build/**/*",
+      "node_modules/sweetalert2/dist/**/*",
+      "node_modules/datatables.net/js/**/*",
+      "node_modules/datatables.net-bs/js/**/*",
+      "node_modules/datatables.net-dt/css/**/*",
+      "node_modules/datatables.net-dt/images/**/*"
+    ]
+  },
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
