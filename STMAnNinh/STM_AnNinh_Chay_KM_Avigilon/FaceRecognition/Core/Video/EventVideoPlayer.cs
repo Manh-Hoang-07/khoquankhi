@@ -27,11 +27,11 @@ namespace STM_AnNinh.Core.Video
     /// </summary>
     public static class EventVideoPlayer
     {
-        static readonly string Title = ReportText.T("Xem video", "View video");
+        static readonly string Title = ReportText.T("Video VMS", "VMS video");
         static Db vmsDb;
         static string vmsDbKey;
 
-        /// <summary>Đã khai báo CSDL ghi hình hay chưa (ẩn / khóa nút "Xem video" khi chưa có).</summary>
+        /// <summary>Đã khai báo CSDL ghi hình hay chưa (ẩn / khóa nút "Video VMS" khi chưa có).</summary>
         public static bool IsConfigured
         {
             get

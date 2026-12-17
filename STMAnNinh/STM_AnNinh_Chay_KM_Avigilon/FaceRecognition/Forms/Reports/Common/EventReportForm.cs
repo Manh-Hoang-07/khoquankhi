@@ -72,7 +72,8 @@ namespace STM_AnNinh.Forms.Reports.Common
         {
             if (!ReportText.En) return;
             Text = "EVENT REPORT";
-            btnVideo.Text = "View video";
+            btnVmsVideo.Text = "VMS video";
+            btnAlertVideo.Text = "Alert video";
             lblVehicleKey.Text = "Vehicle";
             lblVehicleColorKey.Text = "Vehicle color";
             lblPlateColorKey.Text = "Plate color";
@@ -82,7 +83,8 @@ namespace STM_AnNinh.Forms.Reports.Common
             btnView.Text = "Full image";
             btnDetail.Text = "Details";
             btnRegBlack.Text = "Register alert plate";
-            toolTip.SetToolTip(btnVideo, "Open the recording around the event time");
+            toolTip.SetToolTip(btnVmsVideo, "Open the VMS recording around the event time");
+            toolTip.SetToolTip(btnAlertVideo, "Open the video recorded by the app when the alert was raised");
         }
 
         void filter_SearchClicked(object sender, EventArgs e) { Search(); }
@@ -92,11 +94,23 @@ namespace STM_AnNinh.Forms.Reports.Common
         void grid_SelectionChanged(object sender, EventArgs e) { ShowPreview(Selected); }
         void grid_CellDoubleClick(object sender, DataGridViewCellEventArgs e) { if (e.RowIndex >= 0) OpenDetail(Selected); }
         void btnView_Click(object sender, EventArgs e) { ViewImages(Selected); }
-        async void btnVideo_Click(object sender, EventArgs e)
+        async void btnVmsVideo_Click(object sender, EventArgs e)
         {
-            btnVideo.Enabled = false;
+            btnVmsVideo.Enabled = false;
             try { await EventVideoPlayer.PlayAsync(this, Selected); }
-            finally { btnVideo.Enabled = Selected != null; }
+            finally { btnVmsVideo.Enabled = Selected != null; }
+        }
+        async void btnAlertVideo_Click(object sender, EventArgs e)
+        {
+            var item = Selected;
+            if (item == null) return;
+            btnAlertVideo.Enabled = false;
+            try { await AlertVideoPlayer.PlayAsync(this, item.ImagePath); }
+            finally { btnAlertVideo.Enabled = true; }
+        }
+        static bool HasAlertVideo(EventItem e)
+        {
+            return e != null && e.Kind == SourceKind.Ai && AlertVideoPlayer.IsRecorded(e.AiType) && !string.IsNullOrEmpty(e.ImagePath);
         }
         void btnSave_Click(object sender, EventArgs e) { ShowSaveMenu(Selected); }
         void DropDownButton_Paint(object sender, PaintEventArgs e) { ReportUi.DrawDropDownArrow(sender, e); }
@@ -398,8 +412,12 @@ namespace STM_AnNinh.Forms.Reports.Common
         {
             bool plate = e != null ? e.Kind == SourceKind.Plate : (filter.Source != null && filter.Source.Kind == SourceKind.Plate);
             picPlate.Visible = plate;
-            btnVideo.Enabled = e != null;
-            btnVideo.Visible = AppState.configs == null || AccessManager.Can("video.view");
+            bool canViewVideo = AppState.configs == null || AccessManager.Can("video.view");
+            btnVmsVideo.Enabled = e != null;
+            btnVmsVideo.Visible = canViewVideo;
+            btnAlertVideo.Visible = canViewVideo && HasAlertVideo(e);
+            // không có Video cảnh báo thì Video VMS chiếm cả hàng
+            tblActions.SetColumnSpan(btnVmsVideo, canViewVideo && HasAlertVideo(e) ? 1 : 2);
             btnSave.Enabled = btnView.Enabled = btnDetail.Enabled = e != null;
             btnRegBlack.Visible = plate;
             btnRegBlack.Enabled = e != null;
@@ -412,7 +430,12 @@ namespace STM_AnNinh.Forms.Reports.Common
             if (e == null) { args.Cancel = true; return; }
             menu.Items.Add(ReportText.T("Xem ảnh lớn", "View image"), null, (s, a) => ViewImages(e));
             menu.Items.Add(ReportText.T("Xem chi tiết", "Details"), null, (s, a) => OpenDetail(e));
-            if (btnVideo.Visible) menu.Items.Add(ReportText.T("Xem video", "View video"), null, async (s, a) => await EventVideoPlayer.PlayAsync(this, e));
+            if (btnVmsVideo.Visible)
+            {
+                menu.Items.Add(new ToolStripMenuItem(ReportText.T("Video VMS", "VMS video"), null, async (s, a) => await EventVideoPlayer.PlayAsync(this, e)) { Name = "miVmsVideo" });
+                if (HasAlertVideo(e))
+                    menu.Items.Add(new ToolStripMenuItem(ReportText.T("Video cảnh báo", "Alert video"), null, async (s, a) => await AlertVideoPlayer.PlayAsync(this, e.ImagePath)) { Name = "miAlertVideo" });
+            }
             if (e.Gps != "")
             {
                 menu.Items.Add(ReportText.T("Xem vị trí trên bản đồ", "Show on map"), null, (s, a) => OpenMap(e.Gps));

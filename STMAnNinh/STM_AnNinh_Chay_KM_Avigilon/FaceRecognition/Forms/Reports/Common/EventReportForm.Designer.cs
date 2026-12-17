@@ -36,7 +36,8 @@ namespace STM_AnNinh.Forms.Reports.Common
             this.lblBadge = new System.Windows.Forms.Label();
             this.tblInfo = new System.Windows.Forms.TableLayoutPanel();
             this.tblActions = new System.Windows.Forms.TableLayoutPanel();
-            this.btnVideo = new FontAwesome.Sharp.IconButton();
+            this.btnVmsVideo = new FontAwesome.Sharp.IconButton();
+            this.btnAlertVideo = new FontAwesome.Sharp.IconButton();
             this.btnSave = new FontAwesome.Sharp.IconButton();
             this.btnView = new FontAwesome.Sharp.IconButton();
             this.btnDetail = new FontAwesome.Sharp.IconButton();
@@ -447,44 +448,70 @@ namespace STM_AnNinh.Forms.Reports.Common
             this.tblActions.ColumnCount = 2;
             this.tblActions.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.tblActions.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.tblActions.Controls.Add(this.btnVideo, 0, 0);
-            this.tblActions.Controls.Add(this.btnSave, 1, 0);
-            this.tblActions.Controls.Add(this.btnView, 0, 1);
-            this.tblActions.Controls.Add(this.btnDetail, 1, 1);
-            this.tblActions.Controls.Add(this.btnRegBlack, 0, 2);
+            this.tblActions.Controls.Add(this.btnVmsVideo, 0, 0);
+            this.tblActions.Controls.Add(this.btnAlertVideo, 1, 0);
+            this.tblActions.Controls.Add(this.btnSave, 0, 1);
+            this.tblActions.Controls.Add(this.btnView, 1, 1);
+            this.tblActions.Controls.Add(this.btnDetail, 0, 2);
+            this.tblActions.SetColumnSpan(this.btnDetail, 2);
+            this.tblActions.Controls.Add(this.btnRegBlack, 0, 3);
             this.tblActions.SetColumnSpan(this.btnRegBlack, 2);
             this.tblActions.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tblActions.Margin = new System.Windows.Forms.Padding(0, 0, 0, 0);
             this.tblActions.Name = "tblActions";
-            this.tblActions.RowCount = 3;
+            this.tblActions.RowCount = 4;
+            this.tblActions.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.tblActions.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.tblActions.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.tblActions.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.tblActions.Size = new System.Drawing.Size(416, 102);
             this.tblActions.TabIndex = 3;
             // 
-            // btnVideo
+            // btnVmsVideo
             // 
-            this.btnVideo.BackColor = System.Drawing.Color.FromArgb(0, 79, 159);
-            this.btnVideo.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnVideo.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.btnVideo.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(0, 79, 159);
-            this.btnVideo.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(0, 98, 196);
-            this.btnVideo.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnVideo.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.btnVideo.ForeColor = System.Drawing.Color.White;
-            this.btnVideo.IconChar = FontAwesome.Sharp.IconChar.CirclePlay;
-            this.btnVideo.IconColor = System.Drawing.Color.White;
-            this.btnVideo.IconFont = FontAwesome.Sharp.IconFont.Auto;
-            this.btnVideo.IconSize = 16;
-            this.btnVideo.Margin = new System.Windows.Forms.Padding(0, 0, 4, 6);
-            this.btnVideo.Name = "btnVideo";
-            this.btnVideo.Size = new System.Drawing.Size(200, 30);
-            this.btnVideo.TabIndex = 0;
-            this.btnVideo.Text = "Xem video";
-            this.btnVideo.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
-            this.btnVideo.UseVisualStyleBackColor = false;
-            this.btnVideo.Click += new System.EventHandler(this.btnVideo_Click);
+            this.btnVmsVideo.BackColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            this.btnVmsVideo.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnVmsVideo.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.btnVmsVideo.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            this.btnVmsVideo.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(0, 98, 196);
+            this.btnVmsVideo.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnVmsVideo.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnVmsVideo.ForeColor = System.Drawing.Color.White;
+            this.btnVmsVideo.IconChar = FontAwesome.Sharp.IconChar.CirclePlay;
+            this.btnVmsVideo.IconColor = System.Drawing.Color.White;
+            this.btnVmsVideo.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            this.btnVmsVideo.IconSize = 16;
+            this.btnVmsVideo.Margin = new System.Windows.Forms.Padding(0, 0, 4, 6);
+            this.btnVmsVideo.Name = "btnVmsVideo";
+            this.btnVmsVideo.Size = new System.Drawing.Size(200, 30);
+            this.btnVmsVideo.TabIndex = 0;
+            this.btnVmsVideo.Text = "Video VMS";
+            this.btnVmsVideo.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.btnVmsVideo.UseVisualStyleBackColor = false;
+            this.btnVmsVideo.Click += new System.EventHandler(this.btnVmsVideo_Click);
+            // 
+            // btnAlertVideo
+            // 
+            this.btnAlertVideo.BackColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            this.btnAlertVideo.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnAlertVideo.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.btnAlertVideo.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            this.btnAlertVideo.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(0, 98, 196);
+            this.btnAlertVideo.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnAlertVideo.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnAlertVideo.ForeColor = System.Drawing.Color.White;
+            this.btnAlertVideo.IconChar = FontAwesome.Sharp.IconChar.Bell;
+            this.btnAlertVideo.IconColor = System.Drawing.Color.White;
+            this.btnAlertVideo.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            this.btnAlertVideo.IconSize = 16;
+            this.btnAlertVideo.Margin = new System.Windows.Forms.Padding(4, 0, 0, 6);
+            this.btnAlertVideo.Name = "btnAlertVideo";
+            this.btnAlertVideo.Size = new System.Drawing.Size(200, 30);
+            this.btnAlertVideo.TabIndex = 0;
+            this.btnAlertVideo.Text = "Video cảnh báo";
+            this.btnAlertVideo.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.btnAlertVideo.UseVisualStyleBackColor = false;
+            this.btnAlertVideo.Click += new System.EventHandler(this.btnAlertVideo_Click);
             // 
             // btnSave
             // 
@@ -500,7 +527,7 @@ namespace STM_AnNinh.Forms.Reports.Common
             this.btnSave.IconColor = System.Drawing.Color.FromArgb(95, 104, 116);
             this.btnSave.IconFont = FontAwesome.Sharp.IconFont.Auto;
             this.btnSave.IconSize = 16;
-            this.btnSave.Margin = new System.Windows.Forms.Padding(4, 0, 0, 6);
+            this.btnSave.Margin = new System.Windows.Forms.Padding(0, 0, 4, 6);
             this.btnSave.Name = "btnSave";
             this.btnSave.Size = new System.Drawing.Size(200, 30);
             this.btnSave.TabIndex = 1;
@@ -525,7 +552,7 @@ namespace STM_AnNinh.Forms.Reports.Common
             this.btnView.IconColor = System.Drawing.Color.FromArgb(95, 104, 116);
             this.btnView.IconFont = FontAwesome.Sharp.IconFont.Auto;
             this.btnView.IconSize = 16;
-            this.btnView.Margin = new System.Windows.Forms.Padding(0, 0, 4, 6);
+            this.btnView.Margin = new System.Windows.Forms.Padding(4, 0, 0, 6);
             this.btnView.Name = "btnView";
             this.btnView.Size = new System.Drawing.Size(200, 30);
             this.btnView.TabIndex = 2;
@@ -548,7 +575,7 @@ namespace STM_AnNinh.Forms.Reports.Common
             this.btnDetail.IconColor = System.Drawing.Color.FromArgb(95, 104, 116);
             this.btnDetail.IconFont = FontAwesome.Sharp.IconFont.Auto;
             this.btnDetail.IconSize = 16;
-            this.btnDetail.Margin = new System.Windows.Forms.Padding(4, 0, 0, 6);
+            this.btnDetail.Margin = new System.Windows.Forms.Padding(0, 0, 0, 6);
             this.btnDetail.Name = "btnDetail";
             this.btnDetail.Size = new System.Drawing.Size(200, 30);
             this.btnDetail.TabIndex = 3;
@@ -582,7 +609,8 @@ namespace STM_AnNinh.Forms.Reports.Common
             // 
             // toolTip
             // 
-            this.toolTip.SetToolTip(this.btnVideo, "Mở video ghi hình quanh thời điểm sự kiện");
+            this.toolTip.SetToolTip(this.btnVmsVideo, "Mở video ghi hình trên VMS quanh thời điểm sự kiện");
+            this.toolTip.SetToolTip(this.btnAlertVideo, "Mở video phần mềm tự ghi từ lúc có cảnh báo");
             // 
             // pager
             // 
@@ -670,7 +698,8 @@ namespace STM_AnNinh.Forms.Reports.Common
         private System.Windows.Forms.Label lblBadge;
         private System.Windows.Forms.TableLayoutPanel tblInfo;
         private System.Windows.Forms.TableLayoutPanel tblActions;
-        private FontAwesome.Sharp.IconButton btnVideo;
+        private FontAwesome.Sharp.IconButton btnVmsVideo;
+        private FontAwesome.Sharp.IconButton btnAlertVideo;
         private FontAwesome.Sharp.IconButton btnSave;
         private FontAwesome.Sharp.IconButton btnView;
         private FontAwesome.Sharp.IconButton btnDetail;

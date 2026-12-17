@@ -55,7 +55,7 @@ namespace STM_AnNinh.Core.Stores
         public string PassESProtected { get; set; }
         public string KeyES { get; set; } = "";
 
-        /// <summary>Xem lại video sự kiện từ máy ghi hình VMS (nút "Xem video" trong báo cáo); null = chưa cấu hình.</summary>
+        /// <summary>Xem lại video sự kiện từ máy ghi hình VMS (nút "Video VMS" trong báo cáo); null = chưa cấu hình.</summary>
         public VideoPlaybackConfig Video { get; set; }
 
         /// <summary>Máy chủ sự kiện MQTT (mục "mqtt"); null = chưa cấu hình.</summary>
