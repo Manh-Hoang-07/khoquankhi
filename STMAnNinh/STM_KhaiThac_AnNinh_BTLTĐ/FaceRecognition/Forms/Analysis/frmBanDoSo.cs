@@ -238,7 +238,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
                 PointLatLng point;
                 if (!MapView.TryParsePoint(list[i].ViDo, list[i].KinhDo, out point)) continue;
                 string id = list[i].MaSoDiemGS.ToString();
-                if (!drawn.Add(id)) continue; // camera đã vẽ ở nhóm trước
+                // camera đã vẽ ở nhóm trước; so theo id dòng vì nhiều điểm chưa đặt mã cùng có point_code = 0
+                if (!drawn.Add(list[i].ID.ToString())) continue;
 
                 if (useOffline && iconUrl == null)
                     using (var stream = new MemoryStream())
@@ -304,7 +305,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
                     {
                         cameras.Add(new ObjectCamera
                         {
-                            tenCam = "Cam an ninh " + camera.Name,
+                            tenCam = camera.Name,
                             linkRTSP = AppState.configs.Repo.RecordingFiles.GetLiveStreamUrl(camera.PointCode, subStream)
                         });
                     }
