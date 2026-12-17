@@ -17,6 +17,11 @@ namespace STM_CanhBao.Forms.Setup.General
 
         private void InitializeComponent()
         {
+            this.pnlFooter = new System.Windows.Forms.Panel();
+            this.btnTestMqtt = new System.Windows.Forms.Button();
+            this.grpMqtt = new System.Windows.Forms.GroupBox();
+            this.chkShowPassword = new System.Windows.Forms.CheckBox();
+            this.grpDatabase = new System.Windows.Forms.GroupBox();
             this.components = new System.ComponentModel.Container();
             this.tabs = new System.Windows.Forms.TabControl();
             this.tabDatabase = new System.Windows.Forms.TabPage();
@@ -52,49 +57,102 @@ namespace STM_CanhBao.Forms.Setup.General
             this.tabMqtt.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numMqttPort)).BeginInit();
             this.SuspendLayout();
+            this.pnlFooter.Controls.Add(this.btnCancel);
+            this.pnlFooter.Controls.Add(this.btnSave);
+            this.Controls.Add(this.pnlFooter);
+            // 
+            // pnlFooter
+            // 
+            this.pnlFooter.Name = "pnlFooter";
+            this.pnlFooter.BackColor = System.Drawing.Color.FromArgb(240, 240, 240);
+            this.pnlFooter.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.pnlFooter.Location = new System.Drawing.Point(0, 310);
+            this.pnlFooter.Size = new System.Drawing.Size(664, 48);
+            this.grpMqtt.Controls.Add(this.btnTestMqtt);
+            // 
+            // btnTestMqtt
+            // 
+            this.btnTestMqtt.Name = "btnTestMqtt";
+            this.btnTestMqtt.Location = new System.Drawing.Point(140, 170);
+            this.btnTestMqtt.Size = new System.Drawing.Size(160, 25);
+            this.btnTestMqtt.Text = "Kiểm tra kết nối";
+            this.btnTestMqtt.UseVisualStyleBackColor = true;
+            this.btnTestMqtt.Click += new System.EventHandler(this.btnTest_Click);
+            this.grpMqtt.Controls.Add(this.chkMqttTls);
+            this.grpMqtt.Controls.Add(this.txtMqttPassword);
+            this.grpMqtt.Controls.Add(this.lblMqttPassword);
+            this.grpMqtt.Controls.Add(this.txtMqttUser);
+            this.grpMqtt.Controls.Add(this.lblMqttUser);
+            this.grpMqtt.Controls.Add(this.numMqttPort);
+            this.grpMqtt.Controls.Add(this.lblMqttPort);
+            this.grpMqtt.Controls.Add(this.txtMqttHost);
+            this.grpMqtt.Controls.Add(this.lblMqttHost);
+            this.tabMqtt.Controls.Add(this.grpMqtt);
+            // 
+            // grpMqtt
+            // 
+            this.grpMqtt.Name = "grpMqtt";
+            this.grpMqtt.Location = new System.Drawing.Point(11, 8);
+            this.grpMqtt.Size = new System.Drawing.Size(610, 206);
+            this.grpMqtt.TabStop = false;
+            this.grpMqtt.Text = "Máy chủ sự kiện thời gian thực (MQTT)";
+            this.grpDatabase.Controls.Add(this.chkShowPassword);
+            // 
+            // chkShowPassword
+            // 
+            this.chkShowPassword.Name = "chkShowPassword";
+            this.chkShowPassword.AutoSize = true;
+            this.chkShowPassword.Location = new System.Drawing.Point(410, 123);
+            this.chkShowPassword.TabIndex = 11;
+            this.chkShowPassword.Text = "Hiện mật khẩu";
+            this.chkShowPassword.UseVisualStyleBackColor = true;
+            this.chkShowPassword.CheckedChanged += new System.EventHandler(this.chkShowPassword_CheckedChanged);
+            this.grpDatabase.Controls.Add(this.btnTest);
+            this.grpDatabase.Controls.Add(this.lblPasswordHint);
+            this.grpDatabase.Controls.Add(this.txtPassword);
+            this.grpDatabase.Controls.Add(this.lblPassword);
+            this.grpDatabase.Controls.Add(this.txtUsername);
+            this.grpDatabase.Controls.Add(this.lblUsername);
+            this.grpDatabase.Controls.Add(this.txtDatabase);
+            this.grpDatabase.Controls.Add(this.lblDatabase);
+            this.grpDatabase.Controls.Add(this.numPort);
+            this.grpDatabase.Controls.Add(this.lblPort);
+            this.grpDatabase.Controls.Add(this.txtHost);
+            this.grpDatabase.Controls.Add(this.lblHost);
+            this.tabDatabase.Controls.Add(this.grpDatabase);
+            // 
+            // grpDatabase
+            // 
+            this.grpDatabase.Name = "grpDatabase";
+            this.grpDatabase.Location = new System.Drawing.Point(11, 8);
+            this.grpDatabase.Size = new System.Drawing.Size(610, 206);
+            this.grpDatabase.TabStop = false;
+            this.grpDatabase.Text = "Máy chủ PostgreSQL";
             //
             // tabs
             //
             this.tabs.Controls.Add(this.tabDatabase);
             this.tabs.Controls.Add(this.tabMqtt);
-            this.tabs.Location = new System.Drawing.Point(8, 8);
+            this.tabs.Location = new System.Drawing.Point(12, 12);
             this.tabs.Name = "tabs";
             this.tabs.SelectedIndex = 0;
-            this.tabs.Size = new System.Drawing.Size(464, 236);
+            this.tabs.Size = new System.Drawing.Size(640, 250);
             this.tabs.TabIndex = 0;
             //
             // tabDatabase
             //
-            this.tabDatabase.Controls.Add(this.lblHost);
-            this.tabDatabase.Controls.Add(this.txtHost);
-            this.tabDatabase.Controls.Add(this.lblPort);
-            this.tabDatabase.Controls.Add(this.numPort);
-            this.tabDatabase.Controls.Add(this.lblDatabase);
-            this.tabDatabase.Controls.Add(this.txtDatabase);
-            this.tabDatabase.Controls.Add(this.lblUsername);
-            this.tabDatabase.Controls.Add(this.txtUsername);
-            this.tabDatabase.Controls.Add(this.lblPassword);
-            this.tabDatabase.Controls.Add(this.txtPassword);
-            this.tabDatabase.Controls.Add(this.lblPasswordHint);
             this.tabDatabase.Location = new System.Drawing.Point(4, 24);
             this.tabDatabase.Name = "tabDatabase";
+            this.tabDatabase.BackColor = System.Drawing.Color.White;
             this.tabDatabase.Size = new System.Drawing.Size(456, 208);
-            this.tabDatabase.Text = "CSDL";
+            this.tabDatabase.Text = "Kết nối CSDL";
             this.tabDatabase.UseVisualStyleBackColor = true;
             //
             // tabMqtt
             //
-            this.tabMqtt.Controls.Add(this.lblMqttHost);
-            this.tabMqtt.Controls.Add(this.txtMqttHost);
-            this.tabMqtt.Controls.Add(this.lblMqttPort);
-            this.tabMqtt.Controls.Add(this.numMqttPort);
-            this.tabMqtt.Controls.Add(this.lblMqttUser);
-            this.tabMqtt.Controls.Add(this.txtMqttUser);
-            this.tabMqtt.Controls.Add(this.lblMqttPassword);
-            this.tabMqtt.Controls.Add(this.txtMqttPassword);
-            this.tabMqtt.Controls.Add(this.chkMqttTls);
             this.tabMqtt.Location = new System.Drawing.Point(4, 24);
             this.tabMqtt.Name = "tabMqtt";
+            this.tabMqtt.BackColor = System.Drawing.Color.White;
             this.tabMqtt.Size = new System.Drawing.Size(456, 208);
             this.tabMqtt.Text = "MQTT";
             this.tabMqtt.UseVisualStyleBackColor = true;
@@ -102,29 +160,29 @@ namespace STM_CanhBao.Forms.Setup.General
             // lblMqttHost
             //
             this.lblMqttHost.AutoSize = true;
-            this.lblMqttHost.Location = new System.Drawing.Point(20, 23);
+            this.lblMqttHost.Location = new System.Drawing.Point(16, 25);
             this.lblMqttHost.Name = "lblMqttHost";
-            this.lblMqttHost.Text = "Máy chủ";
+            this.lblMqttHost.Text = "Máy chủ:";
             //
             // txtMqttHost
             //
-            this.txtMqttHost.Location = new System.Drawing.Point(120, 20);
+            this.txtMqttHost.Location = new System.Drawing.Point(140, 22);
             this.txtMqttHost.Name = "txtMqttHost";
-            this.txtMqttHost.Size = new System.Drawing.Size(320, 23);
+            this.txtMqttHost.Size = new System.Drawing.Size(250, 23);
 
             //
             // lblMqttPort
             //
             this.lblMqttPort.AutoSize = true;
-            this.lblMqttPort.Location = new System.Drawing.Point(20, 57);
+            this.lblMqttPort.Location = new System.Drawing.Point(410, 25);
             this.lblMqttPort.Name = "lblMqttPort";
-            this.lblMqttPort.Text = "Cổng";
+            this.lblMqttPort.Text = "Cổng:";
             //
             // numMqttPort
             //
-            this.numMqttPort.Location = new System.Drawing.Point(120, 54);
+            this.numMqttPort.Location = new System.Drawing.Point(526, 22);
             this.numMqttPort.Name = "numMqttPort";
-            this.numMqttPort.Size = new System.Drawing.Size(90, 23);
+            this.numMqttPort.Size = new System.Drawing.Size(70, 23);
             this.numMqttPort.Maximum = new decimal(new int[] { 65535, 0, 0, 0 });
             this.numMqttPort.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
             this.numMqttPort.Value = new decimal(new int[] { 1883, 0, 0, 0 });
@@ -132,35 +190,35 @@ namespace STM_CanhBao.Forms.Setup.General
             // lblMqttUser
             //
             this.lblMqttUser.AutoSize = true;
-            this.lblMqttUser.Location = new System.Drawing.Point(20, 91);
+            this.lblMqttUser.Location = new System.Drawing.Point(16, 58);
             this.lblMqttUser.Name = "lblMqttUser";
-            this.lblMqttUser.Text = "Tài khoản";
+            this.lblMqttUser.Text = "Tài khoản:";
             //
             // txtMqttUser
             //
-            this.txtMqttUser.Location = new System.Drawing.Point(120, 88);
+            this.txtMqttUser.Location = new System.Drawing.Point(140, 55);
             this.txtMqttUser.Name = "txtMqttUser";
-            this.txtMqttUser.Size = new System.Drawing.Size(320, 23);
+            this.txtMqttUser.Size = new System.Drawing.Size(250, 23);
 
             //
             // lblMqttPassword
             //
             this.lblMqttPassword.AutoSize = true;
-            this.lblMqttPassword.Location = new System.Drawing.Point(20, 125);
+            this.lblMqttPassword.Location = new System.Drawing.Point(16, 91);
             this.lblMqttPassword.Name = "lblMqttPassword";
-            this.lblMqttPassword.Text = "Mật khẩu";
+            this.lblMqttPassword.Text = "Mật khẩu:";
             //
             // txtMqttPassword
             //
-            this.txtMqttPassword.Location = new System.Drawing.Point(120, 122);
+            this.txtMqttPassword.Location = new System.Drawing.Point(140, 88);
             this.txtMqttPassword.Name = "txtMqttPassword";
-            this.txtMqttPassword.Size = new System.Drawing.Size(320, 23);
+            this.txtMqttPassword.Size = new System.Drawing.Size(250, 23);
             this.txtMqttPassword.UseSystemPasswordChar = true;
             //
             // chkMqttTls
             //
             this.chkMqttTls.AutoSize = true;
-            this.chkMqttTls.Location = new System.Drawing.Point(120, 158);
+            this.chkMqttTls.Location = new System.Drawing.Point(140, 123);
             this.chkMqttTls.Name = "chkMqttTls";
             this.chkMqttTls.Text = "Kết nối mã hóa TLS";
             this.chkMqttTls.UseVisualStyleBackColor = true;
@@ -168,84 +226,84 @@ namespace STM_CanhBao.Forms.Setup.General
             // lblHost
             //
             this.lblHost.AutoSize = true;
-            this.lblHost.Location = new System.Drawing.Point(20, 23);
+            this.lblHost.Location = new System.Drawing.Point(16, 25);
             this.lblHost.Name = "lblHost";
             this.lblHost.Size = new System.Drawing.Size(53, 15);
             this.lblHost.TabIndex = 0;
-            this.lblHost.Text = "Máy chủ";
+            this.lblHost.Text = "Máy chủ:";
             //
             // txtHost
             //
-            this.txtHost.Location = new System.Drawing.Point(120, 20);
+            this.txtHost.Location = new System.Drawing.Point(140, 22);
             this.txtHost.Name = "txtHost";
-            this.txtHost.Size = new System.Drawing.Size(320, 23);
+            this.txtHost.Size = new System.Drawing.Size(250, 23);
             this.txtHost.TabIndex = 1;
             //
             // lblPort
             //
             this.lblPort.AutoSize = true;
-            this.lblPort.Location = new System.Drawing.Point(20, 57);
+            this.lblPort.Location = new System.Drawing.Point(410, 25);
             this.lblPort.Name = "lblPort";
             this.lblPort.Size = new System.Drawing.Size(34, 15);
             this.lblPort.TabIndex = 2;
-            this.lblPort.Text = "Cổng";
+            this.lblPort.Text = "Cổng:";
             //
             // numPort
             //
-            this.numPort.Location = new System.Drawing.Point(120, 54);
+            this.numPort.Location = new System.Drawing.Point(526, 22);
             this.numPort.Maximum = new decimal(new int[] { 65535, 0, 0, 0 });
             this.numPort.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
             this.numPort.Name = "numPort";
-            this.numPort.Size = new System.Drawing.Size(90, 23);
+            this.numPort.Size = new System.Drawing.Size(70, 23);
             this.numPort.TabIndex = 3;
             this.numPort.Value = new decimal(new int[] { 5432, 0, 0, 0 });
             //
             // lblDatabase
             //
             this.lblDatabase.AutoSize = true;
-            this.lblDatabase.Location = new System.Drawing.Point(20, 91);
+            this.lblDatabase.Location = new System.Drawing.Point(16, 58);
             this.lblDatabase.Name = "lblDatabase";
             this.lblDatabase.Size = new System.Drawing.Size(55, 15);
             this.lblDatabase.TabIndex = 4;
-            this.lblDatabase.Text = "Tên CSDL";
+            this.lblDatabase.Text = "Tên CSDL:";
             //
             // txtDatabase
             //
-            this.txtDatabase.Location = new System.Drawing.Point(120, 88);
+            this.txtDatabase.Location = new System.Drawing.Point(140, 55);
             this.txtDatabase.Name = "txtDatabase";
-            this.txtDatabase.Size = new System.Drawing.Size(320, 23);
+            this.txtDatabase.Size = new System.Drawing.Size(250, 23);
             this.txtDatabase.TabIndex = 5;
             //
             // lblUsername
             //
             this.lblUsername.AutoSize = true;
-            this.lblUsername.Location = new System.Drawing.Point(20, 125);
+            this.lblUsername.Location = new System.Drawing.Point(16, 91);
             this.lblUsername.Name = "lblUsername";
             this.lblUsername.Size = new System.Drawing.Size(57, 15);
             this.lblUsername.TabIndex = 6;
-            this.lblUsername.Text = "Tài khoản";
+            this.lblUsername.Text = "Tài khoản:";
             //
             // txtUsername
             //
-            this.txtUsername.Location = new System.Drawing.Point(120, 122);
+            this.txtUsername.Location = new System.Drawing.Point(140, 88);
             this.txtUsername.Name = "txtUsername";
-            this.txtUsername.Size = new System.Drawing.Size(320, 23);
+            this.txtUsername.Size = new System.Drawing.Size(250, 23);
             this.txtUsername.TabIndex = 7;
             //
             // lblPassword
             //
             this.lblPassword.AutoSize = true;
-            this.lblPassword.Location = new System.Drawing.Point(20, 159);
+            this.lblPassword.Location = new System.Drawing.Point(16, 124);
             this.lblPassword.Name = "lblPassword";
             this.lblPassword.Size = new System.Drawing.Size(57, 15);
             this.lblPassword.TabIndex = 8;
-            this.lblPassword.Text = "Mật khẩu";
+            this.lblPassword.Text = "Mật khẩu:";
             //
             // txtPassword
             //
-            this.txtPassword.Location = new System.Drawing.Point(120, 156);
+            this.txtPassword.Location = new System.Drawing.Point(140, 121);
             this.txtPassword.Name = "txtPassword";
-            this.txtPassword.Size = new System.Drawing.Size(320, 23);
+            this.txtPassword.Size = new System.Drawing.Size(250, 23);
             this.txtPassword.TabIndex = 9;
             this.txtPassword.UseSystemPasswordChar = true;
             //
@@ -253,7 +311,7 @@ namespace STM_CanhBao.Forms.Setup.General
             //
             this.lblPasswordHint.AutoSize = true;
             this.lblPasswordHint.ForeColor = System.Drawing.SystemColors.GrayText;
-            this.lblPasswordHint.Location = new System.Drawing.Point(117, 182);
+            this.lblPasswordHint.Location = new System.Drawing.Point(137, 148);
             this.lblPasswordHint.Name = "lblPasswordHint";
             this.lblPasswordHint.Size = new System.Drawing.Size(207, 15);
             this.lblPasswordHint.TabIndex = 10;
@@ -263,26 +321,26 @@ namespace STM_CanhBao.Forms.Setup.General
             // lblStatus
             //
             this.lblStatus.AutoEllipsis = true;
-            this.lblStatus.Location = new System.Drawing.Point(20, 250);
+            this.lblStatus.Location = new System.Drawing.Point(16, 266);
             this.lblStatus.Name = "lblStatus";
-            this.lblStatus.Size = new System.Drawing.Size(440, 48);
+            this.lblStatus.Size = new System.Drawing.Size(634, 40);
             this.lblStatus.TabIndex = 11;
             //
             // btnTest
             //
-            this.btnTest.Location = new System.Drawing.Point(20, 308);
+            this.btnTest.Location = new System.Drawing.Point(140, 170);
             this.btnTest.Name = "btnTest";
-            this.btnTest.Size = new System.Drawing.Size(120, 30);
+            this.btnTest.Size = new System.Drawing.Size(160, 25);
             this.btnTest.TabIndex = 12;
-            this.btnTest.Text = "Kiểm tra";
+            this.btnTest.Text = "Kiểm tra kết nối";
             this.btnTest.UseVisualStyleBackColor = true;
             this.btnTest.Click += new System.EventHandler(this.btnTest_Click);
             //
             // btnSave
             //
-            this.btnSave.Location = new System.Drawing.Point(254, 308);
+            this.btnSave.Location = new System.Drawing.Point(466, 11);
             this.btnSave.Name = "btnSave";
-            this.btnSave.Size = new System.Drawing.Size(100, 30);
+            this.btnSave.Size = new System.Drawing.Size(88, 27);
             this.btnSave.TabIndex = 13;
             this.btnSave.Text = "Lưu";
             this.btnSave.UseVisualStyleBackColor = true;
@@ -291,11 +349,11 @@ namespace STM_CanhBao.Forms.Setup.General
             // btnCancel
             //
             this.btnCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.btnCancel.Location = new System.Drawing.Point(360, 308);
+            this.btnCancel.Location = new System.Drawing.Point(560, 11);
             this.btnCancel.Name = "btnCancel";
-            this.btnCancel.Size = new System.Drawing.Size(100, 30);
+            this.btnCancel.Size = new System.Drawing.Size(88, 27);
             this.btnCancel.TabIndex = 14;
-            this.btnCancel.Text = "Bỏ qua";
+            this.btnCancel.Text = "Hủy";
             this.btnCancel.UseVisualStyleBackColor = true;
             //
             // frmDatabaseSettings
@@ -304,19 +362,17 @@ namespace STM_CanhBao.Forms.Setup.General
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.CancelButton = this.btnCancel;
-            this.ClientSize = new System.Drawing.Size(480, 354);
+            this.BackColor = System.Drawing.Color.White;
+            this.ClientSize = new System.Drawing.Size(664, 358);
             this.Controls.Add(this.tabs);
             this.Controls.Add(this.lblStatus);
-            this.Controls.Add(this.btnTest);
-            this.Controls.Add(this.btnSave);
-            this.Controls.Add(this.btnCancel);
             this.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "frmDatabaseSettings";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "Cấu hình kết nối";
+            this.Text = "Cấu hình cơ sở dữ liệu";
             this.Load += new System.EventHandler(this.frmDatabaseSettings_Load);
             ((System.ComponentModel.ISupportInitialize)(this.numPort)).EndInit();
             this.tabs.ResumeLayout(false);
@@ -359,5 +415,10 @@ namespace STM_CanhBao.Forms.Setup.General
         private System.Windows.Forms.Button btnSave;
         private System.Windows.Forms.Button btnCancel;
         private System.Windows.Forms.ToolTip toolTip;
+        private System.Windows.Forms.GroupBox grpDatabase;
+        private System.Windows.Forms.CheckBox chkShowPassword;
+        private System.Windows.Forms.GroupBox grpMqtt;
+        private System.Windows.Forms.Button btnTestMqtt;
+        private System.Windows.Forms.Panel pnlFooter;
     }
 }

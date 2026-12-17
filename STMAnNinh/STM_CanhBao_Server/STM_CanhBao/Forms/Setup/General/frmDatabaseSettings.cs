@@ -69,11 +69,11 @@ namespace STM_CanhBao.Forms.Setup.General
                 ShowStatus("Hãy nhập địa chỉ máy chủ MQTT.", Color.Firebrick);
                 return;
             }
-            btnTest.Enabled = btnSave.Enabled = false;
+            btnTest.Enabled = btnTestMqtt.Enabled = btnSave.Enabled = false;
             ShowStatus("Đang kết nối...", SystemColors.ControlText);
             string testError = await STM_CanhBao.Integration.Mqtt.MqttClient_Publisher.TestConnectionAsync(host, (int)numMqttPort.Value, txtMqttUser.Text.Trim(), txtMqttPassword.Text, chkMqttTls.Checked);
             if (IsDisposed) return;
-            btnTest.Enabled = btnSave.Enabled = true;
+            btnTest.Enabled = btnTestMqtt.Enabled = btnSave.Enabled = true;
             if (testError == null) ShowStatus("Kết nối được.", Color.Green);
             else ShowStatus("Không kết nối được: " + testError, Color.Firebrick);
         }
@@ -114,14 +114,19 @@ namespace STM_CanhBao.Forms.Setup.General
 
         async Task<ConnectionTestResult> TestAsync(DatabaseEndpoint d)
         {
-            btnTest.Enabled = btnSave.Enabled = false;
+            btnTest.Enabled = btnTestMqtt.Enabled = btnSave.Enabled = false;
             ShowStatus("Đang kết nối...", SystemColors.ControlText);
             ConnectionTestResult result = await Task.Run(() => DatabaseStartup.Test(d));
             if (IsDisposed) return result;
-            btnTest.Enabled = btnSave.Enabled = true;
+            btnTest.Enabled = btnTestMqtt.Enabled = btnSave.Enabled = true;
             if (result.Error == null) ShowStatus("Kết nối được.", Color.Green);
             else ShowStatus(result.Error, Color.Firebrick);
             return result;
+        }
+
+        private void chkShowPassword_CheckedChanged(object sender, EventArgs e)
+        {
+            txtPassword.UseSystemPasswordChar = !chkShowPassword.Checked;
         }
 
         private async void btnTest_Click(object sender, EventArgs e)
