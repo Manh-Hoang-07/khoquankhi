@@ -228,28 +228,11 @@ namespace STM_AnNinh.Core.Stores
         {
             try
             {
-                // chuyển setting.config cũ trước, vì bên dưới có thể phải ghi vào appsettings.json
-                AppSettingsFile.MigrateLegacy(AppConfigDir);
                 if (!File.Exists(FilePath)) return null;
 
-                string text = File.ReadAllText(FilePath, Encoding.UTF8);
-                JObject root = JObject.Parse(text);
+                JObject root = JObject.Parse(File.ReadAllText(FilePath, Encoding.UTF8));
                 if (root.GetValue("version", StringComparison.OrdinalIgnoreCase) == null)
-                {
-                    // cấu trúc phẳng cũ: đọc như trước rồi ghi lại theo cấu trúc mới
-                    var old = JsonConvert.DeserializeObject<ConnectionConfig>(text);
-                    try
-                    {
-                        File.Copy(FilePath, FilePath + ".bak", true);
-                        Save(old);
-                        AppLog.Add(LogType.Info, LogModule.Db, "Đã chuyển connections.json sang cấu trúc mới, bản cũ đổi đuôi .bak", data: new { file = FilePath });
-                    }
-                    catch (Exception ex)
-                    {
-                        AppLog.Add(LogType.Error, LogModule.Db, "Chưa chuyển được connections.json sang cấu trúc mới", ex);
-                    }
-                    return old;
-                }
+                    throw new InvalidOperationException("File có cấu trúc cũ, phần mềm không còn đọc được. Hãy cấu hình lại kết nối.");
 
                 ConnectionConfig cfg = FromFile(root);
                 ReadMachine(cfg);
@@ -473,10 +456,6 @@ namespace STM_AnNinh.Core.Stores
 
         static void WriteMachine(ConnectionConfig c)
         {
-            // setting.config cũ chưa chuyển được thì không tạo appsettings.json (sẽ làm mất thiết lập cũ)
-            if (!AppSettingsFile.MigrateLegacy(AppConfigDir))
-                throw new InvalidOperationException("Chưa chuyển được setting.config sang appsettings.json (xem log).");
-
             JObject root = File.Exists(AppSettingsPath) ? JObject.Parse(File.ReadAllText(AppSettingsPath, Encoding.UTF8)) : new JObject();
             JObject old = Section(root, AppSettingsFile.MachineSection);
             VideoPlaybackConfig v = c.Video;

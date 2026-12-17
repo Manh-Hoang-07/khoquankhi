@@ -36,7 +36,6 @@ namespace STM_AnNinh.Core
     {
         #region app setting
         // Đọc appsettings.json (RememberLogin + bản dự phòng) rồi đọc cấu hình của máy xử lý từ CSDL (ưu tiên CSDL).
-        // File setting.config cũ được tự chuyển sang (AppSettingsFile.MigrateLegacy).
         public void LoadAppSettingFile()
         {
             DocFileCauHinh();
@@ -48,10 +47,6 @@ namespace STM_AnNinh.Core
             // luôn bật, không cấu hình được
             isLockMaxMinProgram = true;
             isKhoiDongLaiPMLuc0Gio = true;
-
-            // chuyển file cũ lỗi: giữ mặc định, không tạo file mới đè lên để lần sau chuyển lại
-            if (!AppSettingsFile.MigrateLegacy(configDirectory))
-                return;
 
             try
             {
