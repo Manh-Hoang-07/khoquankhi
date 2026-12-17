@@ -62,6 +62,16 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
             livePlates.ReceiveSecurity = false;
             livePlates.ReceiveCameraFrames = false;
             Disposed += (s2, e) => { live.Dispose(); livePlates.Dispose(); };
+            // chữ gợi ý trong ô tìm: TextBox của .NET Framework không có thuộc tính này; handle có thể bị tạo lại nên đặt theo sự kiện
+            txtCameraSearch.HandleCreated += (s2, e) => SendMessage(txtCameraSearch.Handle, 0x1501 /* EM_SETCUEBANNER */, (IntPtr)1, Lang.T("Tìm camera"));
+        }
+
+        [System.Runtime.InteropServices.DllImport("user32.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode)]
+        static extern IntPtr SendMessage(IntPtr hWnd, int msg, IntPtr wParam, string lParam);
+
+        private void chkShowCameraList_CheckedChanged(object sender, EventArgs e)
+        {
+            pnlCameras.Visible = pnlCameraLine.Visible = chkShowCameraList.Checked;
         }
         private List<DoiTuongChonTracking> listDoiTuongChonTrackings = new List<DoiTuongChonTracking>();
         public List<DoiTuongChonTracking> ListDoiTuongChonTrackings
