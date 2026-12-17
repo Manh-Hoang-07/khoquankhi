@@ -122,6 +122,12 @@ namespace STM_AnNinh.Forms.Setup.General
             this.btnTestMqtt = new System.Windows.Forms.Button();
             this.lblMqttStatus = new System.Windows.Forms.Label();
             this.lblMqttHint = new System.Windows.Forms.Label();
+            this.btnTestImageServer = new System.Windows.Forms.Button();
+            this.lblImageServerStatus = new System.Windows.Forms.Label();
+            this.btnTestElastic = new System.Windows.Forms.Button();
+            this.lblElasticStatus = new System.Windows.Forms.Label();
+            this.btnTestVmsAccount = new System.Windows.Forms.Button();
+            this.lblVmsAccountStatus = new System.Windows.Forms.Label();
             this.btnLuu = new System.Windows.Forms.Button();
             this.btnHuy = new System.Windows.Forms.Button();
             this.lblDuongDan = new System.Windows.Forms.Label();
@@ -578,6 +584,8 @@ namespace STM_AnNinh.Forms.Setup.General
             //
             this.grpES.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
+            this.grpES.Controls.Add(this.btnTestElastic);
+            this.grpES.Controls.Add(this.lblElasticStatus);
             this.grpES.Controls.Add(this.txtKeyES);
             this.grpES.Controls.Add(this.lblKeyES);
             this.grpES.Controls.Add(this.txtPassES);
@@ -586,9 +594,9 @@ namespace STM_AnNinh.Forms.Setup.General
             this.grpES.Controls.Add(this.lblUserES);
             this.grpES.Controls.Add(this.txtUriES);
             this.grpES.Controls.Add(this.lblUriES);
-            this.grpES.Location = new System.Drawing.Point(11, 170);
+            this.grpES.Location = new System.Drawing.Point(11, 206);
             this.grpES.Name = "grpES";
-            this.grpES.Size = new System.Drawing.Size(610, 160);
+            this.grpES.Size = new System.Drawing.Size(610, 196);
             this.grpES.TabIndex = 1;
             this.grpES.TabStop = false;
             this.grpES.Text = "ElasticSearch (tìm kiếm biển số)";
@@ -668,10 +676,30 @@ namespace STM_AnNinh.Forms.Setup.General
             this.lblUriES.TabIndex = 0;
             this.lblUriES.Text = "Địa chỉ:";
             //
+            // btnTestElastic
+            //
+            this.btnTestElastic.Location = new System.Drawing.Point(180, 157);
+            this.btnTestElastic.Name = "btnTestElastic";
+            this.btnTestElastic.Size = new System.Drawing.Size(160, 25);
+            this.btnTestElastic.TabIndex = 8;
+            this.btnTestElastic.Text = "Kiểm tra kết nối";
+            this.btnTestElastic.UseVisualStyleBackColor = true;
+            this.btnTestElastic.Click += new System.EventHandler(this.btnTestElastic_Click);
+            //
+            // lblElasticStatus
+            //
+            this.lblElasticStatus.AutoEllipsis = true;
+            this.lblElasticStatus.Location = new System.Drawing.Point(350, 154);
+            this.lblElasticStatus.Name = "lblElasticStatus";
+            this.lblElasticStatus.Size = new System.Drawing.Size(246, 36);
+            this.lblElasticStatus.TabIndex = 9;
+            //
             // grpLuuTru
             //
             this.grpLuuTru.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
+            this.grpLuuTru.Controls.Add(this.btnTestImageServer);
+            this.grpLuuTru.Controls.Add(this.lblImageServerStatus);
             this.grpLuuTru.Controls.Add(this.numTimeDemNguoc);
             this.grpLuuTru.Controls.Add(this.lblTimeDemNguoc);
             this.grpLuuTru.Controls.Add(this.chkNhanDangKM);
@@ -681,7 +709,7 @@ namespace STM_AnNinh.Forms.Setup.General
             this.grpLuuTru.Controls.Add(this.lblIPMayChu);
             this.grpLuuTru.Location = new System.Drawing.Point(11, 8);
             this.grpLuuTru.Name = "grpLuuTru";
-            this.grpLuuTru.Size = new System.Drawing.Size(610, 156);
+            this.grpLuuTru.Size = new System.Drawing.Size(610, 192);
             this.grpLuuTru.TabIndex = 0;
             this.grpLuuTru.TabStop = false;
             this.grpLuuTru.Text = "Lưu trữ ảnh và nhận dạng";
@@ -760,6 +788,24 @@ namespace STM_AnNinh.Forms.Setup.General
             this.lblIPMayChu.Size = new System.Drawing.Size(94, 15);
             this.lblIPMayChu.TabIndex = 0;
             this.lblIPMayChu.Text = "IP máy chủ ảnh:";
+            //
+            // btnTestImageServer
+            //
+            this.btnTestImageServer.Location = new System.Drawing.Point(180, 153);
+            this.btnTestImageServer.Name = "btnTestImageServer";
+            this.btnTestImageServer.Size = new System.Drawing.Size(160, 25);
+            this.btnTestImageServer.TabIndex = 8;
+            this.btnTestImageServer.Text = "Kiểm tra kết nối";
+            this.btnTestImageServer.UseVisualStyleBackColor = true;
+            this.btnTestImageServer.Click += new System.EventHandler(this.btnTestImageServer_Click);
+            //
+            // lblImageServerStatus
+            //
+            this.lblImageServerStatus.AutoEllipsis = true;
+            this.lblImageServerStatus.Location = new System.Drawing.Point(350, 150);
+            this.lblImageServerStatus.Name = "lblImageServerStatus";
+            this.lblImageServerStatus.Size = new System.Drawing.Size(246, 36);
+            this.lblImageServerStatus.TabIndex = 9;
             //
             // tabVms
             //
@@ -908,13 +954,15 @@ namespace STM_AnNinh.Forms.Setup.General
             //
             this.grpVmsTaiKhoan.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
+            this.grpVmsTaiKhoan.Controls.Add(this.btnTestVmsAccount);
+            this.grpVmsTaiKhoan.Controls.Add(this.lblVmsAccountStatus);
             this.grpVmsTaiKhoan.Controls.Add(this.lblVmsUser);
             this.grpVmsTaiKhoan.Controls.Add(this.txtVmsUser);
             this.grpVmsTaiKhoan.Controls.Add(this.lblVmsPass);
             this.grpVmsTaiKhoan.Controls.Add(this.txtVmsPass);
             this.grpVmsTaiKhoan.Location = new System.Drawing.Point(11, 210);
             this.grpVmsTaiKhoan.Name = "grpVmsTaiKhoan";
-            this.grpVmsTaiKhoan.Size = new System.Drawing.Size(610, 94);
+            this.grpVmsTaiKhoan.Size = new System.Drawing.Size(610, 130);
             this.grpVmsTaiKhoan.TabIndex = 1;
             this.grpVmsTaiKhoan.TabStop = false;
             this.grpVmsTaiKhoan.Text = "Tài khoản đăng nhập máy VMS";
@@ -955,6 +1003,24 @@ namespace STM_AnNinh.Forms.Setup.General
             this.txtVmsPass.TabIndex = 3;
             this.txtVmsPass.UseSystemPasswordChar = true;
             //
+            // btnTestVmsAccount
+            //
+            this.btnTestVmsAccount.Location = new System.Drawing.Point(140, 91);
+            this.btnTestVmsAccount.Name = "btnTestVmsAccount";
+            this.btnTestVmsAccount.Size = new System.Drawing.Size(160, 25);
+            this.btnTestVmsAccount.TabIndex = 4;
+            this.btnTestVmsAccount.Text = "Kiểm tra kết nối";
+            this.btnTestVmsAccount.UseVisualStyleBackColor = true;
+            this.btnTestVmsAccount.Click += new System.EventHandler(this.btnTestVmsAccount_Click);
+            //
+            // lblVmsAccountStatus
+            //
+            this.lblVmsAccountStatus.AutoEllipsis = true;
+            this.lblVmsAccountStatus.Location = new System.Drawing.Point(310, 88);
+            this.lblVmsAccountStatus.Name = "lblVmsAccountStatus";
+            this.lblVmsAccountStatus.Size = new System.Drawing.Size(286, 36);
+            this.lblVmsAccountStatus.TabIndex = 5;
+            //
             // grpVmsPhat
             //
             this.grpVmsPhat.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
@@ -966,7 +1032,7 @@ namespace STM_AnNinh.Forms.Setup.General
             this.grpVmsPhat.Controls.Add(this.numGiayTruoc);
             this.grpVmsPhat.Controls.Add(this.lblGiaySau);
             this.grpVmsPhat.Controls.Add(this.numGiaySau);
-            this.grpVmsPhat.Location = new System.Drawing.Point(11, 310);
+            this.grpVmsPhat.Location = new System.Drawing.Point(11, 346);
             this.grpVmsPhat.Name = "grpVmsPhat";
             this.grpVmsPhat.Size = new System.Drawing.Size(610, 96);
             this.grpVmsPhat.TabIndex = 2;
@@ -1391,6 +1457,12 @@ namespace STM_AnNinh.Forms.Setup.General
         private System.Windows.Forms.Button btnTestMqtt;
         private System.Windows.Forms.Label lblMqttStatus;
         private System.Windows.Forms.Label lblMqttHint;
+        private System.Windows.Forms.Button btnTestImageServer;
+        private System.Windows.Forms.Label lblImageServerStatus;
+        private System.Windows.Forms.Button btnTestElastic;
+        private System.Windows.Forms.Label lblElasticStatus;
+        private System.Windows.Forms.Button btnTestVmsAccount;
+        private System.Windows.Forms.Label lblVmsAccountStatus;
         private System.Windows.Forms.Button btnLuu;
         private System.Windows.Forms.Button btnHuy;
         private System.Windows.Forms.Label lblDuongDan;

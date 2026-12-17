@@ -3,9 +3,13 @@ using System.Collections.Generic;
 using System.Data;
 using System.Drawing;
 using System.Linq;
+using System.Net;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using Pg;
+using RestSharp;
 using STM.Shared.Security;
 using STM_AnNinh.Core;
 using STM_AnNinh.Data.Repository;
@@ -546,6 +550,139 @@ namespace STM_AnNinh.Forms.Setup.General
                 if (dlg.ShowDialog(this) == DialogResult.OK)
                     txtVlcPath.Text = dlg.FileName;
             }
+        }
+        #endregion
+
+        #region connection tests (image server, ElasticSearch, VMS account)
+        /// <summary>Chạy phép thử ở luồng nền; test trả về null nếu kết nối được, ngược lại là nội dung lỗi.</summary>
+        async Task RunTestAsync(Label status, Func<string> test)
+        {
+            SetBusy(true);
+            ShowTestStatus(status, "Đang kết nối...", SystemColors.ControlText);
+            string error;
+            try
+            {
+                error = await Task.Run(test);
+            }
+            catch (Exception ex)
+            {
+                error = ex.GetBaseException().Message;
+            }
+            finally
+            {
+                SetBusy(false);
+            }
+
+            if (error != null)
+                ShowTestStatus(status, "Không kết nối được: " + error, MauLoi);
+            else
+                ShowTestStatus(status, "Kết nối thành công.", MauOk);
+        }
+
+        void ShowTestStatus(Label status, string text, Color color)
+        {
+            status.Text = text;
+            status.ForeColor = color;
+            toolTip.SetToolTip(status, text);
+        }
+
+        private async void btnTestImageServer_Click(object sender, EventArgs e)
+        {
+            string host = txtIPMayChu.Text.Trim();
+            if (host.Length == 0)
+            {
+                ShowTestStatus(lblImageServerStatus, "Nhập địa chỉ máy chủ ảnh.", MauLoi);
+                return;
+            }
+            int port = original.ImageServerPort > 0 ? original.ImageServerPort : 85;
+            await RunTestAsync(lblImageServerStatus, () => TestImageServer(host, port));
+        }
+
+        // web trả lời bất kỳ mã nào (kể cả 403/404 ở trang gốc) là thông
+        static string TestImageServer(string host, int port)
+        {
+            try
+            {
+                var request = (HttpWebRequest)WebRequest.Create("http://" + host + ":" + port + "/");
+                request.Timeout = 5000;
+                using (request.GetResponse()) { }
+                return null;
+            }
+            catch (WebException ex)
+            {
+                if (ex.Response == null) return ex.Message;
+                ex.Response.Dispose();
+                return null;
+            }
+        }
+
+        private async void btnTestElastic_Click(object sender, EventArgs e)
+        {
+            string address = txtUriES.Text.Trim(), user = txtUserES.Text.Trim(), password = txtPassES.Text, fingerprint = txtKeyES.Text.Trim();
+            if (address.Length == 0)
+            {
+                ShowTestStatus(lblElasticStatus, "Nhập địa chỉ ElasticSearch.", MauLoi);
+                return;
+            }
+            Uri uri;
+            if (!Uri.TryCreate(address, UriKind.Absolute, out uri) || (uri.Scheme != Uri.UriSchemeHttp && uri.Scheme != Uri.UriSchemeHttps))
+            {
+                ShowTestStatus(lblElasticStatus, "Địa chỉ không hợp lệ, ví dụ: http://127.0.0.1:9200", MauLoi);
+                return;
+            }
+            await RunTestAsync(lblElasticStatus, () => TestElastic(uri, user, password, fingerprint));
+        }
+
+        static string TestElastic(Uri uri, string user, string password, string fingerprint)
+        {
+            var settings = new Nest.ConnectionSettings(uri).BasicAuthentication(user, password);
+            if (uri.Scheme == Uri.UriSchemeHttps)
+                settings = settings.CertificateFingerprint(fingerprint);
+            var response = new Nest.ElasticClient(settings).Ping(p => p.RequestConfiguration(r => r.RequestTimeout(TimeSpan.FromSeconds(5))));
+            if (response.IsValid) return null;
+
+            int? status = response.ApiCall != null ? response.ApiCall.HttpStatusCode : null;
+            if (status == 401 || status == 403) return "sai tài khoản, mật khẩu hoặc thiếu quyền (HTTP " + status + ").";
+            if (response.OriginalException != null) return response.OriginalException.GetBaseException().Message;
+            return "HTTP " + status;
+        }
+
+        private async void btnTestVmsAccount_Click(object sender, EventArgs e)
+        {
+            VideoPlaybackConfig v = BuildVideoConfig();
+            string host = v != null ? v.RecorderHost : "";
+            string user = txtVmsUser.Text.Trim(), password = txtVmsPass.Text;
+            if (host.Length == 0)
+            {
+                ShowTestStatus(lblVmsAccountStatus, "Nhập máy chủ VMS (ô Máy chủ ở nhóm CSDL ghi hình).", MauLoi);
+                return;
+            }
+            if (user.Length == 0 || password.Length == 0)
+            {
+                ShowTestStatus(lblVmsAccountStatus, "Nhập tài khoản và mật khẩu máy VMS.", MauLoi);
+                return;
+            }
+            int port = v.ApiPort;
+            await RunTestAsync(lblVmsAccountStatus, () => TestVmsAccount(host, port, user, password));
+        }
+
+        // cùng cách đăng nhập với lúc xem video: chỉ coi là được khi máy VMS trả token
+        static string TestVmsAccount(string host, int port, string user, string password)
+        {
+            var client = new RestClient("http://" + host + ":" + port) { Timeout = 5000 };
+            var request = new RestRequest("/vms/get_token", Method.POST);
+            request.AddParameter("application/json", JsonConvert.SerializeObject(new { username = user, password }), ParameterType.RequestBody);
+            IRestResponse response = client.Execute(request);
+            if (response.StatusCode == 0)
+                return host + ":" + port + " - " + response.ErrorMessage;
+            if (response.StatusCode != HttpStatusCode.OK || string.IsNullOrEmpty(response.Content))
+                return "HTTP " + (int)response.StatusCode + " " + response.StatusDescription;
+
+            JObject json = JObject.Parse(response.Content);
+            var data = json["data"] as JObject;
+            if (data != null && !string.IsNullOrEmpty((string)data["token"])) return null;
+            string message = (string)json["msg"];
+            return "máy VMS không cấp token" + (string.IsNullOrEmpty(message) ? "." : ": " + message);
         }
         #endregion
 
