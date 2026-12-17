@@ -58,7 +58,7 @@ namespace STM_KhaiThac_AnNinh.Core.Common
         // Các loại cảnh báo an ninh được HIỂN THỊ ở combo "Loại báo cáo". null = hiện tất cả.
         public static LoaiCanhBaoAnNinh[] loaiAnNinhHienThi = null;
 
-        /// <summary>Một loại cảnh báo an ninh: khóa (baocao.json, KetQuaObjectAI.LoaiBaoCao) và bảng sự kiện tương ứng.</summary>
+        /// <summary>Một loại cảnh báo an ninh: khóa (features.json, KetQuaObjectAI.LoaiBaoCao) và bảng sự kiện tương ứng.</summary>
         public sealed class ThongTinLoaiAnNinh
         {
             public readonly LoaiCanhBaoAnNinh Loai;
@@ -99,30 +99,16 @@ namespace STM_KhaiThac_AnNinh.Core.Common
         /// <summary>
         /// Đọc configFile\features.json, mỗi tính năng / loại cảnh báo một dòng true (hiện) / false (ẩn):
         /// face, plate, fireSmoke, crowd, restrictedArea, restrictedAreaFace, fight. Thiếu khóa = hiện.
-        /// Vẫn đọc được file cũ baocao.json (khóa khuonMat, bienSo, anNinh...) nếu chưa có features.json.
-        /// Không có file nào thì tạo features.json chỉ bật plate và fireSmoke; file lỗi -> giữ mặc định (hiện hết).
+        /// Chưa có file thì tạo features.json chỉ bật plate và fireSmoke; file lỗi -> giữ mặc định (hiện hết).
         /// </summary>
         public static void LoadBaoCaoConfig()
         {
             try
             {
                 string path = Path.Combine(Application.StartupPath, "configFile", "features.json");
-                bool legacy = false;
-                string old = Path.Combine(Application.StartupPath, "configFile", "baocao.json");
+                // máy mới: tạo features.json chỉ bật biển số và khói cháy (giống file trong bộ cài), rồi đọc như thường
                 if (!File.Exists(path))
-                {
-                    string oldRoot = Path.Combine(Application.StartupPath, "baocao.json");
-                    if (!File.Exists(old) && !File.Exists(oldRoot))
-                    {
-                        // máy mới: tạo features.json chỉ bật biển số và khói cháy (giống file trong bộ cài), rồi đọc như thường
-                        JsonConfigFile.Save(path, new { face = false, plate = true, fireSmoke = true, crowd = false, restrictedArea = false, restrictedAreaFace = false, fight = false });
-                    }
-                    else
-                    {
-                        path = File.Exists(old) ? old : oldRoot;   // file cũ
-                        legacy = true;
-                    }
-                }
+                    JsonConfigFile.Save(path, new { face = false, plate = true, fireSmoke = true, crowd = false, restrictedArea = false, restrictedAreaFace = false, fight = false });
                 var cfg = Newtonsoft.Json.Linq.JObject.Parse(File.ReadAllText(path));
 
                 Action<string, Action<bool>> flag = (key, set) =>
@@ -130,31 +116,9 @@ namespace STM_KhaiThac_AnNinh.Core.Common
                     var v = cfg[key];
                     if (v != null && v.Type == Newtonsoft.Json.Linq.JTokenType.Boolean) set((bool)v);
                 };
-                flag(legacy ? "khuonMat" : "face", b => isCoKhuonMat = b);
-                flag(legacy ? "bienSo" : "plate", b => isCoBienSo = b);
+                flag("face", b => isCoKhuonMat = b);
+                flag("plate", b => isCoBienSo = b);
 
-                // kiểu cũ: "anNinh": true/false/"all"/["khoi_chay", ...]
-                var an = cfg["anNinh"];
-                if (an != null)
-                {
-                    if (an.Type == Newtonsoft.Json.Linq.JTokenType.Boolean) { isCoAnNinh = (bool)an; loaiAnNinhHienThi = null; }
-                    else if (an.Type == Newtonsoft.Json.Linq.JTokenType.String && string.Equals((string)an, "all", StringComparison.OrdinalIgnoreCase)) { isCoAnNinh = true; loaiAnNinhHienThi = null; }
-                    else if (an.Type == Newtonsoft.Json.Linq.JTokenType.Array)
-                    {
-                        var ds = new List<LoaiCanhBaoAnNinh>();
-                        foreach (var t in an)
-                        {
-                            LoaiCanhBaoAnNinh loai;
-                            if (TryLayLoai((string)t, out loai)) { if (!ds.Contains(loai)) ds.Add(loai); }
-                            else AppLog.Add(LogType.Info, LogModule.App, "LoadBaoCaoConfig: bỏ qua loại an ninh không nhận ra", data: new { type = (string)t });
-                        }
-                        loaiAnNinhHienThi = ds.ToArray();
-                        isCoAnNinh = ds.Count > 0;
-                    }
-                    return;
-                }
-
-                // kiểu mới: mỗi loại một dòng
                 var map = new[]
                 {
                     new KeyValuePair<string, LoaiCanhBaoAnNinh>("crowd", LoaiCanhBaoAnNinh.DamDong),
@@ -196,7 +160,7 @@ namespace STM_KhaiThac_AnNinh.Core.Common
 
         /// <summary>
         /// Nạp combo "Loại báo cáo" với đủ mọi loại cảnh báo an ninh theo thứ tự enum (tên do form quyết định),
-        /// rồi ẩn các loại đang tắt trong baocao.json. SelectedIndex vẫn là giá trị enum.
+        /// rồi ẩn các loại đang tắt trong features.json. SelectedIndex vẫn là giá trị enum.
         /// </summary>
         public static void NapComboLoaiAnNinh(ComboLoc cbx, Func<LoaiCanhBaoAnNinh, string> tenHienThi)
         {
@@ -213,7 +177,7 @@ namespace STM_KhaiThac_AnNinh.Core.Common
 
         /// <summary>
         /// Ẩn các item của combo đòi hỏi tính năng đang tắt. tinhNangCuaItem[i] = các tính năng item gốc thứ i hiển thị
-        /// (vd KhuonMat | AnNinh cho "Khuôn mặt + An ninh"). Tính năng bật/tắt theo baocao.json.
+        /// (vd KhuonMat | AnNinh cho "Khuôn mặt + An ninh"). Tính năng bật/tắt theo features.json.
         /// </summary>
         public static void LocComboTheoTinhNang(ComboLoc cbx, TinhNangBaoCao[] tinhNangCuaItem)
         {

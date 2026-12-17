@@ -30,7 +30,7 @@ STM_KhaiThac_AnNinh_BTLTĐ/
 ```
 FaceRecognition/
 ├─ Program.cs · App.config · app.manifest · STM_ANNINH_BaoCao.csproj · packages.config
-├─ AI_icon_KT.ico (ApplicationIcon) · baocao.json (chép ra thư mục chạy)
+├─ AI_icon_KT.ico (ApplicationIcon)
 ├─ Properties/            Resources, Settings do Visual Studio sinh
 ├─ Resources/             ảnh, icon nhúng vào app
 │
