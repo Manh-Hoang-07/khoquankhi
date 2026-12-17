@@ -951,3 +951,17 @@ Chỉ hiển thị {0} lần gần nhất trên tổng số {1}.	Showing only th
 Không truy vết được:	Trace failed:
 Không đọc được file cấu hình. Chi tiết xem trong nhật ký phần mềm.	Cannot read the configuration file. See the application log for details.
 Không ghi được file cấu hình. Chi tiết xem trong nhật ký phần mềm.	Cannot write the configuration file. See the application log for details.
+Máy chủ:	Server:
+Cổng:	Port:
+Tên CSDL:	Database name:
+Tài khoản:	Username:
+Mật khẩu:	Password:
+Hiện mật khẩu	Show password
+Máy chủ sự kiện thời gian thực (MQTT)	Real-time event server (MQTT)
+Máy chủ ảnh & ElasticSearch	Image server & ElasticSearch
+CSDL ghi hình VMS (PostgreSQL)	VMS recording database (PostgreSQL)
+Địa chỉ:	Address:
+Địa chỉ (http://máy:cổng):	Address (http://host:port):
+Vân tay chứng chỉ (https):	Certificate fingerprint (https):
+Địa chỉ mặc định:	Default address:
+Cổng API, cổng file:	API port, file port:

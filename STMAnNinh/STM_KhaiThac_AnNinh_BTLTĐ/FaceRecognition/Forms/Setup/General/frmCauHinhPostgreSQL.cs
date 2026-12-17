@@ -350,7 +350,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
         void SetBusy(bool busy)
         {
             Cursor = busy ? Cursors.WaitCursor : Cursors.Default;
-            btnTest.Enabled = btnSave.Enabled = !busy;
+            btnTest.Enabled = btnTestVms.Enabled = btnTestServers.Enabled = btnTestMqtt.Enabled = btnSave.Enabled = !busy;
             if (busy) Show(Lang.T("Đang kiểm tra..."), true);
         }
 
@@ -360,6 +360,11 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
             lblKetQua.Text = text;
         }
         #endregion
+
+        private void chkShowPassword_CheckedChanged(object sender, EventArgs e)
+        {
+            txtPassword.UseSystemPasswordChar = !chkShowPassword.Checked;
+        }
 
         private async void btnSave_Click(object sender, EventArgs e)
         {

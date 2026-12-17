@@ -17,6 +17,16 @@
 
         private void InitializeComponent()
         {
+            this.btnTestMqtt = new System.Windows.Forms.Button();
+            this.lblMqttPort = new System.Windows.Forms.Label();
+            this.grpMqtt = new System.Windows.Forms.GroupBox();
+            this.btnTestVms = new System.Windows.Forms.Button();
+            this.lblVmsDbPort = new System.Windows.Forms.Label();
+            this.btnTestServers = new System.Windows.Forms.Button();
+            this.lblImagePort = new System.Windows.Forms.Label();
+            this.chkShowPassword = new System.Windows.Forms.CheckBox();
+            this.lblPort = new System.Windows.Forms.Label();
+            this.grpDatabase = new System.Windows.Forms.GroupBox();
             this.tabs = new System.Windows.Forms.TabControl();
             this.tabDatabase = new System.Windows.Forms.TabPage();
             this.lblServer = new System.Windows.Forms.Label();
@@ -92,30 +102,129 @@
             ((System.ComponentModel.ISupportInitialize)(this.numVmsRecordPort)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numImagePort)).BeginInit();
             this.SuspendLayout();
+            this.grpMqtt.Controls.Add(this.btnTestMqtt);
+            // 
+            // btnTestMqtt
+            // 
+            this.btnTestMqtt.Name = "btnTestMqtt";
+            this.btnTestMqtt.Location = new System.Drawing.Point(140, 157);
+            this.btnTestMqtt.Size = new System.Drawing.Size(160, 25);
+            this.btnTestMqtt.Text = "Kiểm tra kết nối";
+            this.btnTestMqtt.UseVisualStyleBackColor = true;
+            this.btnTestMqtt.Click += new System.EventHandler(this.btnTest_Click);
+            this.grpMqtt.Controls.Add(this.lblMqttPort);
+            // 
+            // lblMqttPort
+            // 
+            this.lblMqttPort.Name = "lblMqttPort";
+            this.lblMqttPort.AutoSize = true;
+            this.lblMqttPort.Location = new System.Drawing.Point(410, 25);
+            this.lblMqttPort.Text = "Cổng:";
+            this.grpMqtt.Controls.Add(this.chkMqttTls);
+            this.grpMqtt.Controls.Add(this.txtMqttPassword);
+            this.grpMqtt.Controls.Add(this.lblMqttPassword);
+            this.grpMqtt.Controls.Add(this.txtMqttUser);
+            this.grpMqtt.Controls.Add(this.lblMqttUser);
+            this.grpMqtt.Controls.Add(this.numMqttPort);
+            this.grpMqtt.Controls.Add(this.txtMqttHost);
+            this.grpMqtt.Controls.Add(this.lblMqttHost);
+            this.tabMqtt.Controls.Add(this.grpMqtt);
+            // 
+            // grpMqtt
+            // 
+            this.grpMqtt.Name = "grpMqtt";
+            this.grpMqtt.Location = new System.Drawing.Point(11, 8);
+            this.grpMqtt.Size = new System.Drawing.Size(610, 192);
+            this.grpMqtt.TabStop = false;
+            this.grpMqtt.Text = "Máy chủ sự kiện thời gian thực (MQTT)";
+            this.tabVms.Controls.Add(this.btnTestVms);
+            // 
+            // btnTestVms
+            // 
+            this.btnTestVms.Name = "btnTestVms";
+            this.btnTestVms.Location = new System.Drawing.Point(151, 339);
+            this.btnTestVms.Size = new System.Drawing.Size(160, 25);
+            this.btnTestVms.Text = "Kiểm tra kết nối";
+            this.btnTestVms.UseVisualStyleBackColor = true;
+            this.btnTestVms.Click += new System.EventHandler(this.btnTest_Click);
+            this.grpVmsDatabase.Controls.Add(this.lblVmsDbPort);
+            // 
+            // lblVmsDbPort
+            // 
+            this.lblVmsDbPort.Name = "lblVmsDbPort";
+            this.lblVmsDbPort.AutoSize = true;
+            this.lblVmsDbPort.Location = new System.Drawing.Point(410, 25);
+            this.lblVmsDbPort.Text = "Cổng:";
+            this.tabServers.Controls.Add(this.btnTestServers);
+            // 
+            // btnTestServers
+            // 
+            this.btnTestServers.Name = "btnTestServers";
+            this.btnTestServers.Location = new System.Drawing.Point(151, 240);
+            this.btnTestServers.Size = new System.Drawing.Size(160, 25);
+            this.btnTestServers.Text = "Kiểm tra kết nối";
+            this.btnTestServers.UseVisualStyleBackColor = true;
+            this.btnTestServers.Click += new System.EventHandler(this.btnTest_Click);
+            this.grpImage.Controls.Add(this.lblImagePort);
+            // 
+            // lblImagePort
+            // 
+            this.lblImagePort.Name = "lblImagePort";
+            this.lblImagePort.AutoSize = true;
+            this.lblImagePort.Location = new System.Drawing.Point(410, 25);
+            this.lblImagePort.Text = "Cổng:";
+            this.grpDatabase.Controls.Add(this.chkShowPassword);
+            // 
+            // chkShowPassword
+            // 
+            this.chkShowPassword.Name = "chkShowPassword";
+            this.chkShowPassword.AutoSize = true;
+            this.chkShowPassword.Location = new System.Drawing.Point(410, 123);
+            this.chkShowPassword.Text = "Hiện mật khẩu";
+            this.chkShowPassword.UseVisualStyleBackColor = true;
+            this.chkShowPassword.CheckedChanged += new System.EventHandler(this.chkShowPassword_CheckedChanged);
+            this.grpDatabase.Controls.Add(this.lblPort);
+            // 
+            // lblPort
+            // 
+            this.lblPort.Name = "lblPort";
+            this.lblPort.AutoSize = true;
+            this.lblPort.Location = new System.Drawing.Point(410, 25);
+            this.lblPort.Text = "Cổng:";
+            this.grpDatabase.Controls.Add(this.btnTest);
+            this.grpDatabase.Controls.Add(this.txtPassword);
+            this.grpDatabase.Controls.Add(this.lblPassword);
+            this.grpDatabase.Controls.Add(this.txtUser);
+            this.grpDatabase.Controls.Add(this.lblUser);
+            this.grpDatabase.Controls.Add(this.txtDatabase);
+            this.grpDatabase.Controls.Add(this.lblDatabase);
+            this.grpDatabase.Controls.Add(this.numPort);
+            this.grpDatabase.Controls.Add(this.txtServer);
+            this.grpDatabase.Controls.Add(this.lblServer);
+            this.tabDatabase.Controls.Add(this.grpDatabase);
+            // 
+            // grpDatabase
+            // 
+            this.grpDatabase.Name = "grpDatabase";
+            this.grpDatabase.Location = new System.Drawing.Point(11, 8);
+            this.grpDatabase.Size = new System.Drawing.Size(610, 192);
+            this.grpDatabase.TabStop = false;
+            this.grpDatabase.Text = "Máy chủ PostgreSQL";
             // 
             // tabs
             // 
             this.tabs.Controls.Add(this.tabDatabase);
-            this.tabs.Controls.Add(this.tabVms);
             this.tabs.Controls.Add(this.tabServers);
+            this.tabs.Controls.Add(this.tabVms);
             this.tabs.Controls.Add(this.tabMqtt);
-            this.tabs.Location = new System.Drawing.Point(10, 10);
+            this.tabs.Location = new System.Drawing.Point(12, 12);
             this.tabs.Name = "tabs";
             this.tabs.SelectedIndex = 0;
-            this.tabs.Size = new System.Drawing.Size(540, 360);
+            this.tabs.Size = new System.Drawing.Size(640, 400);
             this.tabs.TabIndex = 0;
             // 
             // tabDatabase
             // 
-            this.tabDatabase.Controls.Add(this.lblServer);
-            this.tabDatabase.Controls.Add(this.txtServer);
-            this.tabDatabase.Controls.Add(this.numPort);
-            this.tabDatabase.Controls.Add(this.lblDatabase);
-            this.tabDatabase.Controls.Add(this.txtDatabase);
-            this.tabDatabase.Controls.Add(this.lblUser);
-            this.tabDatabase.Controls.Add(this.txtUser);
-            this.tabDatabase.Controls.Add(this.lblPassword);
-            this.tabDatabase.Controls.Add(this.txtPassword);
             this.tabDatabase.BackColor = System.Drawing.Color.White;
             this.tabDatabase.Location = new System.Drawing.Point(4, 24);
             this.tabDatabase.Name = "tabDatabase";
@@ -127,21 +236,21 @@
             // lblServer
             // 
             this.lblServer.AutoSize = true;
-            this.lblServer.Location = new System.Drawing.Point(14, 24);
+            this.lblServer.Location = new System.Drawing.Point(16, 25);
             this.lblServer.Name = "lblServer";
             this.lblServer.TabIndex = 2;
-            this.lblServer.Text = "Máy chủ PostgreSQL";
+            this.lblServer.Text = "Máy chủ:";
             // 
             // txtServer
             // 
-            this.txtServer.Location = new System.Drawing.Point(170, 20);
+            this.txtServer.Location = new System.Drawing.Point(140, 22);
             this.txtServer.Name = "txtServer";
-            this.txtServer.Size = new System.Drawing.Size(240, 23);
+            this.txtServer.Size = new System.Drawing.Size(250, 23);
             this.txtServer.TabIndex = 3;
             // 
             // numPort
             // 
-            this.numPort.Location = new System.Drawing.Point(420, 20);
+            this.numPort.Location = new System.Drawing.Point(526, 22);
             this.numPort.Maximum = new decimal(new int[] {
             65535,
             0,
@@ -153,7 +262,7 @@
             0,
             0});
             this.numPort.Name = "numPort";
-            this.numPort.Size = new System.Drawing.Size(80, 23);
+            this.numPort.Size = new System.Drawing.Size(70, 23);
             this.numPort.TabIndex = 4;
             this.numPort.Value = new decimal(new int[] {
             5432,
@@ -164,46 +273,46 @@
             // lblDatabase
             // 
             this.lblDatabase.AutoSize = true;
-            this.lblDatabase.Location = new System.Drawing.Point(14, 58);
+            this.lblDatabase.Location = new System.Drawing.Point(16, 58);
             this.lblDatabase.Name = "lblDatabase";
             this.lblDatabase.TabIndex = 5;
-            this.lblDatabase.Text = "Tên CSDL";
+            this.lblDatabase.Text = "Tên CSDL:";
             // 
             // txtDatabase
             // 
-            this.txtDatabase.Location = new System.Drawing.Point(170, 54);
+            this.txtDatabase.Location = new System.Drawing.Point(140, 55);
             this.txtDatabase.Name = "txtDatabase";
-            this.txtDatabase.Size = new System.Drawing.Size(330, 23);
+            this.txtDatabase.Size = new System.Drawing.Size(250, 23);
             this.txtDatabase.TabIndex = 6;
             // 
             // lblUser
             // 
             this.lblUser.AutoSize = true;
-            this.lblUser.Location = new System.Drawing.Point(14, 92);
+            this.lblUser.Location = new System.Drawing.Point(16, 91);
             this.lblUser.Name = "lblUser";
             this.lblUser.TabIndex = 7;
-            this.lblUser.Text = "Tài khoản";
+            this.lblUser.Text = "Tài khoản:";
             // 
             // txtUser
             // 
-            this.txtUser.Location = new System.Drawing.Point(170, 88);
+            this.txtUser.Location = new System.Drawing.Point(140, 88);
             this.txtUser.Name = "txtUser";
-            this.txtUser.Size = new System.Drawing.Size(330, 23);
+            this.txtUser.Size = new System.Drawing.Size(250, 23);
             this.txtUser.TabIndex = 8;
             // 
             // lblPassword
             // 
             this.lblPassword.AutoSize = true;
-            this.lblPassword.Location = new System.Drawing.Point(14, 126);
+            this.lblPassword.Location = new System.Drawing.Point(16, 124);
             this.lblPassword.Name = "lblPassword";
             this.lblPassword.TabIndex = 9;
-            this.lblPassword.Text = "Mật khẩu";
+            this.lblPassword.Text = "Mật khẩu:";
             // 
             // txtPassword
             // 
-            this.txtPassword.Location = new System.Drawing.Point(170, 122);
+            this.txtPassword.Location = new System.Drawing.Point(140, 121);
             this.txtPassword.Name = "txtPassword";
-            this.txtPassword.Size = new System.Drawing.Size(330, 23);
+            this.txtPassword.Size = new System.Drawing.Size(250, 23);
             this.txtPassword.TabIndex = 10;
             this.txtPassword.UseSystemPasswordChar = true;
             // 
@@ -230,31 +339,31 @@
             this.grpVmsDatabase.Controls.Add(this.txtVmsDbUser);
             this.grpVmsDatabase.Controls.Add(this.lblVmsDbPassword);
             this.grpVmsDatabase.Controls.Add(this.txtVmsDbPassword);
-            this.grpVmsDatabase.Location = new System.Drawing.Point(8, 8);
+            this.grpVmsDatabase.Location = new System.Drawing.Point(11, 8);
             this.grpVmsDatabase.Name = "grpVmsDatabase";
-            this.grpVmsDatabase.Size = new System.Drawing.Size(516, 154);
+            this.grpVmsDatabase.Size = new System.Drawing.Size(610, 158);
             this.grpVmsDatabase.TabIndex = 12;
             this.grpVmsDatabase.TabStop = false;
-            this.grpVmsDatabase.Text = "CSDL ghi hình";
+            this.grpVmsDatabase.Text = "CSDL ghi hình VMS (PostgreSQL)";
             // 
             // lblVmsDbHost
             // 
             this.lblVmsDbHost.AutoSize = true;
-            this.lblVmsDbHost.Location = new System.Drawing.Point(14, 24);
+            this.lblVmsDbHost.Location = new System.Drawing.Point(16, 25);
             this.lblVmsDbHost.Name = "lblVmsDbHost";
             this.lblVmsDbHost.TabIndex = 13;
-            this.lblVmsDbHost.Text = "Máy chủ, cổng";
+            this.lblVmsDbHost.Text = "Máy chủ:";
             // 
             // txtVmsDbHost
             // 
-            this.txtVmsDbHost.Location = new System.Drawing.Point(170, 20);
+            this.txtVmsDbHost.Location = new System.Drawing.Point(140, 22);
             this.txtVmsDbHost.Name = "txtVmsDbHost";
-            this.txtVmsDbHost.Size = new System.Drawing.Size(236, 23);
+            this.txtVmsDbHost.Size = new System.Drawing.Size(250, 23);
             this.txtVmsDbHost.TabIndex = 14;
             // 
             // numVmsDbPort
             // 
-            this.numVmsDbPort.Location = new System.Drawing.Point(416, 20);
+            this.numVmsDbPort.Location = new System.Drawing.Point(526, 22);
             this.numVmsDbPort.Maximum = new decimal(new int[] {
             65535,
             0,
@@ -266,7 +375,7 @@
             0,
             0});
             this.numVmsDbPort.Name = "numVmsDbPort";
-            this.numVmsDbPort.Size = new System.Drawing.Size(80, 23);
+            this.numVmsDbPort.Size = new System.Drawing.Size(70, 23);
             this.numVmsDbPort.TabIndex = 15;
             this.numVmsDbPort.Value = new decimal(new int[] {
             5432,
@@ -277,46 +386,46 @@
             // lblVmsDbName
             // 
             this.lblVmsDbName.AutoSize = true;
-            this.lblVmsDbName.Location = new System.Drawing.Point(14, 56);
+            this.lblVmsDbName.Location = new System.Drawing.Point(16, 58);
             this.lblVmsDbName.Name = "lblVmsDbName";
             this.lblVmsDbName.TabIndex = 16;
-            this.lblVmsDbName.Text = "Tên CSDL";
+            this.lblVmsDbName.Text = "Tên CSDL:";
             // 
             // txtVmsDbName
             // 
-            this.txtVmsDbName.Location = new System.Drawing.Point(170, 52);
+            this.txtVmsDbName.Location = new System.Drawing.Point(140, 55);
             this.txtVmsDbName.Name = "txtVmsDbName";
-            this.txtVmsDbName.Size = new System.Drawing.Size(326, 23);
+            this.txtVmsDbName.Size = new System.Drawing.Size(250, 23);
             this.txtVmsDbName.TabIndex = 17;
             // 
             // lblVmsDbUser
             // 
             this.lblVmsDbUser.AutoSize = true;
-            this.lblVmsDbUser.Location = new System.Drawing.Point(14, 88);
+            this.lblVmsDbUser.Location = new System.Drawing.Point(16, 91);
             this.lblVmsDbUser.Name = "lblVmsDbUser";
             this.lblVmsDbUser.TabIndex = 18;
-            this.lblVmsDbUser.Text = "Tài khoản";
+            this.lblVmsDbUser.Text = "Tài khoản:";
             // 
             // txtVmsDbUser
             // 
-            this.txtVmsDbUser.Location = new System.Drawing.Point(170, 84);
+            this.txtVmsDbUser.Location = new System.Drawing.Point(140, 88);
             this.txtVmsDbUser.Name = "txtVmsDbUser";
-            this.txtVmsDbUser.Size = new System.Drawing.Size(326, 23);
+            this.txtVmsDbUser.Size = new System.Drawing.Size(250, 23);
             this.txtVmsDbUser.TabIndex = 19;
             // 
             // lblVmsDbPassword
             // 
             this.lblVmsDbPassword.AutoSize = true;
-            this.lblVmsDbPassword.Location = new System.Drawing.Point(14, 120);
+            this.lblVmsDbPassword.Location = new System.Drawing.Point(16, 124);
             this.lblVmsDbPassword.Name = "lblVmsDbPassword";
             this.lblVmsDbPassword.TabIndex = 20;
-            this.lblVmsDbPassword.Text = "Mật khẩu";
+            this.lblVmsDbPassword.Text = "Mật khẩu:";
             // 
             // txtVmsDbPassword
             // 
-            this.txtVmsDbPassword.Location = new System.Drawing.Point(170, 116);
+            this.txtVmsDbPassword.Location = new System.Drawing.Point(140, 121);
             this.txtVmsDbPassword.Name = "txtVmsDbPassword";
-            this.txtVmsDbPassword.Size = new System.Drawing.Size(326, 23);
+            this.txtVmsDbPassword.Size = new System.Drawing.Size(250, 23);
             this.txtVmsDbPassword.TabIndex = 21;
             this.txtVmsDbPassword.UseSystemPasswordChar = true;
             // 
@@ -331,9 +440,9 @@
             this.grpVmsServer.Controls.Add(this.txtVmsUser);
             this.grpVmsServer.Controls.Add(this.lblVmsPassword);
             this.grpVmsServer.Controls.Add(this.txtVmsPassword);
-            this.grpVmsServer.Location = new System.Drawing.Point(8, 170);
+            this.grpVmsServer.Location = new System.Drawing.Point(11, 172);
             this.grpVmsServer.Name = "grpVmsServer";
-            this.grpVmsServer.Size = new System.Drawing.Size(516, 154);
+            this.grpVmsServer.Size = new System.Drawing.Size(610, 158);
             this.grpVmsServer.TabIndex = 22;
             this.grpVmsServer.TabStop = false;
             this.grpVmsServer.Text = "Máy ghi hình VMS";
@@ -341,29 +450,29 @@
             // lblVmsHost
             // 
             this.lblVmsHost.AutoSize = true;
-            this.lblVmsHost.Location = new System.Drawing.Point(14, 24);
+            this.lblVmsHost.Location = new System.Drawing.Point(16, 25);
             this.lblVmsHost.Name = "lblVmsHost";
             this.lblVmsHost.TabIndex = 23;
-            this.lblVmsHost.Text = "Địa chỉ mặc định";
+            this.lblVmsHost.Text = "Địa chỉ mặc định:";
             // 
             // txtVmsHost
             // 
-            this.txtVmsHost.Location = new System.Drawing.Point(170, 20);
+            this.txtVmsHost.Location = new System.Drawing.Point(140, 22);
             this.txtVmsHost.Name = "txtVmsHost";
-            this.txtVmsHost.Size = new System.Drawing.Size(326, 23);
+            this.txtVmsHost.Size = new System.Drawing.Size(250, 23);
             this.txtVmsHost.TabIndex = 24;
             // 
             // lblVmsPorts
             // 
             this.lblVmsPorts.AutoSize = true;
-            this.lblVmsPorts.Location = new System.Drawing.Point(14, 56);
+            this.lblVmsPorts.Location = new System.Drawing.Point(16, 58);
             this.lblVmsPorts.Name = "lblVmsPorts";
             this.lblVmsPorts.TabIndex = 25;
-            this.lblVmsPorts.Text = "Cổng API, cổng file";
+            this.lblVmsPorts.Text = "Cổng API, cổng file:";
             // 
             // numVmsApiPort
             // 
-            this.numVmsApiPort.Location = new System.Drawing.Point(170, 52);
+            this.numVmsApiPort.Location = new System.Drawing.Point(140, 55);
             this.numVmsApiPort.Maximum = new decimal(new int[] {
             65535,
             0,
@@ -375,7 +484,7 @@
             0,
             0});
             this.numVmsApiPort.Name = "numVmsApiPort";
-            this.numVmsApiPort.Size = new System.Drawing.Size(80, 23);
+            this.numVmsApiPort.Size = new System.Drawing.Size(70, 23);
             this.numVmsApiPort.TabIndex = 26;
             this.numVmsApiPort.Value = new decimal(new int[] {
             10243,
@@ -385,7 +494,7 @@
             // 
             // numVmsRecordPort
             // 
-            this.numVmsRecordPort.Location = new System.Drawing.Point(260, 52);
+            this.numVmsRecordPort.Location = new System.Drawing.Point(220, 55);
             this.numVmsRecordPort.Maximum = new decimal(new int[] {
             65535,
             0,
@@ -397,7 +506,7 @@
             0,
             0});
             this.numVmsRecordPort.Name = "numVmsRecordPort";
-            this.numVmsRecordPort.Size = new System.Drawing.Size(80, 23);
+            this.numVmsRecordPort.Size = new System.Drawing.Size(70, 23);
             this.numVmsRecordPort.TabIndex = 27;
             this.numVmsRecordPort.Value = new decimal(new int[] {
             10248,
@@ -408,31 +517,31 @@
             // lblVmsUser
             // 
             this.lblVmsUser.AutoSize = true;
-            this.lblVmsUser.Location = new System.Drawing.Point(14, 88);
+            this.lblVmsUser.Location = new System.Drawing.Point(16, 91);
             this.lblVmsUser.Name = "lblVmsUser";
             this.lblVmsUser.TabIndex = 28;
-            this.lblVmsUser.Text = "Tài khoản";
+            this.lblVmsUser.Text = "Tài khoản:";
             // 
             // txtVmsUser
             // 
-            this.txtVmsUser.Location = new System.Drawing.Point(170, 84);
+            this.txtVmsUser.Location = new System.Drawing.Point(140, 88);
             this.txtVmsUser.Name = "txtVmsUser";
-            this.txtVmsUser.Size = new System.Drawing.Size(326, 23);
+            this.txtVmsUser.Size = new System.Drawing.Size(250, 23);
             this.txtVmsUser.TabIndex = 29;
             // 
             // lblVmsPassword
             // 
             this.lblVmsPassword.AutoSize = true;
-            this.lblVmsPassword.Location = new System.Drawing.Point(14, 120);
+            this.lblVmsPassword.Location = new System.Drawing.Point(16, 124);
             this.lblVmsPassword.Name = "lblVmsPassword";
             this.lblVmsPassword.TabIndex = 30;
-            this.lblVmsPassword.Text = "Mật khẩu";
+            this.lblVmsPassword.Text = "Mật khẩu:";
             // 
             // txtVmsPassword
             // 
-            this.txtVmsPassword.Location = new System.Drawing.Point(170, 116);
+            this.txtVmsPassword.Location = new System.Drawing.Point(140, 121);
             this.txtVmsPassword.Name = "txtVmsPassword";
-            this.txtVmsPassword.Size = new System.Drawing.Size(326, 23);
+            this.txtVmsPassword.Size = new System.Drawing.Size(250, 23);
             this.txtVmsPassword.TabIndex = 31;
             this.txtVmsPassword.UseSystemPasswordChar = true;
             // 
@@ -446,7 +555,7 @@
             this.tabServers.Padding = new System.Windows.Forms.Padding(3);
             this.tabServers.Size = new System.Drawing.Size(532, 332);
             this.tabServers.TabIndex = 32;
-            this.tabServers.Text = "ElasticSearch và máy chủ ảnh";
+            this.tabServers.Text = "Máy chủ ảnh & ElasticSearch";
             // 
             // grpElastic
             // 
@@ -458,9 +567,9 @@
             this.grpElastic.Controls.Add(this.txtElasticPassword);
             this.grpElastic.Controls.Add(this.lblElasticFingerprint);
             this.grpElastic.Controls.Add(this.txtElasticFingerprint);
-            this.grpElastic.Location = new System.Drawing.Point(8, 8);
+            this.grpElastic.Location = new System.Drawing.Point(11, 72);
             this.grpElastic.Name = "grpElastic";
-            this.grpElastic.Size = new System.Drawing.Size(516, 154);
+            this.grpElastic.Size = new System.Drawing.Size(610, 158);
             this.grpElastic.TabIndex = 33;
             this.grpElastic.TabStop = false;
             this.grpElastic.Text = "ElasticSearch";
@@ -468,62 +577,62 @@
             // lblElasticUri
             // 
             this.lblElasticUri.AutoSize = true;
-            this.lblElasticUri.Location = new System.Drawing.Point(14, 24);
+            this.lblElasticUri.Location = new System.Drawing.Point(16, 25);
             this.lblElasticUri.Name = "lblElasticUri";
             this.lblElasticUri.TabIndex = 34;
-            this.lblElasticUri.Text = "Địa chỉ (http://máy:cổng)";
+            this.lblElasticUri.Text = "Địa chỉ (http://máy:cổng):";
             // 
             // txtElasticUri
             // 
-            this.txtElasticUri.Location = new System.Drawing.Point(170, 20);
+            this.txtElasticUri.Location = new System.Drawing.Point(180, 22);
             this.txtElasticUri.Name = "txtElasticUri";
-            this.txtElasticUri.Size = new System.Drawing.Size(326, 23);
+            this.txtElasticUri.Size = new System.Drawing.Size(416, 23);
             this.txtElasticUri.TabIndex = 35;
             // 
             // lblElasticUser
             // 
             this.lblElasticUser.AutoSize = true;
-            this.lblElasticUser.Location = new System.Drawing.Point(14, 56);
+            this.lblElasticUser.Location = new System.Drawing.Point(16, 58);
             this.lblElasticUser.Name = "lblElasticUser";
             this.lblElasticUser.TabIndex = 36;
-            this.lblElasticUser.Text = "Tài khoản";
+            this.lblElasticUser.Text = "Tài khoản:";
             // 
             // txtElasticUser
             // 
-            this.txtElasticUser.Location = new System.Drawing.Point(170, 52);
+            this.txtElasticUser.Location = new System.Drawing.Point(180, 55);
             this.txtElasticUser.Name = "txtElasticUser";
-            this.txtElasticUser.Size = new System.Drawing.Size(326, 23);
+            this.txtElasticUser.Size = new System.Drawing.Size(416, 23);
             this.txtElasticUser.TabIndex = 37;
             // 
             // lblElasticPassword
             // 
             this.lblElasticPassword.AutoSize = true;
-            this.lblElasticPassword.Location = new System.Drawing.Point(14, 88);
+            this.lblElasticPassword.Location = new System.Drawing.Point(16, 91);
             this.lblElasticPassword.Name = "lblElasticPassword";
             this.lblElasticPassword.TabIndex = 38;
-            this.lblElasticPassword.Text = "Mật khẩu";
+            this.lblElasticPassword.Text = "Mật khẩu:";
             // 
             // txtElasticPassword
             // 
-            this.txtElasticPassword.Location = new System.Drawing.Point(170, 84);
+            this.txtElasticPassword.Location = new System.Drawing.Point(180, 88);
             this.txtElasticPassword.Name = "txtElasticPassword";
-            this.txtElasticPassword.Size = new System.Drawing.Size(326, 23);
+            this.txtElasticPassword.Size = new System.Drawing.Size(416, 23);
             this.txtElasticPassword.TabIndex = 39;
             this.txtElasticPassword.UseSystemPasswordChar = true;
             // 
             // lblElasticFingerprint
             // 
             this.lblElasticFingerprint.AutoSize = true;
-            this.lblElasticFingerprint.Location = new System.Drawing.Point(14, 120);
+            this.lblElasticFingerprint.Location = new System.Drawing.Point(16, 124);
             this.lblElasticFingerprint.Name = "lblElasticFingerprint";
             this.lblElasticFingerprint.TabIndex = 40;
-            this.lblElasticFingerprint.Text = "Vân tay chứng chỉ (https)";
+            this.lblElasticFingerprint.Text = "Vân tay chứng chỉ (https):";
             // 
             // txtElasticFingerprint
             // 
-            this.txtElasticFingerprint.Location = new System.Drawing.Point(170, 116);
+            this.txtElasticFingerprint.Location = new System.Drawing.Point(180, 121);
             this.txtElasticFingerprint.Name = "txtElasticFingerprint";
-            this.txtElasticFingerprint.Size = new System.Drawing.Size(326, 23);
+            this.txtElasticFingerprint.Size = new System.Drawing.Size(416, 23);
             this.txtElasticFingerprint.TabIndex = 41;
             // 
             // grpImage
@@ -531,9 +640,9 @@
             this.grpImage.Controls.Add(this.lblImageHost);
             this.grpImage.Controls.Add(this.txtImageHost);
             this.grpImage.Controls.Add(this.numImagePort);
-            this.grpImage.Location = new System.Drawing.Point(8, 170);
+            this.grpImage.Location = new System.Drawing.Point(11, 8);
             this.grpImage.Name = "grpImage";
-            this.grpImage.Size = new System.Drawing.Size(516, 58);
+            this.grpImage.Size = new System.Drawing.Size(610, 58);
             this.grpImage.TabIndex = 42;
             this.grpImage.TabStop = false;
             this.grpImage.Text = "Máy chủ ảnh";
@@ -541,21 +650,21 @@
             // lblImageHost
             // 
             this.lblImageHost.AutoSize = true;
-            this.lblImageHost.Location = new System.Drawing.Point(14, 24);
+            this.lblImageHost.Location = new System.Drawing.Point(16, 25);
             this.lblImageHost.Name = "lblImageHost";
             this.lblImageHost.TabIndex = 43;
-            this.lblImageHost.Text = "Địa chỉ, cổng";
+            this.lblImageHost.Text = "Địa chỉ:";
             // 
             // txtImageHost
             // 
-            this.txtImageHost.Location = new System.Drawing.Point(170, 20);
+            this.txtImageHost.Location = new System.Drawing.Point(180, 22);
             this.txtImageHost.Name = "txtImageHost";
-            this.txtImageHost.Size = new System.Drawing.Size(236, 23);
+            this.txtImageHost.Size = new System.Drawing.Size(210, 23);
             this.txtImageHost.TabIndex = 44;
             // 
             // numImagePort
             // 
-            this.numImagePort.Location = new System.Drawing.Point(416, 20);
+            this.numImagePort.Location = new System.Drawing.Point(526, 22);
             this.numImagePort.Maximum = new decimal(new int[] {
             65535,
             0,
@@ -567,7 +676,7 @@
             0,
             0});
             this.numImagePort.Name = "numImagePort";
-            this.numImagePort.Size = new System.Drawing.Size(80, 23);
+            this.numImagePort.Size = new System.Drawing.Size(70, 23);
             this.numImagePort.TabIndex = 45;
             this.numImagePort.Value = new decimal(new int[] {
             85,
@@ -583,34 +692,26 @@
             this.tabMqtt.Padding = new System.Windows.Forms.Padding(3);
             this.tabMqtt.Size = new System.Drawing.Size(532, 332);
             this.tabMqtt.Text = "MQTT";
-            this.tabMqtt.Controls.Add(this.lblMqttHost);
-            this.tabMqtt.Controls.Add(this.txtMqttHost);
-            this.tabMqtt.Controls.Add(this.numMqttPort);
-            this.tabMqtt.Controls.Add(this.lblMqttUser);
-            this.tabMqtt.Controls.Add(this.txtMqttUser);
-            this.tabMqtt.Controls.Add(this.lblMqttPassword);
-            this.tabMqtt.Controls.Add(this.txtMqttPassword);
-            this.tabMqtt.Controls.Add(this.chkMqttTls);
             // 
             // lblMqttHost
             // 
             this.lblMqttHost.AutoSize = true;
-            this.lblMqttHost.Location = new System.Drawing.Point(14, 24);
+            this.lblMqttHost.Location = new System.Drawing.Point(16, 25);
             this.lblMqttHost.Name = "lblMqttHost";
-            this.lblMqttHost.Text = "Máy chủ, cổng";
+            this.lblMqttHost.Text = "Máy chủ:";
             // 
             // txtMqttHost
             // 
-            this.txtMqttHost.Location = new System.Drawing.Point(170, 20);
+            this.txtMqttHost.Location = new System.Drawing.Point(140, 22);
             this.txtMqttHost.Name = "txtMqttHost";
-            this.txtMqttHost.Size = new System.Drawing.Size(240, 23);
+            this.txtMqttHost.Size = new System.Drawing.Size(250, 23);
 
             // 
             // numMqttPort
             // 
-            this.numMqttPort.Location = new System.Drawing.Point(420, 20);
+            this.numMqttPort.Location = new System.Drawing.Point(526, 22);
             this.numMqttPort.Name = "numMqttPort";
-            this.numMqttPort.Size = new System.Drawing.Size(80, 23);
+            this.numMqttPort.Size = new System.Drawing.Size(70, 23);
             this.numMqttPort.Maximum = new decimal(new int[] { 65535, 0, 0, 0 });
             this.numMqttPort.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
             this.numMqttPort.Value = new decimal(new int[] { 1883, 0, 0, 0 });
@@ -618,35 +719,35 @@
             // lblMqttUser
             // 
             this.lblMqttUser.AutoSize = true;
-            this.lblMqttUser.Location = new System.Drawing.Point(14, 58);
+            this.lblMqttUser.Location = new System.Drawing.Point(16, 58);
             this.lblMqttUser.Name = "lblMqttUser";
-            this.lblMqttUser.Text = "Tài khoản";
+            this.lblMqttUser.Text = "Tài khoản:";
             // 
             // txtMqttUser
             // 
-            this.txtMqttUser.Location = new System.Drawing.Point(170, 54);
+            this.txtMqttUser.Location = new System.Drawing.Point(140, 55);
             this.txtMqttUser.Name = "txtMqttUser";
-            this.txtMqttUser.Size = new System.Drawing.Size(330, 23);
+            this.txtMqttUser.Size = new System.Drawing.Size(250, 23);
 
             // 
             // lblMqttPassword
             // 
             this.lblMqttPassword.AutoSize = true;
-            this.lblMqttPassword.Location = new System.Drawing.Point(14, 92);
+            this.lblMqttPassword.Location = new System.Drawing.Point(16, 91);
             this.lblMqttPassword.Name = "lblMqttPassword";
-            this.lblMqttPassword.Text = "Mật khẩu";
+            this.lblMqttPassword.Text = "Mật khẩu:";
             // 
             // txtMqttPassword
             // 
-            this.txtMqttPassword.Location = new System.Drawing.Point(170, 88);
+            this.txtMqttPassword.Location = new System.Drawing.Point(140, 88);
             this.txtMqttPassword.Name = "txtMqttPassword";
-            this.txtMqttPassword.Size = new System.Drawing.Size(330, 23);
+            this.txtMqttPassword.Size = new System.Drawing.Size(250, 23);
             this.txtMqttPassword.UseSystemPasswordChar = true;
             // 
             // chkMqttTls
             // 
             this.chkMqttTls.AutoSize = true;
-            this.chkMqttTls.Location = new System.Drawing.Point(170, 124);
+            this.chkMqttTls.Location = new System.Drawing.Point(140, 123);
             this.chkMqttTls.Name = "chkMqttTls";
             this.chkMqttTls.Text = "Kết nối mã hóa TLS";
             this.chkMqttTls.UseVisualStyleBackColor = true;
@@ -654,28 +755,27 @@
             // lblKetQua
             // 
             this.lblKetQua.AutoEllipsis = true;
-            this.lblKetQua.Location = new System.Drawing.Point(14, 376);
+            this.lblKetQua.Location = new System.Drawing.Point(16, 416);
             this.lblKetQua.Name = "lblKetQua";
-            this.lblKetQua.Size = new System.Drawing.Size(532, 48);
+            this.lblKetQua.Size = new System.Drawing.Size(634, 44);
             this.lblKetQua.TabIndex = 46;
             // 
             // pnlFooter
             // 
-            this.pnlFooter.Controls.Add(this.btnTest);
             this.pnlFooter.Controls.Add(this.btnSave);
             this.pnlFooter.Controls.Add(this.btnCancel);
             this.pnlFooter.BackColor = System.Drawing.Color.FromArgb(240, 240, 240);
             this.pnlFooter.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.pnlFooter.Location = new System.Drawing.Point(0, 430);
+            this.pnlFooter.Location = new System.Drawing.Point(0, 462);
             this.pnlFooter.Name = "pnlFooter";
-            this.pnlFooter.Size = new System.Drawing.Size(560, 48);
+            this.pnlFooter.Size = new System.Drawing.Size(664, 48);
             this.pnlFooter.TabIndex = 47;
             // 
             // btnTest
             // 
-            this.btnTest.Location = new System.Drawing.Point(14, 10);
+            this.btnTest.Location = new System.Drawing.Point(140, 157);
             this.btnTest.Name = "btnTest";
-            this.btnTest.Size = new System.Drawing.Size(130, 27);
+            this.btnTest.Size = new System.Drawing.Size(160, 25);
             this.btnTest.TabIndex = 48;
             this.btnTest.Text = "Kiểm tra kết nối";
             this.btnTest.UseVisualStyleBackColor = true;
@@ -683,7 +783,7 @@
             // 
             // btnSave
             // 
-            this.btnSave.Location = new System.Drawing.Point(360, 10);
+            this.btnSave.Location = new System.Drawing.Point(466, 11);
             this.btnSave.Name = "btnSave";
             this.btnSave.Size = new System.Drawing.Size(88, 27);
             this.btnSave.TabIndex = 49;
@@ -693,7 +793,7 @@
             // 
             // btnCancel
             // 
-            this.btnCancel.Location = new System.Drawing.Point(456, 10);
+            this.btnCancel.Location = new System.Drawing.Point(560, 11);
             this.btnCancel.Name = "btnCancel";
             this.btnCancel.Size = new System.Drawing.Size(88, 27);
             this.btnCancel.TabIndex = 50;
@@ -708,7 +808,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.BackColor = System.Drawing.Color.White;
             this.CancelButton = this.btnCancel;
-            this.ClientSize = new System.Drawing.Size(560, 478);
+            this.ClientSize = new System.Drawing.Size(664, 510);
             this.Controls.Add(this.tabs);
             this.Controls.Add(this.lblKetQua);
             this.Controls.Add(this.pnlFooter);
@@ -808,5 +908,15 @@
         private System.Windows.Forms.Button btnTest;
         private System.Windows.Forms.Button btnSave;
         private System.Windows.Forms.Button btnCancel;
+        private System.Windows.Forms.GroupBox grpDatabase;
+        private System.Windows.Forms.Label lblPort;
+        private System.Windows.Forms.CheckBox chkShowPassword;
+        private System.Windows.Forms.Label lblImagePort;
+        private System.Windows.Forms.Button btnTestServers;
+        private System.Windows.Forms.Label lblVmsDbPort;
+        private System.Windows.Forms.Button btnTestVms;
+        private System.Windows.Forms.GroupBox grpMqtt;
+        private System.Windows.Forms.Label lblMqttPort;
+        private System.Windows.Forms.Button btnTestMqtt;
     }
 }
