@@ -65,7 +65,7 @@
             this.labelBuildDate.Location = new System.Drawing.Point(12, 154);
             this.labelBuildDate.Size = new System.Drawing.Size(456, 20);
             this.labelBuildDate.TabIndex = 2;
-            this.labelBuildDate.Text = "Build Date:";
+            this.labelBuildDate.Text = "Build Date: 17/12/2026";
             this.labelBuildDate.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.labelBuildDate.Name = "labelBuildDate";
             // 

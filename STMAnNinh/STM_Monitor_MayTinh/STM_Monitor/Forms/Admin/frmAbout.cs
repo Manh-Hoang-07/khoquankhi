@@ -19,7 +19,6 @@ namespace STM_Monitor.Forms.Admin
         private void frmAbout_Load(object sender, EventArgs e)
         {
             lblVersion.Text = "Version: " + Application.ProductVersion;
-            label4.Text = "Build Date: " + System.IO.File.GetLastWriteTime(System.Windows.Forms.Application.ExecutablePath).ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture);
         }
 
     }

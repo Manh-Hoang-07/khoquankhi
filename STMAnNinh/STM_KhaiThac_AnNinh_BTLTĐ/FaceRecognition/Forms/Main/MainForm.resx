@@ -1765,13 +1765,13 @@
     <value>Flat</value>
   </data>
   <data name="btnLanguage.Location" type="System.Drawing.Point, System.Drawing">
-    <value>794, 0</value>
+    <value>840, 0</value>
   </data>
   <data name="btnLanguage.Size" type="System.Drawing.Size, System.Drawing">
     <value>46, 45</value>
   </data>
   <data name="btnLanguage.TabIndex" type="System.Int32, mscorlib">
-    <value>0</value>
+    <value>1</value>
   </data>
   <data name="&gt;&gt;btnLanguage.Name" xml:space="preserve">
     <value>btnLanguage</value>
@@ -1792,13 +1792,13 @@
     <value>Flat</value>
   </data>
   <data name="btnAccount.Location" type="System.Drawing.Point, System.Drawing">
-    <value>840, 0</value>
+    <value>794, 0</value>
   </data>
   <data name="btnAccount.Size" type="System.Drawing.Size, System.Drawing">
     <value>46, 45</value>
   </data>
   <data name="btnAccount.TabIndex" type="System.Int32, mscorlib">
-    <value>1</value>
+    <value>0</value>
   </data>
   <data name="&gt;&gt;btnAccount.Name" xml:space="preserve">
     <value>btnAccount</value>

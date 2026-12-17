@@ -27,7 +27,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Admin
 
             lblLicense.Text = $"License key: {StaticPool.License}";
             labelCopyright.Text = StaticPool.copyright;
-            labelBuildDate.Text = StaticPool.buildDate;
         }
 
     }

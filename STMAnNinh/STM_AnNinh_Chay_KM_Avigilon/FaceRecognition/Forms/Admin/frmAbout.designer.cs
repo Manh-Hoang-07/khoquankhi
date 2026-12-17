@@ -84,7 +84,7 @@
             this.labelBuildDate.AutoSize = true;
             this.labelBuildDate.Location = new System.Drawing.Point(232, 184);
             this.labelBuildDate.TabIndex = 4;
-            this.labelBuildDate.Text = "Build Date:";
+            this.labelBuildDate.Text = "Build Date: 17/12/2026";
             this.labelBuildDate.Name = "labelBuildDate";
             // 
             // lblLicense

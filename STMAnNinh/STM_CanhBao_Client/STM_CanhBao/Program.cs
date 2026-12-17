@@ -65,8 +65,8 @@ namespace STM_CanhBao
                     RegisterEx register = new RegisterEx(Environment.GetFolderPath(Environment.SpecialFolder.System) + "\\STM_KT_DC.ini", Environment.GetFolderPath(Environment.SpecialFolder.System) + "\\STM_KT_AT.ini", "RL");
                     //register.HideDemoButton = true;
                     //register.DayDemo = 0;
-                    //RunType rt = register.ShowDialog();
-                    //if (rt != RunType.Expired)
+                    RunType rt = register.ShowDialog();
+                    if (rt != RunType.Expired)
                     {       
                         bool start = restarting;   // tự mở lại thì không đếm ngược
                         if (!start)

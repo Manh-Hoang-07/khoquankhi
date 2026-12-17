@@ -17,7 +17,6 @@ namespace STM_AnNinh.Forms.Admin
             lblVersion.Text = "Version " + Application.ProductVersion;
 
             labelCopyright.Text = StaticPool.copyright;
-            labelBuildDate.Text = StaticPool.buildDate;
             labelInfo1.Text = StaticPool.SystemName;
             labelInfo2.Text = StaticPool.SystemDescription;
 

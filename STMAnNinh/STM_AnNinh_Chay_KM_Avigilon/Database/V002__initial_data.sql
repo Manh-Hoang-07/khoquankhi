@@ -4,7 +4,7 @@
 --   * một dòng cấu hình (tbl_options, tbl_company_infos, tbl_notify_settings; giá trị theo mặc định của cột)
 --   * danh mục: loại sự kiện camera AI, mẫu bộ IO
 --   * phân quyền: 28 quyền, 8 vai trò mặc định và quyền của từng vai trò
---   * mỗi vai trò một tài khoản, tên đăng nhập = mã vai trò, mật khẩu 123456 (đổi ngay sau khi cài đặt)
+--   * mỗi vai trò một tài khoản, tên đăng nhập = mã vai trò
 -- Không có dữ liệu mẫu (camera, người, xe, thiết bị...): người dùng tự khai báo trong phần mềm.
 --
 -- Chạy lại an toàn: chỉ thêm khi chưa có, không ghi đè cấu hình / phân quyền đã chỉnh.
@@ -135,7 +135,7 @@ JOIN tbl_permissions p ON r.code = 'owner'
         ('canhbao', 'system.option'), ('canhbao', 'device_alert_report.view'), ('canhbao', 'device.manage'))
 ON CONFLICT DO NOTHING;
 
--- 7. Tài khoản: mỗi vai trò một tài khoản (login = mã vai trò), mật khẩu 123456 (băm PBKDF2). Đổi mật khẩu ngay sau khi cài đặt.
+-- 7. Tài khoản: mỗi vai trò một tài khoản (login = mã vai trò). Đổi mật khẩu ngay sau khi cài đặt.
 INSERT INTO tbl_users (name, login, password, description) VALUES
  ('Quản trị viên', 'admin', 'pbkdf2$sha256$210000$SZ+dQwqnTNLEyDz3PMNqWw==$7AhVDMGvDQPjlwBNR+LjiPfVIyB5wDtgZ6p2Xxwx7Tw=', 'Tài khoản quản trị hệ thống'),
  ('Chủ sở hữu', 'owner', 'pbkdf2$sha256$210000$SZ+dQwqnTNLEyDz3PMNqWw==$7AhVDMGvDQPjlwBNR+LjiPfVIyB5wDtgZ6p2Xxwx7Tw=', 'Tài khoản chủ sở hữu'),
