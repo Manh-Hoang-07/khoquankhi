@@ -9,7 +9,7 @@ Phần mềm **quản lý trạng thái thiết bị**, bản Client (xem trạn
 - **Cần trước:** CSDL đã được CMS-AIS tạo. Chạy cùng Cảnh báo Server để nhận trạng thái qua MQTT.
 - **Build:** `STM_CanhBao.sln`, Release|x86, restore NuGet trước; DLL ngoài ở `References/`.
 - **Kết nối:** `%ProgramData%\Silver Sea Software\CMS-AIS_AlertClient\connections.json` (mật khẩu mã hóa DPAPI theo máy, chép sang máy khác phải nhập lại). Chưa có file thì phần mềm mở form nhập; không kết nối được thì hiện màn hình chờ tự kết nối lại, có nút **Cấu hình CSDL**. Không có mục menu: muốn đổi máy chủ khi máy cũ còn chạy thì xóa hoặc sửa file rồi mở lại.
-- **Thiết lập:** `configFile\appsettings.json` cạnh file `.exe`. Máy còn `setting.config` của bản trước thì lần chạy đầu tự chuyển sang rồi đổi tên thành `setting.config.bak`.
+- **Thiết lập:** `configFile\appsettings.json` cạnh file `.exe`.
 - **Cập nhật máy đã cài:** kết nối CSDL phải nhập lại một lần (`database.config` cũ không được đọc nữa).
 - **Đóng gói:** `Installer\Setup.iss` (Inno Setup 6). Chạy `Installer\Build-Package.ps1`: bảo vệ file chạy bằng .NET Reactor (cần license) rồi đóng gói.
 - **Hướng dẫn cho người dùng:** [file Word](../../docs/user-guides).
