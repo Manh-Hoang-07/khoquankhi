@@ -240,15 +240,11 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
 
             AdjustForm();
 
-            if (AppState.configs.isLockMaxMinProgram)
+            // khóa toàn màn hình chỉ chặn đưa về cửa sổ thường, vẫn cho thu nhỏ xuống taskbar
+            if (AppState.configs.isLockMaxMinProgram && this.WindowState == FormWindowState.Normal)
             {
                 this.WindowState = FormWindowState.Maximized;
             }
-            else
-            {
-
-            }
-
         }
         #endregion
 
