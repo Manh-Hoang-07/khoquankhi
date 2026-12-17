@@ -86,6 +86,11 @@ namespace STM_Monitor.Forms.Setup.General
             Close();
         }
 
+        private void chkShowPassword_CheckedChanged(object sender, EventArgs e)
+        {
+            txtPassword.UseSystemPasswordChar = !chkShowPassword.Checked;
+        }
+
         private async void btnTest_Click(object sender, EventArgs e)
         {
             if (CheckInput()) await TestAsync(ReadInput());
