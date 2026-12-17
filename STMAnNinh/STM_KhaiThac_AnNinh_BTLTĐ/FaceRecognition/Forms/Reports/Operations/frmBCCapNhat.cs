@@ -50,7 +50,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Operations
             // Ẩn các lựa chọn có chứa nhóm báo cáo đang tắt trong features.json (thứ tự theo item gốc của combo)
             const TinhNangBaoCao KM = TinhNangBaoCao.KhuonMat, BS = TinhNangBaoCao.BienSo, AN = TinhNangBaoCao.AnNinh;
             StaticPool.LocComboTheoTinhNang(cbxLoaiHienThi, new[] { KM | BS | AN, KM | BS, KM | AN, BS | AN, KM, BS, AN });
-            cbxLoaiHienThi.SelectedIndex = 5; // mặc định "Biển số"; nếu đang bị ẩn thì tự chọn mục hiển thị đầu tiên
+            cbxLoaiHienThi.SelectedIndex = 0; // mặc định mục đầu tiên; mục gốc 0 đang bị ẩn thì ComboLoc tự chọn mục hiển thị đầu tiên
 
             DateTime dateFrom_ = new DateTime(DateTime.Now.Year, DateTime.Now.Month, DateTime.Now.Day, 0, 0, 0);
             Int64 countBS_CanhBao = 0;
