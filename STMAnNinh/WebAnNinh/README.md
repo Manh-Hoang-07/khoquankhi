@@ -33,6 +33,8 @@ powershell -ExecutionPolicy Bypass -File .\build-exe.ps1
 4. Đổi `.env.example` thành `.env`, điền giá trị, gõ mật khẩu bình thường.
 5. Chạy `CMS-AIS_Web.exe` (hoặc `startup\start-web-hidden.vbs` để chạy ẩn). Lần chạy đầu, mật khẩu và khóa trong `.env` cùng file `ssl\private.key` tự được mã hóa (giá trị có tiền tố `enc:`).
 
+Web không chạy thì mở `error.log` cạnh file `.exe` để xem lỗi.
+
 Đổi mật khẩu: gõ giá trị mới đè lên giá trị `enc:...` rồi khởi động lại web. Mất `master.key` thì phải nhập lại mọi giá trị đã mã hóa và chép lại `private.key` gốc, nên cất riêng một bản của key.
 
 ## Cấu trúc

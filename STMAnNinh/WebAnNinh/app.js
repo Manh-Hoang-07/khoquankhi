@@ -1,3 +1,4 @@
+require('./utils/errorLog');   // trước hết, để lỗi lúc khởi động cũng được ghi
 try { require('./config').validate(); }   // thiếu biến môi trường bí mật: dừng ngay với thông báo rõ (không in giá trị)
 catch (err) { console.error(err.message); process.exit(1); }
 var express     = require("express"),
