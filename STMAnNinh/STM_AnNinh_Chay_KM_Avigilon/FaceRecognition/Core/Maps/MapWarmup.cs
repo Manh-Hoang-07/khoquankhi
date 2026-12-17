@@ -16,14 +16,18 @@ namespace STM_AnNinh.Core.Maps
     public static class MapWarmup
     {
         static Form holder;
+        static bool initializeTried;
 
         /// <summary>
         /// Khởi tạo Chromium với thư mục dữ liệu riêng cho phần mềm này, gọi trước khi tạo trình duyệt nhúng đầu tiên.
         /// Chromium khóa thư mục dữ liệu: để mặc định thì hai phần mềm mở cùng lúc sẽ giành nhau, một bên không hiện bản đồ.
+        /// Trả về false nếu Chromium không dùng được. CEF chỉ cho khởi tạo một lần mỗi tiến trình nên đã hỏng thì không thử lại.
         /// </summary>
-        public static void InitializeCef()
+        public static bool InitializeCef()
         {
-            if (Cef.IsInitialized == true) return;
+            if (Cef.IsInitialized == true) return true;
+            if (initializeTried) return false;
+            initializeTried = true;
             var settings = new CefSettings
             {
                 RootCachePath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
@@ -32,8 +36,17 @@ namespace STM_AnNinh.Core.Maps
             };
             // phần mềm chạy bằng quyền quản trị: không có cờ này Chromium tự mở lại phần mềm ở quyền thường và không khởi tạo
             settings.CefCommandLineArgs.Add("do-not-de-elevate");
-            if (!Cef.Initialize(settings))
-                AppLog.Add(LogType.Error, LogModule.UI, "Không khởi tạo được Chromium cho bản đồ");
+            try
+            {
+                if (Cef.Initialize(settings)) return true;
+                AppLog.Add(LogType.Error, LogModule.UI, "Không khởi tạo được Chromium cho bản đồ",
+                    data: new { cache = settings.RootCachePath });
+            }
+            catch (Exception ex)
+            {
+                AppLog.Add(LogType.Error, LogModule.UI, "Không khởi tạo được Chromium cho bản đồ", ex);
+            }
+            return false;
         }
 
         public static void Start(Form owner)
@@ -44,7 +57,7 @@ namespace STM_AnNinh.Core.Maps
             try
             {
                 // trình duyệt chỉ chạy khi control đã được tạo thật: đặt trong một cửa sổ nằm ngoài màn hình
-                InitializeCef();
+                if (!InitializeCef()) return;
                 holder = new OffscreenForm { Owner = owner };
                 holder.Controls.Add(new ChromiumWebBrowser(url) { Dock = DockStyle.Fill });
                 holder.Show();

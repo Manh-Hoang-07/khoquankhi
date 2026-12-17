@@ -6,6 +6,7 @@ using System.IO;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using CefSharp;
+using CefSharp.WinForms;
 using GMap.NET;
 using STM_KhaiThac_AnNinh.Core.Common;
 using STM_KhaiThac_AnNinh.Core.Logging;
@@ -22,6 +23,7 @@ namespace STM_KhaiThac_AnNinh.Controls.Maps
         PointLatLng point;
         int zoom;
         bool pin, hasTarget, loading, ready, areaSelect;
+        ChromiumWebBrowser browser; // null nếu Chromium không khởi tạo được
         string trackScript; // khác null: đang xem hành trình thay vì một điểm
 
         /// <summary>Ô nhỏ: ẩn các nút trên bản đồ.</summary>
@@ -46,9 +48,13 @@ namespace STM_KhaiThac_AnNinh.Controls.Maps
 
         public WebMapView()
         {
-            if (LicenseManager.UsageMode != LicenseUsageMode.Designtime) MapWarmup.InitializeCef();
             InitializeComponent();
+            if (LicenseManager.UsageMode == LicenseUsageMode.Designtime) return;
+            // tạo ở đây chứ không trong Designer: Chromium hỏng mà tạo trình duyệt thì cả form chứa bản đồ không mở được
+            if (!MapWarmup.InitializeCef()) { ShowFailed(); return; }
+            browser = new ChromiumWebBrowser { ActivateBrowserOnCreation = false, Dock = DockStyle.Fill, TabIndex = 1 };
             browser.JavascriptMessageReceived += Browser_JavascriptMessageReceived;
+            Controls.Add(browser);
         }
 
         /// <summary>Đưa bản đồ tới điểm cần xem (gọi được cả khi cửa sổ chưa hiện).</summary>
@@ -111,7 +117,7 @@ namespace STM_KhaiThac_AnNinh.Controls.Maps
 
         async void LoadPage()
         {
-            if (!hasTarget || loading || ready || !IsHandleCreated) return;
+            if (browser == null || !hasTarget || loading || ready || !IsHandleCreated) return;
             string url = MapWebPage.Url(AppState.configs.mapServerUrl);
             if (url == "") { ShowFailed(); return; } // chọn bản đồ offline nhưng chưa nhập link
 

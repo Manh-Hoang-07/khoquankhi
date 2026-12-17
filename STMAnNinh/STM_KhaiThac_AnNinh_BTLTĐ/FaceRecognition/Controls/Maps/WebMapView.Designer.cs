@@ -21,7 +21,6 @@ namespace STM_KhaiThac_AnNinh.Controls.Maps
         private void InitializeComponent()
         {
             this.lblStatus = new System.Windows.Forms.Label();
-            this.browser = new CefSharp.WinForms.ChromiumWebBrowser();
             this.SuspendLayout();
             //
             // lblStatus
@@ -34,18 +33,10 @@ namespace STM_KhaiThac_AnNinh.Controls.Maps
             this.lblStatus.Text = "Đang tải bản đồ...";
             this.lblStatus.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             //
-            // browser
-            //
-            this.browser.ActivateBrowserOnCreation = false;
-            this.browser.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.browser.Name = "browser";
-            this.browser.TabIndex = 1;
-            //
             // WebMapView
             //
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.Controls.Add(this.lblStatus);
-            this.Controls.Add(this.browser);
             this.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.Name = "WebMapView";
             this.Size = new System.Drawing.Size(256, 190);
@@ -56,6 +47,5 @@ namespace STM_KhaiThac_AnNinh.Controls.Maps
         #endregion
 
         private System.Windows.Forms.Label lblStatus;
-        private CefSharp.WinForms.ChromiumWebBrowser browser;
     }
 }
