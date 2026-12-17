@@ -207,8 +207,7 @@ namespace STM_AnNinh.Core.Stores
     /// <summary>Đọc/ghi <see cref="ConnectionConfig"/>. Ghi nguyên tử (file tạm rồi thay thế) để mất điện giữa chừng không hỏng file.</summary>
     public static class ConnectionConfigStore
     {
-        static readonly string filePath = STM.Shared.Security.ConnectionFile.Resolve(Edition.Folder,
-            Edition.PreviousDir + @"\connection.json", @"STM\STM_AnNinh_KM\connection.json");
+        static readonly string filePath = Path.Combine(Edition.ConfigDir, "connections.json");
 
         public static string FilePath { get { return filePath; } }
 

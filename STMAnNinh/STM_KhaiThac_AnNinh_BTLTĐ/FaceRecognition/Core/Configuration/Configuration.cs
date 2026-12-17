@@ -64,7 +64,7 @@ namespace STM_KhaiThac_AnNinh.Core
     
         public static readonly string configFolder = Path.Combine(Application.StartupPath, "configFile");
         /// <summary>Kết nối: CSDL chính, máy ghi hình VMS, Elasticsearch, máy chủ ảnh (Models/Settings/AppConnections.cs).</summary>
-        public static readonly string connectionsFile = STM.Shared.Security.ConnectionFile.Resolve("CMS-AIS_Reporting", @"STM\STM_AnNinh_KhaiThac\connections.json");
+        public static readonly string connectionsFile = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "Silver Sea Software", "CMS-AIS_Reporting", "connections.json");
         /// <summary>Thiết lập của máy này (Models/Settings/AppSettings.cs).</summary>
         public static readonly string appSettingsFile = Path.Combine(configFolder, "appsettings.json");
 

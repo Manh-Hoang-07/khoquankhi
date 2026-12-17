@@ -70,7 +70,7 @@ namespace STM_Monitor.Core.Stores
             Formatting = Formatting.Indented,
         };
 
-        public static readonly string FilePath = STM.Shared.Security.ConnectionFile.Resolve(AppFolder, @"STM\STM_Monitor\connections.json");
+        public static readonly string FilePath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "Silver Sea Software", AppFolder, "connections.json");
 
         /// <summary>null nếu chưa có file (error = null) hoặc file hỏng (error = lý do).</summary>
         public static AppConnections Load(out string error)
