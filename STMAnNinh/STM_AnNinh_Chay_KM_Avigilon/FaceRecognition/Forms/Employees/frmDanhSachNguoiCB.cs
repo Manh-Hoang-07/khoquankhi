@@ -7,6 +7,7 @@ using System.Text;
 using System.Windows.Forms;
 using SilverSea.Video.Tools;
 using SilverSea.Untilities;
+using STM_Shared.Reports;
 
 using Newtonsoft.Json;
 using System.Linq;
@@ -330,23 +331,44 @@ namespace STM_AnNinh.Forms.Employees
         #endregion
 
         #region export to excels
-        private void btnExcel_Click(object sender, EventArgs e)
+        private async void btnExcel_Click(object sender, EventArgs e)
         {
-            if (dataGridView.Rows.Count > 0)
+            try
             {
-                ExportDGV.PrintTitle = Text.ToUpper();
-                ExportDGV.PrintTitleDetail1 = printTitle1;
-                ExportDGV.PrintTitleDetail2 = printTitle2;
-                ExportDGV.CompanyName = AppState.configs.companyName;
-                ExportDGV.CompanyAddress = AppState.configs.companyAddress;
-                ExportDGV.IsLanscape = true;
-                ExportDGV.FastExport = false;
-                ExportDGV.HeaderHeight = 30;
-                ExportDGV.DisplayPrintOption = true;
-                ExportDGV.PrintDateTime = false;
-                ExportDGV.PrintNotice = false;
-                ExportDGV.FitToPageWidth = false;
-                ExportDGV.Export(dataGridView);
+                if (currentFilter == null) return;
+                // tìm lại lúc xuất: lưới chỉ chứa trang đang xem, currentDataTable không theo các lần thêm / sửa / xóa
+                DataTable data = AppState.Database.Try(() => AppState.configs.Repo.Employees.Search(currentFilter), (DataTable)null);
+                if (data == null)
+                {
+                    MessageBox.Show(StaticPool.language != "en-US" ? "Không đọc được dữ liệu để xuất." : "Could not read the data to export.", StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+                var table = ReportTemplate.WatchlistFaces(data, new Dictionary<ReportField, string>
+                {
+                    { ReportField.Name, "full_name" },
+                    { ReportField.BirthYear, "birth_year" },
+                    { ReportField.Alias, "alias" },
+                    { ReportField.Group, "group_name" },
+                    { ReportField.Case, "case_name" },
+                    { ReportField.AlertUnit, "alert_unit" },
+                    { ReportField.Note, "note" }
+                }, new Dictionary<ReportField, string>
+                {
+                    { ReportField.Name, currentFilter.FullName },
+                    { ReportField.BirthYear, currentFilter.BirthYear },
+                    { ReportField.Alias, currentFilter.Alias },
+                    { ReportField.Group, currentFilter.Group },
+                    { ReportField.Case, currentFilter.CaseName },
+                    { ReportField.AlertUnit, currentFilter.AlertUnit },
+                    { ReportField.Note, currentFilter.Note }
+                });
+                await ReportExport.SaveEventList(this, ExportFormat.Excel,
+                    StaticPool.language != "en-US" ? "DanhSachKhuonMat" : "WatchlistFaces", table.Rows.Count, _ => table);
+            }
+            catch (Exception ex)
+            {
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi xuất danh sách khuôn mặt", ex);
+                MessageBox.Show(ex.Message, StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
         #endregion

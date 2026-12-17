@@ -13,8 +13,8 @@ namespace STM_Shared.Reports
         Time, Camera, Gps,
         UserName, AccountName, Role, Module, Category, ActionCode, Result, Action,
         AlertType, Plate, VehicleType, PlateColor, VehicleColor, VehicleBrand, VehicleModel,
-        OwnerName, Name, Alias, VehicleGroup, Group,
-        Content, Confidence, Case,
+        OwnerName, Name, BirthYear, Alias, VehicleGroup, Group,
+        Content, Confidence, Case, AlertUnit,
         Status, Note, Handler, ProcessingPc,
         // đường dẫn ảnh luôn ở cuối
         Image, PlateImage, PanoramaImage
@@ -91,14 +91,30 @@ namespace STM_Shared.Reports
                 ReportHost.T("Biển số: ", "Plate: ") + (string.IsNullOrWhiteSpace(plate) ? all : plate.Trim()),
                 ReportHost.T("Chủ xe: ", "Owner: ") + (string.IsNullOrWhiteSpace(owner) ? all : owner.Trim())
             };
-            var rows = data.Rows.Cast<System.Data.DataRow>().Select(dr =>
+            return Build(ReportHost.T("DANH SÁCH PHƯƠNG TIỆN / BIỂN SỐ XE", "VEHICLE / LICENSE PLATE LIST"),
+                         ReportHost.T("Danh sách biển số", "License plates"), conditions, columns.Keys, Rows(data, columns));
+        }
+
+        /// <summary>
+        /// Bảng xuất danh sách khuôn mặt cảnh báo. filters là điều kiện tìm kiếm theo cột; giá trị trống thì không in.
+        /// </summary>
+        public static ReportTable WatchlistFaces(System.Data.DataTable data, IDictionary<ReportField, string> columns, IDictionary<ReportField, string> filters)
+        {
+            var conditions = filters.Where(f => !string.IsNullOrWhiteSpace(f.Value))
+                                    .Select(f => Header(f.Key) + ": " + f.Value.Trim()).ToList();
+            if (conditions.Count == 0) conditions.Add(ReportHost.T("Điều kiện tìm: Tất cả", "Search filters: All"));
+            return Build(ReportHost.T("DANH SÁCH KHUÔN MẶT CẢNH BÁO", "WATCHLIST FACES"),
+                         ReportHost.T("Khuôn mặt cảnh báo", "Watchlist faces"), conditions, columns.Keys, Rows(data, columns));
+        }
+
+        static IEnumerable<ReportRow> Rows(System.Data.DataTable data, IDictionary<ReportField, string> columns)
+        {
+            return data.Rows.Cast<System.Data.DataRow>().Select(dr =>
             {
                 var r = new ReportRow();
                 foreach (var c in columns) r[c.Key] = dr[c.Value].ToString();
                 return r;
             });
-            return Build(ReportHost.T("DANH SÁCH PHƯƠNG TIỆN / BIỂN SỐ XE", "VEHICLE / LICENSE PLATE LIST"),
-                         ReportHost.T("Danh sách biển số", "License plates"), conditions, columns.Keys, rows);
         }
 
         public static string Header(ReportField f) { return Column(f).Header; }
@@ -128,6 +144,8 @@ namespace STM_Shared.Reports
                 case ReportField.OwnerName: return Col("Tên chủ xe", "Owner name", 1.6f);
                 case ReportField.VehicleGroup: return Col("Nhóm xe", "Vehicle group", 1.1f);
                 case ReportField.Name: return Col("Họ tên", "Name", 1.6f);
+                case ReportField.BirthYear: return Col("Năm sinh", "Year of birth", 0.8f);
+                case ReportField.AlertUnit: return Col("Đơn vị cần cảnh báo", "Alert unit", 1.5f);
                 case ReportField.Alias: return Col("Biệt danh", "Alias", 1.1f);
                 case ReportField.Group: return Col("Nhóm", "Group", 1.1f);
                 case ReportField.Content: return Col("Nội dung", "Content", 1.4f);
