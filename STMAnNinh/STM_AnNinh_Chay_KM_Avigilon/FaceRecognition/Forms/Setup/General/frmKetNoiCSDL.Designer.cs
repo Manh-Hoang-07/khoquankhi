@@ -1131,7 +1131,7 @@ namespace STM_AnNinh.Forms.Setup.General
             this.grpMqtt.Controls.Add(this.lblMqttHint);
             this.grpMqtt.Location = new System.Drawing.Point(11, 8);
             this.grpMqtt.Name = "grpMqtt";
-            this.grpMqtt.Size = new System.Drawing.Size(610, 290);
+            this.grpMqtt.Size = new System.Drawing.Size(610, 232);
             this.grpMqtt.TabIndex = 0;
             this.grpMqtt.TabStop = false;
             this.grpMqtt.Text = "Máy chủ sự kiện thời gian thực (MQTT)";
@@ -1139,32 +1139,32 @@ namespace STM_AnNinh.Forms.Setup.General
             // lblMqttHost
             //
             this.lblMqttHost.AutoSize = true;
-            this.lblMqttHost.Location = new System.Drawing.Point(16, 37);
+            this.lblMqttHost.Location = new System.Drawing.Point(16, 24);
             this.lblMqttHost.Name = "lblMqttHost";
             this.lblMqttHost.TabIndex = 0;
             this.lblMqttHost.Text = "Máy chủ:";
             //
             // txtMqttHost
             //
-            this.txtMqttHost.Location = new System.Drawing.Point(150, 33);
+            this.txtMqttHost.Location = new System.Drawing.Point(140, 22);
             this.txtMqttHost.Name = "txtMqttHost";
-            this.txtMqttHost.Size = new System.Drawing.Size(300, 24);
+            this.txtMqttHost.Size = new System.Drawing.Size(250, 24);
             this.txtMqttHost.TabIndex = 1;
 
             //
             // lblMqttPort
             //
             this.lblMqttPort.AutoSize = true;
-            this.lblMqttPort.Location = new System.Drawing.Point(16, 73);
+            this.lblMqttPort.Location = new System.Drawing.Point(410, 24);
             this.lblMqttPort.Name = "lblMqttPort";
             this.lblMqttPort.TabIndex = 2;
             this.lblMqttPort.Text = "Cổng:";
             //
             // numMqttPort
             //
-            this.numMqttPort.Location = new System.Drawing.Point(150, 69);
+            this.numMqttPort.Location = new System.Drawing.Point(526, 22);
             this.numMqttPort.Name = "numMqttPort";
-            this.numMqttPort.Size = new System.Drawing.Size(100, 24);
+            this.numMqttPort.Size = new System.Drawing.Size(70, 24);
             this.numMqttPort.TabIndex = 3;
             this.numMqttPort.Maximum = new decimal(new int[] { 65535, 0, 0, 0 });
             this.numMqttPort.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
@@ -1173,39 +1173,39 @@ namespace STM_AnNinh.Forms.Setup.General
             // lblMqttUser
             //
             this.lblMqttUser.AutoSize = true;
-            this.lblMqttUser.Location = new System.Drawing.Point(16, 109);
+            this.lblMqttUser.Location = new System.Drawing.Point(16, 57);
             this.lblMqttUser.Name = "lblMqttUser";
             this.lblMqttUser.TabIndex = 4;
             this.lblMqttUser.Text = "Tài khoản:";
             //
             // txtMqttUser
             //
-            this.txtMqttUser.Location = new System.Drawing.Point(150, 105);
+            this.txtMqttUser.Location = new System.Drawing.Point(140, 55);
             this.txtMqttUser.Name = "txtMqttUser";
-            this.txtMqttUser.Size = new System.Drawing.Size(300, 24);
+            this.txtMqttUser.Size = new System.Drawing.Size(250, 24);
             this.txtMqttUser.TabIndex = 5;
 
             //
             // lblMqttPassword
             //
             this.lblMqttPassword.AutoSize = true;
-            this.lblMqttPassword.Location = new System.Drawing.Point(16, 145);
+            this.lblMqttPassword.Location = new System.Drawing.Point(16, 90);
             this.lblMqttPassword.Name = "lblMqttPassword";
             this.lblMqttPassword.TabIndex = 6;
             this.lblMqttPassword.Text = "Mật khẩu:";
             //
             // txtMqttPassword
             //
-            this.txtMqttPassword.Location = new System.Drawing.Point(150, 141);
+            this.txtMqttPassword.Location = new System.Drawing.Point(140, 88);
             this.txtMqttPassword.Name = "txtMqttPassword";
-            this.txtMqttPassword.Size = new System.Drawing.Size(300, 24);
+            this.txtMqttPassword.Size = new System.Drawing.Size(250, 24);
             this.txtMqttPassword.TabIndex = 7;
             this.txtMqttPassword.UseSystemPasswordChar = true;
             //
             // chkMqttTls
             //
             this.chkMqttTls.AutoSize = true;
-            this.chkMqttTls.Location = new System.Drawing.Point(150, 177);
+            this.chkMqttTls.Location = new System.Drawing.Point(140, 123);
             this.chkMqttTls.Name = "chkMqttTls";
             this.chkMqttTls.TabIndex = 8;
             this.chkMqttTls.Text = "Kết nối mã hóa TLS";
@@ -1213,9 +1213,9 @@ namespace STM_AnNinh.Forms.Setup.General
             //
             // btnTestMqtt
             //
-            this.btnTestMqtt.Location = new System.Drawing.Point(150, 210);
+            this.btnTestMqtt.Location = new System.Drawing.Point(140, 157);
             this.btnTestMqtt.Name = "btnTestMqtt";
-            this.btnTestMqtt.Size = new System.Drawing.Size(140, 28);
+            this.btnTestMqtt.Size = new System.Drawing.Size(160, 25);
             this.btnTestMqtt.TabIndex = 9;
             this.btnTestMqtt.Text = "Kiểm tra kết nối";
             this.btnTestMqtt.UseVisualStyleBackColor = true;
@@ -1224,16 +1224,16 @@ namespace STM_AnNinh.Forms.Setup.General
             // lblMqttStatus
             //
             this.lblMqttStatus.AutoEllipsis = true;
-            this.lblMqttStatus.Location = new System.Drawing.Point(16, 248);
+            this.lblMqttStatus.Location = new System.Drawing.Point(140, 190);
             this.lblMqttStatus.Name = "lblMqttStatus";
-            this.lblMqttStatus.Size = new System.Drawing.Size(580, 34);
+            this.lblMqttStatus.Size = new System.Drawing.Size(456, 36);
             this.lblMqttStatus.TabIndex = 10;
             //
             // lblMqttHint
             //
             this.lblMqttHint.AutoSize = true;
             this.lblMqttHint.ForeColor = System.Drawing.Color.DimGray;
-            this.lblMqttHint.Location = new System.Drawing.Point(300, 216);
+            this.lblMqttHint.Location = new System.Drawing.Point(310, 162);
             this.lblMqttHint.Name = "lblMqttHint";
             this.lblMqttHint.TabIndex = 11;
             this.lblMqttHint.Text = "Bật / tắt ở Tùy chọn > Thiết lập chung";
