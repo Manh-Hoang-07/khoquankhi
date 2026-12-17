@@ -14,7 +14,7 @@ powershell -ExecutionPolicy Bypass -File Database\tao_db.ps1 -Server localhost -
 
 - Khi mới tạo, mỗi vai trò có một tài khoản trùng tên vai trò. Mật khẩu mặc định ghi ở đầu [V002__initial_data.sql](Database/V002__initial_data.sql), **đổi ngay sau khi cài**.
 - **Build:** `STM_ANNINH_DEV.sln`, Release|x64, restore NuGet trước; DLL ngoài ở `References/`.
-- **Kết nối:** `%ProgramData%\STM\STM_AnNinh_KM\connection.json` (bản tách theo chức năng: `%ProgramData%\Silver Sea Software\CMS_AIS_AnNinh_<Bản>`), sửa ở Hệ thống > Cấu hình CSDL, chọn luôn máy xử lý.
+- **Kết nối:** `%ProgramData%\Silver Sea Software\<CMS-AIS_PlateRecognition | CMS-AIS_FireSmokeDetection>\connections.json`, sửa ở Hệ thống > Cấu hình CSDL, chọn luôn máy xử lý.
 - **Chức năng AI:** bật/tắt trong `configFile\features.json`.
 - **Đóng gói:** `Installer\CMS-AIS.iss` (Inno Setup 6), file chạy được bảo vệ bằng .NET Reactor (cần license); build cả bản tách:
 

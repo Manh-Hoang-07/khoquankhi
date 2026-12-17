@@ -708,7 +708,7 @@ namespace STM_AnNinh.Forms.Setup.General
             for (int i = 0; i < cameraRows.Count; i++)
                 AppState.configs.cameras[i].Enable = cameraRows[i].Check.Checked;
 
-            // save (camera lưu cho máy đang chạy; đổi máy chỉ ghi connection.json, áp dụng sau khi khởi động lại)
+            // save (camera lưu cho máy đang chạy; đổi máy chỉ ghi connections.json, áp dụng sau khi khởi động lại)
             CameraSetupService.SaveCameraConfigFile();
             AppState.configs.SaveAppSettingFile();
 

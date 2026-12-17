@@ -8,7 +8,7 @@ Chuẩn thư mục giống Avigilon (`STM_AnNinh_Chay_KM_Avigilon/README.md`), c
 
 - **Cần trước:** CSDL đã được CMS-AIS tạo. Mỗi máy được giám sát có một mã số, khai trùng ở Cảnh báo Server.
 - **Build:** `STM_Monitor.sln`, Release|x86, restore NuGet trước; DLL ngoài ở `References/`.
-- **Kết nối:** `%ProgramData%\STM\STM_Monitor\connections.json` (mật khẩu mã hóa DPAPI theo máy, chép sang máy khác phải nhập lại). Chưa có file thì phần mềm mở form nhập; không kết nối được thì hiện màn hình chờ tự kết nối lại, có nút **Cấu hình CSDL**. Không có mục menu: muốn đổi máy chủ khi máy cũ còn chạy thì xóa hoặc sửa file rồi mở lại.
+- **Kết nối:** `%ProgramData%\Silver Sea Software\CMS-AIS_Monitor\connections.json` (mật khẩu mã hóa DPAPI theo máy, chép sang máy khác phải nhập lại). Chưa có file thì phần mềm mở form nhập; không kết nối được thì hiện màn hình chờ tự kết nối lại, có nút **Cấu hình CSDL**. Không có mục menu: muốn đổi máy chủ khi máy cũ còn chạy thì xóa hoặc sửa file rồi mở lại.
 - **Thiết lập:** `configFile\appsettings.json` cạnh file `.exe`. Máy còn `setting.config` của bản trước thì lần chạy đầu tự chuyển sang rồi đổi tên thành `setting.config.bak`.
 - **Mật khẩu:** chưa đổi lần nào thì là `12345`. Mật khẩu vạn năng (mặc định không có): đóng phần mềm, gõ vào `"masterPassword"` trong `appsettings.json`; lần mở sau phần mềm tự mã hóa thành `dpapi:...`.
 - **Cập nhật máy đã cài:** kết nối CSDL và ElasticSearch phải nhập lại một lần (`database.config`, `dbelasticsearch.json` cũ không được đọc nữa).

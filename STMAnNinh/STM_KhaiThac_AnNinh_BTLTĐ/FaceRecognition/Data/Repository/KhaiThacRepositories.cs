@@ -41,7 +41,7 @@ namespace STM_KhaiThac_AnNinh.Data.Repository
     }
 
     /// <summary>
-    /// Bản ghi file ghi hình. Ưu tiên đọc từ CSDL ViewPro/VMS khai báo trong %ProgramData%\STM\STM_AnNinh_KhaiThac\connections.json, mục vms.database (bảng tblRecordingFile hoặc tbl_recording_files,
+    /// Bản ghi file ghi hình. Ưu tiên đọc từ CSDL ViewPro/VMS khai báo trong %ProgramData%\Silver Sea Software\CMS-AIS_Reporting\connections.json, mục vms.database (bảng tblRecordingFile hoặc tbl_recording_files,
     /// tự nhận cột theo tên); không có file cấu hình đó thì đọc tbl_recording_files trong CSDL chính.
     /// </summary>
     public class RecordingFileRepository

@@ -6,6 +6,44 @@ using System.Text.RegularExpressions;
 
 namespace STM.Shared.Security
 {
+    /// <summary>File kết nối của phần mềm: %ProgramData%\Silver Sea Software\&lt;tên thư mục cài&gt;\connections.json.</summary>
+    public static class ConnectionFile
+    {
+        /// <summary>
+        /// Trả đường dẫn file kết nối. Lần đầu (chưa có file, chưa có dấu connections.migrated) thì chép từ file đầu tiên
+        /// tìm thấy trong <paramref name="oldFiles"/> (đường dẫn tính từ ProgramData). File cũ giữ nguyên.
+        /// Chỉ chép một lần: người dùng xóa file để nhập lại thì không bị chép lại file cũ.
+        /// </summary>
+        public static string Resolve(string appFolder, params string[] oldFiles)
+        {
+            return ResolveIn(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), appFolder, oldFiles);
+        }
+
+        public static string ResolveIn(string root, string appFolder, params string[] oldFiles)
+        {
+            string dir = Path.Combine(root, "Silver Sea Software", appFolder);
+            string file = Path.Combine(dir, "connections.json");
+            string marker = Path.Combine(dir, "connections.migrated");
+            try
+            {
+                if (File.Exists(marker)) return file;
+                if (!File.Exists(file))
+                {
+                    string source = null;
+                    foreach (string old in oldFiles)
+                        if (File.Exists(Path.Combine(root, old))) { source = Path.Combine(root, old); break; }
+                    if (source == null) return file;
+                    Directory.CreateDirectory(dir);
+                    File.Copy(source, file);
+                }
+                File.WriteAllText(marker, "");
+            }
+            catch (IOException) { }
+            catch (UnauthorizedAccessException) { }
+            return file;
+        }
+    }
+
     /// <summary>Thiếu master.key, hoặc key không đọc được. Message hiện được cho người dùng.</summary>
     public class MasterKeyException : Exception
     {

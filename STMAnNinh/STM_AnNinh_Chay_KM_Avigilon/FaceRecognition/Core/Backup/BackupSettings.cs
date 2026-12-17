@@ -23,7 +23,18 @@ namespace STM_AnNinh.Core.Backup
 
         public static string FilePath
         {
-            get { return Path.Combine(Edition.ConfigDir, "backup.json"); }
+            get
+            {
+                string file = Path.Combine(Edition.ConfigDir, "backup.json");
+                // lịch sao lưu đặt từ trước nằm ở thư mục cũ
+                string old = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), Edition.PreviousDir, "backup.json");
+                if (!File.Exists(file) && File.Exists(old))
+                {
+                    Directory.CreateDirectory(Edition.ConfigDir);
+                    File.Copy(old, file);
+                }
+                return file;
+            }
         }
 
         /// <summary>Chưa có file thì trả mặc định (tắt). File hỏng thì ném lỗi, không âm thầm coi là tắt.</summary>

@@ -64,7 +64,7 @@ namespace STM_KhaiThac_AnNinh.Integration.Elastic
         }
 
         /// <summary>
-        /// Tạo clientES từ mục elasticsearch trong %ProgramData%\STM\STM_AnNinh_KhaiThac\connections.json. Không ném lỗi: chưa cấu hình, file sai, thiếu địa chỉ
+        /// Tạo clientES từ mục elasticsearch trong %ProgramData%\Silver Sea Software\CMS-AIS_Reporting\connections.json. Không ném lỗi: chưa cấu hình, file sai, thiếu địa chỉ
         /// thì clientES = null, trả false và lý do trong error (đã ghi log). Tạo client không mở kết nối mạng nên không làm chậm khởi động.
         /// </summary>
         public static bool ConnectElasticsearch(out string error)

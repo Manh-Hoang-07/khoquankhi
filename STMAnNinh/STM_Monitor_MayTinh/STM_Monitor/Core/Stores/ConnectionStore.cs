@@ -10,7 +10,7 @@ using STM_Monitor.Core.Logging;
 namespace STM_Monitor.Core.Stores
 {
     /// <summary>
-    /// %ProgramData%\STM\&lt;tên phần mềm&gt;\connections.json: các kết nối hạ tầng, cùng cấu trúc với app Avigilon và khai thác.
+    /// %ProgramData%\Silver Sea Software\&lt;tên thư mục cài&gt;\connections.json: các kết nối hạ tầng, cùng cấu trúc với app Avigilon và khai thác.
     /// Mật khẩu mã hóa bằng key\master.key (chép file sang máy khác phải kèm master.key).
     /// </summary>
     public class AppConnections
@@ -62,7 +62,7 @@ namespace STM_Monitor.Core.Stores
     /// <summary>Đọc/ghi connections.json.</summary>
     public static class ConnectionStore
     {
-        const string AppFolder = "STM_Monitor";
+        const string AppFolder = "CMS-AIS_Monitor";
 
         static readonly JsonSerializerSettings json = new JsonSerializerSettings
         {
@@ -70,8 +70,7 @@ namespace STM_Monitor.Core.Stores
             Formatting = Formatting.Indented,
         };
 
-        public static readonly string FilePath = Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "STM", AppFolder, "connections.json");
+        public static readonly string FilePath = STM.Shared.Security.ConnectionFile.Resolve(AppFolder, @"STM\STM_Monitor\connections.json");
 
         /// <summary>null nếu chưa có file (error = null) hoặc file hỏng (error = lý do).</summary>
         public static AppConnections Load(out string error)

@@ -15,7 +15,7 @@ namespace STM_AnNinh.Data.Repository
     }
 
     /// <summary>
-    /// Tra file ghi hình trong CSDL ViewPro/VMS (mục "video" của connection.json; bảng tblRecordingFile hoặc tbl_recording_files, tự nhận cột theo tên).
+    /// Tra file ghi hình trong CSDL ViewPro/VMS (mục "video" của connections.json; bảng tblRecordingFile hoặc tbl_recording_files, tự nhận cột theo tên).
     /// Chuyển từ phần mềm khai thác. Camera của sự kiện được đổi sang camera trong VMS theo IP điểm giám sát, không có thì theo tên.
     /// </summary>
     public class RecordingFileRepository
@@ -47,7 +47,7 @@ namespace STM_AnNinh.Data.Repository
                 "select table_schema as Schema, table_name as TableName, column_name as ColumnName from information_schema.columns " +
                 "where lower(table_name) in ('tblrecordingfile', 'tbl_recording_files') order by table_schema, table_name, ordinal_position");
             if (rows.Count == 0)
-                throw new InvalidOperationException("Không tìm thấy bảng tblRecordingFile hoặc tbl_recording_files trong CSDL ghi hình (mục video trong connection.json).");
+                throw new InvalidOperationException("Không tìm thấy bảng tblRecordingFile hoặc tbl_recording_files trong CSDL ghi hình (mục video trong connections.json).");
             string schema = rows[0].Schema, table = rows[0].TableName;
             var cols = new Dictionary<string, string>();
             foreach (ColumnInfo c in rows)

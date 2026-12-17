@@ -83,7 +83,7 @@ namespace STM_AnNinh.Core
         public static bool databaseEnableMARS = false;
         //hien thi bang dem nguoc khi khoi dong phan mem
         public static int timeDemNguoc = 20;
-        /// <summary>Cổng web chia sẻ ảnh trên máy chủ ảnh (imageServer.port trong connection.json).</summary>
+        /// <summary>Cổng web chia sẻ ảnh trên máy chủ ảnh (imageServer.port trong connections.json).</summary>
         public static int imageServerPort = 85;
         public static string uriES = "http://127.0.0.1:9200";
         public static string keyES = "";

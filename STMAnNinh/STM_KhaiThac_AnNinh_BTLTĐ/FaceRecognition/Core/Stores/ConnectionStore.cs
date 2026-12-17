@@ -28,7 +28,7 @@ namespace STM_KhaiThac_AnNinh.Core.Stores
     }
 
     /// <summary>
-    /// Đọc/ghi %ProgramData%\STM\STM_AnNinh_KhaiThac\connections.json.
+    /// Đọc/ghi %ProgramData%\Silver Sea Software\CMS-AIS_Reporting\connections.json.
     /// </summary>
     public static class ConnectionStore
     {

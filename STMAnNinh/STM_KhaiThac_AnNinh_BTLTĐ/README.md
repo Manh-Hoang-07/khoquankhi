@@ -8,7 +8,7 @@ Chuẩn thư mục giống Avigilon (`STM_AnNinh_Chay_KM_Avigilon/README.md`), c
 
 - **Cần trước:** CSDL đã được CMS-AIS tạo.
 - **Build:** `STM_ANNINH_BaoCaoDEV.sln`, Release|x64, restore NuGet trước; DLL ngoài ở `References/`.
-- **Kết nối:** `%ProgramData%\STM\STM_AnNinh_KhaiThac\connections.json`, sửa ở Hệ thống > Cấu hình CSDL (chi tiết ở mục 7).
+- **Kết nối:** `%ProgramData%\Silver Sea Software\CMS-AIS_Reporting\connections.json`, sửa ở Hệ thống > Cấu hình CSDL (chi tiết ở mục 7).
 - **Đóng gói:** `Installer\CMS-AIS_Client.iss` (Inno Setup 6). Chạy `Installer\Build-Package.ps1`: bảo vệ file chạy bằng .NET Reactor (cần license) rồi đóng gói.
 
 ## 1. Thư mục gốc
@@ -161,7 +161,7 @@ Forms --> AppState.configs (Configuration: bộ đệm + nghiệp vụ) --> Data
                                    \--> CSDL ghi hình ViewPro/VMS (mục vms.database trong connections.json): chỉ tra file video khi bấm "Xem video"
 ```
 - File cấu hình trong `configFile` (JSON, lớp tương ứng ở `Models/Settings`):
-  - `%ProgramData%\STM\STM_AnNinh_KhaiThac\connections.json` (không nằm trong `configFile`): mọi kết nối hạ tầng: `database` (PostgreSQL chính), `vms` (`database` ghi hình và `server` máy VMS), `elasticsearch`, `imageServer`; có `version`. Mật khẩu lưu dạng `dpapi:...` theo máy (gõ tay dạng rõ thì lần đọc đầu tự mã hóa). Sửa ở menu Hệ thống > Cấu hình CSDL (`Core/Stores/ConnectionStore.cs`). File cấu trúc cũ tự chuyển, bản cũ giữ ở `connections.json.bak`.
+  - `%ProgramData%\Silver Sea Software\CMS-AIS_Reporting\connections.json` (không nằm trong `configFile`): mọi kết nối hạ tầng: `database` (PostgreSQL chính), `vms` (`database` ghi hình và `server` máy VMS), `elasticsearch`, `imageServer`; có `version`. Mật khẩu lưu dạng `dpapi:...` theo máy (gõ tay dạng rõ thì lần đọc đầu tự mã hóa). Sửa ở menu Hệ thống > Cấu hình CSDL (`Core/Stores/ConnectionStore.cs`). File cấu trúc cũ tự chuyển, bản cũ giữ ở `connections.json.bak`.
   - `appsettings.json`: thiết lập của máy (mức log, đếm ngược khởi động, thư mục ảnh, camera/IO, xóa dữ liệu, VLC, tài khoản VMS, ghi nhớ đăng nhập). Chưa có thì phần mềm tự tạo với giá trị mặc định.
   - `features.json`: bật/tắt nhóm báo cáo; chưa có thì phần mềm tự tạo (bật hết).
   - File cũ (`database_AnNinh.config`, `database_Cam.config`, `dbelasticsearch.json`, `setting_BaoCao.config`) được tự chuyển sang hai file trên ở lần chạy đầu (`Core/Startup/LegacyConfigMigration.cs`) rồi đổi đuôi thành `.bak`.

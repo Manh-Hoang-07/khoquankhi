@@ -26,7 +26,7 @@ namespace STM_AnNinh.Core.Startup
 
     /// <summary>
     /// Khởi động CSDL (giống Shared\STM.UI\Settings\DatabaseBootstrap của STM_AnNinh bản Postgres):
-    /// đọc connection.json → bật dịch vụ PostgreSQL cục bộ → kiểm tra kết nối →
+    /// đọc connections.json → bật dịch vụ PostgreSQL cục bộ → kiểm tra kết nối →
     /// tạo/nâng cấp cấu trúc theo version (Migrator) → tạo partition → đăng ký máy xử lý → nhịp tim.
     /// Thiếu cấu hình hoặc lỗi thì mở <see cref="frmKetNoiCSDL"/> để người dùng sửa ngay trên phần mềm.
     /// </summary>

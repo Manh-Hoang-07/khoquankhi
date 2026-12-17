@@ -13,7 +13,7 @@ namespace STM_AnNinh.Core.Stores
 {
     /// <summary>
     /// Cấu hình kết nối CSDL và các thông số cục bộ của máy.
-    /// Kết nối lưu ở %ProgramData%\STM\STM_AnNinh_KM\connection.json (cùng cấu trúc connections.json của app khai thác);
+    /// Kết nối lưu ở %ProgramData%\Silver Sea Software\<tên thư mục cài>\connections.json (cùng cấu trúc connections.json của app khai thác);
     /// thiết lập riêng của máy (máy xử lý, thư mục ảnh, nhận dạng, VLC...) ở mục "machine" của configFile\appsettings.json.
     /// Mật khẩu mã hóa bằng key\master.key (chép file sang máy khác phải kèm master.key). Đọc/ghi qua <see cref="ConnectionConfigStore"/>.
     /// </summary>
@@ -104,13 +104,13 @@ namespace STM_AnNinh.Core.Stores
 
         internal static string Unprotect(string stored)
         {
-            return STM.Shared.Security.MasterKey.Unprotect(stored, ex => AppLog.Add(LogType.Error, LogModule.Db, "Không giải mã được mật khẩu trong connection.json", ex));
+            return STM.Shared.Security.MasterKey.Unprotect(stored, ex => AppLog.Add(LogType.Error, LogModule.Db, "Không giải mã được mật khẩu trong connections.json", ex));
         }
         #endregion
     }
 
     /// <summary>
-    /// Mục "video" của connection.json: CSDL ghi hình ViewPro/VMS (tra file video theo thời điểm sự kiện), tài khoản đăng nhập máy VMS
+    /// Mục "video" của connections.json: CSDL ghi hình ViewPro/VMS (tra file video theo thời điểm sự kiện), tài khoản đăng nhập máy VMS
     /// (lấy token phát video) và trình phát VLC.
     /// </summary>
     public class VideoPlaybackConfig
@@ -182,7 +182,7 @@ namespace STM_AnNinh.Core.Stores
         }
     }
 
-    /// <summary>Mục "mqtt" của connection.json: máy chủ sự kiện thời gian thực. Tài khoản để trống = kết nối không đăng nhập.</summary>
+    /// <summary>Mục "mqtt" của connections.json: máy chủ sự kiện thời gian thực. Tài khoản để trống = kết nối không đăng nhập.</summary>
     public class MqttEndpointConfig
     {
         public string Host { get; set; } = "";
@@ -207,31 +207,10 @@ namespace STM_AnNinh.Core.Stores
     /// <summary>Đọc/ghi <see cref="ConnectionConfig"/>. Ghi nguyên tử (file tạm rồi thay thế) để mất điện giữa chừng không hỏng file.</summary>
     public static class ConnectionConfigStore
     {
-        public static string FilePath
-        {
-            get
-            {
-                return Path.Combine(Edition.ConfigDir, "connection.json");
-            }
-        }
+        static readonly string filePath = STM.Shared.Security.ConnectionFile.Resolve(Edition.Folder,
+            Edition.PreviousDir + @"\connection.json", @"STM\STM_AnNinh_KM\connection.json");
 
-        /// <summary>Bản tách chạy lần đầu: chép connection.json từ thư mục cũ (STM\STM_AnNinh_KM) nếu có. Không chép features.json.</summary>
-        static void MigrateFromLegacyDir()
-        {
-            try
-            {
-                if (!Edition.IsSplit || File.Exists(FilePath)) return;
-                string old = Path.Combine(Edition.LegacyConfigDir, "connection.json");
-                if (!File.Exists(old)) return;
-                Directory.CreateDirectory(Path.GetDirectoryName(FilePath));
-                File.Copy(old, FilePath);
-                AppLog.Add(LogType.Info, LogModule.Db, "Đã chép cấu hình kết nối", data: new { from = old, to = FilePath });
-            }
-            catch (Exception ex)
-            {
-                AppLog.Add(LogType.Error, LogModule.Db, "Chép cấu hình cũ lỗi", ex);
-            }
-        }
+        public static string FilePath { get { return filePath; } }
 
         const int FileVersion = 1;
 
@@ -252,7 +231,6 @@ namespace STM_AnNinh.Core.Stores
             {
                 // chuyển setting.config cũ trước, vì bên dưới có thể phải ghi vào appsettings.json
                 AppSettingsFile.MigrateLegacy(AppConfigDir);
-                MigrateFromLegacyDir();
                 if (!File.Exists(FilePath)) return null;
 
                 string text = File.ReadAllText(FilePath, Encoding.UTF8);
@@ -265,11 +243,11 @@ namespace STM_AnNinh.Core.Stores
                     {
                         File.Copy(FilePath, FilePath + ".bak", true);
                         Save(old);
-                        AppLog.Add(LogType.Info, LogModule.Db, "Đã chuyển connection.json sang cấu trúc mới, bản cũ đổi đuôi .bak", data: new { file = FilePath });
+                        AppLog.Add(LogType.Info, LogModule.Db, "Đã chuyển connections.json sang cấu trúc mới, bản cũ đổi đuôi .bak", data: new { file = FilePath });
                     }
                     catch (Exception ex)
                     {
-                        AppLog.Add(LogType.Error, LogModule.Db, "Chưa chuyển được connection.json sang cấu trúc mới", ex);
+                        AppLog.Add(LogType.Error, LogModule.Db, "Chưa chuyển được connections.json sang cấu trúc mới", ex);
                     }
                     return old;
                 }
@@ -286,7 +264,7 @@ namespace STM_AnNinh.Core.Stores
         }
 
         /// <summary>
-        /// Máy chủ và tài khoản MQTT, chỉ lấy từ mục "mqtt" trong connection.json. null = chưa cấu hình.
+        /// Máy chủ và tài khoản MQTT, chỉ lấy từ mục "mqtt" trong connections.json. null = chưa cấu hình.
         /// </summary>
         public static MqttEndpointConfig LoadMqtt()
         {
@@ -327,7 +305,7 @@ namespace STM_AnNinh.Core.Stores
         {
             // cấu hình trong bộ nhớ không có mục "mqtt": giữ mục đang có trong file
             if (cfg.Mqtt == null) cfg.Mqtt = LoadMqtt();
-            // ghi phần riêng của máy trước: lỗi thì giữ nguyên connection.json đang có
+            // ghi phần riêng của máy trước: lỗi thì giữ nguyên connections.json đang có
             WriteMachine(cfg);
             JObject file = ToFile(cfg);
             WriteAtomic(FilePath, file.ToString(Formatting.Indented));

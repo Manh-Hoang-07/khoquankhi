@@ -23,7 +23,7 @@ namespace STM_AnNinh.Core.Video
     /// Xem video quanh thời điểm sự kiện (chuyển từ phần mềm khai thác): tìm file ghi hình bắt đầu gần nhất trước sự kiện trong CSDL VMS,
     /// lấy token của máy VMS rồi mở VLC phát đoạn từ vài giây trước đến vài giây sau sự kiện. File VMS ghi 15 phút một file; nếu sự kiện nằm
     /// sau thời điểm file gần nhất ghi xong (file chứa sự kiện đang ghi dở) thì báo chưa có video, không phát nhầm cuối file cũ.
-    /// Cấu hình ở mục "video" của connection.json (<see cref="VideoPlaybackConfig"/>).
+    /// Cấu hình ở mục "video" của connections.json (<see cref="VideoPlaybackConfig"/>).
     /// </summary>
     public static class EventVideoPlayer
     {
@@ -214,7 +214,7 @@ namespace STM_AnNinh.Core.Video
             {
                 if (string.IsNullOrEmpty(password))
                 {
-                    AppLog.Add(LogType.Warning, LogModule.App, "[XemVideo] Chưa cấu hình mật khẩu VMS (vms.server.password trong connection.json).");
+                    AppLog.Add(LogType.Warning, LogModule.App, "[XemVideo] Chưa cấu hình mật khẩu VMS (vms.server.password trong connections.json).");
                     return null;
                 }
                 var client = new RestClient("http://" + host + ":" + port) { Timeout = 5000 };

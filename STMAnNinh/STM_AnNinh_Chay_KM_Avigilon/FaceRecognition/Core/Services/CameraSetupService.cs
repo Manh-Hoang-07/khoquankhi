@@ -44,7 +44,7 @@ namespace STM_AnNinh.Core.Services
     {
         #region Camera config
         // Cấu hình camera / thiết bị IO lưu trong PostgreSQL (tbl_cameras, tbl_io_devices) theo từng máy xử lý (idMayTinh).
-        // idMayTinh = máy xử lý chọn trong form Cấu hình CSDL (connection.json), bảng do migration tạo.
+        // idMayTinh = máy xử lý chọn trong form Cấu hình CSDL (connections.json), bảng do migration tạo.
         static string CamName(Camera c)
         {
             try { var p = c.GetType().GetProperty("Name"); return (p != null ? Convert.ToString(p.GetValue(c, null)) : "") ?? ""; } catch { return ""; }
@@ -155,7 +155,7 @@ namespace STM_AnNinh.Core.Services
         }
 
         /// <summary>
-        /// Máy tính này chuyển sang chạy máy xử lý khác: chỉ ghi connection.json (camera của cả hai máy giữ nguyên trong DB).
+        /// Máy tính này chuyển sang chạy máy xử lý khác: chỉ ghi connections.json (camera của cả hai máy giữ nguyên trong DB).
         /// idMayTinh đang chạy không đổi; phải khởi động lại để nạp camera của máy mới.
         /// Chuyển camera giữa các máy làm ở danh mục máy xử lý (frmMayXuLy).
         /// </summary>

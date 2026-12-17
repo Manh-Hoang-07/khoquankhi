@@ -17,7 +17,7 @@ using STM_KhaiThac_AnNinh.Integration.Elastic;
 namespace STM_KhaiThac_AnNinh.Forms.Setup.General
 {
     /// <summary>
-    /// Cấu hình các kết nối trong %ProgramData%\STM\STM_AnNinh_KhaiThac\connections.json: CSDL PostgreSQL chính, VMS (xem video), Elasticsearch, máy chủ ảnh.
+    /// Cấu hình các kết nối trong %ProgramData%\Silver Sea Software\CMS-AIS_Reporting\connections.json: CSDL PostgreSQL chính, VMS (xem video), Elasticsearch, máy chủ ảnh.
     /// Mở từ menu Hệ thống > Cấu hình CSDL, hoặc khi khởi động không kết nối được CSDL. Form chỉ ghi file; người gọi áp dụng.
     /// </summary>
     public partial class frmCauHinhPostgreSQL : Form

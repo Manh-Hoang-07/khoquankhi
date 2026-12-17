@@ -61,7 +61,7 @@ Mật khẩu lưu dạng băm PBKDF2-SHA256, mọi phần mềm và web dùng ch
 
 CMS-AIS > Hệ thống > **Sao lưu & phục hồi** (quyền `system.backup`; phục hồi cần thêm `system.restore`).
 
-- Thiết lập theo từng máy, lưu ở `backup.json` cạnh `connection.json`. Chỉ bật tự động trên một máy. Lịch chạy khi CMS-AIS đang mở, lỡ giờ thì chạy bù.
+- Thiết lập theo từng máy, lưu ở `backup.json` cạnh `connections.json`. Chỉ bật tự động trên một máy. Lịch chạy khi CMS-AIS đang mở, lỡ giờ thì chạy bù.
 - Sao lưu bằng `pg_dump -Fc`, đọc kiểm tra file rồi mới nhận. Chỉ bản tự động bị xoay vòng.
 - Phục hồi nạp vào CSDL tạm, kiểm tra xong mới đổi tên vào chỗ CSDL đang dùng. CSDL cũ còn lại với tên `<csdl>_before_restore_<thời điểm>`, xóa tay khi không cần. Tài khoản kết nối cần quyền tạo, đổi tên CSDL và ngắt kết nối khác (ví dụ `postgres`).
 - Cần `pg_dump`, `pg_restore`, `psql`, cùng hoặc mới hơn phiên bản máy chủ. Bộ cài không kèm các công cụ này: phần mềm lấy từ thư mục chọn ở tab Cài đặt (`PgToolsFolder` trong `backup.json`), để trống thì lấy bản mới nhất trong `C:\Program Files\PostgreSQL\*\bin`. Máy làm sao lưu phải cài PostgreSQL hoặc có bộ công cụ này.

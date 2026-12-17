@@ -3,7 +3,7 @@ using Newtonsoft.Json;
 namespace STM_KhaiThac_AnNinh.Models.Settings
 {
     /// <summary>
-    /// %ProgramData%\STM\STM_AnNinh_KhaiThac\connections.json: mọi kết nối hạ tầng của phần mềm. Mục nào null là chưa cấu hình.
+    /// %ProgramData%\Silver Sea Software\CMS-AIS_Reporting\connections.json: mọi kết nối hạ tầng của phần mềm. Mục nào null là chưa cấu hình.
     /// Mật khẩu lưu dạng "dpapi:..." (mã hóa theo máy, chép file sang máy khác phải nhập lại); gõ tay dạng rõ cũng được,
     /// lần đọc đầu phần mềm tự mã hóa rồi ghi lại (Core/ConnectionStore.cs).
     /// </summary>

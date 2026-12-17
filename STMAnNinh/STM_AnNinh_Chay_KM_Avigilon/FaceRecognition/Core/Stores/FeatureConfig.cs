@@ -73,7 +73,7 @@ namespace STM_AnNinh.Core.Stores
         /// <summary>Bản trước lưu ở %ProgramData% (<see cref="Edition.ConfigDir"/>): chuyển về configFile một lần rồi xóa file cũ.</summary>
         static void MoveFromProgramData(string path)
         {
-            string old = Path.Combine(Edition.ConfigDir, "features.json");
+            string old = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), Edition.PreviousDir, "features.json");
             if (File.Exists(path) || !File.Exists(old)) return;
 
             Directory.CreateDirectory(Path.GetDirectoryName(path));

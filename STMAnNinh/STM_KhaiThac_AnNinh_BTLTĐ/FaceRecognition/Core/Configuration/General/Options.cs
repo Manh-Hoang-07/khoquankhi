@@ -263,7 +263,7 @@ namespace STM_KhaiThac_AnNinh.Core
 
         #region database config
 
-        // Kết nối lưu ở %ProgramData%\STM\STM_AnNinh_KhaiThac\connections.json (Models/Settings/AppConnections.cs, đọc/ghi qua Core/ConnectionStore.cs).
+        // Kết nối lưu ở %ProgramData%\Silver Sea Software\CMS-AIS_Reporting\connections.json (Models/Settings/AppConnections.cs, đọc/ghi qua Core/ConnectionStore.cs).
 
         /// <summary>
         /// Nạp kết nối CSDL chính và các máy chủ vào các biến tĩnh. Chưa cấu hình hoặc file lỗi: ghi log (file lỗi thì báo),

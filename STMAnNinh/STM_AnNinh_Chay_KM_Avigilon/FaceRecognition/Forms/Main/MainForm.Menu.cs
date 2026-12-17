@@ -169,7 +169,7 @@ namespace STM_AnNinh.Forms.Main
             MoDanhMucMayXuLy();
         }
 
-        // Camera vẫn chạy trong lúc mở form; form chỉ ghi connection.json khi bấm Lưu.
+        // Camera vẫn chạy trong lúc mở form; form chỉ ghi connections.json khi bấm Lưu.
         // Đổi máy chủ / CSDL / máy xử lý thì phải khởi động lại mới dùng cấu hình mới.
         private void MoCauHinhCSDL()
         {
