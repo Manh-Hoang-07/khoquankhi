@@ -14,7 +14,7 @@ using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.Window;
 using Nest;
-using SilverSea.Untilities;
+using STM_Shared.Reports;
 using FontAwesome.Sharp;
 using STM_AnNinh.Core;
 using STM_AnNinh.Forms.Main;
@@ -29,9 +29,6 @@ namespace STM_AnNinh.Forms.Vehicles
 {
     public partial class frmDanhSachXeCB : Form
     {
-        private string printTitle1 = "";
-        private string printTitle2 = "";
-
         public bool isCoThayDoi = false;
 
         // display blacklist or speciallist
@@ -363,23 +360,29 @@ namespace STM_AnNinh.Forms.Vehicles
             this.Close();
         }
 
-        private void btnExcel_Click(object sender, EventArgs e)
+        private async void btnExcel_Click(object sender, EventArgs e)
         {
-            if (dataGridView1.Rows.Count > 0)
+            try
             {
-                ExportDGV.PrintTitle = Text.ToUpper();
-                ExportDGV.PrintTitleDetail1 = printTitle1;
-                ExportDGV.PrintTitleDetail2 = printTitle2;
-                ExportDGV.CompanyName = AppState.configs.companyName;
-                ExportDGV.CompanyAddress = AppState.configs.companyAddress;
-                ExportDGV.IsLanscape = true;
-                ExportDGV.FastExport = false;
-                ExportDGV.HeaderHeight = 30;
-                ExportDGV.DisplayPrintOption = true;
-                ExportDGV.PrintDateTime = false;
-                ExportDGV.PrintNotice = false;
-                ExportDGV.FitToPageWidth = false;
-                ExportDGV.Export(dataGridView1);
+                // xuất toàn bộ kết quả tìm kiếm, lưới chỉ chứa trang đang xem
+                var table = ReportTemplate.VehicleList(currentDataTable, new Dictionary<ReportField, string>
+                {
+                    { ReportField.Plate, "plate_number" },
+                    { ReportField.VehicleType, "vehicle_type" },
+                    { ReportField.VehicleColor, "vehicle_color" },
+                    { ReportField.VehicleBrand, "vehicle_brand" },
+                    { ReportField.VehicleModel, "vehicle_model" },
+                    { ReportField.OwnerName, "owner_name" },
+                    { ReportField.VehicleGroup, "vehicle_group" },
+                    { ReportField.Note, "vehicle_detail_info" }
+                }, currentPlate, currentOwner);
+                await ReportExport.SaveEventList(this, ExportFormat.Excel,
+                    StaticPool.language != "en-US" ? "DanhSachBienSo" : "LicensePlates", table.Rows.Count, _ => table);
+            }
+            catch (Exception ex)
+            {
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi xuất danh sách biển số", ex);
+                MessageBox.Show(ex.Message, StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 

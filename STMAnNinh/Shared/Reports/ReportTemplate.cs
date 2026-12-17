@@ -12,8 +12,8 @@ namespace STM_Shared.Reports
     {
         Time, Camera, Gps,
         UserName, AccountName, Role, Module, Category, ActionCode, Result, Action,
-        AlertType, Plate, VehicleType, PlateColor, VehicleColor,
-        Name, Alias, Group,
+        AlertType, Plate, VehicleType, PlateColor, VehicleColor, VehicleBrand, VehicleModel,
+        OwnerName, Name, Alias, VehicleGroup, Group,
         Content, Confidence, Case,
         Status, Note, Handler, ProcessingPc,
         // đường dẫn ảnh luôn ở cuối
@@ -79,6 +79,28 @@ namespace STM_Shared.Reports
             return t;
         }
 
+        /// <summary>
+        /// Bảng xuất danh sách phương tiện / biển số. columns ánh xạ cột báo cáo sang tên cột trong data
+        /// (hai phần mềm đặt tên cột khác nhau); plate, owner là điều kiện tìm kiếm đang dùng.
+        /// </summary>
+        public static ReportTable VehicleList(System.Data.DataTable data, IDictionary<ReportField, string> columns, string plate, string owner)
+        {
+            string all = ReportHost.T("Tất cả", "All");
+            var conditions = new List<string>
+            {
+                ReportHost.T("Biển số: ", "Plate: ") + (string.IsNullOrWhiteSpace(plate) ? all : plate.Trim()),
+                ReportHost.T("Chủ xe: ", "Owner: ") + (string.IsNullOrWhiteSpace(owner) ? all : owner.Trim())
+            };
+            var rows = data.Rows.Cast<System.Data.DataRow>().Select(dr =>
+            {
+                var r = new ReportRow();
+                foreach (var c in columns) r[c.Key] = dr[c.Value].ToString();
+                return r;
+            });
+            return Build(ReportHost.T("DANH SÁCH PHƯƠNG TIỆN / BIỂN SỐ XE", "VEHICLE / LICENSE PLATE LIST"),
+                         ReportHost.T("Danh sách biển số", "License plates"), conditions, columns.Keys, rows);
+        }
+
         public static string Header(ReportField f) { return Column(f).Header; }
 
         static ReportColumn Column(ReportField f)
@@ -101,6 +123,10 @@ namespace STM_Shared.Reports
                 case ReportField.VehicleType: return Col("Loại xe", "Vehicle type", 0.9f);
                 case ReportField.PlateColor: return Col("Màu biển", "Plate color", 0.8f);
                 case ReportField.VehicleColor: return Col("Màu xe", "Vehicle color", 0.8f);
+                case ReportField.VehicleBrand: return Col("Nhãn hiệu xe", "Brand", 1.1f);
+                case ReportField.VehicleModel: return Col("Mã xe", "Model", 0.9f);
+                case ReportField.OwnerName: return Col("Tên chủ xe", "Owner name", 1.6f);
+                case ReportField.VehicleGroup: return Col("Nhóm xe", "Vehicle group", 1.1f);
                 case ReportField.Name: return Col("Họ tên", "Name", 1.6f);
                 case ReportField.Alias: return Col("Biệt danh", "Alias", 1.1f);
                 case ReportField.Group: return Col("Nhóm", "Group", 1.1f);
