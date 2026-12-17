@@ -556,10 +556,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
                     recodingPath = fileAnhToanCanhVeHinh + ".mp4";
                 }
 
-                if (picAnh.Image != null)
-                {
-                    ImageService.SaveImage((Bitmap)picAnh.Image, Application.StartupPath + "/XemAnh/XemAnh.jpg");
-                }
             }
             catch (Exception ex)
             {      

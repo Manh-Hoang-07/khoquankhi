@@ -288,11 +288,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
 
                 #endregion
 
-                if (picAnhDoiTuong.Image != null)
-                {
-                    ImageService.SaveImage((Bitmap)picAnhDoiTuong.Image, Application.StartupPath + "/XemAnh/XemAnh.jpg");
-                }
-
             }
             catch (Exception ex)
             {

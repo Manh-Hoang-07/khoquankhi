@@ -57,7 +57,7 @@
             this.pictureBoxFaceImage.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.pictureBoxFaceImage.TabIndex = 0;
             this.pictureBoxFaceImage.TabStop = false;
-            this.pictureBoxFaceImage.DoubleClick += new System.EventHandler(this.hienThiChiTiet);
+            this.pictureBoxFaceImage.MouseDown += new System.Windows.Forms.MouseEventHandler(this.card_MouseDown);
             // 
             // labelThongTin
             // 
@@ -70,7 +70,7 @@
             this.labelThongTin.TabIndex = 0;
             this.labelThongTin.Text = "...";
             this.labelThongTin.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.labelThongTin.DoubleClick += new System.EventHandler(this.hienThiChiTiet);
+            this.labelThongTin.MouseDown += new System.Windows.Forms.MouseEventHandler(this.card_MouseDown);
             // 
             // panelAnNinh
             // 
@@ -82,7 +82,7 @@
             this.Name = "panelAnNinh";
             this.Size = new System.Drawing.Size(125, 150);
             this.Load += new System.EventHandler(this.panelAnNinh_Load);
-            this.DoubleClick += new System.EventHandler(this.hienThiChiTiet);
+            this.MouseDown += new System.Windows.Forms.MouseEventHandler(this.card_MouseDown);
             this.panel2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBoxFaceImage)).EndInit();
             this.ResumeLayout(false);

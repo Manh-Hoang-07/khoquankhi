@@ -1222,10 +1222,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
                     }
                 }
 
-                if (picAnh.Image != null)
-                {
-                    ImageService.SaveImage((Bitmap)picAnh.Image, Application.StartupPath + "/XemAnh/XemAnh.jpg");
-                }
             }
             catch (Exception ex)
             {

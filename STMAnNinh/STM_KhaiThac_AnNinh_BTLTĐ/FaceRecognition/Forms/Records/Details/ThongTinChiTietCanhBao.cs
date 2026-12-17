@@ -159,9 +159,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
             await ImageService.hienAnh(imageFile, picAnhDoiTuong, ipMayXuLy);
             if (IsDisposed) return;
 
-            if (picAnhDoiTuong.Image != null)
-                ImageService.SaveImage((Bitmap)picAnhDoiTuong.Image, Application.StartupPath + "/XemAnh/XemAnh.jpg");
-
             // cảnh báo khói cháy, biển số không có ảnh cắt đối tượng
             if (imageFile == "" || loaiBaoCao == 7 || loaiBaoCao == 1) return;
             await ImageService.hienAnh(imageFile + ".jpg", picMatDoiTuong0, ipMayXuLy);

@@ -97,15 +97,53 @@ namespace STM_AnNinh.Controls.Panels
         {
         }
 
-        private void hienThiChiTiet(object sender, EventArgs e)
+        // Sự kiện khói cháy về liên tục, mỗi thẻ mới chèn lên đầu và đẩy thẻ cũ sang phải: hai lần nhấp của một cú
+        // nhấp đúp hay rơi vào hai thẻ khác nhau, DoubleClick của WinForms không nổ. Vì vậy tự nhận nhấp đúp theo
+        // thời gian + vị trí chuột trên màn hình, và mở sự kiện của thẻ bị nhấp lần đầu (thẻ người dùng nhìn thấy).
+        private class FirstClick
         {
-            if (pictureBoxFaceImage.Image != null)
+            public KetQuaObjectAI Event;
+            public string Uid;
+            public Int64 RepeatCount;
+            public Point Position;
+            public int Tick;
+        }
+        private static FirstClick firstClick;
+
+        private void card_MouseDown(object sender, MouseEventArgs e)
+        {
+            if (e.Button != MouseButtons.Left) return;
+
+            Point position = Control.MousePosition;
+            int now = Environment.TickCount;
+            FirstClick first = firstClick;
+            firstClick = null;
+
+            Size tolerance = SystemInformation.DoubleClickSize;
+            if (first != null
+                && unchecked(now - first.Tick) <= SystemInformation.DoubleClickTime
+                && Math.Abs(position.X - first.Position.X) <= tolerance.Width
+                && Math.Abs(position.Y - first.Position.Y) <= tolerance.Height)
             {
-                AppState.configs.isKichHienThongTinBS = true;
-                ThongTinAnNinh frm = new ThongTinAnNinh();
-                frm.MaUID = this.MaUID;
-                frm.countLapLai = this.countLapLai;
-                frm.ObjectAN = this.objectAN;
+                // mở sau khi xử lý xong chuột, trên form: thẻ này có thể bị gỡ bất cứ lúc nào
+                Form owner = FindForm();
+                if (owner != null)
+                    owner.BeginInvoke((MethodInvoker)(() => ShowDetails(first)));
+                return;
+            }
+
+            if (pictureBoxFaceImage.Image != null)
+                firstClick = new FirstClick { Event = objectAN, Uid = MaUID, RepeatCount = countLapLai, Position = position, Tick = now };
+        }
+
+        private static void ShowDetails(FirstClick click)
+        {
+            AppState.configs.isKichHienThongTinBS = true;
+            using (ThongTinAnNinh frm = new ThongTinAnNinh())
+            {
+                frm.MaUID = click.Uid;
+                frm.countLapLai = click.RepeatCount;
+                frm.ObjectAN = click.Event;
                 frm.ShowDialog();
             }
         }
