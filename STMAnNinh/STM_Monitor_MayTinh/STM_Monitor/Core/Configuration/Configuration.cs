@@ -28,8 +28,6 @@ namespace STM_Monitor.Core
 {
     public class Configuration
     {
-        // setting.config của bản trước: chỉ đọc một lần để chuyển sang appsettings.json
-        private string legacySettingFile = Application.StartupPath + @"\configFile\setting.config";
         public string dongboThoiGianFile = Application.StartupPath + @"\configFile\dongbothoigian.config";
 
         //hien thi bang dem nguoc khi khoi dong phan mem
@@ -153,12 +151,12 @@ namespace STM_Monitor.Core
         #endregion
 
         #region app setting
-        /// <summary>Đọc appsettings.json. Chưa có file: chuyển từ setting.config cũ nếu có, không thì tạo mặc định.</summary>
+        /// <summary>Đọc appsettings.json. Chưa có file thì tạo mặc định.</summary>
         public void LoadSetting()
         {
             if (!File.Exists(AppSettingsStore.FilePath))
             {
-                ConvertLegacySettingFile();
+                SaveSetting();
                 return;
             }
             try
@@ -207,24 +205,6 @@ namespace STM_Monitor.Core
             if (input == ConnectionStore.Unprotect(MasterPassword)) return true;
             if (!HasPassword) return false;
             return STM_Monitor.Core.Security.PasswordHasher.Verify(input, PassWord);
-        }
-
-        void ConvertLegacySettingFile()
-        {
-            bool legacy = File.Exists(legacySettingFile);
-            if (legacy && !ReadLegacySettingFile()) return;
-            SaveSetting();
-            if (!legacy || !File.Exists(AppSettingsStore.FilePath)) return;
-            try
-            {
-                File.Delete(legacySettingFile + ".bak");
-                File.Move(legacySettingFile, legacySettingFile + ".bak");   // đổi tên để không ai sửa nhầm
-                AppLog.Add(LogType.Info, LogModule.App, "Đã chuyển setting.config sang appsettings.json");
-            }
-            catch (Exception ex)
-            {
-                AppLog.Add(LogType.Error, LogModule.App, "Không đổi tên được setting.config", ex);
-            }
         }
 
         static DateTime Today(TimeSpan time)
@@ -372,142 +352,6 @@ namespace STM_Monitor.Core
             };
         }
 
-        bool ReadLegacySettingFile()
-        {
-            FileStream fs = null;
-            XmlTextReader xmlIn = null;
-
-            try
-            {
-                // open file
-                fs = new FileStream(legacySettingFile, FileMode.Open, FileAccess.Read);
-                // create XML reader
-                xmlIn = new XmlTextReader(fs);
-
-                xmlIn.WhitespaceHandling = WhitespaceHandling.None;
-                xmlIn.MoveToContent();
-
-                // move to next node
-                xmlIn.Read();
-                if (xmlIn.NodeType == XmlNodeType.EndElement)
-                    xmlIn.Read();
-
-                // check for RADA GUN node
-                if (xmlIn.Name != "Option")
-                    throw new ApplicationException("Option setting node not found");
-
-                PassWord = xmlIn.GetAttribute("PassWord");
-
-                isTuDongKhoiDongLaiMayTinh = Convert.ToBoolean(xmlIn.GetAttribute("isTuDongKhoiDongLaiMayTinh"));
-                ngayKhoiDongLai[0] = Convert.ToBoolean(xmlIn.GetAttribute("ngayKhoiDongLai_T2"));
-                ngayKhoiDongLai[1] = Convert.ToBoolean(xmlIn.GetAttribute("ngayKhoiDongLai_T3"));
-                ngayKhoiDongLai[2] = Convert.ToBoolean(xmlIn.GetAttribute("ngayKhoiDongLai_T4"));
-                ngayKhoiDongLai[3] = Convert.ToBoolean(xmlIn.GetAttribute("ngayKhoiDongLai_T5"));
-                ngayKhoiDongLai[4] = Convert.ToBoolean(xmlIn.GetAttribute("ngayKhoiDongLai_T6"));
-                ngayKhoiDongLai[5] = Convert.ToBoolean(xmlIn.GetAttribute("ngayKhoiDongLai_T7"));
-                ngayKhoiDongLai[6] = Convert.ToBoolean(xmlIn.GetAttribute("ngayKhoiDongLai_CN"));
-                gioKhoiDongLai = Convert.ToDateTime(xmlIn.GetAttribute("gioKhoiDongLai"));
-                gioKhoiDongLai = new DateTime(DateTime.Now.Year, DateTime.Now.Month, DateTime.Now.Day, gioKhoiDongLai.Hour, gioKhoiDongLai.Minute, gioKhoiDongLai.Second);
-
-                isTuDongBackUpES = Convert.ToBoolean(xmlIn.GetAttribute("isTuDongBackUpES"));
-                ngayBackUpES[0] = Convert.ToBoolean(xmlIn.GetAttribute("ngayBackUpES_T2"));
-                ngayBackUpES[1] = Convert.ToBoolean(xmlIn.GetAttribute("ngayBackUpES_T3"));
-                ngayBackUpES[2] = Convert.ToBoolean(xmlIn.GetAttribute("ngayBackUpES_T4"));
-                ngayBackUpES[3] = Convert.ToBoolean(xmlIn.GetAttribute("ngayBackUpES_T5"));
-                ngayBackUpES[4] = Convert.ToBoolean(xmlIn.GetAttribute("ngayBackUpES_T6"));
-                ngayBackUpES[5] = Convert.ToBoolean(xmlIn.GetAttribute("ngayBackUpES_T7"));
-                ngayBackUpES[6] = Convert.ToBoolean(xmlIn.GetAttribute("ngayBackUpES_CN"));
-                gioBackUpES = Convert.ToDateTime(xmlIn.GetAttribute("gioBackUpES"));
-                gioBackUpES = new DateTime(DateTime.Now.Year, DateTime.Now.Month, DateTime.Now.Day, gioBackUpES.Hour, gioBackUpES.Minute, gioBackUpES.Second);
-                inputES = xmlIn.GetAttribute("inputES");
-                outputES = xmlIn.GetAttribute("outputES");
-                soNgayLuuTruBackup = Convert.ToInt32(xmlIn.GetAttribute("soNgayLuuTruBackup"));
-
-                isGiamSatPMKhiBiTreo1 = Convert.ToBoolean(xmlIn.GetAttribute("isGiamSatPMKhiBiTreo1"));
-                tenPhanMem1 = xmlIn.GetAttribute("tenPhanMem1");
-                isBatPMKhiKhongChay1 = Convert.ToBoolean(xmlIn.GetAttribute("isBatPMKhiKhongChay1"));
-                duongDanPM1 = xmlIn.GetAttribute("duongDanPM1");                    
-                tenPhanMemLuuSQL1 = xmlIn.GetAttribute("tenPhanMemLuuSQL1");
-
-                isGiamSatPMKhiBiTreo2 = Convert.ToBoolean(xmlIn.GetAttribute("isGiamSatPMKhiBiTreo2"));
-                tenPhanMem2 = xmlIn.GetAttribute("tenPhanMem2");
-                isBatPMKhiKhongChay2 = Convert.ToBoolean(xmlIn.GetAttribute("isBatPMKhiKhongChay2"));
-                duongDanPM2 = xmlIn.GetAttribute("duongDanPM2");             
-                tenPhanMemLuuSQL2 = xmlIn.GetAttribute("tenPhanMemLuuSQL2");
-
-                isGiamSatPMKhiBiTreo3 = Convert.ToBoolean(xmlIn.GetAttribute("isGiamSatPMKhiBiTreo3"));
-                tenPhanMem3 = xmlIn.GetAttribute("tenPhanMem3");
-                isBatPMKhiKhongChay3 = Convert.ToBoolean(xmlIn.GetAttribute("isBatPMKhiKhongChay3"));
-                duongDanPM3 = xmlIn.GetAttribute("duongDanPM3");              
-                tenPhanMemLuuSQL3 = xmlIn.GetAttribute("tenPhanMemLuuSQL3");
-
-                nguongGS = Convert.ToInt64(xmlIn.GetAttribute("nguongGS"));
-                isSetDoPhanGiai = Convert.ToBoolean(xmlIn.GetAttribute("isSetDoPhanGiai"));
-                chieuRong = Convert.ToInt32(xmlIn.GetAttribute("chieuRong"));
-                chieuCao = Convert.ToInt32(xmlIn.GetAttribute("chieuCao"));
-
-                isDongBoThoiGianCamera = Convert.ToBoolean(xmlIn.GetAttribute("isDongBoThoiGianCamera"));
-                soLanDemKhoiDongPhanMem = Convert.ToInt32(xmlIn.GetAttribute("soLanDemKhoiDongPhanMem"));
-
-                isTuDongXoaFolderVideo = Convert.ToBoolean(xmlIn.GetAttribute("isTuDongXoaFolderVideo"));
-                tenFolderVideo = xmlIn.GetAttribute("tenFolderVideo");
-                isTuDongXoaFolderVideo2 = Convert.ToBoolean(xmlIn.GetAttribute("isTuDongXoaFolderVideo2"));
-                tenFolderVideo2 = xmlIn.GetAttribute("tenFolderVideo2");
-
-                isTuDongXoaFolderAnh = Convert.ToBoolean(xmlIn.GetAttribute("isTuDongXoaFolderAnh"));
-                dungLuongXoaTran = Convert.ToInt32(xmlIn.GetAttribute("dungLuongXoaTran"));
-                tenFolderAnh = xmlIn.GetAttribute("tenFolderAnh");
-
-                isTuDongXoaFolderAnh2 = Convert.ToBoolean(xmlIn.GetAttribute("isTuDongXoaFolderAnh2"));
-                dungLuongXoaTran2 = Convert.ToInt32(xmlIn.GetAttribute("dungLuongXoaTran2"));
-                tenFolderAnh2 = xmlIn.GetAttribute("tenFolderAnh2");
-
-                isTuDongXoaFolderAnh3 = Convert.ToBoolean(xmlIn.GetAttribute("isTuDongXoaFolderAnh3"));
-                dungLuongXoaTran3 = Convert.ToInt32(xmlIn.GetAttribute("dungLuongXoaTran3"));
-                tenFolderAnh3 = xmlIn.GetAttribute("tenFolderAnh3");
-
-                isXoaTranIndexES = Convert.ToBoolean(xmlIn.GetAttribute("isXoaTranIndexES"));
-                isDongPMKhiNotResponding = Convert.ToBoolean(xmlIn.GetAttribute("isDongPMKhiNotResponding"));
-                // move to next node
-                xmlIn.Read();
-                if (xmlIn.NodeType == XmlNodeType.EndElement)
-                    xmlIn.Read();
-
-                // check for RADA GUN node
-                if (xmlIn.Name != "IRControl")
-                    throw new ApplicationException("IRControl node not found");
-
-                enableIRControl = Convert.ToBoolean(xmlIn.GetAttribute("enableIRControl"));
-                timeStartIR = Convert.ToDateTime(xmlIn.GetAttribute("timeStartIR"));
-                timeStopIR = Convert.ToDateTime(xmlIn.GetAttribute("timeStopIR"));
-                masoMayTinh = Convert.ToInt32(xmlIn.GetAttribute("masoMayTinh"));
-                IPMayTinh = xmlIn.GetAttribute("IPMayTinh");
-                TenMayTinh = xmlIn.GetAttribute("TenMayTinh");
-                isGiamSatCPURam = Convert.ToBoolean(xmlIn.GetAttribute("isGiamSatCPURam"));
-                isGiamSatDiskSSD = Convert.ToBoolean(xmlIn.GetAttribute("isGiamSatDiskSSD"));
-                isGiamSatDiskData = Convert.ToBoolean(xmlIn.GetAttribute("isGiamSatDiskData"));
-                isGiamSatBangThongMang = Convert.ToBoolean(xmlIn.GetAttribute("isGiamSatBangThongMang"));
-                tenCardMang = xmlIn.GetAttribute("tenCardMang");
-                // move to next node
-                xmlIn.Read();
-                if (xmlIn.NodeType == XmlNodeType.EndElement)
-                    xmlIn.Read();
-
-                return true;
-            }
-            // catch any exceptions
-            catch (Exception ex)
-            {
-                System.Windows.Forms.MessageBox.Show("Error while load setting file: " + ex.Message);
-                AppLog.Add(LogType.Error, LogModule.App, "Lỗi đọc setting.config", ex);
-                return false;
-            }
-            finally
-            {
-                if (xmlIn != null)
-                    xmlIn.Close();
-            }
-        }
         #endregion
 
     }
