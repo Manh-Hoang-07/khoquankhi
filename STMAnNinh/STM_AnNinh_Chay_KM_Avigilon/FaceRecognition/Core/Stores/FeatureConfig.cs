@@ -70,19 +70,6 @@ namespace STM_AnNinh.Core.Stores
             }
         }
 
-        /// <summary>Bản trước lưu ở %ProgramData% (<see cref="Edition.ConfigDir"/>): chuyển về configFile một lần rồi xóa file cũ.</summary>
-        static void MoveFromProgramData(string path)
-        {
-            string old = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), Edition.PreviousDir, "features.json");
-            if (File.Exists(path) || !File.Exists(old)) return;
-
-            Directory.CreateDirectory(Path.GetDirectoryName(path));
-            File.Copy(old, path);
-            AppLog.Add(LogType.Info, LogModule.App, "Đã chuyển file chức năng sang vị trí mới", data: new { from = old, to = path });
-            try { File.Delete(old); }
-            catch (Exception ex) { AppLog.Add(LogType.Warning, LogModule.App, "Không xóa được file cũ", ex, new { file = old }); }
-        }
-
         /// <summary>
         /// Nạp features.json vào StaticPool. Chưa có file thì tạo file mẫu từ giá trị mặc định; file hỏng thì giữ mặc định.
         /// Khóa thiếu trong file giữ giá trị mặc định của khóa đó. Không bao giờ ném lỗi.
@@ -92,7 +79,6 @@ namespace STM_AnNinh.Core.Stores
             try
             {
                 string path = FilePath;
-                MoveFromProgramData(path);
                 if (!File.Exists(path))
                 {
                     Save(FeatureConfig.FromStaticPool());

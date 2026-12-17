@@ -46,11 +46,5 @@ namespace STM_AnNinh.Core.Common
         {
             get { return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "Silver Sea Software", Folder); }
         }
-
-        /// <summary>Thư mục cấu hình của chính bản này trước khi chuẩn hóa tên, tính từ ProgramData.</summary>
-        public static string PreviousDir
-        {
-            get { return IsSplit ? @"Silver Sea Software\CMS_AIS_AnNinh_" + Code : @"STM\STM_AnNinh_KM"; }
-        }
     }
 }
