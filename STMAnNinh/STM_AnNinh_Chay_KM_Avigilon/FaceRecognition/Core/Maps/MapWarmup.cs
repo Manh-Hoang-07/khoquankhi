@@ -27,7 +27,8 @@ namespace STM_AnNinh.Core.Maps
             var settings = new CefSettings
             {
                 RootCachePath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                    "CMS-AIS", "Chromium", Path.GetFileNameWithoutExtension(Application.ExecutablePath))
+                    "CMS-AIS", "Chromium", Path.GetFileNameWithoutExtension(Application.ExecutablePath)
+                        + (Edition.IsSplit ? "_" + Edition.Code : "")) // bản biển số và khói cháy cùng tên exe
             };
             // phần mềm chạy bằng quyền quản trị: không có cờ này Chromium tự mở lại phần mềm ở quyền thường và không khởi tạo
             settings.CefCommandLineArgs.Add("do-not-de-elevate");
