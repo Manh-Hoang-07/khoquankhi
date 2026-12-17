@@ -15,7 +15,7 @@ namespace STM_KhaiThac_AnNinh.Models.Settings
         /// <summary>Số giây đếm ngược trước khi mở phần mềm (0 = không đếm).</summary>
         public int StartupDelaySeconds { get; set; } = 20;
         /// <summary>Thư mục lưu ảnh.</summary>
-        public string ImageFolder { get; set; } = @"D:\CMS-AIS_Data\DuLieuAnh";
+        public string ImageFolder { get; set; } = @"D:\DuLieuAnh";
 
         public bool LockMaxMinProgram { get; set; } = true;
         public bool RestartAtMidnight { get; set; } = true;

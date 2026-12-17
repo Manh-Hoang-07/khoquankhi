@@ -124,7 +124,7 @@ namespace STM_KhaiThac_AnNinh.Core
         public string ipMayChuLuuAnh = "127.0.0.1";
         public string thisComputerIP = "127.0.0.1";
         // data folder
-        public static string imageFolder = @"D:\CMS-AIS_Data\DuLieuAnh";
+        public static string imageFolder = @"D:\DuLieuAnh";
         public static bool nhanDangKM = true;
         public static bool nhanDangNhieuKM = true;
 

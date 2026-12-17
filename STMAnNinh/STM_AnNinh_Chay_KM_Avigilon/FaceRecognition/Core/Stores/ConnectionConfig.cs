@@ -46,7 +46,7 @@ namespace STM_AnNinh.Core.Stores
         public string IPMayChu { get; set; } = "127.0.0.1";
         /// <summary>Cổng web chia sẻ ảnh trên máy chủ ảnh.</summary>
         public int ImageServerPort { get; set; } = 85;
-        public string ImageFolder { get; set; } = @"D:\CMS-AIS_Data\DuLieuAnh";
+        public string ImageFolder { get; set; } = @"D:\DuLieuAnh";
         public bool NhanDangKM { get; set; } = true;
         public int TimeDemNguoc { get; set; } = 20;
         public string UriES { get; set; } = "http://127.0.0.1:9200";

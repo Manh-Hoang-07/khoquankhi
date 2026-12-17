@@ -69,7 +69,7 @@ namespace STM_AnNinh.Core
         public static string IPMayChu = "192.168.1.1";
         public string thisComputerIP = "127.0.0.1";
         // data folder
-        public static string imageFolder = @"D:\CMS-AIS_Data\DuLieuAnh";
+        public static string imageFolder = @"D:\DuLieuAnh";
         public static bool nhanDangKM = true;
         public static bool nhanDangNhieuKM = true;
 
