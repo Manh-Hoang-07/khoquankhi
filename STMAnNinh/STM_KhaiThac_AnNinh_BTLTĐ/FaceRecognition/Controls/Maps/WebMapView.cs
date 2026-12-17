@@ -78,13 +78,21 @@ namespace STM_KhaiThac_AnNinh.Controls.Maps
             else LoadPage();
         }
 
-        /// <summary>Vẽ các camera kèm Hoàng Sa, Trường Sa.</summary>
-        public void ShowCameras(IList<CameraPoint> points)
+        /// <summary>Vẽ các camera kèm Hoàng Sa, Trường Sa. fit: thu phóng cho vừa (lần vẽ đầu khi trang tải xong luôn thu phóng).</summary>
+        public void ShowCameras(IList<CameraPoint> points, bool fit)
         {
-            trackScript = MapWebPage.CamerasScript(points);
+            trackScript = MapWebPage.CamerasScript(points, fit || !ready);
             hasTarget = true;
             if (ready) Move();
             else LoadPage();
+        }
+
+        /// <summary>Đưa bản đồ đang hiện tới một điểm và cắm ghim, giữ nguyên các camera đã vẽ.</summary>
+        public async void FocusPoint(PointLatLng target, int zoomLevel)
+        {
+            if (!ready) return;
+            try { await browser.EvaluateScriptAsPromiseAsync(MapWebPage.MoveScript(target, zoomLevel, true)); }
+            catch (Exception ex) { AppLog.Add(LogType.Error, LogModule.UI, "Không đưa được bản đồ tới camera", ex); }
         }
 
         /// <summary>Bật/tắt khoanh vùng camera bằng Shift + kéo chuột trái.</summary>

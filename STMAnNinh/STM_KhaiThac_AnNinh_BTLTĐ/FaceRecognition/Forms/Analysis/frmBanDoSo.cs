@@ -196,7 +196,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
 
                 if (useOffline)
                 {
-                    webMap.ShowCameras(points);
+                    webMap.ShowCameras(points, true);
                     return;
                 }
 

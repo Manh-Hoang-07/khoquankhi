@@ -24,10 +24,10 @@ namespace STM_KhaiThac_AnNinh.Core.Maps
         /// <summary>Đầu tin nhắn trang gửi về khi khoanh vùng camera (Shift + kéo chuột trái): "area:index,index".</summary>
         public const string AreaPrefix = "area:";
 
-        /// <summary>Vẽ các camera (thay các camera đang có) và thu phóng cho vừa.</summary>
-        public static string CamerasScript(IList<CameraPoint> points)
+        /// <summary>Vẽ các camera (thay các camera đang có); fit: thu phóng cho vừa, ngược lại giữ nguyên khung nhìn.</summary>
+        public static string CamerasScript(IList<CameraPoint> points, bool fit)
         {
-            return "return window.appCameras(" + JsonConvert.SerializeObject(points) + ");";
+            return "return window.appCameras(" + JsonConvert.SerializeObject(points) + ", " + (fit ? "true" : "false") + ");";
         }
 
         /// <summary>Bật/tắt khoanh vùng camera bằng Shift + kéo chuột trái.</summary>
@@ -223,7 +223,7 @@ return new Promise(function (resolve) {
             if (on) m.boxZoom.disable(); else m.boxZoom.enable();
             return true;
         };
-        window.appCameras = function (points) {
+        window.appCameras = function (points, fit) {
             m.resize();
             window.appPin(null);
             cameraMarkers.forEach(function (t) { t.remove(); });
@@ -254,11 +254,11 @@ return new Promise(function (resolve) {
                 add(new maplibregl.Marker({ element: icon, anchor: 'bottom' }).setLngLat([p.lng, p.lat]));
             });
 
-            if (points.length) {
+            if (fit && points.length) {
                 var bounds = new maplibregl.LngLatBounds();
                 points.forEach(function (p) { bounds.extend([p.lng, p.lat]); });
                 m.fitBounds(bounds, { padding: 80, maxZoom: 15, animate: false });
-            } else m.jumpTo({ center: [106.1946, 21.2731], zoom: 12 });
+            } else if (fit) m.jumpTo({ center: [106.1946, 21.2731], zoom: 12 });
 
             return new Promise(function (done) {
                 var n = 0, wait = setInterval(function () {
