@@ -788,6 +788,17 @@
     <Compile Include="Core\Reports\EventQuery.cs" />
     <Compile Include="Core\Reports\ReportImages.cs" />
     <Compile Include="Core\Reports\ReportHost.cs" />
+    <Compile Include="..\..\Shared\Import\TemplateDownload.cs">
+      <Link>Core\Import\Shared\TemplateDownload.cs</Link>
+    </Compile>
+    <Content Include="..\SampleFile\FileMau_BienSo.xlsx">
+      <Link>SampleFile\FileMau_BienSo.xlsx</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\SampleFile\FileMau_KhuonMat.xlsx">
+      <Link>SampleFile\FileMau_KhuonMat.xlsx</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <Compile Include="..\..\Shared\Reports\ReportTable.cs">
       <Link>Core\Reports\Shared\ReportTable.cs</Link>
     </Compile>

@@ -50,55 +50,27 @@ namespace STM_AnNinh.Forms.Employees
 
         private void frmImportData_Load(object sender, EventArgs e)
         {
-            ColumnHeaderNameString= "[1.Stt] " +
-                                    "[2.Mã định danh]" +
-                                    "[3.Họ tên] " +
-                                    "[4.Năm sinh] " +
-                                    "[5.Giới tính] " +
-                                    "[6.Điện thoại] " +
-                                    "[7.Địa chỉ] " +
-                                    "[8.Mã số nhân viên] " +
-                                    "[9.Chức vụ] " +
-                                    "[10.Phòng ban] " +
-                                    "[11.Đơn vị] " +
-                                    "[12.Ghi chú] " +
-                                    "[13.ADA Count] " +
-                                    "[14.Biển số] " +
-                                    "[15.Biệt danh] " +
-                                    "[16.Vụ việc] " +
-                                    "[17.Nhóm] " +
-                                    "[18.Ngày phát lệnh truy tìm] " +
-                                    "[19.Đơn vị truy tìm] " +
-                                    "[20.Lý do truy tìm] " +
-                                    "[21.Đơn vị cần cảnh báo] " +
-                                    "[22.Thư mục lưu ảnh]" +
-                                    "[23.Tên ảnh]";
+            ColumnHeaderNameString = "[1.Stt] [2.Họ tên] [3.Năm sinh] [4.Giới tính] [5.Điện thoại] [6.Địa chỉ] [7.Mã số nhân viên] [8.Chức vụ] " +
+                                     "[9.Phòng ban] [10.Ghi chú] [11.Biệt danh] [12.Vụ việc] [13.Nhóm] [14.Tên file ảnh] [15.Tên file ảnh phụ]";
 
-            labelColumnHeader.Text = ColumnHeaderNameString.ToString();
+            labelColumnHeader.Text = ColumnHeaderNameString;
+            bool en = StaticPool.language == "en-US";
             columnHeaderNames = new List<string>() {
-                                    StaticPool.language != "en-US" ? "Stt" : "No",
-                                    StaticPool.language != "en-US" ? "Mã định danh" : "Card ID",
-                                    StaticPool.language != "en-US" ? "Họ tên" : "Full name",
-                                    StaticPool.language != "en-US" ?"Năm sinh": "Year of birth",
-                                    StaticPool.language != "en-US" ?"Giới tính": "Gender",
-                                    StaticPool.language != "en-US" ?"Điện thoại": "Phone number",
-                                    StaticPool.language != "en-US" ?"Địa chỉ": "Address",
-                                    StaticPool.language != "en-US" ?"Mã số nhân viên": "Code",
-                                    StaticPool.language != "en-US" ?"Chức vụ": "Position",
-                                    StaticPool.language != "en-US" ?"Phòng ban": "Department",
-                                    StaticPool.language != "en-US" ?"Đơn vị": "Branch",
-                                    StaticPool.language != "en-US" ?"Ghi chú": "Description",
-                                    StaticPool.language != "en-US" ?"ADA Count": "ADA Count",
-                                    StaticPool.language != "en-US" ?"Biển số": "Plate number",
-                                    StaticPool.language != "en-US" ?"Biệt danh": "Nickname",
-                                    StaticPool.language != "en-US" ?"Vụ việc": "Incident",
-                                    StaticPool.language != "en-US" ?"Nhóm": "Group",
-                                    StaticPool.language != "en-US" ?"Ngày phát lệnh truy tìm": "Date of issue of arrest warrant",
-                                    StaticPool.language != "en-US" ?"Đơn vị truy tìm": "The group issued a wanted notice",
-                                    StaticPool.language != "en-US" ?"Lý do truy tìm": "Reason for wanted",
-                                    StaticPool.language != "en-US" ?"Đơn vị cần cảnh báo": "Group needs warning",
-                                    StaticPool.language != "en-US" ?"Thư mục lưu trữ ảnh": "Image Folder",
-                                    StaticPool.language != "en-US" ?"Tên file ảnh" : "Face image path"
+                                    en ? "No" : "Stt",
+                                    en ? "Full name" : "Họ tên",
+                                    en ? "Year of birth" : "Năm sinh",
+                                    en ? "Gender" : "Giới tính",
+                                    en ? "Phone number" : "Điện thoại",
+                                    en ? "Address" : "Địa chỉ",
+                                    en ? "Code" : "Mã số nhân viên",
+                                    en ? "Position" : "Chức vụ",
+                                    en ? "Department" : "Phòng ban",
+                                    en ? "Description" : "Ghi chú",
+                                    en ? "Nickname" : "Biệt danh",
+                                    en ? "Incident" : "Vụ việc",
+                                    en ? "Group" : "Nhóm",
+                                    en ? "Face image path" : "Tên file ảnh",
+                                    en ? "Secondary face image" : "Tên file ảnh phụ"
                                     };
         }
 
@@ -570,9 +542,7 @@ namespace STM_AnNinh.Forms.Employees
 
         private void linkLabel1_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            string tmpFolder = Application.StartupPath + "\\tmp";
-            if (System.IO.Directory.Exists(tmpFolder))
-                System.Diagnostics.Process.Start(tmpFolder);
+            STM_Shared.Import.TemplateDownload.Save(this, "FileMau_KhuonMat.xlsx", StaticPool.language == "en-US");
         }
 
         #region ui sync
