@@ -37,7 +37,7 @@ namespace STM_AnNinh.Forms.Records.Details
         string imageFile = "";
         string fileAnhGoc = "";
         string tenCam = "";
-        string recodingPath = "";
+        int pointCode;   // mã điểm giám sát của sự kiện, để tìm file ghi hình trên VMS
 
         /// <summary>false khi mở từ màn hình hành trình: không truy vết lồng nhau.</summary>
         public bool AllowTrace = true;
@@ -54,7 +54,8 @@ namespace STM_AnNinh.Forms.Records.Details
         {
             if (!ReportText.En) return;
             Text = "Security event";
-            btnVideo.Text = "Video";
+            btnVmsVideo.Text = "VMS video";
+            btnAlertVideo.Text = "Alert video";
             btnTrace.Text = "Trace";
             btnXacNhanXuLy.Text = "Confirm";
             btnCopyAnh.Text = "Save image";
@@ -160,9 +161,11 @@ namespace STM_AnNinh.Forms.Records.Details
 
             imageFile = Text_(row, loaiBaoCao >= 9 ? "VehicleImagePath" : "image_file");
             fileAnhGoc = imageFile;
-            recodingPath = imageFile + ".mp4";
-            // chỉ cảnh báo AI (2..8: đánh nhau, vùng cấm, đám đông, vũ khí, ngã, khói cháy, che camera); khuôn mặt (0), biển số (1, 9..11) không có nút
-            btnVideo.Visible = imageFile != "" && loaiBaoCao >= 2 && loaiBaoCao <= 8 && AccessManager.Can("video.view");
+            int.TryParse(Text_(row, "point_code"), out pointCode);
+            // chỉ cảnh báo AI (2..8); khuôn mặt (0), biển số (1, 9..11) không có nút. Video cảnh báo: chỉ loại có tự ghi (4..7: đám đông, vũ khí, ngã, khói cháy)
+            bool canViewVideo = AccessManager.Can("video.view");
+            btnVmsVideo.Visible = canViewVideo && loaiBaoCao >= 2 && loaiBaoCao <= 8;
+            btnAlertVideo.Visible = canViewVideo && imageFile != "" && loaiBaoCao >= 4 && loaiBaoCao <= 7;
             if (imageFile == "") { ShowCrop(false); return; }
 
             string path = imageFile;
@@ -238,47 +241,22 @@ namespace STM_AnNinh.Forms.Records.Details
         }
 
 
-        /// <summary>Mở video đoạn cảnh báo (file .mp4 cạnh ảnh) bằng trình phát mặc định; file trên máy xử lý khác thì mở qua web của máy đó (cổng 85).</summary>
-        private async void btnVideo_Click(object sender, EventArgs e)
+        private async void btnVmsVideo_Click(object sender, EventArgs e)
         {
-            string noVideo = StaticPool.language != "en-US" ? "Chưa có video cho cảnh báo này." : "There is no video for this alert.";
-            btnVideo.Enabled = false;
+            btnVmsVideo.Enabled = false;
             try
             {
-                string target = STM_AnNinh.Core.Reports.ReportImages.Locate(recodingPath);
-                bool ok;
-                if (target.StartsWith("http", StringComparison.OrdinalIgnoreCase))
-                    ok = await System.Threading.Tasks.Task.Run(() => UrlExists(target));
-                else
-                    ok = System.IO.File.Exists(target);
-                if (!ok)
-                {
-                    MessageBox.Show(this, noVideo + Environment.NewLine + Environment.NewLine + target, Text, MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    return;
-                }
-                System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(target) { UseShellExecute = true });
+                var item = new EventItem { Kind = SourceKind.Ai, PointCode = pointCode, CameraName = tenCam, Time = dtEvent };
+                await STM_AnNinh.Core.Video.EventVideoPlayer.PlayAsync(this, item);
             }
-            catch (Exception ex)
-            {
-                MessageBox.Show(this, ex.Message, Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            }
-            finally
-            {
-                btnVideo.Enabled = true;
-            }
+            finally { btnVmsVideo.Enabled = true; }
         }
 
-        static bool UrlExists(string url)
+        private async void btnAlertVideo_Click(object sender, EventArgs e)
         {
-            try
-            {
-                var req = (System.Net.HttpWebRequest)System.Net.WebRequest.Create(url);
-                req.Method = "HEAD";
-                req.Timeout = 5000;
-                using (var resp = (System.Net.HttpWebResponse)req.GetResponse())
-                    return resp.StatusCode == System.Net.HttpStatusCode.OK;
-            }
-            catch (Exception) { return false; }
+            btnAlertVideo.Enabled = false;
+            try { await STM_AnNinh.Core.Video.AlertVideoPlayer.PlayAsync(this, imageFile); }
+            finally { btnAlertVideo.Enabled = true; }
         }
 
         private void btnXacNhanXuLy_Click(object sender, EventArgs e)

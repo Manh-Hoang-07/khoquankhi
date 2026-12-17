@@ -825,6 +825,7 @@
     <Compile Include="Controls\Reports\ZoomPictureBox.cs">
       <SubType>Component</SubType>
     </Compile>
+    <Compile Include="Core\Video\AlertVideoPlayer.cs" />
     <Compile Include="Core\Video\EventVideoPlayer.cs" />
     <Compile Include="Data\Repository\RecordingFileRepository.cs" />
     <Compile Include="Forms\Reports\Common\ActivityLogReportForm.cs">
