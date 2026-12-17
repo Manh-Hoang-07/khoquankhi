@@ -895,6 +895,7 @@
     <Compile Include="Core\Services\DoorScheduleService.cs" />
     <Compile Include="Core\Services\VehicleService.cs" />
     <Compile Include="Core\Ui\UiHelper.cs" />
+    <Compile Include="Core\Video\AlertVideoPlayer.cs" />
     <Compile Include="Core\Video\VideoPlayback.cs" />
     <Compile Include="Forms\Setup\General\frmCauHinhPostgreSQL.cs">
       <SubType>Form</SubType>

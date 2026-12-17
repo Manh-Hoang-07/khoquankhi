@@ -47,6 +47,8 @@ namespace STM_KhaiThac_AnNinh.Core.Security
             { "btnPrintPreview", ReportExport },
             { "btnVideo", VideoView },
             { "btnXemVideo", VideoView },
+            { "btnVmsVideo", VideoView },
+            { "btnAlertVideo", VideoView },
             { "btnXemCamera", VideoView },
             { "btnTrace", EventReportView },
         };

@@ -55,7 +55,14 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
         int siteCode;          // điểm giám sát và thời điểm của sự kiện, để tìm file ghi hình
         DateTime eventTime;
 
-        private async void btnVideo_Click(object sender, EventArgs e)
+        private async void btnAlertVideo_Click(object sender, EventArgs e)
+        {
+            btnAlertVideo.Enabled = false;
+            try { await AlertVideoPlayer.PlayAsync(this, imageFile, ipMayXuLy); }
+            finally { btnAlertVideo.Enabled = true; }
+        }
+
+        private async void btnVmsVideo_Click(object sender, EventArgs e)
         {
             if (!PermissionGuard.Demand(PermissionGuard.VideoView)) return;
             await VideoPlayback.XemVideoSuKien(siteCode, tenCam, eventTime);
@@ -130,7 +137,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
             {
                 tenCam = vitri;
                 eventTime = dtTime;
-                btnVideo.Enabled = true;
+                btnVmsVideo.Enabled = true;
             }
 
             if (face)
@@ -155,7 +162,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
             imageFile = Value(row, loaiBaoCao >= 9 ? "VehicleImagePath" : "FileAnh");
             fileAnhGoc = imageFile;
             ipMayXuLy = Value(row, "IPMayXuLy");
-            recodingPath = imageFile + ".mp4";
+            // chỉ loại có tự ghi video (4..7: đám đông, vũ khí, ngã, khói cháy)
+            btnAlertVideo.Visible = PermissionGuard.Has(PermissionGuard.VideoView) && imageFile != "" && loaiBaoCao >= 4 && loaiBaoCao <= 7;
             await ImageService.hienAnh(imageFile, picAnhDoiTuong, ipMayXuLy);
             if (IsDisposed) return;
 
@@ -230,7 +238,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
         }
 
         string ipMayXuLy = "";
-        string recodingPath = "";
 
         private void btnXacNhanXuLy_Click(object sender, EventArgs e)
         {
