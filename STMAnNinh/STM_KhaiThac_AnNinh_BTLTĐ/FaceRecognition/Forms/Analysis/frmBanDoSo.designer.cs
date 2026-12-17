@@ -32,6 +32,8 @@
             this.map = new GMap.NET.WindowsForms.GMapControl();
             this.webMap = new STM_KhaiThac_AnNinh.Controls.Maps.WebMapView();
             System.Windows.Forms.DataGridViewCellStyle cameraCellStyle = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle cameraHeaderStyle = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle cameraAltRowStyle = new System.Windows.Forms.DataGridViewCellStyle();
             this.pnlCameras = new System.Windows.Forms.TableLayoutPanel();
             this.lblCameraCount = new System.Windows.Forms.Label();
             this.pnlTop = new System.Windows.Forms.FlowLayoutPanel();
@@ -42,8 +44,8 @@
             this.chkAllCameras = new System.Windows.Forms.CheckBox();
             this.gridCameras = new System.Windows.Forms.DataGridView();
             this.colShow = new System.Windows.Forms.DataGridViewCheckBoxColumn();
+            this.colNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colName = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.btnViewChecked = new System.Windows.Forms.Button();
             this.chkHienCanhBao = new System.Windows.Forms.CheckBox();
             this.chkIsChonNhieuCam = new System.Windows.Forms.CheckBox();
             this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
@@ -129,8 +131,6 @@
             // chkShowCameraList
             //
             this.chkShowCameraList.AutoSize = true;
-            this.chkShowCameraList.Checked = true;
-            this.chkShowCameraList.CheckState = System.Windows.Forms.CheckState.Checked;
             this.chkShowCameraList.ForeColor = System.Drawing.Color.FromArgb(45, 52, 62);
             this.chkShowCameraList.Margin = new System.Windows.Forms.Padding(0, 4, 28, 0);
             this.chkShowCameraList.Name = "chkShowCameraList";
@@ -170,29 +170,29 @@
             this.pnlCameras.Controls.Add(this.txtCameraSearch, 0, 1);
             this.pnlCameras.Controls.Add(this.chkAllCameras, 0, 2);
             this.pnlCameras.Controls.Add(this.gridCameras, 0, 3);
-            this.pnlCameras.Controls.Add(this.btnViewChecked, 0, 4);
             this.pnlCameras.Dock = System.Windows.Forms.DockStyle.Left;
             this.pnlCameras.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.pnlCameras.Location = new System.Drawing.Point(0, 0);
             this.pnlCameras.Name = "pnlCameras";
             this.pnlCameras.Padding = new System.Windows.Forms.Padding(14, 8, 14, 14);
-            this.pnlCameras.RowCount = 5;
+            this.pnlCameras.RowCount = 4;
             this.pnlCameras.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 38F));
             this.pnlCameras.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 34F));
             this.pnlCameras.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 36F));
             this.pnlCameras.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.pnlCameras.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 48F));
-            this.pnlCameras.Size = new System.Drawing.Size(288, 507);
+            this.pnlCameras.Size = new System.Drawing.Size(320, 507);
+            this.pnlCameras.Visible = false;
             this.pnlCameras.TabIndex = 258;
             //
             // pnlCameraLine
             //
             this.pnlCameraLine.BackColor = System.Drawing.Color.FromArgb(225, 229, 235);
             this.pnlCameraLine.Dock = System.Windows.Forms.DockStyle.Left;
-            this.pnlCameraLine.Location = new System.Drawing.Point(288, 0);
+            this.pnlCameraLine.Location = new System.Drawing.Point(320, 0);
             this.pnlCameraLine.Name = "pnlCameraLine";
             this.pnlCameraLine.Size = new System.Drawing.Size(1, 507);
             this.pnlCameraLine.TabIndex = 259;
+            this.pnlCameraLine.Visible = false;
             //
             // lblCameraCount
             //
@@ -238,13 +238,27 @@
             this.gridCameras.BackgroundColor = System.Drawing.Color.White;
             this.gridCameras.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.gridCameras.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal;
-            this.gridCameras.ColumnHeadersVisible = false;
+            cameraHeaderStyle.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            cameraHeaderStyle.BackColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            cameraHeaderStyle.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            cameraHeaderStyle.ForeColor = System.Drawing.Color.White;
+            cameraHeaderStyle.Padding = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            cameraHeaderStyle.SelectionBackColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            cameraHeaderStyle.SelectionForeColor = System.Drawing.Color.White;
+            this.gridCameras.ColumnHeadersDefaultCellStyle = cameraHeaderStyle;
+            cameraAltRowStyle.BackColor = System.Drawing.Color.FromArgb(236, 242, 250);
+            this.gridCameras.AlternatingRowsDefaultCellStyle = cameraAltRowStyle;
+            this.gridCameras.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
+            this.gridCameras.ColumnHeadersHeight = 36;
+            this.gridCameras.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            this.gridCameras.EnableHeadersVisualStyles = false;
             this.gridCameras.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.colShow,
+            this.colNo,
             this.colName});
-            cameraCellStyle.BackColor = System.Drawing.Color.White;
             cameraCellStyle.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
-            cameraCellStyle.SelectionBackColor = System.Drawing.Color.FromArgb(236, 242, 250);
+            cameraCellStyle.SelectionBackColor = System.Drawing.Color.FromArgb(204, 226, 250);
+            cameraCellStyle.Padding = new System.Windows.Forms.Padding(4, 0, 4, 0);
             cameraCellStyle.SelectionForeColor = System.Drawing.Color.FromArgb(0, 79, 159);
             this.gridCameras.DefaultCellStyle = cameraCellStyle;
             this.gridCameras.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -270,6 +284,15 @@
             this.colShow.Resizable = System.Windows.Forms.DataGridViewTriState.False;
             this.colShow.Width = 34;
             //
+            // colNo
+            //
+            this.colNo.HeaderText = "STT";
+            this.colNo.Name = "colNo";
+            this.colNo.ReadOnly = true;
+            this.colNo.Resizable = System.Windows.Forms.DataGridViewTriState.False;
+            this.colNo.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
+            this.colNo.Width = 48;
+            //
             // colName
             //
             this.colName.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
@@ -278,24 +301,6 @@
             this.colName.ReadOnly = true;
             this.colName.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
             //
-            // btnViewChecked
-            //
-            this.btnViewChecked.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnViewChecked.BackColor = System.Drawing.Color.FromArgb(0, 79, 159);
-            this.btnViewChecked.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnViewChecked.FlatAppearance.BorderSize = 0;
-            this.btnViewChecked.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(0, 98, 196);
-            this.btnViewChecked.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnViewChecked.ForeColor = System.Drawing.Color.White;
-            this.btnViewChecked.Margin = new System.Windows.Forms.Padding(0);
-            this.btnViewChecked.Name = "btnViewChecked";
-            this.btnViewChecked.Size = new System.Drawing.Size(260, 36);
-            this.btnViewChecked.TabIndex = 4;
-            this.btnViewChecked.Text = "Xem các camera đã tích";
-            this.btnViewChecked.UseVisualStyleBackColor = false;
-            this.btnViewChecked.Click += new System.EventHandler(this.btnViewChecked_Click);
-            // 
             // tableLayoutPanel1
             // 
             this.tableLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -529,8 +534,8 @@
         private System.Windows.Forms.CheckBox chkAllCameras;
         private System.Windows.Forms.DataGridView gridCameras;
         private System.Windows.Forms.DataGridViewCheckBoxColumn colShow;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colNo;
         private System.Windows.Forms.DataGridViewTextBoxColumn colName;
-        private System.Windows.Forms.Button btnViewChecked;
         private STM_KhaiThac_AnNinh.Controls.Maps.WebMapView webMap;
 
         private System.Windows.Forms.CheckBox chkIsChonNhieuCam;

@@ -210,7 +210,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
                 }
 
                 string text = camera.Location.HasValue ? camera.Name : "⚠ " + camera.Name + " (" + Lang.T("chưa có tọa độ") + ")";
-                DataGridViewRow row = gridCameras.Rows[gridCameras.Rows.Add(camera.Checked, text)];
+                DataGridViewRow row = gridCameras.Rows[gridCameras.Rows.Add(camera.Checked, i + 1, text)];
                 row.Tag = camera;
                 row.Cells[colName.Index].ToolTipText = text + "\n" + Lang.T("Bấm để tới vị trí, bấm đúp để xem camera");
                 if (!camera.Location.HasValue) row.DefaultCellStyle.ForeColor = row.DefaultCellStyle.SelectionForeColor = Color.FromArgb(200, 110, 0);
@@ -285,7 +285,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
         {
             int total = gridCameras.Rows.Count, shown = Cameras.Count(c => c.Checked);
             lblCameraCount.Text = "Camera (" + shown + "/" + total + ")";
-            btnViewChecked.Enabled = shown > 0;
 
             // "Chọn tất cả" tính trên các dòng đang hiện sau khi lọc theo ô tìm
             List<CameraEntry> selectable = SelectableCameras().Select(r => (CameraEntry)r.Tag).ToList();
@@ -356,16 +355,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
             OpenCameras(new List<CameraEntry> { (CameraEntry)gridCameras.Rows[e.RowIndex].Tag });
         }
 
-        private void btnViewChecked_Click(object sender, EventArgs e)
-        {
-            List<CameraEntry> selected = Cameras.Where(c => c.Checked).ToList();
-            if (selected.Count > 16)
-            {
-                MessageBox.Show(Lang.T("Chỉ xem được tối đa 16 camera cùng lúc. Hãy bỏ tích bớt camera."));
-                return;
-            }
-            OpenCameras(selected);
-        }
 
         static GMapOverlay SovereigntyOverlay()
         {
