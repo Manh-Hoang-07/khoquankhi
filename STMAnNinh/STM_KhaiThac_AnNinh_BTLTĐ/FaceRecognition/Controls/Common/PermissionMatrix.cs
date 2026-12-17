@@ -232,8 +232,8 @@ namespace STM_KhaiThac_AnNinh.Controls.Common
                 case "video":
                     label = En ? "Video & camera" : "Video, camera";
                     tip = En
-                        ? "View: \"View video\" (recordings) and \"View camera\" (live) buttons."
-                        : "Xem: nút \"Xem video\" (video ghi hình) và \"Xem camera\" (camera trực tiếp).";
+                        ? "View: \"VMS video\", \"Alert video\" (recordings) and \"View camera\" (live) buttons."
+                        : "Xem: nút \"Video VMS\", \"Video cảnh báo\" (video ghi hình) và \"Xem camera\" (camera trực tiếp).";
                     break;
                 case "thumbnail_report":
                     label = En ? "Image reports (face, plate, security)" : "Báo cáo ảnh (khuôn mặt, biển số, an ninh)";

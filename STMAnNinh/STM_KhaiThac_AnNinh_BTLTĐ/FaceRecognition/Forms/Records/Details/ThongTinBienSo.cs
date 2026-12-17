@@ -249,7 +249,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
             await frmTraceRange.OpenTrace(this, btnTrace, objectBS.EventDateTime, true, (from, to) => TraceService.FindPlate(plate, from, to));
         }
 
-        private async void btnVideo_Click(object sender, EventArgs e)
+        private async void btnVmsVideo_Click(object sender, EventArgs e)
         {
             if (!PermissionGuard.Demand(PermissionGuard.VideoView)) return;
             await VideoPlayback.XemVideoSuKien(Convert.ToInt32(objectBS.MaSoDiemGS), objectBS.TenCam, Convert.ToDateTime(objectBS.EventDateTime));

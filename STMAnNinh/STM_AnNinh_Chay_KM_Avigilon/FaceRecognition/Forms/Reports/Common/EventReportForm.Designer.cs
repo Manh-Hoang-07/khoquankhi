@@ -477,7 +477,7 @@ namespace STM_AnNinh.Forms.Reports.Common
             this.btnVmsVideo.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnVmsVideo.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.btnVmsVideo.ForeColor = System.Drawing.Color.White;
-            this.btnVmsVideo.IconChar = FontAwesome.Sharp.IconChar.CirclePlay;
+            this.btnVmsVideo.IconChar = FontAwesome.Sharp.IconChar.Play;
             this.btnVmsVideo.IconColor = System.Drawing.Color.White;
             this.btnVmsVideo.IconFont = FontAwesome.Sharp.IconFont.Auto;
             this.btnVmsVideo.IconSize = 16;

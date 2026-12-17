@@ -473,7 +473,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
             }
         }
 
-        private void btnVideo_Click(object sender, EventArgs e)
+        private void btnVmsVideo_Click(object sender, EventArgs e)
         {
             if (!PermissionGuard.Demand(PermissionGuard.VideoView)) return;
             try

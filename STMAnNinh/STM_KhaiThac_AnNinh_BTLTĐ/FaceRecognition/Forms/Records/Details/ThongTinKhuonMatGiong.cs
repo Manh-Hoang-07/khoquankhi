@@ -366,7 +366,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
             await frmTraceRange.OpenTrace(this, btnTrace, eventTime, false, (from, to) => TraceService.FindPerson(eventId, eventTime, from, to));
         }
 
-        private void btnVideo_Click(object sender, EventArgs e)
+        private void btnVmsVideo_Click(object sender, EventArgs e)
         {
             if (!PermissionGuard.Demand(PermissionGuard.VideoView)) return;
             try

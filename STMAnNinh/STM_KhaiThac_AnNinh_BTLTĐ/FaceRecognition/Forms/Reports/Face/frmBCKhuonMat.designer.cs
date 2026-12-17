@@ -100,7 +100,7 @@
             this.Column2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Column3 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.panelViewAnh = new System.Windows.Forms.Panel();
-            this.btnVideo = new FontAwesome.Sharp.IconButton();
+            this.btnVmsVideo = new FontAwesome.Sharp.IconButton();
             this.panelFilter = new System.Windows.Forms.Panel();
             this.time = new STM_KhaiThac_AnNinh.Controls.Reports.TimeRangePicker();
             this.flowFilter = new System.Windows.Forms.FlowLayoutPanel();
@@ -910,28 +910,28 @@
             this.btnBatZoom.UseVisualStyleBackColor = false;
             this.btnBatZoom.Click += new System.EventHandler(this.btnBatZoom_Click);
             //
-            // btnVideo
+            // btnVmsVideo
             //
-            this.btnVideo.BackColor = System.Drawing.Color.FromArgb(0, 79, 159);
-            this.btnVideo.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnVideo.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.btnVideo.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(0, 79, 159);
-            this.btnVideo.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(0, 98, 196);
-            this.btnVideo.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnVideo.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.btnVideo.ForeColor = System.Drawing.Color.White;
-            this.btnVideo.IconChar = FontAwesome.Sharp.IconChar.CirclePlay;
-            this.btnVideo.IconColor = System.Drawing.Color.White;
-            this.btnVideo.IconFont = FontAwesome.Sharp.IconFont.Auto;
-            this.btnVideo.IconSize = 16;
-            this.btnVideo.Margin = new System.Windows.Forms.Padding(0, 0, 4, 6);
-            this.btnVideo.Name = "btnVideo";
-            this.btnVideo.Size = new System.Drawing.Size(200, 32);
-            this.btnVideo.TabIndex = 24;
-            this.btnVideo.Text = "Xem video";
-            this.btnVideo.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
-            this.btnVideo.UseVisualStyleBackColor = false;
-            this.btnVideo.Click += new System.EventHandler(this.btnVideo_Click);
+            this.btnVmsVideo.BackColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            this.btnVmsVideo.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnVmsVideo.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.btnVmsVideo.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            this.btnVmsVideo.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(0, 98, 196);
+            this.btnVmsVideo.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnVmsVideo.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnVmsVideo.ForeColor = System.Drawing.Color.White;
+            this.btnVmsVideo.IconChar = FontAwesome.Sharp.IconChar.Play;
+            this.btnVmsVideo.IconColor = System.Drawing.Color.White;
+            this.btnVmsVideo.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            this.btnVmsVideo.IconSize = 16;
+            this.btnVmsVideo.Margin = new System.Windows.Forms.Padding(0, 0, 4, 6);
+            this.btnVmsVideo.Name = "btnVmsVideo";
+            this.btnVmsVideo.Size = new System.Drawing.Size(200, 32);
+            this.btnVmsVideo.TabIndex = 24;
+            this.btnVmsVideo.Text = "Video VMS";
+            this.btnVmsVideo.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.btnVmsVideo.UseVisualStyleBackColor = false;
+            this.btnVmsVideo.Click += new System.EventHandler(this.btnVmsVideo_Click);
             //
             // btnCopyAnh
             //
@@ -1064,7 +1064,7 @@
             this.tblActions.ColumnCount = 2;
             this.tblActions.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.tblActions.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.tblActions.Controls.Add(this.btnVideo, 0, 0);
+            this.tblActions.Controls.Add(this.btnVmsVideo, 0, 0);
             this.tblActions.Controls.Add(this.btnSaveImage, 1, 0);
             this.tblActions.Controls.Add(this.btnBatZoom, 0, 1);
             this.tblActions.Controls.Add(this.btnDetail, 1, 1);
@@ -1413,7 +1413,7 @@
         private System.Windows.Forms.DataGridView dataGridView;
         private System.Windows.Forms.ToolStripMenuItem cmiXacNhanXuLy;
         private System.Windows.Forms.Panel panelViewAnh;
-        private FontAwesome.Sharp.IconButton btnVideo;
+        private FontAwesome.Sharp.IconButton btnVmsVideo;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.ComboBox cboNhom;
         private System.Windows.Forms.Label label5;

@@ -135,7 +135,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             btnFind.Text = "Search";
             btnHienChonTracking.Text = "Select tracking"; btnLayLaiDuLieu.Text = "Restore data";
             lblTieuDe.Text = "Event image";
-            btnBatZoom.Text = "Large view"; btnVideo.Text = "View video";
+            btnBatZoom.Text = "Large view"; btnVmsVideo.Text = "VMS video";
             btnCopyAnh.Text = cmiCopyAnh.Text = "Save image"; btnCopyAnhGoc.Text = "Save original"; btnSaveImage.Text = "Save image"; btnDetail.Text = "Details"; btnRegPlate.Text = "Register alert plate";
             cmiXoaDuLieu.Text = "Delete"; cmiSuaBienSo.Text = "Edit plate";
             IDColumn.HeaderText = "No."; ChonColumn.HeaderText = "Select"; DateColumn.HeaderText = "Date"; TimeColumn.HeaderText = "Time";
@@ -1739,7 +1739,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
         #region CopyVideo
         string recodingPath = "";
         int numberCut = 0;
-        private async void btnVideo_Click(object sender, EventArgs e)
+        private async void btnVmsVideo_Click(object sender, EventArgs e)
         {
             if (!PermissionGuard.Demand(PermissionGuard.VideoView)) return;
             await VideoPlayback.XemVideoSuKien(MaSoDiemGS_current, TenCam_current, EventDateTime_current);

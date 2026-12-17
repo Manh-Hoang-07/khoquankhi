@@ -65,7 +65,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
             lblRegisteredFace.Text = "Registered";
             lblThongTinDoiTuong.Text = "Subject information";
             label10.Text = "Card ID"; label12.Text = "Email"; label1.Text = "Phone number";
-            btnBatZoom.Text = "Large view"; btnVideo.Text = "View video";
+            btnBatZoom.Text = "Large view"; btnVmsVideo.Text = "VMS video";
             btnCopyAnh.Text = cmiCopyAnh.Text = "Save image"; btnCopyAnhGoc.Text = "Save original"; btnSaveImage.Text = "Save image"; btnExport.Text = "Export file"; btnDetail.Text = "Details";
             lblTotal.Text = "Total: 0 records";
         }
@@ -1514,7 +1514,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
            timkiemWorker.CancelAsync();
         }
 
-        private void btnVideo_Click(object sender, EventArgs e)
+        private void btnVmsVideo_Click(object sender, EventArgs e)
         {
             if (!PermissionGuard.Demand(PermissionGuard.VideoView)) return;
             try
