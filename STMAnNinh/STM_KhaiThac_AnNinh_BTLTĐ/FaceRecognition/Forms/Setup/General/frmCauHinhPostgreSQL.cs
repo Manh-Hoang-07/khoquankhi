@@ -289,13 +289,23 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
                     JsonConvert.SerializeObject(new { username = s.Username, password = ConnectionSecret.Unprotect(s.Password) }), ParameterType.RequestBody);
                 IRestResponse response = client.Execute(request);
                 string error = response.StatusCode == HttpStatusCode.OK && !string.IsNullOrEmpty(response.Content)
-                    ? null : "HTTP " + (int)response.StatusCode + " " + response.ErrorMessage;
+                    ? CheckVmsToken(response.Content) : "HTTP " + (int)response.StatusCode + " " + response.ErrorMessage;
                 return Result(Lang.T("Máy VMS"), error);
             }
             catch (Exception ex)
             {
                 return Result(Lang.T("Máy VMS"), ex.Message);
             }
+        }
+
+        // máy VMS có thể trả 200 kèm lỗi (sai mật khẩu): như lúc xem video, chỉ coi là được khi có token; null = được
+        static string CheckVmsToken(string content)
+        {
+            var json = Newtonsoft.Json.Linq.JObject.Parse(content);
+            var data = json["data"] as Newtonsoft.Json.Linq.JObject;
+            if (data != null && !string.IsNullOrEmpty((string)data["token"])) return null;
+            string message = (string)json["msg"];
+            return Lang.T("Máy VMS không cấp token") + (string.IsNullOrEmpty(message) ? "." : ": " + message);
         }
 
         static string TestElasticsearch(ElasticsearchConnection es)

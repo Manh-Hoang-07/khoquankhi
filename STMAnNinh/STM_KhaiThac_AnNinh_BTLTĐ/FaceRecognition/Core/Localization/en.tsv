@@ -869,6 +869,7 @@ Máy chủ ảnh	Image server
 Cấu hình cơ sở dữ liệu	Database settings
 Chưa nhập thông tin để kiểm tra.	Nothing to test yet.
 Máy VMS	VMS server
+Máy VMS không cấp token	The VMS server did not issue a token
 Địa chỉ không hợp lệ.	Invalid address.
 Đang kiểm tra...	Testing...
 Chưa cấu hình Elasticsearch (vào Hệ thống > Cấu hình CSDL).	Elasticsearch is not configured (System > Database settings).
