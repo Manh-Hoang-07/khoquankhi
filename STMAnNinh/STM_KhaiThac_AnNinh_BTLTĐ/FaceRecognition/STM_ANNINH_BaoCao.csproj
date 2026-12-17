@@ -535,6 +535,9 @@
     <Compile Include="Core\Reports\ReportImages.cs" />
     <Compile Include="Core\Reports\StatisticsBuilder.cs" />
     <Compile Include="Core\Reports\ReportHost.cs" />
+    <Compile Include="..\..\Shared\Import\TemplateDownload.cs">
+      <Link>Core\Import\Shared\TemplateDownload.cs</Link>
+    </Compile>
     <Compile Include="..\..\Shared\Reports\ReportTable.cs">
       <Link>Core\Reports\Shared\ReportTable.cs</Link>
     </Compile>
@@ -1441,6 +1444,10 @@
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
     <None Include="App.config" />
+    <Content Include="..\SampleFile\FileMau_BienSo.xlsx">
+      <Link>SampleFile\FileMau_BienSo.xlsx</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <Content Include="..\SampleFile\BaoCaoBienSo.xlsx">
       <Link>SampleFile\BaoCaoBienSo.xlsx</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>

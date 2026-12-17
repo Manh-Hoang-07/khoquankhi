@@ -48,12 +48,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
 
         private void frmImportDataBlackList_Load(object sender, EventArgs e)
         {
-            ColumnHeaderNameString = "[1.Stt] [2.ID] [3.Biển số] [4.Loại xe] [5.Màu xe] [6.Nhãn hiệu xe] [7.Mã hiệu xe] [8.Nhóm xe] [9.Thông tin chi tiết xe]" +
-                                    " [10.Định danh chủ xe] [11.Họ tên chủ xe] [12.Ngày sinh] [13.Giới tính] [14.Số điện thoại] [15.Địa chỉ] [16.Nhóm chủ xe] [17.Công ty] [18.Phòng ban /bộ phận] [19.Thông tin chi tiết chủ xe]" +
-                                    " [20.Ngày phát lệnh truy tìm] [21.Đơn vị truy tìm] [22.Lý do truy tìm] [23.BackList] [24.Tến nhóm BlackList] [25.WhiteList] [26.Tến nhóm WhiteList] [27.Trạng thái] [28.Ghi chú]";
-            columnHeaderNames = new List<string>() { "Stt", "ID", "Biển số", "Loại xe", "Màu xe", "Nhãn hiệu xe", "Mã hiệu xe", "Nhóm xe", "Thông tin chi tiết xe",
-                                        "Định danh chủ xe", "Họ tên chủ xe", "Ngày sinh", "Giới tính", "Số điện thoại", "Địa chỉ]", "Nhóm chủ xe", "Công ty","Phòng ban /bộ phận","Thông tin chi tiết chủ xe",
-                                        "Ngày phát lệnh truy tìm", "Đơn vị truy tìm", "Lý do truy tìm", "BackList ","Tến nhóm BlackList","WhiteList","Tến nhóm WhiteList","Trạng thái", "Ghi chú" };
+            ColumnHeaderNameString = "[1.Stt] [2.ID] [3.Biển số] [4.Loại xe] [5.Màu xe] [6.Nhãn hiệu xe] [7.Mã hiệu xe] [8.Nhóm xe] [9.Thông tin chi tiết xe] [10.Định danh chủ xe] [11.Họ tên chủ xe] [12.Ngày sinh] [13.Giới tính] [14.Số điện thoại] [15.Địa chỉ] [16.Nhóm chủ xe] [17.Công ty] [18.Phòng ban / bộ phận] [19.Thông tin chi tiết chủ xe] [20.Nhóm] [21.Ngày phát lệnh truy tìm] [22.Đơn vị truy tìm] [23.Lý do truy tìm] [24.Đơn vị cần cảnh báo] [25.BlackList] [26.Tên nhóm BlackList] [27.WhiteList] [28.Tên nhóm WhiteList] [29.Trạng thái] [30.Ghi chú]";
+            columnHeaderNames = new List<string>() { "Stt", "ID", "Biển số", "Loại xe", "Màu xe", "Nhãn hiệu xe", "Mã hiệu xe", "Nhóm xe", "Thông tin chi tiết xe", "Định danh chủ xe", "Họ tên chủ xe", "Ngày sinh", "Giới tính", "Số điện thoại", "Địa chỉ", "Nhóm chủ xe", "Công ty", "Phòng ban / bộ phận", "Thông tin chi tiết chủ xe", "Nhóm", "Ngày phát lệnh truy tìm", "Đơn vị truy tìm", "Lý do truy tìm", "Đơn vị cần cảnh báo", "BlackList", "Tên nhóm BlackList", "WhiteList", "Tên nhóm WhiteList", "Trạng thái", "Ghi chú" };
         }
 
         private void btnOpenFile_Click(object sender, EventArgs e)
@@ -489,9 +485,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
 
         private void linkLabel1_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            string tmpFolder = Application.StartupPath + "\\tmp";
-            if (System.IO.Directory.Exists(tmpFolder))
-                System.Diagnostics.Process.Start(tmpFolder);
+            STM_Shared.Import.TemplateDownload.Save(this, "FileMau_BienSo.xlsx", Core.Reports.ReportText.En);
         }
 
         #region ui sync
