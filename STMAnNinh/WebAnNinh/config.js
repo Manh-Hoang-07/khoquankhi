@@ -19,20 +19,9 @@
 //   IMAGE_URL                                     máy ảnh riêng, http://ip:port; có thì mọi ảnh/video lấy từ đó
 //   IP_KHUONMAT_LAN/_INTERNET, IP_ANNINH_..., IP_DENDO_..., IP_BIENSO_...   địa chỉ máy ảnh khi truy cập từ ngoài mạng nội bộ
 //   IP_VMS1_LAN/_INTERNET ... IP_VMS7_...                                   tương tự, cho link xem lại video
-const fs = require('fs');
-const path = require('path');
-
-(function loadDotEnv() {
-    var file = path.join(__dirname, '.env');
-    if (!fs.existsSync(file)) return;
-    fs.readFileSync(file, 'utf8').split(/\r?\n/).forEach(function (line) {
-        var m = line.match(/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*?)\s*$/);
-        if (!m || line.trim().charAt(0) === '#') return;
-        var v = m[2];
-        if ((v.charAt(0) === '"' && v.charAt(v.length - 1) === '"') || (v.charAt(0) === "'" && v.charAt(v.length - 1) === "'")) v = v.slice(1, -1);
-        if (process.env[m[1]] === undefined) process.env[m[1]] = v;
-    });
-})();
+// đọc .env và giải mã các giá trị bí mật (utils/secrets.js)
+try { require('./utils/secrets').loadEnv(); }
+catch (err) { console.error(err.message); process.exit(1); }
 
 const REQUIRED = ['PGHOST', 'PGPORT', 'PGDATABASE', 'PGUSER', 'PGPASSWORD', 'SESSION_SECRET', 'JWT_SECRET', 'FACE_API_KEY', 'ES_USER', 'ES_PASSWORD'];
 

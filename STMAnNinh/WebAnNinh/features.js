@@ -21,7 +21,7 @@ const DEFAULTS = {
     PersonLeftPosition: false
 };
 
-const FILE = process.env.FEATURES_FILE || path.join(__dirname, 'configFile', 'features.json');
+const FILE = process.env.FEATURES_FILE || path.join(require('./utils/secrets').baseDir, 'configFile', 'features.json');
 
 function load() {
     var cfg = Object.assign({}, DEFAULTS);

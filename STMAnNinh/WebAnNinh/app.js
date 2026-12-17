@@ -10,6 +10,7 @@ var express     = require("express"),
     db          = require("./db"),
     fs          = require('fs'),
     path        = require('path'),
+    secrets     = require('./utils/secrets'),
     flash       = require("./middleware/flash"),
     quyen       = require("./middleware/quyen"),
     catalog     = require("./db/catalog"),
@@ -30,6 +31,7 @@ var configWeb = require('./config').web;
 app.use(bodyParser.json({limit: '50mb'}));
 app.use(bodyParser.urlencoded({limit: '50mb', extended: true}));
 
+app.set("views", path.join(__dirname, "views"));
 app.set("view engine", "ejs");
 app.locals.imageLink = require("./utils/media").imageLink;
 // chỉ công khai thư mục public/ và đúng các thư mục thư viện giao diện đang dùng (không công khai mã nguồn, cấu hình, chứng chỉ)
@@ -151,10 +153,16 @@ async function start()
     await diemGS.LoadBienSoDen();
     await diemGS.LoadCamera();
 
-    const optionsSSL = {
-         key: fs.readFileSync("ssl/private.key"),
-         cert: fs.readFileSync("ssl/cert.crt")
-     }
+    var optionsSSL;
+    try {
+        optionsSSL = {
+            key: secrets.readPrivateKey(path.join(secrets.baseDir, "ssl", "private.key")),
+            cert: fs.readFileSync(path.join(secrets.baseDir, "ssl", "cert.crt"))
+        };
+    } catch (err) {
+        console.error(err.message);
+        process.exit(1);
+    }
 
     var port = configWeb.port;
     https.createServer(optionsSSL, app)

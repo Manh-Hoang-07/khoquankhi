@@ -13,7 +13,7 @@ let ffmpeg;           // undefined: chưa tìm; '': không có
 
 function findFfmpeg() {
     if (ffmpeg === undefined) {
-        var list = [process.env.FFMPEG_PATH, path.join(__dirname, '..', 'ffmpeg.exe'), 'ffmpeg'];
+        var list = [process.env.FFMPEG_PATH, path.join(require('./secrets').baseDir, 'ffmpeg.exe'), 'ffmpeg'];
         ffmpeg = list.find(function (f) { return f && spawnSync(f, ['-version'], { windowsHide: true }).status === 0; }) || '';
         if (!ffmpeg) console.log('Không có ffmpeg: video sự kiện phát từ cả file ghi hình. Khai báo FFMPEG_PATH trong .env.');
     }
