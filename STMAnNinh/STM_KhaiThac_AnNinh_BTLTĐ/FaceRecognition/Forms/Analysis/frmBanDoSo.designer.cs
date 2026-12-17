@@ -31,12 +31,18 @@
             this.components = new System.ComponentModel.Container();
             this.map = new GMap.NET.WindowsForms.GMapControl();
             this.webMap = new STM_KhaiThac_AnNinh.Controls.Maps.WebMapView();
-            this.panel1 = new System.Windows.Forms.TableLayoutPanel();
+            System.Windows.Forms.DataGridViewCellStyle cameraCellStyle = new System.Windows.Forms.DataGridViewCellStyle();
+            this.pnlCameras = new System.Windows.Forms.TableLayoutPanel();
+            this.lblCameraCount = new System.Windows.Forms.Label();
+            this.lblCameraSearch = new System.Windows.Forms.Label();
+            this.txtCameraSearch = new System.Windows.Forms.TextBox();
+            this.chkAllCameras = new System.Windows.Forms.CheckBox();
+            this.gridCameras = new System.Windows.Forms.DataGridView();
+            this.colShow = new System.Windows.Forms.DataGridViewCheckBoxColumn();
+            this.colName = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.btnViewChecked = new System.Windows.Forms.Button();
             this.chkHienCanhBao = new System.Windows.Forms.CheckBox();
-            this.label8 = new System.Windows.Forms.Label();
             this.chkIsChonNhieuCam = new System.Windows.Forms.CheckBox();
-            this.cbxViTriCam = new System.Windows.Forms.ComboBox();
-            this.btnHienBanDo = new System.Windows.Forms.Button();
             this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
             this.panel2 = new System.Windows.Forms.Panel();
             this.panelCanhBao = new System.Windows.Forms.Panel();
@@ -52,7 +58,8 @@
             this.HienThiKMWorker = new System.ComponentModel.BackgroundWorker();
             this.HienThiBSWorker = new System.ComponentModel.BackgroundWorker();
             this.HienThiANWorker = new System.ComponentModel.BackgroundWorker();
-            this.panel1.SuspendLayout();
+            this.pnlCameras.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.gridCameras)).BeginInit();
             this.tableLayoutPanel1.SuspendLayout();
             this.panel2.SuspendLayout();
             this.panelCanhBao.SuspendLayout();
@@ -89,76 +96,147 @@
             this.map.OnMapDrag += new GMap.NET.MapDrag(this.map_OnMapDrag);
             this.map.MouseDown += new System.Windows.Forms.MouseEventHandler(this.map_MouseDown);
             this.map.MouseUp += new System.Windows.Forms.MouseEventHandler(this.map_MouseUp);
-            // 
-            // panel1
-            // 
-            this.panel1.AutoSize = true;
-            this.panel1.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.panel1.BackColor = System.Drawing.Color.White;
-            this.panel1.ColumnCount = 3;
-            this.panel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
-            this.panel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
-            this.panel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
-            this.panel1.Controls.Add(this.label8, 0, 0);
-            this.panel1.Controls.Add(this.cbxViTriCam, 1, 0);
-            this.panel1.Controls.Add(this.btnHienBanDo, 2, 0);
-            this.panel1.Controls.Add(this.chkHienCanhBao, 0, 1);
-            this.panel1.Controls.Add(this.cbxLoaiHienThi, 1, 1);
-            this.panel1.Controls.Add(this.chkIsChonNhieuCam, 0, 2);
-            this.panel1.SetColumnSpan(this.cbxLoaiHienThi, 2);
-            this.panel1.SetColumnSpan(this.chkIsChonNhieuCam, 3);
-            this.panel1.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.panel1.Location = new System.Drawing.Point(10, 10);
-            this.panel1.Name = "panel1";
-            this.panel1.Padding = new System.Windows.Forms.Padding(12, 10, 12, 8);
-            this.panel1.RowCount = 3;
-            this.panel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 36F));
-            this.panel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 36F));
-            this.panel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 32F));
-            this.panel1.Size = new System.Drawing.Size(500, 122);
-            this.panel1.TabIndex = 258;
-            // 
-            // label8
-            // 
-            this.label8.Anchor = System.Windows.Forms.AnchorStyles.Left;
-            this.label8.AutoSize = true;
-            this.label8.ForeColor = System.Drawing.Color.FromArgb(30, 36, 44);
-            this.label8.Margin = new System.Windows.Forms.Padding(0, 0, 10, 0);
-            this.label8.Name = "label8";
-            this.label8.TabIndex = 0;
-            this.label8.Text = "Camera";
-            // 
-            // cbxViTriCam
-            // 
-            this.cbxViTriCam.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
-            this.cbxViTriCam.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cbxViTriCam.ForeColor = System.Drawing.Color.FromArgb(30, 36, 44);
-            this.cbxViTriCam.FormattingEnabled = true;
-            this.cbxViTriCam.Items.AddRange(new object[] {
-            "Cam AI (18 vị trí)",
-            "An ninh (08 vị trí)",
-            "Giao thông (10 vị trí)"});
-            this.cbxViTriCam.Margin = new System.Windows.Forms.Padding(0, 0, 8, 0);
-            this.cbxViTriCam.Name = "cbxViTriCam";
-            this.cbxViTriCam.Size = new System.Drawing.Size(210, 25);
-            this.cbxViTriCam.TabIndex = 1;
-            // 
-            // btnHienBanDo
-            // 
-            this.btnHienBanDo.Anchor = System.Windows.Forms.AnchorStyles.Left;
-            this.btnHienBanDo.BackColor = System.Drawing.Color.FromArgb(0, 79, 159);
-            this.btnHienBanDo.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnHienBanDo.FlatAppearance.BorderSize = 0;
-            this.btnHienBanDo.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(24, 102, 184);
-            this.btnHienBanDo.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnHienBanDo.ForeColor = System.Drawing.Color.White;
-            this.btnHienBanDo.Margin = new System.Windows.Forms.Padding(0);
-            this.btnHienBanDo.Name = "btnHienBanDo";
-            this.btnHienBanDo.Size = new System.Drawing.Size(120, 28);
-            this.btnHienBanDo.TabIndex = 2;
-            this.btnHienBanDo.Text = "Hiện bản đồ";
-            this.btnHienBanDo.UseVisualStyleBackColor = false;
-            this.btnHienBanDo.Click += new System.EventHandler(this.btnHienBanDo_Click);
+            //
+            // pnlCameras
+            //
+            this.pnlCameras.BackColor = System.Drawing.Color.White;
+            this.pnlCameras.ColumnCount = 1;
+            this.pnlCameras.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.pnlCameras.Controls.Add(this.lblCameraCount, 0, 0);
+            this.pnlCameras.Controls.Add(this.lblCameraSearch, 0, 1);
+            this.pnlCameras.Controls.Add(this.txtCameraSearch, 0, 2);
+            this.pnlCameras.Controls.Add(this.chkAllCameras, 0, 3);
+            this.pnlCameras.Controls.Add(this.gridCameras, 0, 4);
+            this.pnlCameras.Controls.Add(this.btnViewChecked, 0, 5);
+            this.pnlCameras.Controls.Add(this.chkIsChonNhieuCam, 0, 6);
+            this.pnlCameras.Controls.Add(this.chkHienCanhBao, 0, 7);
+            this.pnlCameras.Controls.Add(this.cbxLoaiHienThi, 0, 8);
+            this.pnlCameras.Dock = System.Windows.Forms.DockStyle.Left;
+            this.pnlCameras.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.pnlCameras.Location = new System.Drawing.Point(0, 0);
+            this.pnlCameras.Name = "pnlCameras";
+            this.pnlCameras.Padding = new System.Windows.Forms.Padding(12, 10, 12, 10);
+            this.pnlCameras.RowCount = 9;
+            this.pnlCameras.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 32F));
+            this.pnlCameras.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 22F));
+            this.pnlCameras.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 34F));
+            this.pnlCameras.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 30F));
+            this.pnlCameras.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.pnlCameras.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 44F));
+            this.pnlCameras.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 46F));
+            this.pnlCameras.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 30F));
+            this.pnlCameras.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 32F));
+            this.pnlCameras.Size = new System.Drawing.Size(290, 507);
+            this.pnlCameras.TabIndex = 258;
+            //
+            // lblCameraCount
+            //
+            this.lblCameraCount.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.lblCameraCount.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.lblCameraCount.ForeColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            this.lblCameraCount.Margin = new System.Windows.Forms.Padding(0);
+            this.lblCameraCount.Name = "lblCameraCount";
+            this.lblCameraCount.TabIndex = 0;
+            this.lblCameraCount.Text = "Camera";
+            this.lblCameraCount.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            //
+            // lblCameraSearch
+            //
+            this.lblCameraSearch.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.lblCameraSearch.ForeColor = System.Drawing.Color.FromArgb(90, 98, 110);
+            this.lblCameraSearch.Margin = new System.Windows.Forms.Padding(0);
+            this.lblCameraSearch.Name = "lblCameraSearch";
+            this.lblCameraSearch.TabIndex = 1;
+            this.lblCameraSearch.Text = "Tìm camera";
+            this.lblCameraSearch.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            //
+            // txtCameraSearch
+            //
+            this.txtCameraSearch.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this.txtCameraSearch.Margin = new System.Windows.Forms.Padding(0);
+            this.txtCameraSearch.Name = "txtCameraSearch";
+            this.txtCameraSearch.Size = new System.Drawing.Size(266, 24);
+            this.txtCameraSearch.TabIndex = 2;
+            this.txtCameraSearch.TextChanged += new System.EventHandler(this.txtCameraSearch_TextChanged);
+            //
+            // chkAllCameras
+            //
+            this.chkAllCameras.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            this.chkAllCameras.AutoCheck = false;
+            this.chkAllCameras.AutoSize = true;
+            this.chkAllCameras.ForeColor = System.Drawing.Color.FromArgb(30, 36, 44);
+            this.chkAllCameras.Margin = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.chkAllCameras.Name = "chkAllCameras";
+            this.chkAllCameras.TabIndex = 3;
+            this.chkAllCameras.Text = "Chọn tất cả";
+            this.chkAllCameras.UseVisualStyleBackColor = true;
+            this.chkAllCameras.Click += new System.EventHandler(this.chkAllCameras_Click);
+            //
+            // gridCameras
+            //
+            this.gridCameras.AllowUserToAddRows = false;
+            this.gridCameras.AllowUserToDeleteRows = false;
+            this.gridCameras.AllowUserToResizeColumns = false;
+            this.gridCameras.AllowUserToResizeRows = false;
+            this.gridCameras.BackgroundColor = System.Drawing.Color.White;
+            this.gridCameras.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.gridCameras.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal;
+            this.gridCameras.ColumnHeadersVisible = false;
+            this.gridCameras.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.colShow,
+            this.colName});
+            cameraCellStyle.BackColor = System.Drawing.Color.White;
+            cameraCellStyle.ForeColor = System.Drawing.Color.FromArgb(30, 36, 44);
+            cameraCellStyle.SelectionBackColor = System.Drawing.Color.FromArgb(227, 238, 252);
+            cameraCellStyle.SelectionForeColor = System.Drawing.Color.FromArgb(30, 36, 44);
+            this.gridCameras.DefaultCellStyle = cameraCellStyle;
+            this.gridCameras.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.gridCameras.GridColor = System.Drawing.Color.FromArgb(230, 233, 238);
+            this.gridCameras.Margin = new System.Windows.Forms.Padding(0);
+            this.gridCameras.MultiSelect = false;
+            this.gridCameras.Name = "gridCameras";
+            this.gridCameras.ReadOnly = true;
+            this.gridCameras.RowHeadersVisible = false;
+            this.gridCameras.RowTemplate.Height = 30;
+            this.gridCameras.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
+            this.gridCameras.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.gridCameras.ShowCellToolTips = true;
+            this.gridCameras.TabIndex = 4;
+            this.gridCameras.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.gridCameras_CellClick);
+            this.gridCameras.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.gridCameras_CellDoubleClick);
+            //
+            // colShow
+            //
+            this.colShow.HeaderText = "";
+            this.colShow.Name = "colShow";
+            this.colShow.ReadOnly = true;
+            this.colShow.Resizable = System.Windows.Forms.DataGridViewTriState.False;
+            this.colShow.Width = 30;
+            //
+            // colName
+            //
+            this.colName.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.colName.HeaderText = "Camera";
+            this.colName.Name = "colName";
+            this.colName.ReadOnly = true;
+            this.colName.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
+            //
+            // btnViewChecked
+            //
+            this.btnViewChecked.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnViewChecked.BackColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            this.btnViewChecked.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnViewChecked.FlatAppearance.BorderSize = 0;
+            this.btnViewChecked.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(24, 102, 184);
+            this.btnViewChecked.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnViewChecked.ForeColor = System.Drawing.Color.White;
+            this.btnViewChecked.Margin = new System.Windows.Forms.Padding(0);
+            this.btnViewChecked.Name = "btnViewChecked";
+            this.btnViewChecked.Size = new System.Drawing.Size(266, 32);
+            this.btnViewChecked.TabIndex = 5;
+            this.btnViewChecked.Text = "Xem các camera đã tích";
+            this.btnViewChecked.UseVisualStyleBackColor = false;
+            this.btnViewChecked.Click += new System.EventHandler(this.btnViewChecked_Click);
             // 
             // chkHienCanhBao
             // 
@@ -167,7 +245,7 @@
             this.chkHienCanhBao.ForeColor = System.Drawing.Color.FromArgb(30, 36, 44);
             this.chkHienCanhBao.Margin = new System.Windows.Forms.Padding(0, 0, 10, 0);
             this.chkHienCanhBao.Name = "chkHienCanhBao";
-            this.chkHienCanhBao.TabIndex = 3;
+            this.chkHienCanhBao.TabIndex = 7;
             this.chkHienCanhBao.Text = "Hiện cảnh báo";
             this.chkHienCanhBao.UseVisualStyleBackColor = true;
             this.chkHienCanhBao.CheckedChanged += new System.EventHandler(this.chkHienCanhBao_CheckedChanged);
@@ -175,11 +253,13 @@
             // chkIsChonNhieuCam
             // 
             this.chkIsChonNhieuCam.Anchor = System.Windows.Forms.AnchorStyles.Left;
-            this.chkIsChonNhieuCam.AutoSize = true;
+            this.chkIsChonNhieuCam.CheckAlign = System.Drawing.ContentAlignment.TopLeft;
+            this.chkIsChonNhieuCam.Size = new System.Drawing.Size(266, 40);
+            this.chkIsChonNhieuCam.TextAlign = System.Drawing.ContentAlignment.TopLeft;
             this.chkIsChonNhieuCam.ForeColor = System.Drawing.Color.FromArgb(90, 98, 110);
             this.chkIsChonNhieuCam.Margin = new System.Windows.Forms.Padding(0);
             this.chkIsChonNhieuCam.Name = "chkIsChonNhieuCam";
-            this.chkIsChonNhieuCam.TabIndex = 5;
+            this.chkIsChonNhieuCam.TabIndex = 6;
             this.chkIsChonNhieuCam.Text = "Chọn nhiều camera (giữ Shift và kéo chuột trái)";
             this.chkIsChonNhieuCam.UseVisualStyleBackColor = true;
             this.chkIsChonNhieuCam.CheckedChanged += new System.EventHandler(this.checkBox1_CheckedChanged);
@@ -203,9 +283,9 @@
             // 
             // panel2
             // 
-            this.panel2.Controls.Add(this.panel1);
             this.panel2.Controls.Add(this.map);
             this.panel2.Controls.Add(this.webMap);
+            this.panel2.Controls.Add(this.pnlCameras);
             //
             // webMap
             //
@@ -245,7 +325,7 @@
             this.cbxLoaiHienThi.Margin = new System.Windows.Forms.Padding(0);
             this.cbxLoaiHienThi.Name = "cbxLoaiHienThi";
             this.cbxLoaiHienThi.Size = new System.Drawing.Size(260, 25);
-            this.cbxLoaiHienThi.TabIndex = 4;
+            this.cbxLoaiHienThi.TabIndex = 8;
             this.cbxLoaiHienThi.SelectedIndexChanged += new System.EventHandler(this.cbxLoaiHienThi_SelectedIndexChanged);
             // 
             // tableLayoutPanelCanhBao
@@ -389,8 +469,9 @@
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "BẢN ĐỒ SỐ";
             this.Load += new System.EventHandler(this.frmEventList_Load);
-            this.panel1.ResumeLayout(false);
-            this.panel1.PerformLayout();
+            this.pnlCameras.ResumeLayout(false);
+            this.pnlCameras.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.gridCameras)).EndInit();
             this.tableLayoutPanel1.ResumeLayout(false);
             this.panel2.ResumeLayout(false);
             this.panelCanhBao.ResumeLayout(false);
@@ -402,11 +483,17 @@
         #endregion
 
         private GMap.NET.WindowsForms.GMapControl map;
-        private System.Windows.Forms.TableLayoutPanel panel1;
+        private System.Windows.Forms.TableLayoutPanel pnlCameras;
+        private System.Windows.Forms.Label lblCameraCount;
+        private System.Windows.Forms.Label lblCameraSearch;
+        private System.Windows.Forms.TextBox txtCameraSearch;
+        private System.Windows.Forms.CheckBox chkAllCameras;
+        private System.Windows.Forms.DataGridView gridCameras;
+        private System.Windows.Forms.DataGridViewCheckBoxColumn colShow;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colName;
+        private System.Windows.Forms.Button btnViewChecked;
         private STM_KhaiThac_AnNinh.Controls.Maps.WebMapView webMap;
-        private System.Windows.Forms.Label label8;
-        private System.Windows.Forms.ComboBox cbxViTriCam;
-        private System.Windows.Forms.Button btnHienBanDo;
+
         private System.Windows.Forms.CheckBox chkIsChonNhieuCam;
         private System.Windows.Forms.CheckBox chkHienCanhBao;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel1;

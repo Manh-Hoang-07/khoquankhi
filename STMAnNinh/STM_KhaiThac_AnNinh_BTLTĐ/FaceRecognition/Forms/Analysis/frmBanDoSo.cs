@@ -77,9 +77,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
 
         }
         public bool isFullScreen = true;
-        DiemGiamSatCollection diemGiamSats_AN = new DiemGiamSatCollection();
-        DiemGiamSatCollection diemGiamSats_GT = new DiemGiamSatCollection();
-
         private void frmEventList_Load(object sender, EventArgs e)
         {
             if (isFullScreen)
@@ -108,13 +105,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
                 map.Position = new PointLatLng(21.2731, 106.1946); // Bắc Giang
             }
 
-            MonitorPointService.LoadDiemGiamSat_AnNinh(ref diemGiamSats_AN);
-            MonitorPointService.LoadDiemGiamSat_GiaoThong(ref diemGiamSats_GT);
-
-            cbxViTriCam.Visible = true;
-            cbxViTriCam.SelectedIndex = 0;
-            hienViTri(0);
-
+            LoadCameras();
             timer1.Start();
 
             LoadCanhBaoKhuonMat();
@@ -174,29 +165,80 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
 
         bool useOffline;
 
-        // camera đang vẽ trên bản đồ; chấm trên bản đồ (cả hai loại) tham chiếu bằng vị trí trong danh sách này
-        class ShownCamera
+        // một dòng trong danh sách camera bên trái (một điểm giám sát)
+        class CameraEntry
         {
             public int PointCode;
             public string Name;
+            public PointLatLng? Location; // null: chưa khai báo tọa độ, không vẽ được lên bản đồ
+            public bool Checked;
         }
-        readonly List<ShownCamera> shownCameras = new List<ShownCamera>();
+        // camera đang vẽ trên bản đồ; chấm trên bản đồ (cả hai loại) tham chiếu bằng vị trí trong danh sách này
+        readonly List<CameraEntry> shownCameras = new List<CameraEntry>();
+        string cameraIconUrl;
 
-        private void hienViTri(int loaiHienThi)//0: tat ca, 1:an ninh, 2:giao thong
+        IEnumerable<CameraEntry> Cameras
         {
+            get { return gridCameras.Rows.Cast<DataGridViewRow>().Select(r => (CameraEntry)r.Tag); }
+        }
+
+        void LoadCameras()
+        {
+            var points = new DiemGiamSatCollection();
+            MonitorPointService.LoadDiemGiamSat_AnNinh(ref points);
+
+            gridCameras.Rows.Clear();
+            for (int i = 0; i < points.Count; i++)
+            {
+                var camera = new CameraEntry { PointCode = points[i].MaSoDiemGS, Name = points[i].MoTaDiemGS };
+                if (string.IsNullOrWhiteSpace(camera.Name)) camera.Name = "ID " + points[i].ID;
+                PointLatLng location;
+                if (MapView.TryParsePoint(points[i].ViDo, points[i].KinhDo, out location))
+                {
+                    camera.Location = location;
+                    camera.Checked = true;
+                }
+
+                string text = camera.Location.HasValue ? camera.Name : "⚠ " + camera.Name + " (" + Lang.T("chưa có tọa độ") + ")";
+                DataGridViewRow row = gridCameras.Rows[gridCameras.Rows.Add(camera.Checked, text)];
+                row.Tag = camera;
+                row.Cells[colName.Index].ToolTipText = text + "\n" + Lang.T("Bấm để tới vị trí, bấm đúp để xem camera");
+                if (!camera.Location.HasValue) row.DefaultCellStyle.ForeColor = row.DefaultCellStyle.SelectionForeColor = Color.FromArgb(200, 110, 0);
+            }
+            gridCameras.ClearSelection();
+            ShowCheckedCameras(true);
+        }
+
+        // vẽ các camera đang tích; fit: thu phóng cho vừa các camera
+        void ShowCheckedCameras(bool fit)
+        {
+            UpdateCameraSummary();
             try
             {
                 shownCameras.Clear();
-                var points = new List<CameraPoint>();
-                var drawn = new HashSet<string>();
-                if (loaiHienThi == 0 || loaiHienThi == 1)
-                    CollectCameras(diemGiamSats_AN, Properties.Resources.blue, "Cam an ninh", points, drawn);
-                if (loaiHienThi == 0 || loaiHienThi == 2)
-                    CollectCameras(diemGiamSats_GT, Properties.Resources.camred, Lang.T("Cam giao thông"), points, drawn);
+                shownCameras.AddRange(Cameras.Where(c => c.Checked && c.Location.HasValue));
+
+                Bitmap icon = Properties.Resources.blue;
+                if (useOffline && cameraIconUrl == null)
+                    using (var stream = new MemoryStream())
+                    {
+                        icon.Save(stream, System.Drawing.Imaging.ImageFormat.Png);
+                        cameraIconUrl = "data:image/png;base64," + Convert.ToBase64String(stream.ToArray());
+                    }
+
+                List<CameraPoint> points = shownCameras.Select((c, i) => new CameraPoint
+                {
+                    index = i,
+                    lat = c.Location.Value.Lat,
+                    lng = c.Location.Value.Lng,
+                    title = c.Name + ", \nID: " + c.PointCode,
+                    icon = cameraIconUrl,
+                    bitmap = icon
+                }).ToList();
 
                 if (useOffline)
                 {
-                    webMap.ShowCameras(points, true);
+                    webMap.ShowCameras(points, fit);
                     return;
                 }
 
@@ -220,45 +262,99 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
                 }
                 map.Overlays.Add(SovereigntyOverlay());
                 map.Overlays.Add(markers);
-                if (markers.Markers.Count > 0) map.ZoomAndCenterMarkers("markers");
+                if (fit && markers.Markers.Count > 0) map.ZoomAndCenterMarkers("markers");
                 RefreshMap();
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong hienViTri", ex);
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong ShowCheckedCameras", ex);
             }
         }
 
-
-        void CollectCameras(DiemGiamSatCollection list, Bitmap icon, string kind, List<CameraPoint> points, HashSet<string> drawn)
+        void UpdateCameraSummary()
         {
-            string iconUrl = null;
-            for (int i = 0; i < list.Count; i++)
+            int total = gridCameras.Rows.Count, shown = Cameras.Count(c => c.Checked);
+            lblCameraCount.Text = "Camera (" + shown + "/" + total + ")";
+            btnViewChecked.Enabled = shown > 0;
+
+            // "Chọn tất cả" tính trên các dòng đang hiện sau khi lọc theo ô tìm
+            List<CameraEntry> selectable = SelectableCameras().Select(r => (CameraEntry)r.Tag).ToList();
+            int on = selectable.Count(c => c.Checked);
+            chkAllCameras.Enabled = selectable.Count > 0;
+            chkAllCameras.CheckState = on == 0 ? CheckState.Unchecked : on == selectable.Count ? CheckState.Checked : CheckState.Indeterminate;
+        }
+
+        List<DataGridViewRow> SelectableCameras()
+        {
+            return gridCameras.Rows.Cast<DataGridViewRow>().Where(r => r.Visible && ((CameraEntry)r.Tag).Location.HasValue).ToList();
+        }
+
+        private void txtCameraSearch_TextChanged(object sender, EventArgs e)
+        {
+            string key = txtCameraSearch.Text.Trim();
+            gridCameras.CurrentCell = null; // dòng đang chọn thì không ẩn được
+            foreach (DataGridViewRow row in gridCameras.Rows)
+                row.Visible = key.Length == 0
+                    || CultureInfo.CurrentCulture.CompareInfo.IndexOf(((CameraEntry)row.Tag).Name, key, CompareOptions.IgnoreCase | CompareOptions.IgnoreNonSpace) >= 0;
+            UpdateCameraSummary();
+        }
+
+        private void chkAllCameras_Click(object sender, EventArgs e)
+        {
+            bool check = chkAllCameras.CheckState != CheckState.Checked;
+            foreach (DataGridViewRow row in SelectableCameras())
             {
-                PointLatLng point;
-                if (!MapView.TryParsePoint(list[i].ViDo, list[i].KinhDo, out point)) continue;
-                string id = list[i].MaSoDiemGS.ToString();
-                // camera đã vẽ ở nhóm trước; so theo id dòng vì nhiều điểm chưa đặt mã cùng có point_code = 0
-                if (!drawn.Add(list[i].ID.ToString())) continue;
-
-                if (useOffline && iconUrl == null)
-                    using (var stream = new MemoryStream())
-                    {
-                        icon.Save(stream, System.Drawing.Imaging.ImageFormat.Png);
-                        iconUrl = "data:image/png;base64," + Convert.ToBase64String(stream.ToArray());
-                    }
-
-                points.Add(new CameraPoint
-                {
-                    index = shownCameras.Count,
-                    lat = point.Lat,
-                    lng = point.Lng,
-                    title = list[i].MoTaDiemGS + ", \n" + kind + ", ID: " + id,
-                    icon = iconUrl,
-                    bitmap = icon
-                });
-                shownCameras.Add(new ShownCamera { PointCode = list[i].MaSoDiemGS, Name = list[i].MoTaDiemGS });
+                ((CameraEntry)row.Tag).Checked = check;
+                row.Cells[colShow.Index].Value = check;
             }
+            ShowCheckedCameras(false);
+        }
+
+        private void gridCameras_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0) return;
+            DataGridViewRow row = gridCameras.Rows[e.RowIndex];
+            var camera = (CameraEntry)row.Tag;
+            if (!camera.Location.HasValue) return;
+
+            if (e.ColumnIndex == colShow.Index)
+            {
+                camera.Checked = !camera.Checked;
+                row.Cells[colShow.Index].Value = camera.Checked;
+                ShowCheckedCameras(false);
+                return;
+            }
+
+            // bấm tên camera đang ẩn: hiện nó rồi mới đưa bản đồ tới
+            if (!camera.Checked)
+            {
+                camera.Checked = true;
+                row.Cells[colShow.Index].Value = true;
+                ShowCheckedCameras(false);
+            }
+            if (useOffline) webMap.FocusPoint(camera.Location.Value, MapView.EventZoom);
+            else
+            {
+                map.Position = camera.Location.Value;
+                map.Zoom = MapView.EventZoom;
+            }
+        }
+
+        private void gridCameras_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0 || e.ColumnIndex != colName.Index) return;
+            OpenCameras(new List<CameraEntry> { (CameraEntry)gridCameras.Rows[e.RowIndex].Tag });
+        }
+
+        private void btnViewChecked_Click(object sender, EventArgs e)
+        {
+            List<CameraEntry> selected = Cameras.Where(c => c.Checked).ToList();
+            if (selected.Count > 16)
+            {
+                MessageBox.Show(Lang.T("Chỉ xem được tối đa 16 camera cùng lúc. Hãy bỏ tích bớt camera."));
+                return;
+            }
+            OpenCameras(selected);
         }
 
         static GMapOverlay SovereigntyOverlay()
@@ -290,17 +386,20 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
         // mở một camera, hoặc lưới 4/9/16 camera
         void OpenCameras(int[] indexes)
         {
+            OpenCameras(indexes.Where(i => i >= 0 && i < shownCameras.Count).Select(i => shownCameras[i]).ToList());
+        }
+
+        void OpenCameras(List<CameraEntry> selected)
+        {
             if (!PermissionGuard.Demand(PermissionGuard.VideoView)) return;
             try
             {
-                List<ShownCamera> selected = indexes.Where(i => i >= 0 && i < shownCameras.Count).Select(i => shownCameras[i]).ToList();
                 if (selected.Count == 0 || selected.Count > 16) return;
-
                 // lưới 9, 16 ô dùng luồng phụ cho nhẹ; camera nào không lấy được link thì báo, vẫn mở các camera còn lại
                 bool subStream = selected.Count > 4;
                 var cameras = new List<ObjectCamera>();
                 var errors = new List<string>();
-                foreach (ShownCamera camera in selected)
+                foreach (CameraEntry camera in selected)
                     try
                     {
                         cameras.Add(new ObjectCamera
@@ -355,13 +454,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
                 OpenCameras(inside);
             }
         }
-
-        private void btnHienBanDo_Click(object sender, EventArgs e)
-        {
-            hienViTri(cbxViTriCam.SelectedIndex);
-        }
-
-
 
         private void checkBox1_CheckedChanged(object sender, EventArgs e)
         {
