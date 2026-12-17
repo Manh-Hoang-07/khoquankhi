@@ -241,7 +241,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
                     index = i,
                     lat = c.Location.Value.Lat,
                     lng = c.Location.Value.Lng,
-                    title = c.Name + ", \nID: " + c.PointCode,
+                    title = c.Name + "\n" + MapView.Format(c.Location.Value),
                     icon = cameraIconUrl,
                     bitmap = icon
                 }).ToList();
