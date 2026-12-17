@@ -64,7 +64,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
         private string fileAnhToanCanhVeHinh = "";
 
         private string ipMayXuLy = "";
-        private string recodingPath = "";
+        private string alertImagePath = "";   // đường dẫn ảnh gốc trong CSDL; video cảnh báo nằm cạnh nó
 
         private int currentPage = 1;
         private int pagesCount = 1;
@@ -500,6 +500,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
                 fileAnhDoiTuong = "";
                 fileAnhToanCanh = "";
                 fileAnhToanCanhVeHinh = "";
+                alertImagePath = "";
+                UpdateVideoButtons();
                 ////Font font = new Font("Arial", 30, FontStyle.Bold, GraphicsUnit.Pixel);
 
 
@@ -531,6 +533,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
                     HienThongTinSuKien(loiCanhBao, dtr, dataGridView.CurrentRow);
 
                     ipMayXuLy = dtr["IPMayXuLy"].ToString();
+                    alertImagePath = dtr["FileAnh"].ToString();
                     if (AppState.configs.localReport)
                     {
                         if (loaiBaoCaoAnNinh == LoaiCanhBaoAnNinh.VungCam) fileAnhDoiTuong = dtr["FileAnh"].ToString() + "KM.jpg";
@@ -551,16 +554,22 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
                             ImageService.LoadAnh(fileAnhToanCanhVeHinh, picAnh);
                     }
                 }
-                if (fileAnhToanCanhVeHinh!="")
-                {
-                    recodingPath = fileAnhToanCanhVeHinh + ".mp4";
-                }
+                UpdateVideoButtons();
 
             }
             catch (Exception ex)
             {      
                 AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong hienThongTin", ex);
             }
+        }
+
+        /// <summary>Nút Video cảnh báo chỉ hiện với loại có tự ghi video (đám đông, khói cháy); không có nút thì Video VMS chiếm cả hàng.</summary>
+        void UpdateVideoButtons()
+        {
+            bool show = PermissionGuard.Has(PermissionGuard.VideoView) && alertImagePath != ""
+                && (loaiBaoCaoAnNinh == LoaiCanhBaoAnNinh.DamDong || loaiBaoCaoAnNinh == LoaiCanhBaoAnNinh.KhoiChay);
+            btnAlertVideo.Visible = show;
+            tblActions.SetColumnSpan(btnVmsVideo, show ? 1 : 2);
         }
 
         private void resetThongTin()
@@ -585,6 +594,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
                 fileAnhDoiTuong = "";
                 fileAnhToanCanh = "";
                 fileAnhToanCanhVeHinh = "";
+                alertImagePath = "";
+                UpdateVideoButtons();
             }
             catch (Exception ex)
             {
@@ -1018,27 +1029,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
             }
         }
 
-        private void btnVideo_Click(object sender, EventArgs e)
-        {
-            if (!PermissionGuard.Demand(PermissionGuard.VideoView)) return;
-            string fileDownload = Application.StartupPath + "\\video\\" + recodingPath.Substring(recodingPath.LastIndexOf('\\') + 1);
-            if (!System.IO.File.Exists(fileDownload))
-            {
-                ImageService.DownloadVideo(recodingPath, fileDownload, ipMayXuLy);
-            }
-
-            if (System.IO.File.Exists(fileDownload))
-            {
-                System.Diagnostics.Process process = new System.Diagnostics.Process();
-                process.StartInfo.FileName = fileDownload;
-                process.Start();
-            }
-        }
-
-
-
-
-
         private class BaoCaoSuKien
         {
             // constructor
@@ -1087,10 +1077,19 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
             dataGridView.Rows.Clear();
             UiHelper.SetImagePictureBox(picObject, null);
             UiHelper.SetImagePictureBox(picAnh, null);
+            alertImagePath = "";
+            UpdateVideoButtons();
         }
 
         int numberCut = 0;
-        private async void btnXemVideo_Click(object sender, EventArgs e)
+        private async void btnAlertVideo_Click(object sender, EventArgs e)
+        {
+            btnAlertVideo.Enabled = false;
+            try { await AlertVideoPlayer.PlayAsync(this, alertImagePath, ipMayXuLy); }
+            finally { btnAlertVideo.Enabled = true; }
+        }
+
+        private async void btnVmsVideo_Click(object sender, EventArgs e)
         {
             if (!PermissionGuard.Demand(PermissionGuard.VideoView)) return;
             await VideoPlayback.XemVideoSuKien(MaSoDiemGS_current, TenCam_current, EventDateTime_current);
