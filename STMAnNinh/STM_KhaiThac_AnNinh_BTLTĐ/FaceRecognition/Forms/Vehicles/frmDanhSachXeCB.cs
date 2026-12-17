@@ -1,6 +1,6 @@
 ﻿
 using Nest;
-using SilverSea.Untilities;
+using STM_Shared.Reports;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -32,9 +32,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
 {
     public partial class frmDanhSachXeCB : Form
     {
-
-        private string printTitle1 = "";
-        private string printTitle2 = "";
 
         public bool isCoThayDoi = false;
 
@@ -408,24 +405,30 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
             this.Close();
         }
 
-        private void btnExcel_Click(object sender, EventArgs e)
+        private async void btnExcel_Click(object sender, EventArgs e)
         {
             if (!PermissionGuard.Demand(PermissionGuard.ReportExport)) return;
-            if (dataGridView1.Rows.Count > 0)
+            try
             {
-                ExportDGV.PrintTitle = Text.ToUpper();
-                ExportDGV.PrintTitleDetail1 = printTitle1;
-                ExportDGV.PrintTitleDetail2 = printTitle2;
-                ExportDGV.CompanyName = AppState.configs.companyName;
-                ExportDGV.CompanyAddress = AppState.configs.companyAddress;
-                ExportDGV.IsLanscape = true;
-                ExportDGV.FastExport = false;
-                ExportDGV.HeaderHeight = 30;
-                ExportDGV.DisplayPrintOption = true;
-                ExportDGV.PrintDateTime = false;
-                ExportDGV.PrintNotice = false;
-                ExportDGV.FitToPageWidth = false;
-                ExportDGV.Export(dataGridView1);
+                // xuất toàn bộ kết quả tìm kiếm, lưới chỉ chứa trang đang xem
+                var table = ReportTemplate.VehicleList(currentDataTable, new Dictionary<ReportField, string>
+                {
+                    { ReportField.Plate, "PlateNumber" },
+                    { ReportField.VehicleType, "VehicleType" },
+                    { ReportField.VehicleColor, "VehicleColor" },
+                    { ReportField.VehicleBrand, "VehicleBrand" },
+                    { ReportField.VehicleModel, "VehicleModel" },
+                    { ReportField.OwnerName, "OwnerName" },
+                    { ReportField.VehicleGroup, "VehicleGroup" },
+                    { ReportField.Note, "VehicleDetailInfo" }
+                }, currentFilter?[0], currentFilter?[1]);
+                await ReportExport.SaveEventList(this, ExportFormat.Excel,
+                    StaticPool.language != "en-US" ? "DanhSachBienSo" : "LicensePlates", table.Rows.Count, _ => table);
+            }
+            catch (Exception ex)
+            {
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi xuất danh sách biển số", ex);
+                MessageBox.Show(ex.Message, Lang.T("Thông báo"), MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
