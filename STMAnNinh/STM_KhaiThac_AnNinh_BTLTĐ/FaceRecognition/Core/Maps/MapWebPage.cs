@@ -87,6 +87,14 @@ return new Promise(function (resolve) {
         window.appPin = function (lngLat) {
             if (pin) pin.remove();
             pin = lngLat ? new maplibregl.Marker({ color: '#e53935' }).setLngLat(lngLat).addTo(m) : null;
+            // ghim nằm đè lên icon camera ở cùng tọa độ: bấm đúp vào ghim cũng mở camera đó
+            if (pin) pin.getElement().addEventListener('dblclick', function (e) {
+                var at = pin && pin.getLngLat();
+                var camera = at && cameras.filter(function (p) { return Math.abs(p.lng - at.lng) < 1e-7 && Math.abs(p.lat - at.lat) < 1e-7; })[0];
+                if (!camera) return;
+                e.stopPropagation();
+                CefSharp.PostMessage('$open' + camera.index);
+            });
         };
         window.appMove = function (lng, lat, zoom, showPin) {
             m.resize();
