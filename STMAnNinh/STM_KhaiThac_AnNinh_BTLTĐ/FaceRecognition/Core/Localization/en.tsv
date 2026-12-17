@@ -949,3 +949,5 @@ Thời gian bắt đầu phải trước thời gian kết thúc.	The start time
 Không tìm thấy lần xuất hiện nào trong khoảng thời gian đã chọn.	No appearances found in the selected time range.
 Chỉ hiển thị {0} lần gần nhất trên tổng số {1}.	Showing only the {0} most recent of {1} appearances.
 Không truy vết được:	Trace failed:
+Không đọc được file cấu hình. Chi tiết xem trong nhật ký phần mềm.	Cannot read the configuration file. See the application log for details.
+Không ghi được file cấu hình. Chi tiết xem trong nhật ký phần mềm.	Cannot write the configuration file. See the application log for details.

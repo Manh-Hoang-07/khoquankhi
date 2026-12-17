@@ -168,7 +168,7 @@ namespace STM_Monitor.Core
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Không đọc được " + AppSettingsStore.FilePath + ": " + ex.Message);
+                MessageBox.Show("Không đọc được file cấu hình phần mềm. Chi tiết xem trong nhật ký phần mềm.");
                 AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong LoadSetting", ex);
             }
         }
@@ -181,7 +181,7 @@ namespace STM_Monitor.Core
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Không ghi được " + AppSettingsStore.FilePath + ": " + ex.Message);
+                MessageBox.Show("Không ghi được file cấu hình phần mềm. Chi tiết xem trong nhật ký phần mềm.");
                 AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong SaveSetting", ex);
             }
         }

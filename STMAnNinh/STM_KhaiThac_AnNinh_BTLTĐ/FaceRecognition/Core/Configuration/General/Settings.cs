@@ -77,7 +77,7 @@ namespace STM_KhaiThac_AnNinh.Core
             {
                 if (error != null)
                 {
-                    if (IsUiThread()) MessageBox.Show(Lang.T("Lỗi đọc file cấu hình: ") + error, Lang.T("Thông báo"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    if (IsUiThread()) MessageBox.Show(error, Lang.T("Thông báo"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 }
                 else
                 {
@@ -176,7 +176,7 @@ namespace STM_KhaiThac_AnNinh.Core
             }
             catch (Exception ex)
             {
-                MessageBox.Show(Lang.T("Không ghi được file cấu hình ") + appSettingsFile + ": " + ex.Message, Lang.T("Thông báo"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(Lang.T("Không ghi được file cấu hình. Chi tiết xem trong nhật ký phần mềm."), Lang.T("Thông báo"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong SaveAppSettingFile", ex);
             }
         }

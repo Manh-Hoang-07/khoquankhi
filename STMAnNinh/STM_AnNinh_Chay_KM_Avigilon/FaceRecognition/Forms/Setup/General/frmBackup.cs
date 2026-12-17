@@ -45,7 +45,8 @@ namespace STM_AnNinh.Forms.Setup.General
             catch (Exception ex)
             {
                 settings = new BackupSettings();
-                ShowError("Không đọc được " + BackupSettings.FilePath, ex);
+                AppLog.Add(LogType.Error, LogModule.UI, "Không đọc được cấu hình sao lưu", ex, new { file = BackupSettings.FilePath });
+                MessageBox.Show(this, "Không đọc được cấu hình sao lưu. Chi tiết xem trong nhật ký phần mềm.", Text, MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
 
             chkEnabled.Checked = settings.Enabled;

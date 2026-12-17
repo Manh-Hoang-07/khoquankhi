@@ -109,21 +109,21 @@ namespace STM.Shared.Security
                     foreach (string v in values)
                         if (SecretCipher.TryDecrypt(key, v, out plain)) { opened = true; break; }
                     if (!opened)
-                        return "master.key không đúng với file cấu hình này.\n\nFile key: " + KeyPath + "\nFile cấu hình: " + file +
-                               "\n\nHãy chép master.key từ máy đã tạo file cấu hình vào đúng đường dẫn trên rồi mở lại phần mềm." +
-                               "\nNếu không còn key cũ: xóa file cấu hình trên rồi mở lại để nhập lại.";
+                        return "master.key không đúng với file cấu hình " + Path.GetFileName(file) + "." +
+                               "\n\nHãy chép master.key từ máy đã tạo file cấu hình vào thư mục key của phần mềm rồi mở lại." +
+                               "\nNếu không còn key cũ, hãy liên hệ bộ phận kỹ thuật.";
                 }
                 catch (MasterKeyException ex) { return ex.Message; }
-                catch (IOException ex) { return "Không đọc được " + file + ": " + ex.Message; }
-                catch (UnauthorizedAccessException ex) { return "Không đọc được " + file + ": " + ex.Message; }
+                catch (IOException) { return "Không đọc được " + Path.GetFileName(file) + ". File có thể đang bị chương trình khác sử dụng."; }
+                catch (UnauthorizedAccessException) { return "Không có quyền đọc " + Path.GetFileName(file) + "."; }
             }
             return null;
         }
 
         static string MissingMessage(string file)
         {
-            return "Thiếu file master.key.\n\nFile cấu hình " + file + " đã được mã hóa. Hãy chép master.key từ máy đã tạo file đó vào:\n" + KeyPath +
-                   "\n\nrồi mở lại phần mềm. Nếu không còn key cũ: xóa file cấu hình trên rồi mở lại để nhập lại.";
+            return "Thiếu file master.key.\n\nFile cấu hình " + Path.GetFileName(file) + " đã được mã hóa. Hãy chép master.key từ máy đã tạo file đó vào thư mục key của phần mềm rồi mở lại." +
+                   "\nNếu không còn key cũ, hãy liên hệ bộ phận kỹ thuật.";
         }
 
         static bool HasValues(string file)
@@ -137,7 +137,7 @@ namespace STM.Shared.Security
             if (!File.Exists(KeyPath)) return null;
             string text = File.ReadAllText(KeyPath, Encoding.UTF8).Trim();
             if (text.Length < MinLength)
-                throw new MasterKeyException("File " + KeyPath + " rỗng hoặc quá ngắn (cần ít nhất " + MinLength + " ký tự).");
+                throw new MasterKeyException("File master.key rỗng hoặc quá ngắn (cần ít nhất " + MinLength + " ký tự).");
             using (var sha = SHA256.Create()) return sha.ComputeHash(Encoding.UTF8.GetBytes(text));
         }
 

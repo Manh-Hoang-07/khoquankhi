@@ -160,7 +160,7 @@ namespace STM_AnNinh.Integration.Api
             string target = Path.Combine(folder, DateTime.Now.ToString("HHmmss_fff") + "_DangKyBienSo.jpg");
             using (var img = ReportImages.LoadPreferLocal(imagePath))
             {
-                if (img == null) throw new InvalidOperationException(ReportText.T("Không đọc được ảnh: ", "The image could not be read: ") + imagePath);
+                if (img == null) throw new InvalidOperationException(ReportText.T("Không đọc được ảnh: ", "The image could not be read: ") + System.IO.Path.GetFileName(imagePath));
                 using (var bmp = new Bitmap(img.Width, img.Height, PixelFormat.Format24bppRgb))
                 {
                     using (var g = Graphics.FromImage(bmp))

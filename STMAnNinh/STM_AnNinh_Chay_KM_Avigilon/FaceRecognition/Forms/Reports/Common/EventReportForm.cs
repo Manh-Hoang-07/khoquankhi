@@ -386,7 +386,7 @@ namespace STM_AnNinh.Forms.Reports.Common
                 {
                     using (var img = ReportImages.Load(path))
                     {
-                        if (img == null) throw new InvalidOperationException(ReportText.T("Không đọc được ảnh: ", "Cannot read the image: ") + path);
+                        if (img == null) throw new InvalidOperationException(ReportText.T("Không đọc được ảnh: ", "Cannot read the image: ") + System.IO.Path.GetFileName(path));
                         System.IO.File.WriteAllBytes(dlg.FileName, ReportImages.Jpeg(img, 95));
                     }
                 }

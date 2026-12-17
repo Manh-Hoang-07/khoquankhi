@@ -79,7 +79,7 @@ namespace STM_CanhBao.Core.Stores
             }
             catch (Exception ex)
             {
-                error = "Không đọc được file cấu hình " + FilePath + ": " + ex.Message;
+                error = "Không đọc được file cấu hình kết nối. Chi tiết xem trong nhật ký phần mềm.";
                 AppLog.Add(LogType.Error, LogModule.App, "Lỗi đọc file kết nối", ex, new { file = FilePath });
                 return null;
             }

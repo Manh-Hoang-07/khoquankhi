@@ -276,7 +276,7 @@ namespace STM_Monitor.Forms.Setup.General
             catch (Exception ex)
             {
                 AppLog.Add(LogType.Error, LogModule.UI, "Không lưu được cấu hình ElasticSearch", ex);
-                MessageBox.Show("Không lưu được cấu hình ElasticSearch: " + ex.Message);
+                MessageBox.Show("Không lưu được cấu hình ElasticSearch. Chi tiết xem trong nhật ký phần mềm.");
             }
         }
 

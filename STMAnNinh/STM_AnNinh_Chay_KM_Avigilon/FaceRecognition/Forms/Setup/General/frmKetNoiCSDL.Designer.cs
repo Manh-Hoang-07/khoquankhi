@@ -130,7 +130,6 @@ namespace STM_AnNinh.Forms.Setup.General
             this.lblVmsAccountStatus = new System.Windows.Forms.Label();
             this.btnLuu = new System.Windows.Forms.Button();
             this.btnHuy = new System.Windows.Forms.Button();
-            this.lblDuongDan = new System.Windows.Forms.Label();
             this.progressBar = new System.Windows.Forms.ProgressBar();
             this.toolTip = new System.Windows.Forms.ToolTip(this.components);
             this.tabMqtt.SuspendLayout();
@@ -1263,17 +1262,6 @@ namespace STM_AnNinh.Forms.Setup.General
             this.btnHuy.Text = "Hủy";
             this.btnHuy.UseVisualStyleBackColor = true;
             //
-            // lblDuongDan
-            //
-            this.lblDuongDan.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left;
-            this.lblDuongDan.AutoEllipsis = true;
-            this.lblDuongDan.ForeColor = System.Drawing.Color.DimGray;
-            this.lblDuongDan.Location = new System.Drawing.Point(16, 26);
-            this.lblDuongDan.Name = "lblDuongDan";
-            this.lblDuongDan.Size = new System.Drawing.Size(430, 15);
-            this.lblDuongDan.TabIndex = 4;
-            this.lblDuongDan.Text = "Tệp cấu hình:";
-            //
             // progressBar
             //
             this.progressBar.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left;
@@ -1293,7 +1281,6 @@ namespace STM_AnNinh.Forms.Setup.General
             this.panelFooter.Controls.Add(this.btnLuu);
             this.panelFooter.Controls.Add(this.btnHuy);
             this.panelFooter.Controls.Add(this.progressBar);
-            this.panelFooter.Controls.Add(this.lblDuongDan);
             this.panelFooter.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.panelFooter.Location = new System.Drawing.Point(0, 562);
             this.panelFooter.Name = "panelFooter";
@@ -1465,7 +1452,6 @@ namespace STM_AnNinh.Forms.Setup.General
         private System.Windows.Forms.Label lblVmsAccountStatus;
         private System.Windows.Forms.Button btnLuu;
         private System.Windows.Forms.Button btnHuy;
-        private System.Windows.Forms.Label lblDuongDan;
         private System.Windows.Forms.ProgressBar progressBar;
         private System.Windows.Forms.ToolTip toolTip;
         private System.Windows.Forms.Panel panelFooter;

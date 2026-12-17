@@ -116,7 +116,7 @@ namespace STM_CanhBao.Core
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Không đọc được " + AppSettingsStore.FilePath + ": " + ex.Message, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Không đọc được file cấu hình phần mềm. Chi tiết xem trong nhật ký phần mềm.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong LoadAppSettingFile", ex);
             }
         }
@@ -129,7 +129,7 @@ namespace STM_CanhBao.Core
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Không ghi được " + AppSettingsStore.FilePath + ": " + ex.Message, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Không ghi được file cấu hình phần mềm. Chi tiết xem trong nhật ký phần mềm.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong SaveAppSettingFile", ex);
             }
         }

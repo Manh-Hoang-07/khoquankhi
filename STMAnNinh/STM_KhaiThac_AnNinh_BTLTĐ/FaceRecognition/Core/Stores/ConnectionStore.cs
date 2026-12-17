@@ -50,8 +50,8 @@ namespace STM_KhaiThac_AnNinh.Core.Stores
                 }
                 catch (Exception ex)
                 {
-                    error = Lang.T("Không đọc được file cấu hình ") + FilePath + ": " + ex.Message;
-                    AppLog.Add(LogType.Error, LogModule.App, "Lỗi đọc file kết nối", data: new { error = error });
+                    error = ex is InvalidOperationException ? ex.Message : Lang.T("Không đọc được file cấu hình. Chi tiết xem trong nhật ký phần mềm.");
+                    AppLog.Add(LogType.Error, LogModule.App, "Lỗi đọc file kết nối", ex, new { file = FilePath });
                     return null;
                 }
 

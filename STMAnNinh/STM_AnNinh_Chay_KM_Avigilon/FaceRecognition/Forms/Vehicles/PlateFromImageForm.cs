@@ -208,7 +208,7 @@ namespace STM_AnNinh.Forms.Vehicles
             var img = ReportImages.LoadPreferLocal(path);
             if (img == null)
             {
-                MessageBox.Show(this, ReportText.T("Không đọc được ảnh:\n", "The image could not be read:\n") + path, StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(this, ReportText.T("Không đọc được ảnh:\n", "The image could not be read:\n") + System.IO.Path.GetFileName(path), StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
             imagePath = path;

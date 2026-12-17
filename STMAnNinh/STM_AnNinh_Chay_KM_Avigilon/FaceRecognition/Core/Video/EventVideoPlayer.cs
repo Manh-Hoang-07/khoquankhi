@@ -61,13 +61,13 @@ namespace STM_AnNinh.Core.Video
             VideoPlaybackConfig cfg = Config;
             if (cfg == null || !cfg.HasVmsDatabase)
             {
-                Info(owner, ReportText.T("Chưa cấu hình máy VMS (Cấu hình cơ sở dữ liệu, tab \"VMS (xem video)\"; lưu ở ", "The VMS is not configured (database settings, \"VMS (xem video)\" tab; saved in ") + ConnectionConfigStore.FilePath + ").");
+                Info(owner, ReportText.T("Chưa cấu hình máy VMS (Cấu hình cơ sở dữ liệu, tab \"VMS (xem video)\").", "The VMS is not configured (database settings, \"VMS (xem video)\" tab)."));
                 return;
             }
             string vlc = FindVlc(cfg.VlcPath);
             if (vlc == null)
             {
-                Info(owner, ReportText.T("Không tìm thấy trình phát VLC", "VLC player not found") + (string.IsNullOrWhiteSpace(cfg.VlcPath) ? "." : ": " + cfg.VlcPath));
+                Info(owner, ReportText.T("Không tìm thấy trình phát VLC. Kiểm tra cài đặt VLC trong Cấu hình cơ sở dữ liệu, tab \"VMS (xem video)\".", "VLC player not found. Check the VLC setting in database settings, \"VMS (xem video)\" tab."));
                 return;
             }
 

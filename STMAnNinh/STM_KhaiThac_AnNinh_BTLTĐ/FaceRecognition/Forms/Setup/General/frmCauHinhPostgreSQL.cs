@@ -409,7 +409,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
             catch (Exception ex)
             {
                 AppLog.Add(LogType.Error, LogModule.UI, "Không ghi được cấu hình CSDL", ex);
-                Show(Lang.T("Không ghi được file cấu hình: ") + ex.Message, false);
+                Show(Lang.T("Không ghi được file cấu hình. Chi tiết xem trong nhật ký phần mềm."), false);
                 return;
             }
             Saved = c;

@@ -31,13 +31,17 @@ namespace STM_KhaiThac_AnNinh.Core.Stores
             try
             {
                 T result = JsonConvert.DeserializeObject<T>(File.ReadAllText(path, Encoding.UTF8), settings);
-                if (result == null) error = Lang.T("File cấu hình rỗng: ") + path;
+                if (result == null)
+                {
+                    error = Lang.T("Không đọc được file cấu hình. Chi tiết xem trong nhật ký phần mềm.");
+                    AppLog.Add(LogType.Error, LogModule.App, "File cấu hình rỗng", data: new { file = path });
+                }
                 return result;
             }
             catch (Exception ex)
             {
-                error = Lang.T("Không đọc được file cấu hình ") + path + ": " + ex.Message;
-                AppLog.Add(LogType.Error, LogModule.App, "Lỗi đọc file cấu hình JSON", data: new { error = error });
+                error = Lang.T("Không đọc được file cấu hình. Chi tiết xem trong nhật ký phần mềm.");
+                AppLog.Add(LogType.Error, LogModule.App, "Lỗi đọc file cấu hình JSON", ex, new { file = path });
                 return null;
             }
         }

@@ -101,8 +101,6 @@ namespace STM_AnNinh.Forms.Setup.General
             original.Mqtt = ConnectionConfigStore.LoadMqtt() ?? original.Mqtt;
             FillMqtt(original.Mqtt ?? new MqttEndpointConfig());
 
-            lblDuongDan.Text = "Tệp cấu hình: " + ConnectionConfigStore.FilePath;
-            toolTip.SetToolTip(lblDuongDan, ConnectionConfigStore.FilePath);
             if (isStartup) btnHuy.Text = "Thoát";
             CapNhatNutLuu();
 
@@ -775,7 +773,8 @@ namespace STM_AnNinh.Forms.Setup.General
             }
             catch (Exception ex)
             {
-                MessageBox.Show(this, "Không ghi được " + ConnectionConfigStore.FilePath + ":\n" + ex.Message, Text,
+                AppLog.Add(LogType.Error, LogModule.UI, "Không ghi được file kết nối", ex, new { file = ConnectionConfigStore.FilePath });
+                MessageBox.Show(this, "Không ghi được file cấu hình kết nối. Chi tiết xem trong nhật ký phần mềm.", Text,
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }

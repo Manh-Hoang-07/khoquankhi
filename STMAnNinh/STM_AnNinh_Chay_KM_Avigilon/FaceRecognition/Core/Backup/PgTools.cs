@@ -28,7 +28,7 @@ namespace STM_AnNinh.Core.Backup
             {
                 string configured = Path.Combine(folder.Trim(), exeName);
                 if (File.Exists(configured)) return configured;
-                throw new InvalidOperationException("Không tìm thấy " + exeName + " trong thư mục công cụ PostgreSQL đã thiết lập: " + folder);
+                throw new InvalidOperationException("Không tìm thấy " + exeName + " trong thư mục công cụ PostgreSQL đã thiết lập. Kiểm tra lại thư mục ở tab Cài đặt của Sao lưu & phục hồi.");
             }
 
             var dirs = new List<string>();

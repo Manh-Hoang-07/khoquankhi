@@ -151,7 +151,7 @@ namespace STM_CanhBao.Forms.Setup.General
             catch (Exception ex)
             {
                 AppLog.Add(LogType.Error, LogModule.App, "Không ghi được file kết nối", ex, new { file = ConnectionStore.FilePath });
-                ShowStatus("Không ghi được " + ConnectionStore.FilePath + ": " + ex.Message, Color.Firebrick);
+                ShowStatus("Không ghi được file cấu hình kết nối. Chi tiết xem trong nhật ký phần mềm.", Color.Firebrick);
                 return;
             }
             AppLog.Add(LogType.Info, LogModule.Db, "Đã lưu cấu hình kết nối CSDL", data: new { host = d.Host, port = d.Port, database = d.Name });
