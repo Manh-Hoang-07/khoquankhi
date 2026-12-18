@@ -464,7 +464,7 @@ namespace STM_AnNinh.Forms.Reports.Common
             this.tblActions.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.tblActions.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.tblActions.RowStyles.Add(new System.Windows.Forms.RowStyle());
-            this.tblActions.Size = new System.Drawing.Size(416, 102);
+            this.tblActions.Size = new System.Drawing.Size(416, 120);
             this.tblActions.TabIndex = 3;
             // 
             // btnVmsVideo
@@ -483,7 +483,7 @@ namespace STM_AnNinh.Forms.Reports.Common
             this.btnVmsVideo.IconSize = 16;
             this.btnVmsVideo.Margin = new System.Windows.Forms.Padding(0, 0, 4, 6);
             this.btnVmsVideo.Name = "btnVmsVideo";
-            this.btnVmsVideo.Size = new System.Drawing.Size(200, 30);
+            this.btnVmsVideo.Size = new System.Drawing.Size(200, 32);
             this.btnVmsVideo.TabIndex = 0;
             this.btnVmsVideo.Text = "Video VMS";
             this.btnVmsVideo.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
@@ -506,7 +506,7 @@ namespace STM_AnNinh.Forms.Reports.Common
             this.btnAlertVideo.IconSize = 16;
             this.btnAlertVideo.Margin = new System.Windows.Forms.Padding(4, 0, 0, 6);
             this.btnAlertVideo.Name = "btnAlertVideo";
-            this.btnAlertVideo.Size = new System.Drawing.Size(200, 30);
+            this.btnAlertVideo.Size = new System.Drawing.Size(200, 32);
             this.btnAlertVideo.TabIndex = 0;
             this.btnAlertVideo.Text = "Video cảnh báo";
             this.btnAlertVideo.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
@@ -529,7 +529,7 @@ namespace STM_AnNinh.Forms.Reports.Common
             this.btnSave.IconSize = 16;
             this.btnSave.Margin = new System.Windows.Forms.Padding(0, 0, 4, 6);
             this.btnSave.Name = "btnSave";
-            this.btnSave.Size = new System.Drawing.Size(200, 30);
+            this.btnSave.Size = new System.Drawing.Size(200, 32);
             this.btnSave.TabIndex = 1;
             this.btnSave.Text = "Lưu ảnh";
             this.btnSave.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
@@ -554,7 +554,7 @@ namespace STM_AnNinh.Forms.Reports.Common
             this.btnView.IconSize = 16;
             this.btnView.Margin = new System.Windows.Forms.Padding(4, 0, 0, 6);
             this.btnView.Name = "btnView";
-            this.btnView.Size = new System.Drawing.Size(200, 30);
+            this.btnView.Size = new System.Drawing.Size(200, 32);
             this.btnView.TabIndex = 2;
             this.btnView.Text = "Xem ảnh lớn";
             this.btnView.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
@@ -577,7 +577,7 @@ namespace STM_AnNinh.Forms.Reports.Common
             this.btnDetail.IconSize = 16;
             this.btnDetail.Margin = new System.Windows.Forms.Padding(0, 0, 0, 6);
             this.btnDetail.Name = "btnDetail";
-            this.btnDetail.Size = new System.Drawing.Size(200, 30);
+            this.btnDetail.Size = new System.Drawing.Size(200, 32);
             this.btnDetail.TabIndex = 3;
             this.btnDetail.Text = "Xem chi tiết";
             this.btnDetail.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
@@ -600,7 +600,7 @@ namespace STM_AnNinh.Forms.Reports.Common
             this.btnRegBlack.IconSize = 16;
             this.btnRegBlack.Margin = new System.Windows.Forms.Padding(0, 0, 0, 0);
             this.btnRegBlack.Name = "btnRegBlack";
-            this.btnRegBlack.Size = new System.Drawing.Size(200, 30);
+            this.btnRegBlack.Size = new System.Drawing.Size(200, 32);
             this.btnRegBlack.TabIndex = 4;
             this.btnRegBlack.Text = "Đăng ký biển số cảnh báo";
             this.btnRegBlack.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;

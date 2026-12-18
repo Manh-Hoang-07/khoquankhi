@@ -120,6 +120,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
             try
             {
                 StaticPool.NapComboLoaiAnNinh(cbxLoaiBaoCao, TenLoaiTrongCombo);
+                UpdateVideoButtons();
 
                 cbxKiemDuyet.SelectedIndex = 0;
                 cbxLoaiBaoCao.SelectedIndex = 0;
@@ -563,12 +564,13 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
             }
         }
 
-        /// <summary>Nút Video cảnh báo chỉ hiện với loại có tự ghi video (đám đông, khói cháy); không có nút thì Video VMS chiếm cả hàng.</summary>
+        /// <summary>Hai nút video luôn hiện đủ khi có quyền xem video; không có quyền thì Video VMS chiếm cả hàng.</summary>
         void UpdateVideoButtons()
         {
-            bool show = PermissionGuard.Has(PermissionGuard.VideoView) && alertImagePath != ""
-                && (loaiBaoCaoAnNinh == LoaiCanhBaoAnNinh.DamDong || loaiBaoCaoAnNinh == LoaiCanhBaoAnNinh.KhoiChay);
+            // luôn hiện đủ hai nút (chưa chọn sự kiện thì nút Video cảnh báo mờ) để bố cục không đổi khi tìm kiếm
+            bool show = PermissionGuard.Has(PermissionGuard.VideoView);
             btnAlertVideo.Visible = show;
+            btnAlertVideo.Enabled = alertImagePath != "";
             tblActions.SetColumnSpan(btnVmsVideo, show ? 1 : 2);
         }
 
@@ -1086,7 +1088,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
         {
             btnAlertVideo.Enabled = false;
             try { await AlertVideoPlayer.PlayAsync(this, alertImagePath, ipMayXuLy); }
-            finally { btnAlertVideo.Enabled = true; }
+            finally { btnAlertVideo.Enabled = alertImagePath != ""; }
         }
 
         private async void btnVmsVideo_Click(object sender, EventArgs e)

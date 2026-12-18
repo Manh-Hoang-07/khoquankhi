@@ -106,7 +106,7 @@ namespace STM_AnNinh.Forms.Reports.Common
             if (item == null) return;
             btnAlertVideo.Enabled = false;
             try { await AlertVideoPlayer.PlayAsync(this, item.ImagePath); }
-            finally { btnAlertVideo.Enabled = true; }
+            finally { btnAlertVideo.Enabled = HasAlertVideo(Selected); }
         }
         static bool HasAlertVideo(EventItem e)
         {
@@ -415,9 +415,12 @@ namespace STM_AnNinh.Forms.Reports.Common
             bool canViewVideo = AppState.configs == null || AccessManager.Can("video.view");
             btnVmsVideo.Enabled = e != null;
             btnVmsVideo.Visible = canViewVideo;
-            btnAlertVideo.Visible = canViewVideo && HasAlertVideo(e);
-            // không có Video cảnh báo thì Video VMS chiếm cả hàng
-            tblActions.SetColumnSpan(btnVmsVideo, canViewVideo && HasAlertVideo(e) ? 1 : 2);
+            bool ai = e != null ? e.Kind == SourceKind.Ai : (filter.Source == null || filter.Source.Kind == SourceKind.Ai);
+            bool showAlert = canViewVideo && ai;
+            btnAlertVideo.Visible = showAlert;
+            btnAlertVideo.Enabled = HasAlertVideo(e);
+            // cảnh báo AI luôn hiện đủ hai nút (không có video thì nút mờ); biển số, khuôn mặt hoặc không có quyền xem video thì Video VMS chiếm cả hàng
+            tblActions.SetColumnSpan(btnVmsVideo, showAlert ? 1 : 2);
             btnSave.Enabled = btnView.Enabled = btnDetail.Enabled = e != null;
             btnRegBlack.Visible = plate;
             btnRegBlack.Enabled = e != null;

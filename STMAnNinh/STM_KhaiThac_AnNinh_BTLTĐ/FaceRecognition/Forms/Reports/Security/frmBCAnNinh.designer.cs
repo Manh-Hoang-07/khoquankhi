@@ -847,7 +847,6 @@
             this.btnAlertVideo.IconFont = FontAwesome.Sharp.IconFont.Auto;
             this.btnAlertVideo.IconSize = 16;
             this.btnAlertVideo.Margin = new System.Windows.Forms.Padding(4, 0, 0, 6);
-            this.btnAlertVideo.Visible = false;
             this.btnAlertVideo.Name = "btnAlertVideo";
             this.btnAlertVideo.Size = new System.Drawing.Size(200, 32);
             this.btnAlertVideo.TabIndex = 24;
