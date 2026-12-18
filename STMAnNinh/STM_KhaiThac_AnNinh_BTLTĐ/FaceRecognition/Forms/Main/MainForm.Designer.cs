@@ -62,6 +62,7 @@
             this.panelSubMenuHeThong = new System.Windows.Forms.Panel();
             this.icbBCLog = new FontAwesome.Sharp.IconButton();
             this.icbHT_TuyChon = new FontAwesome.Sharp.IconButton();
+            this.icbHT_ApiDocs = new FontAwesome.Sharp.IconButton();
             this.icbHT_BoIO = new FontAwesome.Sharp.IconButton();
             this.icbHT_ConnectionSettings = new FontAwesome.Sharp.IconButton();
             this.icbHT_QuantriNguoiDung = new FontAwesome.Sharp.IconButton();
@@ -490,6 +491,7 @@
             // 
             resources.ApplyResources(this.panelSubMenuHeThong, "panelSubMenuHeThong");
             this.panelSubMenuHeThong.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
+            this.panelSubMenuHeThong.Controls.Add(this.icbHT_ApiDocs);
             this.panelSubMenuHeThong.Controls.Add(this.icbBCLog);
             this.panelSubMenuHeThong.Controls.Add(this.icbHT_ConnectionSettings);
             this.panelSubMenuHeThong.Controls.Add(this.icbHT_BoIO);
@@ -526,6 +528,21 @@
             this.icbHT_ConnectionSettings.Tag = "Database";
             this.icbHT_ConnectionSettings.UseVisualStyleBackColor = false;
             this.icbHT_ConnectionSettings.Click += new System.EventHandler(this.icbHT_ConnectionSettings_Click);
+            // 
+            // icbHT_ApiDocs
+            // 
+            this.icbHT_ApiDocs.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
+            resources.ApplyResources(this.icbHT_ApiDocs, "icbHT_ApiDocs");
+            this.icbHT_ApiDocs.FlatAppearance.BorderSize = 0;
+            this.icbHT_ApiDocs.ForeColor = System.Drawing.Color.White;
+            this.icbHT_ApiDocs.IconChar = FontAwesome.Sharp.IconChar.Code;
+            this.icbHT_ApiDocs.IconColor = System.Drawing.Color.White;
+            this.icbHT_ApiDocs.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            this.icbHT_ApiDocs.IconSize = 20;
+            this.icbHT_ApiDocs.Name = "icbHT_ApiDocs";
+            this.icbHT_ApiDocs.Tag = "API documentation";
+            this.icbHT_ApiDocs.UseVisualStyleBackColor = false;
+            this.icbHT_ApiDocs.Click += new System.EventHandler(this.icbHT_ApiDocs_Click);
             // 
             // icbHT_BoIO
             // 
@@ -925,6 +942,7 @@
         private FontAwesome.Sharp.IconButton icbDL_DSDiemGS;
         private FontAwesome.Sharp.IconButton icbDL_DuLieuHeThong;
         private FontAwesome.Sharp.IconButton icbHT_TuyChon;
+        private FontAwesome.Sharp.IconButton icbHT_ApiDocs;
         private FontAwesome.Sharp.IconButton icbHT_BoIO;
         private FontAwesome.Sharp.IconButton icbHT_ConnectionSettings;
         private FontAwesome.Sharp.IconButton icbHT_QuantriNguoiDung;

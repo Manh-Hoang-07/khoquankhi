@@ -118,6 +118,7 @@ namespace STM_KhaiThac_AnNinh.Core
             apiFaceKey = api.Key ?? "";
             vlcLink = s.VlcPath ?? "";
             mapServerUrl = s.MapServerUrl ?? "";
+            webUrl = s.WebUrl ?? "";
             mapProvider = s.MapProvider ?? "";
             googleMapsApiKey = s.GoogleMapsApiKey ?? "";
             isMayNoiBoCATP = s.IsCatpInternalMachine;
@@ -155,6 +156,7 @@ namespace STM_KhaiThac_AnNinh.Core
                 FaceApi = new FaceApiSettings { Ip = apiFaceIP ?? "", Port = apiFacePort, Key = apiFaceKey ?? "" },
                 VlcPath = vlcLink ?? "",
                 MapServerUrl = mapServerUrl ?? "",
+                WebUrl = webUrl ?? "",
                 MapProvider = mapProvider ?? "",
                 GoogleMapsApiKey = googleMapsApiKey ?? "",
                 IsCatpInternalMachine = isMayNoiBoCATP,

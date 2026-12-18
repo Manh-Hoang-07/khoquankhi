@@ -395,10 +395,11 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                 ShowIf(icbKMDoiChieu, ma && km);
 
                 // He thong
-                ShowIf(icbHeThong, um || so || lg || sc);   // không có mục con nào thì ẩn cả nhóm
+                ShowIf(icbHeThong, true);   // luôn hiện vì có mục Tài liệu API
                 ShowIf(icbBCLog, lg);
                 ShowIf(icbHT_QuantriNguoiDung, um);
                 ShowIf(icbHT_TuyChon, so);
+                ShowIf(icbHT_ApiDocs, true);   // đăng nhập bằng tài khoản web trong chính trang tài liệu; quyền xem do web quyết định
                 // Bộ IO đang ẩn (nút đặt Visible = False); khi dùng thì bỏ chú thích: ShowIf(icbHT_BoIO, user.Has("device.manage"));
                 ShowIf(icbHT_ConnectionSettings, sc);
 
@@ -443,6 +444,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                 icbBCLog.Enabled = false;
                 icbHT_QuantriNguoiDung.Enabled = false;
                 icbHT_TuyChon.Enabled = false;
+                icbHT_ApiDocs.Enabled = false;
                 icbHT_BoIO.Enabled = false;
                 icbHT_ConnectionSettings.Enabled = false;
 
@@ -1481,6 +1483,18 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
             foreach (Form f in panelBaoCao.Controls) { f.Hide(); }
 
             using (var frm = new STM_KhaiThac_AnNinh.Forms.Setup.Devices.frmBoIO())
+                frm.ShowDialog(this);
+
+            icbHome_Click(this.icbTrangChu, null);
+        }
+
+        // Tài liệu API của web báo cáo (Swagger UI): đăng nhập bằng tài khoản web ngay trong trang
+        private void icbHT_ApiDocs_Click(object sender, EventArgs e)
+        {
+            ActivateSubMenuButton(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);
+            foreach (Form f in panelBaoCao.Controls) { f.Hide(); }
+
+            using (var frm = new STM_KhaiThac_AnNinh.Forms.Setup.General.frmApiDocs())
                 frm.ShowDialog(this);
 
             icbHome_Click(this.icbTrangChu, null);

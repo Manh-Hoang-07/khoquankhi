@@ -154,6 +154,9 @@
   <data name="icbHT_TuyChon.Text" xml:space="preserve">
     <value>    Option</value>
   </data>
+  <data name="icbHT_ApiDocs.Text" xml:space="preserve">
+    <value>    API documentation</value>
+  </data>
   <data name="icbHT_QuantriNguoiDung.Text" xml:space="preserve">
     <value>    Users</value>
   </data>

@@ -45,6 +45,8 @@ namespace STM_KhaiThac_AnNinh.Models.Settings
         public string GoogleMapsApiKey { get; set; } = "";
         /// <summary>Máy chủ bản đồ trong mạng LAN, dùng khi MapProvider = offline.</summary>
         public string MapServerUrl { get; set; } = "";
+        /// <summary>Địa chỉ web báo cáo (WebAnNinh), ví dụ https://máy:5100; dùng cho menu Tài liệu API.</summary>
+        public string WebUrl { get; set; } = "";
         /// <summary>Máy nội bộ CATP (tải ảnh qua máy Thủ Đức).</summary>
         public bool IsCatpInternalMachine { get; set; }
 

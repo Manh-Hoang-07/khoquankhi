@@ -821,6 +821,12 @@
     <Compile Include="Forms\Setup\General\frmDuLieuHeThong.designer.cs">
       <DependentUpon>frmDuLieuHeThong.cs</DependentUpon>
     </Compile>
+    <Compile Include="Forms\Setup\General\frmApiDocs.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Setup\General\frmApiDocs.designer.cs">
+      <DependentUpon>frmApiDocs.cs</DependentUpon>
+    </Compile>
     <Compile Include="Integration\Mqtt\MqttClient_Publisher.cs" />
     <Compile Include="Integration\Mqtt\MqttClient_Subscriber.cs" />
     <Compile Include="Integration\Mqtt\MqttServer.cs" />

@@ -968,3 +968,11 @@ Cổng API, cổng file:	API port, file port:
 Video VMS	VMS video
 Video cảnh báo	Alert video
 Chưa có video cho cảnh báo này. Có thể video đang ghi dở (thử lại sau ít phút) hoặc camera chưa nhập Link ghi hình.	There is no video for this alert. It may still be recording (try again in a few minutes), or the camera has no recording link.
+Tài liệu API	API documentation
+Địa chỉ web	Web address
+Mở	Open
+Tải lại	Reload
+Mở bằng trình duyệt	Open in browser
+Không khởi tạo được trình duyệt nhúng.	Cannot start the embedded browser.
+Không mở được trang	Cannot open the page
+Nhập địa chỉ web báo cáo, ví dụ https://máy:5100, rồi bấm Mở.	Enter the report web address, for example https://host:5100, then click Open.

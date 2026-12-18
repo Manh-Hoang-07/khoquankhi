@@ -37,6 +37,10 @@ Web không chạy thì mở `error.log` cạnh file `.exe` để xem lỗi.
 
 Đổi mật khẩu: gõ giá trị mới đè lên giá trị `enc:...` rồi khởi động lại web. Mất `master.key` thì phải nhập lại mọi giá trị đã mã hóa và chép lại `private.key` gốc, nên cất riêng một bản của key.
 
+## Tài liệu API
+
+Sau khi đăng nhập, mở `/api-docs` (Swagger UI) để xem danh sách đường dẫn và gọi thử bằng phiên đăng nhập hiện tại. Nội dung mô tả nằm ở [docs/openapi.js](docs/openapi.js): thêm hoặc sửa route thì cập nhật file này. Phần mềm Khai thác mở trang này ở menu Hệ thống > Tài liệu API.
+
 ## Cấu trúc
 
 | Thư mục | Chứa |
