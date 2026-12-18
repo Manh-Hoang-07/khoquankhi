@@ -399,7 +399,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                 ShowIf(icbBCLog, lg);
                 ShowIf(icbHT_QuantriNguoiDung, um);
                 ShowIf(icbHT_TuyChon, so);
-                ShowIf(icbHT_ApiDocs, true);   // đăng nhập bằng tài khoản web trong chính trang tài liệu; quyền xem do web quyết định
+                ShowIf(icbHT_ApiDocs, true);   // tài liệu công khai, ai đăng nhập Khai thác cũng xem được
                 // Bộ IO đang ẩn (nút đặt Visible = False); khi dùng thì bỏ chú thích: ShowIf(icbHT_BoIO, user.Has("device.manage"));
                 ShowIf(icbHT_ConnectionSettings, sc);
 
@@ -1488,7 +1488,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
             icbHome_Click(this.icbTrangChu, null);
         }
 
-        // Tài liệu API của web báo cáo (Swagger UI): đăng nhập bằng tài khoản web ngay trong trang
+        // Tài liệu API của web báo cáo (Swagger UI), công khai
         private void icbHT_ApiDocs_Click(object sender, EventArgs e)
         {
             ActivateSubMenuButton(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);

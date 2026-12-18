@@ -15,7 +15,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
 {
     /// <summary>
     /// Tài liệu API của web báo cáo (Swagger UI ở /api-docs), mở trong trình duyệt nhúng.
-    /// Chưa đăng nhập thì chính trang web yêu cầu đăng nhập (tài khoản web), xong tự quay lại trang tài liệu.
+    /// Trang tài liệu công khai, không cần đăng nhập.
     /// </summary>
     public partial class frmApiDocs : Form
     {

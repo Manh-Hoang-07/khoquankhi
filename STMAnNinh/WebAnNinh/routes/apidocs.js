@@ -1,13 +1,11 @@
-// Trang tài liệu API (Swagger UI) ở /api-docs. Phải đăng nhập web như các trang khác.
+// Trang tài liệu API (Swagger UI) ở /api-docs. Công khai, không cần đăng nhập (chỉ là mô tả đường dẫn, không có dữ liệu).
 const express = require('express');
 const path = require('path');
 const router = express.Router();
-const { isLoggedIn } = require('../middleware');
 const spec = require('../docs/openapi');
 
 const uiDir = path.dirname(require.resolve('swagger-ui-dist/package.json'));
 
-router.use('/api-docs', isLoggedIn);
 router.get('/api-docs/openapi.json', function (req, res) { res.json(spec); });
 router.get(['/api-docs', '/api-docs/'], function (req, res) {
     res.type('html').send('<!DOCTYPE html><html><head><meta charset="utf-8"><title>API</title>' +

@@ -39,7 +39,7 @@ Web không chạy thì mở `error.log` cạnh file `.exe` để xem lỗi.
 
 ## Tài liệu API
 
-Sau khi đăng nhập, mở `/api-docs` (Swagger UI) để xem danh sách đường dẫn và gọi thử bằng phiên đăng nhập hiện tại. Nội dung mô tả nằm ở [docs/openapi.js](docs/openapi.js): thêm hoặc sửa route thì cập nhật file này. Phần mềm Khai thác mở trang này ở menu Hệ thống > Tài liệu API.
+Mở `/api-docs` (Swagger UI, công khai, không cần đăng nhập) để xem danh sách đường dẫn. Muốn gọi thử route cần đăng nhập thì gọi `POST /login` trước. Nội dung mô tả nằm ở [docs/openapi.js](docs/openapi.js): thêm hoặc sửa route thì cập nhật file này. Phần mềm Khai thác mở trang này ở menu Hệ thống > Tài liệu API.
 
 ## Cấu trúc
 

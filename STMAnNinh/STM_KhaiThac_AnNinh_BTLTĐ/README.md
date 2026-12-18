@@ -9,7 +9,7 @@ Chuẩn thư mục giống Avigilon (`STM_AnNinh_Chay_KM_Avigilon/README.md`), c
 - **Cần trước:** CSDL đã được CMS-AIS tạo.
 - **Build:** `STM_ANNINH_BaoCaoDEV.sln`, Release|x64, restore NuGet trước; DLL ngoài ở `References/`.
 - **Kết nối:** `%ProgramData%\Silver Sea Software\CMS-AIS_Reporting\connections.json`, sửa ở Hệ thống > Cấu hình CSDL (chi tiết ở mục 7).
-- **Tài liệu API:** menu Hệ thống > Tài liệu API (`Forms/Setup/General/frmApiDocs`) mở trang `/api-docs` (Swagger UI) của WebAnNinh trong trình duyệt nhúng. Nhập địa chỉ web một lần (lưu `WebUrl` trong `configFile/appsettings.json`), đăng nhập bằng tài khoản web ngay trên trang.
+- **Tài liệu API:** menu Hệ thống > Tài liệu API (`Forms/Setup/General/frmApiDocs`) mở trang `/api-docs` (Swagger UI) của WebAnNinh trong trình duyệt nhúng. Địa chỉ web tự lấy từ máy chủ ảnh/CSDL, cổng 5100; sửa tay thì được lưu ( `WebUrl` trong `configFile/appsettings.json`), trang tài liệu công khai, không cần đăng nhập.
 - **Đóng gói:** `Installer\CMS-AIS_Client.iss` (Inno Setup 6). Chạy `Installer\Build-Package.ps1`: bảo vệ file chạy bằng .NET Reactor (cần license) rồi đóng gói.
 
 ## 1. Thư mục gốc

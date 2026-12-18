@@ -22,7 +22,7 @@ module.exports = {
     info: {
         title: 'CMS-AIS Web API',
         version: '1.0.0',
-        description: 'Các đường dẫn của WebAnNinh. Đăng nhập bằng tài khoản web: phiên đăng nhập (cookie) dùng cho mọi nút "Try it out" trên trang này. Quyền từng chức năng theo vai trò của tài khoản.'
+        description: 'Các đường dẫn của WebAnNinh. Trang này công khai. Muốn gọi thử các route cần đăng nhập: gọi POST /login trước (trình duyệt giữ cookie phiên cho các lần gọi sau). Quyền từng chức năng theo vai trò của tài khoản.'
     },
     tags: [
         { name: 'Tài khoản' }, { name: 'Báo cáo an ninh' }, { name: 'Báo cáo biển số' },
