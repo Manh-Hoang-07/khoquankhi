@@ -274,7 +274,7 @@ namespace STM_AnNinh.Cameras
                                                 {
                                                     isMoCua = true;
                                                     //ghi hình
-                                                    Task.Run(() => ImageService.ghiHinhFileMp4(hieuUngAIs.linkGhiHinh, anhChupYeuCauNDKM.pathAnhChup + ".mp4", hieuUngAIs.recordSeconds));
+                                                    Task.Run(() => GhiVideoCanhBao(anhChupYeuCauNDKM.pathAnhChup + ".mp4", anhChupYeuCauNDKM.ngayGio));
 
                                                     //kiểm tra đối tượng không có trong danh sách cảnh báo theo nhóm
                                                     if (hieuUngAIs.tenNhom != "" && hieuUngAIs.tenNhom != "TẤT CẢ")
