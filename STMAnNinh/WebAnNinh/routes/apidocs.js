@@ -3,15 +3,13 @@ const express = require('express');
 const path = require('path');
 const router = express.Router();
 const full = require('../docs/openapi');
-const features = require('../features');
-const { ENABLED_AI_TYPES } = require('../db/events');
 
-// chỉ liệt kê chức năng đang bật trên hệ thống này (cùng điều kiện với middleware/quyen.js, đọc một lần lúc khởi động)
+// Tài liệu chỉ nêu biển số và an ninh (khói cháy), không phụ thuộc features.json; khuôn mặt không đưa vào.
 const TAG_ENABLED = {
-    'Báo cáo biển số': features.enabled('LicensePlate'),
-    'Báo cáo khuôn mặt': features.enabled('FaceRecognition'),
-    'Báo cáo an ninh': ENABLED_AI_TYPES.length > 0,
-    'Thống kê': features.enabled('LicensePlate') || features.enabled('FaceRecognition') || ENABLED_AI_TYPES.length > 0
+    'Báo cáo biển số': true,
+    'Báo cáo an ninh': true,
+    'Thống kê': true,
+    'Báo cáo khuôn mặt': false
 };
 const isOn = function (tag) { return !Object.prototype.hasOwnProperty.call(TAG_ENABLED, tag) || TAG_ENABLED[tag]; };
 
