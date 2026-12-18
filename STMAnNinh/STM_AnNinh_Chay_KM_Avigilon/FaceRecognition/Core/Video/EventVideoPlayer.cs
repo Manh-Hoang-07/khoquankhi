@@ -21,8 +21,8 @@ namespace STM_AnNinh.Core.Video
 {
     /// <summary>
     /// Xem video quanh thời điểm sự kiện (chuyển từ phần mềm khai thác): tìm file ghi hình bắt đầu gần nhất trước sự kiện trong CSDL VMS,
-    /// lấy token của máy VMS rồi mở VLC phát đoạn từ vài giây trước đến vài giây sau sự kiện. File VMS ghi 15 phút một file; nếu sự kiện nằm
-    /// sau thời điểm file gần nhất ghi xong (file chứa sự kiện đang ghi dở) thì báo chưa có video, không phát nhầm cuối file cũ.
+    /// lấy token của máy VMS rồi mở VLC phát đoạn từ vài giây trước đến vài giây sau sự kiện. Nếu sự kiện nằm sau thời điểm file gần nhất
+    /// ghi xong thì báo chưa có video (file chứa sự kiện đang ghi dở) hoặc không có ghi hình (mất file), không phát nhầm cuối file cũ.
     /// Cấu hình ở mục "video" của connections.json (<see cref="VideoPlaybackConfig"/>).
     /// </summary>
     public static class EventVideoPlayer
@@ -86,11 +86,25 @@ namespace STM_AnNinh.Core.Video
                     Info(owner, ReportText.T("Không có file ghi hình của camera này tại thời điểm ", "There is no recording of this camera at ") + at.ToString("dd/MM/yyyy HH:mm:ss") + ".");
                     return;
                 }
-                if (at > file.LastWriteTime.AddSeconds(3))
+                if (file.LastWriteTime == null)
                 {
-                    Info(owner, ReportText.T("Đoạn ghi hình chứa sự kiện lúc ", "The recording containing the event at ") + at.ToString("HH:mm:ss")
-                        + ReportText.T(" chưa được lưu (file gần nhất chỉ ghi tới ", " has not been saved yet (the latest file ends at ") + file.LastWriteTime.ToString("HH:mm:ss")
-                        + ReportText.T("). File ghi hình 15 phút một file, hãy thử lại sau khi file đó ghi xong.", "). Recordings are split every 15 minutes, please try again later."));
+                    Info(owner, ReportText.T("Không xác định được thời điểm kết thúc của file ghi hình bắt đầu lúc ", "Cannot tell when the recording starting at ")
+                        + file.CreationTime.ToString("HH:mm:ss") + ReportText.T(" (CSDL VMS chưa có), nên chưa xem được video. Hãy thử lại sau.", " ended (not in the VMS database), so the video cannot be played yet. Please try again later."));
+                    return;
+                }
+                DateTime fileEnd = file.LastWriteTime.Value;
+                if (at > fileEnd.AddSeconds(3))
+                {
+                    // file ngay sau file gần nhất dài bằng file đó: sự kiện nằm trong khoảng ấy thì file chứa nó đang ghi dở, xa hơn thì là mất ghi hình
+                    double fileSeconds = Math.Max(60, (fileEnd - file.CreationTime).TotalSeconds);
+                    string lastFile = file.CreationTime.ToString("HH:mm:ss") + " - " + fileEnd.ToString("HH:mm:ss");
+                    if ((at - fileEnd).TotalSeconds <= fileSeconds)
+                        Info(owner, ReportText.T("Đoạn ghi hình chứa sự kiện lúc ", "The recording containing the event at ") + at.ToString("HH:mm:ss")
+                            + ReportText.T(" chưa được lưu (file gần nhất ghi từ ", " has not been saved yet (the latest file covers ") + lastFile
+                            + ReportText.T("). Hãy thử lại sau khi file đó ghi xong.", "). Please try again once that file is finished."));
+                    else
+                        Info(owner, ReportText.T("Không có ghi hình của camera này tại thời điểm ", "There is no recording of this camera at ") + at.ToString("dd/MM/yyyy HH:mm:ss")
+                            + ReportText.T(" (file gần nhất ghi từ ", " (the nearest file covers ") + lastFile + ").");
                     return;
                 }
                 string token = await Task.Run(() => GetToken(vmsIp, cfg.ApiPort, cfg.VmsUser, cfg.VmsPassword));
@@ -108,7 +122,7 @@ namespace STM_AnNinh.Core.Video
                 int stop = (int)Math.Ceiling(Math.Max(second, 0) + Math.Max(1, cfg.SecondsAfter));
                 AppLog.Add(LogType.Info, LogModule.App, "[XemVideo] Phát video sự kiện", data: new { eventSecond = second, url = url, start = start, stop = stop });
 
-                // cắt riêng đoạn quanh sự kiện để VLC chỉ hiện đúng đoạn đó (không phải cả file 15 phút); cắt không được thì phát thẳng từ máy VMS
+                // cắt riêng đoạn quanh sự kiện để VLC chỉ hiện đúng đoạn đó (không phải cả file ghi hình); cắt không được thì phát thẳng từ máy VMS
                 string source = url + "?token=" + Uri.EscapeDataString(token);
                 string clip = await Task.Run(() => CutClip(source, start, stop - start, "diem" + point + "_" + at.ToString("yyyyMMdd_HHmmss")));
                 string play = clip != null

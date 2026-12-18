@@ -76,8 +76,8 @@ namespace STM_KhaiThac_AnNinh.Core.Video
             MoVideoTuView100(deltatime, fileVideo, -1, tenCamera);
         }
         /// <summary>
-        /// Xem video quanh thời điểm sự kiện. Tìm file ghi hình bắt đầu gần nhất trước sự kiện; file ghi 15 phút, nếu sự kiện nằm sau thời điểm file được ghi xong
-        /// (file chứa sự kiện đang ghi dở nên chưa có trong CSDL) thì báo chưa có video, KHÔNG ép VMS cắt file (mỗi file cố định 15 phút). Không phát
+        /// Xem video quanh thời điểm sự kiện. Tìm file ghi hình bắt đầu gần nhất trước sự kiện; nếu sự kiện nằm sau thời điểm file được ghi xong
+        /// (file chứa sự kiện đang ghi dở nên chưa có trong CSDL, hoặc mất file) thì báo chưa có video, KHÔNG ép VMS cắt file. Không phát
         /// nhầm cuối file cũ (trước đây vẫn phát file cũ ở giây vượt quá độ dài file nên xem không thấy gì).
         /// </summary>
         public static async Task XemVideoSuKien(int maSoDiemGS, string tenCamera, DateTime thoiDiemSuKien)
@@ -93,12 +93,24 @@ namespace STM_KhaiThac_AnNinh.Core.Video
                     return;
                 }
                 DateTime batDauFile = Convert.ToDateTime(dtr["CreationTime"].ToString());
-                DateTime ketThucFile = Convert.ToDateTime(dtr["LastWriteTime"].ToString());
                 double delta = (thoiDiemSuKien - batDauFile).TotalSeconds;
+                if (dtr["LastWriteTime"] == DBNull.Value || string.IsNullOrWhiteSpace(dtr["LastWriteTime"].ToString()))
+                {
+                    AppLog.Add(LogType.Warning, LogModule.App, "[XemVideo] File ghi hình chưa có thời điểm kết thúc", data: new { file = dtr["Location"].ToString(), start = batDauFile, eventAt = thoiDiemSuKien });
+                    ErrorReporter.Report(Lang.T("Không xác định được thời điểm kết thúc của file ghi hình bắt đầu lúc ") + batDauFile.ToString("HH:mm:ss") + Lang.T(" (CSDL VMS chưa có), nên chưa xem được video. Hãy thử lại sau."));
+                    return;
+                }
+                DateTime ketThucFile = Convert.ToDateTime(dtr["LastWriteTime"].ToString());
                 AppLog.Add(LogType.Info, LogModule.App, "[XemVideo] Tìm thấy file ghi hình", data: new { file = dtr["Location"].ToString(), start = batDauFile, end = ketThucFile, eventAt = thoiDiemSuKien, second = delta });
                 if (thoiDiemSuKien > ketThucFile.AddSeconds(3))
                 {
-                    ErrorReporter.Report(Lang.T("Đoạn ghi hình chứa sự kiện lúc ") + thoiDiemSuKien.ToString("HH:mm:ss") + Lang.T(" chưa được lưu (file gần nhất chỉ ghi tới ") + ketThucFile.ToString("HH:mm:ss") + Lang.T("). File ghi hình 15 phút một file, hãy thử lại sau khi file đó ghi xong."));
+                    // file ngay sau file gần nhất dài bằng file đó: sự kiện nằm trong khoảng ấy thì file chứa nó đang ghi dở, xa hơn thì là mất ghi hình
+                    double doDaiFile = Math.Max(60, (ketThucFile - batDauFile).TotalSeconds);
+                    string fileGanNhat = batDauFile.ToString("HH:mm:ss") + " - " + ketThucFile.ToString("HH:mm:ss");
+                    if ((thoiDiemSuKien - ketThucFile).TotalSeconds <= doDaiFile)
+                        ErrorReporter.Report(Lang.T("Đoạn ghi hình chứa sự kiện lúc ") + thoiDiemSuKien.ToString("HH:mm:ss") + Lang.T(" chưa được lưu (file gần nhất ghi từ ") + fileGanNhat + Lang.T("). Hãy thử lại sau khi file đó ghi xong."));
+                    else
+                        ErrorReporter.Report(Lang.T("Không có file ghi hình của camera này tại thời điểm ") + thoiDiemSuKien.ToString("dd/MM/yyyy HH:mm:ss") + Lang.T(" (file gần nhất ghi từ ") + fileGanNhat + ").");
                     return;
                 }
                 MoVideoTuView100(delta, dtr["Location"].ToString(), maSoDiemGS, tenCamera);
@@ -149,7 +161,7 @@ namespace STM_KhaiThac_AnNinh.Core.Video
                     return;
                 }
 
-                // File VMS dài ~15 phút: chỉ phát đoạn quanh sự kiện (VideoTruocSuKienGiay trước, VideoSauSuKienGiay sau) rồi VLC tự đóng.
+                // File VMS dài vài phút: chỉ phát đoạn quanh sự kiện (VideoTruocSuKienGiay trước, VideoSauSuKienGiay sau) rồi VLC tự đóng.
                 double suKien = deltatime;
                 int batDau = (int)Math.Max(0, Math.Floor(suKien - VideoTruocSuKienGiay));
                 int ketThuc = (int)Math.Ceiling(Math.Max(suKien, 0) + VideoSauSuKienGiay);
@@ -158,7 +170,7 @@ namespace STM_KhaiThac_AnNinh.Core.Video
 
                 AppLog.Add(LogType.Info, LogModule.App, "[XemVideo] Phát video sự kiện", data: new { eventSecond = suKien, start = batDau, stop = ketThuc, url = urlLog });
 
-                // cắt riêng đoạn quanh sự kiện để VLC chỉ hiện đúng đoạn đó (không phải cả file 15 phút); cắt không được thì phát thẳng từ máy VMS
+                // cắt riêng đoạn quanh sự kiện để VLC chỉ hiện đúng đoạn đó (không phải cả file ghi hình); cắt không được thì phát thẳng từ máy VMS
                 string nguon = fileVideo;
                 string doanCat = await Task.Run(() => CatDoanVideo(nguon, batDau, ketThuc - batDau));
                 string thamSo = doanCat != null

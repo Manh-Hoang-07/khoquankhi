@@ -9,7 +9,8 @@ namespace STM_AnNinh.Data.Repository
     public class RecordingFile
     {
         public DateTime CreationTime;
-        public DateTime LastWriteTime;
+        /// <summary>Thời điểm file ghi xong; null khi CSDL VMS không có giá trị (không đoán độ dài file).</summary>
+        public DateTime? LastWriteTime;
         /// <summary>Đường dẫn tương đối của file trên máy VMS (phát qua http://ip:10248/record/...).</summary>
         public string Location;
     }
@@ -113,7 +114,7 @@ namespace STM_AnNinh.Data.Repository
             return new RecordingFile
             {
                 CreationTime = c,
-                LastWriteTime = r["last_write"] == DBNull.Value ? c.AddMinutes(15) : Convert.ToDateTime(r["last_write"]),
+                LastWriteTime = r["last_write"] == DBNull.Value ? (DateTime?)null : Convert.ToDateTime(r["last_write"]),
                 Location = Convert.ToString(r["location"]),
             };
         }
