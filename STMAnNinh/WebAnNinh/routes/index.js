@@ -74,7 +74,7 @@ router.get("/login", function(req, res){
 // handling login logic
 router.post("/login", passport.authenticate("local",
     {
-        successRedirect: "/index",
+        successReturnToOrRedirect: "/index",
         failureRedirect: "/login",
         failureFlash: "Thông tin đăng nhập không đúng."//req.flash("error", "Thông tin đăng nhập không đúng");
     }), function(req, res){

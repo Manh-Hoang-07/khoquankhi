@@ -17,7 +17,8 @@
       "node_modules/datatables.net/js/**/*",
       "node_modules/datatables.net-bs/js/**/*",
       "node_modules/datatables.net-dt/css/**/*",
-      "node_modules/datatables.net-dt/images/**/*"
+      "node_modules/datatables.net-dt/images/**/*",
+      "node_modules/swagger-ui-dist/*.{js,css}"
     ]
   },
   "scripts": {
@@ -45,6 +46,7 @@
     "passport": "^0.4.1",
     "passport-local": "^1.0.0",
     "pg": "^8.23.1",
+    "swagger-ui-dist": "^5.36.0",
     "sweetalert2": "^11.4.29",
     "toastr": "^2.1.4",
     "uid2": "^1.0.0"

@@ -132,6 +132,7 @@ app.use("/", biensoRoutes);
 app.use("/", anninhRoutes);
 app.use("/", khuonmatRoutes);
 app.use("/", statisticsRoutes);
+app.use(require("./routes/apidocs"));
 
 async function start()
 {
