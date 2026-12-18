@@ -1,12 +1,10 @@
 using System;
-using System.Diagnostics;
 using System.Windows.Forms;
 using CefSharp;
 using CefSharp.Handler;
 using CefSharp.WinForms;
 using STM_KhaiThac_AnNinh.Core;
 using STM_KhaiThac_AnNinh.Core.Common;
-using STM_KhaiThac_AnNinh.Core.Logging;
 using STM_KhaiThac_AnNinh.Core.Maps;
 using STM_KhaiThac_AnNinh.Core.Stores;
 using STM_KhaiThac_AnNinh.Models.Settings;
@@ -14,17 +12,15 @@ using STM_KhaiThac_AnNinh.Models.Settings;
 namespace STM_KhaiThac_AnNinh.Forms.Setup.General
 {
     /// <summary>
-    /// Tài liệu API của web báo cáo (Swagger UI ở /api-docs), mở trong trình duyệt nhúng.
-    /// Trang tài liệu công khai, không cần đăng nhập.
+    /// Tài liệu API của web báo cáo (Swagger UI ở /api-docs), mở trong trình duyệt nhúng. Trang công khai, không cần đăng nhập.
+    /// Địa chỉ web: WebUrl trong configFile/appsettings.json nếu có, không thì máy chủ ảnh (hoặc CSDL) ở Cấu hình CSDL, cổng 5100.
     /// </summary>
     public partial class frmApiDocs : Form
     {
         const string DocsPath = "/api-docs";
-
         const int DefaultWebPort = 5100;
 
         ChromiumWebBrowser browser;
-        string defaultUrl = "";
 
         public frmApiDocs()
         {
@@ -36,99 +32,52 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
         protected override void OnShown(EventArgs e)
         {
             base.OnShown(e);
-            defaultUrl = DefaultWebUrl();
-            string saved = AppState.configs.webUrl;
-            txtAddress.Text = string.IsNullOrWhiteSpace(saved) ? defaultUrl : saved;
             if (!MapWarmup.InitializeCef())
             {
                 lblStatus.Text = Lang.T("Không khởi tạo được trình duyệt nhúng.");
                 return;
             }
+
+            string root = WebRoot();
             browser = new ChromiumWebBrowser { Dock = DockStyle.Fill };
             Controls.Add(browser);
             browser.BringToFront();
             browser.LoadError += Browser_LoadError;
-            Open();
+            // web thường dùng chứng chỉ tự ký: chỉ chấp nhận cho đúng máy này
+            browser.RequestHandler = new TrustHostHandler(new Uri(root).Host);
+            browser.Load(root + DocsPath);
         }
 
-        // trang tải được thì che nhãn trạng thái; không thì hiện nhãn (nhãn nằm dưới trình duyệt nên đưa trình duyệt xuống)
+        // không mở được thì hiện lý do (nhãn nằm dưới trình duyệt nên đưa trình duyệt xuống)
         void Browser_LoadError(object sender, LoadErrorEventArgs e)
         {
             if (e.ErrorCode == CefErrorCode.Aborted || !e.Frame.IsMain || IsDisposed || !IsHandleCreated) return;
-            BeginInvoke((Action)(() => ShowStatus(Lang.T("Không mở được trang") + ": " + e.ErrorText)));
+            BeginInvoke((Action)(() =>
+            {
+                lblStatus.Text = Lang.T("Không mở được trang") + ": " + e.FailedUrl + "\r\n" + e.ErrorText;
+                if (browser != null) browser.SendToBack();
+                lblStatus.BringToFront();
+            }));
         }
 
-        void ShowStatus(string text)
+        // WebUrl đã cấu hình; không có thì https://<máy chủ ảnh hoặc CSDL>:5100 (cổng mặc định của WebAnNinh)
+        static string WebRoot()
         {
-            lblStatus.Text = text;
-            panelTop.Visible = true;   // không mở được: hiện ô địa chỉ để sửa
-            if (browser != null) browser.SendToBack();
-            lblStatus.BringToFront();
-        }
+            Uri uri;
+            string saved = (AppState.configs.webUrl ?? "").Trim();
+            if (saved != "")
+            {
+                if (saved.IndexOf("://", StringComparison.Ordinal) < 0) saved = "https://" + saved;
+                if (Uri.TryCreate(saved, UriKind.Absolute, out uri) && (uri.Scheme == "http" || uri.Scheme == "https"))
+                    return uri.GetLeftPart(UriPartial.Authority);
+            }
 
-        // web chạy cùng máy chủ với máy ảnh (hoặc CSDL), cổng 5100 như WebAnNinh mặc định; sửa tay ở ô địa chỉ nếu khác
-        static string DefaultWebUrl()
-        {
             string error;
             AppConnections c = ConnectionStore.Load(out error);
             string host = c != null && c.ImageServer != null ? (c.ImageServer.Host ?? "").Trim() : "";
             if (host == "" && c != null && c.Database != null) host = (c.Database.Host ?? "").Trim();
             if (host == "") host = "localhost";
             return "https://" + host + ":" + DefaultWebPort;
-        }
-
-        // chuẩn hóa địa chỉ nhập tay: thêm https:// nếu thiếu, bỏ đường dẫn phía sau; null nếu không hợp lệ
-        static string Normalize(string input)
-        {
-            string text = (input ?? "").Trim();
-            if (text == "") return null;
-            if (text.IndexOf("://", StringComparison.Ordinal) < 0) text = "https://" + text;
-            Uri uri;
-            if (!Uri.TryCreate(text, UriKind.Absolute, out uri) || (uri.Scheme != "http" && uri.Scheme != "https")) return null;
-            return uri.GetLeftPart(UriPartial.Authority);
-        }
-
-        void Open()
-        {
-            string root = Normalize(txtAddress.Text);
-            if (root == null)
-            {
-                ShowStatus(Lang.T("Nhập địa chỉ web báo cáo, rồi bấm Mở."));
-                return;
-            }
-            txtAddress.Text = root;
-            if (root != defaultUrl && root != AppState.configs.webUrl)   // chỉ lưu khi người dùng đổi khác địa chỉ mặc định
-            {
-                AppState.configs.webUrl = root;
-                AppState.configs.SaveAppSettingFile();
-            }
-
-            // web thường dùng chứng chỉ tự ký: chỉ chấp nhận cho đúng máy đã nhập
-            browser.RequestHandler = new TrustHostHandler(new Uri(root).Host);
-            lblStatus.Text = "";
-            panelTop.Visible = false;
-            lblStatus.SendToBack();
-            browser.BringToFront();
-            browser.Load(root + DocsPath);
-        }
-
-        void btnGo_Click(object sender, EventArgs e) { if (browser != null) Open(); }
-
-        void btnReload_Click(object sender, EventArgs e) { if (browser != null) Open(); }
-
-        void txtAddress_KeyDown(object sender, KeyEventArgs e)
-        {
-            if (e.KeyCode != Keys.Enter) return;
-            e.SuppressKeyPress = true;
-            if (browser != null) Open();
-        }
-
-        void btnOpenExternal_Click(object sender, EventArgs e)
-        {
-            string root = Normalize(txtAddress.Text);
-            if (root == null) return;
-            try { Process.Start(root + DocsPath); }
-            catch (Exception ex) { AppLog.Add(LogType.Error, LogModule.UI, "Không mở được trình duyệt ngoài", ex); }
         }
 
         protected override void OnFormClosed(FormClosedEventArgs e)
