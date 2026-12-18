@@ -464,7 +464,7 @@ namespace STM_AnNinh.Cameras
                     AppState.Database.Try(() => { AppState.configs.Repo.Events.InsertTemp(EventTypes.Fall, cols_commandTemp); return true; });
 
                     //ghi hình
-                    Task.Run(() => GhiVideoCanhBao(viPham.FileAnh + ".mp4"));
+                    Task.Run(() => GhiVideoCanhBao(viPham.FileAnh + ".mp4", eventDateTime));
 
                     if (idEvent > 0 && !isXoaTam)
                     {
