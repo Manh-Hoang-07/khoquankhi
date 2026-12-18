@@ -180,6 +180,26 @@ namespace STM_AnNinh.Cameras
             lblLoiKhoiDong.BringToFront();
         }
 
+        // Lúc camera bắt đầu phát; nguồn là file video thì dùng để biết lúc phát hiện file đang phát tới giây nào
+        private DateTime thoiDiemBatDauPhat = DateTime.Now;
+
+        /// <summary>
+        /// Ghi video cảnh báo ra <paramref name="output"/>. Camera thật: ghi luồng "Link ghi hình" từ lúc này.
+        /// Camera nguồn là file video: cắt đoạn file đang phát tại <paramref name="eventTime"/> (link để trống thì dùng chính file nguồn).
+        /// </summary>
+        private void GhiVideoCanhBao(string output, DateTime eventTime)
+        {
+            string link = hieuUngAIs.linkGhiHinh;
+            double? offset = null;
+            if (currentCamera != null && currentCamera.CameraType == CameraType.VideoFile)
+            {
+                if (string.IsNullOrWhiteSpace(link))
+                    link = currentCamera.VideoSource;
+                offset = Math.Max(0, (eventTime - thoiDiemBatDauPhat).TotalSeconds);
+            }
+            ImageService.ghiHinhFileMp4(link, output, hieuUngAIs.recordSeconds, offset);
+        }
+
         public void Start()
         {
             LoiKhoiDong = null;
@@ -237,6 +257,7 @@ namespace STM_AnNinh.Cameras
 
                     {
                         currentCamera.Start();
+                        thoiDiemBatDauPhat = DateTime.Now;
                         if (currentCamera.videoSourcePlayer != null)
                         {
                             ((Control)currentCamera.videoSourcePlayer).Name = "videoSourcePlayer";
