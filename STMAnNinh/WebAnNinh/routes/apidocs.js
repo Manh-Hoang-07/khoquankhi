@@ -9,7 +9,7 @@ const uiDir = path.dirname(require.resolve('swagger-ui-dist/package.json'));
 router.get('/api-docs/openapi.json', function (req, res) { res.json(spec); });
 router.get(['/api-docs', '/api-docs/'], function (req, res) {
     res.type('html').send('<!DOCTYPE html><html><head><meta charset="utf-8"><title>API</title>' +
-        '<link rel="stylesheet" href="/api-docs/ui/swagger-ui.css"></head><body><div id="ui"></div>' +
+        '<link rel="stylesheet" href="/api-docs/ui/swagger-ui.css"><style>.swagger-ui .info{display:none}</style></head><body><div id="ui"></div>' +
         '<script src="/api-docs/ui/swagger-ui-bundle.js"></script>' +
         '<script src="/api-docs/ui/init.js"></script></body></html>');
 });

@@ -61,6 +61,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
         void ShowStatus(string text)
         {
             lblStatus.Text = text;
+            panelTop.Visible = true;   // không mở được: hiện ô địa chỉ để sửa
             if (browser != null) browser.SendToBack();
             lblStatus.BringToFront();
         }
@@ -105,6 +106,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
             // web thường dùng chứng chỉ tự ký: chỉ chấp nhận cho đúng máy đã nhập
             browser.RequestHandler = new TrustHostHandler(new Uri(root).Host);
             lblStatus.Text = "";
+            panelTop.Visible = false;
             lblStatus.SendToBack();
             browser.BringToFront();
             browser.Load(root + DocsPath);

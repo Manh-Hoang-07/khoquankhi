@@ -35,6 +35,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
             this.panelTop.Name = "panelTop";
             this.panelTop.Size = new System.Drawing.Size(1000, 44);
             this.panelTop.TabIndex = 0;
+            this.panelTop.Visible = false;   // chỉ hiện khi không mở được trang, để sửa địa chỉ
             //
             // lblAddress
             //
