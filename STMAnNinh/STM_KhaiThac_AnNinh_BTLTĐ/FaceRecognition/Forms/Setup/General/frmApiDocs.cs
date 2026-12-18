@@ -8,6 +8,8 @@ using STM_KhaiThac_AnNinh.Core;
 using STM_KhaiThac_AnNinh.Core.Common;
 using STM_KhaiThac_AnNinh.Core.Logging;
 using STM_KhaiThac_AnNinh.Core.Maps;
+using STM_KhaiThac_AnNinh.Core.Stores;
+using STM_KhaiThac_AnNinh.Models.Settings;
 
 namespace STM_KhaiThac_AnNinh.Forms.Setup.General
 {
@@ -19,7 +21,10 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
     {
         const string DocsPath = "/api-docs";
 
+        const int DefaultWebPort = 5100;
+
         ChromiumWebBrowser browser;
+        string defaultUrl = "";
 
         public frmApiDocs()
         {
@@ -31,7 +36,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
         protected override void OnShown(EventArgs e)
         {
             base.OnShown(e);
-            txtAddress.Text = AppState.configs.webUrl ?? "";
+            defaultUrl = DefaultWebUrl();
+            string saved = AppState.configs.webUrl;
+            txtAddress.Text = string.IsNullOrWhiteSpace(saved) ? defaultUrl : saved;
             if (!MapWarmup.InitializeCef())
             {
                 lblStatus.Text = Lang.T("Không khởi tạo được trình duyệt nhúng.");
@@ -58,6 +65,17 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
             lblStatus.BringToFront();
         }
 
+        // web chạy cùng máy chủ với máy ảnh (hoặc CSDL), cổng 5100 như WebAnNinh mặc định; sửa tay ở ô địa chỉ nếu khác
+        static string DefaultWebUrl()
+        {
+            string error;
+            AppConnections c = ConnectionStore.Load(out error);
+            string host = c != null && c.ImageServer != null ? (c.ImageServer.Host ?? "").Trim() : "";
+            if (host == "" && c != null && c.Database != null) host = (c.Database.Host ?? "").Trim();
+            if (host == "") host = "localhost";
+            return "https://" + host + ":" + DefaultWebPort;
+        }
+
         // chuẩn hóa địa chỉ nhập tay: thêm https:// nếu thiếu, bỏ đường dẫn phía sau; null nếu không hợp lệ
         static string Normalize(string input)
         {
@@ -74,11 +92,11 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
             string root = Normalize(txtAddress.Text);
             if (root == null)
             {
-                ShowStatus(Lang.T("Nhập địa chỉ web báo cáo, ví dụ https://máy:5100, rồi bấm Mở."));
+                ShowStatus(Lang.T("Nhập địa chỉ web báo cáo, rồi bấm Mở."));
                 return;
             }
             txtAddress.Text = root;
-            if (root != AppState.configs.webUrl)
+            if (root != defaultUrl && root != AppState.configs.webUrl)   // chỉ lưu khi người dùng đổi khác địa chỉ mặc định
             {
                 AppState.configs.webUrl = root;
                 AppState.configs.SaveAppSettingFile();
