@@ -2,7 +2,28 @@
 const express = require('express');
 const path = require('path');
 const router = express.Router();
-const spec = require('../docs/openapi');
+const full = require('../docs/openapi');
+const features = require('../features');
+const { ENABLED_AI_TYPES } = require('../db/events');
+
+// chỉ liệt kê chức năng đang bật trên hệ thống này (cùng điều kiện với middleware/quyen.js, đọc một lần lúc khởi động)
+const TAG_ENABLED = {
+    'Báo cáo biển số': features.enabled('LicensePlate'),
+    'Báo cáo khuôn mặt': features.enabled('FaceRecognition'),
+    'Báo cáo an ninh': ENABLED_AI_TYPES.length > 0,
+    'Thống kê': features.enabled('LicensePlate') || features.enabled('FaceRecognition') || ENABLED_AI_TYPES.length > 0
+};
+const isOn = function (tag) { return !Object.prototype.hasOwnProperty.call(TAG_ENABLED, tag) || TAG_ENABLED[tag]; };
+
+const spec = Object.assign({}, full, {
+    tags: full.tags.filter(function (t) { return isOn(t.name); }),
+    paths: Object.keys(full.paths).reduce(function (kept, p) {
+        var ops = full.paths[p], on = {};
+        Object.keys(ops).forEach(function (m) { if (ops[m].tags.every(isOn)) on[m] = ops[m]; });
+        if (Object.keys(on).length) kept[p] = on;
+        return kept;
+    }, {})
+});
 
 const uiDir = path.dirname(require.resolve('swagger-ui-dist/package.json'));
 
