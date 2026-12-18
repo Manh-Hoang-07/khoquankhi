@@ -420,11 +420,7 @@ namespace STM_AnNinh.Core.Imaging
         /// Ghi một đoạn video từ luồng camera (link ghi hình, thường rtsp://...) ra file mp4, dài <paramref name="seconds"/> giây (5..120, mặc định 25).
         /// Chạy ffmpeg.exe cạnh phần mềm; không ghi được (chưa có link, thiếu ffmpeg, ffmpeg lỗi) thì ghi log để biết lý do.
         /// </summary>
-        /// <param name="fileOffsetSeconds">
-        /// Chỉ dùng khi <paramref name="input"/> là file video (camera nguồn là file): số giây đã phát tính từ lúc camera bắt đầu phát
-        /// tới thời điểm phát hiện. Quay vòng theo độ dài file (file phát lặp) rồi cắt từ vị trí đó; luồng rtsp/http thì bỏ qua.
-        /// </param>
-        public static void ghiHinhFileMp4(string input, string output, int seconds = 25, double? fileOffsetSeconds = null)
+        public static void ghiHinhFileMp4(string input, string output, int seconds = 25)
         {
             try
             {
@@ -447,18 +443,8 @@ namespace STM_AnNinh.Core.Imaging
                 if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
 
                 // rtsp: lấy bằng TCP cho đỡ mất gói; -t đặt SAU -i nên là thời lượng ghi; -movflags để file xem được kể cả khi bị ngắt giữa chừng
-                string seek = "";
-                if (fileOffsetSeconds.HasValue && File.Exists(input))
-                {
-                    // nguồn là file: cắt đúng đoạn đang phát lúc phát hiện thay vì 25 giây đầu của file
-                    double start = Math.Max(0, fileOffsetSeconds.Value);
-                    double duration = DoDoDaiVideo(ffmpeg, input);
-                    if (duration > 0)
-                        start = start % duration;
-                    seek = "-ss " + start.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture) + " ";
-                }
                 string args = (input.StartsWith("rtsp", StringComparison.OrdinalIgnoreCase) ? "-rtsp_transport tcp " : "")
-                    + seek + "-y -i \"" + input + "\" -t " + seconds + " -c copy -movflags +faststart \"" + output + "\"";
+                    + "-y -i \"" + input + "\" -t " + seconds + " -c copy -movflags +faststart \"" + output + "\"";
                 var psi = new ProcessStartInfo(ffmpeg, args)
                 {
                     WindowStyle = ProcessWindowStyle.Hidden,
@@ -482,36 +468,6 @@ namespace STM_AnNinh.Core.Imaging
             catch (Exception ex)
             {
                 AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi trong ghiHinhFileMp4", ex);
-            }
-        }
-
-        /// <summary>Độ dài file video (giây) đọc từ dòng "Duration:" ffmpeg in ra; 0 nếu không đọc được.</summary>
-        private static double DoDoDaiVideo(string ffmpeg, string file)
-        {
-            try
-            {
-                var psi = new ProcessStartInfo(ffmpeg, "-hide_banner -i \"" + file + "\"")
-                {
-                    WindowStyle = ProcessWindowStyle.Hidden,
-                    CreateNoWindow = true,
-                    UseShellExecute = false,
-                    RedirectStandardError = true,
-                    WorkingDirectory = Application.StartupPath
-                };
-                using (var p = Process.Start(psi))
-                {
-                    string err = p.StandardError.ReadToEnd();
-                    p.WaitForExit(10000);
-                    var m = Regex.Match(err, @"Duration:\s*(\d+):(\d+):(\d+(?:\.\d+)?)");
-                    if (!m.Success) return 0;
-                    var inv = System.Globalization.CultureInfo.InvariantCulture;
-                    return int.Parse(m.Groups[1].Value) * 3600 + int.Parse(m.Groups[2].Value) * 60 + double.Parse(m.Groups[3].Value, inv);
-                }
-            }
-            catch (Exception ex)
-            {
-                AppLog.Add(LogType.Warning, LogModule.Camera, "Không đọc được độ dài video nguồn", ex);
-                return 0;
             }
         }
 
