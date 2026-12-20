@@ -175,6 +175,10 @@ namespace STM_AnNinh.Models.AI
         public int fireMinConfidence { get; set; }
         /// <summary>Độ tin cậy tối thiểu (%) để cảnh báo khói; 0 = không lọc.</summary>
         public int smokeMinConfidence { get; set; }
+        /// <summary>Gửi ảnh sang máy chủ SigLIP xác nhận lại khói cháy; không đạt thì lưu sự kiện ở dạng xóa tạm.</summary>
+        public bool siglipRecheck { get; set; }
+        /// <summary>Ngưỡng (%) điểm SigLIP để coi là khói cháy thật; 0 = dùng ngưỡng mặc định của máy chủ.</summary>
+        public int siglipMinScore { get; set; } = 50;
 
         public bool isCameraBiChe { get; set; }
         public int timerCameraBiChe { get; set; }

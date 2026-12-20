@@ -110,6 +110,11 @@ namespace STM_AnNinh.Core
             S("apiVuKhiKey", c => c.apiVuKhiKey, (c, v) => c.apiVuKhiKey = v),
             S("apiVuKhiPath", c => c.apiVuKhiPath, (c, v) => c.apiVuKhiPath = v),
 
+            S("apiSigLIPIP", c => c.apiSigLIPIP, (c, v) => c.apiSigLIPIP = v),
+            I("apiSigLIPPort", c => c.apiSigLIPPort, (c, v) => c.apiSigLIPPort = v),
+            S("apiSigLIPKey", c => c.apiSigLIPKey, (c, v) => c.apiSigLIPKey = v),
+            I("siglipTimeoutMs", c => c.siglipTimeoutMs, (c, v) => c.siglipTimeoutMs = v),
+
             S("apiDanhNhauIP", c => c.apiDanhNhauIP, (c, v) => c.apiDanhNhauIP = v),
             I("apiDanhNhauPort", c => c.apiDanhNhauPort, (c, v) => c.apiDanhNhauPort = v),
             S("apiDanhNhauKey", c => c.apiDanhNhauKey, (c, v) => c.apiDanhNhauKey = v),

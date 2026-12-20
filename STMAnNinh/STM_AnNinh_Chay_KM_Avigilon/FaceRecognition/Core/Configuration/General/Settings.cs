@@ -91,6 +91,9 @@ namespace STM_AnNinh.Core
             apiHeadIP = api.Ip ?? ""; apiHeadPort = api.Port; apiHeadKey = api.Key ?? ""; apiHeadPath = api.Path ?? "";
             api = s.WeaponApi ?? new ApiEndpointSettings(88);
             apiVuKhiIP = api.Ip ?? ""; apiVuKhiPort = api.Port; apiVuKhiKey = api.Key ?? ""; apiVuKhiPath = api.Path ?? "";
+            api = s.SigLIPApi ?? new ApiEndpointSettings(8010);
+            apiSigLIPIP = api.Ip ?? ""; apiSigLIPPort = api.Port; apiSigLIPKey = api.Key ?? "";
+            siglipTimeoutMs = s.SigLIPTimeoutMs > 0 ? s.SigLIPTimeoutMs : 2000;
             api = s.FightApi ?? new ApiEndpointSettings(89);
             apiDanhNhauIP = api.Ip ?? ""; apiDanhNhauPort = api.Port; apiDanhNhauKey = api.Key ?? ""; apiDanhNhauPath = api.Path ?? "";
             api = s.PoseApi ?? new ApiEndpointSettings(89);
@@ -140,6 +143,8 @@ namespace STM_AnNinh.Core
                 FaceEmotionApi = Endpoint(apiFaceEmotionIP, apiFaceEmotionPort, apiFaceEmotionKey, apiFaceEmotionPath),
                 HeadApi = Endpoint(apiHeadIP, apiHeadPort, apiHeadKey, apiHeadPath),
                 WeaponApi = Endpoint(apiVuKhiIP, apiVuKhiPort, apiVuKhiKey, apiVuKhiPath),
+                SigLIPApi = Endpoint(apiSigLIPIP, apiSigLIPPort, apiSigLIPKey, ""),
+                SigLIPTimeoutMs = siglipTimeoutMs,
                 FightApi = Endpoint(apiDanhNhauIP, apiDanhNhauPort, apiDanhNhauKey, apiDanhNhauPath),
                 PoseApi = Endpoint(apiPoseIP, apiPosePort, apiPoseKey, apiPosePath),
                 PlateApi = Endpoint(apiBienSoIP, apiBienSoPort, apiBienSoKey, apiBienSoPath),

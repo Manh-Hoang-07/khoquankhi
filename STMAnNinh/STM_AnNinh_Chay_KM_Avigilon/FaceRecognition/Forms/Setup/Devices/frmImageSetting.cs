@@ -58,6 +58,56 @@ namespace STM_AnNinh.Forms.Setup.Devices
 
             string[] colorNames = System.Enum.GetNames(typeof(KnownColor));
             cbxFontColor.Items.AddRange(colorNames);
+            TaoControlSigLIP();
+        }
+
+        // Xác nhận lại khói cháy bằng SigLIP: tạo bằng code (không sửa .resx), đặt dưới thanh ngưỡng khói
+        CheckBox chkFireSigLIP;
+        Label lblFireSigLIPScore, lblFireSigLIPScoreValue;
+        TrackBar trkFireSigLIPScore;
+
+        void TaoControlSigLIP()
+        {
+            bool en = StaticPool.language == "en-US";
+            int y = trkSmokeMinConfidence.Bottom + 4;
+            chkFireSigLIP = new CheckBox
+            {
+                Name = "chkFireSigLIP", AutoSize = false, Location = new Point(chkFireRecheck.Left, y), Size = new Size(400, 22),
+                Font = chkFireRecheck.Font, ForeColor = chkFireRecheck.ForeColor,
+                Text = en ? "Re-verify fire/smoke with SigLIP server" : "Xác nhận lại khói cháy bằng máy chủ SigLIP",
+            };
+            lblFireSigLIPScore = new Label
+            {
+                Name = "lblFireSigLIPScore", AutoSize = false, Location = new Point(lblSmokeMinConfidence.Left, y + 28), Size = lblSmokeMinConfidence.Size,
+                Font = lblSmokeMinConfidence.Font, ForeColor = lblSmokeMinConfidence.ForeColor,
+                Text = en ? "Minimum SigLIP score" : "Điểm SigLIP tối thiểu",
+            };
+            lblFireSigLIPScoreValue = new Label
+            {
+                Name = "lblFireSigLIPScoreValue", AutoSize = false, Location = new Point(lblSmokeMinConfidenceValue.Left, y + 28), Size = lblSmokeMinConfidenceValue.Size,
+                Font = lblSmokeMinConfidenceValue.Font, ForeColor = Color.Red, Text = "50%",
+            };
+            trkFireSigLIPScore = new TrackBar
+            {
+                Name = "trkFireSigLIPScore", Location = new Point(trkSmokeMinConfidence.Left, y + 45), Size = trkSmokeMinConfidence.Size,
+                Minimum = 0, Maximum = 100, TickFrequency = 5, Value = 50,
+            };
+            chkFireSigLIP.CheckedChanged += (s, e) =>
+            {
+                lblFireSigLIPScore.Enabled = trkFireSigLIPScore.Enabled = lblFireSigLIPScoreValue.Enabled = chkFireSigLIP.Checked;
+                btnSaveImageSetting.Enabled = true;
+            };
+            trkFireSigLIPScore.ValueChanged += (s, e) =>
+            {
+                lblFireSigLIPScoreValue.Text = trkFireSigLIPScore.Value == 0 ? (en ? "server" : "mặc định") : trkFireSigLIPScore.Value + "%";
+                btnSaveImageSetting.Enabled = true;
+            };
+            panelFireConfig.Controls.AddRange(new Control[] { chkFireSigLIP, lblFireSigLIPScore, lblFireSigLIPScoreValue, trkFireSigLIPScore });
+            panelFireConfig.Height = Math.Max(panelFireConfig.Height, trkFireSigLIPScore.Bottom + 4);
+            tabFire.AutoScroll = true;      // tab thấp hơn khung cài đặt thì cuộn được
+            new ToolTip().SetToolTip(chkFireSigLIP, en
+                ? "Rejected detections are still saved but marked as temporarily deleted and no alert is raised. If the server is down, alerts are raised as usual."
+                : "Không đạt thì vẫn lưu sự kiện nhưng đánh dấu xóa tạm, không bật cảnh báo. Máy chủ SigLIP lỗi thì vẫn cảnh báo như cũ.");
         }
         DiemGS diemGS_current = new DiemGS();
 
@@ -793,6 +843,9 @@ namespace STM_AnNinh.Forms.Setup.Devices
             chkFireLimitRegion.Checked = btnFireDraw.Visible = ai.gioiHan;
             StaticPool.SetValue(trkFireMinConfidence, ai.fireMinConfidence);
             StaticPool.SetValue(trkSmokeMinConfidence, ai.smokeMinConfidence);
+            chkFireSigLIP.Checked = ai.siglipRecheck;
+            StaticPool.SetValue(trkFireSigLIPScore, ai.siglipMinScore);
+            lblFireSigLIPScore.Enabled = trkFireSigLIPScore.Enabled = lblFireSigLIPScoreValue.Enabled = ai.siglipRecheck;
 
             StaticPool.SetValue(numCoveredInterval, ai.timerCameraBiChe);
             StaticPool.SetValue(numCoveredLock, ai.tgKhoaGiua2CBCamCheLienTiep);
@@ -850,6 +903,8 @@ namespace STM_AnNinh.Forms.Setup.Devices
             ai.gioiHan = chkFireLimitRegion.Checked;
             ai.fireMinConfidence = trkFireMinConfidence.Value;
             ai.smokeMinConfidence = trkSmokeMinConfidence.Value;
+            ai.siglipRecheck = chkFireSigLIP.Checked;
+            ai.siglipMinScore = trkFireSigLIPScore.Value;
 
             ai.timerCameraBiChe = (int)numCoveredInterval.Value;
             ai.tgKhoaGiua2CBCamCheLienTiep = (int)numCoveredLock.Value;

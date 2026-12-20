@@ -31,6 +31,9 @@ namespace STM_AnNinh.Models.Settings
         public ApiEndpointSettings FaceEmotionApi { get; set; } = new ApiEndpointSettings(89);
         public ApiEndpointSettings HeadApi { get; set; } = new ApiEndpointSettings(88);
         public ApiEndpointSettings WeaponApi { get; set; } = new ApiEndpointSettings(88);
+        /// <summary>Máy chủ SigLIP xác nhận lại khói cháy.</summary>
+        public ApiEndpointSettings SigLIPApi { get; set; } = new ApiEndpointSettings(8010);
+        public int SigLIPTimeoutMs { get; set; } = 2000;
         public ApiEndpointSettings FightApi { get; set; } = new ApiEndpointSettings(89);
         public ApiEndpointSettings PoseApi { get; set; } = new ApiEndpointSettings(89);
         public ApiEndpointSettings PlateApi { get; set; } = new ApiEndpointSettings(88);
