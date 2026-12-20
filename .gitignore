@@ -111,3 +111,6 @@ database.config
 
 # Bo cai do build-all-apps.ps1 gom ve
 /Dist/
+
+# bản sao dự án dùng riêng trên máy, không đưa lên git
+STMAnNinh/QuetAnNinh/
