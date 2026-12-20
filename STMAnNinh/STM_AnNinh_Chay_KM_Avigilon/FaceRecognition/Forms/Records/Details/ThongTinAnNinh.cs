@@ -5,6 +5,7 @@ using SilverSea.Video.Tools;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Logging;
 using STM_AnNinh.Core.Reports;
+using STM_AnNinh.Core.Security;
 using STM_AnNinh.Models.Results;
 
 namespace STM_AnNinh.Forms.Records.Details
@@ -52,6 +53,7 @@ namespace STM_AnNinh.Forms.Records.Details
             if (!ReportText.En) return;
             Text = "Security event information";
             btnCopyAnh.Text = "Save image";
+            btnAlertVideo.Text = "Alert video";
             lblKey_lblBienSo.Text = "Alert type";
             lblKey_lblNgayGio.Text = "Time";
         }
@@ -68,6 +70,10 @@ namespace STM_AnNinh.Forms.Records.Details
                 lblThongTin.Text = string.IsNullOrWhiteSpace(objectAN.TenCam) ? "—" : objectAN.TenCam;
                 lblNgayGio.Text = objectAN.EventDateTime.ToString("dd/MM/yyyy  HH:mm:ss");
                 ShowType(objectAN.LoaiBaoCao);
+                // chỉ các loại có tự ghi video (như báo cáo: đám đông, vũ khí, ngã, khói cháy)
+                bool coGhiVideo = objectAN.LoaiBaoCao == "khoi_chay" || objectAN.LoaiBaoCao == "vu_khi"
+                                  || objectAN.LoaiBaoCao == "dam_dong" || objectAN.LoaiBaoCao == "nga";
+                btnAlertVideo.Visible = coGhiVideo && !string.IsNullOrEmpty(objectAN.FileAnh) && AccessManager.Can("video.view");
                 mapCard.ShowLocation(objectAN.ViDo, objectAN.KinhDo);
 
                 picObject.Image = ReportImages.Load(objectAN.PathImageAIObj);
@@ -166,6 +172,16 @@ namespace STM_AnNinh.Forms.Records.Details
                 AppLog.Add(LogType.Error, LogModule.UI, "Không lưu được ảnh cảnh báo", ex);
                 MessageBox.Show(this, ex.Message);
             }
+        }
+
+        private async void btnAlertVideo_Click(object sender, EventArgs e)
+        {
+            // xem video thì không để popup tự đóng giữa chừng
+            timerAutoClose.Stop();
+            lblTime.Visible = false;
+            btnAlertVideo.Enabled = false;
+            try { await STM_AnNinh.Core.Video.AlertVideoPlayer.PlayAsync(this, objectAN.FileAnh); }
+            finally { btnAlertVideo.Enabled = true; }
         }
 
         private void timerAutoClose_Tick(object sender, EventArgs e)

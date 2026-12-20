@@ -149,6 +149,55 @@ namespace STM_AnNinh.Forms.Setup.Devices
             else if (!coAI && dangHien) tabControl1.TabPages.Remove(tabPage3);
         }
 
+        /// <summary>Điền "Link ghi hình" từ nguồn camera: rtsp thì chèn tài khoản, file thì lấy đường dẫn, còn lại tạo mẫu rtsp theo IP.</summary>
+        private void btnGoiYLinkGhiHinh_Click(object sender, EventArgs e)
+        {
+            if (currentCamera == null) return;
+            string link = GoiYLinkGhiHinh(currentCamera);
+            if (!string.IsNullOrWhiteSpace(txtLinkGhiHinh.Text) && txtLinkGhiHinh.Text.Trim() != link
+                && MessageBox.Show(this, "Thay link hiện tại bằng:\r\n" + AnMatKhau(link), "Gợi ý link ghi hình",
+                       MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
+            txtLinkGhiHinh.Text = link;
+            txtLinkGhiHinh.Focus();
+            // mẫu chưa có đường dẫn của hãng: chọn phần "/..." để người dùng gõ đè
+            int i = link.IndexOf("/...", StringComparison.Ordinal);
+            if (i >= 0) txtLinkGhiHinh.Select(i + 1, 3);
+            else txtLinkGhiHinh.SelectionStart = link.Length;
+        }
+
+        private static string GoiYLinkGhiHinh(Camera cam)
+        {
+            string src = (cam.VideoSource ?? "").Trim().Trim('"');
+            if (cam.CameraType == CameraType.VideoFile || (src.Length > 0 && System.IO.File.Exists(src)))
+                return src;
+
+            string user = cam.Login ?? "", pass = cam.Password ?? "";
+            string taiKhoan = user.Length == 0 ? "" : Uri.EscapeDataString(user) + (pass.Length > 0 ? ":" + Uri.EscapeDataString(pass) : "") + "@";
+
+            Uri uri;
+            if (Uri.TryCreate(src, UriKind.Absolute, out uri) && !uri.IsFile)
+            {
+                if (uri.Scheme.Equals("rtsp", StringComparison.OrdinalIgnoreCase))
+                {
+                    // nguồn đã là rtsp: dùng luôn, thêm tài khoản nếu link chưa có
+                    if (uri.UserInfo.Length > 0 || taiKhoan.Length == 0) return src;
+                    return "rtsp://" + taiKhoan + src.Substring("rtsp://".Length);
+                }
+                return "rtsp://" + taiKhoan + uri.Host + ":554/...";
+            }
+
+            // nguồn chỉ là IP / tên máy
+            if (src.Length > 0 && src.IndexOfAny(new[] { '/', '\\', ' ' }) < 0)
+                return "rtsp://" + taiKhoan + src.Split(':')[0] + ":554/...";
+            return "rtsp://" + (taiKhoan.Length > 0 ? taiKhoan : "admin:matkhau@") + "192.168.1.64:554/...";
+        }
+
+        private static string AnMatKhau(string link)
+        {
+            return System.Text.RegularExpressions.Regex.Replace(link, @"^(\w+://[^:/@]*:)[^@/]*@", "$1****@");
+        }
+
         private void frmImageSetting_Load(object sender, EventArgs e)
         {
             string loiCamera = null;
@@ -163,13 +212,27 @@ namespace STM_AnNinh.Forms.Setup.Devices
                     c.Visible = false;
                 groupBox8.Text = en ? "Alert video clip" : "Video đoạn cảnh báo";
                 groupBox8.Location = new Point(10, 10);
-                groupBox8.Size = new Size(560, 110);
+                groupBox8.Size = new Size(560, 135);
                 lblRecordSeconds.Text = en ? "Clip length (s)" : "Ghi video (giây)";
                 lblRecordSeconds.Location = new Point(40, 30);
                 numRecordSeconds.Location = new Point(167, 28);
                 label44.Location = new Point(84, 66);
                 txtLinkGhiHinh.Location = new Point(167, 63);
-                txtLinkGhiHinh.Width = 380;
+                txtLinkGhiHinh.Width = 298;
+                STM_AnNinh.Controls.Common.AppTheme.SetPlaceholder(txtLinkGhiHinh, "rtsp://user:matkhau@ip:554/...");
+                new ToolTip { AutoPopDelay = 20000 }.SetToolTip(txtLinkGhiHinh,
+                    "Luồng video dùng để cắt đoạn cảnh báo (ffmpeg đọc được). Mẫu theo hãng:\r\n" +
+                    "  Hikvision: rtsp://user:pass@IP:554/Streaming/Channels/101\r\n" +
+                    "  Dahua / KBVision: rtsp://user:pass@IP:554/cam/realmonitor?channel=1&subtype=0\r\n" +
+                    "  Uniview: rtsp://user:pass@IP:554/unicast/c1/s0/live\r\n" +
+                    "  Axis: rtsp://user:pass@IP/axis-media/media.amp\r\n" +
+                    "Mật khẩu có ký tự đặc biệt (@ : / #) thì bấm \"Gợi ý\" để tự mã hóa.\r\n" +
+                    "Camera nguồn là file video: nhập đường dẫn file.");
+                if (en)
+                {
+                    btnGoiYLinkGhiHinh.Text = "Suggest";
+                    lblGoiYLinkGhiHinh.Text = "Camera RTSP stream, e.g. rtsp://admin:pass@192.168.1.64:554/Streaming/Channels/101 (Hikvision)\r\nor a video file path. Click \"Suggest\" to fill from the camera source.";
+                }
 
                 // chỉ camera có bật chức năng AI (cảnh báo) mới cần ghi video: nhận dạng biển số / khuôn mặt thì không hiện tab
                 foreach (CheckBox cb in new[] { chkVungCam, chkDamDong, chkVuKhi, chkDanhNhau, chkRoiViTri, chkNga, chkChay, chkCameraBiChe })

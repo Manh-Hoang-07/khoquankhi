@@ -184,8 +184,9 @@ namespace STM_AnNinh.Cameras
         private DateTime thoiDiemBatDauPhat = DateTime.Now;
 
         /// <summary>
-        /// Ghi video cảnh báo ra <paramref name="output"/>. Camera thật: ghi luồng "Link ghi hình" từ lúc này.
+        /// Ghi video cảnh báo ra <paramref name="output"/> (không chặn). Camera thật: ghi luồng "Link ghi hình" từ lúc này.
         /// Camera nguồn là file video: cắt đoạn file đang phát tại <paramref name="eventTime"/> (link để trống thì dùng chính file nguồn).
+        /// Cảnh báo dồn dập, camera mất kết nối...: xem <see cref="STM_AnNinh.Core.Video.AlertVideoRecorder"/>.
         /// </summary>
         private void GhiVideoCanhBao(string output, DateTime eventTime)
         {
@@ -197,7 +198,19 @@ namespace STM_AnNinh.Cameras
                     link = currentCamera.VideoSource;
                 offset = Math.Max(0, (eventTime - thoiDiemBatDauPhat).TotalSeconds);
             }
-            ImageService.ghiHinhFileMp4(link, output, hieuUngAIs.recordSeconds, offset);
+            BoGhiVideo.Record(output, link, hieuUngAIs.recordSeconds, offset);
+        }
+
+        private STM_AnNinh.Core.Video.AlertVideoRecorder boGhiVideo;
+        private STM_AnNinh.Core.Video.AlertVideoRecorder BoGhiVideo
+        {
+            get
+            {
+                if (boGhiVideo == null)
+                    Interlocked.CompareExchange(ref boGhiVideo,
+                        new STM_AnNinh.Core.Video.AlertVideoRecorder(currentCamera != null ? currentCamera.Name + " (ID " + currentCamera.ID + ")" : ""), null);
+                return boGhiVideo;
+            }
         }
 
         public void Start()
