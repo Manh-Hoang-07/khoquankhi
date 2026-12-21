@@ -506,6 +506,15 @@
     <Compile Include="Forms\Admin\frmAbout.designer.cs">
       <DependentUpon>frmAbout.cs</DependentUpon>
     </Compile>
+    <Compile Include="Forms\Help\HelpForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Help\HelpForm.Designer.cs">
+      <DependentUpon>HelpForm.cs</DependentUpon>
+    </Compile>
+    <Content Include="Help\**\*.*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <Compile Include="Models\Domain\DiemGS.cs" />
     <Compile Include="Models\Domain\DiemGSCollection.cs" />
     <Compile Include="Models\Domain\TuKyThuatCollection.cs" />
@@ -1050,7 +1059,9 @@
     <Compile Include="Forms\Main\frmQuestion.Designer.cs">
       <DependentUpon>frmQuestion.cs</DependentUpon>
     </Compile>
-    <Compile Include="Forms\Main\MainForm.Statistics.cs" />
+    <Compile Include="Forms\Main\MainForm.Statistics.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Forms\Main\MainForm.cs">
       <SubType>Form</SubType>
     </Compile>

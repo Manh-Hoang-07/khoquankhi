@@ -1363,8 +1363,12 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
             ActivateSubMenuButton(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);
             foreach (Form f in panelBaoCao.Controls) { f.Hide(); }
 
-            icbHome_Click(this.icbTrangChu, null);
+            using (var help = new STM_KhaiThac_AnNinh.Forms.Help.HelpForm())
+            {
+                help.ShowDialog(this);
+            }
 
+            icbHome_Click(this.icbTrangChu, null);
         }
 
         private void icbTG_GioiThieu_Click(object sender, EventArgs e)
