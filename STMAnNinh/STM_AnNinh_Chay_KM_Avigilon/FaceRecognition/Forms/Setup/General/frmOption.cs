@@ -42,6 +42,7 @@ namespace STM_AnNinh.Forms.Setup.General
             lblSvcFIGHT.Text = en ? "Fighting" : "Đánh nhau";
             lblSvcPOSE.Text = en ? "Skeleton (pose)" : "Khung xương";
             lblSvcPLATE.Text = en ? "License plate" : "Biển số";
+            TaoDongSigLIP(en);
             var tip = new ToolTip();
             foreach (var b in new[] { btnFaceKey, btnFaceEmotionKey, btnHeadKey, btnVuKhiKey, btnDanhNhauKey, btnPoseKey, btnBienSoKey,
                 btnPersonKeyRestrictedArea, btnPersonKeyFall, btnPersonKeyLeftPosition, btnWeaponKey })
@@ -178,6 +179,48 @@ namespace STM_AnNinh.Forms.Setup.General
             LinkText(txtAPIVuKhiKey, txtWeaponKey);
             LinkText(txtVuKhiPath, txtWeaponPath);
             LinkValue(numAPIVuKhiPort, numWeaponPort);
+        }
+
+        // Máy chủ SigLIP xác nhận lại khói cháy: một dòng tạo bằng code dưới dòng vũ khí/khói cháy (không sửa .resx)
+        TextBox txtSigLIPIP, txtSigLIPKey;
+        NumericUpDown numSigLIPPort;
+
+        void TaoDongSigLIP(bool en)
+        {
+            var row = new Panel { Location = new Point(0, groupBoxKhoiChayVuKhi.Bottom + 2), Size = groupBoxKhoiChayVuKhi.Size, BackColor = groupBoxKhoiChayVuKhi.BackColor };
+            var lbl = new Label { Location = lblSvcWEAPON.Location, Size = lblSvcWEAPON.Size, Font = lblSvcWEAPON.Font, ForeColor = lblSvcWEAPON.ForeColor,
+                TextAlign = lblSvcWEAPON.TextAlign, Text = en ? "SigLIP re-verify server" : "Máy chủ SigLIP (xác nhận lại)" };
+            txtSigLIPIP = new TextBox { Location = txtAPIVuKhiIP.Location, Size = txtAPIVuKhiIP.Size, Font = txtAPIVuKhiIP.Font };
+            numSigLIPPort = new NumericUpDown { Location = numAPIVuKhiPort.Location, Size = numAPIVuKhiPort.Size, Font = numAPIVuKhiPort.Font, Minimum = 1, Maximum = 65535, Value = 8010 };
+            txtSigLIPKey = new TextBox { Location = txtAPIVuKhiKey.Location, Size = txtAPIVuKhiKey.Size, Font = txtAPIVuKhiKey.Font };
+            var btnTest = new Button { Location = new Point(btnVuKhiKey.Left, btnVuKhiKey.Top), Size = new Size(90, btnVuKhiKey.Height), Text = en ? "Test" : "Kiểm tra" };
+            var lblTest = new Label { Location = new Point(btnTest.Right + 8, btnTest.Top), Size = new Size(row.Width - btnTest.Right - 16, btnTest.Height),
+                Font = lblSvcWEAPON.Font, TextAlign = ContentAlignment.MiddleLeft, AutoEllipsis = true };
+            btnTest.Click += async (s, e) =>
+            {
+                string url = "http://" + txtSigLIPIP.Text + ":" + numSigLIPPort.Value + "/health";
+                btnTest.Enabled = false;
+                lblTest.ForeColor = SystemColors.GrayText;
+                lblTest.Text = en ? "Checking..." : "Đang kiểm tra...";
+                bool ok = false;
+                string thongTin = "";
+                try
+                {
+                    string ret = await System.Threading.Tasks.Task.Run(() => ImageService.sendGet(url));
+                    var j = string.IsNullOrEmpty(ret) ? null : Newtonsoft.Json.Linq.JObject.Parse(ret);
+                    ok = j != null && (string)j["message"] == "ok";
+                    if (j != null)
+                        thongTin = ((string)j["gpu"] ?? (string)j["device"] ?? "") + (ok ? "" : " - " + (string)j["message"]);
+                }
+                catch (Exception ex) { thongTin = ex.Message; }
+                lblTest.ForeColor = ok ? Color.Green : Color.Red;
+                lblTest.Text = (ok ? (en ? "Connected" : "Kết nối OK") : (en ? "Cannot connect" : "Không kết nối được"))
+                    + (string.IsNullOrEmpty(thongTin) ? "" : " (" + thongTin.Trim() + ")");
+                btnTest.Enabled = true;
+            };
+            row.Controls.AddRange(new Control[] { lbl, txtSigLIPIP, numSigLIPPort, txtSigLIPKey, btnTest, lblTest });
+            groupBoxKhoiChayVuKhi.Parent.Controls.Add(row);
+            lblNoteFireSmoke.Top = Math.Max(lblNoteFireSmoke.Top, row.Bottom + 6);
         }
 
         static void LinkText(params TextBox[] boxes)
@@ -345,6 +388,10 @@ namespace STM_AnNinh.Forms.Setup.General
                 txtAPIVuKhiKey.Text = AppState.configs.apiVuKhiKey;
                 if (!string.IsNullOrEmpty(AppState.configs.apiVuKhiPath))
                     txtVuKhiPath.Text = AppState.configs.apiVuKhiPath;
+
+                txtSigLIPIP.Text = AppState.configs.apiSigLIPIP;
+                StaticPool.SetValue(numSigLIPPort, AppState.configs.apiSigLIPPort);
+                txtSigLIPKey.Text = AppState.configs.apiSigLIPKey;
 
                 txtAPIDanhNhauIP.Text = AppState.configs.apiDanhNhauIP;
                 StaticPool.SetValue(numAPIDanhNhauPort, AppState.configs.apiDanhNhauPort);
@@ -519,6 +566,10 @@ namespace STM_AnNinh.Forms.Setup.General
             AppState.configs.apiVuKhiPort = (int)numAPIVuKhiPort.Value;
             AppState.configs.apiVuKhiKey = txtAPIVuKhiKey.Text;
             AppState.configs.apiVuKhiPath = txtVuKhiPath.Text;
+
+            AppState.configs.apiSigLIPIP = txtSigLIPIP.Text;
+            AppState.configs.apiSigLIPPort = (int)numSigLIPPort.Value;
+            AppState.configs.apiSigLIPKey = txtSigLIPKey.Text;
 
             AppState.configs.apiDanhNhauIP = txtAPIDanhNhauIP.Text;
             AppState.configs.apiDanhNhauPort = (int)numAPIDanhNhauPort.Value;

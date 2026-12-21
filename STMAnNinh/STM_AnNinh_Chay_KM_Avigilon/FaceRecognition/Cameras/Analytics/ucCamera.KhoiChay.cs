@@ -54,9 +54,11 @@ namespace STM_AnNinh.Cameras
             {
                 try
                 {
-                    bool[] duocXoa = await Task.WhenAll(cacVung.Select(vung => Task.Run(() => NhanDangAIKhoiChay(anh, ngayGio, vung, reCheck, gioiHan, timChay, timVuKhi))));
-                    // các vùng dùng chung một ảnh: chỉ xóa khi tất cả đã xong và không vùng nào phát hiện gì
-                    if (duocXoaAnh && duocXoa.All(x => x))
+                    KetQuaVungKhoiChay[] kqs = await Task.WhenAll(cacVung.Select(vung => Task.Run(() => NhanDangAIKhoiChay(anh, ngayGio, vung, reCheck, gioiHan, timChay, timVuKhi))));
+                    // xử lý sau khi đủ các vùng: box của cả lượt gửi SigLIP một lần
+                    bool coPhatHien = XuLyKetQuaKhoiChay(anh, ngayGio, gioiHan, kqs);
+                    // các vùng dùng chung một ảnh: chỉ xóa khi tất cả đã xong, không vùng nào lỗi và không phát hiện gì
+                    if (duocXoaAnh && !coPhatHien && kqs.All(k => !k.Loi))
                         XoaFileAnToan(anh);
                 }
                 catch (Exception ex)
@@ -70,10 +72,47 @@ namespace STM_AnNinh.Cameras
             });
         }
 
-        private bool NhanDangAIKhoiChay(string anhChupYeuCauNDKhoiChay, DateTime ngayGio, Rectangle recGioiHan, bool reCheck, bool gioiHan, bool timChay, bool timVuKhi)
+        /// <summary>Kết quả AI của một vùng trong lượt khói cháy.</summary>
+        private class KetQuaVungKhoiChay
         {
-            bool khongCoGi = false;     // AI không trả về gì cần giữ ảnh
-            bool coPhatHien = false;
+            public Rectangle Vung;
+            public TraLoiFull_AI_KhoiChay TraLoi;
+            public List<VuKhiChayAI> Chays = new List<VuKhiChayAI>();
+            public List<VuKhiChayAI> VuKhis = new List<VuKhiChayAI>();
+            public bool Loi;            // lỗi giữa chừng: giữ ảnh để worker dọn sau
+        }
+
+        /// <summary>
+        /// Xử lý kết quả của cả lượt: lọc vùng giới hạn, gửi SigLIP một lần cho mọi box khói cháy trong vùng,
+        /// khóa cảnh báo chỉ khi có box được xác nhận. Trả về true nếu có phát hiện (giữ ảnh).
+        /// </summary>
+        private bool XuLyKetQuaKhoiChay(string anh, DateTime ngayGio, bool gioiHan, KetQuaVungKhoiChay[] kqs)
+        {
+            // box ngoài vùng giới hạn bị bỏ ở XuLyPhatHien: không gửi SigLIP, không khóa cảnh báo
+            List<VuKhiChayAI> chaysTrongVung = kqs.SelectMany(k => k.Chays)
+                .Where(o => !gioiHan || check2Polygon(hieuUngAIs.polyVungChay, new Rectangle(o.rec_x, o.rec_y, o.rec_w, o.rec_h))).ToList();
+            // SigLIP loại (báo nhầm): vẫn lưu nhưng xóa tạm, không khóa cảnh báo tiếp theo
+            Dictionary<VuKhiChayAI, string> loaiBo = hieuUngAIs.siglipRecheck && chaysTrongVung.Count > 0
+                ? XacNhanSigLIP(anh, chaysTrongVung) : null;
+            if (chaysTrongVung.Any(o => loaiBo == null || !loaiBo.ContainsKey(o)))
+                lastTimeCoChay = DateTime.UtcNow;
+            if (kqs.Any(k => k.VuKhis.Count > 0))
+                lastTimeCoVuKhi = DateTime.UtcNow;
+
+            foreach (KetQuaVungKhoiChay k in kqs)
+            {
+                // vùng giới hạn chỉ cài cho khói cháy; vũ khí xét cả khung hình
+                if (k.Chays.Count > 0)
+                    XuLyPhatHien(EventTypes.FireSmoke, k.Chays, gioiHan, ngayGio, k.Vung, k.TraLoi, anh, loaiBo);
+                if (k.VuKhis.Count > 0)
+                    XuLyPhatHien(EventTypes.Weapon, k.VuKhis, false, ngayGio, k.Vung, k.TraLoi, anh);
+            }
+            return kqs.Any(k => k.Chays.Count > 0 || k.VuKhis.Count > 0);
+        }
+
+        private KetQuaVungKhoiChay NhanDangAIKhoiChay(string anhChupYeuCauNDKhoiChay, DateTime ngayGio, Rectangle recGioiHan, bool reCheck, bool gioiHan, bool timChay, bool timVuKhi)
+        {
+            var kq = new KetQuaVungKhoiChay { Vung = recGioiHan };
             try
             {
                 Stopwatch stopwatch = new Stopwatch();
@@ -124,7 +163,6 @@ namespace STM_AnNinh.Cameras
                         if (traLoiFull_AI_AnNinh == null || traLoiFull_AI_AnNinh.message != "ok")
                         {
                             AppLog.Add(LogType.Error, LogModule.AI, "AI khói cháy trả message không phải ok", data: new { cameraId = currentCamera.ID, api = diaChiAPI, response = retStr });
-                            khongCoGi = true;
                         }
                         else
                         {
@@ -132,34 +170,16 @@ namespace STM_AnNinh.Cameras
                             if (listKhoiChays != null && listKhoiChays.Count > 0)
                             {
                                 // lọc ngưỡng trước khi ghi lastTimeCoChay: kết quả bị loại không được khóa cảnh báo tiếp theo
-                                List<VuKhiChayAI> chays = listKhoiChays.Where(o => timChay && (o.tennhan == "fire" || o.tennhan == "smoke") && PassesMinConfidence(o)).ToList();
-                                List<VuKhiChayAI> vuKhis = listKhoiChays.Where(o => timVuKhi && (o.tennhan == "sung" || o.tennhan == "dao")).ToList();
-                                coPhatHien = chays.Count > 0 || vuKhis.Count > 0;
-                                khongCoGi = !coPhatHien;
-                                if (chays.Count > 0)
-                                    lastTimeCoChay = DateTime.UtcNow;
-                                if (vuKhis.Count > 0)
-                                    lastTimeCoVuKhi = DateTime.UtcNow;
-
-                                // vùng giới hạn chỉ cài cho khói cháy; vũ khí xét cả khung hình
-                                XuLyPhatHien(EventTypes.FireSmoke, chays, gioiHan, ngayGio, recGioiHan, traLoiFull_AI_AnNinh, anhChupYeuCauNDKhoiChay);
-                                XuLyPhatHien(EventTypes.Weapon, vuKhis, false, ngayGio, recGioiHan, traLoiFull_AI_AnNinh, anhChupYeuCauNDKhoiChay);
-                            }
-                            else
-                            {
-                                khongCoGi = true;
+                                kq.TraLoi = traLoiFull_AI_AnNinh;
+                                kq.Chays = listKhoiChays.Where(o => timChay && (o.tennhan == "fire" || o.tennhan == "smoke") && PassesMinConfidence(o)).ToList();
+                                kq.VuKhis = listKhoiChays.Where(o => timVuKhi && (o.tennhan == "sung" || o.tennhan == "dao")).ToList();
                             }
                         }
-                    }
-                    else
-                    {
-                        khongCoGi = true;
                     }
                 }
                 else
                 {
                     AppLog.Add(LogType.Error, LogModule.AI, "Gọi AI khói cháy thất bại", data: new { cameraId = currentCamera.ID, api = diaChiAPI + "/NhanDangKhoiChayAI", status = response.StatusCode.ToString(), error = response.ErrorMessage });
-                    khongCoGi = true;
                 }
 
                 AppLog.Add(LogType.Debug, LogModule.AI, "end NDNGUOI", data: new { cameraId = currentCamera.ID, cameraName = currentCamera.Name, ngayGio = ngayGio.ToString("dd/MM/yyyy HH:mm:ss.fff") });
@@ -167,13 +187,13 @@ namespace STM_AnNinh.Cameras
             catch (Exception ex)
             {
                 AppLog.Add(LogType.Error, LogModule.AI, "Lỗi nhanDangAINguoi", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
+                kq.Loi = true;
             }
             finally
             {
                 Interlocked.Decrement(ref numOfFireSmokeTask);
             }
-            // lỗi giữa chừng hoặc có phát hiện: không xóa, để worker dọn file xử lý sau
-            return khongCoGi && !coPhatHien;
+            return kq;
         }
 
         /// <summary>Lửa / khói có đạt độ tin cậy tối thiểu cấu hình cho camera không.</summary>
@@ -190,18 +210,61 @@ namespace STM_AnNinh.Cameras
             return false;
         }
 
-        /// <summary>Mỗi đối tượng AI trả về thành một sự kiện loại loaiSuKien.</summary>
-        private void XuLyPhatHien(int loaiSuKien, List<VuKhiChayAI> doiTuongs, bool gioiHan, DateTime ngayGio, Rectangle recGioiHan, TraLoiFull_AI_KhoiChay traLoi, string anhGoc)
+        /// <summary>
+        /// Gửi ảnh + các box khói cháy sang máy chủ SigLIP (AppSigLIP) để xác nhận lại.
+        /// Trả về các box bị loại kèm lý do; lỗi/timeout trả null = coi như cháy thật (không bỏ sót cảnh báo).
+        /// </summary>
+        private Dictionary<VuKhiChayAI, string> XacNhanSigLIP(string anh, List<VuKhiChayAI> chays)
+        {
+            string api = "http://" + AppState.configs.apiSigLIPIP + ":" + AppState.configs.apiSigLIPPort;
+            try
+            {
+                var client = new RestSharp.RestClient(api) { Timeout = AppState.configs.siglipTimeoutMs > 0 ? AppState.configs.siglipTimeoutMs : 2000 };
+                var request = new RestSharp.RestRequest("/verify", RestSharp.Method.POST);
+                request.AddFile("image", anh);
+                request.AddParameter("boxes", JsonConvert.SerializeObject(chays.Select(o => new { x = o.rec_x, y = o.rec_y, w = o.rec_w, h = o.rec_h, label = o.tennhan })));
+                if (hieuUngAIs.siglipMinScore > 0)
+                    request.AddParameter("threshold", hieuUngAIs.siglipMinScore.ToString(CultureInfo.InvariantCulture));
+                request.AddParameter("key", AppState.configs.apiSigLIPKey ?? "");
+                var response = client.Execute(request);
+                if (response.StatusCode != HttpStatusCode.OK)
+                {
+                    AppLog.Add(LogType.Error, LogModule.AI, "Gọi SigLIP thất bại, giữ cảnh báo", data: new { cameraId = currentCamera.ID, api, status = response.StatusCode.ToString(), error = response.ErrorMessage });
+                    return null;
+                }
+                var loaiBo = new Dictionary<VuKhiChayAI, string>();
+                foreach (var r in Newtonsoft.Json.Linq.JObject.Parse(response.Content)["results"])
+                {
+                    int i = (int)r["index"];
+                    if (i >= 0 && i < chays.Count && !(bool)r["is_fire"])
+                        loaiBo[chays[i]] = string.Format(CultureInfo.InvariantCulture, "SigLIP: score={0:0.00} ({1})", (double)r["score"], (string)r["top_prompt"]);
+                }
+                AppLog.Add(LogType.Debug, LogModule.AI, "SigLIP xác nhận khói cháy", data: new { cameraId = currentCamera.ID, total = chays.Count, rejected = loaiBo.Count, response = response.Content });
+                return loaiBo;
+            }
+            catch (Exception ex)
+            {
+                AppLog.Add(LogType.Error, LogModule.AI, "Lỗi XacNhanSigLIP, giữ cảnh báo", ex, new { cameraId = currentCamera.ID, api });
+                return null;
+            }
+        }
+
+        /// <summary>Mỗi đối tượng AI trả về thành một sự kiện loại loaiSuKien. loaiBo: box SigLIP loại -> lưu ở dạng xóa tạm.</summary>
+        private void XuLyPhatHien(int loaiSuKien, List<VuKhiChayAI> doiTuongs, bool gioiHan, DateTime ngayGio, Rectangle recGioiHan, TraLoiFull_AI_KhoiChay traLoi, string anhGoc, Dictionary<VuKhiChayAI, string> loaiBo = null)
         {
             List<Rectangle> recs = doiTuongs.Select(o => new Rectangle(o.rec_x, o.rec_y, o.rec_w, o.rec_h)).ToList();
             for (int i = 0; i < doiTuongs.Count; i++)
             {
                 if (!gioiHan || check2Polygon(hieuUngAIs.polyVungChay, recs[i]))
-                    XuLyKhoiChay(loaiSuKien, i + 1, ngayGio, recs[i], recGioiHan, recs, traLoi, anhGoc, doiTuongs[i]);
+                {
+                    string lyDoLoai = null;
+                    loaiBo?.TryGetValue(doiTuongs[i], out lyDoLoai);
+                    XuLyKhoiChay(loaiSuKien, i + 1, ngayGio, recs[i], recGioiHan, recs, traLoi, anhGoc, doiTuongs[i], lyDoLoai);
+                }
             }
         }
 
-        private void XuLyKhoiChay(int loaiSuKien, int countViPham,DateTime eventDateTime, Rectangle recCanhBao, Rectangle recGioiHan, List<Rectangle> listRecTaiNans, TraLoiFull_AI_KhoiChay traLoiFull_AI_AnNinh, string fileAnhGoc, VuKhiChayAI vuKhiChayAI)
+        private void XuLyKhoiChay(int loaiSuKien, int countViPham,DateTime eventDateTime, Rectangle recCanhBao, Rectangle recGioiHan, List<Rectangle> listRecTaiNans, TraLoiFull_AI_KhoiChay traLoiFull_AI_AnNinh, string fileAnhGoc, VuKhiChayAI vuKhiChayAI, string lyDoLoai = null)
         {
             try
             {
@@ -221,8 +284,8 @@ namespace STM_AnNinh.Cameras
                 Pen penRed = new Pen(Color.Red, 5);
                 Pen penYellow = new Pen(Color.Yellow, 5);
 
-                bool isXoaTam = false;
-                string lyDoBoBienSo = "";
+                bool isXoaTam = lyDoLoai != null;      // SigLIP cho là báo nhầm
+                string lyDoBoBienSo = lyDoLoai ?? "";
                 //xử lý trùng lập toa do                
 
                 if (!isXoaTam)
@@ -362,7 +425,7 @@ namespace STM_AnNinh.Cameras
                         kqKhoiChay.LoiViPham = vuKhiChayAI.tennhan;
                         kqKhoiChay.IdEvent = idEvent;
 
-                        if (NhanDangKhoiChayCompleteEvent != null)
+                        if (NhanDangKhoiChayCompleteEvent != null && !isXoaTam)
                         {
                             NhanDangKhoiChayCompleteEvent(this, kqKhoiChay);
                         }

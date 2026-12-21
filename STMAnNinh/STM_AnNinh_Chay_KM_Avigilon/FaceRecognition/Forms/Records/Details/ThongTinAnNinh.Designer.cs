@@ -24,6 +24,7 @@
             this.lblTieuDe = new System.Windows.Forms.Label();
             this.lblTime = new System.Windows.Forms.Label();
             this.btnCopyAnh = new STM_AnNinh.Controls.Common.RoundButton();
+            this.btnAlertVideo = new STM_AnNinh.Controls.Common.RoundButton();
             this.panelTop = new System.Windows.Forms.TableLayoutPanel();
             this.picObject = new System.Windows.Forms.PictureBox();
             this.picKM = new System.Windows.Forms.PictureBox();
@@ -94,17 +95,42 @@
             this.btnCopyAnh.UseVisualStyleBackColor = false;
             this.btnCopyAnh.Click += new System.EventHandler(this.btnCopyAnh_Click);
             this.btnCopyAnh.Name = "btnCopyAnh";
-            // 
+            //
+            // btnAlertVideo
+            //
+            this.btnAlertVideo.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.btnAlertVideo.BackColor = System.Drawing.Color.White;
+            this.btnAlertVideo.BorderColor = System.Drawing.Color.FromArgb(214, 220, 228);
+            this.btnAlertVideo.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnAlertVideo.FlatAppearance.BorderSize = 0;
+            this.btnAlertVideo.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(232, 240, 251);
+            this.btnAlertVideo.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnAlertVideo.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnAlertVideo.ForeColor = System.Drawing.Color.FromArgb(30, 36, 44);
+            this.btnAlertVideo.IconChar = FontAwesome.Sharp.IconChar.Film;
+            this.btnAlertVideo.IconColor = System.Drawing.Color.FromArgb(220, 53, 69);
+            this.btnAlertVideo.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            this.btnAlertVideo.IconSize = 18;
+            this.btnAlertVideo.Margin = new System.Windows.Forms.Padding(8, 0, 0, 0);
+            this.btnAlertVideo.Size = new System.Drawing.Size(150, 38);
+            this.btnAlertVideo.Text = "Video cảnh báo";
+            this.btnAlertVideo.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.btnAlertVideo.UseVisualStyleBackColor = false;
+            this.btnAlertVideo.Visible = false;
+            this.btnAlertVideo.Click += new System.EventHandler(this.btnAlertVideo_Click);
+            this.btnAlertVideo.Name = "btnAlertVideo";
+            //
             // panelTop
-            // 
-            this.panelTop.ColumnCount = 3;
+            //
+            this.panelTop.ColumnCount = 4;
             this.panelTop.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.panelTop.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
             this.panelTop.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
             this.panelTop.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
             this.panelTop.Controls.Add(this.lblTieuDe, 0, 0);
             this.panelTop.Controls.Add(this.lblTime, 1, 0);
-            this.panelTop.Controls.Add(this.btnCopyAnh, 2, 0);
+            this.panelTop.Controls.Add(this.btnAlertVideo, 2, 0);
+            this.panelTop.Controls.Add(this.btnCopyAnh, 3, 0);
             this.panelTop.BackColor = System.Drawing.Color.White;
             this.panelTop.Dock = System.Windows.Forms.DockStyle.Top;
             this.panelTop.Padding = new System.Windows.Forms.Padding(14, 9, 14, 9);
@@ -323,6 +349,7 @@
         private System.Windows.Forms.Label lblTieuDe;
         private System.Windows.Forms.Label lblTime;
         private STM_AnNinh.Controls.Common.RoundButton btnCopyAnh;
+        private STM_AnNinh.Controls.Common.RoundButton btnAlertVideo;
         private System.Windows.Forms.TableLayoutPanel panelTop;
         private System.Windows.Forms.PictureBox picObject;
         private System.Windows.Forms.PictureBox picKM;

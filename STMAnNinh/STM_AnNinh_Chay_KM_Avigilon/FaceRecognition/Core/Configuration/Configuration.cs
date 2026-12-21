@@ -147,6 +147,12 @@ namespace STM_AnNinh.Core
         public string apiVuKhiKey = "";
         public string apiVuKhiPath = "";
 
+        // máy chủ SigLIP xác nhận lại khói cháy (AppSigLIP)
+        public string apiSigLIPIP = "127.0.0.1";
+        public int apiSigLIPPort = 8010;
+        public string apiSigLIPKey = "";
+        public int siglipTimeoutMs = 2000;
+
         public string apiBienSoIP = "127.0.0.1";
         public int apiBienSoPort = 88;
         public string apiBienSoKey = "";

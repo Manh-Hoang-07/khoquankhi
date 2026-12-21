@@ -58,6 +58,56 @@ namespace STM_AnNinh.Forms.Setup.Devices
 
             string[] colorNames = System.Enum.GetNames(typeof(KnownColor));
             cbxFontColor.Items.AddRange(colorNames);
+            TaoControlSigLIP();
+        }
+
+        // Xác nhận lại khói cháy bằng SigLIP: tạo bằng code (không sửa .resx), đặt dưới thanh ngưỡng khói
+        CheckBox chkFireSigLIP;
+        Label lblFireSigLIPScore, lblFireSigLIPScoreValue;
+        TrackBar trkFireSigLIPScore;
+
+        void TaoControlSigLIP()
+        {
+            bool en = StaticPool.language == "en-US";
+            int y = trkSmokeMinConfidence.Bottom + 4;
+            chkFireSigLIP = new CheckBox
+            {
+                Name = "chkFireSigLIP", AutoSize = false, Location = new Point(chkFireRecheck.Left, y), Size = new Size(400, 22),
+                Font = chkFireRecheck.Font, ForeColor = chkFireRecheck.ForeColor,
+                Text = en ? "Re-verify fire/smoke with SigLIP server" : "Xác nhận lại khói cháy bằng máy chủ SigLIP",
+            };
+            lblFireSigLIPScore = new Label
+            {
+                Name = "lblFireSigLIPScore", AutoSize = false, Location = new Point(lblSmokeMinConfidence.Left, y + 28), Size = lblSmokeMinConfidence.Size,
+                Font = lblSmokeMinConfidence.Font, ForeColor = lblSmokeMinConfidence.ForeColor,
+                Text = en ? "Minimum SigLIP score" : "Điểm SigLIP tối thiểu",
+            };
+            lblFireSigLIPScoreValue = new Label
+            {
+                Name = "lblFireSigLIPScoreValue", AutoSize = false, Location = new Point(lblSmokeMinConfidenceValue.Left, y + 28), Size = lblSmokeMinConfidenceValue.Size,
+                Font = lblSmokeMinConfidenceValue.Font, ForeColor = Color.Red, Text = "50%",
+            };
+            trkFireSigLIPScore = new TrackBar
+            {
+                Name = "trkFireSigLIPScore", Location = new Point(trkSmokeMinConfidence.Left, y + 45), Size = trkSmokeMinConfidence.Size,
+                Minimum = 0, Maximum = 100, TickFrequency = 5, Value = 50,
+            };
+            chkFireSigLIP.CheckedChanged += (s, e) =>
+            {
+                lblFireSigLIPScore.Enabled = trkFireSigLIPScore.Enabled = lblFireSigLIPScoreValue.Enabled = chkFireSigLIP.Checked;
+                btnSaveImageSetting.Enabled = true;
+            };
+            trkFireSigLIPScore.ValueChanged += (s, e) =>
+            {
+                lblFireSigLIPScoreValue.Text = trkFireSigLIPScore.Value == 0 ? (en ? "server" : "mặc định") : trkFireSigLIPScore.Value + "%";
+                btnSaveImageSetting.Enabled = true;
+            };
+            panelFireConfig.Controls.AddRange(new Control[] { chkFireSigLIP, lblFireSigLIPScore, lblFireSigLIPScoreValue, trkFireSigLIPScore });
+            panelFireConfig.Height = Math.Max(panelFireConfig.Height, trkFireSigLIPScore.Bottom + 4);
+            tabFire.AutoScroll = true;      // tab thấp hơn khung cài đặt thì cuộn được
+            new ToolTip().SetToolTip(chkFireSigLIP, en
+                ? "Rejected detections are still saved but marked as temporarily deleted and no alert is raised. If the server is down, alerts are raised as usual."
+                : "Không đạt thì vẫn lưu sự kiện nhưng đánh dấu xóa tạm, không bật cảnh báo. Máy chủ SigLIP lỗi thì vẫn cảnh báo như cũ.");
         }
         DiemGS diemGS_current = new DiemGS();
 
@@ -99,6 +149,55 @@ namespace STM_AnNinh.Forms.Setup.Devices
             else if (!coAI && dangHien) tabControl1.TabPages.Remove(tabPage3);
         }
 
+        /// <summary>Điền "Link ghi hình" từ nguồn camera: rtsp thì chèn tài khoản, file thì lấy đường dẫn, còn lại tạo mẫu rtsp theo IP.</summary>
+        private void btnGoiYLinkGhiHinh_Click(object sender, EventArgs e)
+        {
+            if (currentCamera == null) return;
+            string link = GoiYLinkGhiHinh(currentCamera);
+            if (!string.IsNullOrWhiteSpace(txtLinkGhiHinh.Text) && txtLinkGhiHinh.Text.Trim() != link
+                && MessageBox.Show(this, "Thay link hiện tại bằng:\r\n" + AnMatKhau(link), "Gợi ý link ghi hình",
+                       MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
+            txtLinkGhiHinh.Text = link;
+            txtLinkGhiHinh.Focus();
+            // mẫu chưa có đường dẫn của hãng: chọn phần "/..." để người dùng gõ đè
+            int i = link.IndexOf("/...", StringComparison.Ordinal);
+            if (i >= 0) txtLinkGhiHinh.Select(i + 1, 3);
+            else txtLinkGhiHinh.SelectionStart = link.Length;
+        }
+
+        private static string GoiYLinkGhiHinh(Camera cam)
+        {
+            string src = (cam.VideoSource ?? "").Trim().Trim('"');
+            if (cam.CameraType == CameraType.VideoFile || (src.Length > 0 && System.IO.File.Exists(src)))
+                return src;
+
+            string user = cam.Login ?? "", pass = cam.Password ?? "";
+            string taiKhoan = user.Length == 0 ? "" : Uri.EscapeDataString(user) + (pass.Length > 0 ? ":" + Uri.EscapeDataString(pass) : "") + "@";
+
+            Uri uri;
+            if (Uri.TryCreate(src, UriKind.Absolute, out uri) && !uri.IsFile)
+            {
+                if (uri.Scheme.Equals("rtsp", StringComparison.OrdinalIgnoreCase))
+                {
+                    // nguồn đã là rtsp: dùng luôn, thêm tài khoản nếu link chưa có
+                    if (uri.UserInfo.Length > 0 || taiKhoan.Length == 0) return src;
+                    return "rtsp://" + taiKhoan + src.Substring("rtsp://".Length);
+                }
+                return "rtsp://" + taiKhoan + uri.Host + ":554/...";
+            }
+
+            // nguồn chỉ là IP / tên máy
+            if (src.Length > 0 && src.IndexOfAny(new[] { '/', '\\', ' ' }) < 0)
+                return "rtsp://" + taiKhoan + src.Split(':')[0] + ":554/...";
+            return "rtsp://" + (taiKhoan.Length > 0 ? taiKhoan : "admin:matkhau@") + "192.168.1.64:554/...";
+        }
+
+        private static string AnMatKhau(string link)
+        {
+            return System.Text.RegularExpressions.Regex.Replace(link, @"^(\w+://[^:/@]*:)[^@/]*@", "$1****@");
+        }
+
         private void frmImageSetting_Load(object sender, EventArgs e)
         {
             string loiCamera = null;
@@ -113,13 +212,27 @@ namespace STM_AnNinh.Forms.Setup.Devices
                     c.Visible = false;
                 groupBox8.Text = en ? "Alert video clip" : "Video đoạn cảnh báo";
                 groupBox8.Location = new Point(10, 10);
-                groupBox8.Size = new Size(560, 110);
+                groupBox8.Size = new Size(560, 135);
                 lblRecordSeconds.Text = en ? "Clip length (s)" : "Ghi video (giây)";
                 lblRecordSeconds.Location = new Point(40, 30);
                 numRecordSeconds.Location = new Point(167, 28);
                 label44.Location = new Point(84, 66);
                 txtLinkGhiHinh.Location = new Point(167, 63);
-                txtLinkGhiHinh.Width = 380;
+                txtLinkGhiHinh.Width = 298;
+                STM_AnNinh.Controls.Common.AppTheme.SetPlaceholder(txtLinkGhiHinh, "rtsp://user:matkhau@ip:554/...");
+                new ToolTip { AutoPopDelay = 20000 }.SetToolTip(txtLinkGhiHinh,
+                    "Luồng video dùng để cắt đoạn cảnh báo (ffmpeg đọc được). Mẫu theo hãng:\r\n" +
+                    "  Hikvision: rtsp://user:pass@IP:554/Streaming/Channels/101\r\n" +
+                    "  Dahua / KBVision: rtsp://user:pass@IP:554/cam/realmonitor?channel=1&subtype=0\r\n" +
+                    "  Uniview: rtsp://user:pass@IP:554/unicast/c1/s0/live\r\n" +
+                    "  Axis: rtsp://user:pass@IP/axis-media/media.amp\r\n" +
+                    "Mật khẩu có ký tự đặc biệt (@ : / #) thì bấm \"Gợi ý\" để tự mã hóa.\r\n" +
+                    "Camera nguồn là file video: nhập đường dẫn file.");
+                if (en)
+                {
+                    btnGoiYLinkGhiHinh.Text = "Suggest";
+                    lblGoiYLinkGhiHinh.Text = "Camera RTSP stream, e.g. rtsp://admin:pass@192.168.1.64:554/Streaming/Channels/101 (Hikvision)\r\nor a video file path. Click \"Suggest\" to fill from the camera source.";
+                }
 
                 // chỉ camera có bật chức năng AI (cảnh báo) mới cần ghi video: nhận dạng biển số / khuôn mặt thì không hiện tab
                 foreach (CheckBox cb in new[] { chkVungCam, chkDamDong, chkVuKhi, chkDanhNhau, chkRoiViTri, chkNga, chkChay, chkCameraBiChe })
@@ -793,6 +906,9 @@ namespace STM_AnNinh.Forms.Setup.Devices
             chkFireLimitRegion.Checked = btnFireDraw.Visible = ai.gioiHan;
             StaticPool.SetValue(trkFireMinConfidence, ai.fireMinConfidence);
             StaticPool.SetValue(trkSmokeMinConfidence, ai.smokeMinConfidence);
+            chkFireSigLIP.Checked = ai.siglipRecheck;
+            StaticPool.SetValue(trkFireSigLIPScore, ai.siglipMinScore);
+            lblFireSigLIPScore.Enabled = trkFireSigLIPScore.Enabled = lblFireSigLIPScoreValue.Enabled = ai.siglipRecheck;
 
             StaticPool.SetValue(numCoveredInterval, ai.timerCameraBiChe);
             StaticPool.SetValue(numCoveredLock, ai.tgKhoaGiua2CBCamCheLienTiep);
@@ -850,6 +966,8 @@ namespace STM_AnNinh.Forms.Setup.Devices
             ai.gioiHan = chkFireLimitRegion.Checked;
             ai.fireMinConfidence = trkFireMinConfidence.Value;
             ai.smokeMinConfidence = trkSmokeMinConfidence.Value;
+            ai.siglipRecheck = chkFireSigLIP.Checked;
+            ai.siglipMinScore = trkFireSigLIPScore.Value;
 
             ai.timerCameraBiChe = (int)numCoveredInterval.Value;
             ai.tgKhoaGiua2CBCamCheLienTiep = (int)numCoveredLock.Value;

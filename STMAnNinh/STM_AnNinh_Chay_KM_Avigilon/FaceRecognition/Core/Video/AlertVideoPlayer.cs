@@ -34,6 +34,27 @@ namespace STM_AnNinh.Core.Video
             try
             {
                 string target = string.IsNullOrWhiteSpace(imagePath) ? "" : ReportImages.Locate(imagePath + ".mp4");
+                // file chỉ mang tên .mp4 khi đã ghi xong (ghi vào .part.mp4 rồi đổi tên); đang ghi thì báo rõ thay vì mở file hỏng
+                // (trạng thái chỉ biết được trên máy xử lý đã ghi; máy khác chỉ thấy có hay chưa có file)
+                string local = string.IsNullOrWhiteSpace(imagePath) ? "" : imagePath + ".mp4";
+                if (local != "" && !File.Exists(local))
+                {
+                    int left;
+                    if (AlertVideoStatus.TryGetRecording(local, out left))
+                    {
+                        Info(owner, title, ReportText.T(
+                            "Video cảnh báo đang được ghi, còn khoảng " + left + " giây nữa mới xem được.",
+                            "The alert video is still being recorded. It will be ready in about " + left + " seconds."));
+                        return;
+                    }
+                    string error = AlertVideoStatus.GetError(local);
+                    if (error != null)
+                    {
+                        Info(owner, title, ReportText.T("Không ghi được video cho cảnh báo này.", "No video was recorded for this alert.")
+                            + Environment.NewLine + Environment.NewLine + error);
+                        return;
+                    }
+                }
                 bool ok = false;
                 if (target.StartsWith("http", StringComparison.OrdinalIgnoreCase))
                     ok = await Task.Run(() => UrlExists(target));

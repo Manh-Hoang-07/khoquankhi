@@ -327,6 +327,8 @@
             this.hdr_groupBox8 = new System.Windows.Forms.Label();
             this.line_groupBox8 = new System.Windows.Forms.Panel();
             this.txtLinkGhiHinh = new System.Windows.Forms.TextBox();
+            this.btnGoiYLinkGhiHinh = new System.Windows.Forms.Button();
+            this.lblGoiYLinkGhiHinh = new System.Windows.Forms.Label();
             this.lblRecordSeconds = new System.Windows.Forms.Label();
             this.numRecordSeconds = new System.Windows.Forms.NumericUpDown();
             this.label44 = new System.Windows.Forms.Label();
@@ -1663,6 +1665,8 @@
             // 
             resources.ApplyResources(this.groupBox8, "groupBox8");
             this.groupBox8.Controls.Add(this.txtLinkGhiHinh);
+            this.groupBox8.Controls.Add(this.btnGoiYLinkGhiHinh);
+            this.groupBox8.Controls.Add(this.lblGoiYLinkGhiHinh);
             this.groupBox8.Controls.Add(this.lblRecordSeconds);
             this.groupBox8.Controls.Add(this.numRecordSeconds);
             this.groupBox8.Controls.Add(this.label44);
@@ -1685,6 +1689,26 @@
             this.txtLinkGhiHinh.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.txtLinkGhiHinh.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
             this.txtLinkGhiHinh.AutoSize = false;
+            //
+            // btnGoiYLinkGhiHinh
+            //
+            this.btnGoiYLinkGhiHinh.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnGoiYLinkGhiHinh.Location = new System.Drawing.Point(472, 62);
+            this.btnGoiYLinkGhiHinh.Name = "btnGoiYLinkGhiHinh";
+            this.btnGoiYLinkGhiHinh.Size = new System.Drawing.Size(75, 25);
+            this.btnGoiYLinkGhiHinh.Text = "Gợi ý";
+            this.btnGoiYLinkGhiHinh.UseVisualStyleBackColor = true;
+            this.btnGoiYLinkGhiHinh.Click += new System.EventHandler(this.btnGoiYLinkGhiHinh_Click);
+            //
+            // lblGoiYLinkGhiHinh
+            //
+            this.lblGoiYLinkGhiHinh.AutoSize = false;
+            this.lblGoiYLinkGhiHinh.Font = new System.Drawing.Font("Segoe UI", 8.25F);
+            this.lblGoiYLinkGhiHinh.ForeColor = System.Drawing.Color.DimGray;
+            this.lblGoiYLinkGhiHinh.Location = new System.Drawing.Point(167, 90);
+            this.lblGoiYLinkGhiHinh.Name = "lblGoiYLinkGhiHinh";
+            this.lblGoiYLinkGhiHinh.Size = new System.Drawing.Size(380, 34);
+            this.lblGoiYLinkGhiHinh.Text = "Luồng RTSP của camera, vd: rtsp://admin:matkhau@192.168.1.64:554/Streaming/Channels/101 (Hikvision)\r\nhoặc đường dẫn file video. Bấm \"Gợi ý\" để lấy từ nguồn camera.";
             //
             // lblRecordSeconds
             //
@@ -3568,6 +3592,8 @@
         private System.Windows.Forms.Label label31;
         private System.Windows.Forms.Panel groupBox8;
         private System.Windows.Forms.TextBox txtLinkGhiHinh;
+        private System.Windows.Forms.Button btnGoiYLinkGhiHinh;
+        private System.Windows.Forms.Label lblGoiYLinkGhiHinh;
         private System.Windows.Forms.Label label44;
         private System.Windows.Forms.NumericUpDown numGateID;
         private System.Windows.Forms.NumericUpDown numHuongGiamSat;
