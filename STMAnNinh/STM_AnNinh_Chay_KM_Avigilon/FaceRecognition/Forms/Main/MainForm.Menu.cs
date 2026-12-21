@@ -451,6 +451,15 @@ namespace STM_AnNinh.Forms.Main
 
         private void miHelp_Click(object sender, EventArgs e)
         {
+            OpenUserGuide();
+        }
+
+        private void OpenUserGuide()
+        {
+            using (var help = new STM_AnNinh.Forms.Help.HelpForm())
+            {
+                help.ShowDialog(this);
+            }
         }
 
         #region about
@@ -674,6 +683,7 @@ namespace STM_AnNinh.Forms.Main
         #region Menu con trong mục Trợ giúp
         private void icbTG_HDSD_Click(object sender, EventArgs e)
         {
+            OpenUserGuide();
         }
 
         private void icbTG_GioiThieu_Click(object sender, EventArgs e)
