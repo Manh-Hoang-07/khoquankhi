@@ -743,11 +743,6 @@ namespace STM_AnNinh.Forms.Setup.General
         #endregion
 
         #region lưu / đóng
-        private void chkHienMatKhau_CheckedChanged(object sender, EventArgs e)
-        {
-            txtPassword.UseSystemPasswordChar = !chkHienMatKhau.Checked;
-        }
-
         private void btnLuu_Click(object sender, EventArgs e)
         {
             if (!dbReady || cboMay.SelectedItem == null)

@@ -361,11 +361,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
         }
         #endregion
 
-        private void chkShowPassword_CheckedChanged(object sender, EventArgs e)
-        {
-            txtPassword.UseSystemPasswordChar = !chkShowPassword.Checked;
-        }
-
         private async void btnSave_Click(object sender, EventArgs e)
         {
             if (txtServer.Text.Trim() == "" || txtDatabase.Text.Trim() == "" || txtUser.Text.Trim() == "")

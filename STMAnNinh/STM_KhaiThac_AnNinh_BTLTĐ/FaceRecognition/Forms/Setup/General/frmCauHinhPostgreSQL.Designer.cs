@@ -24,7 +24,6 @@
             this.lblVmsDbPort = new System.Windows.Forms.Label();
             this.btnTestServers = new System.Windows.Forms.Button();
             this.lblImagePort = new System.Windows.Forms.Label();
-            this.chkShowPassword = new System.Windows.Forms.CheckBox();
             this.lblPort = new System.Windows.Forms.Label();
             this.grpDatabase = new System.Windows.Forms.GroupBox();
             this.tabs = new System.Windows.Forms.TabControl();
@@ -173,16 +172,6 @@
             this.lblImagePort.AutoSize = true;
             this.lblImagePort.Location = new System.Drawing.Point(410, 25);
             this.lblImagePort.Text = "Cổng:";
-            this.grpDatabase.Controls.Add(this.chkShowPassword);
-            // 
-            // chkShowPassword
-            // 
-            this.chkShowPassword.Name = "chkShowPassword";
-            this.chkShowPassword.AutoSize = true;
-            this.chkShowPassword.Location = new System.Drawing.Point(410, 123);
-            this.chkShowPassword.Text = "Hiện mật khẩu";
-            this.chkShowPassword.UseVisualStyleBackColor = true;
-            this.chkShowPassword.CheckedChanged += new System.EventHandler(this.chkShowPassword_CheckedChanged);
             this.grpDatabase.Controls.Add(this.lblPort);
             // 
             // lblPort
@@ -910,7 +899,6 @@
         private System.Windows.Forms.Button btnCancel;
         private System.Windows.Forms.GroupBox grpDatabase;
         private System.Windows.Forms.Label lblPort;
-        private System.Windows.Forms.CheckBox chkShowPassword;
         private System.Windows.Forms.Label lblImagePort;
         private System.Windows.Forms.Button btnTestServers;
         private System.Windows.Forms.Label lblVmsDbPort;

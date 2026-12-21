@@ -176,6 +176,7 @@ namespace STM_CanhBao.Integration.Mqtt
 
         public async void Subscribe()
         {
+            if (managedMqttClientSubscriber == null) return;
             var topicFilter = new MqttTopicFilter
             {
                 Topic = topic,
@@ -185,6 +186,8 @@ namespace STM_CanhBao.Integration.Mqtt
         }
         public async void Subscribe(string topic)
         {
+            // Chưa Start (chưa nhập máy chủ MQTT) thì chưa có client để đăng ký
+            if (managedMqttClientSubscriber == null) return;
             var topicFilter = new MqttTopicFilter
             {
                 Topic = topic,
@@ -199,8 +202,7 @@ namespace STM_CanhBao.Integration.Mqtt
         /// <param name="x">The MQTT client connected event args.</param>
         private void OnSubscriberConnected(MqttClientConnectedEventArgs x)
         {
-            //MessageBox.Show("Subscriber Connected", "ConnectHandler", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            //this.BeginInvoke((MethodInvoker)delegate { label1.Text = "Subscriber Connected"; });
+            AppLog.Add(LogType.Info, LogModule.Mqtt, "Bộ nhận MQTT đã kết nối tới " + serverIP + ":" + serverPort);
         }
 
         /// <summary>
@@ -209,10 +211,7 @@ namespace STM_CanhBao.Integration.Mqtt
         /// <param name="x">The MQTT client disconnected event args.</param>
         private void OnSubscriberDisconnected(MqttClientDisconnectedEventArgs x)
         {
-            //MessageBox.Show("Subscriber Disconnected", "ConnectHandler", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            //this.BeginInvoke((MethodInvoker)delegate {
-            //    label1.Text = "Subscriber Connected";
-            //});
+            AppLog.Add(LogType.Warning, LogModule.Mqtt, "Bộ nhận MQTT mất kết nối tới " + serverIP + ":" + serverPort, x.Exception);
         }
 
         /// <summary>
@@ -226,8 +225,15 @@ namespace STM_CanhBao.Integration.Mqtt
             string item = x.ApplicationMessage.ConvertPayloadToString();
             string topic = x.ApplicationMessage.Topic;
 
-            if (NewAIEvent != null)
-                NewAIEvent(this, topic, item);
+            try
+            {
+                if (NewAIEvent != null)
+                    NewAIEvent(this, topic, item);
+            }
+            catch (Exception ex)
+            {
+                AppLog.Add(LogType.Error, LogModule.Mqtt, "Lỗi xử lý tin MQTT topic " + topic, ex);
+            }
 
             //AppState.mqtt_Subscriber.Subscribe("BienSo");
             //AppState.mqtt_Subscriber.Subscribe("BienSoCanhBao");

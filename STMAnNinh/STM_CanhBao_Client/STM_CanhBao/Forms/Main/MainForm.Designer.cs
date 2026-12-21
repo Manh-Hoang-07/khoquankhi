@@ -482,6 +482,7 @@
             this.miTuKyThuat,
             this.miMayTinhCanGiamSat});
             this.miKhaiBao.Enabled = false;
+            this.miKhaiBao.Visible = false;
             this.miKhaiBao.Name = "miKhaiBao";
             this.miKhaiBao.Size = new System.Drawing.Size(72, 20);
             this.miKhaiBao.Text = "Khai báo";

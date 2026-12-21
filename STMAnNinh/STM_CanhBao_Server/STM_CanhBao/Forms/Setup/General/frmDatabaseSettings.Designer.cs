@@ -20,7 +20,6 @@ namespace STM_CanhBao.Forms.Setup.General
             this.pnlFooter = new System.Windows.Forms.Panel();
             this.btnTestMqtt = new System.Windows.Forms.Button();
             this.grpMqtt = new System.Windows.Forms.GroupBox();
-            this.chkShowPassword = new System.Windows.Forms.CheckBox();
             this.grpDatabase = new System.Windows.Forms.GroupBox();
             this.components = new System.ComponentModel.Container();
             this.tabs = new System.Windows.Forms.TabControl();
@@ -96,17 +95,6 @@ namespace STM_CanhBao.Forms.Setup.General
             this.grpMqtt.Size = new System.Drawing.Size(610, 206);
             this.grpMqtt.TabStop = false;
             this.grpMqtt.Text = "Máy chủ sự kiện thời gian thực (MQTT)";
-            this.grpDatabase.Controls.Add(this.chkShowPassword);
-            // 
-            // chkShowPassword
-            // 
-            this.chkShowPassword.Name = "chkShowPassword";
-            this.chkShowPassword.AutoSize = true;
-            this.chkShowPassword.Location = new System.Drawing.Point(410, 123);
-            this.chkShowPassword.TabIndex = 11;
-            this.chkShowPassword.Text = "Hiện mật khẩu";
-            this.chkShowPassword.UseVisualStyleBackColor = true;
-            this.chkShowPassword.CheckedChanged += new System.EventHandler(this.chkShowPassword_CheckedChanged);
             this.grpDatabase.Controls.Add(this.btnTest);
             this.grpDatabase.Controls.Add(this.lblPasswordHint);
             this.grpDatabase.Controls.Add(this.txtPassword);
@@ -416,7 +404,6 @@ namespace STM_CanhBao.Forms.Setup.General
         private System.Windows.Forms.Button btnCancel;
         private System.Windows.Forms.ToolTip toolTip;
         private System.Windows.Forms.GroupBox grpDatabase;
-        private System.Windows.Forms.CheckBox chkShowPassword;
         private System.Windows.Forms.GroupBox grpMqtt;
         private System.Windows.Forms.Button btnTestMqtt;
         private System.Windows.Forms.Panel pnlFooter;

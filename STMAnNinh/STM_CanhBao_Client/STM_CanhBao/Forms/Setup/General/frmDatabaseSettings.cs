@@ -124,11 +124,6 @@ namespace STM_CanhBao.Forms.Setup.General
             return result;
         }
 
-        private void chkShowPassword_CheckedChanged(object sender, EventArgs e)
-        {
-            txtPassword.UseSystemPasswordChar = !chkShowPassword.Checked;
-        }
-
         private async void btnTest_Click(object sender, EventArgs e)
         {
             if (tabs.SelectedTab == tabMqtt) await TestMqttAsync();

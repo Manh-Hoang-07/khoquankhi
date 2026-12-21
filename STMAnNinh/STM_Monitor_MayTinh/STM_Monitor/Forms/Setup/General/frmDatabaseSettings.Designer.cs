@@ -18,7 +18,6 @@
         private void InitializeComponent()
         {
             this.pnlFooter = new System.Windows.Forms.Panel();
-            this.chkShowPassword = new System.Windows.Forms.CheckBox();
             this.grpDatabase = new System.Windows.Forms.GroupBox();
             this.tabDatabase = new System.Windows.Forms.TabPage();
             this.tabs = new System.Windows.Forms.TabControl();
@@ -52,17 +51,6 @@
             this.pnlFooter.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.pnlFooter.Location = new System.Drawing.Point(0, 310);
             this.pnlFooter.Size = new System.Drawing.Size(664, 48);
-            this.grpDatabase.Controls.Add(this.chkShowPassword);
-            // 
-            // chkShowPassword
-            // 
-            this.chkShowPassword.Name = "chkShowPassword";
-            this.chkShowPassword.AutoSize = true;
-            this.chkShowPassword.Location = new System.Drawing.Point(410, 123);
-            this.chkShowPassword.TabIndex = 11;
-            this.chkShowPassword.Text = "Hiện mật khẩu";
-            this.chkShowPassword.UseVisualStyleBackColor = true;
-            this.chkShowPassword.CheckedChanged += new System.EventHandler(this.chkShowPassword_CheckedChanged);
             this.grpDatabase.Controls.Add(this.btnTest);
             this.grpDatabase.Controls.Add(this.lblPasswordHint);
             this.grpDatabase.Controls.Add(this.txtPassword);
@@ -282,7 +270,6 @@
         private System.Windows.Forms.TabControl tabs;
         private System.Windows.Forms.TabPage tabDatabase;
         private System.Windows.Forms.GroupBox grpDatabase;
-        private System.Windows.Forms.CheckBox chkShowPassword;
         private System.Windows.Forms.Panel pnlFooter;
     }
 }

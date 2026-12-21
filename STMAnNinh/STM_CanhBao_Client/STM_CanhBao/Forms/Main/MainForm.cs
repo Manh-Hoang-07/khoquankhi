@@ -174,20 +174,20 @@ namespace STM_CanhBao.Forms.Main
             else
             {
                 btndangNhap.Enabled = true;
-                btndangXuat.Enabled = msReport.Enabled = miKhaiBao.Enabled = false;
-                miQuanLyNguoiDung.Enabled = miOption.Enabled = false;
+                btndangXuat.Enabled = false;
+                ApplyUserPermissions();
             }
         }
 
         private void btnDangXuat_Click(object sender, EventArgs e)
         {
             btndangNhap.Enabled = true;
-            btndangXuat.Enabled = msReport.Enabled = miKhaiBao.Enabled = false;
-            miQuanLyNguoiDung.Enabled = miOption.Enabled = miDoiMatKhau.Enabled = false;
+            btndangXuat.Enabled = false;
 
             //panelBaoCao.Controls.Clear();
             tsUserName.Text = "Chưa đăng nhập";
             AccessManager.currentUser = null;
+            ApplyUserPermissions();
             //frmLogin frm = new frmLogin();
             //frm.ShowDialog();
         }
@@ -535,10 +535,11 @@ namespace STM_CanhBao.Forms.Main
                 // Không có user đăng nhập - disable tất cả
                 btndangNhap.Enabled = true;
                 btndangXuat.Enabled = false;
-                msReport.Enabled = false;
-                miKhaiBao.Enabled = false;
-                miQuanLyNguoiDung.Enabled = false;
-                miOption.Enabled = false;
+                // chưa đăng nhập: ẩn các menu cần quyền
+                msReport.Visible = false;
+                miKhaiBao.Visible = false;
+                miQuanLyNguoiDung.Visible = false;
+                miOption.Visible = false;
                 miDoiMatKhau.Enabled = false;
                 return;
             }
@@ -553,11 +554,12 @@ namespace STM_CanhBao.Forms.Main
             miDoiMatKhau.Enabled = true;
 
             // Chức năng không có quyền thì ẩn hẳn
-            miQuanLyNguoiDung.Enabled = miOption.Enabled = msReport.Enabled = miKhaiBao.Enabled = true;
+            miQuanLyNguoiDung.Enabled = miOption.Enabled = msReport.Enabled = true;
             miQuanLyNguoiDung.Visible = user.Has("user.manage");
             miOption.Visible = user.Has("system.option");
             msReport.Visible = user.Has("device_alert_report.view");
-            miKhaiBao.Visible = user.Has("device.manage");
+            // Khai báo thiết bị chỉ làm ở máy chủ: máy trạm không hiện menu Khai báo
+            miKhaiBao.Visible = false;
         }
         private void miDoiMatKhau_Click(object sender, EventArgs e)
         {

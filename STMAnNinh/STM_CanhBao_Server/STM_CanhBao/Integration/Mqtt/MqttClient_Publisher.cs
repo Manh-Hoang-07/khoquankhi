@@ -300,8 +300,7 @@ namespace STM_CanhBao.Integration.Mqtt
         /// <param name="x">The MQTT client connected event args.</param>
         private void OnPublisherConnected(MqttClientConnectedEventArgs x)
         {
-            //MessageBox.Show("Publisher Connected", "ConnectHandler", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            //this.BeginInvoke((MethodInvoker)delegate { label1.Text = "Publisher Connected"; });
+            AppLog.Add(LogType.Info, LogModule.Mqtt, "Bộ gửi MQTT đã kết nối tới " + serverIP + ":" + serverPort);
         }
 
         /// <summary>
@@ -310,8 +309,7 @@ namespace STM_CanhBao.Integration.Mqtt
         /// <param name="x">The MQTT client disconnected event args.</param>
         private void OnPublisherDisconnected(MqttClientDisconnectedEventArgs x)
         {
-            //MessageBox.Show("Publisher Disconnected", "ConnectHandler", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            //this.BeginInvoke((MethodInvoker)delegate { label1.Text = "Publisher Disconnected"; });
+            AppLog.Add(LogType.Warning, LogModule.Mqtt, "Bộ gửi MQTT mất kết nối tới " + serverIP + ":" + serverPort, x.Exception);
         }
 
         /// <summary>

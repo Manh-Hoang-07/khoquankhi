@@ -48,7 +48,6 @@ namespace STM_AnNinh.Forms.Setup.General
             this.lblTrangThai = new System.Windows.Forms.Label();
             this.btnTaoNangCap = new System.Windows.Forms.Button();
             this.btnKiemTra = new System.Windows.Forms.Button();
-            this.chkHienMatKhau = new System.Windows.Forms.CheckBox();
             this.txtPassword = new System.Windows.Forms.TextBox();
             this.lblPassword = new System.Windows.Forms.Label();
             this.numTimeout = new System.Windows.Forms.NumericUpDown();
@@ -330,7 +329,6 @@ namespace STM_AnNinh.Forms.Setup.General
             this.grpKetNoi.Controls.Add(this.lblTrangThai);
             this.grpKetNoi.Controls.Add(this.btnTaoNangCap);
             this.grpKetNoi.Controls.Add(this.btnKiemTra);
-            this.grpKetNoi.Controls.Add(this.chkHienMatKhau);
             this.grpKetNoi.Controls.Add(this.txtPassword);
             this.grpKetNoi.Controls.Add(this.lblPassword);
             this.grpKetNoi.Controls.Add(this.numTimeout);
@@ -382,18 +380,6 @@ namespace STM_AnNinh.Forms.Setup.General
             this.btnKiemTra.Text = "Kiểm tra kết nối";
             this.btnKiemTra.UseVisualStyleBackColor = true;
             this.btnKiemTra.Click += new System.EventHandler(this.btnKiemTra_Click);
-            //
-            // chkHienMatKhau
-            //
-            this.chkHienMatKhau.AutoSize = true;
-            this.chkHienMatKhau.Location = new System.Drawing.Point(410, 124);
-            this.chkHienMatKhau.Name = "chkHienMatKhau";
-            this.chkHienMatKhau.Size = new System.Drawing.Size(103, 19);
-            this.chkHienMatKhau.TabIndex = 14;
-            this.chkHienMatKhau.TabStop = false;
-            this.chkHienMatKhau.Text = "Hiện mật khẩu";
-            this.chkHienMatKhau.UseVisualStyleBackColor = true;
-            this.chkHienMatKhau.CheckedChanged += new System.EventHandler(this.chkHienMatKhau_CheckedChanged);
             //
             // txtPassword
             //
@@ -1368,7 +1354,6 @@ namespace STM_AnNinh.Forms.Setup.General
         private System.Windows.Forms.NumericUpDown numTimeout;
         private System.Windows.Forms.Label lblPassword;
         private System.Windows.Forms.TextBox txtPassword;
-        private System.Windows.Forms.CheckBox chkHienMatKhau;
         private System.Windows.Forms.Button btnKiemTra;
         private System.Windows.Forms.Button btnTaoNangCap;
         private System.Windows.Forms.Label lblTrangThai;
