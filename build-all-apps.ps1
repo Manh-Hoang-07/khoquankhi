@@ -1,4 +1,4 @@
-﻿# Build 6 phần mềm và gom bộ cài vào thư mục Dist\ ở gốc kho.
+﻿# Build 6 phần mềm và gom bộ cài vào thư mục D:\BienBac\Softwares\Khoqk.
 # Chạy:  powershell -ExecutionPolicy Bypass -File build-all-apps.ps1 [-App AvigilonPlate,AvigilonFireSmoke,KhaiThac,Server,Client,Monitor] [-Parallel]
 # -NoProtect: đóng gói bản chưa qua .NET Reactor, chỉ để thử.
 # Cần: Visual Studio (MSBuild), Inno Setup 6, .NET Reactor có license. NuGet đã restore sẵn.
@@ -6,7 +6,7 @@
 param(
     [string[]]$App = @('AvigilonPlate', 'AvigilonFireSmoke', 'KhaiThac', 'Server', 'Client', 'Monitor'),
     [switch]$NoProtect,
-    [switch]$Parallel,   # build cùng lúc, log riêng từng nhóm ở Dist\logs\
+    [switch]$Parallel,   # build cùng lúc, log riêng từng nhóm ở <thư mục đích>\logs\
     [string]$MSBuild = 'C:\Program Files\Microsoft Visual Studio\18\Insiders\MSBuild\Current\Bin\MSBuild.exe',
     [string]$ResultFile  # dùng nội bộ: tiến trình con ghi kết quả ra đây
 )
@@ -14,7 +14,7 @@ $ErrorActionPreference = 'Stop'
 # tiến trình con ghi log UTF-8 để không vỡ tiếng Việt
 if ($ResultFile) { [Console]::OutputEncoding = [Text.Encoding]::UTF8 }
 $src = Join-Path $PSScriptRoot 'STMAnNinh'
-$dist = Join-Path $PSScriptRoot 'Dist'
+$dist = 'D:\BienBac\Softwares\Khoqk'
 $avigilon = Join-Path $src 'STM_AnNinh_Chay_KM_Avigilon'
 New-Item -ItemType Directory -Force $dist | Out-Null
 
@@ -26,6 +26,32 @@ $apps = @{
     Server            = @{ Dir = 'STM_CanhBao_Server'; Name = 'CanhBaoServer'; Project = 'STM_CanhBao\STM_CanhBao.csproj'; Platform = 'x86' }
     Client            = @{ Dir = 'STM_CanhBao_Client'; Name = 'CanhBaoClient'; Project = 'STM_CanhBao\STM_CanhBao.csproj'; Platform = 'x86' }
     Monitor           = @{ Dir = 'STM_Monitor_MayTinh'; Name = 'Monitor'; Project = 'STM_Monitor\STM_Monitor.csproj'; Platform = 'x86' }
+}
+
+# Không truyền -App (ví dụ bấm đúp build-all-apps.bat): hiện menu để chọn app cần build.
+if (-not $PSBoundParameters.ContainsKey('App') -and -not $ResultFile) {
+    $order = @('AvigilonPlate', 'AvigilonFireSmoke', 'KhaiThac', 'Server', 'Client', 'Monitor')
+    Write-Host "`nChọn app cần build:" -ForegroundColor Cyan
+    for ($i = 0; $i -lt $order.Count; $i++) { Write-Host ("  {0}. {1}" -f ($i + 1), $order[$i]) }
+    Write-Host "  A. Tất cả"
+    Write-Host "  Q. Thoát"
+    $answer = (Read-Host "Nhập số (nhiều app cách nhau bằng dấu phẩy, ví dụ 1,3,6), A hoặc Q").Trim()
+    if ($answer -eq '' -or $answer -match '^[Qq]$') { return }
+    if ($answer -match '^[Aa]$') { $App = $order }
+    else {
+        $picked = @()
+        foreach ($token in ($answer -split '[,\s]+' | Where-Object { $_ })) {
+            $n = 0
+            if (-not [int]::TryParse($token, [ref]$n) -or $n -lt 1 -or $n -gt $order.Count) { throw "Lựa chọn không hợp lệ: $token" }
+            $picked += $order[$n - 1]
+        }
+        $App = @($picked | Select-Object -Unique)
+    }
+    if ($App.Count -gt 1 -and -not $Parallel) {
+        $p = (Read-Host "Build cùng lúc cho nhanh? (y/N)").Trim()
+        if ($p -match '^[Yy]') { $Parallel = $true }
+    }
+    Write-Host "Sẽ build: $($App -join ', ')" -ForegroundColor Yellow
 }
 
 # powershell -File nhận "A,B" thành một chuỗi nên tự tách rồi kiểm tra tên
