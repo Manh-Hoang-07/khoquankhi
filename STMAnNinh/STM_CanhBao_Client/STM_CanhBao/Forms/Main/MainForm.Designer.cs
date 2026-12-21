@@ -74,7 +74,6 @@
             this.miMayTinhCanGiamSat = new System.Windows.Forms.ToolStripMenuItem();
             this.msReport = new System.Windows.Forms.ToolStripMenuItem();
             this.GuidingToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.RegisterToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.UserGuideToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.giớiThiệuToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.flpMayTinhBox = new System.Windows.Forms.FlowLayoutPanel();
@@ -521,21 +520,12 @@
             // GuidingToolStripMenuItem
             // 
             this.GuidingToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.RegisterToolStripMenuItem,
             this.UserGuideToolStripMenuItem,
             this.giớiThiệuToolStripMenuItem});
             this.GuidingToolStripMenuItem.Name = "GuidingToolStripMenuItem";
             this.GuidingToolStripMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Alt | System.Windows.Forms.Keys.S)));
             this.GuidingToolStripMenuItem.Size = new System.Drawing.Size(69, 20);
             this.GuidingToolStripMenuItem.Text = "Trợ &giúp";
-            // 
-            // RegisterToolStripMenuItem
-            // 
-            this.RegisterToolStripMenuItem.Image = ((System.Drawing.Image)(resources.GetObject("RegisterToolStripMenuItem.Image")));
-            this.RegisterToolStripMenuItem.Name = "RegisterToolStripMenuItem";
-            this.RegisterToolStripMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Alt | System.Windows.Forms.Keys.F1)));
-            this.RegisterToolStripMenuItem.Size = new System.Drawing.Size(234, 22);
-            this.RegisterToolStripMenuItem.Text = "Đăng ký";
             // 
             // UserGuideToolStripMenuItem
             // 
@@ -544,6 +534,7 @@
             this.UserGuideToolStripMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Alt | System.Windows.Forms.Keys.F2)));
             this.UserGuideToolStripMenuItem.Size = new System.Drawing.Size(234, 22);
             this.UserGuideToolStripMenuItem.Text = "Hướng dẫn sử dụng";
+            this.UserGuideToolStripMenuItem.Click += new System.EventHandler(this.UserGuideToolStripMenuItem_Click);
             // 
             // giớiThiệuToolStripMenuItem
             // 
@@ -639,7 +630,6 @@
         private System.Windows.Forms.ToolStripMenuItem miExit;
         private System.Windows.Forms.ToolStripMenuItem msReport;
         private System.Windows.Forms.ToolStripMenuItem GuidingToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem RegisterToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem UserGuideToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem giớiThiệuToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem miKhaiBao;

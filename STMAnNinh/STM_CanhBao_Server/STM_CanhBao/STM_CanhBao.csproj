@@ -296,6 +296,12 @@
     </Compile>
     <Compile Include="Models\Domain\DiemGiamSatCollection.cs" />
     <Compile Include="Models\Domain\DiemGiamSat.cs" />
+    <Compile Include="Forms\Help\HelpForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Help\HelpForm.Designer.cs">
+      <DependentUpon>HelpForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="Forms\Admin\frmAbout.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -427,6 +433,9 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\NG_.png" />
+    <Content Include="Help\**\*.*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <Content Include="STMCanhBao.ico" />
     <None Include="Resources\Settings.ico" />
     <None Include="Resources\logoclock.png" />

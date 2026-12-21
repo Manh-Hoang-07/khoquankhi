@@ -330,6 +330,14 @@ namespace STM_CanhBao.Forms.Main
             frm.ShowDialog();
         }
 
+        private void UserGuideToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            using (var help = new STM_CanhBao.Forms.Help.HelpForm())
+            {
+                help.ShowDialog(this);
+            }
+        }
+
         private void giớiThiệuToolStripMenuItem_Click(object sender, EventArgs e)
         {
             frmAbout frm = new frmAbout();
