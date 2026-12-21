@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>Tùy chọn</title><link rel="stylesheet" href="../style.css"></head>
+<body>
+<h1>Tùy chọn</h1>
+<p>Chọn <b>Hệ thống → Tùy chọn</b> để mở cửa sổ cài đặt, gồm 5 tab. Sau khi chỉnh, bấm <b>Lưu</b> để áp dụng; bấm <b>Đóng</b> để thoát. Dòng dưới cùng cửa sổ hiển thị <b>IP máy tính</b> đang chạy phần mềm.</p>
+
+<h2>1. Thiết lập chung</h2>
+<img src="../images/he-thong-tuy-chon-thiet-lap-chung.png" alt="Thiết lập chung">
+<p class="cap">Hình 1. Tab Thiết lập chung.</p>
+<table>
+<tr><th>Mục</th><th>Ý nghĩa</th></tr>
+<tr><td>Chu kỳ xử lý nhận dạng tự động (ms)</td><td>Khoảng thời gian giữa hai lần xử lý nhận dạng.</td></tr>
+<tr><td>Giới hạn tổng thời gian nhận dạng AI (mili giây)</td><td>Thời gian tối đa chờ kết quả nhận dạng.</td></tr>
+<tr><td>Thời gian gom nhóm (giây)</td><td>Các sự kiện trong khoảng này được gom thành một nhóm.</td></tr>
+<tr><td>Giới hạn số bản ghi phân trang</td><td>Số dòng tối đa trên một trang danh sách.</td></tr>
+<tr><td>Gửi cảnh báo qua Email / Zalo / loa</td><td>Bật kênh gửi cảnh báo tương ứng.</td></tr>
+<tr><td>Đẩy sự kiện thời gian thực lên MQ</td><td>Chuyển sự kiện sang hệ thống khác qua hàng đợi thông điệp.</td></tr>
+<tr><td>Bản đồ</td><td>Chọn <b>Google Maps</b> hoặc <b>Tùy chọn</b> (máy chủ bản đồ trong mạng LAN, nhập địa chỉ rồi bấm <b>Kiểm tra</b>).</td></tr>
+</table>
+
+<h2>2. Hiển thị</h2>
+<img src="../images/he-thong-tuy-chon-hien-thi.png" alt="Hiển thị">
+<p class="cap">Hình 2. Tab Hiển thị.</p>
+<table>
+<tr><th>Mục</th><th>Ý nghĩa</th></tr>
+<tr><td>Thời gian đếm ngược cảnh báo (giây)</td><td>Thời gian hiển thị cảnh báo trên màn hình.</td></tr>
+<tr><td>Hiện thị Popup</td><td>Bật cửa sổ nổi khi có cảnh báo.</td></tr>
+<tr><td>Phát âm thanh cảnh báo</td><td>Bật âm thanh; dùng <b>Chọn file âm</b> để chọn tệp và <b>Kiểm tra âm thanh cảnh báo</b> để nghe thử.</td></tr>
+<tr><td>Số sự kiện hiển thị mỗi vùng</td><td>Số sự kiện tối đa ở vùng xử lý và vùng cảnh báo.</td></tr>
+<tr><td>Lưới video</td><td>Số hàng và số cột để xếp các camera trên Trang chủ.</td></tr>
+<tr><td>Kích cỡ các vùng hiển thị (%)</td><td>Tỷ lệ chiều rộng của vùng Camera, Cảnh báo, Biển số, An ninh. Bấm <b>Mặc định</b> để trả về giá trị ban đầu.</td></tr>
+</table>
+
+<h2>3. Lưu trữ</h2>
+<img src="../images/he-thong-tuy-chon-luu-tru.png" alt="Lưu trữ">
+<p class="cap">Hình 3. Tab Lưu trữ.</p>
+<ul>
+<li><b>Thư mục lưu ảnh, video</b>: danh sách thư mục, dung lượng còn trống, số camera dùng thư mục đó. Dùng <b>Thêm thư mục…</b>, <b>Xóa</b>, <b>Đặt làm mặc định</b> để quản lý.</li>
+<li>Thư mục lưu của từng camera được chọn trong <a href="thiet-lap-camera.html">Thiết lập camera</a>.</li>
+<li><b>Xóa dữ liệu cũ (ghi đè)</b>: chọn <b>Không xóa</b>, <b>Xóa theo thời gian</b> (số ngày) hoặc <b>Xóa theo dung lượng trống tối thiểu</b> (số GB).</li>
+</ul>
+<div class="warn">Dữ liệu đã bị xóa tự động không khôi phục được. Hãy chọn số ngày hoặc dung lượng phù hợp với nhu cầu lưu trữ.</div>
+
+<h2>4. Máy chủ &amp; nhận dạng</h2>
+<img src="../images/he-thong-tuy-chon-may-chu.png" alt="Máy chủ và nhận dạng">
+<p class="cap">Hình 4. Tab Máy chủ &amp; nhận dạng (địa chỉ và khóa đã được làm mờ).</p>
+<p>Khai báo máy chủ nhận dạng theo từng chức năng (tab con <b>Biển số</b>, <b>Khói cháy</b>): <b>IP máy chủ</b>, <b>Cổng</b>, <b>Khóa kích hoạt</b> và <b>Đường dẫn chương trình</b>. Tùy chọn <b>Cảnh báo BS không đúng định dạng</b> bật cảnh báo với biển số sai định dạng.</p>
+
+<h2>5. Đơn vị sử dụng</h2>
+<img src="../images/he-thong-tuy-chon-don-vi.png" alt="Đơn vị sử dụng">
+<p class="cap">Hình 5. Tab Đơn vị sử dụng.</p>
+<p>Nhập thông tin đơn vị (tên, địa chỉ, điện thoại, website), chọn logo bằng <b>Mở file…</b>. Phần <b>Thông tin đơn vị sử dụng trong tiêu đề của các báo cáo</b> (tên công ty, địa chỉ) sẽ in ở đầu các báo cáo xuất ra.</p>
+</body></html>
