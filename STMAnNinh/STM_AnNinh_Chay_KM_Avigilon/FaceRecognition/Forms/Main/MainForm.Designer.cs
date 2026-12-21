@@ -92,12 +92,7 @@ namespace STM_AnNinh.Forms.Main
             this.lblVach = new System.Windows.Forms.Label();
             this.chkHienThiAnh = new System.Windows.Forms.CheckBox();
             this.headerAccountButton = new FontAwesome.Sharp.IconButton();
-            this.headerAccountMenu = new System.Windows.Forms.ContextMenuStrip(this.components);
-            this.headerAccountName = new System.Windows.Forms.ToolStripLabel();
-            this.headerAccountSeparator = new System.Windows.Forms.ToolStripSeparator();
-            this.headerLoginItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.headerChangePasswordItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.headerLogoutItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.icbDangXuat = new FontAwesome.Sharp.IconButton();
             this.headerLanguageButton = new FontAwesome.Sharp.IconButton();
             this.headerLanguageMenu = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.headerVietnameseItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -166,7 +161,6 @@ namespace STM_AnNinh.Forms.Main
             this.panelMenu.SuspendLayout();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.iconCurrentChildForm)).BeginInit();
-            this.headerAccountMenu.SuspendLayout();
             this.headerLanguageMenu.SuspendLayout();
             this.menuStrip1.SuspendLayout();
             this.panelTilebar.SuspendLayout();
@@ -756,6 +750,7 @@ namespace STM_AnNinh.Forms.Main
             this.icbNon.IconFont = FontAwesome.Sharp.IconFont.Auto;
             this.icbNon.IconSize = 30;
             this.icbNon.Name = "icbNon";
+            this.icbNon.Visible = false;
             this.icbNon.Tag = "";
             this.icbNon.UseVisualStyleBackColor = false;
             // 
@@ -774,6 +769,8 @@ namespace STM_AnNinh.Forms.Main
             this.panelMenu.Controls.Add(this.icbHeThong);
             this.panelMenu.Controls.Add(this.icbTrangChu);
             this.panelMenu.Controls.Add(this.panel1);
+            this.panelMenu.Controls.Add(this.headerAccountButton);
+            this.panelMenu.Controls.Add(this.icbDangXuat);
             this.panelMenu.Name = "panelMenu";
             // 
             // panel1
@@ -813,6 +810,7 @@ namespace STM_AnNinh.Forms.Main
             this.lblRuningMode.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.lblRuningMode.ForeColor = System.Drawing.Color.White;
             this.lblRuningMode.Name = "lblRuningMode";
+            this.lblRuningMode.Visible = false;
             // 
             // btnMenu
             // 
@@ -846,7 +844,7 @@ namespace STM_AnNinh.Forms.Main
             // 
             resources.ApplyResources(this.headerAccountButton, "headerAccountButton");
             this.headerAccountButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(31)))), ((int)(((byte)(65)))));
-            this.headerAccountButton.ContextMenuStrip = this.headerAccountMenu;
+            this.headerAccountButton.ForeColor = System.Drawing.Color.White;
             this.headerAccountButton.Cursor = System.Windows.Forms.Cursors.Hand;
             this.headerAccountButton.FlatAppearance.BorderSize = 0;
             this.headerAccountButton.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(110)))), ((int)(((byte)(180)))));
@@ -854,52 +852,30 @@ namespace STM_AnNinh.Forms.Main
             this.headerAccountButton.IconChar = FontAwesome.Sharp.IconChar.CircleUser;
             this.headerAccountButton.IconColor = System.Drawing.Color.White;
             this.headerAccountButton.IconFont = FontAwesome.Sharp.IconFont.Auto;
-            this.headerAccountButton.IconSize = 24;
+            this.headerAccountButton.IconSize = 30;
             this.headerAccountButton.Name = "headerAccountButton";
             this.headerAccountButton.TabStop = false;
             this.headerAccountButton.UseVisualStyleBackColor = false;
             this.headerAccountButton.Click += new System.EventHandler(this.HeaderAccountButton_Click);
             // 
-            // headerAccountMenu
+            // icbDangXuat
             // 
-            this.headerAccountMenu.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.headerAccountName,
-            this.headerAccountSeparator,
-            this.headerLoginItem,
-            this.headerChangePasswordItem,
-            this.headerLogoutItem});
-            this.headerAccountMenu.Name = "headerAccountMenu";
-            resources.ApplyResources(this.headerAccountMenu, "headerAccountMenu");
-            // 
-            // headerAccountName
-            // 
-            this.headerAccountName.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(79)))), ((int)(((byte)(159)))));
-            this.headerAccountName.Margin = new System.Windows.Forms.Padding(0, 6, 0, 6);
-            this.headerAccountName.Name = "headerAccountName";
-            resources.ApplyResources(this.headerAccountName, "headerAccountName");
-            // 
-            // headerAccountSeparator
-            // 
-            this.headerAccountSeparator.Name = "headerAccountSeparator";
-            resources.ApplyResources(this.headerAccountSeparator, "headerAccountSeparator");
-            // 
-            // headerLoginItem
-            // 
-            this.headerLoginItem.Name = "headerLoginItem";
-            resources.ApplyResources(this.headerLoginItem, "headerLoginItem");
-            this.headerLoginItem.Click += new System.EventHandler(this.miLogin_Click);
-            // 
-            // headerChangePasswordItem
-            // 
-            this.headerChangePasswordItem.Name = "headerChangePasswordItem";
-            resources.ApplyResources(this.headerChangePasswordItem, "headerChangePasswordItem");
-            this.headerChangePasswordItem.Click += new System.EventHandler(this.miChangePassword_Click);
-            // 
-            // headerLogoutItem
-            // 
-            this.headerLogoutItem.Name = "headerLogoutItem";
-            resources.ApplyResources(this.headerLogoutItem, "headerLogoutItem");
-            this.headerLogoutItem.Click += new System.EventHandler(this.miLogout_Click);
+            resources.ApplyResources(this.icbDangXuat, "icbDangXuat");
+            this.icbDangXuat.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(31)))), ((int)(((byte)(65)))));
+            this.icbDangXuat.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.icbDangXuat.FlatAppearance.BorderSize = 0;
+            this.icbDangXuat.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(110)))), ((int)(((byte)(180)))));
+            this.icbDangXuat.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(110)))), ((int)(((byte)(180)))));
+            this.icbDangXuat.ForeColor = System.Drawing.Color.White;
+            this.icbDangXuat.IconChar = FontAwesome.Sharp.IconChar.RightFromBracket;
+            this.icbDangXuat.IconColor = System.Drawing.Color.White;
+            this.icbDangXuat.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            this.icbDangXuat.IconSize = 30;
+            this.icbDangXuat.Name = "icbDangXuat";
+            this.icbDangXuat.TabStop = false;
+            this.icbDangXuat.UseVisualStyleBackColor = false;
+            this.icbDangXuat.Visible = false;
+            this.icbDangXuat.Click += new System.EventHandler(this.miLogout_Click);
             // 
             // headerLanguageButton
             // 
@@ -1149,7 +1125,6 @@ namespace STM_AnNinh.Forms.Main
             this.panelTilebar.Controls.Add(this._CloseButton);
             this.panelTilebar.Controls.Add(this.menuStrip1);
             this.panelTilebar.Controls.Add(this.chkHienThiAnh);
-            this.panelTilebar.Controls.Add(this.headerAccountButton);
             this.panelTilebar.Controls.Add(this.headerLanguageButton);
             this.panelTilebar.Controls.Add(this.lblVach);
             this.panelTilebar.Controls.Add(this.btnMenu);
@@ -1394,7 +1369,6 @@ namespace STM_AnNinh.Forms.Main
             this.panelMenu.ResumeLayout(false);
             this.panel1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.iconCurrentChildForm)).EndInit();
-            this.headerAccountMenu.ResumeLayout(false);
             this.headerLanguageMenu.ResumeLayout(false);
             this.menuStrip1.ResumeLayout(false);
             this.menuStrip1.PerformLayout();
@@ -1467,12 +1441,7 @@ namespace STM_AnNinh.Forms.Main
         private System.Windows.Forms.CheckBox chkHienThiAnh;
         private FontAwesome.Sharp.IconButton headerAccountButton;
         private FontAwesome.Sharp.IconButton headerLanguageButton;
-        private System.Windows.Forms.ContextMenuStrip headerAccountMenu;
-        private System.Windows.Forms.ToolStripLabel headerAccountName;
-        private System.Windows.Forms.ToolStripSeparator headerAccountSeparator;
-        private System.Windows.Forms.ToolStripMenuItem headerLoginItem;
-        private System.Windows.Forms.ToolStripMenuItem headerChangePasswordItem;
-        private System.Windows.Forms.ToolStripMenuItem headerLogoutItem;
+        private FontAwesome.Sharp.IconButton icbDangXuat;
         private System.Windows.Forms.ContextMenuStrip headerLanguageMenu;
         private System.Windows.Forms.ToolStripMenuItem headerVietnameseItem;
         private System.Windows.Forms.ToolStripMenuItem headerEnglishItem;

@@ -1404,6 +1404,51 @@
   <data name="icbHT_BoIO.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
     <value>ImageBeforeText</value>
   </data>
+  <data name="icbHT_DoiMatKhau.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="icbHT_DoiMatKhau.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
+  </data>
+  <data name="icbHT_DoiMatKhau.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Arial, 10pt, style=Bold</value>
+  </data>
+  <data name="icbHT_DoiMatKhau.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="icbHT_DoiMatKhau.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 160</value>
+  </data>
+  <data name="icbHT_DoiMatKhau.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>15, 0, 0, 0</value>
+  </data>
+  <data name="icbHT_DoiMatKhau.Size" type="System.Drawing.Size, System.Drawing">
+    <value>238, 40</value>
+  </data>
+  <data name="icbHT_DoiMatKhau.TabIndex" type="System.Int32, mscorlib">
+    <value>13</value>
+  </data>
+  <data name="icbHT_DoiMatKhau.Text" xml:space="preserve">
+    <value>    Đổi mật khẩu</value>
+  </data>
+  <data name="icbHT_DoiMatKhau.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="icbHT_DoiMatKhau.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
+    <value>ImageBeforeText</value>
+  </data>
+  <data name="&gt;&gt;icbHT_DoiMatKhau.Name" xml:space="preserve">
+    <value>icbHT_DoiMatKhau</value>
+  </data>
+  <data name="&gt;&gt;icbHT_DoiMatKhau.Type" xml:space="preserve">
+    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
+  </data>
+  <data name="&gt;&gt;icbHT_DoiMatKhau.Parent" xml:space="preserve">
+    <value>panelSubMenuHeThong</value>
+  </data>
+  <data name="&gt;&gt;icbHT_DoiMatKhau.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
   <data name="icbHT_TuyChon.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Top</value>
   </data>
@@ -1558,7 +1603,7 @@
     <value>False</value>
   </data>
   <data name="panelSubMenuHeThong.Size" type="System.Drawing.Size, System.Drawing">
-    <value>238, 160</value>
+    <value>238, 200</value>
   </data>
   <data name="panelSubMenuHeThong.TabIndex" type="System.Int32, mscorlib">
     <value>14</value>
@@ -1833,19 +1878,82 @@
   <data name="&gt;&gt;btnLanguage.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
-  <data name="btnAccount.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
-    <value>Top, Right</value>
+  <data name="btnAccount.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Bottom</value>
   </data>
   <data name="btnAccount.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
   </data>
+  <data name="btnAccount.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Arial, 10pt, style=Bold</value>
+  </data>
+  <data name="btnAccount.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
   <data name="btnAccount.Location" type="System.Drawing.Point, System.Drawing">
-    <value>794, 0</value>
+    <value>0, 1040</value>
+  </data>
+  <data name="btnAccount.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>10, 0, 0, 0</value>
   </data>
   <data name="btnAccount.Size" type="System.Drawing.Size, System.Drawing">
-    <value>46, 45</value>
+    <value>238, 40</value>
   </data>
   <data name="btnAccount.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="btnAccount.Text" xml:space="preserve">
+    <value>   ĐĂNG NHẬP</value>
+  </data>
+  <data name="btnAccount.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="btnAccount.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
+    <value>ImageBeforeText</value>
+  </data>
+  <data name="icbDangXuat.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Bottom</value>
+  </data>
+  <data name="icbDangXuat.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
+  </data>
+  <data name="icbDangXuat.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Arial, 10pt, style=Bold</value>
+  </data>
+  <data name="icbDangXuat.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="icbDangXuat.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 1000</value>
+  </data>
+  <data name="icbDangXuat.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>10, 0, 0, 0</value>
+  </data>
+  <data name="icbDangXuat.Size" type="System.Drawing.Size, System.Drawing">
+    <value>238, 40</value>
+  </data>
+  <data name="icbDangXuat.TabIndex" type="System.Int32, mscorlib">
+    <value>270</value>
+  </data>
+  <data name="icbDangXuat.Text" xml:space="preserve">
+    <value>   ĐĂNG XUẤT</value>
+  </data>
+  <data name="icbDangXuat.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="icbDangXuat.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
+    <value>ImageBeforeText</value>
+  </data>
+  <data name="&gt;&gt;icbDangXuat.Name" xml:space="preserve">
+    <value>icbDangXuat</value>
+  </data>
+  <data name="&gt;&gt;icbDangXuat.Type" xml:space="preserve">
+    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
+  </data>
+  <data name="&gt;&gt;icbDangXuat.Parent" xml:space="preserve">
+    <value>panelMenu</value>
+  </data>
+  <data name="&gt;&gt;icbDangXuat.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
   <data name="&gt;&gt;btnAccount.Name" xml:space="preserve">
@@ -1855,7 +1963,7 @@
     <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
   </data>
   <data name="&gt;&gt;btnAccount.Parent" xml:space="preserve">
-    <value>panelTilebar</value>
+    <value>panelMenu</value>
   </data>
   <data name="&gt;&gt;btnAccount.ZOrder" xml:space="preserve">
     <value>1</value>

@@ -313,30 +313,21 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
         }
         #endregion
 
-        #region account button (title bar)
+        #region account button (bottom of the left menu)
         private void ShowAccount(User user)
         {
             bool english = StaticPool.language == "en-US";
-            miAccountLogin.Text = english ? "Log in" : "Đăng nhập";
-            miAccountChangePassword.Text = english ? "Change password" : "Đổi mật khẩu";
-            miAccountLogout.Text = english ? "Log out" : "Đăng xuất";
-            lblAccountName.Text = user == null ? "" : (user.Name ?? "").Replace("&", "&&");
-
-            // Available thay cho Visible: Visible trả về false khi menu chưa mở
-            miAccountLogin.Available = user == null;
-            lblAccountName.Available = sepAccount.Available = user != null;
-            miAccountChangePassword.Available = miAccountLogout.Available = user != null;
+            btnAccount.Text = "   " + (user == null
+                ? (english ? "LOG IN" : "ĐĂNG NHẬP")
+                : (user.Name ?? "").ToUpper());
+            icbDangXuat.Text = "   " + (english ? "LOG OUT" : "ĐĂNG XUẤT");
+            icbDangXuat.Visible = user != null;
         }
 
         private void btnAccount_Click(object sender, EventArgs e)
         {
-            // mở xuống dưới, canh mép phải theo nút
-            cmsAccount.Show(btnAccount, new Point(btnAccount.Width, btnAccount.Height), ToolStripDropDownDirection.BelowLeft);
-        }
-
-        private void miAccountLogin_Click(object sender, EventArgs e)
-        {
-            ShowLoginDialog();
+            // chưa đăng nhập: vào thẳng màn đăng nhập; đã đăng nhập: nút chỉ hiển thị tên tài khoản
+            if (AccessManager.currentUser == null) ShowLoginDialog();
         }
         #endregion
 
@@ -399,6 +390,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                 ShowIf(icbBCLog, lg);
                 ShowIf(icbHT_QuantriNguoiDung, um);
                 ShowIf(icbHT_TuyChon, so);
+                ShowIf(icbHT_DoiMatKhau, true);
                 ShowIf(icbHT_ApiDocs, true);   // tài liệu công khai, ai đăng nhập Khai thác cũng xem được
                 // Bộ IO đang ẩn (nút đặt Visible = False); khi dùng thì bỏ chú thích: ShowIf(icbHT_BoIO, user.Has("device.manage"));
                 ShowIf(icbHT_ConnectionSettings, sc);
@@ -444,6 +436,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                 icbBCLog.Enabled = false;
                 icbHT_QuantriNguoiDung.Enabled = false;
                 icbHT_TuyChon.Enabled = false;
+                icbHT_DoiMatKhau.Enabled = false;
                 icbHT_ApiDocs.Enabled = false;
                 icbHT_BoIO.Enabled = false;
                 icbHT_ConnectionSettings.Enabled = false;

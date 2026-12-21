@@ -110,17 +110,6 @@ namespace STM_AnNinh.Forms.Main
 
         private void InitializeHeaderActions()
         {
-            // Header shortcuts replace the same actions in the sidebar.
-            icbHT_DoiMatKhau.Visible = false;
-
-            Color menuIconColor = Color.FromArgb(0, 79, 159);
-            headerLoginItem.Image = FontAwesome.Sharp.FormsIconHelper.ToBitmap(
-                IconChar.RightToBracket, IconFont.Auto, 16, menuIconColor);
-            headerChangePasswordItem.Image = FontAwesome.Sharp.FormsIconHelper.ToBitmap(
-                IconChar.Key, IconFont.Auto, 16, menuIconColor);
-            headerLogoutItem.Image = FontAwesome.Sharp.FormsIconHelper.ToBitmap(
-                IconChar.RightFromBracket, IconFont.Auto, 16, menuIconColor);
-
             chkHienThiAnh.Text = StaticPool.language == "en-US" ? "Show image" : "Hiển thị ảnh";
             chkHienThiAnh.TextAlign = ContentAlignment.MiddleLeft;
             panelTilebar.Resize += PanelTilebar_Resize;
@@ -133,19 +122,14 @@ namespace STM_AnNinh.Forms.Main
         private void PositionHeaderActions()
         {
             int width = panelTilebar.ClientSize.Width;
-            chkHienThiAnh.Location = new Point(Math.Max(0, width - 330), 10);
-            headerAccountButton.Location = new Point(Math.Max(0, width - 212), 0);
+            chkHienThiAnh.Location = new Point(Math.Max(0, width - 250), 10);
             headerLanguageButton.Location = new Point(Math.Max(0, width - 166), 0);
         }
 
         private void HeaderAccountButton_Click(object sender, EventArgs e)
         {
-            bool english = StaticPool.language == "en-US";
-            headerLoginItem.Text = english ? "Log in" : "Đăng nhập";
-            headerChangePasswordItem.Text = english ? "Change password" : "Đổi mật khẩu";
-            headerLogoutItem.Text = english ? "Log out" : "Đăng xuất";
-            headerAccountMenu.Show(headerAccountButton,
-                new Point(headerAccountButton.Width, headerAccountButton.Height), ToolStripDropDownDirection.BelowLeft);
+            // chưa đăng nhập: vào thẳng màn đăng nhập; đã đăng nhập: nút chỉ hiển thị tên tài khoản
+            if (AccessManager.currentUser == null) miLogin_Click(sender, e);
         }
 
         private void HeaderLanguageButton_Click(object sender, EventArgs e)
@@ -164,14 +148,11 @@ namespace STM_AnNinh.Forms.Main
 
         private void UpdateHeaderAccount(User user)
         {
-            if (headerAccountName == null) return;
             bool loggedIn = user != null;
-            headerAccountName.Text = loggedIn ? (user.Name ?? "").Replace("&", "&&") : "";
-            headerAccountName.Available = loggedIn;
-            headerAccountSeparator.Available = loggedIn;
-            headerLoginItem.Available = !loggedIn;
-            headerChangePasswordItem.Available = loggedIn;
-            headerLogoutItem.Available = loggedIn;
+            headerAccountButton.Text = "   " + (loggedIn ? (user.Name ?? "").ToUpper()
+                : (StaticPool.language == "en-US" ? "LOG IN" : "ĐĂNG NHẬP"));
+            icbDangXuat.Text = "   " + (StaticPool.language == "en-US" ? "LOG OUT" : "ĐĂNG XUẤT");
+            icbDangXuat.Visible = loggedIn;
         }
         #endregion
 

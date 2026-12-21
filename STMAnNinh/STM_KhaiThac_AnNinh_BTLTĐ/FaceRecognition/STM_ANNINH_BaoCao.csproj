@@ -1050,9 +1050,7 @@
     <Compile Include="Forms\Main\frmQuestion.Designer.cs">
       <DependentUpon>frmQuestion.cs</DependentUpon>
     </Compile>
-    <Compile Include="Forms\Main\MainForm.Statistics.cs">
-      <SubType>Form</SubType>
-    </Compile>
+    <Compile Include="Forms\Main\MainForm.Statistics.cs" />
     <Compile Include="Forms\Main\MainForm.cs">
       <SubType>Form</SubType>
     </Compile>
