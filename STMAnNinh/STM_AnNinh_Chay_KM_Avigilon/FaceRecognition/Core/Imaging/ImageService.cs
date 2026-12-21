@@ -440,25 +440,106 @@ namespace STM_AnNinh.Core.Imaging
                     AppLog.Add(LogType.Error, LogModule.Camera, "Không ghi video: thiếu ffmpeg", data: new { path = ffmpeg });
                     return;
                 }
+                // cùng một file đang được ghi (hai cảnh báo trùng tên) thì không chạy thêm ffmpeg ghi đè lên nhau
+                lock (dangGhiVideo)
+                {
+                    if (!dangGhiVideo.Add(output)) return;
+                }
+                // không chạy ffmpeg ngay mà xếp hàng: tối đa SoLuongGhiVideo luồng ghi cùng lúc, cảnh báo đến sau chờ tới lượt
+                // (mỗi lần ghi mở thêm một kết nối tới camera, chạy dồn dập thì nặng máy và có camera giới hạn số kết nối)
+                if (!HangDoiGhiVideo.Dua(() =>
+                {
+                    try { GhiHinhFileMp4Core(ffmpeg, input, output, seconds, fileOffsetSeconds); }
+                    finally { lock (dangGhiVideo) dangGhiVideo.Remove(output); }
+                }))
+                {
+                    lock (dangGhiVideo) dangGhiVideo.Remove(output);
+                    AppLog.Add(LogType.Warning, LogModule.Camera, "Không ghi video: hàng đợi ghi hình đã đầy", data: new { output = output });
+                }
+            }
+            catch (Exception ex)
+            {
+                lock (dangGhiVideo) dangGhiVideo.Remove(output);
+                AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi trong ghiHinhFileMp4", ex);
+            }
+        }
+
+        private static readonly HashSet<string> dangGhiVideo = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+        /// <summary>
+        /// Hàng đợi việc ghi video cảnh báo: <see cref="SoLuongGhiVideo"/> luồng nền lấy việc lần lượt, hàng tối đa <see cref="DoDaiHangToiDa"/> việc.
+        /// Video xếp hàng bị trễ theo thời gian chờ: camera RTSP bắt đầu ghi từ lúc tới lượt chứ không phải lúc phát hiện.
+        /// </summary>
+        private static class HangDoiGhiVideo
+        {
+            const int SoLuongGhiVideo = 3;
+            const int DoDaiHangToiDa = 50;
+            static readonly System.Collections.Concurrent.BlockingCollection<Action> hang =
+                new System.Collections.Concurrent.BlockingCollection<Action>(DoDaiHangToiDa);
+            static bool daChay;
+
+            /// <summary>Xếp việc vào hàng; false nếu hàng đã đầy.</summary>
+            public static bool Dua(Action viec)
+            {
+                lock (hang)
+                {
+                    if (!daChay)
+                    {
+                        daChay = true;
+                        for (int i = 0; i < SoLuongGhiVideo; i++)
+                        {
+                            var t = new Thread(() =>
+                            {
+                                foreach (Action a in hang.GetConsumingEnumerable())
+                                {
+                                    try { a(); }
+                                    catch (Exception ex) { AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi trong hàng đợi ghi video", ex); }
+                                }
+                            });
+                            t.IsBackground = true;
+                            t.Name = "GhiVideo" + i;
+                            t.Start();
+                        }
+                    }
+                }
+                return hang.TryAdd(viec);
+            }
+        }
+
+        private static void GhiHinhFileMp4Core(string ffmpeg, string input, string output, int seconds, double? fileOffsetSeconds)
+        {
+            string tmp = output + ".tmp";
+            try
+            {
                 if (seconds <= 0) seconds = 25;
                 seconds = Math.Max(5, Math.Min(120, seconds));
                 input = input.Trim().Trim('"');
                 string dir = Path.GetDirectoryName(output);
                 if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
 
-                // rtsp: lấy bằng TCP cho đỡ mất gói; -t đặt SAU -i nên là thời lượng ghi; -movflags để file xem được kể cả khi bị ngắt giữa chừng
+                // rtsp: lấy bằng TCP cho đỡ mất gói; -t đặt SAU -i nên là thời lượng ghi.
+                // Ghi ra file .tmp rồi mới đổi tên thành file thật khi ffmpeg xong: chưa ghi xong / lỗi / bị ngắt thì file thật không tồn tại,
+                // nên chỗ xem video không mở phải file dở dang (mp4 bị ngắt giữa chừng không có moov nên không phát được)
                 string seek = "";
+                // luồng camera thường là H.264 nên chép nguyên; nguồn là file thì kiểm tra codec ở dưới
+                string videoArgs = "-c:v copy";
                 if (fileOffsetSeconds.HasValue && File.Exists(input))
                 {
                     // nguồn là file: cắt đúng đoạn đang phát lúc phát hiện thay vì 25 giây đầu của file
                     double start = Math.Max(0, fileOffsetSeconds.Value);
-                    double duration = DoDoDaiVideo(ffmpeg, input);
+                    double duration; string codec;
+                    ThongTinVideo(ffmpeg, input, out duration, out codec);
                     if (duration > 0)
                         start = start % duration;
                     seek = "-ss " + start.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture) + " ";
+                    // mp4 phát được trong trình phát mặc định của Windows chỉ khi hình là H.264: file nguồn là loại khác (MSMPEG4, MJPEG, WMV...)
+                    // mà chép nguyên vào mp4 thì ra file không mở được ("encoded in MP42 format which isn't supported"), nên nén lại sang H.264
+                    if (!string.Equals(codec, "h264", StringComparison.OrdinalIgnoreCase))
+                        videoArgs = "-c:v libx264 -preset ultrafast -crf 23 -pix_fmt yuv420p";
                 }
+                // âm thanh luôn đổi sang AAC: camera hay dùng pcm_alaw / pcm_mulaw, trình phát Windows không phát được trong mp4
                 string args = (input.StartsWith("rtsp", StringComparison.OrdinalIgnoreCase) ? "-rtsp_transport tcp " : "")
-                    + seek + "-y -i \"" + input + "\" -t " + seconds + " -c copy -movflags +faststart \"" + output + "\"";
+                    + seek + "-y -i \"" + input + "\" -t " + seconds + " " + videoArgs + " -c:a aac -movflags +faststart -f mp4 \"" + tmp + "\"";
                 var psi = new ProcessStartInfo(ffmpeg, args)
                 {
                     WindowStyle = ProcessWindowStyle.Hidden,
@@ -469,18 +550,38 @@ namespace STM_AnNinh.Core.Imaging
                 };
                 using (var p = Process.Start(psi))
                 {
-                    // đọc hết stderr (không đọc thì ffmpeg treo khi đầy bộ đệm); giữ lại phần cuối để ghi log khi lỗi
-                    string err = p.StandardError.ReadToEnd();
-                    if (!p.WaitForExit((seconds + 40) * 1000)) { try { p.Kill(); } catch { } }
-                    if (p.HasExited && p.ExitCode != 0)
+                    // đọc stderr song song (không đọc thì ffmpeg treo khi đầy bộ đệm); phải đọc bất đồng bộ để WaitForExit còn quá hạn được
+                    Task<string> errTask = p.StandardError.ReadToEndAsync();
+                    bool timedOut = false;
+                    if (!p.WaitForExit((seconds + 40) * 1000))
                     {
-                        if (err.Length > 600) err = err.Substring(err.Length - 600);
-                        AppLog.Add(LogType.Error, LogModule.Camera, "ffmpeg ghi video lỗi", data: new { exitCode = p.ExitCode, output = output, error = err.Trim() });
+                        timedOut = true;
+                        try { p.Kill(); } catch { }
+                        p.WaitForExit(5000);
+                    }
+                    string err = "";
+                    try { if (errTask.Wait(3000)) err = errTask.Result; } catch { }
+                    // link ghi hình có thể là rtsp://user:pass@host: ffmpeg in lại URL trong stderr, không đưa mật khẩu vào log
+                    err = Regex.Replace(err, @"(?<=://)[^/\s@]+@", "***@");
+                    if (err.Length > 600) err = err.Substring(err.Length - 600);
+
+                    bool ok = !timedOut && p.HasExited && p.ExitCode == 0 && File.Exists(tmp) && new FileInfo(tmp).Length > 0;
+                    if (ok)
+                    {
+                        if (File.Exists(output)) File.Delete(tmp);
+                        else File.Move(tmp, output);
+                    }
+                    else
+                    {
+                        try { if (File.Exists(tmp)) File.Delete(tmp); } catch { }
+                        AppLog.Add(LogType.Error, LogModule.Camera, timedOut ? "ffmpeg ghi video quá hạn, đã dừng" : "ffmpeg ghi video lỗi",
+                            data: new { exitCode = p.HasExited ? p.ExitCode : (int?)null, output = output, error = err.Trim() });
                     }
                 }
             }
             catch (Exception ex)
             {
+                try { if (File.Exists(tmp)) File.Delete(tmp); } catch { }
                 AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi trong ghiHinhFileMp4", ex);
             }
         }
@@ -488,6 +589,16 @@ namespace STM_AnNinh.Core.Imaging
         /// <summary>Độ dài file video (giây) đọc từ dòng "Duration:" ffmpeg in ra; 0 nếu không đọc được.</summary>
         private static double DoDoDaiVideo(string ffmpeg, string file)
         {
+            double duration; string codec;
+            ThongTinVideo(ffmpeg, file, out duration, out codec);
+            return duration;
+        }
+
+        /// <summary>Độ dài (giây) và tên codec hình (vd "h264", "msmpeg4v2") của file video, đọc từ phần ffmpeg in ra; không đọc được thì 0 và null.</summary>
+        private static void ThongTinVideo(string ffmpeg, string file, out double duration, out string codec)
+        {
+            duration = 0;
+            codec = null;
             try
             {
                 var psi = new ProcessStartInfo(ffmpeg, "-hide_banner -i \"" + file + "\"")
@@ -502,16 +613,17 @@ namespace STM_AnNinh.Core.Imaging
                 {
                     string err = p.StandardError.ReadToEnd();
                     p.WaitForExit(10000);
+                    var c = Regex.Match(err, @"Stream #\d+:\d+[^\r\n]*?: Video: (\w+)");
+                    if (c.Success) codec = c.Groups[1].Value;
                     var m = Regex.Match(err, @"Duration:\s*(\d+):(\d+):(\d+(?:\.\d+)?)");
-                    if (!m.Success) return 0;
+                    if (!m.Success) return;
                     var inv = System.Globalization.CultureInfo.InvariantCulture;
-                    return int.Parse(m.Groups[1].Value) * 3600 + int.Parse(m.Groups[2].Value) * 60 + double.Parse(m.Groups[3].Value, inv);
+                    duration = int.Parse(m.Groups[1].Value) * 3600 + int.Parse(m.Groups[2].Value) * 60 + double.Parse(m.Groups[3].Value, inv);
                 }
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Warning, LogModule.Camera, "Không đọc được độ dài video nguồn", ex);
-                return 0;
+                AppLog.Add(LogType.Warning, LogModule.Camera, "Không đọc được thông tin video nguồn", ex);
             }
         }
 

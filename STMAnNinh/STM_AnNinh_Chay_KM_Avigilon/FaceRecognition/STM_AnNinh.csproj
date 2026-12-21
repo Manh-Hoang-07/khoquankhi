@@ -791,6 +791,18 @@
     <Compile Include="..\..\Shared\Import\TemplateDownload.cs">
       <Link>Core\Import\Shared\TemplateDownload.cs</Link>
     </Compile>
+    <Content Include="Sound\redalert.wav">
+      <Link>sound\redalert.wav</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Sound\khoichay.wav">
+      <Link>sound\khoichay.wav</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Sound\vungcam.wav">
+      <Link>sound\vungcam.wav</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <Content Include="..\SampleFile\FileMau_BienSo.xlsx">
       <Link>SampleFile\FileMau_BienSo.xlsx</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>

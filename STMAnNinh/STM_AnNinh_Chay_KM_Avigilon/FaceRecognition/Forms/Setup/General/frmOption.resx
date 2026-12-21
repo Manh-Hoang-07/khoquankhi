@@ -907,7 +907,7 @@
     <value>Segoe UI, 9.75pt, style=Bold</value>
   </data>
   <data name="groupBox11.Location" type="System.Drawing.Point, System.Drawing">
-    <value>14, 168</value>
+    <value>14, 172</value>
   </data>
   <data name="groupBox11.Size" type="System.Drawing.Size, System.Drawing">
     <value>420, 100</value>
@@ -1724,6 +1724,51 @@
   </data>
   <data name="chkPhatAmThanh.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
+  </data>
+  <data name="txtAmThanhCanhBao.Location" type="System.Drawing.Point, System.Drawing">
+    <value>17, 130</value>
+  </data>
+  <data name="txtAmThanhCanhBao.Size" type="System.Drawing.Size, System.Drawing">
+    <value>280, 23</value>
+  </data>
+  <data name="txtAmThanhCanhBao.TabIndex" type="System.Int32, mscorlib">
+    <value>296</value>
+  </data>
+  <data name="&gt;&gt;txtAmThanhCanhBao.Name" xml:space="preserve">
+    <value>txtAmThanhCanhBao</value>
+  </data>
+  <data name="&gt;&gt;txtAmThanhCanhBao.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;txtAmThanhCanhBao.Parent" xml:space="preserve">
+    <value>grpAlertDisplay</value>
+  </data>
+  <data name="&gt;&gt;txtAmThanhCanhBao.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="btnChonAmThanh.Location" type="System.Drawing.Point, System.Drawing">
+    <value>303, 128</value>
+  </data>
+  <data name="btnChonAmThanh.Size" type="System.Drawing.Size, System.Drawing">
+    <value>111, 27</value>
+  </data>
+  <data name="btnChonAmThanh.TabIndex" type="System.Int32, mscorlib">
+    <value>297</value>
+  </data>
+  <data name="btnChonAmThanh.Text" xml:space="preserve">
+    <value>Chọn file âm thanh...</value>
+  </data>
+  <data name="&gt;&gt;btnChonAmThanh.Name" xml:space="preserve">
+    <value>btnChonAmThanh</value>
+  </data>
+  <data name="&gt;&gt;btnChonAmThanh.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;btnChonAmThanh.Parent" xml:space="preserve">
+    <value>grpAlertDisplay</value>
+  </data>
+  <data name="&gt;&gt;btnChonAmThanh.ZOrder" xml:space="preserve">
+    <value>0</value>
   </data>
   <data name="chkPhatAmThanh.Location" type="System.Drawing.Point, System.Drawing">
     <value>17, 102</value>
@@ -9006,7 +9051,7 @@
     <value>14, 12</value>
   </data>
   <data name="grpAlertDisplay.Size" type="System.Drawing.Size, System.Drawing">
-    <value>420, 140</value>
+    <value>420, 156</value>
   </data>
   <data name="line_grpAlertDisplay.Size" type="System.Drawing.Size, System.Drawing">
     <value>408, 1</value>
@@ -9015,7 +9060,7 @@
     <value>408, 1</value>
   </data>
   <data name="groupBoxLuoiVideo.Location" type="System.Drawing.Point, System.Drawing">
-    <value>14, 284</value>
+    <value>14, 288</value>
   </data>
   <data name="groupBoxLuoiVideo.Size" type="System.Drawing.Size, System.Drawing">
     <value>420, 100</value>

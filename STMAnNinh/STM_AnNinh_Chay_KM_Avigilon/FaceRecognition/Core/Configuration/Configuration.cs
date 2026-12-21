@@ -196,6 +196,7 @@ namespace STM_AnNinh.Core
         public int thoiGianHienCanhBaoPopup = 7;//giay
         public bool hienThiPopup = true;
         public bool phatAmThanh = true;
+        public string amThanhCanhBao = ""; // đường dẫn file .wav tự chọn; rỗng = dùng file mặc định trong thư mục sound
 
         public double diemDoiChieuGH = 0.50;
         public double diemDoiChieuGH2 = 0.50;

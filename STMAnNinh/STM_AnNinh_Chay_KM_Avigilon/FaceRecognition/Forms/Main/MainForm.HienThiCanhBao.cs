@@ -359,7 +359,7 @@ namespace STM_AnNinh.Forms.Main
                             {
                                 if (AppState.configs.thoiGianHienCanhBaoPopup > 0 && AppState.configs.phatAmThanh) /*Phát âm thanh cảnh báo*/
                                 {
-                                    Task.Run(() => UiHelper.PlaySoundFile(Application.StartupPath + "\\sound\\redalert.wav"));
+                                    Task.Run(() => UiHelper.PlaySoundFile(UiHelper.DuongDanAmThanh("redalert.wav")));
                                 }
                                 if (AppState.configs.thoiGianHienCanhBaoPopup > 0 && AppState.configs.hienThiPopup) /*Hiển thị popup cảnh báo*/
                                 {
@@ -463,7 +463,7 @@ namespace STM_AnNinh.Forms.Main
                             {
                                 this.Show();
                             }
-                            Task.Run(() => UiHelper.PlaySoundFile(Application.StartupPath + "\\sound\\" + sound));
+                            Task.Run(() => UiHelper.PlaySoundFile(UiHelper.DuongDanAmThanh(sound)));
                         }
                     });
 
@@ -572,7 +572,7 @@ namespace STM_AnNinh.Forms.Main
                                         {
                                             this.Show();
                                         }
-                                        Task.Run(() => UiHelper.PlaySoundFile(Application.StartupPath + "\\sound\\redalert.wav"));
+                                        Task.Run(() => UiHelper.PlaySoundFile(UiHelper.DuongDanAmThanh("redalert.wav")));
                                     }
 
                                     panelBienSo ucBienSoXeCanhBao = new panelBienSo();

@@ -187,7 +187,60 @@ namespace STM_AnNinh.Cameras
         /// Ghi video cảnh báo ra <paramref name="output"/>. Camera thật: ghi luồng "Link ghi hình" từ lúc này.
         /// Camera nguồn là file video: cắt đoạn file đang phát tại <paramref name="eventTime"/> (link để trống thì dùng chính file nguồn).
         /// </summary>
+        private readonly object videoLock = new object();
+        private DateTime videoEventTime = DateTime.MinValue;    // mốc của lần ghi video gần nhất
+        private string videoOutput;                             // file video của lần ghi đó
+
         private void GhiVideoCanhBao(string output, DateTime eventTime)
+        {
+            // Một khung hình có nhiều đối tượng thì ra nhiều sự kiện cùng mốc thời gian: ghi video một lần rồi chép cho các sự kiện còn lại,
+            // thay vì ghi lại nhiều lần ra các file giống hệt nhau (mỗi lần với luồng thật là một kết nối ffmpeg riêng)
+            string nguon = null;
+            lock (videoLock)
+            {
+                if (eventTime == videoEventTime && videoOutput != null)
+                    nguon = videoOutput;
+                else
+                {
+                    videoEventTime = eventTime;
+                    videoOutput = output;
+                }
+            }
+            if (nguon != null)
+            {
+                if (ChepVideoDaGhi(nguon, output))
+                    return;
+                // lần ghi đầu không ra file (lỗi / quá hạn): tự ghi
+            }
+            GhiVideoCanhBaoMoi(output, eventTime);
+        }
+
+        /// <summary>Chờ file video của sự kiện cùng khung hình ghi xong rồi chép sang <paramref name="output"/>; false nếu chờ quá hạn.</summary>
+        private bool ChepVideoDaGhi(string nguon, string output)
+        {
+            try
+            {
+                if (File.Exists(output))
+                    return true;
+                DateTime hetHan = DateTime.UtcNow.AddSeconds(Math.Max(5, Math.Min(120, hieuUngAIs.recordSeconds)) + 90);
+                while (DateTime.UtcNow < hetHan)
+                {
+                    if (File.Exists(nguon))     // file thật chỉ xuất hiện khi ffmpeg đã ghi xong (đổi tên từ .tmp)
+                    {
+                        File.Copy(nguon, output, false);
+                        return true;
+                    }
+                    Thread.Sleep(1000);
+                }
+            }
+            catch (Exception ex)
+            {
+                AppLog.Add(LogType.Warning, LogModule.Camera, "Không chép được video cảnh báo cùng khung hình", ex);
+            }
+            return false;
+        }
+
+        private void GhiVideoCanhBaoMoi(string output, DateTime eventTime)
         {
             string link = hieuUngAIs.linkGhiHinh;
             double? offset = null;

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Linq;
 using Pg;
 
 namespace STM_AnNinh.Data.Repository
@@ -75,6 +76,25 @@ namespace STM_AnNinh.Data.Repository
         /// </summary>
         Guid FindVmsCamera(int pointCode, string cameraName)
         {
+            // camera ứng với điểm giám sát ít đổi: nhớ ít phút để các lần xem sau khỏi tra lại (không nhớ kết quả lỗi)
+            string key = pointCode + "|" + (cameraName ?? "");
+            lock (cameraCache)
+            {
+                CachedCamera hit;
+                if (cameraCache.TryGetValue(key, out hit) && (DateTime.UtcNow - hit.At).TotalSeconds < CameraCacheSeconds)
+                    return hit.Id;
+            }
+            Guid id = FindVmsCameraNoCache(pointCode, cameraName);
+            lock (cameraCache) cameraCache[key] = new CachedCamera { Id = id, At = DateTime.UtcNow };
+            return id;
+        }
+
+        const int CameraCacheSeconds = 600;
+        class CachedCamera { public Guid Id; public DateTime At; }
+        readonly Dictionary<string, CachedCamera> cameraCache = new Dictionary<string, CachedCamera>();
+
+        Guid FindVmsCameraNoCache(int pointCode, string cameraName)
+        {
             PointInfo point = pointCode > 0
                 ? db.QueryFirstOrDefault<PointInfo>("select point_ip as Ip, name as Name from tbl_monitoring_points where point_code = @c order by id limit 1", new { c = pointCode })
                 : null;
@@ -109,14 +129,88 @@ namespace STM_AnNinh.Data.Repository
                 " where " + cam + " = @cam and " + created + " <= @at order by " + created + " desc limit 1",
                 new { cam = camGuid, at });
             if (t.Rows.Count == 0) return null;
-            DataRow r = t.Rows[0];
-            DateTime c = Convert.ToDateTime(r["created"]);
+            return ToFile(t.Rows[0]);
+        }
+
+        static RecordingFile ToFile(DataRow r)
+        {
             return new RecordingFile
             {
-                CreationTime = c,
+                CreationTime = Convert.ToDateTime(r["created"]),
                 LastWriteTime = r["last_write"] == DBNull.Value ? (DateTime?)null : Convert.ToDateTime(r["last_write"]),
                 Location = Convert.ToString(r["location"]),
             };
+        }
+
+        /// <summary>
+        /// Các file ghi hình của camera giao với khoảng [from, to], theo thứ tự thời gian. File chưa có thời điểm ghi xong chỉ lấy khi nó bắt đầu
+        /// trong khoảng (không lấy các dòng cũ thiếu giá trị). CSDL VMS không có cột thời điểm ghi xong thì trả danh sách rỗng.
+        /// </summary>
+        public List<RecordingFile> GetRange(int pointCode, string cameraName, DateTime from, DateTime to)
+        {
+            Resolve();
+            var files = new List<RecordingFile>();
+            string cam = Col("cameraid"), created = Col("creationtime", "createdat"), lastWrite = Col("lastwritetime");
+            if (lastWrite == null) return files;
+            Guid camGuid = FindVmsCamera(pointCode, cameraName);
+            DataTable t = vms.GetTable(
+                "select " + created + " as created, " + lastWrite + " as last_write, " + Col("location") + " as location from " + vmsTable +
+                " where " + cam + " = @cam and " + created + " <= @t2 and (" + lastWrite + " >= @t1 or (" + lastWrite + " is null and " + created + " >= @t1))" +
+                " order by " + created,
+                new { cam = camGuid, t1 = from, t2 = to });
+            foreach (DataRow r in t.Rows) files.Add(ToFile(r));
+            return files;
+        }
+    }
+
+    /// <summary>Một đoạn cần cắt trong một file ghi hình: từ giây <see cref="Start"/> của file, dài <see cref="Seconds"/> giây.</summary>
+    public class VideoSegment
+    {
+        public RecordingFile File;
+        public int Start;
+        public int Seconds;
+        /// <summary>Khoảng hở (giây) giữa đoạn này và đoạn trước, tức thời gian không có ghi hình; 0 với đoạn đầu.</summary>
+        public double GapBeforeSeconds;
+    }
+
+    /// <summary>Chia khoảng thời gian cần xem thành các đoạn theo từng file ghi hình (sự kiện sát ranh giới thì khoảng xem trải qua nhiều file).</summary>
+    public static class VideoSegmentPlanner
+    {
+        /// <summary>Số đoạn tối đa, để một lần xem không phải cắt quá nhiều file.</summary>
+        public const int MaxSegments = 5;
+
+        /// <summary>Đoạn ngắn hơn số giây này (tính trên thời gian thật) bị bỏ qua.</summary>
+        public const double MinSegmentSeconds = 1;
+
+        /// <summary>
+        /// Các đoạn phủ [from, to], theo thứ tự thời gian. File chưa biết thời điểm ghi xong bị bỏ qua (không biết nó dài tới đâu);
+        /// hai file chồng nhau thì đoạn sau bắt đầu từ chỗ đoạn trước kết thúc. Đoạn tính theo giây nguyên của file (làm tròn ra ngoài).
+        /// </summary>
+        public static List<VideoSegment> Plan(IEnumerable<RecordingFile> files, DateTime from, DateTime to)
+        {
+            var result = new List<VideoSegment>();
+            if (files == null || to <= from) return result;
+            DateTime lastEnd = DateTime.MinValue;
+            foreach (RecordingFile f in files.Where(x => x != null && x.LastWriteTime.HasValue).OrderBy(x => x.CreationTime))
+            {
+                if (result.Count >= MaxSegments) break;
+                DateTime s = f.CreationTime > from ? f.CreationTime : from;
+                if (result.Count > 0 && s < lastEnd) s = lastEnd;
+                DateTime e = f.LastWriteTime.Value < to ? f.LastWriteTime.Value : to;
+                if ((e - s).TotalSeconds < MinSegmentSeconds) continue;   // lát quá ngắn: không đáng phải cắt thêm một file rồi nối
+                int start = (int)Math.Floor((s - f.CreationTime).TotalSeconds);
+                int end = (int)Math.Ceiling((e - f.CreationTime).TotalSeconds);
+                if (end <= start) end = start + 1;
+                result.Add(new VideoSegment
+                {
+                    File = f,
+                    Start = start,
+                    Seconds = end - start,
+                    GapBeforeSeconds = result.Count == 0 ? 0 : Math.Max(0, (s - lastEnd).TotalSeconds),
+                });
+                lastEnd = e;
+            }
+            return result;
         }
     }
 }

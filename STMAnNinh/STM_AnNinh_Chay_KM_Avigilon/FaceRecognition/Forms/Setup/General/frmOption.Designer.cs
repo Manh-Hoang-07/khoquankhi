@@ -39,6 +39,8 @@
             this.hdr_groupBoxCompany = new System.Windows.Forms.Label();
             this.line_groupBoxCompany = new System.Windows.Forms.Panel();
             this.btnTestSound = new System.Windows.Forms.Button();
+            this.txtAmThanhCanhBao = new System.Windows.Forms.TextBox();
+            this.btnChonAmThanh = new System.Windows.Forms.Button();
             this.label35 = new System.Windows.Forms.Label();
             this.txtTel = new System.Windows.Forms.TextBox();
             this.groupBox16 = new System.Windows.Forms.Panel();
@@ -1092,6 +1094,19 @@
             0,
             0});
             // 
+            // txtAmThanhCanhBao
+            //
+            resources.ApplyResources(this.txtAmThanhCanhBao, "txtAmThanhCanhBao");
+            this.txtAmThanhCanhBao.Name = "txtAmThanhCanhBao";
+            //
+            // btnChonAmThanh
+            //
+            resources.ApplyResources(this.btnChonAmThanh, "btnChonAmThanh");
+            this.btnChonAmThanh.Name = "btnChonAmThanh";
+            this.btnChonAmThanh.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
+            this.btnChonAmThanh.UseVisualStyleBackColor = true;
+            this.btnChonAmThanh.Click += new System.EventHandler(this.btnChonAmThanh_Click);
+            //
             // chkPhatAmThanh
             // 
             resources.ApplyResources(this.chkPhatAmThanh, "chkPhatAmThanh");
@@ -3126,6 +3141,8 @@
             this.grpAlertDisplay.Controls.Add(this.chkHienThiPopup);
             this.grpAlertDisplay.Controls.Add(this.chkPhatAmThanh);
             this.grpAlertDisplay.Controls.Add(this.btnTestSound);
+            this.grpAlertDisplay.Controls.Add(this.txtAmThanhCanhBao);
+            this.grpAlertDisplay.Controls.Add(this.btnChonAmThanh);
             // ===== Tab con theo chức năng (trong "Máy chủ & nhận dạng") =====
             resources.ApplyResources(this.tabFeatures, "tabFeatures");
             this.tabFeatures.Name = "tabFeatures";
@@ -3837,6 +3854,8 @@
         private System.Windows.Forms.Label label24;
         private System.Windows.Forms.Panel groupBox14;
         private System.Windows.Forms.Button btnTestSound;
+        private System.Windows.Forms.TextBox txtAmThanhCanhBao;
+        private System.Windows.Forms.Button btnChonAmThanh;
         private System.Windows.Forms.Label lblScoreQuydoi;
         private System.Windows.Forms.Label lblScoreQuydoi2;
         private System.Windows.Forms.Label label28;

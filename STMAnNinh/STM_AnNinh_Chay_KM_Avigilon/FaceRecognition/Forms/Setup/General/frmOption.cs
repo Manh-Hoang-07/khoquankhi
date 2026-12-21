@@ -216,6 +216,7 @@ namespace STM_AnNinh.Forms.Setup.General
                 StaticPool.SetValue(numTGDemNguocCanhBao, AppState.configs.thoiGianHienCanhBaoPopup);
                 chkHienThiPopup.Checked = AppState.configs.hienThiPopup;
                 chkPhatAmThanh.Checked = AppState.configs.phatAmThanh;
+                txtAmThanhCanhBao.Text = AppState.configs.amThanhCanhBao ?? "";
                 txtIPMayTinh.Text = AppState.configs.ipMayTinh;
                 // permission to save settings
                 btnSave.Enabled = AccessManager.Can("system.option");
@@ -552,6 +553,7 @@ namespace STM_AnNinh.Forms.Setup.General
             AppState.configs.thoiGianHienCanhBaoPopup = (int)numTGDemNguocCanhBao.Value;
             AppState.configs.hienThiPopup = chkHienThiPopup.Checked;
             AppState.configs.phatAmThanh = chkPhatAmThanh.Checked;
+            AppState.configs.amThanhCanhBao = txtAmThanhCanhBao.Text.Trim();
 
             AppState.configs.tgGomNhom = (int)numTGGomNhom.Value;
             AppState.configs.gioiHanSoHangDoiGuiDenAi = (int)numGHSoHangDoiGuiDenAi.Value;
@@ -1066,7 +1068,19 @@ namespace STM_AnNinh.Forms.Setup.General
 
         private void btnTestSound_Click(object sender, EventArgs e)
         {
-            UiHelper.PlaySoundFile(Application.StartupPath + "\\sound\\redalert.wav");
+            // thử đúng file đang chọn trên form (chưa cần bấm Lưu)
+            string tuChon = txtAmThanhCanhBao.Text.Trim();
+            UiHelper.PlaySoundFile(tuChon.Length > 0 && System.IO.File.Exists(tuChon)
+                ? tuChon
+                : System.IO.Path.Combine(Application.StartupPath, "sound", "redalert.wav"));
+        }
+
+        private void btnChonAmThanh_Click(object sender, EventArgs e)
+        {
+            // dùng hộp chọn file có sẵn trong Designer (bộ lọc *.wav); xóa trắng ô = quay về âm thanh mặc định
+            openFileDialog1.FileName = "";
+            if (openFileDialog1.ShowDialog() == DialogResult.OK)
+                txtAmThanhCanhBao.Text = openFileDialog1.FileName;
         }
     }
 }

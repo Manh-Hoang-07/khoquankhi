@@ -79,6 +79,7 @@ namespace STM_AnNinh.Core
             I("timerNDKM", c => c.timerNDKM, (c, v) => c.timerNDKM = v > 0 ? v : 500),
             B("hienThiPopup", c => c.hienThiPopup, (c, v) => c.hienThiPopup = v),
             B("phatAmThanh", c => c.phatAmThanh, (c, v) => c.phatAmThanh = v),
+            S("amThanhCanhBao", c => c.amThanhCanhBao, (c, v) => c.amThanhCanhBao = v),
             B("isCanhBaoFormat", c => c.isCanhBaoFormat, (c, v) => c.isCanhBaoFormat = v),
             I("CheDoXoaDuLieu", c => c.CheDoXoaDuLieu, (c, v) => c.CheDoXoaDuLieu = v),
             I("soNgayTuDongXoaDuLieu", c => c.soNgayTuDongXoaDuLieu, (c, v) => c.soNgayTuDongXoaDuLieu = Math.Max(6, v)),
