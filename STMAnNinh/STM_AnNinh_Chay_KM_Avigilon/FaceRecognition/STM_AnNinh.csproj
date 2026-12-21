@@ -788,9 +788,7 @@
     <Compile Include="Core\Reports\EventQuery.cs" />
     <Compile Include="Core\Reports\ReportImages.cs" />
     <Compile Include="Core\Reports\ReportHost.cs" />
-    <Compile Include="..\..\Shared\Import\TemplateDownload.cs">
-      <Link>Core\Import\Shared\TemplateDownload.cs</Link>
-    </Compile>
+    <Compile Include="Core\Import\Shared\TemplateDownload.cs" />
     <Content Include="Sound\redalert.wav">
       <Link>sound\redalert.wav</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
@@ -811,21 +809,11 @@
       <Link>SampleFile\FileMau_KhuonMat.xlsx</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Compile Include="..\..\Shared\Reports\ReportTable.cs">
-      <Link>Core\Reports\Shared\ReportTable.cs</Link>
-    </Compile>
-    <Compile Include="..\..\Shared\Reports\ReportExport.cs">
-      <Link>Core\Reports\Shared\ReportExport.cs</Link>
-    </Compile>
-    <Compile Include="..\..\Shared\Reports\ReportTemplate.cs">
-      <Link>Core\Reports\Shared\ReportTemplate.cs</Link>
-    </Compile>
-    <Compile Include="..\..\Shared\Reports\ExcelExporter.cs">
-      <Link>Core\Reports\Shared\ExcelExporter.cs</Link>
-    </Compile>
-    <Compile Include="..\..\Shared\Reports\PdfExporter.cs">
-      <Link>Core\Reports\Shared\PdfExporter.cs</Link>
-    </Compile>
+    <Compile Include="Core\Reports\Shared\ReportTable.cs" />
+    <Compile Include="Core\Reports\Shared\ReportExport.cs" />
+    <Compile Include="Core\Reports\Shared\ReportTemplate.cs" />
+    <Compile Include="Core\Reports\Shared\ExcelExporter.cs" />
+    <Compile Include="Core\Reports\Shared\PdfExporter.cs" />
     <Compile Include="Core\Reports\StatisticsBuilder.cs" />
     <Compile Include="Controls\Reports\StatisticsChart.cs" />
     <Compile Include="Controls\Common\CardTable.cs">
@@ -930,15 +918,9 @@
     <Compile Include="Data\Pg\DbBootstrapper.cs" />
     <Compile Include="Data\Repository\MachineRepository.cs" />
     <Compile Include="Data\Repository\MachineLayoutRepository.cs" />
-    <Compile Include="..\..\Shared\Security\MasterKey.cs">
-      <Link>Core\Security\Shared\MasterKey.cs</Link>
-    </Compile>
-    <Compile Include="..\..\Shared\Security\SecretCipher.cs">
-      <Link>Core\Security\Shared\SecretCipher.cs</Link>
-    </Compile>
-    <Compile Include="..\..\Shared\Security\DbSecrets.cs">
-      <Link>Core\Security\Shared\DbSecrets.cs</Link>
-    </Compile>
+    <Compile Include="Core\Security\Shared\MasterKey.cs" />
+    <Compile Include="Core\Security\Shared\SecretCipher.cs" />
+    <Compile Include="Core\Security\Shared\DbSecrets.cs" />
     <Compile Include="Core\Stores\ConnectionConfig.cs" />
     <Compile Include="Controls\Panels\ucServiceHeader.cs">
       <SubType>UserControl</SubType>

@@ -544,24 +544,12 @@
     <Compile Include="Core\Reports\ReportImages.cs" />
     <Compile Include="Core\Reports\StatisticsBuilder.cs" />
     <Compile Include="Core\Reports\ReportHost.cs" />
-    <Compile Include="..\..\Shared\Import\TemplateDownload.cs">
-      <Link>Core\Import\Shared\TemplateDownload.cs</Link>
-    </Compile>
-    <Compile Include="..\..\Shared\Reports\ReportTable.cs">
-      <Link>Core\Reports\Shared\ReportTable.cs</Link>
-    </Compile>
-    <Compile Include="..\..\Shared\Reports\ReportExport.cs">
-      <Link>Core\Reports\Shared\ReportExport.cs</Link>
-    </Compile>
-    <Compile Include="..\..\Shared\Reports\ReportTemplate.cs">
-      <Link>Core\Reports\Shared\ReportTemplate.cs</Link>
-    </Compile>
-    <Compile Include="..\..\Shared\Reports\ExcelExporter.cs">
-      <Link>Core\Reports\Shared\ExcelExporter.cs</Link>
-    </Compile>
-    <Compile Include="..\..\Shared\Reports\PdfExporter.cs">
-      <Link>Core\Reports\Shared\PdfExporter.cs</Link>
-    </Compile>
+    <Compile Include="Core\Import\Shared\TemplateDownload.cs" />
+    <Compile Include="Core\Reports\Shared\ReportTable.cs" />
+    <Compile Include="Core\Reports\Shared\ReportExport.cs" />
+    <Compile Include="Core\Reports\Shared\ReportTemplate.cs" />
+    <Compile Include="Core\Reports\Shared\ExcelExporter.cs" />
+    <Compile Include="Core\Reports\Shared\PdfExporter.cs" />
     <Compile Include="Controls\Reports\ReportUi.cs" />
     <Compile Include="Controls\Reports\StatisticsChart.cs" />
     <Compile Include="Controls\Reports\ZoomPictureBox.cs">
@@ -957,15 +945,9 @@
     </Compile>
     <Compile Include="Data\Pg\Db.cs" />
     <Compile Include="Data\Pg\PgOptions.cs" />
-    <Compile Include="..\..\Shared\Security\MasterKey.cs">
-      <Link>Core\Security\Shared\MasterKey.cs</Link>
-    </Compile>
-    <Compile Include="..\..\Shared\Security\SecretCipher.cs">
-      <Link>Core\Security\Shared\SecretCipher.cs</Link>
-    </Compile>
-    <Compile Include="..\..\Shared\Security\DbSecrets.cs">
-      <Link>Core\Security\Shared\DbSecrets.cs</Link>
-    </Compile>
+    <Compile Include="Core\Security\Shared\MasterKey.cs" />
+    <Compile Include="Core\Security\Shared\SecretCipher.cs" />
+    <Compile Include="Core\Security\Shared\DbSecrets.cs" />
     <Compile Include="Core\Stores\ConnectionStore.cs" />
     <Compile Include="Data\Pg\PgSetup.cs" />
     <Compile Include="Data\Pg\Crud\EntityMap.cs" />
