@@ -45,6 +45,9 @@ namespace STM_KhaiThac_AnNinh.Models.Domain
             set { masoDiemGS = value; }
         }
 
+        // Ten Diem Giam Sat
+        public string TenDiemGS { get; set; }
+
         // Mo ta Diem Giam Sat
         private string motaDiemGS = "";
         public string MoTaDiemGS

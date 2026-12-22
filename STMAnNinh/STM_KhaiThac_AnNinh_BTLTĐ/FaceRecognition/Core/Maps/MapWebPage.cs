@@ -24,7 +24,7 @@ namespace STM_KhaiThac_AnNinh.Core.Maps
         /// <summary>Đầu tin nhắn trang gửi về khi khoanh vùng camera (Shift + kéo chuột trái): "area:index,index".</summary>
         public const string AreaPrefix = "area:";
 
-        /// <summary>Vẽ các camera (thay các camera đang có); fit: đưa về khu vực Hà Nội, ngược lại giữ nguyên khung nhìn.</summary>
+        /// <summary>Vẽ các camera (thay các camera đang có); fit: đưa tới camera đầu tiên, ngược lại giữ nguyên khung nhìn.</summary>
         public static string CamerasScript(IList<CameraPoint> points, bool fit)
         {
             return "return window.appCameras(" + JsonConvert.SerializeObject(points) + ", " + (fit ? "true" : "false") + ");";
@@ -52,6 +52,7 @@ namespace STM_KhaiThac_AnNinh.Core.Maps
         public static string PrepareScript(bool compact, bool pickable)
         {
             return Prepare.Replace("$compact", compact ? "true" : "false").Replace("$pickable", pickable ? "true" : "false")
+                .Replace("$zoom", MapView.EventZoom.ToString(CultureInfo.InvariantCulture))
                 .Replace("$close", CloseMessage).Replace("$pick", PickPrefix).Replace("$open", OpenPrefix).Replace("$area", AreaPrefix);
         }
 
@@ -229,7 +230,9 @@ return new Promise(function (resolve) {
                 add(new maplibregl.Marker({ element: icon, anchor: 'bottom' }).setLngLat([p.lng, p.lat]));
             });
 
-            if (fit) m.jumpTo({ center: [105.8542, 21.0285], zoom: 12 });
+            // camera đầu tiên trong danh sách; chưa camera nào có tọa độ thì về Hà Nội
+            if (fit && points.length) m.jumpTo({ center: [points[0].lng, points[0].lat], zoom: $zoom });
+            else if (fit) m.jumpTo({ center: [105.8542, 21.0285], zoom: 12 });
 
             return new Promise(function (done) {
                 var n = 0, wait = setInterval(function () {

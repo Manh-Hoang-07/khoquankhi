@@ -77,7 +77,7 @@ namespace STM_KhaiThac_AnNinh.Controls.Maps
             else LoadPage();
         }
 
-        /// <summary>Vẽ các camera kèm Hoàng Sa, Trường Sa. fit: đưa về khu vực Hà Nội (lần vẽ đầu khi trang tải xong luôn đưa về).</summary>
+        /// <summary>Vẽ các camera kèm Hoàng Sa, Trường Sa. fit: đưa tới camera đầu tiên (lần vẽ đầu khi trang tải xong luôn đưa về).</summary>
         public void ShowCameras(IList<CameraPoint> points, bool fit)
         {
             trackScript = MapWebPage.CamerasScript(points, fit || !ready);

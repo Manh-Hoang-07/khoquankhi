@@ -200,7 +200,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
             gridCameras.Rows.Clear();
             for (int i = 0; i < points.Count; i++)
             {
-                var camera = new CameraEntry { PointCode = points[i].MaSoDiemGS, Name = points[i].MoTaDiemGS };
+                var camera = new CameraEntry { PointCode = points[i].MaSoDiemGS, Name = points[i].TenDiemGS };
+                if (string.IsNullOrWhiteSpace(camera.Name)) camera.Name = points[i].MoTaDiemGS;
                 if (string.IsNullOrWhiteSpace(camera.Name)) camera.Name = "ID " + points[i].ID;
                 PointLatLng location;
                 if (MapView.TryParsePoint(points[i].ViDo, points[i].KinhDo, out location))
@@ -219,7 +220,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
             ShowCheckedCameras(true);
         }
 
-        // vẽ các camera đang tích; fit: đưa bản đồ về khu vực Hà Nội (lúc mở)
+        // vẽ các camera đang tích; fit: đưa bản đồ tới camera đầu tiên (lúc mở)
         void ShowCheckedCameras(bool fit)
         {
             UpdateCameraSummary();
@@ -272,6 +273,11 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
                 }
                 map.Overlays.Add(SovereigntyOverlay());
                 map.Overlays.Add(markers);
+                if (fit && points.Count > 0)
+                {
+                    map.Position = new PointLatLng(points[0].lat, points[0].lng);
+                    map.Zoom = MapView.EventZoom;
+                }
                 RefreshMap();
             }
             catch (Exception ex)

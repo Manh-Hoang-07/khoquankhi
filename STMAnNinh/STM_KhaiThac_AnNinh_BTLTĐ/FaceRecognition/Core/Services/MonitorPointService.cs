@@ -63,6 +63,7 @@ namespace STM_KhaiThac_AnNinh.Core.Services
                     DiemGiamSat d = new DiemGiamSat();
                     d.ID = (int)p.Id;
                     d.MaSoDiemGS = p.PointCode;
+                    d.TenDiemGS = p.Name ?? "";
                     d.MoTaDiemGS = p.Description ?? "";
                     d.MaSoHuongGS = p.DirectionCode;
                     d.MoTaHuongGS = p.DirectionDescription ?? "";
