@@ -138,7 +138,24 @@ namespace STM_KhaiThac_AnNinh.Data.Repository
             public string Path2 { get; set; }
         }
 
-        class CameraAccount { public string Login { get; set; } public string Password { get; set; } }
+        class CameraAccount { public string Login { get; set; } public string Password { get; set; } public string Type { get; set; } }
+
+        /// <summary>
+        /// Đường dẫn luồng RTSP mặc định của hãng, dùng khi VMS để trống video_path.
+        /// brand: tên hãng / loại camera như lưu trong CSDL. null nếu không biết đường dẫn của hãng đó.
+        /// </summary>
+        static string DefaultStreamPath(string brand, bool subStream)
+        {
+            // bỏ dấu cách, gạch nối để "i-PRO", "KB Vision" vẫn nhận ra
+            string b = (brand ?? "").Replace(" ", "").Replace("-", "").Replace("_", "").ToLowerInvariant();
+            if (b.Contains("hik")) return subStream ? "Streaming/Channels/102" : "Streaming/Channels/101";
+            if (b.Contains("dahua") || b.Contains("kbvision")) return "cam/realmonitor?channel=1&subtype=" + (subStream ? "1" : "0");
+            if (b.Contains("uniview") || b.Contains("unv")) return subStream ? "unicast/c1/s1/live" : "unicast/c1/s0/live";
+            if (b.Contains("axis")) return subStream ? "axis-media/media.amp?resolution=640x360" : "axis-media/media.amp";
+            if (b.Contains("avigilon")) return subStream ? "defaultSecondary?streamType=u" : "defaultPrimary?streamType=u";
+            if (b.Contains("panasonic") || b.Contains("ipro")) return subStream ? "Src/MediaInput/stream_2" : "Src/MediaInput/stream_1";
+            return null;
+        }
 
         /// <summary>
         /// Link RTSP xem trực tiếp camera của điểm giám sát, nối thẳng tới camera: IP, cổng RTSP lấy ở vms.tbl_cameras,
@@ -158,17 +175,21 @@ namespace STM_KhaiThac_AnNinh.Data.Repository
             if (ip == "")
                 throw new InvalidOperationException(Lang.T("Camera của điểm giám sát số ") + pointCode + Lang.T(" chưa khai báo IP trong VMS."));
 
+            CameraAccount account = db.QueryFirstOrDefault<CameraAccount>(
+                "select settings_json::json->>'login' as Login, settings_json::json->>'password' as Password, camera_type as Type from tbl_cameras " +
+                "where split_part(trim(video_source), ':', 1) = @ip order by enable desc, id limit 1", new { ip });
+
+            // luồng phụ chưa khai thì xem luồng chính; cả hai để trống thì lấy theo hãng (VMS trước, phần mềm nhận dạng sau)
             string path = ((subStream ? cam.Path2 : cam.Path1) ?? "").Trim();
-            if (path == "")
+            if (path == "") path = (cam.Path1 ?? "").Trim();
+            if (path == "") path = DefaultStreamPath(cam.Type, subStream) ?? DefaultStreamPath(account == null ? null : account.Type, subStream);
+            if (path == null)
             {
-                if ((cam.Type ?? "").IndexOf("panasonic", StringComparison.OrdinalIgnoreCase) < 0)
-                    throw new InvalidOperationException(Lang.T("Camera của điểm giám sát số ") + pointCode + Lang.T(" chưa khai báo đường dẫn luồng video (video_path) trong VMS."));
-                path = subStream ? "Src/MediaInput/stream_2" : "Src/MediaInput/stream_1";
+                string brand = !string.IsNullOrWhiteSpace(cam.Type) ? cam.Type : account == null ? null : account.Type;
+                throw new InvalidOperationException(Lang.T("Camera của điểm giám sát số ") + pointCode + Lang.T(" chưa khai báo đường dẫn luồng video (video_path) trong VMS.") +
+                    (string.IsNullOrWhiteSpace(brand) ? "" : Lang.T(" Loại camera: ") + brand + "."));
             }
 
-            CameraAccount account = db.QueryFirstOrDefault<CameraAccount>(
-                "select settings_json::json->>'login' as Login, settings_json::json->>'password' as Password from tbl_cameras " +
-                "where split_part(trim(video_source), ':', 1) = @ip order by enable desc, id limit 1", new { ip });
             if (account == null || string.IsNullOrEmpty(account.Login))
                 throw new InvalidOperationException(Lang.T("Chưa có tài khoản của camera ") + ip + Lang.T(" trong bảng tbl_cameras. Khai báo camera này ở phần mềm nhận dạng."));
 
