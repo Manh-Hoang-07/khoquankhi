@@ -71,7 +71,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
                         DataRow dtr = table.Rows[0];
                         DateTime dtTime = Convert.ToDateTime(dtr["EventDateTime"].ToString());
                         dtEvent = dtTime;
-                        if (table.Columns.Contains("ViDo")) mapCard.ShowLocation(dtr["ViDo"].ToString(), dtr["KinhDo"].ToString());
+                        bool hasGps = table.Columns.Contains("ViDo");
+                        mapCard.ShowLocation(hasGps ? dtr["ViDo"].ToString() : "", hasGps ? dtr["KinhDo"].ToString() : "");
                         if (maUID == "")
                             maUID = dtr["MaUID"].ToString();
                         if (IDEvent == -1)

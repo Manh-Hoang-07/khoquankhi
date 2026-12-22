@@ -12,7 +12,7 @@ namespace STM_KhaiThac_AnNinh.Controls.Maps
     public partial class LocationMapCard : UserControl
     {
         PointLatLng point;
-        bool hasLocation;
+        bool hasMap;
 
         public LocationMapCard()
         {
@@ -24,13 +24,14 @@ namespace STM_KhaiThac_AnNinh.Controls.Maps
         }
 
         /// <summary>
-        /// Hiện bản đồ tại tọa độ. Ẩn cả ô nếu sự kiện không có tọa độ hoặc chưa cấu hình máy chủ bản đồ.
-        /// Trả về true nếu có hiện bản đồ.
+        /// Hiện bản đồ và ghim tại tọa độ. Sự kiện chưa có tọa độ vẫn hiện bản đồ (không ghim).
+        /// Chỉ ẩn cả ô khi chọn bản đồ offline mà chưa cấu hình máy chủ. Trả về true nếu có hiện bản đồ.
         /// </summary>
         public bool ShowLocation(string latitude, string longitude)
         {
-            bool show = MapView.TryParsePoint(latitude, longitude, out point) && (!MapView.UseOffline || MapView.IsConfigured);
-            hasLocation = show;
+            bool located = MapView.TryParsePoint(latitude, longitude, out point);
+            bool show = !MapView.UseOffline || MapView.IsConfigured;
+            hasMap = show;
             Visible = show;
             if (!show)
             {
@@ -38,9 +39,12 @@ namespace STM_KhaiThac_AnNinh.Controls.Maps
                 return false;
             }
 
-            lblCoordinates.Text = MapView.Format(point);
+            // chưa có tọa độ thì mở ở Hà Nội
+            if (!located) point = new PointLatLng(21.0285, 105.8542);
+            lblCoordinates.Text = located ? MapView.Format(point) : StaticPool.language == "en-US" ? "No coordinates" : "Chưa có tọa độ";
+            btnEnlarge.Enabled = located;
             lblAttribution.Visible = MapView.UseOffline; // dòng ghi nguồn của bản đồ offline; Google tự ghi nguồn
-            mapView.ShowPoint(point, MapView.EventZoom, true);
+            mapView.ShowPoint(point, located ? MapView.EventZoom : 12, located);
             FitScroll();
             GrowWindow();
             return true;
@@ -77,7 +81,7 @@ namespace STM_KhaiThac_AnNinh.Controls.Maps
         {
             var column = Parent as TableLayoutPanel;
             if (column == null) return;
-            int height = hasLocation ? Bottom - column.AutoScrollPosition.Y + column.Padding.Bottom : 0;
+            int height = hasMap ? Bottom - column.AutoScrollPosition.Y + column.Padding.Bottom : 0;
             if (column.AutoScrollMinSize.Height != height) column.AutoScrollMinSize = new System.Drawing.Size(0, height);
         }
 
