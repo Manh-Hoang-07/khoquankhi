@@ -35,10 +35,11 @@ app.use(bodyParser.urlencoded({limit: '50mb', extended: true}));
 app.set("views", path.join(__dirname, "views"));
 app.set("view engine", "ejs");
 app.locals.imageLink = require("./utils/media").imageLink;
+app.locals.mapEnabled = !!require("./utils/map").tileTemplate(process.env.MAP_URL);
 // chỉ công khai thư mục public/ và đúng các thư mục thư viện giao diện đang dùng (không công khai mã nguồn, cấu hình, chứng chỉ)
 app.use(express.static(path.join(__dirname, 'public')));
 [
-    'bootstrap/dist', 'font-awesome/css', 'font-awesome/fonts', 'magnificent/src', 'toastr/build', 'sweetalert2/dist',
+    'bootstrap/dist', 'leaflet/dist', 'font-awesome/css', 'font-awesome/fonts', 'magnificent/src', 'toastr/build', 'sweetalert2/dist',
     'datatables.net/js', 'datatables.net-bs/js', 'datatables.net-dt/css', 'datatables.net-dt/images'
 ].forEach(function (dir) {
     app.use('/node_modules/' + dir, express.static(path.join(__dirname, 'node_modules', dir)));
@@ -126,6 +127,7 @@ app.use( function (req, res, next) {
 
 app.use(require("./routes/account"));
 app.use(require("./routes/media"));
+app.use(require("./routes/map"));
 app.use(require("./middleware/reportQuery"));
 app.use("/", indexRoutes);
 app.use("/", biensoRoutes);

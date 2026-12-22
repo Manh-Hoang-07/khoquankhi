@@ -18,7 +18,8 @@
       "node_modules/datatables.net-bs/js/**/*",
       "node_modules/datatables.net-dt/css/**/*",
       "node_modules/datatables.net-dt/images/**/*",
-      "node_modules/swagger-ui-dist/*.{js,css}"
+      "node_modules/swagger-ui-dist/*.{js,css}",
+      "node_modules/leaflet/dist/**/*"
     ]
   },
   "scripts": {
@@ -40,6 +41,7 @@
     "express-session": "^1.17.1",
     "font-awesome": "^4.7.0",
     "jsonwebtoken": "^8.5.1",
+    "leaflet": "^1.9.4",
     "magnificent": "^2.2.4",
     "mobile-detect": "^1.4.5",
     "moment": "^2.26.0",

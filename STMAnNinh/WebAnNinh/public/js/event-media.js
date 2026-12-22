@@ -26,8 +26,30 @@
         $('#btnVideo').toggle(!!videoUrl);
         gps = String(gps || '').trim();
         $('#divGps_modal').prop('hidden', gps === '');
-        $('#lnkGps_modal').text(gps).attr('href', gps === '' ? '#' : 'https://www.google.com/maps?q=' + encodeURIComponent(gps.replace(/ /g, '')));
+        showLocation(gps);
     };
+
+    // tọa độ, kèm bản đồ nhỏ nếu web có khai máy chủ bản đồ (MAP_URL); bấm vào tọa độ để xem cỡ lớn
+    var point = null, eventMap = null;
+    var mapBox = $('<div style="height:220px" hidden></div>').appendTo('#divGps_modal')[0];
+
+    function showLocation(gps) {
+        var parts = gps.split(',').map(parseFloat);
+        point = window.showEventMap && parts.length === 2 && isFinite(parts[0]) && isFinite(parts[1]) ? parts : null;
+        var link = $('#lnkGps_modal').text(gps);
+        if (point) link.attr('href', '/map?lat=' + point[0] + '&lng=' + point[1]);
+        else link.removeAttr('href');
+        if (mapBox) mapBox.hidden = !point;
+        drawMap();
+    }
+
+    // Leaflet cần ô đang hiện mới tính đúng kích thước: cửa sổ chưa mở xong thì vẽ khi mở xong
+    function drawMap() {
+        if (!point || !mapBox || !mapBox.offsetWidth) return;
+        if (eventMap) eventMap.invalidateSize();
+        eventMap = window.showEventMap(mapBox, point[0], point[1]);
+    }
+    $(video).closest('.modal').on('shown.bs.modal', drawMap);
 
     window.xemvideoClick = function () {
         if (!video.hidden) { showImage(); return; }
