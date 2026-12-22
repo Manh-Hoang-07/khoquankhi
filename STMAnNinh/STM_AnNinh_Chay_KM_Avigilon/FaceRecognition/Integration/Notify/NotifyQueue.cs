@@ -13,7 +13,7 @@ namespace STM_AnNinh.Integration.Notify
     /// <summary>
     /// Xếp cảnh báo vào hàng đợi gửi (tbl_notify_queue). Dùng cho luồng quét của NotifyService và cho nơi phát sinh cảnh báo trực tiếp (biển số).
     /// Mỗi người nhận chỉ nhận qua kênh họ đã chọn (tbl_notify_recipients.channels), đúng loại cảnh báo họ đã chọn (alert_types),
-    /// và kênh phải đang bật ("enabled" trong tbl_notify_channel_config). Chống gửi lặp theo (khóa, người nhận, kênh) trong min_interval_seconds.
+    /// và kênh phải đang bật ("enabled" trong tbl_notify_channel_config). Mỗi cảnh báo đều gửi, không chặn lặp.
     /// </summary>
     public static class NotifyQueue
     {
@@ -24,7 +24,6 @@ namespace STM_AnNinh.Integration.Notify
 
         class Settings
         {
-            public int MinIntervalSeconds { get; set; } = 300;
             public bool IncludeImage { get; set; } = true;
         }
 
@@ -51,7 +50,7 @@ namespace STM_AnNinh.Integration.Notify
 
         /// <summary>Mỗi (người nhận có chọn loại cảnh báo này và kênh đó × kênh đang bật) một dòng hàng đợi.</summary>
         /// <param name="typeToken">Loại cảnh báo: mã sự kiện camera ("1".."7"), "face", "plate".</param>
-        /// <param name="keyPrefix">Khóa chống gửi lặp (ví dụ "plate:51A12345").</param>
+        /// <param name="keyPrefix">Khóa của cảnh báo (ví dụ "plate:51A12345"); kênh loa dùng để gộp lệnh đang chờ.</param>
         /// <summary>
         /// Ảnh lưu vào hàng đợi, dùng được ở máy gửi (có thể khác máy xử lý đã chụp ảnh): file nếu máy này đọc được,
         /// không thì http://{máy chủ ảnh}:85/... (web chia sẻ thư mục ảnh, cùng cách app Khai Thác xem ảnh).
@@ -95,7 +94,7 @@ namespace STM_AnNinh.Integration.Notify
 
         public static void EnqueueAlert(Db db, List<string> channelNames, string source, long sourceId, string typeToken, string keyPrefix, string subject, string body, string image)
         {
-            var cfg = db.Query<Settings>("select min_interval_seconds, include_image from tbl_notify_settings where id = 0").FirstOrDefault() ?? new Settings();
+            var cfg = db.Query<Settings>("select include_image from tbl_notify_settings where id = 0").FirstOrDefault() ?? new Settings();
             foreach (string ch in channelNames)
             {
                 switch (ch)
@@ -112,7 +111,7 @@ namespace STM_AnNinh.Integration.Notify
 
         /// <summary>
         /// Loa: loại cảnh báo này có gán loa (tbl_speaker_relays) thì xếp một dòng (to_address = id bộ IO, alert_type = loại).
-        /// Không lọc người nhận, không chống lặp theo min_interval_seconds (loa đang kêu thì chỉ gia hạn);
+        /// Không lọc người nhận (loa đang kêu thì chỉ gia hạn);
         /// chỉ bỏ qua khi còn dòng cùng khóa đang chờ. Lỗi ở đây không chặn các kênh khác.
         /// </summary>
         static void EnqueueSpeaker(Db db, string source, long sourceId, string typeToken, string keyPrefix, string subject, string body)
@@ -154,10 +153,7 @@ namespace STM_AnNinh.Integration.Notify
                          where r.is_active
                            and coalesce(case @ch when 'email' then r.email when 'zalo' then r.zalo_user_id else r.phone end, '') <> ''
                            and ',' || coalesce(r.channels, '') || ',' like '%,' || @ch || ',%'
-                           and (coalesce(r.alert_types, '') = '' or ',' || r.alert_types || ',' like '%,' || @token || ',%')
-                           and not exists (select 1 from tbl_notify_queue q
-                                           where q.dedupe_key = @prefix || ':' || r.id || ':' || @ch
-                                             and q.created_at > now() - make_interval(secs => @secs))",
+                           and (coalesce(r.alert_types, '') = '' or ',' || r.alert_types || ',' like '%,' || @token || ',%')",
                 new
                 {
                     source,
@@ -167,8 +163,7 @@ namespace STM_AnNinh.Integration.Notify
                     subject,
                     body,
                     img = cfg.IncludeImage ? image : null,
-                    prefix = keyPrefix,
-                    secs = (double)Math.Max(0, cfg.MinIntervalSeconds)
+                    prefix = keyPrefix
                 });
         }
     }

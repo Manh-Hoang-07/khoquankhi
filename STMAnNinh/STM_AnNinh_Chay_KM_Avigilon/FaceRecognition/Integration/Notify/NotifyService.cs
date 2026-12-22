@@ -17,7 +17,7 @@ namespace STM_AnNinh.Integration.Notify
     /// Mỗi vòng: (1) đọc sự kiện mới từ tbl_events, tbl_face_events, đối chiếu cài đặt chung (tbl_notify_settings) rồi xếp vào
     /// tbl_notify_queue; (2) lấy các dòng chờ gửi và gửi qua kênh. Chỉ một máy gửi (tự nhận, xem IsSenderMachine).
     /// Mỗi người nhận chỉ nhận qua kênh họ chọn và loại cảnh báo họ chọn (xem NotifyQueue); loại đang tắt ở máy gửi thì không gửi.
-    /// Biển số do ucCamera.BienSo.Luu xếp trực tiếp khi đối chiếu thành công. Chống gửi lặp trong min_interval_seconds.
+    /// Biển số do ucCamera.BienSo.Luu xếp trực tiếp khi đối chiếu thành công. Mỗi cảnh báo đều gửi, không chặn lặp.
     /// </summary>
     public class NotifyService
     {
