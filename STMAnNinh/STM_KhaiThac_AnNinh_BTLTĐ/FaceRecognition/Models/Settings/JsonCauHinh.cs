@@ -341,11 +341,12 @@ namespace STM_KhaiThac_AnNinh.Models.Settings
         // constructor
         public ObjectCamera()
         {
-            linkRTSP = "";
+            settings = new System.Collections.Generic.Dictionary<string, string>();
             tenCam = "";
         }
 
-        public string linkRTSP { get; set; }
+        /// <summary>Cấu hình camera như phần mềm nhận dạng đã khai (RecordingFiles.GetLiveCamera).</summary>
+        public System.Collections.Generic.Dictionary<string, string> settings { get; set; }
         public string tenCam { get; set; }
     }
 

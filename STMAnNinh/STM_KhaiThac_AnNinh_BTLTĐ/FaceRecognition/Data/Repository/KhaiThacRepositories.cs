@@ -138,73 +138,70 @@ namespace STM_KhaiThac_AnNinh.Data.Repository
             public string Path2 { get; set; }
         }
 
-        class CameraAccount { public string Login { get; set; } public string Password { get; set; } public string Type { get; set; } }
-
-        /// <summary>
-        /// Đường dẫn luồng RTSP mặc định của hãng, dùng khi VMS để trống video_path.
-        /// brand: tên hãng / loại camera như lưu trong CSDL. null nếu không biết đường dẫn của hãng đó.
-        /// </summary>
-        static string DefaultStreamPath(string brand, bool subStream)
+        class LiveCameraRow
         {
-            // bỏ dấu cách, gạch nối để "i-PRO", "KB Vision" vẫn nhận ra
-            string b = (brand ?? "").Replace(" ", "").Replace("-", "").Replace("_", "").ToLowerInvariant();
-            if (b.Contains("hik")) return subStream ? "Streaming/Channels/102" : "Streaming/Channels/101";
-            if (b.Contains("dahua") || b.Contains("kbvision")) return "cam/realmonitor?channel=1&subtype=" + (subStream ? "1" : "0");
-            if (b.Contains("uniview") || b.Contains("unv")) return subStream ? "unicast/c1/s1/live" : "unicast/c1/s0/live";
-            if (b.Contains("axis")) return subStream ? "axis-media/media.amp?resolution=640x360" : "axis-media/media.amp";
-            if (b.Contains("avigilon")) return subStream ? "defaultSecondary?streamType=u" : "defaultPrimary?streamType=u";
-            if (b.Contains("panasonic") || b.Contains("ipro")) return subStream ? "Src/MediaInput/stream_2" : "Src/MediaInput/stream_1";
-            return null;
+            public string Name { get; set; }
+            public string Source { get; set; }
+            public string Type { get; set; }
+            public string Json { get; set; }
         }
 
         /// <summary>
-        /// Link RTSP xem trực tiếp camera của điểm giám sát, nối thẳng tới camera: IP, cổng RTSP lấy ở vms.tbl_cameras,
-        /// tài khoản lấy ở tbl_cameras của CSDL chính (khai báo trong phần mềm nhận dạng, khớp theo IP camera).
+        /// Cấu hình camera xem trực tiếp của điểm giám sát, lấy ở CSDL chính đúng như phần mềm nhận dạng đã khai (tbl_cameras).
+        /// Khớp camera theo "địa điểm" đã gán cho camera, không thấy thì theo IP, rồi theo tên.
         /// Kết quả chứa mật khẩu: không hiển thị, không ghi log nguyên văn.
         /// </summary>
-        public string GetLiveStreamUrl(int pointCode, bool subStream)
+        public Dictionary<string, string> GetLiveCamera(int pointCode)
         {
-            Db v = vmsProvider != null ? vmsProvider() : null;
-            if (v == null)
-                throw new InvalidOperationException(Lang.T("Chưa cấu hình kết nối CSDL ghi hình (VMS) nên không lấy được địa chỉ camera."));
+            var point = db.QueryFirstOrDefault<PointInfo>("select point_ip as Ip, name as Name from tbl_monitoring_points where point_code = @c order by id limit 1", new { c = pointCode });
+            if (point == null)
+                throw new InvalidOperationException(Lang.T("Không có điểm giám sát số ") + pointCode + Lang.T(" trong CSDL chính."));
 
-            VmsCameraAddress cam = v.QueryFirstOrDefault<VmsCameraAddress>(
-                "select ip_address as Ip, rtsp_port as Port, camera_type as Type, video_path1 as Path1, video_path2 as Path2 from tbl_cameras where id = @id",
-                new { id = FindVmsCamera(v, pointCode) });
-            string ip = cam == null ? "" : HostOnly(cam.Ip);
-            if (ip == "")
-                throw new InvalidOperationException(Lang.T("Camera của điểm giám sát số ") + pointCode + Lang.T(" chưa khai báo IP trong VMS."));
+            string ip = HostOnly(point.Ip), name = (point.Name ?? "").Trim();
+            var cameras = db.Query<LiveCameraRow>("select name as Name, video_source as Source, camera_type as Type, settings_json as Json from tbl_cameras order by enable desc, id")
+                .ConvertAll(row => new KeyValuePair<LiveCameraRow, Dictionary<string, string>>(row,
+                    string.IsNullOrWhiteSpace(row.Json) ? new Dictionary<string, string>() : Newtonsoft.Json.JsonConvert.DeserializeObject<Dictionary<string, string>>(row.Json)));
 
-            CameraAccount account = db.QueryFirstOrDefault<CameraAccount>(
-                "select settings_json::json->>'login' as Login, settings_json::json->>'password' as Password, camera_type as Type from tbl_cameras " +
-                "where split_part(trim(video_source), ':', 1) = @ip order by enable desc, id limit 1", new { ip });
+            var found = cameras.Find(c => name != "" && SameText(Value(c.Value, "laneLocation"), name));
+            if (found.Key == null) found = cameras.Find(c => ip != "" && SameText(SourceHost(c.Key.Source), ip));
+            if (found.Key == null) found = cameras.Find(c => name != "" && SameText(c.Key.Name, name));
+            if (found.Key == null)
+                throw new InvalidOperationException(Lang.T("Điểm giám sát số ") + pointCode + Lang.T(" chưa có camera nào được khai ở phần mềm nhận dạng (khớp theo địa điểm, IP hoặc tên)."));
 
-            // luồng phụ chưa khai thì xem luồng chính; cả hai để trống thì lấy theo hãng (VMS trước, phần mềm nhận dạng sau)
-            string path = ((subStream ? cam.Path2 : cam.Path1) ?? "").Trim();
-            if (path == "") path = (cam.Path1 ?? "").Trim();
-            if (path == "") path = DefaultStreamPath(cam.Type, subStream) ?? DefaultStreamPath(account == null ? null : account.Type, subStream);
-            if (path == null)
+            var settings = found.Value;
+            settings["name"] = found.Key.Name ?? "";
+            settings["videoSource"] = found.Key.Source ?? "";
+            settings["cameraType"] = found.Key.Type ?? "";
+
+            string password = Value(settings, "password");
+            if (password != "")
             {
-                string brand = !string.IsNullOrWhiteSpace(cam.Type) ? cam.Type : account == null ? null : account.Type;
-                throw new InvalidOperationException(Lang.T("Camera của điểm giám sát số ") + pointCode + Lang.T(" chưa khai báo đường dẫn luồng video (video_path) trong VMS.") +
-                    (string.IsNullOrWhiteSpace(brand) ? "" : Lang.T(" Loại camera: ") + brand + "."));
-            }
-
-            if (account == null || string.IsNullOrEmpty(account.Login))
-                throw new InvalidOperationException(Lang.T("Chưa có tài khoản của camera ") + ip + Lang.T(" trong bảng tbl_cameras. Khai báo camera này ở phần mềm nhận dạng."));
-
-            if (!string.IsNullOrEmpty(account.Password))
-            {
-                try { account.Password = STM.Shared.Security.DbSecrets.Reveal(account.Password); }
+                try { settings["password"] = STM.Shared.Security.DbSecrets.Reveal(password); }
                 catch (STM.Shared.Security.SecretKeyException ex)
                 {
-                    throw new InvalidOperationException(Lang.T("Không lấy được mật khẩu của camera ") + ip + ". " + Lang.T(ex.Message), ex);
+                    throw new InvalidOperationException(Lang.T("Không lấy được mật khẩu của camera ") + found.Key.Source + ". " + Lang.T(ex.Message), ex);
                 }
             }
+            return settings;
+        }
 
-            int port = cam.Port.HasValue && cam.Port.Value > 0 ? cam.Port.Value : 554;
-            return "rtsp://" + Uri.EscapeDataString(account.Login) + ":" + Uri.EscapeDataString(account.Password ?? "") +
-                "@" + ip + ":" + port + "/" + path.TrimStart('/');
+        static string Value(Dictionary<string, string> settings, string key)
+        {
+            string value;
+            return settings.TryGetValue(key, out value) ? value ?? "" : "";
+        }
+
+        static bool SameText(string a, string b)
+        {
+            return string.Equals((a ?? "").Trim(), b, StringComparison.CurrentCultureIgnoreCase);
+        }
+
+        /// <summary>Tên máy / IP trong nguồn camera: "ip", "ip:cổng" hoặc link đầy đủ.</summary>
+        static string SourceHost(string source)
+        {
+            Uri uri;
+            string s = (source ?? "").Trim();
+            return s.Contains("://") && Uri.TryCreate(s, UriKind.Absolute, out uri) ? uri.Host : HostOnly(s);
         }
 
         /// <summary>File ghi hình gần nhất của camera có thời điểm bắt đầu &lt;= thời điểm sự kiện. Cột trả về theo tên cũ: ID, CameraID, CreationTime, LastWriteTime, Location, VideoSize, IsProtected, Description, RecordingServerID.</summary>

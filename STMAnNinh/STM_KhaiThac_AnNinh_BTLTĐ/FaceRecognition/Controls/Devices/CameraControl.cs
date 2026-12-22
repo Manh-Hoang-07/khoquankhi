@@ -8,9 +8,11 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Threading;
+using Camera = SilverSea.Video.Tools.Camera;
 using SilverSea.VXVideoPlayer;
 using STM_KhaiThac_AnNinh.Forms.CameraView;
 using STM_KhaiThac_AnNinh.Core.Security;
+using STM_KhaiThac_AnNinh.Core.Video;
 using STM_KhaiThac_AnNinh.Models.Settings;
 
 namespace STM_KhaiThac_AnNinh.Controls.Devices
@@ -24,7 +26,7 @@ namespace STM_KhaiThac_AnNinh.Controls.Devices
             InitializeComponent();
             Lang.Apply(this);
         }
-        VXVideoPlayer vxVideoPayer1 = null;
+        Camera camera;
 
         private void kichDupChuot(object sender, EventArgs e)
         {
@@ -43,120 +45,62 @@ namespace STM_KhaiThac_AnNinh.Controls.Devices
             {
                 btnFullScreen.Visible = isChoPhepKichDup;
                 lblTieuDe.Text = ob.tenCam;
-                // đường dẫn tương đối: trình nạp FFmpeg dùng API ANSI, để tự nó ghép đường dẫn đầy đủ thì hỏng khi thư mục cài có dấu tiếng Việt
+                // trình nạp FFmpeg nhận đường dẫn tương đối (API ANSI, thư mục cài có dấu tiếng Việt thì đường dẫn đầy đủ hỏng);
+                // hộp thoại mở / lưu file làm đổi thư mục làm việc nên đặt lại trước khi nạp
+                Environment.CurrentDirectory = Application.StartupPath;
                 Utils.RegisterFFmpeg(@"FFmpeg\x64");
-                vxVideoPayer1 = new VXVideoPlayer();
-                vxVideoPayer1.Dock = DockStyle.Fill;
-                panel1.Controls.Add(vxVideoPayer1);
-                vxVideoPayer1.MediaURL = ob.linkRTSP;
-                vxVideoPayer1.EnableAudio = true;
-                vxVideoPayer1.EnableHWDecoding = true;
-                vxVideoPayer1.EnableNoBuffer = false;
-                vxVideoPayer1.MouseWheel += VxVideoPayer_MouseWheel;
-                vxVideoPayer1.MouseDown += VxVideoPayer_MouseDown;
-                vxVideoPayer1.MouseMove += VxVideoPayer_MouseMove;
-                vxVideoPayer1.MouseUp += VxVideoPayer_MouseUp;
 
-                vxVideoPayer1.Play();
+                camera = LiveCameraFactory.Create(ob.settings);
+                camera.CameraError += camera_CameraError;
+                camera.Start();
+
+                var view = camera.videoSourcePlayer as Control;
+                if (view == null) throw new InvalidOperationException(Lang.T("Không tạo được trình phát cho loại camera này."));
+                view.Dock = DockStyle.Fill;
+                view.DoubleClick += kichDupChuot;
+                panel1.Controls.Add(view);
+            }
+            catch (System.Runtime.InteropServices.COMException ex) when (ex.ErrorCode == unchecked((int)0x80040154))
+            {
+                ShowFailure(Lang.T("Máy này chưa cài trình xem camera NVRMediaViewer (ActiveX) mà loại camera này cần. Cài giống máy chạy phần mềm nhận dạng."), ex);
             }
             catch (Exception ex)
             {
-                Core.Logging.AppLog.Add(Core.Logging.LogType.Error, Core.Logging.LogModule.Camera, "Không mở được trình phát camera", ex);
-                MessageBox.Show(ex.ToString());
+                ShowFailure(ex.Message, ex);
             }
         }
 
-        int panClickX = -1, panClickY = -1, panPrevX = -1, panPrevY = -1;
-        private void VxVideoPayer_MouseUp(object sender, MouseEventArgs e)
+        // báo ngay trong ô camera: mở nhiều camera thì không bật hàng loạt hộp thoại
+        void ShowFailure(string message, Exception ex)
         {
-            panClickX = -1; panClickY = -1;
+            Core.Logging.AppLog.Add(Core.Logging.LogType.Error, Core.Logging.LogModule.Camera, "Không mở được trình phát camera", ex, new { camera = ob.tenCam });
+            var label = new Label { Dock = DockStyle.Fill, ForeColor = Color.White, TextAlign = ContentAlignment.MiddleCenter, Text = message };
+            panel1.Controls.Add(label);
+            label.BringToFront();
+        }
 
-            endPos.X = e.X;
-            endPos.Y = e.Y;
-            drawing = false;
-
-            startPos.X = 0;
-            startPos.Y = 0;
-            endPos.X = 0;
-            endPos.Y = 0;
-            vxVideoPayer1.RectangleZoom = Rectangle.Empty;
-
+        private void camera_CameraError(object sender, string errorString)
+        {
+            Core.Logging.AppLog.Add(Core.Logging.LogType.Error, Core.Logging.LogModule.Camera, "Lỗi camera khi xem trực tiếp", data: new { camera = ob.tenCam, error = errorString });
         }
 
         public void StopCam()
         {
-            if (vxVideoPayer1 != null)
+            if (camera == null) return;
+            try
             {
-                vxVideoPayer1.Stop();
-                vxVideoPayer1.Dispose();
+                camera.CameraError -= camera_CameraError;
+                var view = camera.videoSourcePlayer as Control;
+                if (view != null) panel1.Controls.Remove(view);
+                camera.SignalToStop();
+                camera.Stop();
+                if (view != null) view.Dispose();
             }
-        }
-
-        private void VxVideoPayer_MouseMove(object sender, MouseEventArgs e)
-        {
-            if (panClickX != -1)
+            catch (Exception ex)
             {
-                vxVideoPayer1.PanXOffset = panPrevX + e.X - panClickX;
-                vxVideoPayer1.PanYOffset = panPrevY + e.Y - panClickY;
+                Core.Logging.AppLog.Add(Core.Logging.LogType.Error, Core.Logging.LogModule.Camera, "Lỗi dừng camera", ex, new { camera = ob.tenCam });
             }
-
-
-            if (drawing)
-            {
-                int x = e.X;
-                int y = e.Y;
-
-                Rectangle rc = this.vxVideoPayer1.ClientRectangle;
-
-                x = x > rc.Right ? rc.Right : x;
-                x = x < rc.Left ? rc.Left : x;
-                y = y > rc.Bottom ? rc.Bottom : y;
-                y = y < rc.Top ? rc.Top : y;
-
-                endPos.X = x;
-                endPos.Y = y;
-            }
-        }
-
-        private Point startPos = new Point();
-        private Point endPos = new Point();
-        private bool drawing = false;
-
-        private void btnHome_Click(object sender, EventArgs e)
-        {
-            zoomRatio = 0;
-            vxVideoPayer1.ResetDPTZ();
-        }
-
-        private void VxVideoPayer_MouseDown(object sender, MouseEventArgs e)
-        {
-            if (panClickX == -1)
-            {
-                panClickX = e.X;
-                panClickY = e.Y;
-                panPrevX = vxVideoPayer1.PanXOffset;
-                panPrevY = vxVideoPayer1.PanYOffset;
-            }
-
-
-            startPos.X = e.X;
-            startPos.Y = e.Y;
-            endPos.X = e.X;
-            endPos.Y = e.Y;
-
-
-            drawing = false;
-
-        }
-        int zoomRatio = 0;
-        private void VxVideoPayer_MouseWheel(object sender, MouseEventArgs e)
-        {
-            if (e.Delta == 0) return;
-
-            zoomRatio += e.Delta > 0 ? 15 : -15;
-            if (zoomRatio < 0)
-                zoomRatio = 0;
-            vxVideoPayer1.SetZoom(zoomRatio);
+            camera = null;
         }
     }
 }

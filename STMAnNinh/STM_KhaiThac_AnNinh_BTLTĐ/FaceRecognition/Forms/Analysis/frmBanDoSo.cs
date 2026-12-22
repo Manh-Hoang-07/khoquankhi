@@ -399,8 +399,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
             try
             {
                 if (selected.Count == 0 || selected.Count > 16) return;
-                // lưới 9, 16 ô dùng luồng phụ cho nhẹ; camera nào không lấy được link thì báo, vẫn mở các camera còn lại
-                bool subStream = selected.Count > 4;
+                // camera nào không lấy được cấu hình thì báo, vẫn mở các camera còn lại
                 var cameras = new List<ObjectCamera>();
                 var errors = new List<string>();
                 foreach (CameraEntry camera in selected)
@@ -409,12 +408,12 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
                         cameras.Add(new ObjectCamera
                         {
                             tenCam = camera.Name,
-                            linkRTSP = AppState.configs.Repo.RecordingFiles.GetLiveStreamUrl(camera.PointCode, subStream)
+                            settings = AppState.configs.Repo.RecordingFiles.GetLiveCamera(camera.PointCode)
                         });
                     }
                     catch (Exception ex)
                     {
-                        AppLog.Add(LogType.Error, LogModule.Camera, "Không lấy được link xem camera", ex, new { pointCode = camera.PointCode });
+                        AppLog.Add(LogType.Error, LogModule.Camera, "Không lấy được cấu hình xem camera", ex, new { pointCode = camera.PointCode });
                         errors.Add(camera.Name + ": " + ex.Message);
                     }
                 if (errors.Count > 0) MessageBox.Show(string.Join("\n", errors));

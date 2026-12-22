@@ -244,11 +244,11 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\References\Release_X64\SilverSea.UntilitiesX64.dll</HintPath>
     </Reference>
-    <Reference Include="SilverSea.Video.ToolsX64, Version=4.3.3.5, Culture=neutral, processorArchitecture=AMD64">
+    <Reference Include="SilverSea.Video.ToolsX64, Version=4.5.5.5, Culture=neutral, processorArchitecture=AMD64">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\References\Release_X64\SilverSea.Video.ToolsX64.dll</HintPath>
     </Reference>
-    <Reference Include="SilverSea.VXVideoPlayer, Version=1.0.0.9, Culture=neutral, processorArchitecture=AMD64">
+    <Reference Include="SilverSea.VXVideoPlayer, Version=1.0.1.5, Culture=neutral, processorArchitecture=AMD64">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\References\Release_X64\SilverSea.VXVideoPlayer.dll</HintPath>
     </Reference>
@@ -900,6 +900,7 @@
     <Compile Include="Core\Ui\UiHelper.cs" />
     <Compile Include="Core\Video\AlertVideoPlayer.cs" />
     <Compile Include="Core\Video\VideoPlayback.cs" />
+    <Compile Include="Core\Video\LiveCameraFactory.cs" />
     <Compile Include="Forms\Setup\General\frmCauHinhPostgreSQL.cs">
       <SubType>Form</SubType>
     </Compile>

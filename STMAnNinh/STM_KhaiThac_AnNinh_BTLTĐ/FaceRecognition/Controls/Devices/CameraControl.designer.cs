@@ -32,7 +32,6 @@
             this.toolTip = new System.Windows.Forms.ToolTip(this.components);
             this.panelHeader = new System.Windows.Forms.Panel();
             this.lblTieuDe = new System.Windows.Forms.Label();
-            this.btnHome = new FontAwesome.Sharp.IconButton();
             this.btnFullScreen = new FontAwesome.Sharp.IconButton();
             this.panel1 = new System.Windows.Forms.Panel();
             this.panelHeader.SuspendLayout();
@@ -42,7 +41,6 @@
             // 
             this.panelHeader.BackColor = System.Drawing.Color.FromArgb(0, 79, 159);
             this.panelHeader.Controls.Add(this.lblTieuDe);
-            this.panelHeader.Controls.Add(this.btnHome);
             this.panelHeader.Controls.Add(this.btnFullScreen);
             this.panelHeader.Dock = System.Windows.Forms.DockStyle.Top;
             this.panelHeader.Location = new System.Drawing.Point(0, 0);
@@ -65,27 +63,6 @@
             this.lblTieuDe.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.lblTieuDe.UseMnemonic = false;
             this.lblTieuDe.DoubleClick += new System.EventHandler(this.kichDupChuot);
-            // 
-            // btnHome
-            // 
-            this.btnHome.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnHome.Dock = System.Windows.Forms.DockStyle.Right;
-            this.btnHome.FlatAppearance.BorderSize = 0;
-            this.btnHome.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(0, 60, 122);
-            this.btnHome.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(31, 108, 186);
-            this.btnHome.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnHome.IconChar = FontAwesome.Sharp.IconChar.MagnifyingGlassMinus;
-            this.btnHome.IconColor = System.Drawing.Color.White;
-            this.btnHome.IconFont = FontAwesome.Sharp.IconFont.Auto;
-            this.btnHome.IconSize = 17;
-            this.btnHome.Location = new System.Drawing.Point(145, 0);
-            this.btnHome.Name = "btnHome";
-            this.btnHome.Size = new System.Drawing.Size(36, 30);
-            this.btnHome.TabIndex = 1;
-            this.btnHome.TabStop = false;
-            this.toolTip.SetToolTip(this.btnHome, "Thu về toàn cảnh");
-            this.btnHome.UseVisualStyleBackColor = false;
-            this.btnHome.Click += new System.EventHandler(this.btnHome_Click);
             // 
             // btnFullScreen
             // 
@@ -137,7 +114,6 @@
 
         private System.Windows.Forms.ToolTip toolTip;
         private System.Windows.Forms.Panel panelHeader;
-        private FontAwesome.Sharp.IconButton btnHome;
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.Label lblTieuDe;
         private FontAwesome.Sharp.IconButton btnFullScreen;
