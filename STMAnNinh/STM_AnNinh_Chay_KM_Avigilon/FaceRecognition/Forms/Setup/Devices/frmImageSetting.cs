@@ -278,8 +278,8 @@ namespace STM_AnNinh.Forms.Setup.Devices
 
                     if (diemGS_current != null)
                     {
-                        txtKinhDo.Text = diemGS_current.KinhDo.ToString();
-                        txtViDo.Text = diemGS_current.ViDo.ToString();
+                        txtKinhDo.Text = STM_AnNinh.Core.Maps.MapView.FormatCoordinate(diemGS_current.KinhDo);
+                        txtViDo.Text = STM_AnNinh.Core.Maps.MapView.FormatCoordinate(diemGS_current.ViDo);
                     }    
                     else
                     {
@@ -640,8 +640,8 @@ namespace STM_AnNinh.Forms.Setup.Devices
                     // chưa chọn địa điểm giám sát (diemGS_current = null) thì giữ nguyên kinh độ/vĩ độ cũ
                     if (diemGS_current != null)
                     {
-                        hieuUngAI.kinhDo = diemGS_current.KinhDo.ToString();
-                        hieuUngAI.viDo = diemGS_current.ViDo.ToString();
+                        hieuUngAI.kinhDo = STM_AnNinh.Core.Maps.MapView.FormatCoordinate(diemGS_current.KinhDo);
+                        hieuUngAI.viDo = STM_AnNinh.Core.Maps.MapView.FormatCoordinate(diemGS_current.ViDo);
                     }
                     hieuUngAI.linkGhiHinh = txtLinkGhiHinh.Text;
                     hieuUngAI.recordSeconds = (int)numRecordSeconds.Value;
@@ -691,8 +691,8 @@ namespace STM_AnNinh.Forms.Setup.Devices
 
             if (diemGS_current != null)
             {
-                txtKinhDo.Text = diemGS_current.KinhDo.ToString();
-                txtViDo.Text = diemGS_current.ViDo.ToString();
+                txtKinhDo.Text = STM_AnNinh.Core.Maps.MapView.FormatCoordinate(diemGS_current.KinhDo);
+                txtViDo.Text = STM_AnNinh.Core.Maps.MapView.FormatCoordinate(diemGS_current.ViDo);
             }
             else
             {

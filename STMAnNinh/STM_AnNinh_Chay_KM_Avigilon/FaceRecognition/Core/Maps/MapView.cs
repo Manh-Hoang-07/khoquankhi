@@ -39,6 +39,26 @@ namespace STM_AnNinh.Core.Maps
             return ok && lat != 0 && lng != 0 && Math.Abs(lat) <= 90 && Math.Abs(lng) <= 180;
         }
 
+        /// <summary>
+        /// Một ô tọa độ của điểm giám sát: gõ tay, chọn trên bản đồ hay đọc từ DB đều qua đây để ra cùng một giá trị.
+        /// Nhận dấu chấm hoặc dấu phẩy thập phân, làm tròn 6 số lẻ, trống là 0. limit: 90 cho vĩ độ, 180 cho kinh độ.
+        /// </summary>
+        public static bool TryParseCoordinate(string text, double limit, out double value)
+        {
+            value = 0;
+            if (string.IsNullOrWhiteSpace(text)) return true;
+            double parsed;
+            if (!TryParse(text, out parsed) || !(Math.Abs(parsed) <= limit)) return false;
+            value = Math.Round(parsed, 6);
+            return true;
+        }
+
+        /// <summary>Dạng hiển thị và lưu DB của một tọa độ: luôn dùng dấu chấm, không phụ thuộc định dạng số của Windows.</summary>
+        public static string FormatCoordinate(double value)
+        {
+            return value.ToString("0.######", CultureInfo.InvariantCulture);
+        }
+
         static bool TryParse(string s, out double value)
         {
             return double.TryParse((s ?? "").Trim().Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture, out value);

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using STM_AnNinh.Core.Maps;
+using System;
 using System.Threading;
 using System.Collections.Generic;
 using System.Data;
@@ -44,6 +45,13 @@ namespace STM_AnNinh.Core.Services
         static AppDatabase Database { get { return AppState.Database; } }
 
         #region diemGS
+        // giá trị hỏng trong DB coi như chưa có tọa độ, không làm hỏng cả danh sách
+        static double ReadCoordinate(object stored, double limit)
+        {
+            double value;
+            return MapView.TryParseCoordinate(Convert.ToString(stored), limit, out value) ? value : 0;
+        }
+
         public static void LoadDiemGS()
         {
             try
@@ -77,8 +85,8 @@ namespace STM_AnNinh.Core.Services
 
                                 diemGiamSat.DiaChiGPSGoogle =  dtr["google_gps_address"].ToString();
                                 diemGiamSat.ToaDoGPS =  dtr["gps_coordinates"].ToString();
-                                diemGiamSat.KinhDo = Convert.ToDouble(dtr["longitude"].ToString());
-                                diemGiamSat.ViDo = Convert.ToDouble(dtr["latitude"].ToString());
+                                diemGiamSat.KinhDo = ReadCoordinate(dtr["longitude"], 180);
+                                diemGiamSat.ViDo = ReadCoordinate(dtr["latitude"], 90);
 
                                 if (dtr["map_image"] != DBNull.Value)
                                 {
@@ -134,8 +142,8 @@ namespace STM_AnNinh.Core.Services
 
                 string diaChiGPSGoogle = diemGiamSat.DiaChiGPSGoogle;
                 string toaDoGPS = diemGiamSat.ToaDoGPS;
-                string kinhDo = diemGiamSat.KinhDo.ToString();
-                string viDo = diemGiamSat.ViDo.ToString();
+                string kinhDo = MapView.FormatCoordinate(diemGiamSat.KinhDo);
+                string viDo = MapView.FormatCoordinate(diemGiamSat.ViDo);
 
 
                 string donViKhaiThac = diemGiamSat.DonViKhaiThac;
@@ -189,8 +197,8 @@ namespace STM_AnNinh.Core.Services
 
                 string diaChiGPSGoogle = diemGiamSatNew.DiaChiGPSGoogle;
                 string toaDoGPS = diemGiamSatNew.ToaDoGPS;
-                string kinhDo = diemGiamSatNew.KinhDo.ToString();
-                string viDo = diemGiamSatNew.ViDo.ToString();
+                string kinhDo = MapView.FormatCoordinate(diemGiamSatNew.KinhDo);
+                string viDo = MapView.FormatCoordinate(diemGiamSatNew.ViDo);
 
 
                 string donViKhaiThac = diemGiamSatNew.DonViKhaiThac;
