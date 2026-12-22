@@ -27,8 +27,10 @@ async function monitoringPoint(code, name) {
 
 // Camera bên VMS dùng uuid: tìm theo IP camera, không có thì theo tên
 async function vmsCameraId(ip, name) {
+    // IP lưu dạng "ip" hoặc "ip:cổng": chỉ so phần IP
+    ip = String(ip || '').split(':')[0].trim();
     if (ip) {
-        var byIp = await vms().query('select id from tbl_cameras where ip_address = $1 limit 1', [ip]);
+        var byIp = await vms().query("select id from tbl_cameras where split_part(trim(ip_address), ':', 1) = $1 limit 1", [ip]);
         if (byIp.rows.length) return byIp.rows[0].id;
     }
     if (name) {

@@ -98,15 +98,16 @@ namespace STM_AnNinh.Data.Repository
             PointInfo point = pointCode > 0
                 ? db.QueryFirstOrDefault<PointInfo>("select point_ip as Ip, name as Name from tbl_monitoring_points where point_code = @c order by id limit 1", new { c = pointCode })
                 : null;
-            if (point == null && !string.IsNullOrWhiteSpace(cameraName))
-                point = new PointInfo { Name = cameraName };   // sự kiện không lưu mã điểm giám sát: tìm theo tên camera của sự kiện
+            if (point == null && !string.IsNullOrWhiteSpace(cameraName))   // sự kiện không lưu mã điểm giám sát: tìm điểm theo tên để vẫn có IP camera
+                point = db.QueryFirstOrDefault<PointInfo>("select point_ip as Ip, name as Name from tbl_monitoring_points where lower(name) = lower(@n) order by id limit 1", new { n = cameraName.Trim() })
+                    ?? new PointInfo { Name = cameraName };
             if (point == null)
                 throw new InvalidOperationException("Không có điểm giám sát số " + pointCode + " trong CSDL chính.");
 
-            string ip = (point.Ip ?? "").Trim(), name = (point.Name ?? "").Trim();
+            string ip = (point.Ip ?? "").Split(':')[0].Trim(), name = (point.Name ?? "").Trim();
             if (ip != "")
             {
-                Guid? byIp = vms.QueryFirstOrDefault<Guid?>("select id from tbl_cameras where ip_address = @ip limit 1", new { ip });
+                Guid? byIp = vms.QueryFirstOrDefault<Guid?>("select id from tbl_cameras where split_part(trim(ip_address), ':', 1) = @ip limit 1", new { ip });
                 if (byIp.HasValue) return byIp.Value;
             }
             if (name != "")

@@ -101,8 +101,9 @@ namespace STM_KhaiThac_AnNinh.Data.Repository
         Guid FindVmsCamera(Db v, int pointCode, string cameraName = null)
         {
             var point = db.QueryFirstOrDefault<PointInfo>("select point_ip as Ip, name as Name from tbl_monitoring_points where point_code = @c order by id limit 1", new { c = pointCode });
-            if (point == null && !string.IsNullOrWhiteSpace(cameraName))
-                point = new PointInfo { Name = cameraName };   // sự kiện không lưu mã điểm giám sát: tìm camera theo tên camera của sự kiện
+            if (point == null && !string.IsNullOrWhiteSpace(cameraName))   // sự kiện không lưu mã điểm giám sát: tìm điểm theo tên để vẫn có IP camera
+                point = db.QueryFirstOrDefault<PointInfo>("select point_ip as Ip, name as Name from tbl_monitoring_points where lower(name) = lower(@n) order by id limit 1", new { n = cameraName.Trim() })
+                    ?? new PointInfo { Name = cameraName };
             if (point == null)
                 throw new InvalidOperationException(Lang.T("Không có điểm giám sát số ") + pointCode + Lang.T(" trong CSDL chính."));
 
@@ -148,7 +149,7 @@ namespace STM_KhaiThac_AnNinh.Data.Repository
 
         /// <summary>
         /// Cấu hình camera xem trực tiếp của điểm giám sát, lấy ở CSDL chính đúng như phần mềm nhận dạng đã khai (tbl_cameras).
-        /// Khớp camera theo "địa điểm" đã gán cho camera, không thấy thì theo IP, rồi theo tên.
+        /// Khớp camera theo IP trước (nhiều camera chung IP thì lấy cái đúng địa điểm / tên), không thấy thì theo địa điểm, rồi theo tên.
         /// Kết quả chứa mật khẩu: không hiển thị, không ghi log nguyên văn.
         /// </summary>
         public Dictionary<string, string> GetLiveCamera(int pointCode)
@@ -162,11 +163,16 @@ namespace STM_KhaiThac_AnNinh.Data.Repository
                 .ConvertAll(row => new KeyValuePair<LiveCameraRow, Dictionary<string, string>>(row,
                     string.IsNullOrWhiteSpace(row.Json) ? new Dictionary<string, string>() : Newtonsoft.Json.JsonConvert.DeserializeObject<Dictionary<string, string>>(row.Json)));
 
-            var found = cameras.Find(c => name != "" && SameText(Value(c.Value, "laneLocation"), name));
-            if (found.Key == null) found = cameras.Find(c => ip != "" && SameText(SourceHost(c.Key.Source), ip));
-            if (found.Key == null) found = cameras.Find(c => name != "" && SameText(c.Key.Name, name));
+            Predicate<KeyValuePair<LiveCameraRow, Dictionary<string, string>>> sameLocation = c => name != "" && SameText(Value(c.Value, "laneLocation"), name);
+            Predicate<KeyValuePair<LiveCameraRow, Dictionary<string, string>>> sameName = c => name != "" && SameText(c.Key.Name, name);
+            var sameIp = cameras.FindAll(c => ip != "" && SameText(SourceHost(c.Key.Source), ip));
+            var candidates = sameIp.Count > 0 ? sameIp : cameras;
+
+            var found = candidates.Find(sameLocation);
+            if (found.Key == null) found = candidates.Find(sameName);
+            if (found.Key == null && sameIp.Count > 0) found = sameIp[0];
             if (found.Key == null)
-                throw new InvalidOperationException(Lang.T("Điểm giám sát số ") + pointCode + Lang.T(" chưa có camera nào được khai ở phần mềm nhận dạng (khớp theo địa điểm, IP hoặc tên)."));
+                throw new InvalidOperationException(Lang.T("Điểm giám sát số ") + pointCode + Lang.T(" chưa có camera nào được khai ở phần mềm nhận dạng (khớp theo IP, địa điểm hoặc tên)."));
 
             var settings = found.Value;
             settings["name"] = found.Key.Name ?? "";
