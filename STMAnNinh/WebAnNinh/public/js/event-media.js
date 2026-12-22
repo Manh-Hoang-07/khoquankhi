@@ -48,25 +48,35 @@
         precut(vmsUrl);
     };
 
-    // tọa độ, kèm bản đồ nhỏ nếu web có khai máy chủ bản đồ (MAP_URL); bấm vào tọa độ để xem cỡ lớn
+    // tọa độ, kèm bản đồ bên dưới như phần mềm: có máy chủ bản đồ trong LAN (MAP_URL) thì dùng nó, không thì Google Maps;
+    // bấm vào tọa độ để xem cỡ lớn
     var point = null, eventMap = null;
-    var mapBox = $('<div style="height:220px" hidden></div>').appendTo('#divGps_modal')[0];
+    var mapBox = $('<div style="width:260px;max-width:40vw;height:200px;margin-bottom:8px" hidden></div>').appendTo('#divGps_modal')[0];
 
     function showLocation(gps) {
         var parts = gps.split(',').map(parseFloat);
-        point = window.showEventMap && parts.length === 2 && isFinite(parts[0]) && isFinite(parts[1]) ? parts : null;
+        point = parts.length === 2 && Math.abs(parts[0]) <= 90 && Math.abs(parts[1]) <= 180 ? parts : null;
         var link = $('#lnkGps_modal').text(gps);
-        if (point) link.attr('href', '/map?lat=' + point[0] + '&lng=' + point[1]);
+        if (point) link.attr('href', window.showEventMap ? '/map?lat=' + point[0] + '&lng=' + point[1]
+            : 'https://www.google.com/maps?q=' + point[0] + ',' + point[1]);
         else link.removeAttr('href');
-        if (mapBox) mapBox.hidden = !point;
+        if (!mapBox) return;
+        mapBox.hidden = !point;
+        if (!window.showEventMap) $(mapBox).empty();   // bỏ bản đồ Google của sự kiện trước
         drawMap();
     }
 
-    // Leaflet cần ô đang hiện mới tính đúng kích thước: cửa sổ chưa mở xong thì vẽ khi mở xong
+    // ô bản đồ phải đang hiện: Leaflet mới tính đúng kích thước; cửa sổ chưa mở xong thì vẽ khi mở xong
     function drawMap() {
         if (!point || !mapBox || !mapBox.offsetWidth) return;
-        if (eventMap) eventMap.invalidateSize();
-        eventMap = window.showEventMap(mapBox, point[0], point[1]);
+        if (window.showEventMap) {
+            if (eventMap) eventMap.invalidateSize();
+            eventMap = window.showEventMap(mapBox, point[0], point[1]);
+        } else if (!mapBox.firstChild) {
+            $('<iframe title="Bản đồ" referrerpolicy="no-referrer" style="border:0;width:100%;height:100%"></iframe>')
+                .attr('src', 'https://maps.google.com/maps?q=' + point[0] + ',' + point[1] + '&z=16&hl=vi&output=embed')
+                .appendTo(mapBox);
+        }
     }
     $(video).closest('.modal').on('shown.bs.modal', drawMap);
 

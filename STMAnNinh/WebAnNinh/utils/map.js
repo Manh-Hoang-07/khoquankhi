@@ -1,5 +1,5 @@
 // Máy chủ bản đồ trong mạng LAN (ảnh ô bản đồ {z}/{x}/{y}), cùng cách với phần mềm (Core/Maps/MapServer.cs).
-// MAP_URL: chỉ cần "http://máy:cổng", hoặc cả đường dẫn mẫu có {z} {x} {y}. Không khai thì web không hiện bản đồ.
+// MAP_URL: chỉ cần "http://máy:cổng", hoặc cả đường dẫn mẫu có {z} {x} {y}. Không khai thì cửa sổ chi tiết dùng Google Maps.
 const DEFAULT_TILE_PATH = '/styles/light/{z}/{x}/{y}.png';
 
 function tileUrl(template, z, x, y) {
