@@ -48,15 +48,18 @@
         precut(vmsUrl);
     };
 
+    window.showEventImage = showImage;
+
     // tọa độ, kèm bản đồ bên dưới như phần mềm: có máy chủ bản đồ trong LAN (MAP_URL) thì dùng nó, không thì Google Maps;
     // bấm vào tọa độ để xem cỡ lớn
     var point = null, eventMap = null;
-    var mapBox = $('<div style="width:260px;max-width:40vw;height:200px;margin-bottom:8px" hidden></div>').appendTo('#divGps_modal')[0];
+    var mapBox = document.getElementById('mapBox_modal')   // cửa sổ an ninh có sẵn ô bản đồ
+        || $('<div style="width:260px;max-width:40vw;height:200px;margin-bottom:8px" hidden></div>').appendTo('#divGps_modal')[0];
 
     function showLocation(gps) {
         var parts = gps.split(',').map(parseFloat);
         point = parts.length === 2 && Math.abs(parts[0]) <= 90 && Math.abs(parts[1]) <= 180 ? parts : null;
-        var link = $('#lnkGps_modal').text(gps);
+        var link = $('#lnkGps_modal').text(gps).add('#lnkMapLarge_modal');
         if (point) link.attr('href', window.showEventMap ? '/map?lat=' + point[0] + '&lng=' + point[1]
             : 'https://www.google.com/maps?q=' + point[0] + ',' + point[1]);
         else link.removeAttr('href');

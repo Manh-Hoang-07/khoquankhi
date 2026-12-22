@@ -1,99 +1,57 @@
-  <!-- Modal chi tiet -->
-  <div class="modal modal-wide fade" id="modalChiTietAnNinh" role="dialog">
+  <!-- Modal chi tiet: bố cục như form chi tiết cảnh báo an ninh của phần mềm -->
+  <div class="modal fade ct-app" id="modalChiTietAnNinh" role="dialog">
     <div class="modal-dialog">
-
-      <!-- Modal content-->
       <div class="modal-content">
-        <div class="modal-header">
-          <button type="button" class="close" data-dismiss="modal">&times;</button>
-          <label id="idTieuDe"><h4 class="modal-title">THÔNG TIN</h4></label>
-
+        <div class="ct-head">
+          <h4 id="idTieuDe" class="ct-title">Cảnh báo</h4>
+          <button id="btnVideo" onclick="xemvideoClick(this)" type="button" class="btn btn-default btn-video">Video cảnh báo</button>
+          <button id="btnVideoVms" onclick="xemvideoClick(this)" type="button" class="btn btn-default btn-video">Video VMS</button>
+          <button id="batzoom" onclick="batZoomClick()" type="button" class="btn btn-primary">Bật zoom</button>
+          <a id="lnkSaveImage" class="btn btn-default" download><i class="fa fa-download"></i> Lưu ảnh</a>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Đóng">&times;</button>
         </div>
-        <div class="modal-body">
-          <div class="media">
-          <div class="media-left">
-            <div><label id="lblBienSo_modal"></label></div>
-            <div><label id="lblThoiGian_modal"></label></div>
-            <div><label id="lblViTri_modal"></label></div>
-            <div id="divGps_modal" hidden><label>Tọa độ GPS: </label> <a id="lnkGps_modal" href="#" target="_blank" rel="noopener"></a></div>
-            <div id="idthongtinchitiet">
-            <img id="anhKMDoiTuong_modal" src="/images/faceEmpty.jpg" class="media-object" style="width:160px">
-            <div id="paneldactinhkm" style="width:100%;">
-              <div><label id="lblLoaiXe_modal">Loại xe: </label></div>
-              <div><label id="lblMauBien_modal">Màu biển: </label></div>
-              <div><label id="lblMauXe_modal">Màu xe: </label></div>
-              <div><label id="lblKhauTrang_modal" hidden></label></div>
-              <div><label id="lblRauRia_modal" hidden></label></div>
-              <div><label id="lblDeoKinh_modal" hidden></label></div>
+
+        <div class="ct-body">
+          <div class="ct-side">
+            <div class="ct-card" id="cardDoiTuong" hidden>
+              <img id="anhKMDoiTuong_modal" alt="Ảnh đối tượng">
             </div>
+            <div class="ct-card ct-info">
+              <span>Loại cảnh báo</span><b id="lblLoai_modal"></b>
+              <span>Camera</span><b id="lblViTri_modal"></b>
+              <span>Thời gian</span><b id="lblThoiGian_modal"></b>
             </div>
-              <img id="anhKMDoiTuong_modal_trungkhop"hidden src="/images/faceEmpty.jpg" style="width:160px">
-
-              <div><label id="lblBienSoDen_modal" hidden>BS cảnh báo:</label></div>
-              <div><label id="lblChuXe_modal" hidden>Chủ xe: </label></div>
-              <div><label id="lblDiaChi_modal" hidden>Địa chỉ: </label></div>
-              <div><label id="lblGhiChu_modal"hidden>GhiChu: </label></div>
-              <div><label id="lblDiemDoiChieu_modal"hidden>Điểm: </label></div>
-              <div><label id="lblDonViCanCanhBao_modal_"hidden>Đơn vị truy tìm: </label></div>
-              <div><label id="lblDonViCanCanhBao_modal"hidden></label></div>
-
-          </div>
-          <div class="media-body">
-            <div>
-              <img id="xemAnh" style="width: 100%" src="/images/142644_815_Cam2BBAI.jpg">
-              <label id="lblDeltaTime_modal" hidden>0</label>
-
-              <video id="xemVideo" hidden="true" width="100%" data-setup='{ "playbackRates": [0.5, 1, 1.5, 2, 4, 8] }' controls>
-                <source src="" type="video/mp4">
-              </video>
-
-            </div>
-
-              <div id="divZoomAnh" class="proportion">
-                <div mag-thumb="inner" class="mag-eg-el">
-                  <img id="xemAnh2" src=""/>
-                </div>
-                <div mag-zoom="inner" class="mag-eg-el">
-                  <img id="xemAnh3" src="/images/142644_815_Cam2BBAI.jpg"/>
-                </div>
-                <div class="filler"></div>
+            <div class="ct-card" id="divGps_modal" hidden>
+              <div id="mapBox_modal" class="ct-map" hidden></div>
+              <div class="ct-gps">
+                <a id="lnkGps_modal" target="_blank" rel="noopener"></a>
+                <a id="lnkMapLarge_modal" class="btn btn-default btn-sm" target="_blank" rel="noopener"><i class="fa fa-expand"></i> Phóng to</a>
               </div>
-          </div>
-        </div>
-
-        </div>
-
-        <div class="modal-footer">
-            <div class="btn-group">
-                  <button id="batzoom" onclick="batZoomClick()" type="button" class="btn btn-primary">Bật zoom</button>
-<button id="btnVideoVms" onclick="xemvideoClick(this)" type="button" class="btn btn-info btn-video">Video VMS</button>
-                  <button id="btnVideo" onclick="xemvideoClick(this)" type="button" class="btn btn-success btn-video">Video cảnh báo</button>
-                  <button type="submit" class="btn btn-danger" data-dismiss="modal">Đóng</button>
             </div>
+          </div>
+
+          <div class="ct-main">
+            <img id="xemAnh" alt="Ảnh cảnh báo">
+            <video id="xemVideo" hidden controls data-setup='{ "playbackRates": [0.5, 1, 1.5, 2, 4, 8] }'></video>
+            <div id="divZoomAnh" class="proportion" hidden>
+              <div mag-thumb="inner" class="mag-eg-el">
+                <img id="xemAnh2" src=""/>
+              </div>
+              <div mag-zoom="inner" class="mag-eg-el">
+                <img id="xemAnh3" src=""/>
+              </div>
+              <div class="filler"></div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </div>
 
-  <script type="text/javascript">
-    var xemAnh = document.getElementById("xemAnh");
-    var xemVideo = document.getElementById('xemVideo');
-    var divZoomAnh = document.getElementById('divZoomAnh');
-
-    function batZoomClick(){
-      xemVideo.hidden = true;
-      var classBatZoom = $("#batzoom").attr("class");
-      if (classBatZoom == "btn btn-primary") {
-        $("#batzoom").removeClass("btn btn-primary").addClass("btn btn-warning");
-        $("#xemAnh").attr("hidden", true);
-        $("#divZoomAnh").attr("hidden", false);
-      }
-      else {
-        $("#batzoom").removeClass("btn btn-warning").addClass("btn btn-primary");
-        $("#xemAnh").attr("hidden", false);
-        $("#divZoomAnh").attr("hidden", true);
-      }
-    }
-
-  </script>
   <script src="/js/event-media.js"></script>
+  <script type="text/javascript">
+    function batZoomClick(){
+      $("#batzoom").toggleClass("btn-primary btn-warning");
+      showEventImage();   // đang xem video thì quay về ảnh
+    }
+  </script>
