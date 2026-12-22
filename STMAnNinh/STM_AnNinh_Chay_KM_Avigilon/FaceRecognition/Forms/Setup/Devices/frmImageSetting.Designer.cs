@@ -1708,7 +1708,7 @@
             this.lblGoiYLinkGhiHinh.Location = new System.Drawing.Point(167, 90);
             this.lblGoiYLinkGhiHinh.Name = "lblGoiYLinkGhiHinh";
             this.lblGoiYLinkGhiHinh.Size = new System.Drawing.Size(380, 34);
-            this.lblGoiYLinkGhiHinh.Text = "Luồng RTSP của camera, vd: rtsp://admin:matkhau@192.168.1.64:554/Streaming/Channels/101 (Hikvision)\r\nhoặc đường dẫn file video. Bấm \"Gợi ý\" để lấy từ nguồn camera.";
+            this.lblGoiYLinkGhiHinh.Text = "Để trống: tự lấy theo nguồn camera (luồng đang xem, hoặc file video).\r\nMuốn ghi luồng khác thì nhập, vd: rtsp://admin:matkhau@192.168.1.64:554/Streaming/Channels/101";
             //
             // lblRecordSeconds
             //

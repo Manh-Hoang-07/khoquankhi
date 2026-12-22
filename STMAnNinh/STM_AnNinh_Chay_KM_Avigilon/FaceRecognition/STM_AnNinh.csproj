@@ -125,6 +125,9 @@
     <Reference Include="AForge.Video.DirectShowExX64">
       <HintPath>..\References\Release_X64\AForge.Video.DirectShowExX64.dll</HintPath>
     </Reference>
+    <Reference Include="AForge.VideoExX64">
+      <HintPath>..\References\Release_X64\AForge.VideoExX64.dll</HintPath>
+    </Reference>
     <Reference Include="AForge.Vision">
       <HintPath>..\References\Release_X64\AForge.Vision.dll</HintPath>
     </Reference>

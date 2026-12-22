@@ -110,11 +110,11 @@ namespace STM_AnNinh.Core.Video
 
             if (string.IsNullOrWhiteSpace(link))
             {
-                AlertVideoStatus.MarkFailed(output, "Camera chưa nhập \"Link ghi hình\" (Cài đặt ảnh camera > Ghi video).");
+                AlertVideoStatus.MarkFailed(output, "Không tự lấy được link ghi hình từ nguồn camera. Nhập \"Link ghi hình\" ở Cài đặt ảnh camera > Ghi video.");
                 if ((DateTime.Now - lastNoLinkLog).TotalMinutes >= 5)
                 {
                     lastNoLinkLog = DateTime.Now;
-                    AppLog.Add(LogType.Warning, LogModule.Camera, "Không ghi video cảnh báo: camera chưa nhập 'Link ghi hình'", data: new { camera = cameraName });
+                    AppLog.Add(LogType.Warning, LogModule.Camera, "Không ghi video cảnh báo: không có link ghi hình", data: new { camera = cameraName });
                 }
                 return;
             }

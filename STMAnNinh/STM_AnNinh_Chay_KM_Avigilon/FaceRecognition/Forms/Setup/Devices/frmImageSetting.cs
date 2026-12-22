@@ -231,7 +231,7 @@ namespace STM_AnNinh.Forms.Setup.Devices
                 if (en)
                 {
                     btnGoiYLinkGhiHinh.Text = "Suggest";
-                    lblGoiYLinkGhiHinh.Text = "Camera RTSP stream, e.g. rtsp://admin:pass@192.168.1.64:554/Streaming/Channels/101 (Hikvision)\r\nor a video file path. Click \"Suggest\" to fill from the camera source.";
+                    lblGoiYLinkGhiHinh.Text = "Leave empty to use the camera source (live stream or video file).\r\nTo record another stream enter it, e.g. rtsp://admin:pass@192.168.1.64:554/Streaming/Channels/101";
                 }
 
                 // chỉ camera có bật chức năng AI (cảnh báo) mới cần ghi video: nhận dạng biển số / khuôn mặt thì không hiện tab

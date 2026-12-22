@@ -185,7 +185,8 @@ namespace STM_AnNinh.Cameras
 
         /// <summary>
         /// Ghi video cảnh báo ra <paramref name="output"/> (không chặn). Camera thật: ghi luồng "Link ghi hình" từ lúc này.
-        /// Camera nguồn là file video: cắt đoạn file đang phát tại <paramref name="eventTime"/> (link để trống thì dùng chính file nguồn).
+        /// Camera nguồn là file video: cắt đoạn file đang phát tại <paramref name="eventTime"/>.
+        /// "Link ghi hình" để trống thì lấy theo nguồn camera (<see cref="DefaultRecordingLink"/>).
         /// Cảnh báo dồn dập, camera mất kết nối...: xem <see cref="STM_AnNinh.Core.Video.AlertVideoRecorder"/>.
         /// </summary>
         private readonly object videoLock = new object();
@@ -244,14 +245,61 @@ namespace STM_AnNinh.Cameras
         private void GhiVideoCanhBaoMoi(string output, DateTime eventTime)
         {
             string link = hieuUngAIs.linkGhiHinh;
+            if (string.IsNullOrWhiteSpace(link))
+                link = DefaultRecordingLink();
             double? offset = null;
             if (currentCamera != null && currentCamera.CameraType == CameraType.VideoFile)
-            {
-                if (string.IsNullOrWhiteSpace(link))
-                    link = currentCamera.VideoSource;
                 offset = Math.Max(0, (eventTime - thoiDiemBatDauPhat).TotalSeconds);
-            }
             BoGhiVideo.Record(output, link, hieuUngAIs.recordSeconds, offset);
+        }
+
+        /// <summary>
+        /// Link dùng khi camera để trống "Link ghi hình": nguồn là file video thì chính file đó; camera thật thì luồng đang xem trực tiếp,
+        /// không đọc được thì nguồn rtsp đã khai hoặc đường dẫn rtsp mặc định của hãng. "" nếu không suy ra được.
+        /// </summary>
+        private string DefaultRecordingLink()
+        {
+            if (currentCamera == null) return "";
+            string source = (currentCamera.VideoSource ?? "").Trim().Trim('"');
+            if (currentCamera.CameraType == CameraType.VideoFile || (source.Length > 0 && File.Exists(source)))
+                return source;
+
+            var player = currentCamera.videoSourcePlayer as SilverSea.Video.Tools.VideoSourcePlayer;
+            string live = player != null && player.VideoSource != null ? (player.VideoSource.Source ?? "").Trim() : "";
+            foreach (string url in new[] { live, source })
+                if (url.StartsWith("rtsp://", StringComparison.OrdinalIgnoreCase) || url.StartsWith("http://", StringComparison.OrdinalIgnoreCase))
+                    return WithAccount(url);
+
+            // nguồn chỉ khai IP / tên máy
+            if (source.Length == 0 || source.IndexOfAny(new[] { '/', '\\', ' ' }) >= 0) return "";
+            string path = DefaultRtspPath(currentCamera.CameraType);
+            return path == null ? "" : WithAccount("rtsp://" + source.Split(':')[0] + ":554/" + path);
+        }
+
+        private static string DefaultRtspPath(CameraType type)
+        {
+            switch (type)
+            {
+                case CameraType.HIKVISION: return "Streaming/Channels/101";
+                case CameraType.Dahua:
+                case CameraType.KBVision: return "cam/realmonitor?channel=1&subtype=0";
+                case CameraType.UNIVIEW: return "unicast/c1/s0/live";
+                case CameraType.AXIS: return "axis-media/media.amp";
+                case CameraType.Panasonic:
+                case CameraType.PanasonicPro:
+                case CameraType.IPRO: return "MediaInput/h264/stream_1";
+                default: return null;
+            }
+        }
+
+        // thêm tài khoản của camera vào link nếu link chưa có
+        private string WithAccount(string url)
+        {
+            string user = currentCamera.Login ?? "", pass = currentCamera.Password ?? "";
+            Uri uri;
+            if (user.Length == 0 || !Uri.TryCreate(url, UriKind.Absolute, out uri) || uri.UserInfo.Length > 0) return url;
+            int host = url.IndexOf("://", StringComparison.Ordinal) + 3;
+            return url.Substring(0, host) + Uri.EscapeDataString(user) + (pass.Length > 0 ? ":" + Uri.EscapeDataString(pass) : "") + "@" + url.Substring(host);
         }
 
         private STM_AnNinh.Core.Video.AlertVideoRecorder boGhiVideo;

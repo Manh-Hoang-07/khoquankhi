@@ -63,8 +63,8 @@ namespace STM_AnNinh.Core.Video
                 if (!ok)
                 {
                     Info(owner, title, ReportText.T(
-                        "Chưa có video cho cảnh báo này. Có thể video đang ghi dở (thử lại sau ít phút) hoặc camera chưa nhập Link ghi hình.",
-                        "There is no video for this alert. It may still be recording (try again in a few minutes), or the camera has no recording link.")
+                        "Chưa có video cho cảnh báo này. Có thể video đang ghi dở (thử lại sau ít phút) hoặc không lấy được link ghi hình của camera.",
+                        "There is no video for this alert. It may still be recording (try again in a few minutes), or no recording link could be taken from the camera.")
                         + (target == "" ? "" : Environment.NewLine + Environment.NewLine + target));
                     return;
                 }
