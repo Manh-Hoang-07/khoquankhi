@@ -110,6 +110,7 @@ namespace STM_AnNinh.Data.Repository
             new[] {"motionAlarmLevel", "MotionAlarmLevel"}, new[] {"motionRegions", "MotionRegions"},
             new[] {"displayMotionRegion", "DisplayMotionRegion"},
             new[] {"usingDeinterlaceFilter", "UsingDeinterlaceFilter"}, new[] {"deinterlaceFilterName", "DeinterlaceFilterName"},
+            new[] {"gpuAdapter", "GPUAdapter"},
             new[] {"usingPlugins", "UsingPlugins"}, new[] {"description", "Description"},
             new[] {"motionPolygonPointString", "MotionPolygonPointString"}, new[] {"motionPolygonColor", "MotionPolygonColor"},
             new[] {"displayMotionPolygon", "DisplayMotionPolygon"},
