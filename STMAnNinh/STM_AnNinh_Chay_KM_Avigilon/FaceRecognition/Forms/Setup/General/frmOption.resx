@@ -1296,75 +1296,6 @@
   <data name="&gt;&gt;groupBox13.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
-  <data name="chkKhoiDongLaiPMLuc0Gio.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="chkKhoiDongLaiPMLuc0Gio.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Segoe UI, 9pt</value>
-  </data>
-  <data name="chkKhoiDongLaiPMLuc0Gio.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="chkKhoiDongLaiPMLuc0Gio.Location" type="System.Drawing.Point, System.Drawing">
-    <value>17, 92</value>
-  </data>
-  <data name="chkKhoiDongLaiPMLuc0Gio.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
-  </data>
-  <data name="chkKhoiDongLaiPMLuc0Gio.Size" type="System.Drawing.Size, System.Drawing">
-    <value>205, 19</value>
-  </data>
-  <data name="chkKhoiDongLaiPMLuc0Gio.TabIndex" type="System.Int32, mscorlib">
-    <value>75</value>
-  </data>
-  <data name="chkKhoiDongLaiPMLuc0Gio.Text" xml:space="preserve">
-    <value>Khởi động lại phần mềm lúc 0 giờ</value>
-  </data>
-  <data name="&gt;&gt;chkKhoiDongLaiPMLuc0Gio.Name" xml:space="preserve">
-    <value>chkKhoiDongLaiPMLuc0Gio</value>
-  </data>
-  <data name="&gt;&gt;chkKhoiDongLaiPMLuc0Gio.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;chkKhoiDongLaiPMLuc0Gio.Parent" xml:space="preserve">
-    <value>groupBox2</value>
-  </data>
-  <data name="&gt;&gt;chkKhoiDongLaiPMLuc0Gio.ZOrder" xml:space="preserve">
-    <value>0</value>
-  </data>
-  <data name="chkPermitMaxMinProgram.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="chkPermitMaxMinProgram.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Segoe UI, 9pt</value>
-  </data>
-  <data name="chkPermitMaxMinProgram.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="chkPermitMaxMinProgram.Location" type="System.Drawing.Point, System.Drawing">
-    <value>17, 64</value>
-  </data>
-  <data name="chkPermitMaxMinProgram.Size" type="System.Drawing.Size, System.Drawing">
-    <value>274, 19</value>
-  </data>
-  <data name="chkPermitMaxMinProgram.TabIndex" type="System.Int32, mscorlib">
-    <value>74</value>
-  </data>
-  <data name="chkPermitMaxMinProgram.Text" xml:space="preserve">
-    <value>Khóa thu nhỏ phần mềm xuống khay hệ thống</value>
-  </data>
-  <data name="&gt;&gt;chkPermitMaxMinProgram.Name" xml:space="preserve">
-    <value>chkPermitMaxMinProgram</value>
-  </data>
-  <data name="&gt;&gt;chkPermitMaxMinProgram.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;chkPermitMaxMinProgram.Parent" xml:space="preserve">
-    <value>groupBox2</value>
-  </data>
-  <data name="&gt;&gt;chkPermitMaxMinProgram.ZOrder" xml:space="preserve">
-    <value>1</value>
-  </data>
   <data name="chkAutoStartWithWindows.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
@@ -1399,7 +1330,7 @@
     <value>groupBox2</value>
   </data>
   <data name="&gt;&gt;chkAutoStartWithWindows.ZOrder" xml:space="preserve">
-    <value>2</value>
+    <value>0</value>
   </data>
   <data name="hdr_groupBox2.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -1429,13 +1360,13 @@
     <value>groupBox2</value>
   </data>
   <data name="&gt;&gt;hdr_groupBox2.ZOrder" xml:space="preserve">
-    <value>3</value>
+    <value>1</value>
   </data>
   <data name="line_groupBox2.Location" type="System.Drawing.Point, System.Drawing">
     <value>6, 17</value>
   </data>
   <data name="line_groupBox2.Size" type="System.Drawing.Size, System.Drawing">
-    <value>503, 1</value>
+    <value>949, 1</value>
   </data>
   <data name="line_groupBox2.TabIndex" type="System.Int32, mscorlib">
     <value>77</value>
@@ -1450,25 +1381,22 @@
     <value>groupBox2</value>
   </data>
   <data name="&gt;&gt;line_groupBox2.ZOrder" xml:space="preserve">
-    <value>4</value>
+    <value>2</value>
   </data>
   <data name="groupBox2.Font" type="System.Drawing.Font, System.Drawing">
     <value>Segoe UI, 9pt</value>
   </data>
   <data name="groupBox2.Location" type="System.Drawing.Point, System.Drawing">
-    <value>460, 196</value>
+    <value>14, 304</value>
   </data>
   <data name="groupBox2.Size" type="System.Drawing.Size, System.Drawing">
-    <value>515, 152</value>
+    <value>961, 72</value>
   </data>
   <data name="groupBox2.TabIndex" type="System.Int32, mscorlib">
     <value>62</value>
   </data>
   <data name="groupBox2.Text" xml:space="preserve">
     <value>Tùy chọn hệ thống</value>
-  </data>
-  <data name="groupBox2.Visible" type="System.Boolean, mscorlib">
-    <value>False</value>
   </data>
   <data name="&gt;&gt;groupBox2.Name" xml:space="preserve">
     <value>groupBox2</value>

@@ -304,13 +304,7 @@
     <value>Delete image data</value>
   </data>
   
-  <data name="chkKhoiDongLaiPMLuc0Gio.Text" xml:space="preserve">
-    <value>Restart the software at 0 o'clock</value>
-  </data>
   
-  <data name="chkPermitMaxMinProgram.Text" xml:space="preserve">
-    <value>Lock minimize button</value>
-  </data>
   
   <data name="chkAutoStartWithWindows.Text" xml:space="preserve">
     <value>Auto start with Windows</value>

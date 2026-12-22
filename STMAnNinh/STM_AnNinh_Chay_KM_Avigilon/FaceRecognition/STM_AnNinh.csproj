@@ -941,6 +941,7 @@
     </Compile>
     <Compile Include="Core\Stores\FeatureConfig.cs" />
     <Compile Include="Core\Common\Edition.cs" />
+    <Compile Include="Core\Startup\AutoStart.cs" />
     <Compile Include="Core\Startup\DatabaseBootstrap.cs" />
     <Compile Include="Forms\Setup\General\frmBackup.cs">
       <SubType>Form</SubType>

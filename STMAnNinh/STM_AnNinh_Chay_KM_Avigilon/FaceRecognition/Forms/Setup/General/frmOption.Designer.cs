@@ -75,8 +75,6 @@
             this.hdr_groupBox13 = new System.Windows.Forms.Label();
             this.line_groupBox13 = new System.Windows.Forms.Panel();
             this.groupBox2 = new System.Windows.Forms.Panel();
-            this.chkKhoiDongLaiPMLuc0Gio = new System.Windows.Forms.CheckBox();
-            this.chkPermitMaxMinProgram = new System.Windows.Forms.CheckBox();
             this.chkAutoStartWithWindows = new System.Windows.Forms.CheckBox();
             this.hdr_groupBox2 = new System.Windows.Forms.Label();
             this.line_groupBox2 = new System.Windows.Forms.Panel();
@@ -786,28 +784,12 @@
             // 
             // groupBox2
             // 
-            this.groupBox2.Controls.Add(this.chkKhoiDongLaiPMLuc0Gio);
-            this.groupBox2.Controls.Add(this.chkPermitMaxMinProgram);
             this.groupBox2.Controls.Add(this.chkAutoStartWithWindows);
             this.groupBox2.Controls.Add(this.hdr_groupBox2);
             this.groupBox2.Controls.Add(this.line_groupBox2);
             resources.ApplyResources(this.groupBox2, "groupBox2");
             this.groupBox2.ForeColor = System.Drawing.Color.Green;
             this.groupBox2.Name = "groupBox2";
-            // 
-            // chkKhoiDongLaiPMLuc0Gio
-            // 
-            resources.ApplyResources(this.chkKhoiDongLaiPMLuc0Gio, "chkKhoiDongLaiPMLuc0Gio");
-            this.chkKhoiDongLaiPMLuc0Gio.ForeColor = System.Drawing.Color.Black;
-            this.chkKhoiDongLaiPMLuc0Gio.Name = "chkKhoiDongLaiPMLuc0Gio";
-            this.chkKhoiDongLaiPMLuc0Gio.UseVisualStyleBackColor = true;
-            // 
-            // chkPermitMaxMinProgram
-            // 
-            resources.ApplyResources(this.chkPermitMaxMinProgram, "chkPermitMaxMinProgram");
-            this.chkPermitMaxMinProgram.ForeColor = System.Drawing.Color.Black;
-            this.chkPermitMaxMinProgram.Name = "chkPermitMaxMinProgram";
-            this.chkPermitMaxMinProgram.UseVisualStyleBackColor = true;
             // 
             // chkAutoStartWithWindows
             // 
@@ -3511,8 +3493,6 @@
         private System.Windows.Forms.Button btnSMS;
         private System.Windows.Forms.Button btnEmail;
         private System.Windows.Forms.Button btnZalo;
-        private System.Windows.Forms.CheckBox chkKhoiDongLaiPMLuc0Gio;
-        private System.Windows.Forms.CheckBox chkPermitMaxMinProgram;
         private System.Windows.Forms.CheckBox chkAutoStartWithWindows;
         private System.Windows.Forms.TabControl tabElasticSearch;
         private System.Windows.Forms.Panel panelGioiHanDiemDoiChieu;

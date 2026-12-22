@@ -23,6 +23,8 @@ using STM_AnNinh.Core.Ui;
 using STM_AnNinh.Core.Security;
 using STM_AnNinh.Core.Storage;
 using STM_AnNinh.Core.Imaging;
+using STM_AnNinh.Core.Startup;
+using STM_AnNinh.Core.Reports;
 
 namespace STM_AnNinh.Forms.Setup.General
 {
@@ -265,10 +267,8 @@ namespace STM_AnNinh.Forms.Setup.General
                 btnSave.Enabled = AccessManager.Can("system.option");
 
                 // khởi động cùng với windows
-                chkAutoStartWithWindows.Checked = SystemUntils.IsProgramStartWithWindows(STM_AnNinh.Core.Common.Edition.InstanceName);
-                // cho phép người sử dụng thu nhỏ chương trình xuống khay hệ thống
-                chkPermitMaxMinProgram.Checked = AppState.configs.isLockMaxMinProgram;
-                chkKhoiDongLaiPMLuc0Gio.Checked = AppState.configs.isKhoiDongLaiPMLuc0Gio;
+                autoStartEnabled = AutoStart.IsEnabled(Edition.InstanceName);
+                chkAutoStartWithWindows.Checked = autoStartEnabled;
                 LoadNotifyChannelFlags();
 
                 StaticPool.SetValue(numNDTDKhuonMat, AppState.configs.timerNDKM);
@@ -505,16 +505,34 @@ namespace STM_AnNinh.Forms.Setup.General
         }
         #endregion
 
+        // trạng thái lúc mở form: chỉ đụng tới Task Scheduler khi người dùng đổi ô chọn
+        bool autoStartEnabled;
+
+        void SaveAutoStart()
+        {
+            if (chkAutoStartWithWindows.Checked == autoStartEnabled) return;
+            try
+            {
+                AutoStart.Set(Edition.InstanceName, chkAutoStartWithWindows.Checked);
+                // mục Run do bản cũ ghi (Windows không chạy được vì cần quyền quản trị): dọn đi
+                SystemUntils.SetProgramStartWithWindows(Edition.InstanceName, false);
+                autoStartEnabled = chkAutoStartWithWindows.Checked;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ReportText.T("Không đặt được tự khởi động cùng máy tính. ", "Could not change the start-up setting. ") + UserError.Text(ex),
+                    StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                chkAutoStartWithWindows.Checked = autoStartEnabled;
+            }
+        }
+
         #region save setting
         private void btnSave_Click(object sender, EventArgs e)
         {            
             var settingsBefore = AppState.configs.SnapshotSettings();
             #region setting 1
             // khởi động cùng với windows
-            SystemUntils.SetProgramStartWithWindows(STM_AnNinh.Core.Common.Edition.InstanceName, chkAutoStartWithWindows.Checked);
-            // fullscreen
-            AppState.configs.isLockMaxMinProgram = chkPermitMaxMinProgram.Checked;
-            AppState.configs.isKhoiDongLaiPMLuc0Gio = chkKhoiDongLaiPMLuc0Gio.Checked;
+            SaveAutoStart();
             SaveNotifyChannelFlags();
 
             AppState.configs.timerNDKM = (int)numNDTDKhuonMat.Value;
