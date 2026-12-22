@@ -112,7 +112,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
             {
                 GoogleMapSetup.Apply(map);
                 map.Zoom = 12;
-                map.Position = new PointLatLng(21.2731, 106.1946); // Bắc Giang
+                map.Position = new PointLatLng(21.0285, 105.8542); // Hà Nội
             }
 
             LoadCameras();
@@ -219,7 +219,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
             ShowCheckedCameras(true);
         }
 
-        // vẽ các camera đang tích; fit: thu phóng cho vừa các camera
+        // vẽ các camera đang tích; fit: đưa bản đồ về khu vực Hà Nội (lúc mở)
         void ShowCheckedCameras(bool fit)
         {
             UpdateCameraSummary();
@@ -272,7 +272,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
                 }
                 map.Overlays.Add(SovereigntyOverlay());
                 map.Overlays.Add(markers);
-                if (fit && markers.Markers.Count > 0) map.ZoomAndCenterMarkers("markers");
                 RefreshMap();
             }
             catch (Exception ex)

@@ -122,7 +122,7 @@ namespace STM_KhaiThac_AnNinh.Core.Video
             }
         }
 
-        public static string View100Server_Cam = "192.168.1.115";
+        public static string View100Server_Cam = "127.0.0.1";
         /// <summary>Số giây video phát trước / sau thời điểm xảy ra sự kiện khi bấm "Xem video".</summary>
         public const int VideoTruocSuKienGiay = 7;
         public const int VideoSauSuKienGiay = 10;

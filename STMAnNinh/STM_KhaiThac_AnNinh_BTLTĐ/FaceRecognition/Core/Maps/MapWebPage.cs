@@ -24,7 +24,7 @@ namespace STM_KhaiThac_AnNinh.Core.Maps
         /// <summary>Đầu tin nhắn trang gửi về khi khoanh vùng camera (Shift + kéo chuột trái): "area:index,index".</summary>
         public const string AreaPrefix = "area:";
 
-        /// <summary>Vẽ các camera (thay các camera đang có); fit: thu phóng cho vừa, ngược lại giữ nguyên khung nhìn.</summary>
+        /// <summary>Vẽ các camera (thay các camera đang có); fit: đưa về khu vực Hà Nội, ngược lại giữ nguyên khung nhìn.</summary>
         public static string CamerasScript(IList<CameraPoint> points, bool fit)
         {
             return "return window.appCameras(" + JsonConvert.SerializeObject(points) + ", " + (fit ? "true" : "false") + ");";
@@ -229,11 +229,7 @@ return new Promise(function (resolve) {
                 add(new maplibregl.Marker({ element: icon, anchor: 'bottom' }).setLngLat([p.lng, p.lat]));
             });
 
-            if (fit && points.length) {
-                var bounds = new maplibregl.LngLatBounds();
-                points.forEach(function (p) { bounds.extend([p.lng, p.lat]); });
-                m.fitBounds(bounds, { padding: 80, maxZoom: 15, animate: false });
-            } else if (fit) m.jumpTo({ center: [106.1946, 21.2731], zoom: 12 });
+            if (fit) m.jumpTo({ center: [105.8542, 21.0285], zoom: 12 });
 
             return new Promise(function (done) {
                 var n = 0, wait = setInterval(function () {

@@ -304,7 +304,7 @@ namespace STM_KhaiThac_AnNinh.Core
             imageServerPort = image.Port > 0 ? image.Port : 85;
 
             VmsServer vms = s.Vms != null && s.Vms.Server != null ? s.Vms.Server : new VmsServer();
-            VideoPlayback.View100Server_Cam = (vms.Host ?? "").Trim();
+            VideoPlayback.View100Server_Cam = string.IsNullOrWhiteSpace(vms.Host) ? "127.0.0.1" : vms.Host.Trim();
             vmsApiPort = vms.ApiPort > 0 ? vms.ApiPort : 10243;
             vmsRecordPort = vms.RecordPort > 0 ? vms.RecordPort : 10248;
             vmsUser = string.IsNullOrEmpty(vms.Username) ? "admin" : vms.Username;

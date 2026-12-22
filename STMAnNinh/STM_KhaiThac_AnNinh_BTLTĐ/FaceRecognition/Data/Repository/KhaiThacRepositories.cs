@@ -106,10 +106,10 @@ namespace STM_KhaiThac_AnNinh.Data.Repository
             if (point == null)
                 throw new InvalidOperationException(Lang.T("Không có điểm giám sát số ") + pointCode + Lang.T(" trong CSDL chính."));
 
-            string ip = (point.Ip ?? "").Trim(), name = (point.Name ?? "").Trim();
+            string ip = HostOnly(point.Ip), name = (point.Name ?? "").Trim();
             if (ip != "")
             {
-                Guid? byIp = v.QueryFirstOrDefault<Guid?>("select id from tbl_cameras where ip_address = @ip limit 1", new { ip });
+                Guid? byIp = v.QueryFirstOrDefault<Guid?>("select id from tbl_cameras where split_part(trim(ip_address), ':', 1) = @ip limit 1", new { ip });
                 if (byIp.HasValue) return byIp.Value;
             }
             if (name != "")
@@ -119,6 +119,12 @@ namespace STM_KhaiThac_AnNinh.Data.Repository
             }
             throw new InvalidOperationException(Lang.T("Không tìm thấy camera trong CSDL ghi hình (vms.tbl_cameras) ứng với điểm giám sát số ") + pointCode +
                 " (IP camera '" + ip + Lang.T("', tên '") + name + Lang.T("'). Cần khai báo camera này trong VMS với đúng IP hoặc tên."));
+        }
+
+        /// <summary>IP lưu dạng "ip" hoặc "ip:cổng": chỉ lấy phần IP để so khớp.</summary>
+        static string HostOnly(string address)
+        {
+            return (address ?? "").Split(':')[0].Trim();
         }
 
         class PointInfo { public string Ip { get; set; } public string Name { get; set; } }
@@ -148,7 +154,7 @@ namespace STM_KhaiThac_AnNinh.Data.Repository
             VmsCameraAddress cam = v.QueryFirstOrDefault<VmsCameraAddress>(
                 "select ip_address as Ip, rtsp_port as Port, camera_type as Type, video_path1 as Path1, video_path2 as Path2 from tbl_cameras where id = @id",
                 new { id = FindVmsCamera(v, pointCode) });
-            string ip = cam == null ? "" : (cam.Ip ?? "").Trim();
+            string ip = cam == null ? "" : HostOnly(cam.Ip);
             if (ip == "")
                 throw new InvalidOperationException(Lang.T("Camera của điểm giám sát số ") + pointCode + Lang.T(" chưa khai báo IP trong VMS."));
 
@@ -162,7 +168,7 @@ namespace STM_KhaiThac_AnNinh.Data.Repository
 
             CameraAccount account = db.QueryFirstOrDefault<CameraAccount>(
                 "select settings_json::json->>'login' as Login, settings_json::json->>'password' as Password from tbl_cameras " +
-                "where split_part(video_source, ':', 1) = @ip order by enable desc, id limit 1", new { ip });
+                "where split_part(trim(video_source), ':', 1) = @ip order by enable desc, id limit 1", new { ip });
             if (account == null || string.IsNullOrEmpty(account.Login))
                 throw new InvalidOperationException(Lang.T("Chưa có tài khoản của camera ") + ip + Lang.T(" trong bảng tbl_cameras. Khai báo camera này ở phần mềm nhận dạng."));
 
