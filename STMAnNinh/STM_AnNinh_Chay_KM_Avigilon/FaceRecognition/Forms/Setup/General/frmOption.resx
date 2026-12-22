@@ -5114,7 +5114,7 @@
     <value>0</value>
   </data>
   <data name="tabFace.Text" xml:space="preserve">
-    <value>Khuôn mặt</value>
+    <value>AI khuôn mặt</value>
   </data>
   <data name="&gt;&gt;tabFace.Name" xml:space="preserve">
     <value>tabFace</value>
@@ -5444,7 +5444,7 @@
     <value>1</value>
   </data>
   <data name="tabPlate.Text" xml:space="preserve">
-    <value>Biển số</value>
+    <value>AI biển số</value>
   </data>
   <data name="&gt;&gt;tabPlate.Name" xml:space="preserve">
     <value>tabPlate</value>
@@ -5726,7 +5726,7 @@
     <value>2</value>
   </data>
   <data name="tabFireSmoke.Text" xml:space="preserve">
-    <value>Khói cháy</value>
+    <value>AI khói cháy</value>
   </data>
   <data name="&gt;&gt;tabFireSmoke.Name" xml:space="preserve">
     <value>tabFireSmoke</value>
@@ -5981,7 +5981,7 @@
     <value>3</value>
   </data>
   <data name="tabWeapon.Text" xml:space="preserve">
-    <value>Vũ khí</value>
+    <value>AI vũ khí</value>
   </data>
   <data name="&gt;&gt;tabWeapon.Name" xml:space="preserve">
     <value>tabWeapon</value>
@@ -6263,7 +6263,7 @@
     <value>4</value>
   </data>
   <data name="tabCrowd.Text" xml:space="preserve">
-    <value>Đám đông</value>
+    <value>AI đám đông</value>
   </data>
   <data name="&gt;&gt;tabCrowd.Name" xml:space="preserve">
     <value>tabCrowd</value>
@@ -6518,7 +6518,7 @@
     <value>5</value>
   </data>
   <data name="tabRestrictedArea.Text" xml:space="preserve">
-    <value>Vùng cấm</value>
+    <value>AI vùng cấm</value>
   </data>
   <data name="&gt;&gt;tabRestrictedArea.Name" xml:space="preserve">
     <value>tabRestrictedArea</value>
@@ -6980,7 +6980,7 @@
     <value>6</value>
   </data>
   <data name="tabFall.Text" xml:space="preserve">
-    <value>Ngã</value>
+    <value>AI ngã</value>
   </data>
   <data name="&gt;&gt;tabFall.Name" xml:space="preserve">
     <value>tabFall</value>
@@ -7262,7 +7262,7 @@
     <value>7</value>
   </data>
   <data name="tabFight.Text" xml:space="preserve">
-    <value>Đánh nhau</value>
+    <value>AI đánh nhau</value>
   </data>
   <data name="&gt;&gt;tabFight.Name" xml:space="preserve">
     <value>tabFight</value>
@@ -7517,7 +7517,7 @@
     <value>8</value>
   </data>
   <data name="tabLeftPosition.Text" xml:space="preserve">
-    <value>Người rời vị trí</value>
+    <value>AI người rời vị trí</value>
   </data>
   <data name="&gt;&gt;tabLeftPosition.Name" xml:space="preserve">
     <value>tabLeftPosition</value>
@@ -7568,7 +7568,7 @@
     <value>9</value>
   </data>
   <data name="tabCameraTamper.Text" xml:space="preserve">
-    <value>Camera bị che</value>
+    <value>AI camera bị che</value>
   </data>
   <data name="&gt;&gt;tabCameraTamper.Name" xml:space="preserve">
     <value>tabCameraTamper</value>
@@ -7616,7 +7616,7 @@
     <value>6</value>
   </data>
   <data name="tabPage3.Text" xml:space="preserve">
-    <value>Máy chủ</value>
+    <value>Máy chủ AI</value>
   </data>
   <data name="&gt;&gt;tabPage3.Name" xml:space="preserve">
     <value>tabPage3</value>

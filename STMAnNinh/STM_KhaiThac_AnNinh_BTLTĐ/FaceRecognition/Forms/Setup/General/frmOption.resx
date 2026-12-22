@@ -676,7 +676,7 @@
     <value>(giây)</value>
   </data>
   <data name="tabPage3.Text" xml:space="preserve">
-    <value>Máy chủ &amp; nhận dạng</value>
+    <value>Máy chủ AI</value>
   </data>
   <data name="&gt;&gt;numDoRongKMNguong2.Parent" xml:space="preserve">
     <value>panel2</value>
@@ -1180,7 +1180,7 @@
     <value>txtCompanyAddress</value>
   </data>
   <data name="tabFace.Text" xml:space="preserve">
-    <value>Khuôn mặt</value>
+    <value>AI khuôn mặt</value>
   </data>
   <data name="&gt;&gt;panelFooter.Parent" xml:space="preserve">
     <value>$this</value>

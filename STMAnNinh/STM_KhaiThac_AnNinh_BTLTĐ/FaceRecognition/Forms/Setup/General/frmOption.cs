@@ -42,6 +42,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
                 lblColPort.Text = "Port";
                 lblColKey.Text = "Activation key";
                 lblSvcFace.Text = "Face recognition";
+                tabFace.Text = "AI face";
                 toolTip1.SetToolTip(btnFaceKey, "Get key from the service");
                 chkZalo.Text = "Send alerts via Zalo";
                 hdr_grpMap.Text = "Map";

@@ -93,16 +93,16 @@ namespace STM_AnNinh.Forms.Setup.General
                 tabDisplay.Text = "Display";
                 grpAlertDisplay.Text = hdr_grpAlertDisplay.Text = "On-screen alerts";
                 grpPlateOptions.Text = hdr_grpPlateOptions.Text = "License plate alerts";
-                tabFace.Text = "Face";
-                tabPlate.Text = "License plate";
-                tabFireSmoke.Text = "Fire / smoke";
-                tabCrowd.Text = "Crowd";
-                tabRestrictedArea.Text = "Restricted area";
-                tabFall.Text = "Fall";
-                tabLeftPosition.Text = "Left position";
-                tabWeapon.Text = "Weapon";
-                tabFight.Text = "Fight";
-                tabCameraTamper.Text = "Camera tamper";
+                tabFace.Text = "AI face";
+                tabPlate.Text = "AI license plate";
+                tabFireSmoke.Text = "AI fire / smoke";
+                tabCrowd.Text = "AI crowd";
+                tabRestrictedArea.Text = "AI restricted area";
+                tabFall.Text = "AI fall";
+                tabLeftPosition.Text = "AI left position";
+                tabWeapon.Text = "AI weapon";
+                tabFight.Text = "AI fight";
+                tabCameraTamper.Text = "AI camera tamper";
                 lblWeaponService.Text = "Weapon, smoke, fire";
                 lblNoteFight.Text = lblNoteCameraTamper.Text =
                     "Detection for this feature is not implemented yet, so its report has no data.";
