@@ -29,7 +29,7 @@ STM_CanhBao_Server/
 ├─ Tools/
 │  └─ CanhBaoSim/           giả lập thiết bị khi không có phần cứng: bộ IO Modbus TCP (kiểu ADAM, cổng 502)
 │                           và MQTT broker (cổng 1883) để test Server/Client
-├─ SPM2016_Reactor.nrproj   cấu hình bộ làm rối mã (trỏ vào STM_CanhBao\bin\x86\Release)
+├─ AlertServer.nrproj       cấu hình bộ làm rối mã (trỏ vào STM_CanhBao\bin\x86\Release)
 └─ ITS_KeyCung*.UKEnv       chưa rõ công dụng, giữ lại chờ xác nhận
 ```
 
