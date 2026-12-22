@@ -37,6 +37,38 @@ namespace STM_AnNinh.Core.Reports
         public string Status = "";
         public string Note = "";
 
+        // phần không đổi của Status / Note và phần xử lý, để ghép lại khi người dùng vừa xử lý / ghi chú trên danh sách
+        string statusBase = "", noteBase = "", faceNote = "";
+        int reviewStatus;
+        string reviewer = "", reviewNote = "";
+
+        /// <summary>Cập nhật phần xử lý của sự kiện; tham số null = giữ nguyên.</summary>
+        public void ApplyReview(int? status, string by, string note)
+        {
+            if (status.HasValue) reviewStatus = status.Value;
+            if (by != null) reviewer = by;
+            if (note != null) reviewNote = note;
+
+            string handled = reviewStatus == 1 || reviewStatus == 2 ? ReviewStatusName(reviewStatus, reviewer) : "";
+            switch (Kind)
+            {
+                case SourceKind.Ai:
+                    Status = ReviewStatusName(reviewStatus, reviewer);
+                    Note = reviewNote;
+                    break;
+                case SourceKind.Face:
+                    Status = Join(statusBase, handled);
+                    Note = Join(noteBase, reviewNote != "" ? reviewNote : faceNote);
+                    break;
+                default:
+                    Status = Join(statusBase, handled);
+                    Note = reviewNote != "" ? reviewNote : noteBase;
+                    break;
+            }
+        }
+
+        static string Join(params string[] parts) { return string.Join(" - ", parts.Where(s => !string.IsNullOrEmpty(s))); }
+
         /// <summary>Ảnh nhỏ đại diện (ảnh phương tiện / ảnh cảnh báo / ảnh mặt).</summary>
         public string ImagePath = "";
         /// <summary>Ảnh toàn cảnh (nếu có).</summary>
@@ -109,7 +141,10 @@ namespace STM_AnNinh.Core.Reports
             if (d.RegBlackList == 1) e.Status = ReportText.T("Biển số cảnh báo", "Alert plate");
             else if (d.RegWhiteList == 1) e.Status = ReportText.T("Biển số đặc biệt", "Special plate");
             else if (d.IsDoiChieuThanhCong) e.Status = ReportText.T("Khớp danh sách", "Matched");
-            e.Note = d.GhiChuDoiTuong ?? "";
+            e.statusBase = e.Status;
+            e.noteBase = d.GhiChuDoiTuong ?? "";
+            bool handled = d.TocDoXe == 1 || d.TocDoXe == 2;
+            e.ApplyReview(d.TocDoXe, handled ? d.ChucVu ?? "" : "", EventReview.PlateNote(d.LyDoBoBienSo));
             return e;
         }
 
@@ -131,9 +166,8 @@ namespace STM_AnNinh.Core.Reports
                 FullImagePath = Str(r["original_image_file"]),
                 ProcessingIp = Str(r["processing_ip"]),
                 Gps = FormatGps(Str(r["latitude"]), Str(r["longitude"])),
-                Note = Str(r["review_note"]),
             };
-            e.Status = ReviewStatusName(r["review_status"], Str(r["reviewer"]));
+            e.ApplyReview(ToInt(r["review_status"]), Str(r["reviewer"]), Str(r["review_note"]));
             return e;
         }
 
@@ -151,7 +185,7 @@ namespace STM_AnNinh.Core.Reports
                 FullImagePath = Str(r["original_image_file"]),
                 ProcessingIp = Str(r["processing_ip"]),
                 Gps = FormatGps(Str(r["latitude"]), Str(r["longitude"])),
-                Note = Str(r["note"]),
+                faceNote = Str(r["note"]),
             };
             string name = Str(r["employee_name"]);
             bool matched = r["is_match_success"] != DBNull.Value && Convert.ToBoolean(r["is_match_success"]);
@@ -160,9 +194,10 @@ namespace STM_AnNinh.Core.Reports
             if (matched)
             {
                 string score = r["display_match_score"] == DBNull.Value ? "" : " (" + Convert.ToDouble(r["display_match_score"]).ToString("0.#") + ")";
-                e.Status = ReportText.T("Khớp", "Matched") + score;
-                e.Note = string.Join(" - ", new[] { code, dept, e.Note }.Where(s => !string.IsNullOrEmpty(s)));
+                e.statusBase = ReportText.T("Khớp", "Matched") + score;
+                e.noteBase = Join(code, dept);
             }
+            e.ApplyReview(ToInt(r["review_status"]), Str(r["reviewer"]), Str(r["review_note"]));
             return e;
         }
 

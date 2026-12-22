@@ -284,6 +284,25 @@ namespace STM_AnNinh.Models.Results
         public string RegDescription { get; set; }
     }
 
+    // cập nhật một phần khi xử lý / ghi chú sự kiện biển số (TocDoXe: 1 đã xử lý, 2 bỏ qua; ChucVu: người xử lý; LyDoBoBienSo: ghi chú)
+    public class BienSoLuuES_KiemDuyet
+    {
+        public int TocDoXe { get; set; }
+        public string LyDoBoBienSo { get; set; }
+        public string ChucVu { get; set; }
+    }
+
+    public class BienSoLuuES_Skip
+    {
+        public int TocDoXe { get; set; }
+        public string ChucVu { get; set; }
+    }
+
+    public class BienSoLuuES_Note
+    {
+        public string LyDoBoBienSo { get; set; }
+    }
+
     public class BienSoLuuES2
     {
         public BienSoLuuES2()

@@ -28,6 +28,7 @@ using STM_KhaiThac_AnNinh.Data.Repository;
 using STM_KhaiThac_AnNinh.Forms.Main;
 using STM_KhaiThac_AnNinh.Models.AI;
 using STM_KhaiThac_AnNinh.Models.Results;
+using STM_KhaiThac_AnNinh.Forms.Records.Alerts;
 using STM_KhaiThac_AnNinh.Models.Users;
 using STM_KhaiThac_AnNinh.Core.Security;
 using STM_KhaiThac_AnNinh.Core.Ui;
@@ -93,6 +94,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.BindSortButton(btnSort, menuSort, cbxSapXep_BS);
             Lang.Apply(this);
             ApplyLanguage();
+            if (ReportText.En) { cmiXacNhanXuLy.Text = "Confirm handling"; cmiGhiChu.Text = "Note..."; }
             FillFilterLists();
             PermissionGuard.ApplyTo(this);   // ẩn nút xuất dữ liệu / xem video nếu không có quyền
 
@@ -952,6 +954,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
                     base64StringImgBienSo, base64StringImgPhuongTien
 
                     );
+                    FillReview(dataGridView.Rows[dataGridView.RowCount - 1], source.TocDoXe, source.ChucVu, EventReview.PlateNote(source.LyDoBoBienSo));
                     if (xacNhanXoa == "True")
                     {
                         dataGridView.Rows[dataGridView.RowCount - 1].DefaultCellStyle.BackColor = Color.Gray;
@@ -1488,6 +1491,45 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
     private void timkiemWorker_ProgressChanged(object sender, ProgressChangedEventArgs e)
         {
             progressBar1.Value = e.ProgressPercentage;
+        }
+
+        // chuột phải thì chọn luôn dòng đó, để menu làm đúng sự kiện đang chỉ vào
+        private void dataGridView_CellMouseDown(object sender, DataGridViewCellMouseEventArgs e)
+        {
+            if (e.Button != MouseButtons.Right || e.RowIndex < 0 || e.ColumnIndex < 0 || dataGridView.Rows[e.RowIndex].Selected) return;
+            dataGridView.CurrentCell = dataGridView.Rows[e.RowIndex].Cells[e.ColumnIndex];
+            hienThongTin(dataGridView.CurrentRow);
+        }
+        private void cmiGhiChu_Click(object sender, EventArgs e)
+        {
+            var rows = dataGridView.SelectedRows.Cast<DataGridViewRow>().ToList();
+            var targets = rows.Select(RowTarget).ToList();
+            if (EventReviewActions.EditNote(this, targets, (t, note) => rows[targets.IndexOf(t)].Cells["GhiChuXuLyColumn"].Value = note))
+                hienThongTin(dataGridView.CurrentRow);
+        }
+
+        private void cmiXacNhanXuLy_Click(object sender, EventArgs e)
+        {
+            var rows = dataGridView.SelectedRows.Cast<DataGridViewRow>().ToList();
+            var targets = rows.Select(RowTarget).ToList();
+            EventReviewActions.Handle(this, targets, (t, state) =>
+            {
+                var row = rows[targets.IndexOf(t)];
+                FillReview(row, state.Status, state.Reviewer, state.Note ?? Convert.ToString(row.Cells["GhiChuXuLyColumn"].Value));
+            });
+        }
+
+        // lưới biển số giữ tên index của tháng ở cột BangEventColumn
+        static ReviewTarget RowTarget(DataGridViewRow row)
+        {
+            return ReviewTarget.Plate(row.Cells["IDEventColumn"].Value.ToString(), row.Cells["BangEventColumn"].Value.ToString());
+        }
+
+        static void FillReview(DataGridViewRow row, int status, string reviewer, string note)
+        {
+            row.Cells["TrangThaiColumn"].Value = Security.frmBCAnNinh.ReviewStatusName(status);
+            row.Cells["GhiChuXuLyColumn"].Value = note;
+            row.Cells["NguoiXuLyColumn"].Value = status == 1 || status == 2 ? reviewer : "";
         }
 
         private void cmiSuaBienSo_Click(object sender, EventArgs e)

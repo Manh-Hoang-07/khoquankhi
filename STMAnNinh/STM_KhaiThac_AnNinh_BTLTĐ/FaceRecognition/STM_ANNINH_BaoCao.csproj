@@ -695,6 +695,14 @@
     <Compile Include="Forms\Records\Sites\frmChonDiemGiamSat.designer.cs">
       <DependentUpon>frmChonDiemGiamSat.cs</DependentUpon>
     </Compile>
+    <Compile Include="Core\Reports\EventReview.cs" />
+    <Compile Include="Forms\Records\Alerts\EventNoteForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Records\Alerts\EventNoteForm.Designer.cs">
+      <DependentUpon>EventNoteForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\Records\Alerts\EventReviewActions.cs" />
     <Compile Include="Forms\Records\Alerts\frmXacNhanXuLyCanhBao.cs">
       <SubType>Form</SubType>
     </Compile>

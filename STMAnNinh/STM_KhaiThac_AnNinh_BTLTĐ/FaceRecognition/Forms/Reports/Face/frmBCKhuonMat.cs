@@ -50,6 +50,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
             STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.FitHeight(panelFilter, flowFilter);
             STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.BindSortButton(btnSort, menuSort, cbxSapXep);
             Lang.Apply(this);
+            if (ReportText.En) cmiGhiChu.Text = "Note...";
             ApplyLanguage();
             PermissionGuard.ApplyTo(this);   // ẩn nút xuất dữ liệu / xem video nếu không có quyền
         }
@@ -423,12 +424,11 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
                         tenDoiTuong = tenDoiTuong + " - " + dtr.namSinh;
 
                     string kiemduyet = StaticPool.language != "en-US" ? "Chưa xử lý" : "Not confirmed yet";
-                    string ghiChuKiemDuyet = "";
+                    string ghiChuKiemDuyet = dtr.ghiChuKiemDuyet;
 
                     if (dtr.trangThaiKiemDuyet == 1)
                     {
                         kiemduyet = StaticPool.language != "en-US" ? "Đã xử lý" : "Processed";
-                        ghiChuKiemDuyet = dtr.ghiChuKiemDuyet;
                     }
                     else if (dtr.trangThaiKiemDuyet == 2)
                     {
@@ -820,6 +820,26 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
             }
         }
 
+        // chuột phải thì chọn luôn dòng đó, để menu làm đúng sự kiện đang chỉ vào
+        private void dataGridView_CellMouseDown(object sender, DataGridViewCellMouseEventArgs e)
+        {
+            if (e.Button != MouseButtons.Right || e.RowIndex < 0 || e.ColumnIndex < 0 || dataGridView.Rows[e.RowIndex].Selected) return;
+            dataGridView.CurrentCell = dataGridView.Rows[e.RowIndex].Cells[e.ColumnIndex];
+            hienThongTin(dataGridView.CurrentRow);
+        }
+        private void cmiGhiChu_Click(object sender, EventArgs e)
+        {
+            var rows = dataGridView.SelectedRows.Cast<DataGridViewRow>().ToList();
+            var targets = rows.Select(RowTarget).ToList();
+            if (EventReviewActions.EditNote(this, targets, (t, note) => rows[targets.IndexOf(t)].Cells["GhiChuXuLyColumn"].Value = note))
+                hienThongTin(dataGridView.CurrentRow);
+        }
+
+        static ReviewTarget RowTarget(DataGridViewRow row)
+        {
+            return ReviewTarget.Row(row.Cells["BangEventColumn"].Value.ToString(), Convert.ToInt64(row.Cells["IDEventColumn"].Value.ToString()));
+        }
+
         private void cmiXacNhanXuLy_Click(object sender, EventArgs e)
         {
             try
@@ -840,7 +860,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
                                 {
                                     row.Cells["NguoiXuLyColumn"].Value = AccessManager.currentUser.Name;
                                     row.Cells["TrangThaiColumn"].Value = StaticPool.language != "en-US" ? "Bỏ qua" : "Ignored";
-                                    row.Cells["GhiChuXuLyColumn"].Value = "";
 
                                 }
                             }
@@ -889,7 +908,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
                             {
                                 row.Cells["NguoiXuLyColumn"].Value = AccessManager.currentUser.Name;
                                 row.Cells["TrangThaiColumn"].Value = StaticPool.language != "en-US" ? "Bỏ qua" : "Ignored";
-                                row.Cells["GhiChuXuLyColumn"].Value = "";
 
                             }
                         }

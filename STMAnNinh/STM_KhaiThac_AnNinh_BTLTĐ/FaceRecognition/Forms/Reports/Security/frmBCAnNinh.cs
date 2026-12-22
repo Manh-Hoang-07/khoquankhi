@@ -77,6 +77,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
             STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.FitHeight(panelFilter, flowFilter);
             STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.BindSortButton(btnSort, menuSort, cbxSapXep);
             Lang.Apply(this);
+            if (ReportText.En) cmiGhiChu.Text = "Note...";
             // thứ tự cột hiển thị
             { string[] thuTu = { "IDColumn", "DateColumn", "TimeColumn", "TenCameraColumn", "ConfidenceColumn", "BietDanhColumn", "VuViecColumn", "TenNhanVienColumn", "TrangThaiColumn", "GhiChuXuLyColumn", "NguoiXuLyColumn" }; for (int i = 0; i < thuTu.Length; i++) dataGridView.Columns[thuTu[i]].DisplayIndex = i; }
             Text = ReportText.T("Báo cáo sự kiện an ninh", "Security event report");
@@ -405,12 +406,11 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
                     string ngay = evDateTime.ToString("dd/MM/yyyy");
                     string gio = evDateTime.ToString("HH:mm:ss");  
                     string kiemduyet = StaticPool.language != "en-US" ? "Chưa xử lý" : "Not confirmed yet";
-                    string ghiChuKiemDuyet = "";
+                    string ghiChuKiemDuyet = dtr.ghiChuKiemDuyet;
 
                     if (dtr.trangThaiKiemDuyet == 1)
                     {
                         kiemduyet = StaticPool.language != "en-US" ? "Đã xử lý" : "Processed";
-                        ghiChuKiemDuyet = dtr.ghiChuKiemDuyet;
                     }
                     else if (dtr.trangThaiKiemDuyet == 2)
                     {
@@ -677,6 +677,26 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
             }
         }
         
+        // chuột phải thì chọn luôn dòng đó, để menu làm đúng sự kiện đang chỉ vào
+        private void dataGridView_CellMouseDown(object sender, DataGridViewCellMouseEventArgs e)
+        {
+            if (e.Button != MouseButtons.Right || e.RowIndex < 0 || e.ColumnIndex < 0 || dataGridView.Rows[e.RowIndex].Selected) return;
+            dataGridView.CurrentCell = dataGridView.Rows[e.RowIndex].Cells[e.ColumnIndex];
+            hienThongTin(dataGridView.CurrentRow);
+        }
+        private void cmiGhiChu_Click(object sender, EventArgs e)
+        {
+            var rows = dataGridView.SelectedRows.Cast<DataGridViewRow>().ToList();
+            var targets = rows.Select(RowTarget).ToList();
+            if (EventReviewActions.EditNote(this, targets, (t, note) => rows[targets.IndexOf(t)].Cells["GhiChuXuLyColumn"].Value = note))
+                hienThongTin(dataGridView.CurrentRow);
+        }
+
+        static ReviewTarget RowTarget(DataGridViewRow row)
+        {
+            return ReviewTarget.Row(row.Cells["BangEventColumn"].Value.ToString(), Convert.ToInt64(row.Cells["IDEventColumn"].Value.ToString()));
+        }
+
         private void cmiXacNhanXuLy_Click(object sender, EventArgs e)
         {
             try
@@ -697,7 +717,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
                                 {
                                     row.Cells["NguoiXuLyColumn"].Value = AccessManager.currentUser.Name;
                                     row.Cells["TrangThaiColumn"].Value = "Bỏ qua";
-                                    row.Cells["GhiChuXuLyColumn"].Value = "";
                                 }
                             }
                             else
@@ -745,7 +764,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
                             {
                                 row.Cells["NguoiXuLyColumn"].Value = AccessManager.currentUser.Name;
                                 row.Cells["TrangThaiColumn"].Value = StaticPool.language != "en-US" ? "Bỏ qua" : "Ignored";
-                                row.Cells["GhiChuXuLyColumn"].Value = "";
                             }
                         }
                     }
@@ -870,7 +888,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
                 {
                     [ReportField.Time] = r.eventDateTime, [ReportField.Camera] = r.tenCam, [ReportField.Gps] = r.vuViec,
                     [ReportField.AlertType] = r.tenNhanVien, [ReportField.Content] = r.bietDanh, [ReportField.Confidence] = r.confidence.ToString("0.##"),
-                    [ReportField.Status] = ReviewStatusName(r.trangThaiKiemDuyet), [ReportField.Note] = r.trangThaiKiemDuyet == 1 ? r.ghiChuKiemDuyet : "",
+                    [ReportField.Status] = ReviewStatusName(r.trangThaiKiemDuyet), [ReportField.Note] = r.ghiChuKiemDuyet,
                     [ReportField.Handler] = r.nguoiKiemDuyet, [ReportField.ProcessingPc] = r.ipMayXuLy, [ReportField.Image] = r.fileAnh,
                 }));
         }

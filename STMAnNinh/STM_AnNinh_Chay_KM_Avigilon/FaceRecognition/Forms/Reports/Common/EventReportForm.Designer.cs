@@ -135,6 +135,7 @@ namespace STM_AnNinh.Forms.Reports.Common
             this.grid.Name = "grid";
             this.grid.Size = new System.Drawing.Size(560, 401);
             this.grid.TabIndex = 0;
+            this.grid.CellMouseDown += new System.Windows.Forms.DataGridViewCellMouseEventHandler(this.grid_CellMouseDown);
             this.grid.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.grid_CellDoubleClick);
             this.grid.SelectionChanged += new System.EventHandler(this.grid_SelectionChanged);
             // 

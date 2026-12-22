@@ -136,6 +136,11 @@
             this.cmiCopyAnh = new System.Windows.Forms.ToolStripMenuItem();
             this.cmiXoaDuLieu = new System.Windows.Forms.ToolStripMenuItem();
             this.cmiSuaBienSo = new System.Windows.Forms.ToolStripMenuItem();
+            this.cmiXacNhanXuLy = new System.Windows.Forms.ToolStripMenuItem();
+            this.cmiGhiChu = new System.Windows.Forms.ToolStripMenuItem();
+            this.TrangThaiColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.GhiChuXuLyColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.NguoiXuLyColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.saveFileDialog1 = new System.Windows.Forms.SaveFileDialog();
             this.saveFileDialog2 = new System.Windows.Forms.SaveFileDialog();
             this.saveFileDialog3 = new System.Windows.Forms.SaveFileDialog();
@@ -539,8 +544,12 @@
             this.ConfidenceDauDuoiColumn,
             this.RecognizeTimeColumn,
             this.ReCheckAIBBColumn,
-            this.Base64StringImgBienSoColumn});
+            this.Base64StringImgBienSoColumn,
+            this.TrangThaiColumn,
+            this.GhiChuXuLyColumn,
+            this.NguoiXuLyColumn});
             this.dataGridView.ContextMenuStrip = this.contextMenuStrip1;
+            this.dataGridView.CellMouseDown += new System.Windows.Forms.DataGridViewCellMouseEventHandler(this.dataGridView_CellMouseDown);
             this.dataGridView.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dataGridView.EnableHeadersVisualStyles = false;
             this.dataGridView.GridColor = System.Drawing.Color.FromArgb(232, 236, 242);
@@ -1359,7 +1368,9 @@
             this.contextMenuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.cmiCopyAnh,
             this.cmiXoaDuLieu,
-            this.cmiSuaBienSo});
+            this.cmiSuaBienSo,
+            this.cmiXacNhanXuLy,
+            this.cmiGhiChu});
             this.contextMenuStrip1.Size = new System.Drawing.Size(160, 70);
             this.contextMenuStrip1.Name = "contextMenuStrip1";
             // 
@@ -1379,6 +1390,42 @@
             // 
             this.cmiSuaBienSo.Text = "Sửa biển số";
             this.cmiSuaBienSo.Click += new System.EventHandler(this.cmiSuaBienSo_Click);
+            // 
+            // cmiXacNhanXuLy
+            // 
+            this.cmiXacNhanXuLy.Name = "cmiXacNhanXuLy";
+            this.cmiXacNhanXuLy.Text = "Xác nhận xử lý";
+            this.cmiXacNhanXuLy.Click += new System.EventHandler(this.cmiXacNhanXuLy_Click);
+            // 
+            // cmiGhiChu
+            // 
+            this.cmiGhiChu.Name = "cmiGhiChu";
+            this.cmiGhiChu.Text = "Ghi chú...";
+            this.cmiGhiChu.Click += new System.EventHandler(this.cmiGhiChu_Click);
+            // 
+            // TrangThaiColumn
+            // 
+            this.TrangThaiColumn.HeaderText = "Trạng thái xử lý";
+            this.TrangThaiColumn.ReadOnly = true;
+            this.TrangThaiColumn.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
+            this.TrangThaiColumn.Width = 120;
+            this.TrangThaiColumn.Name = "TrangThaiColumn";
+            // 
+            // GhiChuXuLyColumn
+            // 
+            this.GhiChuXuLyColumn.HeaderText = "Ghi chú";
+            this.GhiChuXuLyColumn.ReadOnly = true;
+            this.GhiChuXuLyColumn.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
+            this.GhiChuXuLyColumn.Width = 200;
+            this.GhiChuXuLyColumn.Name = "GhiChuXuLyColumn";
+            // 
+            // NguoiXuLyColumn
+            // 
+            this.NguoiXuLyColumn.HeaderText = "Người xử lý";
+            this.NguoiXuLyColumn.ReadOnly = true;
+            this.NguoiXuLyColumn.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
+            this.NguoiXuLyColumn.Width = 120;
+            this.NguoiXuLyColumn.Name = "NguoiXuLyColumn";
             this.cmiSuaBienSo.Name = "cmiSuaBienSo";
             // 
             // saveFileDialog1
@@ -1855,6 +1902,11 @@
         private System.Windows.Forms.ToolStripMenuItem cmiCopyAnh;
         private System.Windows.Forms.ToolStripMenuItem cmiXoaDuLieu;
         private System.Windows.Forms.ToolStripMenuItem cmiSuaBienSo;
+        private System.Windows.Forms.ToolStripMenuItem cmiXacNhanXuLy;
+        private System.Windows.Forms.ToolStripMenuItem cmiGhiChu;
+        private System.Windows.Forms.DataGridViewTextBoxColumn TrangThaiColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn GhiChuXuLyColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn NguoiXuLyColumn;
         private System.Windows.Forms.SaveFileDialog saveFileDialog1;
         private System.Windows.Forms.SaveFileDialog saveFileDialog2;
         private System.Windows.Forms.SaveFileDialog saveFileDialog3;

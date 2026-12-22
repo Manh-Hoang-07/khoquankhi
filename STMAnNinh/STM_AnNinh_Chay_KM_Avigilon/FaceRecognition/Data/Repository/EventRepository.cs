@@ -182,6 +182,12 @@ namespace STM_AnNinh.Data.Repository
                 db.Execute("update " + Table(table) + " set review_status = @s, reviewer = @r, review_note = @n where id = @id", new { s = status, r = reviewer, n = note, id });
         }
 
+        /// <summary>Chỉ ghi chú, không đổi trạng thái xử lý.</summary>
+        public void SetReviewNote(string table, long id, string note)
+        {
+            db.Execute("update " + Table(table) + " set review_note = @n where id = @id", new { n = note, id });
+        }
+
         /// <summary>Gắn mã nhóm UID và số lần lặp lại cho 1 sự kiện (gom nhóm khuôn mặt).</summary>
         public void SetUid(string table, long id, string uid, long repeatCount)
         {

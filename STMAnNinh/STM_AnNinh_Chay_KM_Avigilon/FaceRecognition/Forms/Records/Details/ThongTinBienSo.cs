@@ -297,13 +297,13 @@ namespace STM_AnNinh.Forms.Records.Details
                     return;
                 }
 
-                frmXacNhanXuLyCanhBao frm = new frmXacNhanXuLyCanhBao();
-                if (frm.ShowDialog() == DialogResult.OK)
+                if (objectBS == null || string.IsNullOrEmpty(objectBS.idElasticBienSo))
                 {
-                    // Sự kiện biển số lưu ở Elasticsearch (không có cột review như khuôn mặt) nên ghi nhận vào log
-                    AppLog.Add(LogType.Info, LogModule.UI, "Xac nhan xu ly bien so, nguoi xu ly: ly do", data: new { bienSo = (objectBS != null ? objectBS.BienSo : ""), currentUserName = AccessManager.currentUser.Name, lyDo = frm.LyDo });
-                    this.Close();
+                    MessageBox.Show(this, ReportText.T("Sự kiện này chưa được lưu nên không xử lý được.", "This event has not been stored yet."), StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
                 }
+                var targets = new[] { ReviewTarget.Plate(objectBS.idElasticBienSo, objectBS.EventDateTime) };
+                if (EventReviewActions.Handle(this, targets, null)) this.Close();
             }
             catch (Exception ex)
             {

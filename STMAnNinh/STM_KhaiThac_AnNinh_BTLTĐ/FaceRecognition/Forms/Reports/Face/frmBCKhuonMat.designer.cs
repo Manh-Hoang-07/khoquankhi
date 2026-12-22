@@ -39,6 +39,7 @@
             this.cmiCopyAnh = new System.Windows.Forms.ToolStripMenuItem();
             this.cmiXoaDuLieu = new System.Windows.Forms.ToolStripMenuItem();
             this.cmiXacNhanXuLy = new System.Windows.Forms.ToolStripMenuItem();
+            this.cmiGhiChu = new System.Windows.Forms.ToolStripMenuItem();
             this.label5 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
             this.cboKinh = new System.Windows.Forms.ComboBox();
@@ -185,7 +186,8 @@
             this.contextMenuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.cmiCopyAnh,
             this.cmiXoaDuLieu,
-            this.cmiXacNhanXuLy});
+            this.cmiXacNhanXuLy,
+            this.cmiGhiChu});
             this.contextMenuStrip1.Name = "contextMenuStrip1";
             //
             // cmiCopyAnh
@@ -206,6 +208,9 @@
             resources.ApplyResources(this.cmiXacNhanXuLy, "cmiXacNhanXuLy");
             this.cmiXacNhanXuLy.Name = "cmiXacNhanXuLy";
             this.cmiXacNhanXuLy.Click += new System.EventHandler(this.cmiXacNhanXuLy_Click);
+            resources.ApplyResources(this.cmiGhiChu, "cmiGhiChu");
+            this.cmiGhiChu.Name = "cmiGhiChu";
+            this.cmiGhiChu.Click += new System.EventHandler(this.cmiGhiChu_Click);
             //
             // label7
             //
@@ -523,6 +528,7 @@
             this.Column2,
             this.Column3});
             this.dataGridView.ContextMenuStrip = this.contextMenuStrip1;
+            this.dataGridView.CellMouseDown += new System.Windows.Forms.DataGridViewCellMouseEventHandler(this.dataGridView_CellMouseDown);
             this.dataGridView.GridColor = System.Drawing.Color.FromArgb(232, 236, 242);
             this.dataGridView.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.dataGridView.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal;
@@ -1412,6 +1418,7 @@
         private System.Windows.Forms.Panel panelXemAnh;
         private System.Windows.Forms.DataGridView dataGridView;
         private System.Windows.Forms.ToolStripMenuItem cmiXacNhanXuLy;
+        private System.Windows.Forms.ToolStripMenuItem cmiGhiChu;
         private System.Windows.Forms.Panel panelViewAnh;
         private FontAwesome.Sharp.IconButton btnVmsVideo;
         private System.Windows.Forms.Label label2;

@@ -492,6 +492,17 @@ namespace STM_KhaiThac_AnNinh.Models.Results
         public bool IsDungDinhDangBS { get; set; }
     }
 
+    public class BienSoLuuES_Skip
+    {
+        public int TocDoXe { get; set; }
+        public string ChucVu { get; set; }
+    }
+
+    public class BienSoLuuES_Note
+    {
+        public string LyDoBoBienSo { get; set; }
+    }
+
     public class BienSoLuuES_KiemDuyet
     {
         public int TocDoXe { get; set; }// tuong duong TrangThaiKiemDuyet; -1,0- chua kiem duyet, 1-kiem duyet dung, 2-kiem duyet sai

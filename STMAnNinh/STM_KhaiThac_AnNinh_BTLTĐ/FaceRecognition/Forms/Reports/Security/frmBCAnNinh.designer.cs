@@ -55,6 +55,7 @@
             this.cmiCopyAnh = new System.Windows.Forms.ToolStripMenuItem();
             this.cmiXoaDuLieu = new System.Windows.Forms.ToolStripMenuItem();
             this.cmiXacNhanXuLy = new System.Windows.Forms.ToolStripMenuItem();
+            this.cmiGhiChu = new System.Windows.Forms.ToolStripMenuItem();
             this.label3 = new System.Windows.Forms.Label();
             this.cbxKiemDuyet = new System.Windows.Forms.ComboBox();
             this.numDoTinCay = new System.Windows.Forms.NumericUpDown();
@@ -184,6 +185,7 @@
             this.GhiChuXuLyColumn,
             this.NguoiXuLyColumn});
             this.dataGridView.ContextMenuStrip = this.contextMenuStrip1;
+            this.dataGridView.CellMouseDown += new System.Windows.Forms.DataGridViewCellMouseEventHandler(this.dataGridView_CellMouseDown);
             this.dataGridView.GridColor = System.Drawing.Color.FromArgb(232, 236, 242);
             this.dataGridView.Name = "dataGridView";
             this.dataGridView.BorderStyle = System.Windows.Forms.BorderStyle.None;
@@ -315,7 +317,8 @@
             this.contextMenuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.cmiCopyAnh,
             this.cmiXoaDuLieu,
-            this.cmiXacNhanXuLy});
+            this.cmiXacNhanXuLy,
+            this.cmiGhiChu});
             this.contextMenuStrip1.Name = "contextMenuStrip1";
             // 
             // cmiCopyAnh
@@ -335,6 +338,9 @@
             resources.ApplyResources(this.cmiXacNhanXuLy, "cmiXacNhanXuLy");
             this.cmiXacNhanXuLy.Name = "cmiXacNhanXuLy";
             this.cmiXacNhanXuLy.Click += new System.EventHandler(this.cmiXacNhanXuLy_Click);
+            resources.ApplyResources(this.cmiGhiChu, "cmiGhiChu");
+            this.cmiGhiChu.Name = "cmiGhiChu";
+            this.cmiGhiChu.Click += new System.EventHandler(this.cmiGhiChu_Click);
             // 
             // label3
             // 
@@ -1249,6 +1255,7 @@
         private FontAwesome.Sharp.IconButton btnBatZoom;
         private System.Windows.Forms.NumericUpDown numDoTinCay;
         private System.Windows.Forms.ToolStripMenuItem cmiXacNhanXuLy;
+        private System.Windows.Forms.ToolStripMenuItem cmiGhiChu;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.ComboBox cbxKiemDuyet;
         private System.Windows.Forms.Panel panelViewAnh;

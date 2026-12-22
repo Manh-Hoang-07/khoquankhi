@@ -2126,4 +2126,16 @@
   <metadata name="DonViCanCanhBaoColumn.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
   </metadata>
+  <data name="cmiGhiChu.Size" type="System.Drawing.Size, System.Drawing">
+    <value>160, 22</value>
+  </data>
+  <data name="cmiGhiChu.Text" xml:space="preserve">
+    <value>Ghi chú...</value>
+  </data>
+  <data name="&gt;&gt;cmiGhiChu.Name" xml:space="preserve">
+    <value>cmiGhiChu</value>
+  </data>
+  <data name="&gt;&gt;cmiGhiChu.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
 </root>

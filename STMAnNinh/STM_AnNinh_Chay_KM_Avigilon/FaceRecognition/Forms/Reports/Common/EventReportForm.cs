@@ -14,6 +14,7 @@ using STM_AnNinh.Data.Repository;
 using STM_AnNinh.Forms.Vehicles;
 using STM_AnNinh.Models.Results;
 using STM_AnNinh.Forms.Records.Details;
+using STM_AnNinh.Forms.Records.Alerts;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Logging;
 using STM_AnNinh.Core.Security;
@@ -116,6 +117,12 @@ namespace STM_AnNinh.Forms.Reports.Common
         void DropDownButton_Paint(object sender, PaintEventArgs e) { ReportUi.DrawDropDownArrow(sender, e); }
         void btnDetail_Click(object sender, EventArgs e) { OpenDetail(Selected); }
         void btnRegBlack_Click(object sender, EventArgs e) { RegisterPlate(Selected, true); }
+        // chuột phải thì chọn luôn dòng đó, để menu làm đúng sự kiện đang chỉ vào
+        void grid_CellMouseDown(object sender, DataGridViewCellMouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Right && e.RowIndex >= 0 && e.ColumnIndex >= 0)
+                grid.CurrentCell = grid.Rows[e.RowIndex].Cells[e.ColumnIndex];
+        }
         void menu_Opening(object sender, System.ComponentModel.CancelEventArgs e) { BuildMenu(e); }
 
         void EventReportForm_KeyDown(object sender, KeyEventArgs e)
@@ -214,20 +221,32 @@ namespace STM_AnNinh.Forms.Reports.Common
             int stt = (page - 1) * pageSize;
             foreach (var e in items)
             {
-                var values = new object[gridColumns.Count + 1];
-                values[0] = ++stt;
-                for (int c = 0; c < gridColumns.Count; c++)
-                {
-                    object v = gridColumns[c].Value(e);
-                    values[c + 1] = v is DateTime ? ((DateTime)v).ToString("dd/MM/yyyy HH:mm:ss") : v;
-                }
-                int i = grid.Rows.Add(values);
+                int i = grid.Rows.Add();
+                grid.Rows[i].Cells[0].Value = ++stt;
                 grid.Rows[i].Tag = e;
+                FillRow(grid.Rows[i], e);
             }
             grid.ResumeLayout();
             pager.PageSize = pageSize;
             pager.Set(query.Total, page);
             if (items.Count == 0) ShowPreview(null);
+        }
+
+        void FillRow(DataGridViewRow row, EventItem e)
+        {
+            for (int c = 0; c < gridColumns.Count; c++)
+            {
+                object v = gridColumns[c].Value(e);
+                row.Cells[c + 1].Value = v is DateTime ? ((DateTime)v).ToString("dd/MM/yyyy HH:mm:ss") : v;
+            }
+        }
+
+        /// <summary>Vừa xử lý / ghi chú: vẽ lại dòng đang chọn và khung thông tin.</summary>
+        void RefreshRow(EventItem e)
+        {
+            var row = grid.Rows.Cast<DataGridViewRow>().FirstOrDefault(r => r.Tag == e);
+            if (row != null) FillRow(row, e);
+            if (Selected == e) ShowInfo(e);
         }
 
         /// <summary>"Giới hạn số bản ghi phân trang" trong Tùy chọn; giá trị không hợp lệ thì dùng mặc định.</summary>
@@ -433,6 +452,7 @@ namespace STM_AnNinh.Forms.Reports.Common
             if (e == null) { args.Cancel = true; return; }
             menu.Items.Add(ReportText.T("Xem ảnh lớn", "View image"), null, (s, a) => ViewImages(e));
             menu.Items.Add(ReportText.T("Xem chi tiết", "Details"), null, (s, a) => OpenDetail(e));
+            AddReviewItems(menu, this, e, () => RefreshRow(e));
             if (btnVmsVideo.Visible)
             {
                 menu.Items.Add(new ToolStripMenuItem(ReportText.T("Video VMS", "VMS video"), null, async (s, a) => await EventVideoPlayer.PlayAsync(this, e)) { Name = "miVmsVideo" });
@@ -450,6 +470,23 @@ namespace STM_AnNinh.Forms.Reports.Common
                 menu.Items.Add(ReportText.T("Đăng ký biển số cảnh báo...", "Register alert plate..."), null, (s, a) => RegisterPlate(e, true));
                 menu.Items.Add(ReportText.T("Sao chép biển số", "Copy plate"), null, (s, a) => { if (e.Plate != "") Clipboard.SetText(e.Plate); });
             }
+        }
+
+        static ReviewTarget TargetOf(EventItem e)
+        {
+            if (e.Kind == SourceKind.Plate) return ReviewTarget.Plate(e.EsId ?? "", e.Time);
+            return ReviewTarget.Row(e.Kind == SourceKind.Face ? EventTables.Face : EventTables.Events, e.Id);
+        }
+
+        /// <summary>Mục "Xử lý", "Ghi chú" của menu chuột phải (dùng chung với Báo cáo ảnh). changed: vẽ lại sau khi lưu.</summary>
+        internal static void AddReviewItems(ContextMenuStrip menu, IWin32Window owner, EventItem e, Action changed)
+        {
+            var targets = new[] { TargetOf(e) };
+            menu.Items.Add(new ToolStripSeparator());
+            menu.Items.Add(ReportText.T("Xử lý...", "Process..."), null, (s, a) =>
+                EventReviewActions.Handle(owner, targets, (t, state) => { e.ApplyReview(state.Status, state.Reviewer, state.Note); changed(); }));
+            menu.Items.Add(ReportText.T("Ghi chú...", "Note..."), null, (s, a) =>
+                EventReviewActions.EditNote(owner, targets, (t, note) => { e.ApplyReview(null, null, note); changed(); }));
         }
 
         /// <summary>Mở tọa độ "vĩ độ, kinh độ" bằng loại bản đồ chọn trong Tùy chọn. Chọn offline thì không bao giờ tự mở Google.</summary>
