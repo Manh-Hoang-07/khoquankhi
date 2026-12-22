@@ -181,7 +181,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString());
+                MessageBox.Show(UserError.Text(ex));
             }            
         }
 
@@ -709,7 +709,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             catch (Exception ex)
             {
                 AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong TaiTrangHienTai", ex);
-                MessageBox.Show(Lang.T("Không tải được trang từ Elasticsearch: ") + ex.Message);
+                MessageBox.Show(Lang.T("Không tải được trang từ Elasticsearch: ") + UserError.Text(ex));
             }
             finally
             {
@@ -1228,7 +1228,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString());
+                MessageBox.Show(UserError.Text(ex));
                 AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong hienThongTin", ex);
             }
         }
@@ -1588,7 +1588,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString());
+                MessageBox.Show(UserError.Text(ex));
                 AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong cmiSuaBienSo_Click", ex);
             }
         }
@@ -1746,7 +1746,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             catch (Exception ex)
             {
                 AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong OpenDetail", ex);
-                MessageBox.Show(this, ex.Message);
+                MessageBox.Show(this, UserError.Text(ex));
             }
         }
 
@@ -1872,7 +1872,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString());
+                MessageBox.Show(UserError.Text(ex));
             }
         }
         #endregion
@@ -1972,7 +1972,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString());
+                MessageBox.Show(UserError.Text(ex));
             }
         }
 
@@ -2065,7 +2065,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             catch (Exception ex)
             {
                 AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong ExportList", ex);
-                MessageBox.Show(this, ex.Message);
+                MessageBox.Show(this, UserError.Text(ex));
             }
             finally
             {

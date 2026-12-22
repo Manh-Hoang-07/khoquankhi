@@ -669,7 +669,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             {
                 picLoadingAnh.Visible = false;
                 AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong rebindGridForPageChange", ex);
-                MessageBox.Show(Lang.T("Không tải được ảnh biển số từ Elasticsearch: ") + ex.Message);
+                MessageBox.Show(Lang.T("Không tải được ảnh biển số từ Elasticsearch: ") + UserError.Text(ex));
             }
         }
 
@@ -774,7 +774,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             catch (Exception ex)
             {
                 AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong ExportImages", ex);
-                MessageBox.Show(this, ex.Message);
+                MessageBox.Show(this, UserError.Text(ex));
             }
             finally
             {

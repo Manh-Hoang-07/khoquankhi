@@ -162,7 +162,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString());
+                MessageBox.Show(UserError.Text(ex));
             }
         }
         #endregion
@@ -346,7 +346,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString());
+                MessageBox.Show(UserError.Text(ex));
             }
         }
 
@@ -380,7 +380,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
             }
             catch (Exception ex)
             {
-                MessageBox.Show(Lang.T("Không lưu được bật/tắt kênh thông báo: ") + ex.Message, Lang.T("Lỗi"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(Lang.T("Không lưu được bật/tắt kênh thông báo: ") + UserError.Text(ex), Lang.T("Lỗi"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 

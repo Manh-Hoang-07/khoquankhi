@@ -2,6 +2,7 @@
 using System.Drawing;
 using System.Windows.Forms;
 using STM_KhaiThac_AnNinh.Core.Reports;
+using STM_KhaiThac_AnNinh.Core.Common;
 
 namespace STM_KhaiThac_AnNinh.Forms.Reports.Common
 {
@@ -44,7 +45,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Common
             {
                 if (dlg.ShowDialog(this) != DialogResult.OK) return;
                 try { System.IO.File.WriteAllBytes(dlg.FileName, ReportImages.Jpeg(pic.Image, 95)); }
-                catch (Exception ex) { MessageBox.Show(this, ex.Message, Text, MessageBoxButtons.OK, MessageBoxIcon.Warning); }
+                catch (Exception ex) { MessageBox.Show(this, UserError.Text(ex), Text, MessageBoxButtons.OK, MessageBoxIcon.Warning); }
             }
         }
     }

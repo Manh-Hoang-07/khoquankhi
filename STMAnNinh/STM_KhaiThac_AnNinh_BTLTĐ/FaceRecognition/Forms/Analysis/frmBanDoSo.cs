@@ -414,7 +414,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
                     catch (Exception ex)
                     {
                         AppLog.Add(LogType.Error, LogModule.Camera, "Không lấy được cấu hình xem camera", ex, new { pointCode = camera.PointCode });
-                        errors.Add(camera.Name + ": " + ex.Message);
+                        errors.Add(camera.Name + ": " + UserError.Text(ex));
                     }
                 if (errors.Count > 0) MessageBox.Show(string.Join("\n", errors));
                 if (cameras.Count == 0) return;
@@ -430,7 +430,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
             catch (Exception ex)
             {
                 AppLog.Add(LogType.Error, LogModule.UI, "Không mở được camera từ bản đồ", ex);
-                MessageBox.Show(ex.Message);
+                MessageBox.Show(UserError.Text(ex));
             }
         }
 
@@ -748,7 +748,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
                         }
                         catch (Exception ex)
                         {
-                            MessageBox.Show(ex.ToString());
+                            MessageBox.Show(UserError.Text(ex));
                             AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong HienThiBSWorker_DoWork_old", ex);
                         }
                     }

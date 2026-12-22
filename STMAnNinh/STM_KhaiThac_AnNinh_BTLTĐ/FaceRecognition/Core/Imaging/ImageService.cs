@@ -204,7 +204,7 @@ namespace STM_KhaiThac_AnNinh.Core.Imaging
             }
             catch (Exception ex)
             {
-                ErrorReporter.Report("Error while create data directory: " + ex.Message);
+                ErrorReporter.Report("Không tạo được thư mục dữ liệu. " + UserError.Text(ex));
                 AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi trong CreateDirectory", ex);
             }
             return false;

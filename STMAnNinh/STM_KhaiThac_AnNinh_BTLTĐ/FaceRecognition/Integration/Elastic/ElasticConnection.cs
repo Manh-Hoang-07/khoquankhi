@@ -84,7 +84,7 @@ namespace STM_KhaiThac_AnNinh.Integration.Elastic
             }
             catch (Exception ex)
             {
-                error = Lang.T("Không tạo được kết nối Elasticsearch: ") + ex.Message;
+                error = Lang.T("Không tạo được kết nối Elasticsearch: ") + UserError.Text(ex);
             }
 
             if (error != null) AppLog.Add(LogType.Error, LogModule.App, "Lỗi kết nối Elasticsearch", data: new { error = error });

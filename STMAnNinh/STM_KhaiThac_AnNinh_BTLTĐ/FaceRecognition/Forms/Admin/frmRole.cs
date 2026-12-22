@@ -50,7 +50,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Admin
             catch (Exception ex)
             {
                 AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong frmRole_Load", ex);
-                MessageBox.Show(Lang.T("Không dựng được bảng quyền: ") + ex.Message, StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(Lang.T("Không dựng được bảng quyền: ") + UserError.Text(ex), StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 

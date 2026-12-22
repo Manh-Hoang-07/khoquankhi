@@ -4,6 +4,7 @@ using System.Windows.Forms;
 using STM_KhaiThac_AnNinh.Core.Logging;
 using STM_KhaiThac_AnNinh.Core.Tracing;
 using STM_KhaiThac_AnNinh.Forms.Reports.Security;
+using STM_KhaiThac_AnNinh.Core.Common;
 
 namespace STM_KhaiThac_AnNinh.Forms.Tracing
 {
@@ -75,7 +76,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Tracing
             catch (Exception ex)
             {
                 AppLog.Add(LogType.Error, LogModule.UI, "Lỗi khi truy vết", ex);
-                if (!owner.IsDisposed) MessageBox.Show(owner, Lang.T("Không truy vết được: ") + ex.Message, Lang.T("Thông báo"));
+                if (!owner.IsDisposed) MessageBox.Show(owner, Lang.T("Không truy vết được: ") + UserError.Text(ex), Lang.T("Thông báo"));
             }
             finally
             {

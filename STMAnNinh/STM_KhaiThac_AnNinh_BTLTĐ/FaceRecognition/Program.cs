@@ -181,7 +181,7 @@ namespace STM_KhaiThac_AnNinh
             catch (Exception ex)
             {
                 AppLog.Add(LogType.Fatal, LogModule.App, "Lỗi chương trình, thoát", ex);
-                MessageBox.Show("Error: " + ex.Message);
+                MessageBox.Show(UserError.Text(ex));
             }
         }
 

@@ -428,7 +428,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
             catch (Exception ex)
             {
                 AppLog.Add(LogType.Error, LogModule.UI, "Lỗi xuất danh sách biển số", ex);
-                MessageBox.Show(ex.Message, Lang.T("Thông báo"), MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(UserError.Text(ex), Lang.T("Thông báo"), MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -556,7 +556,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString());
+                MessageBox.Show(UserError.Text(ex));
                 AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong btnFind_Click", ex);
             }
 
@@ -627,7 +627,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString());
+                MessageBox.Show(UserError.Text(ex));
             }
         }
 
@@ -772,7 +772,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString());
+                MessageBox.Show(UserError.Text(ex));
                 AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong rebindGridForPageChangeCore", ex);
             }
         }

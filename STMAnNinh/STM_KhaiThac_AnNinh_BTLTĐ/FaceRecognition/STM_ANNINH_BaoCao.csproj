@@ -343,6 +343,7 @@
     <Compile Include="Core\Security\TextCrypto.cs" />
     <Compile Include="Forms\Admin\AdminUi.cs" />
     <Compile Include="Core\Common\ErrorReporter.cs" />
+    <Compile Include="Core\Common\UserError.cs" />
     <Compile Include="Core\Storage\DiskCleanup.cs" />
     <Compile Include="Integration\Elastic\ElasticConnection.cs" />
     <Compile Include="Integration\Mqtt\EventSubscription.cs" />

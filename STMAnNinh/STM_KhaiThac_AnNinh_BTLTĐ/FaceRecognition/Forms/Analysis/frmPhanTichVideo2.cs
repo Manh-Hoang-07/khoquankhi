@@ -360,7 +360,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString());
+                MessageBox.Show(UserError.Text(ex));
             }
         }
 
@@ -894,7 +894,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString());
+                MessageBox.Show(UserError.Text(ex));
             }
           
         }

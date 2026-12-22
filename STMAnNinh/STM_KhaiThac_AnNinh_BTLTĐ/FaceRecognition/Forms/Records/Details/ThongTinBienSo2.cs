@@ -274,7 +274,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString());
+                MessageBox.Show(UserError.Text(ex));
             }
         }
 

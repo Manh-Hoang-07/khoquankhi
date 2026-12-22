@@ -56,7 +56,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
             catch (Exception ex)
             {
                 AppLog.Add(LogType.Error, LogModule.UI, "Không mở được chi tiết sự kiện từ bản đồ", ex);
-                MessageBox.Show(ex.Message);
+                MessageBox.Show(UserError.Text(ex));
             }
         }
 

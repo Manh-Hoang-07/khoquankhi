@@ -53,7 +53,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.Notifications
                 if (recipientId != null)
                 {
                     var t = db.GetTable("select full_name, unit, phone, zalo_user_id, email, note, is_active, alert_types, channels from tbl_notify_recipients where id = @id", new { id = recipientId.Value });
-                    if (t.Rows.Count == 0) throw new Exception(Lang.T("Người nhận không còn tồn tại."));
+                    if (t.Rows.Count == 0) throw new UserMessageException(Lang.T("Người nhận không còn tồn tại."));
                     DataRow r = t.Rows[0];
                     txtName.Text = S(r["full_name"]); txtUnit.Text = S(r["unit"]); txtPhone.Text = S(r["phone"]);
                     txtZalo.Text = S(r["zalo_user_id"]); txtEmail.Text = S(r["email"]); txtNote.Text = S(r["note"]);
@@ -72,7 +72,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.Notifications
                 chkChannel_CheckedChanged(null, null);
                 lstAlertTypes.Enabled = !all;
             }
-            catch (Exception ex) { MessageBox.Show(ex.Message, Lang.T("Lỗi"), MessageBoxButtons.OK, MessageBoxIcon.Error); }
+            catch (Exception ex) { MessageBox.Show(UserError.Text(ex), Lang.T("Lỗi"), MessageBoxButtons.OK, MessageBoxIcon.Error); }
         }
 
         static string S(object o) { return o == null || o is DBNull ? "" : o.ToString().Trim(); }
@@ -121,7 +121,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.Notifications
                 STM_KhaiThac_AnNinh.Core.Logging.ActivityLog.Record("config", "notify.recipient.save", "Lưu người nhận thông báo", permission: "notify.manage");
                 DialogResult = DialogResult.OK;
             }
-            catch (Exception ex) { MessageBox.Show(ex.Message, Lang.T("Lỗi"), MessageBoxButtons.OK, MessageBoxIcon.Error); }
+            catch (Exception ex) { MessageBox.Show(UserError.Text(ex), Lang.T("Lỗi"), MessageBoxButtons.OK, MessageBoxIcon.Error); }
         }
     }
 }

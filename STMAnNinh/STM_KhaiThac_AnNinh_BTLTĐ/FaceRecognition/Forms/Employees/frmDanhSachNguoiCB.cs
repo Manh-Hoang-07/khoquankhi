@@ -194,7 +194,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString());
+                MessageBox.Show(UserError.Text(ex));
             }
         }
         #endregion
@@ -356,7 +356,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
             catch (Exception ex)
             {
                 AppLog.Add(LogType.Error, LogModule.UI, "Lỗi xuất danh sách khuôn mặt", ex);
-                MessageBox.Show(ex.Message, Lang.T("Thông báo"), MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(UserError.Text(ex), Lang.T("Thông báo"), MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
         #endregion
@@ -496,7 +496,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString());
+                MessageBox.Show(UserError.Text(ex));
                 AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong btnFind_Click", ex);
             }
         }
@@ -672,7 +672,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString());
+                MessageBox.Show(UserError.Text(ex));
                 AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong rebindGridForPageChangeCore", ex);
             }
         }
@@ -794,7 +794,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString());
+                MessageBox.Show(UserError.Text(ex));
             }
         }
 
@@ -918,7 +918,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString());
+                MessageBox.Show(UserError.Text(ex));
             }
         }
 

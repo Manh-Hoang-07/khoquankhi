@@ -13,6 +13,8 @@ using STM_KhaiThac_AnNinh.Models.Settings;
 using STM_KhaiThac_AnNinh.Core.Stores;
 using STM_KhaiThac_AnNinh.Core.Logging;
 using STM_KhaiThac_AnNinh.Integration.Elastic;
+using STM_KhaiThac_AnNinh.Core.Common;
+using STM_KhaiThac_AnNinh.Core.Reports;
 
 namespace STM_KhaiThac_AnNinh.Forms.Setup.General
 {
@@ -279,7 +281,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
             }
             catch (Exception ex)
             {
-                return ex.Message;
+                return UserError.Text(ex);
             }
         }
 
@@ -293,12 +295,12 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
                     JsonConvert.SerializeObject(new { username = s.Username, password = ConnectionSecret.Unprotect(s.Password) }), ParameterType.RequestBody);
                 IRestResponse response = client.Execute(request);
                 string error = response.StatusCode == HttpStatusCode.OK && !string.IsNullOrEmpty(response.Content)
-                    ? CheckVmsToken(response.Content) : "HTTP " + (int)response.StatusCode + " " + response.ErrorMessage;
+                    ? CheckVmsToken(response.Content) : UserError.Http((int)response.StatusCode);
                 return Result(Lang.T("Máy VMS"), error);
             }
             catch (Exception ex)
             {
-                return Result(Lang.T("Máy VMS"), ex.Message);
+                return Result(Lang.T("Máy VMS"), UserError.Text(ex));
             }
         }
 
@@ -308,8 +310,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
             var json = Newtonsoft.Json.Linq.JObject.Parse(content);
             var data = json["data"] as Newtonsoft.Json.Linq.JObject;
             if (data != null && !string.IsNullOrEmpty((string)data["token"])) return null;
-            string message = (string)json["msg"];
-            return Lang.T("Máy VMS không cấp token") + (string.IsNullOrEmpty(message) ? "." : ": " + message);
+            return ReportText.T("Máy VMS từ chối đăng nhập, kiểm tra tài khoản và mật khẩu.", "The VMS server rejected the sign-in. Check the user name and password.");
         }
 
         static string TestElasticsearch(ElasticsearchConnection es)
@@ -321,12 +322,13 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
                 var response = ElasticConnection.CreateElasticClient(es, uri).Ping(p => p.RequestConfiguration(r => r.RequestTimeout(TimeSpan.FromSeconds(5))));
                 string error = null;
                 if (!response.IsValid)
-                    error = response.OriginalException != null ? response.OriginalException.Message : "HTTP " + response.ApiCall.HttpStatusCode;
+                    error = response.ApiCall.HttpStatusCode == null && response.OriginalException != null
+                        ? UserError.Text(response.OriginalException) : UserError.Http(response.ApiCall.HttpStatusCode);
                 return Result("ElasticSearch", error);
             }
             catch (Exception ex)
             {
-                return Result("ElasticSearch", ex.Message);
+                return Result("ElasticSearch", UserError.Text(ex));
             }
         }
 
@@ -343,11 +345,11 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
             }
             catch (WebException ex)
             {
-                return Result(name, ex.Response != null ? null : ex.Message);
+                return Result(name, ex.Response != null ? null : UserError.Text(ex));
             }
             catch (Exception ex)
             {
-                return Result(name, ex.Message);
+                return Result(name, UserError.Text(ex));
             }
         }
 

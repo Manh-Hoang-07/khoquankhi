@@ -118,7 +118,7 @@ namespace STM_KhaiThac_AnNinh.Core.Video
             catch (Exception ex)
             {
                 AppLog.Add(LogType.Error, LogModule.App, "[XemVideo] Lỗi khi xem video", ex);
-                ErrorReporter.Report(ex.Message);
+                ErrorReporter.Report(UserError.Text(ex));
             }
         }
 

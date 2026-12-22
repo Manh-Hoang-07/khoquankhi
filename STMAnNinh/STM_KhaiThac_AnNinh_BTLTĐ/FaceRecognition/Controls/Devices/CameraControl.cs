@@ -14,6 +14,7 @@ using STM_KhaiThac_AnNinh.Forms.CameraView;
 using STM_KhaiThac_AnNinh.Core.Security;
 using STM_KhaiThac_AnNinh.Core.Video;
 using STM_KhaiThac_AnNinh.Models.Settings;
+using STM_KhaiThac_AnNinh.Core.Common;
 
 namespace STM_KhaiThac_AnNinh.Controls.Devices
 {
@@ -55,7 +56,7 @@ namespace STM_KhaiThac_AnNinh.Controls.Devices
                 camera.Start();
 
                 var view = camera.videoSourcePlayer as Control;
-                if (view == null) throw new InvalidOperationException(Lang.T("Không tạo được trình phát cho loại camera này."));
+                if (view == null) throw new UserMessageException(Lang.T("Không tạo được trình phát cho loại camera này."));
                 view.Dock = DockStyle.Fill;
                 view.DoubleClick += kichDupChuot;
                 panel1.Controls.Add(view);
@@ -66,7 +67,7 @@ namespace STM_KhaiThac_AnNinh.Controls.Devices
             }
             catch (Exception ex)
             {
-                ShowFailure(ex.Message, ex);
+                ShowFailure(UserError.Text(ex), ex);
             }
         }
 

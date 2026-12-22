@@ -30,7 +30,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.Notifications
                 txtAccessToken.Text = (string)c["access_token"];
                 txtRefreshToken.Text = (string)c["refresh_token"];
             }
-            catch (Exception ex) { MessageBox.Show(ex.Message, Lang.T("Lỗi"), MessageBoxButtons.OK, MessageBoxIcon.Error); }
+            catch (Exception ex) { MessageBox.Show(UserError.Text(ex), Lang.T("Lỗi"), MessageBoxButtons.OK, MessageBoxIcon.Error); }
         }
 
         private void btnSave_Click(object sender, EventArgs e)
@@ -52,7 +52,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.Notifications
                 STM_KhaiThac_AnNinh.Core.Logging.ActivityLog.Record("config", "notify.zalo.update", "Cập nhật cấu hình Zalo thông báo", permission: "notify.manage");
                 DialogResult = DialogResult.OK;
             }
-            catch (Exception ex) { MessageBox.Show(ex.Message, Lang.T("Lỗi"), MessageBoxButtons.OK, MessageBoxIcon.Error); }
+            catch (Exception ex) { MessageBox.Show(UserError.Text(ex), Lang.T("Lỗi"), MessageBoxButtons.OK, MessageBoxIcon.Error); }
         }
     }
 }

@@ -267,7 +267,7 @@ namespace STM_KhaiThac_AnNinh.Core.Services
             }
             catch (Exception ex)
             {
-                ErrorReporter.Report(ex.ToString());
+                ErrorReporter.Report(UserError.Text(ex));
                 AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong AddDiemGS", ex);
                 return false;
             }

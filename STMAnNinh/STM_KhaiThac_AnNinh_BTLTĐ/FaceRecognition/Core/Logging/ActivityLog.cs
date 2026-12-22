@@ -298,7 +298,7 @@ namespace STM_KhaiThac_AnNinh.Core.Logging
         {
             // chưa kết nối được lúc khởi động thì giữ lại ghi bù: AppState.configs sẽ báo lỗi và thoát phần mềm
             Configuration configs = Configuration.DatabaseReady ? AppState.configs : null;
-            if (configs == null || configs.Repo == null) throw new InvalidOperationException("Chưa kết nối CSDL");
+            if (configs == null || configs.Repo == null) throw new UserMessageException("Chưa kết nối CSDL");
             configs.Repo.Logs.Write(e);
         }
         #endregion

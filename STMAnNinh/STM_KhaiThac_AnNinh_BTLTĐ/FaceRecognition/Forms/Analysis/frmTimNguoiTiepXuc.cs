@@ -183,7 +183,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString());
+                MessageBox.Show(UserError.Text(ex));
             }
         }
 
@@ -541,7 +541,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
             catch (Exception ex)
             {
      
-                MessageBox.Show(ex.ToString());
+                MessageBox.Show(UserError.Text(ex));
                 AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong hienAnh", ex);
             }
 
@@ -637,7 +637,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString());
+                MessageBox.Show(UserError.Text(ex));
             }
         }
 
@@ -867,7 +867,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show(ex.ToString());
+                    MessageBox.Show(UserError.Text(ex));
                     AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong doiChieuKhuonMatWorker_DoWork", ex);
                 }
             }
@@ -903,7 +903,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString());
+                MessageBox.Show(UserError.Text(ex));
                 AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong LoadCountEventTimKiem", ex);
             }
         }

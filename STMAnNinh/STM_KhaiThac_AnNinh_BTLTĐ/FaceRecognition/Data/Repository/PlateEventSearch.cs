@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.Linq;
 using Nest;
 using STM_KhaiThac_AnNinh.Models.Results;
+using STM_KhaiThac_AnNinh.Core.Common;
+using STM_KhaiThac_AnNinh.Core.Reports;
 
 namespace STM_KhaiThac_AnNinh.Data.Repository
 {
@@ -45,7 +47,8 @@ namespace STM_KhaiThac_AnNinh.Data.Repository
                                 Func<QueryContainerDescriptor<BienSoLuuES>, QueryContainer> query, bool descending)
         {
             if (client == null)
-                throw new InvalidOperationException(Lang.T("Chưa kết nối được Elasticsearch (xem mục elasticsearch trong %ProgramData%\\Silver Sea Software\\CMS-AIS_Reporting\\connections.json và nhật ký)."));
+                throw new UserMessageException(ReportText.T("Chưa kết nối được máy chủ dữ liệu biển số. Vui lòng báo quản trị viên.",
+                    "The plate data server is not connected. Please contact the administrator."));
             this.client = client;
             this.query = query;
             this.descending = descending;
@@ -67,7 +70,8 @@ namespace STM_KhaiThac_AnNinh.Data.Repository
             var wanted = MonthIndices(from, to);
             if (wanted.Count == 0) return new string[0];
             var cat = client.Cat.Indices(c => c.Index(IndexPrefix + "*"));
-            if (!cat.IsValid) throw new InvalidOperationException(Lang.T("Không đọc được danh sách index biển số: ") + cat.DebugInformation);
+            if (!cat.IsValid) throw new UserMessageException(ReportText.T("Không lấy được dữ liệu biển số từ máy chủ. Vui lòng thử lại sau hoặc báo quản trị viên.",
+                    "Cannot get plate data from the server. Please try again later or contact the administrator."), new Exception(cat.DebugInformation));
             var have = new HashSet<string>(cat.Records.Select(r => r.Index));
             return wanted.Where(have.Contains).ToArray();
         }
@@ -210,7 +214,8 @@ namespace STM_KhaiThac_AnNinh.Data.Repository
                 .Sort(so => so.Field(f => f.EventDateTime, order).Field(TieBreaker, order))));
 
             if (!r.IsValid)
-                throw new InvalidOperationException(Lang.T("Tìm biển số trên Elasticsearch lỗi: ") + r.DebugInformation);
+                throw new UserMessageException(ReportText.T("Không lấy được dữ liệu biển số từ máy chủ. Vui lòng thử lại sau hoặc báo quản trị viên.",
+                    "Cannot get plate data from the server. Please try again later or contact the administrator."), new Exception(r.DebugInformation));
             return r;
         }
     }

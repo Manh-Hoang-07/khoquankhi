@@ -35,7 +35,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Admin
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error while loading and diplay table Role: " + ex.Message, "Message", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Không hiển thị được danh sách vai trò. " + UserError.Text(ex), "Message", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong DisplayRoles", ex);
             }
         }

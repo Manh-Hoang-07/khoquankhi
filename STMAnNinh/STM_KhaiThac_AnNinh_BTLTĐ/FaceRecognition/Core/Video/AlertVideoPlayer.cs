@@ -7,6 +7,7 @@ using System.Windows.Forms;
 using STM_KhaiThac_AnNinh.Core.Imaging;
 using STM_KhaiThac_AnNinh.Core.Logging;
 using STM_KhaiThac_AnNinh.Core.Security;
+using STM_KhaiThac_AnNinh.Core.Common;
 
 namespace STM_KhaiThac_AnNinh.Core.Video
 {
@@ -48,7 +49,7 @@ namespace STM_KhaiThac_AnNinh.Core.Video
             catch (Exception ex)
             {
                 AppLog.Add(LogType.Error, LogModule.App, "[AlertVideo] Lỗi mở video cảnh báo", ex);
-                MessageBox.Show(owner, ex.Message, title, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(owner, UserError.Text(ex), title, MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 

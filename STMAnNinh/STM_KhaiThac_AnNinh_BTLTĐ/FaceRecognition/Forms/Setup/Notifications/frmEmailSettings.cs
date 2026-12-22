@@ -33,7 +33,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.Notifications
                 txtFrom.Text = (string)c["from"];
                 txtFromName.Text = (string)c["from_name"];
             }
-            catch (Exception ex) { MessageBox.Show(ex.Message, Lang.T("Lỗi"), MessageBoxButtons.OK, MessageBoxIcon.Error); }
+            catch (Exception ex) { MessageBox.Show(UserError.Text(ex), Lang.T("Lỗi"), MessageBoxButtons.OK, MessageBoxIcon.Error); }
         }
 
         private void btnSave_Click(object sender, EventArgs e)
@@ -55,7 +55,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.Notifications
                 STM_KhaiThac_AnNinh.Core.Logging.ActivityLog.Record("config", "notify.email.update", "Cập nhật cấu hình Email thông báo", permission: "notify.manage");
                 DialogResult = DialogResult.OK;
             }
-            catch (Exception ex) { MessageBox.Show(ex.Message, Lang.T("Lỗi"), MessageBoxButtons.OK, MessageBoxIcon.Error); }
+            catch (Exception ex) { MessageBox.Show(UserError.Text(ex), Lang.T("Lỗi"), MessageBoxButtons.OK, MessageBoxIcon.Error); }
         }
     }
 }

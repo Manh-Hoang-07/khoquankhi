@@ -41,7 +41,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.Notifications
             {
                 Reload();
             }
-            catch (Exception ex) { MessageBox.Show(ex.Message, Lang.T("Lỗi"), MessageBoxButtons.OK, MessageBoxIcon.Error); }
+            catch (Exception ex) { MessageBox.Show(UserError.Text(ex), Lang.T("Lỗi"), MessageBoxButtons.OK, MessageBoxIcon.Error); }
         }
 
         void Reload()
@@ -100,7 +100,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.Notifications
                 db.Execute("delete from tbl_notify_recipients where id = @id", new { id = id.Value });
                 Reload();
             }
-            catch (Exception ex) { MessageBox.Show(ex.Message, Lang.T("Lỗi"), MessageBoxButtons.OK, MessageBoxIcon.Error); }
+            catch (Exception ex) { MessageBox.Show(UserError.Text(ex), Lang.T("Lỗi"), MessageBoxButtons.OK, MessageBoxIcon.Error); }
         }
 
         private void gridRecipients_CellClick(object sender, DataGridViewCellEventArgs e)
@@ -151,7 +151,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.Notifications
                     new { ch = channel, id = id.Value });
                 MessageBox.Show(n > 0 ? Lang.T("Đã xếp vào hàng đợi, máy gửi (CMS-AIS) sẽ gửi trong vài giây.") : Lang.T("Người nhận chưa có thông tin cho kênh này."));
             }
-            catch (Exception ex) { MessageBox.Show(ex.Message, Lang.T("Lỗi"), MessageBoxButtons.OK, MessageBoxIcon.Error); }
+            catch (Exception ex) { MessageBox.Show(UserError.Text(ex), Lang.T("Lỗi"), MessageBoxButtons.OK, MessageBoxIcon.Error); }
         }
     }
 }

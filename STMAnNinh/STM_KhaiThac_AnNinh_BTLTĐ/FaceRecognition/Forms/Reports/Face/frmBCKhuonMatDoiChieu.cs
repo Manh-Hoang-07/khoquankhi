@@ -348,7 +348,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show(ex.ToString());
+                    MessageBox.Show(UserError.Text(ex));
                     AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong doiChieuKhuonMatWorker_DoWork", ex);
                 }
             }
@@ -458,7 +458,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString());
+                MessageBox.Show(UserError.Text(ex));
                 AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong LoadCountEventTimKiem", ex);
             }
         }
@@ -752,7 +752,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
             catch (Exception ex)
             {
 
-                MessageBox.Show(ex.ToString());
+                MessageBox.Show(UserError.Text(ex));
                 AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong nhanDangKhuonMatAnhDauVao", ex);
             }
 
@@ -881,7 +881,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString());
+                MessageBox.Show(UserError.Text(ex));
                 AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong nhanDangKhuonMatTuAnhDoiTuong", ex);
             }
         }
@@ -1036,7 +1036,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString());
+                MessageBox.Show(UserError.Text(ex));
             }
         }
 
@@ -1166,7 +1166,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
                                         }
                                         catch (Exception ex)
                                         {
-                                            MessageBox.Show(ex.ToString());
+                                            MessageBox.Show(UserError.Text(ex));
                                         }
                                     }
                                 }
@@ -1206,7 +1206,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString());
+                MessageBox.Show(UserError.Text(ex));
             }
         }
         #endregion

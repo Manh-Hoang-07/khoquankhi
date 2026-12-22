@@ -186,7 +186,7 @@ namespace STM_KhaiThac_AnNinh.Core.Services
             }
             catch (Exception ex)
             {
-                ErrorReporter.Report(ex.ToString());
+                ErrorReporter.Report(UserError.Text(ex));
             }
             return false;
         }
@@ -328,7 +328,7 @@ namespace STM_KhaiThac_AnNinh.Core.Services
             }
             catch (Exception ex)
             {
-                ErrorReporter.Report(ex.ToString());
+                ErrorReporter.Report(UserError.Text(ex));
 
                 return false;
             }
@@ -366,7 +366,7 @@ namespace STM_KhaiThac_AnNinh.Core.Services
             }
             catch (Exception ex)
             {
-                ErrorReporter.Report(ex.ToString());
+                ErrorReporter.Report(UserError.Text(ex));
 
                 return false;
             }

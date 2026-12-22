@@ -300,7 +300,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
             {
                 picLoadingAnh.Visible = false;
                 AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong TaiTrangAnh", ex);
-                MessageBox.Show(ex.ToString());
+                MessageBox.Show(UserError.Text(ex));
             }
         }
 
@@ -313,7 +313,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
             catch (Exception ex)
             {
                 AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong OpenDetail", ex);
-                MessageBox.Show(this, ex.Message);
+                MessageBox.Show(this, UserError.Text(ex));
             }
         }
 
@@ -386,7 +386,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
             catch (Exception ex)
             {
                 AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong ExportImages", ex);
-                MessageBox.Show(this, ex.Message);
+                MessageBox.Show(this, UserError.Text(ex));
             }
             finally
             {

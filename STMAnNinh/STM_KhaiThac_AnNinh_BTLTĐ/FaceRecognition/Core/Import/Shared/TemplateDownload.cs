@@ -2,6 +2,7 @@ using System;
 using System.Diagnostics;
 using System.IO;
 using System.Windows.Forms;
+using STM_KhaiThac_AnNinh.Core.Common;
 
 namespace STM_Shared.Import
 {
@@ -33,7 +34,7 @@ namespace STM_Shared.Import
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show(owner, (english ? "Could not save the template:\n" : "Không lưu được file mẫu:\n") + ex.Message,
+                    MessageBox.Show(owner, (english ? "Could not save the template:\n" : "Không lưu được file mẫu:\n") + UserError.Text(ex),
                                     title, MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }

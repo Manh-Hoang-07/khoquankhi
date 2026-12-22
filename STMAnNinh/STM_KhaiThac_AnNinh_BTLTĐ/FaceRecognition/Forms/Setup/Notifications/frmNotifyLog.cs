@@ -31,7 +31,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.Notifications
                 LoadSender();
                 LoadLog();
             }
-            catch (Exception ex) { MessageBox.Show(ex.Message, Lang.T("Lỗi"), MessageBoxButtons.OK, MessageBoxIcon.Error); }
+            catch (Exception ex) { MessageBox.Show(UserError.Text(ex), Lang.T("Lỗi"), MessageBoxButtons.OK, MessageBoxIcon.Error); }
         }
 
         void LoadSender()
@@ -80,13 +80,13 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.Notifications
                 db.Execute("update tbl_notify_settings set sender_machine = @m where id = 0", new { m });
                 MessageBox.Show(Lang.T("Đã lưu máy gửi."));
             }
-            catch (Exception ex) { MessageBox.Show(ex.Message, Lang.T("Lỗi"), MessageBoxButtons.OK, MessageBoxIcon.Error); }
+            catch (Exception ex) { MessageBox.Show(UserError.Text(ex), Lang.T("Lỗi"), MessageBoxButtons.OK, MessageBoxIcon.Error); }
         }
 
         private void btnRefresh_Click(object sender, EventArgs e)
         {
             try { LoadSender(); LoadLog(); }
-            catch (Exception ex) { MessageBox.Show(ex.Message, Lang.T("Lỗi"), MessageBoxButtons.OK, MessageBoxIcon.Error); }
+            catch (Exception ex) { MessageBox.Show(UserError.Text(ex), Lang.T("Lỗi"), MessageBoxButtons.OK, MessageBoxIcon.Error); }
         }
 
         private void btnRetry_Click(object sender, EventArgs e)
@@ -100,7 +100,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.Notifications
                 }
                 LoadLog();
             }
-            catch (Exception ex) { MessageBox.Show(ex.Message, Lang.T("Lỗi"), MessageBoxButtons.OK, MessageBoxIcon.Error); }
+            catch (Exception ex) { MessageBox.Show(UserError.Text(ex), Lang.T("Lỗi"), MessageBoxButtons.OK, MessageBoxIcon.Error); }
         }
     }
 }

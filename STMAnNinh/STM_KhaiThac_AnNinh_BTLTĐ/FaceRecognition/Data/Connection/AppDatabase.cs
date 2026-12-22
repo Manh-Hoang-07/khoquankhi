@@ -1,6 +1,7 @@
 ﻿using System;
 using Pg;
 using STM_KhaiThac_AnNinh.Core.Logging;
+using STM_KhaiThac_AnNinh.Core.Common;
 
 namespace STM_KhaiThac_AnNinh.Data.Connection
 {
@@ -54,7 +55,7 @@ namespace STM_KhaiThac_AnNinh.Data.Connection
             var pg = ex as Npgsql.PostgresException;
             if (pg != null && pg.SqlState == "23505") return Lang.T("dữ liệu bị trùng (ví dụ tên đăng nhập đã tồn tại).");
             if (pg != null && pg.SqlState == "23503") return Lang.T("dữ liệu đang được sử dụng ở nơi khác.");
-            return ex != null ? ex.Message : Lang.T("lỗi không xác định (xem nhật ký).");
+            return ex != null ? UserError.Text(ex) : Lang.T("lỗi không xác định (xem nhật ký).");
         }
 
         public bool IsConnected()

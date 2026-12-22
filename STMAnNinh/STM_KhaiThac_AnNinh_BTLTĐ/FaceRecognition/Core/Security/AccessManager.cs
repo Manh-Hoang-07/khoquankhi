@@ -129,7 +129,7 @@ namespace STM_KhaiThac_AnNinh.Core.Security
             }
             catch (Exception ex)
             {
-                if (Configuration.IsUiThread()) ErrorReporter.Report("Error while loading table Role: " + ex.Message);
+                if (Configuration.IsUiThread()) ErrorReporter.Report("Không tải được danh sách vai trò. " + UserError.Text(ex));
                 AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong LoadRoles", ex);
             }
         }
@@ -152,7 +152,7 @@ namespace STM_KhaiThac_AnNinh.Core.Security
             }
             catch (Exception ex)
             {
-                ErrorReporter.Report(ex.ToString());
+                ErrorReporter.Report(UserError.Text(ex));
                 AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong AddRole", ex);
             }
             return false;
@@ -219,7 +219,7 @@ namespace STM_KhaiThac_AnNinh.Core.Security
             }
             catch (Exception ex)
             {
-                if (Configuration.IsUiThread()) ErrorReporter.Report("Error while loading table User: " + ex.Message);   // luồng nền (tải lại cấu hình): chỉ ghi log
+                if (Configuration.IsUiThread()) ErrorReporter.Report("Không tải được danh sách người dùng. " + UserError.Text(ex));   // luồng nền (tải lại cấu hình): chỉ ghi log
                 AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong LoadUsers", ex);
             }
         }

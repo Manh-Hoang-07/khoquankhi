@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using Pg;
+using STM_KhaiThac_AnNinh.Core.Common;
+using STM_KhaiThac_AnNinh.Core.Reports;
 
 namespace STM_KhaiThac_AnNinh.Data.Repository
 {
@@ -64,18 +66,22 @@ namespace STM_KhaiThac_AnNinh.Data.Repository
                 "select table_schema as Schema, table_name as TableName, column_name as ColumnName from information_schema.columns " +
                 "where lower(table_name) in ('tblrecordingfile', 'tbl_recording_files') order by table_schema, table_name, ordinal_position");
             if (rows.Count == 0)
-                throw new InvalidOperationException(Lang.T("Không tìm thấy bảng tblRecordingFile hoặc tbl_recording_files trong CSDL ghi hình (mục vms.database trong connections.json)."));
+                throw new UserMessageException(ReportText.T("Không lấy được video: dữ liệu ghi hình chưa được cấu hình đúng. Vui lòng báo quản trị viên.", "Cannot get the video: the recording data is not configured correctly. Please contact the administrator."),
+                    new Exception("Không tìm thấy bảng tblRecordingFile hoặc tbl_recording_files trong CSDL ghi hình (vms.database trong connections.json)."));
             string schema = rows[0].Schema, table = rows[0].TableName;
             var cols = new Dictionary<string, string>();
             foreach (ColumnInfo c in rows)
                 if (c.Schema == schema && c.TableName == table) cols[Norm(c.ColumnName)] = Quote(c.ColumnName);
             string[] need = { "location" };
             foreach (string n in need)
-                if (!cols.ContainsKey(n)) throw new InvalidOperationException(Lang.T("Bảng ") + table + Lang.T(" không có cột ") + n + ".");
+                if (!cols.ContainsKey(n)) throw new UserMessageException(ReportText.T("Không lấy được video: dữ liệu ghi hình chưa được cấu hình đúng. Vui lòng báo quản trị viên.", "Cannot get the video: the recording data is not configured correctly. Please contact the administrator."),
+                    new Exception("Bảng " + table + " không có cột " + n + "."));
             if (!cols.ContainsKey("cameraid"))
-                throw new InvalidOperationException(Lang.T("Bảng ") + table + Lang.T(" không có cột CameraID/camera_id."));
+                throw new UserMessageException(ReportText.T("Không lấy được video: dữ liệu ghi hình chưa được cấu hình đúng. Vui lòng báo quản trị viên.", "Cannot get the video: the recording data is not configured correctly. Please contact the administrator."),
+                    new Exception("Bảng " + table + " không có cột CameraID/camera_id."));
             if (!cols.ContainsKey("creationtime") && !cols.ContainsKey("createdat"))
-                throw new InvalidOperationException(Lang.T("Bảng ") + table + Lang.T(" không có cột CreationTime/created_at."));
+                throw new UserMessageException(ReportText.T("Không lấy được video: dữ liệu ghi hình chưa được cấu hình đúng. Vui lòng báo quản trị viên.", "Cannot get the video: the recording data is not configured correctly. Please contact the administrator."),
+                    new Exception("Bảng " + table + " không có cột CreationTime/created_at."));
             vmsColumns = cols;
             vmsTable = Quote(schema) + "." + Quote(table);
         }
@@ -105,7 +111,7 @@ namespace STM_KhaiThac_AnNinh.Data.Repository
                 point = db.QueryFirstOrDefault<PointInfo>("select point_ip as Ip, name as Name from tbl_monitoring_points where lower(name) = lower(@n) order by id limit 1", new { n = cameraName.Trim() })
                     ?? new PointInfo { Name = cameraName };
             if (point == null)
-                throw new InvalidOperationException(Lang.T("Không có điểm giám sát số ") + pointCode + Lang.T(" trong CSDL chính."));
+                throw new UserMessageException(Lang.T("Không có điểm giám sát số ") + pointCode + Lang.T(" trong CSDL chính."));
 
             string ip = HostOnly(point.Ip), name = (point.Name ?? "").Trim();
             if (ip != "")
@@ -118,7 +124,7 @@ namespace STM_KhaiThac_AnNinh.Data.Repository
                 Guid? byName = v.QueryFirstOrDefault<Guid?>("select id from tbl_cameras where lower(name) = lower(@n) limit 1", new { n = name });
                 if (byName.HasValue) return byName.Value;
             }
-            throw new InvalidOperationException(Lang.T("Không tìm thấy camera trong CSDL ghi hình (vms.tbl_cameras) ứng với điểm giám sát số ") + pointCode +
+            throw new UserMessageException(Lang.T("Không tìm thấy camera trong CSDL ghi hình (vms.tbl_cameras) ứng với điểm giám sát số ") + pointCode +
                 " (IP camera '" + ip + Lang.T("', tên '") + name + Lang.T("'). Cần khai báo camera này trong VMS với đúng IP hoặc tên."));
         }
 
@@ -156,7 +162,7 @@ namespace STM_KhaiThac_AnNinh.Data.Repository
         {
             var point = db.QueryFirstOrDefault<PointInfo>("select point_ip as Ip, name as Name from tbl_monitoring_points where point_code = @c order by id limit 1", new { c = pointCode });
             if (point == null)
-                throw new InvalidOperationException(Lang.T("Không có điểm giám sát số ") + pointCode + Lang.T(" trong CSDL chính."));
+                throw new UserMessageException(Lang.T("Không có điểm giám sát số ") + pointCode + Lang.T(" trong CSDL chính."));
 
             string ip = HostOnly(point.Ip), name = (point.Name ?? "").Trim();
             var cameras = db.Query<LiveCameraRow>("select name as Name, video_source as Source, camera_type as Type, settings_json as Json from tbl_cameras order by enable desc, id")
@@ -172,7 +178,7 @@ namespace STM_KhaiThac_AnNinh.Data.Repository
             if (found.Key == null) found = candidates.Find(sameName);
             if (found.Key == null && sameIp.Count > 0) found = sameIp[0];
             if (found.Key == null)
-                throw new InvalidOperationException(Lang.T("Điểm giám sát số ") + pointCode + Lang.T(" chưa có camera nào được khai ở phần mềm nhận dạng (khớp theo IP, địa điểm hoặc tên)."));
+                throw new UserMessageException(Lang.T("Điểm giám sát số ") + pointCode + Lang.T(" chưa có camera nào được khai ở phần mềm nhận dạng (khớp theo IP, địa điểm hoặc tên)."));
 
             var settings = found.Value;
             settings["name"] = found.Key.Name ?? "";
@@ -185,7 +191,7 @@ namespace STM_KhaiThac_AnNinh.Data.Repository
                 try { settings["password"] = STM.Shared.Security.DbSecrets.Reveal(password); }
                 catch (STM.Shared.Security.SecretKeyException ex)
                 {
-                    throw new InvalidOperationException(Lang.T("Không lấy được mật khẩu của camera ") + found.Key.Source + ". " + Lang.T(ex.Message), ex);
+                    throw new UserMessageException(Lang.T("Không lấy được mật khẩu của camera ") + found.Key.Source + ". " + UserError.Text(ex), ex);
                 }
             }
             return settings;

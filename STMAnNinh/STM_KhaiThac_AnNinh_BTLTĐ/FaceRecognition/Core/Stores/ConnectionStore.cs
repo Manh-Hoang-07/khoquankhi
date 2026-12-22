@@ -9,6 +9,7 @@ using STM_KhaiThac_AnNinh.Data.Repository;
 using STM_KhaiThac_AnNinh.Models.Settings;
 using STM_KhaiThac_AnNinh.Core.Logging;
 using STM_KhaiThac_AnNinh.Core.Security;
+using STM_KhaiThac_AnNinh.Core.Common;
 
 namespace STM_KhaiThac_AnNinh.Core.Stores
 {
@@ -46,11 +47,11 @@ namespace STM_KhaiThac_AnNinh.Core.Stores
 
                 try
                 {
-                    if (!IsCurrentFormat(FilePath)) throw new InvalidOperationException(Lang.T("File có cấu trúc cũ, phần mềm không còn đọc được. Hãy xóa file này rồi cấu hình lại kết nối."));
+                    if (!IsCurrentFormat(FilePath)) throw new UserMessageException(Lang.T("File có cấu trúc cũ, phần mềm không còn đọc được. Hãy xóa file này rồi cấu hình lại kết nối."));
                 }
                 catch (Exception ex)
                 {
-                    error = ex is InvalidOperationException ? ex.Message : Lang.T("Không đọc được file cấu hình. Chi tiết xem trong nhật ký phần mềm.");
+                    error = ex is InvalidOperationException ? UserError.Text(ex) : Lang.T("Không đọc được file cấu hình. Chi tiết xem trong nhật ký phần mềm.");
                     AppLog.Add(LogType.Error, LogModule.App, "Lỗi đọc file kết nối", ex, new { file = FilePath });
                     return null;
                 }

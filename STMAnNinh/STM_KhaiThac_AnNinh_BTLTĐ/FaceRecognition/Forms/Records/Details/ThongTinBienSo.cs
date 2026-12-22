@@ -321,7 +321,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString());
+                MessageBox.Show(UserError.Text(ex));
                 AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong btnXacNhanXuLy_Click", ex);
             }
             this.Close();

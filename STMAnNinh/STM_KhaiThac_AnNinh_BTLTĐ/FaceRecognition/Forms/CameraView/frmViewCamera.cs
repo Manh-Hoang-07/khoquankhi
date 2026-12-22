@@ -9,6 +9,7 @@ using System.Windows.Forms;
 using SilverSea.VXVideoPlayer;
 using STM_KhaiThac_AnNinh.Controls.Devices;
 using STM_KhaiThac_AnNinh.Models.Settings;
+using STM_KhaiThac_AnNinh.Core.Common;
 
 namespace STM_KhaiThac_AnNinh.Forms.CameraView
 {
@@ -37,7 +38,7 @@ namespace STM_KhaiThac_AnNinh.Forms.CameraView
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString());
+                MessageBox.Show(UserError.Text(ex));
             }
         
         }

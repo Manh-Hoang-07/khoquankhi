@@ -52,7 +52,7 @@ namespace STM_KhaiThac_AnNinh.Core.Reports
         public static StatisticsResult Build(ReportFilter f, ReportSource source, StatisticsMode mode, PeriodKind grouping, Func<int, string> cameraName)
         {
             if (mode == StatisticsMode.ByPeriod && ReportPeriod.Buckets(grouping, f.From, f.To).Count > MaxBuckets)
-                throw new InvalidOperationException(string.Format(ReportText.T(
+                throw new UserMessageException(string.Format(ReportText.T(
                     Lang.T("Khoảng thời gian quá dài để gom theo {0} (hơn {1:#,##0} dòng). Hãy chọn mức gom lớn hơn."),
                     "The time range is too long to group by {0} (more than {1:#,##0} rows). Choose a larger grouping."),
                     ReportPeriod.KindName(grouping).ToLowerInvariant(), MaxBuckets));
