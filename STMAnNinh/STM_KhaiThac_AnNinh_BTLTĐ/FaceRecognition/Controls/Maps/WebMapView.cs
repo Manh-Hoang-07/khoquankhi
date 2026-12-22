@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Drawing;
-using System.IO;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using CefSharp;
@@ -102,19 +101,6 @@ namespace STM_KhaiThac_AnNinh.Controls.Maps
             if (!ready) return;
             try { await browser.EvaluateScriptAsPromiseAsync(MapWebPage.AreaSelectScript(enabled)); }
             catch (Exception ex) { AppLog.Add(LogType.Error, LogModule.UI, "Không bật được chế độ chọn nhiều camera", ex); }
-        }
-
-        /// <summary>Ảnh phần bản đồ đang hiện, kèm ghim; null nếu bản đồ chưa vẽ được.</summary>
-        public async Task<Bitmap> CaptureAsync()
-        {
-            if (!ready) return null;
-            var result = await browser.EvaluateScriptAsPromiseAsync(MapWebPage.SnapshotScript, TimeSpan.FromSeconds(10));
-            var data = result.Success ? result.Result as string : null;
-            if (data == null) return null;
-            byte[] png = Convert.FromBase64String(data);
-            using (var stream = new MemoryStream(png))
-            using (var image = Image.FromStream(stream))
-                return new Bitmap(image);
         }
 
         protected override void OnHandleCreated(EventArgs e)

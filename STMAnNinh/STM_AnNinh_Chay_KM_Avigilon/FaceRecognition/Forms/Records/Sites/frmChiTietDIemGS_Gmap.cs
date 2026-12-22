@@ -4,7 +4,6 @@ using System;
 using System.Windows.Forms;
 using GMap.NET.WindowsForms.Markers;
 using GMap.NET.WindowsForms;
-using STM_AnNinh.Core.Logging;
 using STM_AnNinh.Core.Maps;
 
 namespace STM_AnNinh.Forms.Records.Sites
@@ -16,9 +15,6 @@ namespace STM_AnNinh.Forms.Records.Sites
 
         private double viDo = 0.0;
         public double ViDo { get { return viDo; } set { viDo = value; } }
-
-        private System.Drawing.Image imageGmap = null;
-        public System.Drawing.Image ImageGmap { get { return imageGmap; }  }
 
         private bool onlyDisplayInform = false;
         public bool OnlyDisplayInform { get { return onlyDisplayInform; } set { onlyDisplayInform = value; } }
@@ -40,8 +36,8 @@ namespace STM_AnNinh.Forms.Records.Sites
 
         private void frmChiTietDIemGS_Gmap_Load(object sender, EventArgs e)
         {
-            txtViDo.Text = viDo.ToString();
-            txtKinhDo.Text = kinhDo.ToString();
+            txtViDo.Text = MapView.FormatCoordinate(viDo);
+            txtKinhDo.Text = MapView.FormatCoordinate(kinhDo);
             bool hasPoint = kinhDo != 0.0 && viDo != 0.0;
             // chưa có tọa độ thì mở ở Hà Nội
             var center = hasPoint ? new PointLatLng(viDo, kinhDo) : new PointLatLng(21.0285, 105.8542);
@@ -74,10 +70,10 @@ namespace STM_AnNinh.Forms.Records.Sites
 
         void SetPoint(PointLatLng point)
         {
-            viDo = point.Lat;
-            kinhDo = point.Lng;
-            txtViDo.Text = viDo.ToString();
-            txtKinhDo.Text = kinhDo.ToString();
+            viDo = Math.Round(point.Lat, 6);
+            kinhDo = Math.Round(point.Lng, 6);
+            txtViDo.Text = MapView.FormatCoordinate(viDo);
+            txtKinhDo.Text = MapView.FormatCoordinate(kinhDo);
         }
 
         private void map_MouseDown(object sender, MouseEventArgs e)
@@ -90,19 +86,8 @@ namespace STM_AnNinh.Forms.Records.Sites
             }
         }
 
-        // ảnh bản đồ kèm ghim được lưu làm ảnh bản đồ của điểm giám sát
-        private async void btnOK_Click(object sender, EventArgs e)
+        private void btnOK_Click(object sender, EventArgs e)
         {
-            btnOK.Enabled = false;
-            try
-            {
-                if (kinhDo != 0.0 && viDo != 0.0)
-                    imageGmap = MapView.UseOffline ? await mapView.CaptureAsync() : map.ToImage();
-            }
-            catch (Exception ex)
-            {
-                AppLog.Add(LogType.Error, LogModule.UI, "Không chụp được ảnh bản đồ", ex);
-            }
             DialogResult = DialogResult.OK;
             Close();
         }

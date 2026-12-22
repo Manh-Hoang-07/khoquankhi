@@ -2,15 +2,8 @@
 {
     partial class frmChiTietDIemGS_Gmap
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -22,31 +15,29 @@
 
         #region Windows Form Designer generated code
 
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmChiTietDIemGS_Gmap));
-            this.mapView = new STM_KhaiThac_AnNinh.Controls.Maps.WebMapView();
             this.map = new GMap.NET.WindowsForms.GMapControl();
-            this.btnCancel = new System.Windows.Forms.Button();
-            this.btnOK = new System.Windows.Forms.Button();
+            this.mapView = new STM_KhaiThac_AnNinh.Controls.Maps.WebMapView();
+            this.label9 = new System.Windows.Forms.Label();
+            this.txtKinhDo = new System.Windows.Forms.TextBox();
             this.label13 = new System.Windows.Forms.Label();
             this.txtViDo = new System.Windows.Forms.TextBox();
-            this.txtKinhDo = new System.Windows.Forms.TextBox();
-            this.label9 = new System.Windows.Forms.Label();
-            this.panel1 = new System.Windows.Forms.Panel();
-            this.panel1.SuspendLayout();
+            this.lblHint = new System.Windows.Forms.Label();
             this.panelFooter = new System.Windows.Forms.Panel();
             this.lineFooter = new System.Windows.Forms.Panel();
+            this.btnOK = new System.Windows.Forms.Button();
+            this.btnCancel = new System.Windows.Forms.Button();
+            this.panelFooter.SuspendLayout();
             this.SuspendLayout();
             // 
             // map
             // 
-            resources.ApplyResources(this.map, "map");
-            this.map.BackColor = System.Drawing.Color.White;
+            this.map.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
+            this.map.Location = new System.Drawing.Point(16, 16);
+            this.map.Size = new System.Drawing.Size(768, 420);
+            this.map.TabIndex = 0;
+            this.map.Name = "map";
             this.map.Bearing = 0F;
             this.map.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.map.CanDragMap = true;
@@ -59,9 +50,6 @@
             this.map.MinZoom = 2;
             this.map.MouseWheelZoomEnabled = true;
             this.map.MouseWheelZoomType = GMap.NET.MouseWheelZoomType.MousePositionAndCenter;
-            this.map.Name = "map";
-            this.map.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.map.Size = new System.Drawing.Size(778, 291);
             this.map.NegativeMode = false;
             this.map.PolygonsEnabled = true;
             this.map.RetryLoadTile = 0;
@@ -75,141 +63,145 @@
             // mapView
             // 
             this.mapView.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
-            this.mapView.Location = new System.Drawing.Point(10, 6);
+            this.mapView.Location = new System.Drawing.Point(16, 16);
             this.mapView.Name = "mapView";
-            this.mapView.Size = new System.Drawing.Size(778, 345);
-            this.mapView.Visible = false;
-            // 
-            // btnCancel
-            // 
-            resources.ApplyResources(this.btnCancel, "btnCancel");
-            this.btnCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.btnCancel.Name = "btnCancel";
-            this.btnCancel.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.btnCancel.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
-            this.btnCancel.UseVisualStyleBackColor = true;
-            this.btnCancel.Image = null;
-            this.btnCancel.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
-            this.btnCancel.Location = new System.Drawing.Point(696, 11);
-            this.btnCancel.Size = new System.Drawing.Size(88, 27);
-            // 
-            // btnOK
-            // 
-            resources.ApplyResources(this.btnOK, "btnOK");
-            this.btnOK.Name = "btnOK";
-            this.btnOK.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.btnOK.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
-            this.btnOK.UseVisualStyleBackColor = true;
-            this.btnOK.Image = null;
-            this.btnOK.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
-            this.btnOK.Location = new System.Drawing.Point(602, 11);
-            this.btnOK.Size = new System.Drawing.Size(88, 27);
-            this.btnOK.Click += new System.EventHandler(this.btnOK_Click);
-            // 
-            // label13
-            // 
-            resources.ApplyResources(this.label13, "label13");
-            this.label13.Name = "label13";
-            this.label13.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.label13.Location = new System.Drawing.Point(27, 334);
-            // 
-            // txtViDo
-            // 
-            resources.ApplyResources(this.txtViDo, "txtViDo");
-            this.txtViDo.BackColor = System.Drawing.Color.White;
-            this.txtViDo.Name = "txtViDo";
-            this.txtViDo.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.txtViDo.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
-            this.txtViDo.AutoSize = false;
-            this.txtViDo.Location = new System.Drawing.Point(86, 333);
-            this.txtViDo.ReadOnly = true;
-            // 
-            // txtKinhDo
-            // 
-            resources.ApplyResources(this.txtKinhDo, "txtKinhDo");
-            this.txtKinhDo.BackColor = System.Drawing.Color.White;
-            this.txtKinhDo.Name = "txtKinhDo";
-            this.txtKinhDo.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.txtKinhDo.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
-            this.txtKinhDo.AutoSize = false;
-            this.txtKinhDo.Location = new System.Drawing.Point(86, 306);
-            this.txtKinhDo.ReadOnly = true;
+            this.mapView.Size = new System.Drawing.Size(768, 420);
+            this.mapView.TabIndex = 0;
             // 
             // label9
             // 
-            resources.ApplyResources(this.label9, "label9");
+            this.label9.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.label9.AutoSize = true;
+            this.label9.Location = new System.Drawing.Point(16, 450);
+            this.label9.TabIndex = 3;
+            this.label9.Text = "Kinh độ";
             this.label9.Name = "label9";
-            this.label9.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.label9.Location = new System.Drawing.Point(16, 307);
             // 
-            // panel1
+            // txtKinhDo
             // 
-            resources.ApplyResources(this.panel1, "panel1");
-            this.panel1.BackColor = System.Drawing.Color.White;
-            this.panel1.Controls.Add(this.map);
-            this.panel1.Controls.Add(this.mapView);
-            this.panel1.Controls.Add(this.label13);
-            this.panel1.Controls.Add(this.txtViDo);
-            this.panel1.Controls.Add(this.label9);
-            this.panel1.Controls.Add(this.txtKinhDo);
-            this.panel1.Name = "panel1";
-            this.panel1.Location = new System.Drawing.Point(0, 0);
-            this.panel1.Size = new System.Drawing.Size(800, 379);
+            this.txtKinhDo.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.txtKinhDo.Location = new System.Drawing.Point(90, 447);
+            this.txtKinhDo.ReadOnly = true;
+            this.txtKinhDo.Size = new System.Drawing.Size(200, 24);
+            this.txtKinhDo.TabIndex = 4;
+            this.txtKinhDo.Text = "0.0";
+            this.txtKinhDo.Name = "txtKinhDo";
+            // 
+            // label13
+            // 
+            this.label13.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.label13.AutoSize = true;
+            this.label13.Location = new System.Drawing.Point(314, 450);
+            this.label13.TabIndex = 5;
+            this.label13.Text = "Vĩ độ";
+            this.label13.Name = "label13";
+            // 
+            // txtViDo
+            // 
+            this.txtViDo.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.txtViDo.Location = new System.Drawing.Point(380, 447);
+            this.txtViDo.ReadOnly = true;
+            this.txtViDo.Size = new System.Drawing.Size(200, 24);
+            this.txtViDo.TabIndex = 6;
+            this.txtViDo.Text = "0.0";
+            this.txtViDo.Name = "txtViDo";
+            // 
+            // lblHint
+            // 
+            this.lblHint.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.lblHint.AutoSize = true;
+            this.lblHint.ForeColor = System.Drawing.Color.FromArgb(105, 112, 122);
+            this.lblHint.Location = new System.Drawing.Point(16, 482);
+            this.lblHint.TabIndex = 7;
+            this.lblHint.Text = "Bấm chuột phải lên bản đồ để chọn tọa độ.";
+            this.lblHint.Name = "lblHint";
             // 
             // panelFooter
             // 
-            this.panelFooter.Size = new System.Drawing.Size(800, 48);
             this.panelFooter.BackColor = System.Drawing.Color.FromArgb(240, 240, 240);
             this.panelFooter.Controls.Add(this.lineFooter);
             this.panelFooter.Controls.Add(this.btnOK);
             this.panelFooter.Controls.Add(this.btnCancel);
             this.panelFooter.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.panelFooter.Location = new System.Drawing.Point(0, 379);
-            this.panelFooter.Name = "panelFooter";
+            this.panelFooter.Location = new System.Drawing.Point(0, 512);
+            this.panelFooter.Size = new System.Drawing.Size(800, 48);
             this.panelFooter.TabIndex = 90;
+            this.panelFooter.Name = "panelFooter";
             // 
             // lineFooter
             // 
             this.lineFooter.BackColor = System.Drawing.Color.FromArgb(213, 216, 222);
             this.lineFooter.Dock = System.Windows.Forms.DockStyle.Top;
             this.lineFooter.Location = new System.Drawing.Point(0, 0);
-            this.lineFooter.Name = "lineFooter";
             this.lineFooter.Size = new System.Drawing.Size(800, 1);
             this.lineFooter.TabIndex = 0;
+            this.lineFooter.Name = "lineFooter";
+            // 
+            // btnOK
+            // 
+            this.btnOK.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnOK.Location = new System.Drawing.Point(602, 11);
+            this.btnOK.Size = new System.Drawing.Size(88, 27);
+            this.btnOK.TabIndex = 1;
+            this.btnOK.Text = "Đồng ý";
+            this.btnOK.UseVisualStyleBackColor = true;
+            this.btnOK.Click += new System.EventHandler(this.btnOK_Click);
+            this.btnOK.Name = "btnOK";
+            // 
+            // btnCancel
+            // 
+            this.btnCancel.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
+            this.btnCancel.Location = new System.Drawing.Point(696, 11);
+            this.btnCancel.Size = new System.Drawing.Size(88, 27);
+            this.btnCancel.TabIndex = 2;
+            this.btnCancel.Text = "Hủy";
+            this.btnCancel.UseVisualStyleBackColor = true;
+            this.btnCancel.Name = "btnCancel";
             // 
             // frmChiTietDIemGS_Gmap
             // 
-            resources.ApplyResources(this, "$this");
-            this.ClientSize = new System.Drawing.Size(800, 427);
+            this.AcceptButton = this.btnOK;
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
-            this.Controls.Add(this.panel1);
+            this.BackColor = System.Drawing.Color.White;
+            this.CancelButton = this.btnCancel;
+            this.ClientSize = new System.Drawing.Size(800, 560);
+            this.Controls.Add(this.mapView);
+            this.Controls.Add(this.map);
+            this.Controls.Add(this.label9);
+            this.Controls.Add(this.txtKinhDo);
+            this.Controls.Add(this.label13);
+            this.Controls.Add(this.txtViDo);
+            this.Controls.Add(this.lblHint);
             this.Controls.Add(this.panelFooter);
+            this.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "frmChiTietDIemGS_Gmap";
-            this.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.BackColor = System.Drawing.Color.White;
             this.ShowIcon = false;
+            this.ShowInTaskbar = false;
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
+            this.Text = "Chọn tọa độ điểm giám sát";
             this.Load += new System.EventHandler(this.frmChiTietDIemGS_Gmap_Load);
-            this.panel1.ResumeLayout(false);
-            this.panel1.PerformLayout();
+            this.panelFooter.ResumeLayout(false);
             this.ResumeLayout(false);
-
+            this.PerformLayout();
         }
 
         #endregion
 
         private GMap.NET.WindowsForms.GMapControl map;
-        private System.Windows.Forms.Button btnCancel;
-        private System.Windows.Forms.Button btnOK;
+        private STM_KhaiThac_AnNinh.Controls.Maps.WebMapView mapView;
+        private System.Windows.Forms.Label label9;
+        private System.Windows.Forms.TextBox txtKinhDo;
         private System.Windows.Forms.Label label13;
         private System.Windows.Forms.TextBox txtViDo;
-        private System.Windows.Forms.TextBox txtKinhDo;
-        private System.Windows.Forms.Label label9;
-        private System.Windows.Forms.Panel panel1;
-        private STM_KhaiThac_AnNinh.Controls.Maps.WebMapView mapView;
+        private System.Windows.Forms.Label lblHint;
         private System.Windows.Forms.Panel panelFooter;
         private System.Windows.Forms.Panel lineFooter;
+        private System.Windows.Forms.Button btnOK;
+        private System.Windows.Forms.Button btnCancel;
     }
 }

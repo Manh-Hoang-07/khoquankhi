@@ -1141,15 +1141,6 @@
     <EmbeddedResource Include="Forms\Reports\Operations\frmTrangThaiThietBi.resx">
       <DependentUpon>frmTrangThaiThietBi.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Records\Sites\frmChiTietDIemGS_Gmap.en-US.resx">
-      <DependentUpon>frmChiTietDIemGS_Gmap.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Records\Sites\frmChiTietDIemGS_Gmap.resx">
-      <DependentUpon>frmChiTietDIemGS_Gmap.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Records\Sites\frmChiTietDIemGS_Gmap.vi.resx">
-      <DependentUpon>frmChiTietDIemGS_Gmap.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="Forms\Employees\frmChonAnhKhuonMat.vi.resx">
       <DependentUpon>frmChonAnhKhuonMat.cs</DependentUpon>
     </EmbeddedResource>

@@ -46,9 +46,6 @@ namespace STM_AnNinh.Core.Maps
             return "return window.appTrack(" + JsonConvert.SerializeObject(points) + ", " + active.ToString(CultureInfo.InvariantCulture) + ");";
         }
 
-        /// <summary>Kết quả là ảnh PNG (base64) của bản đồ đang hiện, kèm ghim.</summary>
-        public const string SnapshotScript = "return window.appSnapshot();";
-
         /// <summary>Đưa bản đồ tới điểm (pin: cắm ghim tại đó); xong khi bản đồ ở chỗ mới đã vẽ.</summary>
         public static string MoveScript(PointLatLng point, int zoom, bool pin)
         {
@@ -81,36 +78,6 @@ return new Promise(function (resolve) {
                 var n = 0, wait = setInterval(function () {
                     if (m.loaded() || ++n > 100) { clearInterval(wait); done(true); }
                 }, 50);
-            });
-        };
-        // ảnh bản đồ đang hiện (PNG base64) kèm ghim; chụp ngay trong lần vẽ để không phụ thuộc cấu hình của trang
-        window.appSnapshot = function () {
-            return new Promise(function (done) {
-                m.once('render', function () {
-                    var source = m.getCanvas(), canvas = document.createElement('canvas');
-                    canvas.width = source.width;
-                    canvas.height = source.height;
-                    var g = canvas.getContext('2d');
-                    g.drawImage(source, 0, 0);
-                    if (pin) {
-                        var k = source.width / source.clientWidth, p = m.project(pin.getLngLat());
-                        g.scale(k, k);
-                        g.translate(p.x, p.y);
-                        g.fillStyle = '#e53935';
-                        g.beginPath();
-                        g.moveTo(0, 0);
-                        g.bezierCurveTo(-4, -10, -13, -16, -13, -25);
-                        g.arc(0, -25, 13, Math.PI, 0);
-                        g.bezierCurveTo(13, -16, 4, -10, 0, 0);
-                        g.fill();
-                        g.fillStyle = '#ffffff';
-                        g.beginPath();
-                        g.arc(0, -25, 5, 0, 2 * Math.PI);
-                        g.fill();
-                    }
-                    done(canvas.toDataURL('image/png').split(',')[1]);
-                });
-                m.triggerRepaint();
             });
         };
         // ----- hành trình -----
