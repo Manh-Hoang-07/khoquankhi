@@ -3,6 +3,11 @@
     var video = document.getElementById('xemVideo');
     if (!video) return;
 
+    var sources = {};   // id nút video -> { url, missing: câu báo khi không phát được }
+    var labels = {};    // id nút video -> chữ ban đầu trên nút
+    var shown = null;   // id nút đang xem video
+    $(video).closest('.modal').find('.btn-video').each(function () { labels[this.id] = $(this).text(); });
+
     // hiện lại ảnh (hoặc khung zoom nếu đang bật zoom) thay cho video
     function showImage() {
         video.pause();
@@ -10,23 +15,37 @@
         var zoomOn = $('#batzoom').hasClass('btn-warning');
         $('#xemAnh').prop('hidden', zoomOn);
         $('#divZoomAnh').prop('hidden', !zoomOn);
-        $('#btnVideo').text('Xem video');
+        if (shown) $('#' + shown).text(labels[shown]);
+        shown = null;
+    }
+
+    // video của máy ghi hình: báo máy chủ cắt sẵn đoạn ngay khi mở cửa sổ, bấm nút đỡ phải chờ
+    function precut(url) {
+        if (url && url.indexOf('?from=') > 0) fetch(url, { method: 'HEAD' }).catch(function () {});
     }
 
     // gọi khi mở cửa sổ (xóa dữ liệu của sự kiện trước) và khi có đường dẫn video / tọa độ
     window.setEventMedia = function (videoUrl, gps) {
         showImage();
-        // chỉ tải khi bấm "Xem video" (máy chủ phải cắt đoạn video, không làm sẵn cho mọi cửa sổ mở ra)
+        // chỉ tải khi bấm nút xem (máy chủ phải cắt đoạn video, không làm sẵn cho mọi cửa sổ mở ra)
         video.removeAttribute('autoplay');
+        video.removeAttribute('src');
         video.preload = 'none';
-        if (videoUrl) video.setAttribute('src', videoUrl);
-        // video của máy ghi hình: báo máy chủ cắt sẵn đoạn ngay khi mở cửa sổ, bấm "Xem video" đỡ phải chờ
-        if (videoUrl && videoUrl.indexOf('?from=') > 0) fetch(videoUrl, { method: 'HEAD' }).catch(function () {});
-        else video.removeAttribute('src');
+        sources.btnVideo = { url: videoUrl, missing: 'Chưa có video cho sự kiện này.' };
+        precut(videoUrl);
         $('#btnVideo').toggle(!!videoUrl);
         gps = String(gps || '').trim();
         $('#divGps_modal').prop('hidden', gps === '');
         showLocation(gps);
+    };
+
+    // cửa sổ an ninh có 2 nút: video máy ghi hình (VMS) và video cảnh báo do máy xử lý ghi
+    // alertUrl rỗng: loại cảnh báo không tự ghi video
+    window.setEventVideos = function (vmsUrl, alertUrl, gps) {
+        window.setEventMedia(alertUrl, gps);
+        sources.btnVideo.missing = 'Chưa có video cảnh báo cho sự kiện này (có thể đang ghi dở, thử lại sau ít phút).';
+        sources.btnVideoVms = { url: vmsUrl, missing: 'Không có video VMS cho sự kiện này (không tìm thấy file ghi hình, hoặc web chưa kết nối được máy ghi hình).' };
+        precut(vmsUrl);
     };
 
     // tọa độ, kèm bản đồ nhỏ nếu web có khai máy chủ bản đồ (MAP_URL); bấm vào tọa độ để xem cỡ lớn
@@ -51,25 +70,32 @@
     }
     $(video).closest('.modal').on('shown.bs.modal', drawMap);
 
-    window.xemvideoClick = function () {
-        if (!video.hidden) { showImage(); return; }
+    window.xemvideoClick = function (button) {
+        var id = button ? button.id : 'btnVideo';
+        var watching = shown === id && !video.hidden;
+        showImage();
+        if (watching || !sources[id]) return;
+        if (!sources[id].url) { alert(sources[id].missing); return; }
+        shown = id;
+        video.setAttribute('src', sources[id].url);
         $('#xemAnh, #divZoomAnh').prop('hidden', true);
         video.hidden = false;
-        $('#btnVideo').text('Đang tải video...');
+        $('#' + id).text('Đang tải video...');
         video.load();
         var playing = video.play();
         if (playing && playing.catch) playing.catch(function () {});
     };
 
     video.addEventListener('loadeddata', function () {
-        if (!video.hidden) $('#btnVideo').text('Xem ảnh');
+        if (shown && !video.hidden) $('#' + shown).text('Xem ảnh');
     });
 
     // chưa có file video (camera chưa cấu hình ghi hình, hoặc đang ghi dở): quay lại ảnh và báo
     video.addEventListener('error', function () {
-        if (video.hidden) return;
+        if (!shown || video.hidden) return;
+        var message = sources[shown].missing;
         showImage();
-        alert('Chưa có video cho sự kiện này.');
+        alert(message);
     }, true);
 
     $(video).closest('.modal').on('hidden.bs.modal', function () { video.pause(); });

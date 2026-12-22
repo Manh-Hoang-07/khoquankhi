@@ -301,7 +301,9 @@
      xemAnh.attr("src", anhbs);
      xemAnh2.attr("src", anhbs);
      xemAnh3.attr("src", anhbs);
-     setEventMedia($(e.relatedTarget).data('video') || anhbs + ".mp4", $(e.relatedTarget).data('gps'));
+     // chỉ khói cháy, đám đông, ngã, vũ khí được máy xử lý tự ghi video (như phần mềm)
+     var coGhiVideo = ['khoichay', 'damdong', 'nga', 'vukhi'].indexOf(tenbangsql) !== -1;
+     setEventVideos($(e.relatedTarget).data('video'), coGhiVideo && anhbs ? anhbs + ".mp4" : '', $(e.relatedTarget).data('gps'));
     }
   });
 
