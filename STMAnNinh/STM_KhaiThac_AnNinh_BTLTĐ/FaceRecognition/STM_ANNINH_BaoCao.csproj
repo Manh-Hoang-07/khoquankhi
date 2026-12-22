@@ -703,6 +703,7 @@
       <DependentUpon>EventNoteForm.cs</DependentUpon>
     </Compile>
     <Compile Include="Forms\Records\Alerts\EventReviewActions.cs" />
+    <Compile Include="Forms\Records\Alerts\EventTileMenu.cs" />
     <Compile Include="Forms\Records\Alerts\frmXacNhanXuLyCanhBao.cs">
       <SubType>Form</SubType>
     </Compile>

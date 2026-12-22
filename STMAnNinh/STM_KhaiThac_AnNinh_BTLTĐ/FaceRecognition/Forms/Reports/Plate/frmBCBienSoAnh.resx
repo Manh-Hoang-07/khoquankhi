@@ -1179,4 +1179,37 @@
   <metadata name="toolStripPaging.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
     <value>461, 17</value>
   </metadata>
+  <data name="menuReview.Size" type="System.Drawing.Size, System.Drawing">
+    <value>165, 48</value>
+  </data>
+  <data name="cmiXacNhanXuLy.Size" type="System.Drawing.Size, System.Drawing">
+    <value>164, 22</value>
+  </data>
+  <data name="cmiXacNhanXuLy.Text" xml:space="preserve">
+    <value>Xác nhận xử lý</value>
+  </data>
+  <data name="cmiGhiChu.Size" type="System.Drawing.Size, System.Drawing">
+    <value>164, 22</value>
+  </data>
+  <data name="cmiGhiChu.Text" xml:space="preserve">
+    <value>Ghi chú...</value>
+  </data>
+  <data name="&gt;&gt;menuReview.Name" xml:space="preserve">
+    <value>menuReview</value>
+  </data>
+  <data name="&gt;&gt;menuReview.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ContextMenuStrip, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;cmiXacNhanXuLy.Name" xml:space="preserve">
+    <value>cmiXacNhanXuLy</value>
+  </data>
+  <data name="&gt;&gt;cmiXacNhanXuLy.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;cmiGhiChu.Name" xml:space="preserve">
+    <value>cmiGhiChu</value>
+  </data>
+  <data name="&gt;&gt;cmiGhiChu.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
 </root>

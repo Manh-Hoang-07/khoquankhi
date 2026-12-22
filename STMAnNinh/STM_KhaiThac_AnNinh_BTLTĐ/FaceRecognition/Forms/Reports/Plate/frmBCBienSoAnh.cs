@@ -1,6 +1,7 @@
 ﻿using Microsoft.Win32;
 using Nest;
 using System;
+using STM_KhaiThac_AnNinh.Forms.Records.Alerts;
 using System.IO;
 using STM_KhaiThac_AnNinh.Core.Reports;
 using System.Collections.Generic;
@@ -36,6 +37,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
         string cameraFilter = "";   // tên camera của lần tìm, in ở đầu file xuất
         // khoảng thời gian đang tìm kiếm
         DateTime rangeFrom = DateTime.Now, rangeTo = DateTime.Now;
+        EventTileMenu tileMenu;   // chuột phải trên ảnh: Xử lý, Ghi chú
         public frmBCBienSoAnh()
         {
             InitializeComponent();
@@ -47,6 +49,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.FitHeight(panelFilter, flowFilter);
             STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.BindSortButton(btnSort, menuSort, cbxSapXep);
             Lang.Apply(this);
+            tileMenu = new EventTileMenu(this, menuReview, cmiXacNhanXuLy, cmiGhiChu, message => pager.Status = message);
             if (ReportText.En) btnExport.Text = "Export file";
             PermissionGuard.ApplyTo(this);   // ẩn nút xuất dữ liệu nếu không có quyền
             lblPlateFormat.Text = ReportText.T("Định dạng biển", "Plate format");
@@ -656,6 +659,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
                         ucBienSoLienTuc.ObjectBS = chiTietBienSo;
                         
                         flpDoiChieu.Controls.Add(ucBienSoLienTuc);
+                        tileMenu.Attach(ucBienSoLienTuc, ReviewTarget.Plate(item.Id, item.Index));
 
                     }
                 flpDoiChieu.ResumeLayout();

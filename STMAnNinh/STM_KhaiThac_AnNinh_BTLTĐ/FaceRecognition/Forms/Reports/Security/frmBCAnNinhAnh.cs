@@ -1,6 +1,7 @@
 ﻿using Microsoft.Win32;
 using Nest;
 using System;
+using STM_KhaiThac_AnNinh.Forms.Records.Alerts;
 using STM_KhaiThac_AnNinh.Core.Reports;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -36,12 +37,14 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
         DateTime rangeFrom = DateTime.Now, rangeTo = DateTime.Now;
         private LoaiCanhBaoAnNinh loaiBaoCaoAnh = LoaiCanhBaoAnNinh.DamDong;
         private Size sizePanel = new Size(125, 150);
+        EventTileMenu tileMenu;   // chuột phải trên ảnh: Xử lý, Ghi chú
         public frmBCAnNinhAnh()
         {
             InitializeComponent();
             STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.FitHeight(panelFilter, flowFilter);
             STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.BindSortButton(btnSort, menuSort, cbxSapXep);
             Lang.Apply(this);
+            tileMenu = new EventTileMenu(this, menuReview, cmiXacNhanXuLy, cmiGhiChu, message => pager.Status = message);
             if (ReportText.En) btnExport.Text = "Export file";
             PermissionGuard.ApplyTo(this);   // ẩn nút xuất dữ liệu nếu không có quyền
             Text = ReportText.T("Báo cáo ảnh an ninh", "Security photo report");
@@ -285,6 +288,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
                         ucCanhBaoAnNinh.DetailOpener = item => OpenDetail(type, item.IdEvent, bang);
                         ucCanhBaoAnNinh.ObjectAN = chiTietCBAnNinh;
                         flpDoiChieu.Controls.Add(ucCanhBaoAnNinh);
+                        tileMenu.Attach(ucCanhBaoAnNinh, ReviewTarget.Row(bang, chiTietCBAnNinh.IdEvent));
                     }
                     table.Dispose();
                 }
@@ -409,7 +413,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
                             [ReportField.Gps] = lat == "" && lng == "" ? "" : lat + ", " + lng,
                             [ReportField.AlertType] = alert, [ReportField.Content] = dtr["NoiDungCanhBao"].ToString(),
                             [ReportField.Confidence] = confidence.ToString("0.##"), [ReportField.Status] = frmBCAnNinh.ReviewStatusName(status),
-                            [ReportField.Note] = status == 1 ? dtr["GhiChuKiemDuyet"].ToString() : "", [ReportField.Handler] = dtr["NguoiKiemDuyet"].ToString(),
+                            [ReportField.Note] = dtr["GhiChuKiemDuyet"].ToString(), [ReportField.Handler] = dtr["NguoiKiemDuyet"].ToString(),
                             [ReportField.ProcessingPc] = dtr["IPMayXuLy"].ToString(), [ReportField.Image] = image,
                         });
                     }

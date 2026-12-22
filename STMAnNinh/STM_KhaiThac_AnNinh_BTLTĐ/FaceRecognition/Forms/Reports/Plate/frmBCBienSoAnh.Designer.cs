@@ -64,6 +64,9 @@
             this.menuSort = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.btnExport = new FontAwesome.Sharp.IconButton();
             this.menuExport = new System.Windows.Forms.ContextMenuStrip(this.components);
+            this.menuReview = new System.Windows.Forms.ContextMenuStrip(this.components);
+            this.cmiXacNhanXuLy = new System.Windows.Forms.ToolStripMenuItem();
+            this.cmiGhiChu = new System.Windows.Forms.ToolStripMenuItem();
             this.miExportExcel = new System.Windows.Forms.ToolStripMenuItem();
             this.miExportPdf = new System.Windows.Forms.ToolStripMenuItem();
             this.miExportCsv = new System.Windows.Forms.ToolStripMenuItem();
@@ -609,6 +612,22 @@
             this.menuExport.Items.AddRange(new System.Windows.Forms.ToolStripItem[] { this.miExportExcel, this.miExportPdf, this.miExportCsv });
             this.menuExport.Name = "menuExport";
             // 
+            // menuReview
+            // 
+            this.menuReview.Items.AddRange(new System.Windows.Forms.ToolStripItem[] { this.cmiXacNhanXuLy, this.cmiGhiChu });
+            this.menuReview.Name = "menuReview";
+            resources.ApplyResources(this.menuReview, "menuReview");
+            // 
+            // cmiXacNhanXuLy
+            // 
+            this.cmiXacNhanXuLy.Name = "cmiXacNhanXuLy";
+            resources.ApplyResources(this.cmiXacNhanXuLy, "cmiXacNhanXuLy");
+            // 
+            // cmiGhiChu
+            // 
+            this.cmiGhiChu.Name = "cmiGhiChu";
+            resources.ApplyResources(this.cmiGhiChu, "cmiGhiChu");
+            // 
             // cellSapXep
             // 
             this.cellSapXep.AutoSize = true;
@@ -691,6 +710,9 @@
         private System.Windows.Forms.ContextMenuStrip menuSort;
         private FontAwesome.Sharp.IconButton btnExport;
         private System.Windows.Forms.ContextMenuStrip menuExport;
+        private System.Windows.Forms.ContextMenuStrip menuReview;
+        private System.Windows.Forms.ToolStripMenuItem cmiXacNhanXuLy;
+        private System.Windows.Forms.ToolStripMenuItem cmiGhiChu;
         private System.Windows.Forms.ToolStripMenuItem miExportExcel;
         private System.Windows.Forms.ToolStripMenuItem miExportPdf;
         private System.Windows.Forms.ToolStripMenuItem miExportCsv;

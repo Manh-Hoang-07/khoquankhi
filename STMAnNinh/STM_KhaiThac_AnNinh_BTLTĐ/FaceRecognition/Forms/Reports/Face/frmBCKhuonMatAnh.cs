@@ -1,4 +1,5 @@
 ﻿using System;
+using STM_KhaiThac_AnNinh.Forms.Records.Alerts;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -36,12 +37,14 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
         string cameraFilter = "";   // tên camera của lần tìm, in ở đầu file xuất
         // khoảng thời gian đang tìm kiếm
         DateTime rangeFrom = DateTime.Now, rangeTo = DateTime.Now;
+        EventTileMenu tileMenu;   // chuột phải trên ảnh: Xử lý, Ghi chú
         public frmBCKhuonMatAnh()
         {
             InitializeComponent();
             STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.FitHeight(panelFilter, flowFilter);
             STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.BindSortButton(btnSort, menuSort, cbxSapXep);
             Lang.Apply(this);
+            tileMenu = new EventTileMenu(this, menuReview, cmiXacNhanXuLy, cmiGhiChu, message => pager.Status = message);
             if (ReportText.En) btnExport.Text = "Export file";
             PermissionGuard.ApplyTo(this);   // ẩn nút xuất dữ liệu nếu không có quyền
             ApplyLanguage();
@@ -767,6 +770,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
                             faceInfo.ObjectKM = chiTietKhuonMat;
 
                             flpDoiChieu.Controls.Add(faceInfo);
+                            tileMenu.Attach(faceInfo, ReviewTarget.Row(EventTables.Face, chiTietKhuonMat.IdEvent));
                         }
                         else
                         {
@@ -774,6 +778,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
                             faceInfo.ObjectKM = chiTietKhuonMat;
 
                             flpDoiChieu.Controls.Add(faceInfo);
+                            tileMenu.Attach(faceInfo, ReviewTarget.Row(EventTables.Face, chiTietKhuonMat.IdEvent));
                         }
                     }
                     else
@@ -787,6 +792,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
 
 
                         flpDoiChieu.Controls.Add(faceInfo);
+                        tileMenu.Attach(faceInfo, ReviewTarget.Row(EventTables.Face, chiTietKhuonMat.IdEvent));
                     }
 
                 }

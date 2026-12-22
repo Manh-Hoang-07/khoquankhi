@@ -148,6 +148,7 @@ namespace STM_AnNinh.Forms.Reports.Common
             if (e == null) { args.Cancel = true; return; }
             menu.Items.Add(ReportText.T("Xem ảnh lớn", "View image"), null, (s, a) => ViewImages(e));
             menu.Items.Add(ReportText.T("Xem chi tiết", "Details"), null, (s, a) => OpenDetail(e));
+            EventReportForm.AddReviewItems(menu, this, e, () => pager.Status = ReportText.T("Đã lưu: ", "Saved: ") + e.Status + (e.Note != "" ? " — " + e.Note : ""));
             if (e.Kind == SourceKind.Plate)
             {
                 menu.Items.Add(new ToolStripSeparator());
