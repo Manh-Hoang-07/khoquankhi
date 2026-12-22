@@ -555,6 +555,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
 
         DateTime EventDateTime_current = DateTime.Now;
         int MaSoDiemGS_current = 0;
+        string TenCam_current = "";
 
         public void hienThongTin(DataGridViewRow row)
         {
@@ -673,6 +674,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
 
                     EventDateTime_current = DateTime.Parse(dtr["EventDateTime"].ToString());
                     MaSoDiemGS_current = Convert.ToInt32(dtr["CameraID"].ToString());
+                    TenCam_current = dtr["TenCam"].ToString();
                 }
 
             }
@@ -1514,25 +1516,10 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
            timkiemWorker.CancelAsync();
         }
 
-        private void btnVmsVideo_Click(object sender, EventArgs e)
+        private async void btnVmsVideo_Click(object sender, EventArgs e)
         {
             if (!PermissionGuard.Demand(PermissionGuard.VideoView)) return;
-            try
-            {
-                DataTable dt = AppState.configs.Repo.RecordingFiles.GetLatestBefore(MaSoDiemGS_current, EventDateTime_current);
-                if (dt != null && dt.Rows.Count > 0)
-                {
-                    DataRow dtr = dt.Rows[0];
-                    string fileGhiHinh = dtr["Location"].ToString();
-                    DateTime CreationTime = Convert.ToDateTime(dtr["CreationTime"].ToString());
-                    double deltatime = (EventDateTime_current - CreationTime).TotalSeconds;
-                    VideoPlayback.MoVideoTuView100(deltatime, fileGhiHinh);
-                }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(ex.ToString());
-            }
+            await VideoPlayback.XemVideoSuKien(MaSoDiemGS_current, TenCam_current, EventDateTime_current);
         }
 
 
