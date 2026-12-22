@@ -101,7 +101,7 @@ namespace STM_CanhBao.Core.Security
             }
             catch (Exception ex)
             {
-                ErrorReporter.Report("Error while loading table User: " + ex.Message);
+                ErrorReporter.Report("Không tải được danh sách người dùng. " + UserError.Text(ex));
                 AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong LoadUser", ex);
             }
         }

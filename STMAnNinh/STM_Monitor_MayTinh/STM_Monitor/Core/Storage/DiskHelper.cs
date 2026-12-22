@@ -46,7 +46,7 @@ namespace STM_Monitor.Core.Storage
             }
             catch (Exception ex)
             {
-                ErrorReporter.Report("Error while create data directory: " + ex.Message);
+                ErrorReporter.Report("Không tạo được thư mục dữ liệu. " + UserError.Text(ex));
                 AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong CreateDirectory", ex);
             }
             return false;

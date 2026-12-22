@@ -84,7 +84,7 @@ namespace STM_CanhBao.Forms.Admin
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi khi tải danh sách người dùng: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Lỗi khi tải danh sách người dùng: " + UserError.Text(ex), "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong LoadUsers", ex);
             }
         }
@@ -113,7 +113,7 @@ namespace STM_CanhBao.Forms.Admin
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Lỗi: " + UserError.Text(ex), "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong btnThemUser_Click", ex);
             }
         }
@@ -132,7 +132,7 @@ namespace STM_CanhBao.Forms.Admin
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Lỗi: " + UserError.Text(ex), "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong EditUser", ex);
             }
         }
@@ -163,7 +163,7 @@ namespace STM_CanhBao.Forms.Admin
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Lỗi: " + UserError.Text(ex), "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong DeleteUser", ex);
             }
         }

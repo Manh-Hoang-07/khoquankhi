@@ -267,7 +267,7 @@ namespace STM_Monitor.Forms.Setup.General
                 string error;
                 AppConnections connections = ConnectionStore.Load(out error);
                 // file hỏng thì không ghi đè, tránh mất kết nối CSDL đang khai
-                if (error != null) throw new InvalidOperationException(error);
+                if (error != null) throw new UserMessageException(error);
                 connections = connections ?? new AppConnections();
                 connections.Elasticsearch = input;
                 ConnectionStore.Save(connections);

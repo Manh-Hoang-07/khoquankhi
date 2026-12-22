@@ -2,6 +2,7 @@ using System;
 using System.Net.Sockets;
 using Advantech.Adam;
 using Advantech.Common;
+using STM_CanhBao.Core.Common;
 
 namespace STM_CanhBao.Integration.Io
 {
@@ -123,7 +124,7 @@ namespace STM_CanhBao.Integration.Io
                 }
                 catch (Exception ex)
                 {
-                    error = ex.Message;
+                    error = UserError.Text(ex);
                     CloseNoLock();
                     return false;
                 }

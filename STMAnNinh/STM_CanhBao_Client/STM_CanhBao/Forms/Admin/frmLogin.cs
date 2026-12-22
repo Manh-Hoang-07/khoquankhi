@@ -112,7 +112,7 @@ namespace STM_CanhBao.Forms.Admin
             {
                 AppLog.Add(LogType.Error, LogModule.UI, "Error during login", ex);
                 frmMessage frm = new frmMessage();
-                frm.Message = "Lỗi khi đăng nhập: " + ex.Message;
+                frm.Message = "Lỗi khi đăng nhập: " + UserError.Text(ex);
                 frm.ShowDialog();
             }
         }

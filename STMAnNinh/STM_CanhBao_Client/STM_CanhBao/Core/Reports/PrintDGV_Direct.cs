@@ -5,6 +5,7 @@ using System.Drawing;
 using System.Collections;
 using System.Data;
 using System.Text;
+using STM_CanhBao.Core.Common;
 
 namespace STM_CanhBao.Core.Reports
 {
@@ -123,7 +124,7 @@ namespace STM_CanhBao.Core.Reports
             }
             catch (Exception ex)
             {
-                MessageBox.Show("1:" + ex.ToString(), "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(UserError.Text(ex), "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -178,7 +179,7 @@ namespace STM_CanhBao.Core.Reports
             }
             catch (Exception ex)
             {
-                MessageBox.Show("2:" + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(UserError.Text(ex), "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 

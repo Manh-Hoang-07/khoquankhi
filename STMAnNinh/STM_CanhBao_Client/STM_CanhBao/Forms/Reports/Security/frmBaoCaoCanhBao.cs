@@ -101,7 +101,7 @@ namespace STM_CanhBao.Forms.Reports.Security
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi khi xuất Excel: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Lỗi khi xuất Excel: " + UserError.Text(ex), "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong btnExportExcel_Click", ex);
             }
         }
@@ -122,7 +122,7 @@ namespace STM_CanhBao.Forms.Reports.Security
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi khi xuất PDF: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Lỗi khi xuất PDF: " + UserError.Text(ex), "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong btnExportPDF_Click", ex);
             }
         }
@@ -415,7 +415,7 @@ namespace STM_CanhBao.Forms.Reports.Security
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi khi tải dữ liệu: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Lỗi khi tải dữ liệu: " + UserError.Text(ex), "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong btnRunReport_Click", ex);
             }
             finally

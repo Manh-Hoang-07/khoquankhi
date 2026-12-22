@@ -221,6 +221,7 @@
   <ItemGroup>
     <Compile Include="Data\Connection\AppDatabase.cs" />
     <Compile Include="Core\Common\ErrorReporter.cs" />
+    <Compile Include="Core\Common\UserError.cs" />
     <Compile Include="Core\Ui\UiHelper.cs" />
     <Compile Include="Core\Monitoring\ProcessMonitor.cs" />
     <Compile Include="Core\Storage\DiskHelper.cs" />

@@ -206,7 +206,7 @@ namespace STM_CanhBao.Forms.Admin
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Lỗi: " + UserError.Text(ex), "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong btnOK_Click", ex);
             }
         }

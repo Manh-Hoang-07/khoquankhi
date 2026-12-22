@@ -8,6 +8,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Dapper;
 using Npgsql;
+using STM_CanhBao.Core.Common;
 
 namespace Pg
 {
@@ -44,7 +45,7 @@ namespace Pg
             }
             catch (Exception ex)
             {
-                error = ex.Message;
+                error = UserError.Text(ex);
                 return false;
             }
         }

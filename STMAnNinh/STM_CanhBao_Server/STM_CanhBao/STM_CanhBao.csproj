@@ -165,6 +165,7 @@
   <ItemGroup>
     <Compile Include="Data\Connection\AppDatabase.cs" />
     <Compile Include="Core\Common\ErrorReporter.cs" />
+    <Compile Include="Core\Common\UserError.cs" />
     <Compile Include="Core\Security\AccessManager.cs" />
     <Compile Include="Core\Services\IoModuleService.cs" />
     <Compile Include="Core\Services\CabinetService.cs" />

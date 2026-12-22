@@ -8,6 +8,7 @@ using STM_CanhBao.Core;
 using Configuration = STM_CanhBao.Core.Configuration;
 using STM_CanhBao.Models.Domain;
 using STM_CanhBao.Core.Logging;
+using STM_CanhBao.Core.Common;
 
 namespace STM_CanhBao.Integration.Io
 {
@@ -169,7 +170,7 @@ namespace STM_CanhBao.Integration.Io
                 {
                     AppLog.Add(LogType.Error, LogModule.Io, "Lỗi bộ IO", ex, new { name = spec.Name });
                     Close(ref client);
-                    w.State = new IoModuleState { Checked = true, Connected = false, Error = ex.Message };
+                    w.State = new IoModuleState { Checked = true, Connected = false, Error = UserError.Text(ex) };
                     Sleep(w, RetryIntervalMs);
                 }
             }

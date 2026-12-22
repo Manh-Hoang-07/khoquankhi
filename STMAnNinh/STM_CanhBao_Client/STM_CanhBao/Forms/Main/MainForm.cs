@@ -489,7 +489,7 @@ namespace STM_CanhBao.Forms.Main
                     }
                     catch (Exception dbEx)
                     {
-                        MessageBox.Show("Không thể kết nối đến cơ sở dữ liệu!\n\nChi tiết: " + dbEx.Message, 
+                        MessageBox.Show("Không thể kết nối đến cơ sở dữ liệu!\n\nChi tiết: " + UserError.Text(dbEx), 
                             "Lỗi kết nối", MessageBoxButtons.OK, MessageBoxIcon.Error);
                         AppLog.Add(LogType.Error, LogModule.UI, "Database connection error in miQuanLyNguoiDung_Click", data: new { dbEx = dbEx.ToString() });
                         return;
@@ -516,7 +516,7 @@ namespace STM_CanhBao.Forms.Main
                     catch (Exception reloadEx)
                     {
                         AppLog.Add(LogType.Error, LogModule.UI, "Error reloading user after closing frmUsers", data: new { reloadEx = reloadEx.ToString() });
-                        MessageBox.Show("Có lỗi xảy ra khi tải lại thông tin người dùng.\n\nChi tiết: " + reloadEx.Message, 
+                        MessageBox.Show("Có lỗi xảy ra khi tải lại thông tin người dùng.\n\nChi tiết: " + UserError.Text(reloadEx), 
                             "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     }
                 }
@@ -524,7 +524,7 @@ namespace STM_CanhBao.Forms.Main
             catch (Exception ex)
             {
                 AppLog.Add(LogType.Error, LogModule.UI, "Error in miQuanLyNguoiDung_Click", ex);
-                MessageBox.Show("Đã xảy ra lỗi khi mở form quản lý người dùng!\n\nChi tiết: " + ex.Message, 
+                MessageBox.Show("Đã xảy ra lỗi khi mở form quản lý người dùng!\n\nChi tiết: " + UserError.Text(ex), 
                     "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }

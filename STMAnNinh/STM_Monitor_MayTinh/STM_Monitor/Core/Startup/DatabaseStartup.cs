@@ -47,7 +47,7 @@ namespace STM_Monitor.Core.Startup
             }
             catch (Exception ex)
             {
-                return new ConnectionTestResult { Error = ex.Message, Transient = IsTransient(ex) };
+                return new ConnectionTestResult { Error = UserError.Text(ex), Transient = IsTransient(ex) };
             }
         }
 
