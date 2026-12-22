@@ -1,4 +1,6 @@
-﻿
+﻿using GMap.NET;
+using STM_KhaiThac_AnNinh.Core.Maps;
+
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -62,7 +64,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Sites
                 label17.Text = "Longitude";
                 label18.Text = "Latitude";
                 label19.Text = "Image folder";
-                btnBrowsePicture.Text = "Choose image";
                 btbChonToaDo.Text = "Pick location";
                 btnOK.Text = "Save";
                 btnCancel.Text = "Cancel";
@@ -89,14 +90,13 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Sites
             txtIPMayVMS.Text = diemGiamSat.IPMayVMS.ToString();
             txtIPMayXuLy.Text = diemGiamSat.IPMayXuLy.ToString();
 
-            if (diemGiamSat.AnhBanDo != null)
-            {
-                picAnhBanDo.Image = diemGiamSat.AnhBanDo;
-            }
-            txtKinhDo.Text = diemGiamSat.KinhDo.ToString();
-            txtViDo.Text = diemGiamSat.ViDo.ToString();
+            txtKinhDo.Text = MapView.FormatCoordinate(diemGiamSat.KinhDo);
+            txtViDo.Text = MapView.FormatCoordinate(diemGiamSat.ViDo);
             txtThuMucDuLieuAnh.Text = diemGiamSat.ThuMucLuuAnh.ToString();
             cbxTrangThaiSuDung.SelectedIndex = diemGiamSat.TrangThaiSuDung;
+
+            tmrMapPreview.Stop();
+            ShowMapPreview();
 
             #endregion
 
@@ -124,7 +124,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Sites
                 txtThuMucDuLieuAnh.ReadOnly = true;
                 cbxTrangThaiSuDung.Enabled = false;
 
-                btnBrowsePicture.Visible = false;
                 btnChonThuMucDuLieuAnh.Visible = false;
             }
             #endregion
@@ -132,6 +131,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Sites
 
         private void btnOK_Click(object sender, EventArgs e)
         {
+            double kinhDo, viDo;
+            if (!ReadCoordinate(txtKinhDo, 180, out kinhDo) || !ReadCoordinate(txtViDo, 90, out viDo)) return;
+
             this.DiemGiamSat.MaSoDiemGS = Convert.ToInt32(txtMaSoDiemGS.Text.Trim());
             this.DiemGiamSat.TenDiemGS = txtTenDiemGS.Text.Trim();
             this.DiemGiamSat.MoTaDiemGS = txtMoTaDiemGS.Text.Trim();
@@ -147,12 +149,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Sites
             this.DiemGiamSat.IPDiemGiamSat = txtIPDiemGS.Text.Trim();
             this.DiemGiamSat.IPMayVMS = txtIPMayVMS.Text.Trim();
             this.DiemGiamSat.IPMayXuLy = txtIPMayXuLy.Text.Trim();
-            if (picAnhBanDo.Image != null)
-            {
-                this.DiemGiamSat.AnhBanDo = picAnhBanDo.Image;
-            }
-            this.DiemGiamSat.KinhDo = Convert.ToDouble(txtKinhDo.Text.Trim());
-            this.DiemGiamSat.ViDo = Convert.ToDouble(txtViDo.Text.Trim());
+            this.DiemGiamSat.KinhDo = kinhDo;
+            this.DiemGiamSat.ViDo = viDo;
             this.DiemGiamSat.ThuMucLuuAnh = txtThuMucDuLieuAnh.Text.Trim();
             this.DiemGiamSat.TrangThaiSuDung = cbxTrangThaiSuDung.SelectedIndex;
 
@@ -160,43 +158,59 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Sites
             this.Close();
         }
 
-        private void btnBrowsePicture_Click(object sender, EventArgs e)
+        // ô nhập sai thì báo và đưa con trỏ về đó
+        bool ReadCoordinate(TextBox box, double limit, out double value)
         {
-            if (openFileDialog.ShowDialog() == System.Windows.Forms.DialogResult.OK)
-            {
-                picAnhBanDo.Image = ImageHelper.LoadNoLock(openFileDialog.FileName);   // không Dispose ảnh cũ: có thể là ảnh dùng chung của điểm giám sát
-            }
+            if (MapView.TryParseCoordinate(box.Text, limit, out value)) return true;
+            bool en = StaticPool.language == "en-US";
+            string name = box == txtKinhDo ? (en ? "Longitude" : "Kinh độ") : (en ? "Latitude" : "Vĩ độ");
+            MessageBox.Show(this, en ? name + " must be a number from -" + limit + " to " + limit + "."
+                : name + " phải là số từ -" + limit + " đến " + limit + ".", Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            box.Focus();
+            box.SelectAll();
+            return false;
+        }
+
+        // chờ ngừng gõ rồi mới đưa bản đồ tới, tránh nhảy theo từng chữ số
+        private void txtCoordinate_TextChanged(object sender, EventArgs e)
+        {
+            tmrMapPreview.Stop();
+            tmrMapPreview.Start();
+        }
+
+        private void tmrMapPreview_Tick(object sender, EventArgs e)
+        {
+            tmrMapPreview.Stop();
+            ShowMapPreview();
+        }
+
+        // bản đồ luôn vẽ theo hai ô tọa độ, dù gõ tay hay chọn trên bản đồ
+        void ShowMapPreview()
+        {
+            double kinhDo, viDo;
+            bool hasPoint = MapView.TryParseCoordinate(txtKinhDo.Text, 180, out kinhDo)
+                & MapView.TryParseCoordinate(txtViDo.Text, 90, out viDo) && kinhDo != 0 && viDo != 0;
+            // chưa có tọa độ thì mở ở Hà Nội
+            var center = hasPoint ? new PointLatLng(viDo, kinhDo) : new PointLatLng(21.0285, 105.8542);
+            mapPreview.ShowPoint(center, hasPoint ? MapView.EventZoom : 12, hasPoint);
         }
 
         private void btbChonToaDo_Click(object sender, EventArgs e)
         {
-
-
-            if (onlyDisplayInform)
+            double kinhDo, viDo;
+            MapView.TryParseCoordinate(txtKinhDo.Text, 180, out kinhDo);
+            MapView.TryParseCoordinate(txtViDo.Text, 90, out viDo);
+            using (var frm = new frmChiTietDIemGS_Gmap())
             {
-                frmChiTietDIemGS_Gmap frm = new frmChiTietDIemGS_Gmap();
-                frm.KinhDo = Convert.ToDouble(txtKinhDo.Text);
-                frm.ViDo = Convert.ToDouble(txtViDo.Text);
-                frm.OnlyDisplayInform = true;
-                frm.ShowDialog();
-            }
-            else
-            {
-                frmChiTietDIemGS_Gmap frm = new frmChiTietDIemGS_Gmap();
-                frm.KinhDo = Convert.ToDouble(txtKinhDo.Text);
-                frm.ViDo = Convert.ToDouble(txtViDo.Text);
-                frm.OnlyDisplayInform = false;
-
-                if (frm.ShowDialog() == DialogResult.OK)
+                frm.KinhDo = kinhDo;
+                frm.ViDo = viDo;
+                frm.OnlyDisplayInform = onlyDisplayInform;
+                if (frm.ShowDialog(this) == DialogResult.OK && !onlyDisplayInform)
                 {
-
-                    txtKinhDo.Text = frm.KinhDo.ToString();
-                    txtViDo.Text = frm.ViDo.ToString();
-                    picAnhBanDo.Image = frm.ImageGmap;
+                    txtKinhDo.Text = MapView.FormatCoordinate(frm.KinhDo);
+                    txtViDo.Text = MapView.FormatCoordinate(frm.ViDo);
                 }
             }
-
-
         }
 
         private void btnChonThuMucDuLieuAnh_Click(object sender, EventArgs e)

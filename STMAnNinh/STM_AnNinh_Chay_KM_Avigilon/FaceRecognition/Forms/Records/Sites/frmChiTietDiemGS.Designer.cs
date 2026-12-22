@@ -56,8 +56,9 @@
             this.cbxTrangThaiSuDung.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.lblSectionMap = new System.Windows.Forms.Label();
             this.lineSectionMap = new System.Windows.Forms.Panel();
-            this.picAnhBanDo = new System.Windows.Forms.PictureBox();
-            this.btnBrowsePicture = new System.Windows.Forms.Button();
+            this.mapPreview = new STM_AnNinh.Controls.Maps.MapHost();
+            this.components = new System.ComponentModel.Container();
+            this.tmrMapPreview = new System.Windows.Forms.Timer(this.components);
             this.btbChonToaDo = new System.Windows.Forms.Button();
             this.label17 = new System.Windows.Forms.Label();
             this.txtKinhDo = new System.Windows.Forms.TextBox();
@@ -67,7 +68,6 @@
             this.txtThuMucDuLieuAnh = new System.Windows.Forms.TextBox();
             this.btnChonThuMucDuLieuAnh = new System.Windows.Forms.Button();
             this.lblTieuDe = new System.Windows.Forms.Label();
-            this.openFileDialog = new System.Windows.Forms.OpenFileDialog();
             this.folderBrowserDialog = new System.Windows.Forms.FolderBrowserDialog();
             this.panelFooter = new System.Windows.Forms.Panel();
             this.lineFooter = new System.Windows.Forms.Panel();
@@ -76,7 +76,6 @@
             this.panelBody = new System.Windows.Forms.Panel();
             this.panelBody.SuspendLayout();
             this.panelFooter.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.picAnhBanDo)).BeginInit();
             this.label2Star = new System.Windows.Forms.Label();
             this.SuspendLayout();
             // 
@@ -421,29 +420,17 @@
             this.lineSectionMap.Name = "lineSectionMap";
             this.lineSectionMap.Size = new System.Drawing.Size(321, 1);
             // 
-            // picAnhBanDo
+            // mapPreview
             // 
-            this.picAnhBanDo.BackColor = System.Drawing.Color.FromArgb(246, 247, 249);
-            this.picAnhBanDo.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.picAnhBanDo.Location = new System.Drawing.Point(796, 40);
-            this.picAnhBanDo.Size = new System.Drawing.Size(348, 172);
-            this.picAnhBanDo.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.picAnhBanDo.TabStop = false;
-            this.picAnhBanDo.Name = "picAnhBanDo";
-            // 
-            // btnBrowsePicture
-            // 
-            this.btnBrowsePicture.Location = new System.Drawing.Point(796, 229);
-            this.btnBrowsePicture.Size = new System.Drawing.Size(100, 25);
-            this.btnBrowsePicture.TabIndex = 16;
-            this.btnBrowsePicture.Text = "Chọn ảnh";
-            this.btnBrowsePicture.UseVisualStyleBackColor = true;
-            this.btnBrowsePicture.Click += new System.EventHandler(this.btnBrowsePicture_Click);
-            this.btnBrowsePicture.Name = "btnBrowsePicture";
+            this.mapPreview.Compact = true;
+            this.mapPreview.Location = new System.Drawing.Point(796, 40);
+            this.mapPreview.Name = "mapPreview";
+            this.mapPreview.Size = new System.Drawing.Size(348, 180);
+            this.mapPreview.TabStop = false;
             // 
             // btbChonToaDo
             // 
-            this.btbChonToaDo.Location = new System.Drawing.Point(902, 229);
+            this.btbChonToaDo.Location = new System.Drawing.Point(796, 229);
             this.btbChonToaDo.Size = new System.Drawing.Size(100, 25);
             this.btbChonToaDo.TabIndex = 17;
             this.btbChonToaDo.Text = "Chọn vị trí";
@@ -465,6 +452,7 @@
             this.txtKinhDo.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.txtKinhDo.Location = new System.Drawing.Point(896, 269);
             this.txtKinhDo.Name = "txtKinhDo";
+            this.txtKinhDo.TextChanged += new System.EventHandler(this.txtCoordinate_TextChanged);
             this.txtKinhDo.AutoSize = false;
             this.txtKinhDo.Size = new System.Drawing.Size(248, 25);
             this.txtKinhDo.TabIndex = 18;
@@ -483,6 +471,7 @@
             this.txtViDo.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.txtViDo.Location = new System.Drawing.Point(896, 305);
             this.txtViDo.Name = "txtViDo";
+            this.txtViDo.TextChanged += new System.EventHandler(this.txtCoordinate_TextChanged);
             this.txtViDo.AutoSize = false;
             this.txtViDo.Size = new System.Drawing.Size(248, 25);
             this.txtViDo.TabIndex = 19;
@@ -524,10 +513,6 @@
             this.lblTieuDe.Size = new System.Drawing.Size(0, 15);
             this.lblTieuDe.Text = "CHI TIẾT ĐIỂM GIÁM SÁT";
             this.lblTieuDe.Visible = false;
-            // 
-            // openFileDialog
-            // 
-            this.openFileDialog.Filter = "Ảnh (*.jpg;*.png;*.bmp;*.gif)|*.jpg;*.jpeg;*.png;*.bmp;*.gif|Tất cả|*.*";
             // 
             // folderBrowserDialog
             // 
@@ -573,6 +558,11 @@
             this.btnCancel.Text = "Hủy";
             this.btnCancel.UseVisualStyleBackColor = true;
             // 
+            // tmrMapPreview
+            // 
+            this.tmrMapPreview.Interval = 600;
+            this.tmrMapPreview.Tick += new System.EventHandler(this.tmrMapPreview_Tick);
+            // 
             // panelBody
             // 
             this.panelBody.BackColor = System.Drawing.Color.White;
@@ -614,8 +604,7 @@
             this.panelBody.Controls.Add(this.cbxTrangThaiSuDung);
             this.panelBody.Controls.Add(this.lblSectionMap);
             this.panelBody.Controls.Add(this.lineSectionMap);
-            this.panelBody.Controls.Add(this.picAnhBanDo);
-            this.panelBody.Controls.Add(this.btnBrowsePicture);
+            this.panelBody.Controls.Add(this.mapPreview);
             this.panelBody.Controls.Add(this.btbChonToaDo);
             this.panelBody.Controls.Add(this.label17);
             this.panelBody.Controls.Add(this.txtKinhDo);
@@ -663,7 +652,6 @@
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Chi tiết điểm giám sát";
             this.Load += new System.EventHandler(this.frmChiTietDiemGS_Load);
-            ((System.ComponentModel.ISupportInitialize)(this.picAnhBanDo)).EndInit();
             this.panelBody.ResumeLayout(false);
             this.panelBody.PerformLayout();
             this.panelFooter.ResumeLayout(false);
@@ -712,8 +700,8 @@
         private System.Windows.Forms.ComboBox cbxTrangThaiSuDung;
         private System.Windows.Forms.Label lblSectionMap;
         private System.Windows.Forms.Panel lineSectionMap;
-        private System.Windows.Forms.PictureBox picAnhBanDo;
-        private System.Windows.Forms.Button btnBrowsePicture;
+        private STM_AnNinh.Controls.Maps.MapHost mapPreview;
+        private System.Windows.Forms.Timer tmrMapPreview;
         private System.Windows.Forms.Button btbChonToaDo;
         private System.Windows.Forms.Label label17;
         private System.Windows.Forms.TextBox txtKinhDo;
@@ -723,7 +711,6 @@
         private System.Windows.Forms.TextBox txtThuMucDuLieuAnh;
         private System.Windows.Forms.Button btnChonThuMucDuLieuAnh;
         private System.Windows.Forms.Label lblTieuDe;
-        private System.Windows.Forms.OpenFileDialog openFileDialog;
         private System.Windows.Forms.FolderBrowserDialog folderBrowserDialog;
         private System.Windows.Forms.Panel panelFooter;
         private System.Windows.Forms.Panel lineFooter;
