@@ -76,6 +76,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
             SetPort(numVmsApiPort, s.ApiPort);
             SetPort(numVmsRecordPort, s.RecordPort);
             txtVmsUser.Text = s.Username;
+            numVmsSecondsBefore.Value = Math.Max(numVmsSecondsBefore.Minimum, Math.Min(numVmsSecondsBefore.Maximum, s.SecondsBefore));
+            numVmsSecondsAfter.Value = Math.Max(numVmsSecondsAfter.Minimum, Math.Min(numVmsSecondsAfter.Maximum, s.SecondsAfter));
             txtVmsPassword.Text = ConnectionSecret.Unprotect(s.Password);
 
             ElasticsearchConnection es = c.Elasticsearch ?? new ElasticsearchConnection { Uri = "" };
@@ -167,6 +169,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
                 ApiPort = (int)numVmsApiPort.Value,
                 RecordPort = (int)numVmsRecordPort.Value,
                 Username = txtVmsUser.Text.Trim(),
+                SecondsBefore = (int)numVmsSecondsBefore.Value,
+                SecondsAfter = (int)numVmsSecondsAfter.Value,
                 Password = ConnectionSecret.Protect(txtVmsPassword.Text),
             };
         }

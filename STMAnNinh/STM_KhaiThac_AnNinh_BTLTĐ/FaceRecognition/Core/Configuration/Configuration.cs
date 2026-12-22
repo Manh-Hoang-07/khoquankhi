@@ -72,6 +72,9 @@ namespace STM_KhaiThac_AnNinh.Core
         public static int imageServerPort = 85;
         public static int vmsApiPort = 10243;
         public static int vmsRecordPort = 10248;
+        /// <summary>Số giây video VMS phát trước / sau thời điểm sự kiện.</summary>
+        public static int videoSecondsBefore = 7;
+        public static int videoSecondsAfter = 10;
         public static string ipMayXuLyBienSo = "127.0.0.1";
         public static string ipMayLuuElasticBienSo = "127.0.0.1";
         #endregion

@@ -67,6 +67,9 @@ namespace STM_KhaiThac_AnNinh.Models.Settings
         public int ApiPort { get; set; } = 10243;
         /// <summary>Cổng tải file ghi hình.</summary>
         public int RecordPort { get; set; } = 10248;
+        /// <summary>Số giây video phát trước / sau thời điểm sự kiện.</summary>
+        public int SecondsBefore { get; set; } = 7;
+        public int SecondsAfter { get; set; } = 10;
         public string Username { get; set; } = "admin";
         public string Password { get; set; } = "";
     }

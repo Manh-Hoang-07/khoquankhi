@@ -309,6 +309,8 @@ namespace STM_KhaiThac_AnNinh.Core
             vmsRecordPort = vms.RecordPort > 0 ? vms.RecordPort : 10248;
             vmsUser = string.IsNullOrEmpty(vms.Username) ? "admin" : vms.Username;
             vmsPassword = ConnectionSecret.Unprotect(vms.Password);
+            videoSecondsBefore = Math.Max(0, vms.SecondsBefore);
+            videoSecondsAfter = Math.Max(1, vms.SecondsAfter);
         }
 
         /// <summary>Kết nối CSDL ghi hình ViewPro/VMS. Chưa cấu hình hoặc lỗi thì null (đã ghi log), không báo.</summary>

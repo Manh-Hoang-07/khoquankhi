@@ -58,6 +58,9 @@
             this.txtVmsUser = new System.Windows.Forms.TextBox();
             this.lblVmsPassword = new System.Windows.Forms.Label();
             this.txtVmsPassword = new System.Windows.Forms.TextBox();
+            this.lblVmsSeconds = new System.Windows.Forms.Label();
+            this.numVmsSecondsBefore = new System.Windows.Forms.NumericUpDown();
+            this.numVmsSecondsAfter = new System.Windows.Forms.NumericUpDown();
             this.tabServers = new System.Windows.Forms.TabPage();
             this.grpElastic = new System.Windows.Forms.GroupBox();
             this.lblElasticUri = new System.Windows.Forms.Label();
@@ -99,6 +102,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.numVmsDbPort)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numVmsApiPort)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numVmsRecordPort)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numVmsSecondsBefore)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numVmsSecondsAfter)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numImagePort)).BeginInit();
             this.SuspendLayout();
             this.grpMqtt.Controls.Add(this.btnTestMqtt);
@@ -429,9 +434,12 @@
             this.grpVmsServer.Controls.Add(this.txtVmsUser);
             this.grpVmsServer.Controls.Add(this.lblVmsPassword);
             this.grpVmsServer.Controls.Add(this.txtVmsPassword);
+            this.grpVmsServer.Controls.Add(this.lblVmsSeconds);
+            this.grpVmsServer.Controls.Add(this.numVmsSecondsBefore);
+            this.grpVmsServer.Controls.Add(this.numVmsSecondsAfter);
             this.grpVmsServer.Location = new System.Drawing.Point(11, 172);
             this.grpVmsServer.Name = "grpVmsServer";
-            this.grpVmsServer.Size = new System.Drawing.Size(610, 158);
+            this.grpVmsServer.Size = new System.Drawing.Size(610, 190);
             this.grpVmsServer.TabIndex = 22;
             this.grpVmsServer.TabStop = false;
             this.grpVmsServer.Text = "Máy ghi hình VMS";
@@ -533,6 +541,58 @@
             this.txtVmsPassword.Size = new System.Drawing.Size(250, 23);
             this.txtVmsPassword.TabIndex = 31;
             this.txtVmsPassword.UseSystemPasswordChar = true;
+            // 
+            // lblVmsSeconds
+            // 
+            this.lblVmsSeconds.AutoSize = true;
+            this.lblVmsSeconds.Location = new System.Drawing.Point(16, 157);
+            this.lblVmsSeconds.Name = "lblVmsSeconds";
+            this.lblVmsSeconds.TabIndex = 32;
+            this.lblVmsSeconds.Text = "Phát trước, sau (giây):";
+            // 
+            // numVmsSecondsBefore
+            // 
+            this.numVmsSecondsBefore.Location = new System.Drawing.Point(140, 154);
+            this.numVmsSecondsBefore.Maximum = new decimal(new int[] {
+            600,
+            0,
+            0,
+            0});
+            this.numVmsSecondsBefore.Minimum = new decimal(new int[] {
+            0,
+            0,
+            0,
+            0});
+            this.numVmsSecondsBefore.Name = "numVmsSecondsBefore";
+            this.numVmsSecondsBefore.Size = new System.Drawing.Size(70, 23);
+            this.numVmsSecondsBefore.TabIndex = 33;
+            this.numVmsSecondsBefore.Value = new decimal(new int[] {
+            7,
+            0,
+            0,
+            0});
+            // 
+            // numVmsSecondsAfter
+            // 
+            this.numVmsSecondsAfter.Location = new System.Drawing.Point(220, 154);
+            this.numVmsSecondsAfter.Maximum = new decimal(new int[] {
+            600,
+            0,
+            0,
+            0});
+            this.numVmsSecondsAfter.Minimum = new decimal(new int[] {
+            1,
+            0,
+            0,
+            0});
+            this.numVmsSecondsAfter.Name = "numVmsSecondsAfter";
+            this.numVmsSecondsAfter.Size = new System.Drawing.Size(70, 23);
+            this.numVmsSecondsAfter.TabIndex = 34;
+            this.numVmsSecondsAfter.Value = new decimal(new int[] {
+            10,
+            0,
+            0,
+            0});
             // 
             // tabServers
             // 
@@ -830,6 +890,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.numVmsDbPort)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numVmsApiPort)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numVmsRecordPort)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numVmsSecondsBefore)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numVmsSecondsAfter)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numImagePort)).EndInit();
             this.ResumeLayout(false);
 
@@ -869,6 +931,9 @@
         private System.Windows.Forms.TextBox txtVmsUser;
         private System.Windows.Forms.Label lblVmsPassword;
         private System.Windows.Forms.TextBox txtVmsPassword;
+        private System.Windows.Forms.Label lblVmsSeconds;
+        private System.Windows.Forms.NumericUpDown numVmsSecondsBefore;
+        private System.Windows.Forms.NumericUpDown numVmsSecondsAfter;
         private System.Windows.Forms.TabPage tabServers;
         private System.Windows.Forms.GroupBox grpElastic;
         private System.Windows.Forms.Label lblElasticUri;

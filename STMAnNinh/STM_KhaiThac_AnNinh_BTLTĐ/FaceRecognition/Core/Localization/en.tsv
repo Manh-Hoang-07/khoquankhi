@@ -965,6 +965,7 @@ CSDL ghi hình VMS (PostgreSQL)	VMS recording database (PostgreSQL)
 Vân tay chứng chỉ (https):	Certificate fingerprint (https):
 Địa chỉ mặc định:	Default address:
 Cổng API, cổng file:	API port, file port:
+Phát trước, sau (giây):	Play before, after (s):
 Video VMS	VMS video
 Video cảnh báo	Alert video
 Chưa có video cho cảnh báo này. Có thể video đang ghi dở (thử lại sau ít phút) hoặc camera chưa nhập Link ghi hình.	There is no video for this alert. It may still be recording (try again in a few minutes), or the camera has no recording link.

@@ -123,9 +123,6 @@ namespace STM_KhaiThac_AnNinh.Core.Video
         }
 
         public static string View100Server_Cam = "127.0.0.1";
-        /// <summary>Số giây video phát trước / sau thời điểm xảy ra sự kiện khi bấm "Xem video".</summary>
-        public const int VideoTruocSuKienGiay = 7;
-        public const int VideoSauSuKienGiay = 10;
         public static async void MoVideoTuView100(double deltatime, string fileVideo, int idGiamSat = -1, string tenCamera = null)
         {
             if (!PermissionGuard.Has(PermissionGuard.VideoView)) return;
@@ -161,21 +158,16 @@ namespace STM_KhaiThac_AnNinh.Core.Video
                     return;
                 }
 
-                // File VMS dài vài phút: chỉ phát đoạn quanh sự kiện (VideoTruocSuKienGiay trước, VideoSauSuKienGiay sau) rồi VLC tự đóng.
+                // Phát thẳng file trên máy VMS (không cắt): nhảy tới trước sự kiện vài giây, dừng sau sự kiện vài giây (theo cấu hình) rồi VLC tự đóng.
                 double suKien = deltatime;
-                int batDau = (int)Math.Max(0, Math.Floor(suKien - VideoTruocSuKienGiay));
-                int ketThuc = (int)Math.Ceiling(Math.Max(suKien, 0) + VideoSauSuKienGiay);
+                int batDau = (int)Math.Max(0, Math.Floor(suKien - Configuration.videoSecondsBefore));
+                int ketThuc = (int)Math.Ceiling(Math.Max(suKien, 0) + Configuration.videoSecondsAfter);
                 string tuyChonThoiGian = "--start-time=" + batDau.ToString(CultureInfo.InvariantCulture) +
                                          " --stop-time=" + ketThuc.ToString(CultureInfo.InvariantCulture) + " --play-and-exit";
 
                 AppLog.Add(LogType.Info, LogModule.App, "[XemVideo] Phát video sự kiện", data: new { eventSecond = suKien, start = batDau, stop = ketThuc, url = urlLog });
 
-                // cắt riêng đoạn quanh sự kiện để VLC chỉ hiện đúng đoạn đó (không phải cả file ghi hình); cắt không được thì phát thẳng từ máy VMS
-                string nguon = fileVideo;
-                string doanCat = await Task.Run(() => CatDoanVideo(nguon, batDau, ketThuc - batDau));
-                string thamSo = doanCat != null
-                    ? "--play-and-exit \"" + doanCat + "\""
-                    : tuyChonThoiGian + " \"" + fileVideo + "\"";
+                string thamSo = tuyChonThoiGian + " \"" + fileVideo + "\"";
                 AppLog.Add(LogType.Info, LogModule.App, "[XemVideo] Mở trình phát VLC", data: new { vlc = AppState.configs.vlcLink, exists = File.Exists(AppState.configs.vlcLink), ip = ipView100, hasToken = !string.IsNullOrEmpty(token) });
                 Process process = new Process();
                 ProcessStartInfo startInfo = new ProcessStartInfo();
@@ -194,54 +186,6 @@ namespace STM_KhaiThac_AnNinh.Core.Video
                 AppLog.Add(LogType.Error, LogModule.App, "[XemVideo] MoVideoTuView100 lỗi", ex);
             }
         }
-        /// <summary>
-        /// Dùng ffmpeg.exe cạnh phần mềm cắt đoạn [batDau, batDau + soGiay] của file ghi hình về thư mục tạm. Nén lại hình để đoạn cắt dài
-        /// đúng số giây yêu cầu. null nếu không cắt được. Không ghi token vào log.
-        /// </summary>
-        static string CatDoanVideo(string nguon, int batDau, int soGiay)
-        {
-            try
-            {
-                string ffmpeg = Path.Combine(System.Windows.Forms.Application.StartupPath, "ffmpeg.exe");
-                if (!File.Exists(ffmpeg)) return null;
-                string thuMuc = Path.Combine(Path.GetTempPath(), "STM_Video");
-                Directory.CreateDirectory(thuMuc);
-                foreach (string cu in Directory.GetFiles(thuMuc, "*.mp4"))
-                {
-                    // dọn đoạn cắt của hôm trước; file đang mở thì để lại
-                    try { if (File.GetLastWriteTime(cu) < DateTime.Now.AddDays(-1)) File.Delete(cu); } catch { }
-                }
-                string ketQua = Path.Combine(thuMuc, "sukien_" + DateTime.Now.ToString("yyyyMMdd_HHmmssfff") + ".mp4");
-
-                // -ss đặt TRƯỚC -i: nhảy thẳng tới đoạn cần, không tải cả file
-                var psi = new ProcessStartInfo(ffmpeg, "-nostdin -loglevel error -y -ss " + batDau.ToString(CultureInfo.InvariantCulture) + " -i \"" + nguon + "\""
-                    + " -t " + soGiay.ToString(CultureInfo.InvariantCulture) + " -c:v libx264 -preset ultrafast -crf 23 -pix_fmt yuv420p -c:a aac -movflags +faststart \"" + ketQua + "\"")
-                {
-                    UseShellExecute = false,
-                    CreateNoWindow = true,
-                    RedirectStandardError = true,
-                };
-                using (var p = Process.Start(psi))
-                {
-                    Task<string> loi = p.StandardError.ReadToEndAsync();
-                    if (!p.WaitForExit(30000))
-                    {
-                        p.Kill();
-                        AppLog.Add(LogType.Warning, LogModule.App, "[XemVideo] ffmpeg cắt đoạn quá 30 giây, phát thẳng từ máy VMS");
-                        return null;
-                    }
-                    if (p.ExitCode == 0 && File.Exists(ketQua) && new FileInfo(ketQua).Length > 0) return ketQua;
-                    AppLog.Add(LogType.Warning, LogModule.App, "[XemVideo] ffmpeg không cắt được", data: new { exitCode = p.ExitCode, error = loi.Result.Replace(nguon, nguon.Split('?')[0]).Trim() });
-                    return null;
-                }
-            }
-            catch (Exception ex)
-            {
-                AppLog.Add(LogType.Warning, LogModule.App, "[XemVideo] Lỗi cắt đoạn video", ex);
-                return null;
-            }
-        }
-
         /// <summary>Đăng nhập API VMS (POST http://host:10243/vms/get_token) bằng tài khoản trong file cấu hình, trả về token hoặc null nếu không lấy được. Không ghi token/mật khẩu vào log.</summary>
         static string LayTokenVms(string host)
         {
