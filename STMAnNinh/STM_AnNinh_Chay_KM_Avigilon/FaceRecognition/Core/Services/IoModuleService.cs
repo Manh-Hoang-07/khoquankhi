@@ -80,7 +80,7 @@ namespace STM_AnNinh.Core.Services
             catch (Exception ex)
             {
                 AppLog.Add(LogType.Error, LogModule.Io, "Error while save IoModule", ex);
-                return "Không lưu được bộ IO: " + ex.Message;
+                return "Không lưu được bộ IO: " + UserError.Text(ex);
             }
         }
 
@@ -101,7 +101,7 @@ namespace STM_AnNinh.Core.Services
             catch (Exception ex)
             {
                 AppLog.Add(LogType.Error, LogModule.Io, "Error while delete IoModule", ex);
-                return "Không xóa được bộ IO: " + ex.Message;
+                return "Không xóa được bộ IO: " + UserError.Text(ex);
             }
         }
 

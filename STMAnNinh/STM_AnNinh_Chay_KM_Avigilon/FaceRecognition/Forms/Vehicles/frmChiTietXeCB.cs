@@ -395,7 +395,7 @@ namespace STM_AnNinh.Forms.Vehicles
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString());
+                MessageBox.Show(UserError.Text(ex));
             }
         }
 
@@ -475,7 +475,7 @@ namespace STM_AnNinh.Forms.Vehicles
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString());
+                MessageBox.Show(UserError.Text(ex));
             }
         }
 

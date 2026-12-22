@@ -212,7 +212,7 @@ namespace STM_AnNinh.Forms.Setup.General
                     if (j != null)
                         thongTin = ((string)j["gpu"] ?? (string)j["device"] ?? "") + (ok ? "" : " - " + (string)j["message"]);
                 }
-                catch (Exception ex) { thongTin = ex.Message; }
+                catch (Exception ex) { thongTin = UserError.Text(ex); }
                 lblTest.ForeColor = ok ? Color.Green : Color.Red;
                 lblTest.Text = (ok ? (en ? "Connected" : "Kết nối OK") : (en ? "Cannot connect" : "Không kết nối được"))
                     + (string.IsNullOrEmpty(thongTin) ? "" : " (" + thongTin.Trim() + ")");
@@ -433,7 +433,7 @@ namespace STM_AnNinh.Forms.Setup.General
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString());
+                MessageBox.Show(UserError.Text(ex));
             }
         }
         #endregion
@@ -469,7 +469,7 @@ namespace STM_AnNinh.Forms.Setup.General
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Không lưu được bật/tắt kênh thông báo: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Không lưu được bật/tắt kênh thông báo: " + UserError.Text(ex), "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 
@@ -785,7 +785,7 @@ namespace STM_AnNinh.Forms.Setup.General
             catch (Exception ex)
             {
                 AppLog.Add(LogType.Error, LogModule.Storage, "Không lưu được danh sách thư mục lưu ảnh", ex);
-                MessageBox.Show((StaticPool.language == "en-US" ? "Could not save the storage folders: " : "Không lưu được thư mục lưu trữ: ") + ex.Message);
+                MessageBox.Show((StaticPool.language == "en-US" ? "Could not save the storage folders: " : "Không lưu được thư mục lưu trữ: ") + UserError.Text(ex));
                 return false;
             }
         }
@@ -884,7 +884,7 @@ namespace STM_AnNinh.Forms.Setup.General
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString());
+                MessageBox.Show(UserError.Text(ex));
             }
         }
 
@@ -933,7 +933,7 @@ namespace STM_AnNinh.Forms.Setup.General
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString());
+                MessageBox.Show(UserError.Text(ex));
             }
         }
 
@@ -953,7 +953,7 @@ namespace STM_AnNinh.Forms.Setup.General
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString());
+                MessageBox.Show(UserError.Text(ex));
             }
         }
 
@@ -975,7 +975,7 @@ namespace STM_AnNinh.Forms.Setup.General
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString());
+                MessageBox.Show(UserError.Text(ex));
             }
         }
 
@@ -995,7 +995,7 @@ namespace STM_AnNinh.Forms.Setup.General
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString());
+                MessageBox.Show(UserError.Text(ex));
             }
         }
 
@@ -1015,7 +1015,7 @@ namespace STM_AnNinh.Forms.Setup.General
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString());
+                MessageBox.Show(UserError.Text(ex));
             }
         }
 
@@ -1035,7 +1035,7 @@ namespace STM_AnNinh.Forms.Setup.General
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString());
+                MessageBox.Show(UserError.Text(ex));
             }
         }
 

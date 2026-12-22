@@ -19,6 +19,7 @@ using SilverSea.IODevice;
 using SilverSea.Video.Tools;
 using STM_AnNinh.Core;
 using STM_AnNinh.Core.Logging;
+using STM_AnNinh.Core.Common;
 
 namespace STM_AnNinh.Data.Repository
 {
@@ -344,7 +345,7 @@ namespace STM_AnNinh.Data.Repository
             catch (SecretKeyException ex)
             {
                 AppLog.Add(LogType.Error, LogModule.Db, "CameraRepository.SaveAll", ex);
-                STM_AnNinh.Core.Common.ErrorReporter.Show("Chưa lưu được camera. " + ex.Message);
+                STM_AnNinh.Core.Common.ErrorReporter.Show("Chưa lưu được camera. " + UserError.Text(ex));
                 return false;
             }
             catch (Exception ex)

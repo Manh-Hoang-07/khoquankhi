@@ -155,7 +155,7 @@ namespace STM_AnNinh.Core.Video
             catch (Exception ex)
             {
                 AppLog.Add(LogType.Error, LogModule.App, "[XemVideo] Lỗi khi xem video", ex);
-                MessageBox.Show(owner, ex.Message, Title, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(owner, UserError.Text(ex), Title, MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 

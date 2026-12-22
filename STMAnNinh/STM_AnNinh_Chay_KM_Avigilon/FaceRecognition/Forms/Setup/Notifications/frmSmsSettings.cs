@@ -30,7 +30,7 @@ namespace STM_AnNinh.Forms.Setup.Notifications
                 cmbBaud.SelectedItem = cmbBaud.Items.Contains(baud) ? baud : "115200";
                 txtDefaultNumber.Text = (string)c["default_number"];
             }
-            catch (Exception ex) { MessageBox.Show(ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error); }
+            catch (Exception ex) { MessageBox.Show(UserError.Text(ex), "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error); }
         }
 
         void RefreshPorts(string select)
@@ -59,7 +59,7 @@ namespace STM_AnNinh.Forms.Setup.Notifications
                 STM_AnNinh.Core.Logging.ActivityLog.Record("config", "notify.sms.update", "Cập nhật cấu hình SMS thông báo", permission: "notify.manage");
                 DialogResult = DialogResult.OK;
             }
-            catch (Exception ex) { MessageBox.Show(ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error); }
+            catch (Exception ex) { MessageBox.Show(UserError.Text(ex), "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error); }
         }
     }
 }

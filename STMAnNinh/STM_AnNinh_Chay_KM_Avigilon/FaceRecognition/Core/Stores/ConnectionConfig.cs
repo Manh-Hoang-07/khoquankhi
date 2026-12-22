@@ -232,7 +232,7 @@ namespace STM_AnNinh.Core.Stores
 
                 JObject root = JObject.Parse(File.ReadAllText(FilePath, Encoding.UTF8));
                 if (root.GetValue("version", StringComparison.OrdinalIgnoreCase) == null)
-                    throw new InvalidOperationException("File có cấu trúc cũ, phần mềm không còn đọc được. Hãy cấu hình lại kết nối.");
+                    throw new UserMessageException("File có cấu trúc cũ, phần mềm không còn đọc được. Hãy cấu hình lại kết nối.");
 
                 ConnectionConfig cfg = FromFile(root);
                 ReadMachine(cfg);

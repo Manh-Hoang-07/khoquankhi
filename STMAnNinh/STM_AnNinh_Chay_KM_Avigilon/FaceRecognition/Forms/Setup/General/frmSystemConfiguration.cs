@@ -360,7 +360,7 @@ namespace STM_AnNinh.Forms.Setup.General
             catch (Exception ex)
             {
                 AppLog.Add(LogType.Error, LogModule.UI, "Đọc số camera tối đa của máy xử lý lỗi", ex);
-                MessageBox.Show("Không đọc được số camera tối đa của máy xử lý.\n" + ex.Message, "Thông báo",
+                MessageBox.Show("Không đọc được số camera tối đa của máy xử lý.\n" + UserError.Text(ex), "Thông báo",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
@@ -494,7 +494,7 @@ namespace STM_AnNinh.Forms.Setup.General
             catch (Exception ex)
             {
                 AppLog.Add(LogType.Error, LogModule.UI, "Xóa camera - cập nhật chỉ số tham chiếu lỗi", ex);
-                MessageBox.Show("Không cập nhật được dữ liệu tham chiếu camera (quyền mở cửa / cam toàn cảnh), đã hủy xóa camera.\n" + ex.Message,
+                MessageBox.Show("Không cập nhật được dữ liệu tham chiếu camera (quyền mở cửa / cam toàn cảnh), đã hủy xóa camera.\n" + UserError.Text(ex),
                     "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 CameraSetupService.LoadCameraConfigFile(); // hoàn lại các chỉnh sửa GPS trong bộ nhớ
                 return false;
@@ -564,7 +564,7 @@ namespace STM_AnNinh.Forms.Setup.General
             catch (Exception ex)
             {
                 AppLog.Add(LogType.Error, LogModule.UI, "Thiết lập Camera lỗi", ex, new { cameraNo = (index + 1) });
-                MessageBox.Show(ex.ToString());
+                MessageBox.Show(UserError.Text(ex));
             }
         }
 
@@ -608,7 +608,7 @@ namespace STM_AnNinh.Forms.Setup.General
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString());
+                MessageBox.Show(UserError.Text(ex));
             }
         }
         #endregion
@@ -733,7 +733,7 @@ namespace STM_AnNinh.Forms.Setup.General
                 catch (Exception ex)
                 {
                     AppLog.Add(LogType.Error, LogModule.UI, "Đổi máy xử lý lỗi", ex);
-                    MessageBox.Show(this, "Không ghi được máy xử lý mới: " + ex.Message, "Đổi máy xử lý", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show(this, "Không ghi được máy xử lý mới: " + UserError.Text(ex), "Đổi máy xử lý", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
         }

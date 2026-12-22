@@ -116,7 +116,7 @@ namespace STM_AnNinh.Core.Services
             catch (Exception ex)
             {
                 AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi trong LuuCameraThayThe", ex);
-                ErrorReporter.Report(ex.ToString());
+                ErrorReporter.Report(UserError.Text(ex));
             }
             return false;
         }
@@ -135,7 +135,7 @@ namespace STM_AnNinh.Core.Services
             catch (Exception ex)
             {
                 AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi trong SaveCameraConfigFile", ex);
-                ErrorReporter.Report(ex.ToString());
+                ErrorReporter.Report(UserError.Text(ex));
             }
         }
         /// <summary>Ghi ô hiển thị của camera (ID camera → ô, null = tự xếp) cho máy đang chạy và cập nhật bộ nhớ.</summary>

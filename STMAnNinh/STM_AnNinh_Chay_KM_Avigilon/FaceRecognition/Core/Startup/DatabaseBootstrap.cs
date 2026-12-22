@@ -13,6 +13,7 @@ using STM_AnNinh.Core.Stores;
 using STM_AnNinh.Forms.Setup.General;
 using STM_AnNinh.Core.Logging;
 using STM_AnNinh.Data.Connection;
+using STM_AnNinh.Core.Common;
 
 namespace STM_AnNinh.Core.Startup
 {
@@ -68,7 +69,7 @@ namespace STM_AnNinh.Core.Startup
                     }
                     catch (SchemaTooNewException ex)
                     {
-                        MessageBox.Show(ex.Message, "CSDL", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        MessageBox.Show(UserError.Text(ex), "CSDL", MessageBoxButtons.OK, MessageBoxIcon.Error);
                         return false;
                     }
 
@@ -81,7 +82,7 @@ namespace STM_AnNinh.Core.Startup
                             cho.ShowDialog();
                             if (cho.LoiNghiemTrong is SchemaTooNewException)
                             {
-                                MessageBox.Show(cho.LoiNghiemTrong.Message, "CSDL", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                                MessageBox.Show(UserError.Text(cho.LoiNghiemTrong), "CSDL", MessageBoxButtons.OK, MessageBoxIcon.Error);
                                 return false;
                             }
                             if (cho.KetQua == frmChoKetNoiCSDL.KetQuaCho.Thoat)
@@ -163,7 +164,7 @@ namespace STM_AnNinh.Core.Startup
             }
             catch (Exception ex)
             {
-                return KetQuaKhoiDong.Loi("Nâng cấp cấu trúc CSDL lỗi: " + ex.Message, DbBootstrapper.IsTransient(ex));
+                return KetQuaKhoiDong.Loi("Nâng cấp cấu trúc CSDL lỗi: " + UserError.Text(ex), DbBootstrapper.IsTransient(ex));
             }
 
             if (!cfg.MachineId.HasValue)
@@ -175,7 +176,7 @@ namespace STM_AnNinh.Core.Startup
             }
             catch (Exception ex)
             {
-                return KetQuaKhoiDong.Loi("Đăng ký máy xử lý lỗi: " + ex.Message, DbBootstrapper.IsTransient(ex));
+                return KetQuaKhoiDong.Loi("Đăng ký máy xử lý lỗi: " + UserError.Text(ex), DbBootstrapper.IsTransient(ex));
             }
             return KetQuaKhoiDong.Ok;
         }

@@ -6,6 +6,7 @@ using STM_AnNinh.Core;
 using STM_AnNinh.Core.Startup;
 using STM_AnNinh.Core.Stores;
 using STM_AnNinh.Core.Logging;
+using STM_AnNinh.Core.Common;
 
 namespace STM_AnNinh.Forms.Setup.General
 {
@@ -122,7 +123,7 @@ namespace STM_AnNinh.Forms.Setup.General
                     Dong(KetQuaCho.Thoat);
                     return;
                 }
-                kq = DatabaseBootstrap.KetQuaKhoiDong.Loi("Lỗi khi kết nối: " + ex.Message, true);
+                kq = DatabaseBootstrap.KetQuaKhoiDong.Loi("Lỗi khi kết nối: " + UserError.Text(ex), true);
             }
             finally
             {

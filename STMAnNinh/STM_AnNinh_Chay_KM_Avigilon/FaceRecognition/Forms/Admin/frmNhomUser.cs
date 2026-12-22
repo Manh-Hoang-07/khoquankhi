@@ -48,7 +48,7 @@ namespace STM_AnNinh.Forms.Admin
             catch (Exception ex)
             {
                 AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong frmNhomUser_Load", ex);
-                MessageBox.Show("Không dựng được bảng quyền: " + ex.Message, StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Không dựng được bảng quyền: " + UserError.Text(ex), StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 

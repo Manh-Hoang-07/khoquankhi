@@ -458,7 +458,7 @@ namespace STM_AnNinh.Forms.Setup.Devices
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString());
+                MessageBox.Show(UserError.Text(ex));
             }
 
             // báo sau khi form đã hiện lên, để hộp thoại không nằm trước một form chưa vẽ
@@ -679,7 +679,7 @@ namespace STM_AnNinh.Forms.Setup.Devices
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString());
+                MessageBox.Show(UserError.Text(ex));
             }
         }
 
@@ -849,7 +849,7 @@ namespace STM_AnNinh.Forms.Setup.Devices
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString());
+                MessageBox.Show(UserError.Text(ex));
             }
         }
 
@@ -1065,7 +1065,7 @@ namespace STM_AnNinh.Forms.Setup.Devices
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString());
+                MessageBox.Show(UserError.Text(ex));
             }
         }
 
@@ -1097,7 +1097,7 @@ namespace STM_AnNinh.Forms.Setup.Devices
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString());
+                MessageBox.Show(UserError.Text(ex));
             }
         }
 

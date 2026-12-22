@@ -148,7 +148,7 @@ namespace STM_AnNinh.Integration.Notify
                     if (c.SetOutput(channel, value)) return true;
                     error = "bộ IO không nhận lệnh ghi";
                 }
-                catch (Exception ex) { error = ex.Message; }
+                catch (Exception ex) { error = UserError.Text(ex); }
                 c.Dispose();
                 clients.Remove(module.Id);
             }

@@ -208,7 +208,7 @@ namespace STM_AnNinh.Forms.Employees
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString());
+                MessageBox.Show(UserError.Text(ex));
             }
         }
         #endregion
@@ -368,7 +368,7 @@ namespace STM_AnNinh.Forms.Employees
             catch (Exception ex)
             {
                 AppLog.Add(LogType.Error, LogModule.UI, "Lỗi xuất danh sách khuôn mặt", ex);
-                MessageBox.Show(ex.Message, StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(UserError.Text(ex), StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
         #endregion
@@ -471,7 +471,7 @@ namespace STM_AnNinh.Forms.Employees
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString());
+                MessageBox.Show(UserError.Text(ex));
                 AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong btnFind_Click", ex);
             }
         }
@@ -650,7 +650,7 @@ namespace STM_AnNinh.Forms.Employees
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString());
+                MessageBox.Show(UserError.Text(ex));
                 AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong rebindGridForPageChange", ex);
             }
         }
@@ -768,7 +768,7 @@ namespace STM_AnNinh.Forms.Employees
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString());
+                MessageBox.Show(UserError.Text(ex));
             }
         }
 
@@ -1068,7 +1068,7 @@ namespace STM_AnNinh.Forms.Employees
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString());
+                MessageBox.Show(UserError.Text(ex));
             }
         }
 
@@ -1128,7 +1128,7 @@ namespace STM_AnNinh.Forms.Employees
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString());
+                MessageBox.Show(UserError.Text(ex));
             }
         }
 

@@ -126,7 +126,7 @@ namespace STM_AnNinh.Core
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error while get information from tbl_options: " + ex.ToString(), "Message", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Không đọc được thiết lập hệ thống. " + UserError.Text(ex), "Message", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong LoadOptions", ex);
             }
         }
@@ -262,7 +262,7 @@ namespace STM_AnNinh.Core
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error while get information from tbl_company_infos: " + ex.ToString(), "Message", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Không đọc được thông tin đơn vị. " + UserError.Text(ex), "Message", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong LoadCompanyInfo", ex);
             }
         }

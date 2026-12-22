@@ -5,6 +5,7 @@ using STM_AnNinh.Data.Repository;
 using STM_AnNinh.Core.Startup;
 using STM_AnNinh.Core.Logging;
 using STM.Shared.Security;
+using STM_AnNinh.Core.Common;
 
 namespace STM_AnNinh.Core
 {
@@ -175,7 +176,7 @@ namespace STM_AnNinh.Core
                 catch (SecretKeyException ex)
                 {
                     values.Remove(m.Key);
-                    if (!string.IsNullOrEmpty(plain)) skipped = ex.Message;
+                    if (!string.IsNullOrEmpty(plain)) skipped = UserError.Text(ex);
                 }
             }
             Repo.MachineSettings.SaveAll(machineId, values);

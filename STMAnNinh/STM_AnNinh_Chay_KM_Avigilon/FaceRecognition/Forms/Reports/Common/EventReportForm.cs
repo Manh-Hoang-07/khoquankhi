@@ -283,8 +283,8 @@ namespace STM_AnNinh.Forms.Reports.Common
         void ShowError(Exception ex)
         {
             AppLog.Add(LogType.Error, LogModule.UI, "Báo cáo sự kiện", ex);
-            pager.Status = ReportText.T("Lỗi: ", "Error: ") + ex.Message;
-            MessageBox.Show(this, ReportText.T("Không lấy được dữ liệu báo cáo:\n", "Could not load the report data:\n") + ex.Message,
+            pager.Status = ReportText.T("Lỗi: ", "Error: ") + UserError.Text(ex);
+            MessageBox.Show(this, ReportText.T("Không lấy được dữ liệu báo cáo:\n", "Could not load the report data:\n") + UserError.Text(ex),
                 StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
 
@@ -419,7 +419,7 @@ namespace STM_AnNinh.Forms.Reports.Common
                 {
                     using (var img = ReportImages.Load(path))
                     {
-                        if (img == null) throw new InvalidOperationException(ReportText.T("Không đọc được ảnh: ", "Cannot read the image: ") + System.IO.Path.GetFileName(path));
+                        if (img == null) throw new UserMessageException(ReportText.T("Không đọc được ảnh: ", "Cannot read the image: ") + System.IO.Path.GetFileName(path));
                         System.IO.File.WriteAllBytes(dlg.FileName, ReportImages.Jpeg(img, 95));
                     }
                 }

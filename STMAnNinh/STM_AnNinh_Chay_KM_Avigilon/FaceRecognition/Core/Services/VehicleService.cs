@@ -123,7 +123,7 @@ namespace STM_AnNinh.Core.Services
                         }
                         catch (Exception ex)
                         {
-                            ErrorReporter.Report("Lỗi truy cập CSDL/LoadVehicle(): " + ex.Message);
+                            ErrorReporter.Report("Lỗi truy cập CSDL/LoadVehicle(): " + UserError.Text(ex));
                             AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong LoadVehicle", ex);
                         }
                     }

@@ -93,7 +93,7 @@ namespace STM_AnNinh.Forms.Setup.Notifications
             catch (Exception ex)
             {
                 AppLog.Add(LogType.Error, LogModule.UI, "Không đọc được cấu hình loa", ex);
-                MessageBox.Show(this, "Không đọc được cấu hình loa: " + ex.Message, "Loa cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(this, "Không đọc được cấu hình loa: " + UserError.Text(ex), "Loa cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             finally
             {
@@ -131,7 +131,7 @@ namespace STM_AnNinh.Forms.Setup.Notifications
             FillOutputs(row, RowModule(row), 0);
         }
 
-        /// <summary>Đọc một dòng; null nếu loại đó không bật loa. Ném FormatException nếu dữ liệu sai.</summary>
+        /// <summary>Đọc một dòng; null nếu loại đó không bật loa. Ném UserMessageException nếu dữ liệu sai.</summary>
         SpeakerRelay ReadRow(DataGridViewRow row)
         {
             IoModuleSpec m = RowModule(row);
@@ -139,15 +139,15 @@ namespace STM_AnNinh.Forms.Setup.Notifications
             string name = Convert.ToString(row.Cells[colTypeName.Index].Value);
 
             if (m.DoCount < 1)
-                throw new FormatException("Bộ IO " + SpeakerRelayDriver.Ten(m) + " không có kênh ra (khai báo số kênh ra ở CMS-AIS_TT_ThietBi).");
+                throw new UserMessageException("Bộ IO " + SpeakerRelayDriver.Ten(m) + " không có kênh ra (khai báo số kênh ra ở CMS-AIS_TT_ThietBi).");
             string o = Convert.ToString(row.Cells[colOutput.Index].Value) ?? "";
             int output;
             if (!o.StartsWith("DO") || !int.TryParse(o.Substring(2), out output) || output < 0 || output >= m.DoCount)
-                throw new FormatException("Chọn kênh ra cho \"" + name + "\".");
+                throw new UserMessageException("Chọn kênh ra cho \"" + name + "\".");
 
             int seconds;
             if (!int.TryParse(Convert.ToString(row.Cells[colSeconds.Index].Value), out seconds) || seconds < 1 || seconds > 600)
-                throw new FormatException("Thời gian kêu của \"" + name + "\" phải từ 1 đến 600 giây.");
+                throw new UserMessageException("Thời gian kêu của \"" + name + "\" phải từ 1 đến 600 giây.");
 
             return new SpeakerRelay { AlertType = (string)row.Tag, IoModuleId = m.Id, OutputChannel = output, Seconds = seconds };
         }
@@ -173,7 +173,7 @@ namespace STM_AnNinh.Forms.Setup.Notifications
             }
             catch (Exception ex)
             {
-                MessageBox.Show(this, ex.Message, "Thử loa", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(this, UserError.Text(ex), "Thử loa", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 
@@ -193,14 +193,14 @@ namespace STM_AnNinh.Forms.Setup.Notifications
                 DialogResult = DialogResult.OK;
                 Close();
             }
-            catch (FormatException ex)
+            catch (UserMessageException ex)
             {
-                MessageBox.Show(this, ex.Message, "Loa cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(this, UserError.Text(ex), "Loa cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
             catch (Exception ex)
             {
                 AppLog.Add(LogType.Error, LogModule.UI, "Không lưu được cấu hình loa", ex);
-                MessageBox.Show(this, "Không lưu được: " + ex.Message, "Loa cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(this, "Không lưu được: " + UserError.Text(ex), "Loa cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 

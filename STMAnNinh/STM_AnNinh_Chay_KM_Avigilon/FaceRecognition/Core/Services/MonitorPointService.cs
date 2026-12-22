@@ -109,7 +109,7 @@ namespace STM_AnNinh.Core.Services
                         }
                         catch (Exception ex)
                         {
-                            ErrorReporter.Report("Lỗi truy cập CSDL/LoadDiemGiamSats(): " + ex.Message);
+                            ErrorReporter.Report("Lỗi truy cập CSDL/LoadDiemGiamSats(): " + UserError.Text(ex));
                             AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong LoadDiemGS", ex);
                         }
                     }
@@ -169,7 +169,7 @@ namespace STM_AnNinh.Core.Services
             }
             catch (Exception ex)
             {
-                ErrorReporter.Report(ex.ToString());
+                ErrorReporter.Report(UserError.Text(ex));
                 AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong AddDiemGS", ex);
                 return false;
             }

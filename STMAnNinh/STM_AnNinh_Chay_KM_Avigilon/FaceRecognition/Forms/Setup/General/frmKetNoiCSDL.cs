@@ -246,7 +246,7 @@ namespace STM_AnNinh.Forms.Setup.General
             }
             catch (Exception ex)
             {
-                kq.Error = ex.Message;
+                kq.Error = UserError.Text(ex);
             }
             return kq;
         }
@@ -347,7 +347,7 @@ namespace STM_AnNinh.Forms.Setup.General
             }
             catch (Exception ex)
             {
-                loi = ex.Message;
+                loi = UserError.Text(ex);
                 AppLog.Add(LogType.Error, LogModule.Db, "Tạo / nâng cấp CSDL lỗi", ex);
             }
             finally
@@ -438,7 +438,7 @@ namespace STM_AnNinh.Forms.Setup.General
             }
             catch (Exception ex)
             {
-                loi = ex.Message;
+                loi = UserError.Text(ex);
             }
             finally
             {
@@ -521,7 +521,7 @@ namespace STM_AnNinh.Forms.Setup.General
             }
             catch (Exception ex)
             {
-                loi = ex.Message;
+                loi = UserError.Text(ex);
             }
             finally
             {
@@ -564,7 +564,7 @@ namespace STM_AnNinh.Forms.Setup.General
             }
             catch (Exception ex)
             {
-                error = ex.GetBaseException().Message;
+                error = UserError.Text(ex);
             }
             finally
             {
@@ -608,7 +608,7 @@ namespace STM_AnNinh.Forms.Setup.General
             }
             catch (WebException ex)
             {
-                if (ex.Response == null) return ex.Message;
+                if (ex.Response == null) return UserError.Text(ex);
                 ex.Response.Dispose();
                 return null;
             }
@@ -641,8 +641,8 @@ namespace STM_AnNinh.Forms.Setup.General
 
             int? status = response.ApiCall != null ? response.ApiCall.HttpStatusCode : null;
             if (status == 401 || status == 403) return "sai tài khoản, mật khẩu hoặc thiếu quyền (HTTP " + status + ").";
-            if (response.OriginalException != null) return response.OriginalException.GetBaseException().Message;
-            return "HTTP " + status;
+            if (response.OriginalException != null) return UserError.Text(response.OriginalException);
+            return UserError.Http(status);
         }
 
         private async void btnTestVmsAccount_Click(object sender, EventArgs e)
@@ -672,15 +672,14 @@ namespace STM_AnNinh.Forms.Setup.General
             request.AddParameter("application/json", JsonConvert.SerializeObject(new { username = user, password }), ParameterType.RequestBody);
             IRestResponse response = client.Execute(request);
             if (response.StatusCode == 0)
-                return host + ":" + port + " - " + response.ErrorMessage;
+                return UserError.Text(response.ErrorException ?? new System.Net.WebException(response.ErrorMessage));
             if (response.StatusCode != HttpStatusCode.OK || string.IsNullOrEmpty(response.Content))
-                return "HTTP " + (int)response.StatusCode + " " + response.StatusDescription;
+                return UserError.Http((int)response.StatusCode);
 
             JObject json = JObject.Parse(response.Content);
             var data = json["data"] as JObject;
             if (data != null && !string.IsNullOrEmpty((string)data["token"])) return null;
-            string message = (string)json["msg"];
-            return "máy VMS không cấp token" + (string.IsNullOrEmpty(message) ? "." : ": " + message);
+            return "máy VMS từ chối đăng nhập, kiểm tra tài khoản và mật khẩu.";
         }
         #endregion
 

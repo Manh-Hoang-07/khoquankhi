@@ -35,7 +35,7 @@ namespace STM_AnNinh.Forms.Admin
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error while loading and diplay table NhomUser: " + ex.Message, "Message", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Không hiển thị được danh sách nhóm người dùng. " + UserError.Text(ex), "Message", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong DisplayNhomUsers", ex);
             }
         }

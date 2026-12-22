@@ -9,6 +9,7 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Windows.Forms;
 using STM_AnNinh.Forms.Setup.Devices;
+using STM_AnNinh.Core.Common;
 
 namespace STM_AnNinh.Forms.Setup.AI
 {
@@ -65,7 +66,7 @@ namespace STM_AnNinh.Forms.Setup.AI
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString());
+                MessageBox.Show(UserError.Text(ex));
             }
         }
 

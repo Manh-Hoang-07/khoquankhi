@@ -241,7 +241,9 @@ namespace STM_AnNinh.Integration.Notify
                 catch (Exception ex)
                 {
                     string full = ErrorText(ex);
-                    string err = full.Length > 480 ? full.Substring(0, 480) : full;
+                    // bảng hàng đợi hiện trên màn hình nhật ký gửi: chỉ lưu câu người dùng đọc được, chi tiết đã vào log ở dưới
+                    string shown = UserError.Text(ex);
+                    string err = shown.Length > 480 ? shown.Substring(0, 480) : shown;
                     bool final = ex is NotifyPermanentException || item.Attempts >= maxAttempts;
                     AppLog.Add(LogType.Warning, LogModule.Notify, "NotifyService: gửi thất bại", data: new { id = item.Id, channel = item.Channel, attempts = item.Attempts, error = full });
                     if (final)

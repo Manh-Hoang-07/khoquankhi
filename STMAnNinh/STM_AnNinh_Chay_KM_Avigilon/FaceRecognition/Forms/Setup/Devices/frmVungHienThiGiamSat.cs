@@ -154,7 +154,7 @@ namespace STM_AnNinh.Forms.Setup.Devices
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString());
+                MessageBox.Show(UserError.Text(ex));
             }
         }
 

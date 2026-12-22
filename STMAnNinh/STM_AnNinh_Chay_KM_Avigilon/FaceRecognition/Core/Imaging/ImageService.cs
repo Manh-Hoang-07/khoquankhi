@@ -162,7 +162,7 @@ namespace STM_AnNinh.Core.Imaging
             }
             catch (Exception ex)
             {
-                ErrorReporter.Report("Error while create data directory: " + ex.Message);
+                ErrorReporter.Report("Không tạo được thư mục dữ liệu. " + UserError.Text(ex));
                 AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi trong CreateDirectory", ex);
             }
             return false;
@@ -482,12 +482,12 @@ namespace STM_AnNinh.Core.Imaging
                     return null;
                 }
                 AppLog.Add(LogType.Error, LogModule.Camera, "Không ghi được video cảnh báo", data: new { output = output, error = loi });
-                return loi;
+                return "Không ghi được video từ camera. Kiểm tra camera còn hoạt động không.";
             }
             catch (Exception ex)
             {
                 AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi trong ghiHinhFileMp4", ex);
-                return "Lỗi ghi video: " + AnTaiKhoan(ex.Message);
+                return "Lỗi ghi video: " + AnTaiKhoan(UserError.Text(ex));
             }
             finally
             {

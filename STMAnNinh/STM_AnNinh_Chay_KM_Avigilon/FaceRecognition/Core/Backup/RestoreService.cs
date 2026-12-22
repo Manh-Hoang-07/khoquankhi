@@ -5,6 +5,7 @@ using System.Text.RegularExpressions;
 using Npgsql;
 using STM_AnNinh.Core.Logging;
 using STM_AnNinh.Core.Stores;
+using STM_AnNinh.Core.Common;
 
 namespace STM_AnNinh.Core.Backup
 {
@@ -110,11 +111,11 @@ namespace STM_AnNinh.Core.Backup
                     {
                         cmd.Parameters.AddWithValue("t", "public." + table);
                         if (!(bool)cmd.ExecuteScalar())
-                            throw new InvalidOperationException("File này không phải bản sao lưu của hệ thống: thiếu bảng " + table + ".");
+                            throw new UserMessageException("File này không phải bản sao lưu của hệ thống: thiếu bảng " + table + ".");
                     }
                 using (var cmd = new NpgsqlCommand("select count(*) from tbl_users", c))
                     if ((long)cmd.ExecuteScalar() == 0)
-                        throw new InvalidOperationException("Bản sao lưu không có tài khoản nào, phục hồi xong sẽ không đăng nhập được.");
+                        throw new UserMessageException("Bản sao lưu không có tài khoản nào, phục hồi xong sẽ không đăng nhập được.");
             }
         }
 

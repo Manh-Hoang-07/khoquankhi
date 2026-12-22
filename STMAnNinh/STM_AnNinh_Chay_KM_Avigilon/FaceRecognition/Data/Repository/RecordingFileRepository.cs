@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Linq;
 using Pg;
+using STM_AnNinh.Core.Common;
 
 namespace STM_AnNinh.Data.Repository
 {
@@ -49,17 +50,18 @@ namespace STM_AnNinh.Data.Repository
                 "select table_schema as Schema, table_name as TableName, column_name as ColumnName from information_schema.columns " +
                 "where lower(table_name) in ('tblrecordingfile', 'tbl_recording_files') order by table_schema, table_name, ordinal_position");
             if (rows.Count == 0)
-                throw new InvalidOperationException("Không tìm thấy bảng tblRecordingFile hoặc tbl_recording_files trong CSDL ghi hình (mục video trong connections.json).");
+                throw new UserMessageException("Không lấy được video: dữ liệu ghi hình chưa được cấu hình đúng. Vui lòng báo quản trị viên.",
+                    new Exception("Không tìm thấy bảng tblRecordingFile hoặc tbl_recording_files trong CSDL ghi hình (mục video trong connections.json)."));
             string schema = rows[0].Schema, table = rows[0].TableName;
             var cols = new Dictionary<string, string>();
             foreach (ColumnInfo c in rows)
                 if (c.Schema == schema && c.TableName == table) cols[Norm(c.ColumnName)] = Quote(c.ColumnName);
             if (!cols.ContainsKey("location"))
-                throw new InvalidOperationException("Bảng " + table + " không có cột Location.");
+                throw new UserMessageException("Không lấy được video: dữ liệu ghi hình chưa được cấu hình đúng. Vui lòng báo quản trị viên.", new Exception("Bảng " + table + " không có cột Location."));
             if (!cols.ContainsKey("cameraid"))
-                throw new InvalidOperationException("Bảng " + table + " không có cột CameraID/camera_id.");
+                throw new UserMessageException("Không lấy được video: dữ liệu ghi hình chưa được cấu hình đúng. Vui lòng báo quản trị viên.", new Exception("Bảng " + table + " không có cột CameraID/camera_id."));
             if (!cols.ContainsKey("creationtime") && !cols.ContainsKey("createdat"))
-                throw new InvalidOperationException("Bảng " + table + " không có cột CreationTime/created_at.");
+                throw new UserMessageException("Không lấy được video: dữ liệu ghi hình chưa được cấu hình đúng. Vui lòng báo quản trị viên.", new Exception("Bảng " + table + " không có cột CreationTime/created_at."));
             vmsColumns = cols;
             vmsTable = Quote(schema) + "." + Quote(table);
         }
@@ -102,7 +104,7 @@ namespace STM_AnNinh.Data.Repository
                 point = db.QueryFirstOrDefault<PointInfo>("select point_ip as Ip, name as Name from tbl_monitoring_points where lower(name) = lower(@n) order by id limit 1", new { n = cameraName.Trim() })
                     ?? new PointInfo { Name = cameraName };
             if (point == null)
-                throw new InvalidOperationException("Không có điểm giám sát số " + pointCode + " trong CSDL chính.");
+                throw new UserMessageException("Không có điểm giám sát số " + pointCode + " trong CSDL chính.");
 
             string ip = (point.Ip ?? "").Split(':')[0].Trim(), name = (point.Name ?? "").Trim();
             if (ip != "")
@@ -115,7 +117,7 @@ namespace STM_AnNinh.Data.Repository
                 Guid? byName = vms.QueryFirstOrDefault<Guid?>("select id from tbl_cameras where lower(name) = lower(@n) limit 1", new { n = name });
                 if (byName.HasValue) return byName.Value;
             }
-            throw new InvalidOperationException("Không tìm thấy camera trong CSDL ghi hình (tbl_cameras) ứng với điểm giám sát số " + pointCode +
+            throw new UserMessageException("Không tìm thấy camera ghi hình ứng với điểm giám sát số " + pointCode +
                 " (IP camera '" + ip + "', tên '" + name + "'). Cần khai báo camera này trong VMS với đúng IP hoặc tên.");
         }
 

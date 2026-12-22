@@ -6,6 +6,7 @@ using System.Linq;
 using System.Text;
 using Npgsql;
 using STM_AnNinh.Core.Stores;
+using STM_AnNinh.Core.Common;
 
 namespace STM_AnNinh.Core.Backup
 {
@@ -28,7 +29,7 @@ namespace STM_AnNinh.Core.Backup
             {
                 string configured = Path.Combine(folder.Trim(), exeName);
                 if (File.Exists(configured)) return configured;
-                throw new InvalidOperationException("Không tìm thấy " + exeName + " trong thư mục công cụ PostgreSQL đã thiết lập. Kiểm tra lại thư mục ở tab Cài đặt của Sao lưu & phục hồi.");
+                throw new UserMessageException("Không tìm thấy " + exeName + " trong thư mục công cụ PostgreSQL đã thiết lập. Kiểm tra lại thư mục ở tab Cài đặt của Sao lưu & phục hồi.");
             }
 
             var dirs = new List<string>();
@@ -45,7 +46,7 @@ namespace STM_AnNinh.Core.Backup
                 string path = Path.Combine(d, exeName);
                 if (File.Exists(path)) return path;
             }
-            throw new InvalidOperationException("Không tìm thấy " + exeName + ". Cài PostgreSQL trên máy này, hoặc chọn thư mục chứa " + exeName + " ở tab Cài đặt của Sao lưu & phục hồi.");
+            throw new UserMessageException("Không tìm thấy " + exeName + ". Cài PostgreSQL trên máy này, hoặc chọn thư mục chứa " + exeName + " ở tab Cài đặt của Sao lưu & phục hồi.");
         }
 
         /// <summary>Chạy công cụ và chờ xong; mã thoát khác 0 thì ném lỗi kèm phần cuối của stderr.</summary>
@@ -78,7 +79,8 @@ namespace STM_AnNinh.Core.Backup
                 p.BeginErrorReadLine();
                 p.WaitForExit();
                 if (p.ExitCode != 0)
-                    throw new InvalidOperationException(exeName + " lỗi (mã " + p.ExitCode + "): " + errors.ToString().Trim());
+                    throw new UserMessageException("Công cụ sao lưu / phục hồi của PostgreSQL báo lỗi (mã " + p.ExitCode + "). Chi tiết xem trong nhật ký phần mềm.",
+                        new Exception(exeName + ": " + errors.ToString().Trim()));
             }
         }
 

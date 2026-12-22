@@ -125,7 +125,7 @@ namespace STM_AnNinh.Core.Security
             }
             catch (Exception ex)
             {
-                ErrorReporter.Report("Error while loading table NhomUser: " + ex.Message);
+                ErrorReporter.Report("Không tải được danh sách nhóm người dùng. " + UserError.Text(ex));
                 AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong LoadNhomUsers", ex);
             }
         }
@@ -148,7 +148,7 @@ namespace STM_AnNinh.Core.Security
             }
             catch (Exception ex)
             {
-                ErrorReporter.Report(ex.ToString());
+                ErrorReporter.Report(UserError.Text(ex));
                 AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong AddNhomUser", ex);
             }
             return false;
@@ -215,7 +215,7 @@ namespace STM_AnNinh.Core.Security
             }
             catch (Exception ex)
             {
-                ErrorReporter.Report("Error while loading table User: " + ex.Message);
+                ErrorReporter.Report("Không tải được danh sách người dùng. " + UserError.Text(ex));
                 AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong LoadUsers", ex);
             }
         }

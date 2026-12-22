@@ -14,6 +14,7 @@ using Pg;
 using STM_AnNinh.Core;
 using STM_AnNinh.Core.Logging;
 using STM_AnNinh.Forms.Setup.Notifications;
+using STM_AnNinh.Core.Common;
 
 namespace STM_AnNinh.Integration.Notify
 {
@@ -161,7 +162,7 @@ namespace STM_AnNinh.Integration.Notify
                 JObject up = JObject.Parse(http.SendAsync(req).GetAwaiter().GetResult().Content.ReadAsStringAsync().GetAwaiter().GetResult());
                 CheckError(up, "tải ảnh lên Zalo");
                 string attachmentId = (string)up.SelectToken("data.attachment_id");
-                if (string.IsNullOrEmpty(attachmentId)) throw new Exception("Zalo không trả attachment_id");
+                if (string.IsNullOrEmpty(attachmentId)) throw new UserMessageException("Zalo không trả attachment_id");
 
                 var payload = new JObject
                 {
@@ -214,7 +215,7 @@ namespace STM_AnNinh.Integration.Notify
             req.Headers.Add("access_token", token);
             string text = http.SendAsync(req).GetAwaiter().GetResult().Content.ReadAsStringAsync().GetAwaiter().GetResult();
             try { return JObject.Parse(text); }
-            catch (Exception) { throw new Exception("Zalo trả dữ liệu không phải JSON: " + (text.Length > 200 ? text.Substring(0, 200) : text)); }
+            catch (Exception) { throw new UserMessageException("Zalo trả dữ liệu không đọc được.", new Exception(text.Length > 200 ? text.Substring(0, 200) : text)); }
         }
 
         static bool IsTokenError(JObject r)
@@ -226,7 +227,7 @@ namespace STM_AnNinh.Integration.Notify
         static void CheckError(JObject r, string action)
         {
             int code = r["error"] != null ? (int)r["error"] : 0;
-            if (code != 0) throw new Exception("Zalo lỗi khi " + action + ": " + code + " " + (string)r["message"]);
+            if (code != 0) throw new UserMessageException("Zalo lỗi khi " + action + ": " + code + " " + (string)r["message"]);
         }
 
         /// <summary>Lấy access_token còn hạn; làm mới (và ghi DB ngay) nếu sắp hết hạn hoặc force.</summary>

@@ -136,8 +136,8 @@ namespace STM_AnNinh.Forms.Reports.Common
         void ShowError(Exception ex)
         {
             AppLog.Add(LogType.Error, LogModule.UI, "Báo cáo ảnh", ex);
-            pager.Status = ReportText.T("Lỗi: ", "Error: ") + ex.Message;
-            MessageBox.Show(this, ReportText.T("Không lấy được dữ liệu báo cáo:\n", "Could not load the report data:\n") + ex.Message,
+            pager.Status = ReportText.T("Lỗi: ", "Error: ") + UserError.Text(ex);
+            MessageBox.Show(this, ReportText.T("Không lấy được dữ liệu báo cáo:\n", "Could not load the report data:\n") + UserError.Text(ex),
                 StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
 

@@ -115,7 +115,7 @@ namespace STM_AnNinh.Integration.Mqtt
                         return "quá thời gian chờ.";
                     var result = await connect;
                     if (result.ResultCode != MQTTnet.Client.Connecting.MqttClientConnectResultCode.Success)
-                        return result.ResultCode.ToString();
+                        return "máy chủ MQTT từ chối đăng nhập (" + result.ResultCode + "). Kiểm tra tài khoản và mật khẩu.";
                 }
                 try { await client.DisconnectAsync(new MQTTnet.Client.Disconnecting.MqttClientDisconnectOptions(), System.Threading.CancellationToken.None); } catch { }
                 return null;
@@ -126,8 +126,7 @@ namespace STM_AnNinh.Integration.Mqtt
             }
             catch (Exception ex)
             {
-                var inner = ex.GetBaseException();
-                return inner.Message;
+                return UserError.Text(ex);
             }
             finally
             {

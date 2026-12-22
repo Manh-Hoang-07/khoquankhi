@@ -405,7 +405,7 @@ namespace STM_AnNinh.Forms.Records.Details
             catch (Exception ex)
             {
                 AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong btnAdd_Click", ex);
-                MessageBox.Show("Không thêm được đối tượng: " + ex.Message, StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Không thêm được đối tượng: " + UserError.Text(ex), StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
     }

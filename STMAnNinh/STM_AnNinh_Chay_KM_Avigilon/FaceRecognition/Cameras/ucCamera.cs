@@ -157,7 +157,7 @@ namespace STM_AnNinh.Cameras
             var com = ex as System.Runtime.InteropServices.COMException;
             if (com != null && com.ErrorCode == unchecked((int)0x80040154)) // REGDB_E_CLASSNOTREG
                 return "Máy chưa cài thư viện phát video (ActiveX) cho kiểu luồng này. Hãy chọn kiểu luồng khác hoặc cài SDK của camera.";
-            return ex.Message;
+            return UserError.Text(ex);
         }
 
         private void HienThiLoiKhoiDong()

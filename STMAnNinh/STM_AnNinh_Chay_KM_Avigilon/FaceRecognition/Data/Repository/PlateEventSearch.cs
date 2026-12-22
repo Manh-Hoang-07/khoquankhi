@@ -6,6 +6,7 @@ using STM_AnNinh.Core;
 using STM_AnNinh.Core.Reports;
 using STM_AnNinh.Models.Results;
 using STM_AnNinh.Core.Logging;
+using STM_AnNinh.Core.Common;
 
 namespace STM_AnNinh.Data.Repository
 {
@@ -72,13 +73,10 @@ namespace STM_AnNinh.Data.Repository
             AppLog.Add(LogType.Info, LogModule.Db, "Đo báo cáo: đọc danh sách index", data: new { ms = watch.ElapsedMilliseconds, indexCount = cat.IsValid ? cat.Records.Count : -1, months = wanted.Count });
             if (!cat.IsValid)
             {
-                // chi tiết đầy đủ chỉ ghi log; người dùng chỉ cần biết nguyên nhân và chỗ sửa
+                // người dùng chỉ thấy câu ngắn; địa chỉ và chi tiết chỉ vào log
                 AppLog.Add(LogType.Error, LogModule.Db, "Không đọc được danh sách index biển số", data: new { debugInformation = cat.DebugInformation });
-                string reason = cat.OriginalException != null ? cat.OriginalException.GetBaseException().Message : (cat.ServerError != null ? cat.ServerError.ToString() : "");
-                throw new InvalidOperationException(string.Format(ReportText.T(
-                    "Không kết nối được Elasticsearch ({0}).\nKiểm tra Elasticsearch đã chạy chưa, và địa chỉ trong Hệ thống > Kết nối CSDL.\n\nChi tiết: {1}",
-                    "Cannot reach Elasticsearch ({0}).\nCheck that Elasticsearch is running and the address in System > Database connection.\n\nDetails: {1}"),
-                    Configuration.uriES, reason));
+                throw new UserMessageException(ReportText.T("Không lấy được dữ liệu biển số từ máy chủ. Vui lòng thử lại sau hoặc báo quản trị viên.",
+                    "Cannot get plate data from the server. Please try again later or contact the administrator."), new Exception("Elasticsearch " + Configuration.uriES + ": " + cat.DebugInformation));
             }
             var have = new HashSet<string>(cat.Records.Select(r => r.Index));
             return wanted.Where(have.Contains).ToArray();
@@ -226,7 +224,8 @@ namespace STM_AnNinh.Data.Repository
             AppLog.Add(LogType.Info, LogModule.Db, "Đo báo cáo: truy vấn Elasticsearch", data: new { roundtripMs = watch.ElapsedMilliseconds, esTookMs = r.IsValid ? r.Took : -1, hits = r.IsValid ? r.Hits.Count : -1, total = r.IsValid ? r.Total : -1, indexCount = indices.Length });
 
             if (!r.IsValid)
-                throw new InvalidOperationException("Tìm biển số trên Elasticsearch lỗi: " + r.DebugInformation);
+                throw new UserMessageException(ReportText.T("Không lấy được dữ liệu biển số từ máy chủ. Vui lòng thử lại sau hoặc báo quản trị viên.",
+                    "Cannot get plate data from the server. Please try again later or contact the administrator."), new Exception(r.DebugInformation));
             return r;
         }
     }

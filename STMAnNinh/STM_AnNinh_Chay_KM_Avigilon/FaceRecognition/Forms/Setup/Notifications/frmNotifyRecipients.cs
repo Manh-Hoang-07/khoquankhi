@@ -39,7 +39,7 @@ namespace STM_AnNinh.Forms.Setup.Notifications
             {
                 Reload();
             }
-            catch (Exception ex) { MessageBox.Show(ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error); }
+            catch (Exception ex) { MessageBox.Show(UserError.Text(ex), "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error); }
         }
 
         void Reload()
@@ -90,7 +90,7 @@ namespace STM_AnNinh.Forms.Setup.Notifications
                 db.Execute("delete from tbl_notify_recipients where id = @id", new { id = id.Value });
                 Reload();
             }
-            catch (Exception ex) { MessageBox.Show(ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error); }
+            catch (Exception ex) { MessageBox.Show(UserError.Text(ex), "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error); }
         }
 
         private void gridRecipients_CellClick(object sender, DataGridViewCellEventArgs e)
@@ -141,7 +141,7 @@ namespace STM_AnNinh.Forms.Setup.Notifications
                     new { ch = channel, id = id.Value });
                 MessageBox.Show(n > 0 ? "Đã xếp vào hàng đợi, máy gửi (CMS-AIS) sẽ gửi trong vài giây." : "Người nhận chưa có thông tin cho kênh này.");
             }
-            catch (Exception ex) { MessageBox.Show(ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error); }
+            catch (Exception ex) { MessageBox.Show(UserError.Text(ex), "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error); }
         }
     }
 }

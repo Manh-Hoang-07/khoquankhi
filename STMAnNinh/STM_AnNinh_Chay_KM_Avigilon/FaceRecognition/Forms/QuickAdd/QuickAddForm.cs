@@ -95,7 +95,7 @@ namespace STM_AnNinh.Forms.QuickAdd
             catch (Exception ex)
             {
                 AppLog.Add(LogType.Error, LogModule.UI, "Thêm nhanh: chụp hình lỗi", ex);
-                MessageBox.Show(this, ex.Message, StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(this, UserError.Text(ex), StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 
@@ -124,7 +124,7 @@ namespace STM_AnNinh.Forms.QuickAdd
             {
                 if (current != session || IsDisposed) return;
                 AppLog.Add(LogType.Error, LogModule.UI, "Thêm nhanh: nhận dạng biển số lỗi", ex);
-                lblPlateStatus.Text = ex.Message;
+                lblPlateStatus.Text = UserError.Text(ex);
             }
         }
 
@@ -148,7 +148,7 @@ namespace STM_AnNinh.Forms.QuickAdd
             {
                 if (current != session || IsDisposed) return;
                 AppLog.Add(LogType.Error, LogModule.UI, "Thêm nhanh: cắt khuôn mặt lỗi", ex);
-                lblFaceStatus.Text = ex.Message;
+                lblFaceStatus.Text = UserError.Text(ex);
             }
         }
 

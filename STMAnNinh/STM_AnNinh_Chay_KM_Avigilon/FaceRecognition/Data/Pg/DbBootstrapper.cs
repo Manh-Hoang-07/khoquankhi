@@ -2,6 +2,7 @@
 using System.Diagnostics;
 using Dapper;
 using Npgsql;
+using STM_AnNinh.Core.Common;
 
 namespace Pg
 {
@@ -76,7 +77,7 @@ namespace Pg
             }
             catch (Exception ex)
             {
-                r.Error = ex.Message;
+                r.Error = UserError.Text(ex);
                 r.Transient = IsTransient(ex);
                 if (r.Transient && !(ex is PostgresException))
                     DoLoiMayChu(o, r);
@@ -109,7 +110,7 @@ namespace Pg
             }
             catch (Exception ex)
             {
-                r.Error = ex.Message;
+                r.Error = UserError.Text(ex);
                 r.Transient = IsTransient(ex);
             }
         }
@@ -133,7 +134,7 @@ namespace Pg
                 if (IsTransient(pg) || (pg.MessageText ?? "").IndexOf("no encryption", StringComparison.OrdinalIgnoreCase) >= 0)
                     return;
                 r.Transient = false;
-                r.Error = pg.MessageText;
+                r.Error = UserError.Text(pg);
             }
             catch (Exception)
             {

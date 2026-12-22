@@ -347,8 +347,8 @@ namespace STM_AnNinh.Forms.Reports.Common
         void ShowError(Exception ex)
         {
             AppLog.Add(LogType.Error, LogModule.UI, "Báo cáo thống kê", ex);
-            lblStatus.Text = ReportText.T("Lỗi: ", "Error: ") + ex.Message;
-            MessageBox.Show(this, ReportText.T("Không lấy được số liệu thống kê:\n", "Could not compute the statistics:\n") + ex.Message,
+            lblStatus.Text = ReportText.T("Lỗi: ", "Error: ") + UserError.Text(ex);
+            MessageBox.Show(this, ReportText.T("Không lấy được số liệu thống kê:\n", "Could not compute the statistics:\n") + UserError.Text(ex),
                 StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
 

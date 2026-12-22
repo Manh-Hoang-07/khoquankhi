@@ -73,7 +73,7 @@ namespace STM_AnNinh.Core.Video
             catch (Exception ex)
             {
                 AppLog.Add(LogType.Error, LogModule.App, "[AlertVideo] Lỗi mở video cảnh báo", ex);
-                MessageBox.Show(owner, ex.Message, title, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(owner, UserError.Text(ex), title, MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 

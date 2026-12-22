@@ -4,6 +4,7 @@ using System.Linq;
 using Nest;
 using STM_AnNinh.Core.Reports;
 using STM_AnNinh.Models.Results;
+using STM_AnNinh.Core.Common;
 
 namespace STM_AnNinh.Data.Repository
 {
@@ -167,7 +168,8 @@ namespace STM_AnNinh.Data.Repository
             string[] idx = Indices(f);
             if (idx.Length == 0) return 0;
             var r = client.Count<BienSoLuuES>(c => c.Index(Nest.Indices.Index(idx)).IgnoreUnavailable().Query(BuildQuery(f)));
-            if (!r.IsValid) throw new InvalidOperationException("Đếm biển số trên Elasticsearch lỗi: " + r.DebugInformation);
+            if (!r.IsValid) throw new UserMessageException(ReportText.T("Không lấy được dữ liệu biển số từ máy chủ. Vui lòng thử lại sau hoặc báo quản trị viên.",
+                    "Cannot get plate data from the server. Please try again later or contact the administrator."), new Exception(r.DebugInformation));
             return r.Count;
         }
 
@@ -227,12 +229,13 @@ namespace STM_AnNinh.Data.Repository
 
         void Require()
         {
-            if (client == null) throw new InvalidOperationException(ReportText.T("Chưa kết nối Elasticsearch (dữ liệu biển số).", "Elasticsearch (plate data) is not connected."));
+            if (client == null) throw new UserMessageException(ReportText.T("Chưa kết nối được máy chủ dữ liệu biển số. Vui lòng báo quản trị viên.", "The plate data server is not connected. Please contact the administrator."));
         }
 
         static void Check(ISearchResponse<BienSoLuuES> r)
         {
-            if (!r.IsValid) throw new InvalidOperationException("Thống kê biển số trên Elasticsearch lỗi: " + r.DebugInformation);
+            if (!r.IsValid) throw new UserMessageException(ReportText.T("Không lấy được dữ liệu biển số từ máy chủ. Vui lòng thử lại sau hoặc báo quản trị viên.",
+                    "Cannot get plate data from the server. Please try again later or contact the administrator."), new Exception(r.DebugInformation));
         }
 
         static DateInterval Interval(PeriodKind kind)

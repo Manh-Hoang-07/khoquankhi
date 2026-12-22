@@ -112,7 +112,7 @@ namespace STM_AnNinh.Forms.Vehicles
             }
             catch (Exception ex)
             {             
-                MessageBox.Show(ex.ToString());
+                MessageBox.Show(UserError.Text(ex));
                 return null;
             }
         }
@@ -159,7 +159,7 @@ namespace STM_AnNinh.Forms.Vehicles
             }
             catch (Exception ex)
             {       
-                MessageBox.Show(ex.ToString());
+                MessageBox.Show(UserError.Text(ex));
             }
 
             btnStart.Enabled = dataGridView1.RowCount > 0;
@@ -350,8 +350,8 @@ namespace STM_AnNinh.Forms.Vehicles
                         }
                         catch (Exception ex)
                         {
-                            MessageBox.Show("Processing Row " + i + " Error: " + ex.ToString());
-                            labelImportStatus.SafeInvoke(d => d.Text = ex.Message);
+                            MessageBox.Show("Không nhập được dòng " + i + ". " + UserError.Text(ex));
+                            labelImportStatus.SafeInvoke(d => d.Text = UserError.Text(ex));
                         }
 
                         backgroundWorker1.ReportProgress(i + 1, statusImport);
@@ -359,8 +359,8 @@ namespace STM_AnNinh.Forms.Vehicles
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show("Do Work: " + ex.ToString());
-                    labelImportStatus.SafeInvoke(d => d.Text = ex.Message);
+                    MessageBox.Show("Không nhập được dữ liệu. " + UserError.Text(ex));
+                    labelImportStatus.SafeInvoke(d => d.Text = UserError.Text(ex));
                 }
                 finally
                 {
@@ -410,7 +410,7 @@ namespace STM_AnNinh.Forms.Vehicles
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString());
+                MessageBox.Show(UserError.Text(ex));
             }
         }
 
@@ -424,8 +424,8 @@ namespace STM_AnNinh.Forms.Vehicles
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Progress changed: " + ex.ToString());
-                labelImportStatus.SafeInvoke(d => d.Text = ex.Message);
+                MessageBox.Show("Không nhập được dữ liệu. " + UserError.Text(ex));
+                labelImportStatus.SafeInvoke(d => d.Text = UserError.Text(ex));
             }
         }
 

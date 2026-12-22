@@ -6,6 +6,7 @@ using STM_AnNinh.Core.Logging;
 using STM_AnNinh.Core.Maps;
 using STM_AnNinh.Core.Reports;
 using STM_AnNinh.Forms.Reports.Common;
+using STM_AnNinh.Core.Common;
 
 namespace STM_AnNinh.Forms.Tracing
 {
@@ -115,7 +116,7 @@ namespace STM_AnNinh.Forms.Tracing
             catch (Exception ex)
             {
                 AppLog.Add(LogType.Error, LogModule.UI, "Không mở được chi tiết sự kiện từ hành trình", ex);
-                MessageBox.Show(this, ex.Message);
+                MessageBox.Show(this, UserError.Text(ex));
             }
         }
     }

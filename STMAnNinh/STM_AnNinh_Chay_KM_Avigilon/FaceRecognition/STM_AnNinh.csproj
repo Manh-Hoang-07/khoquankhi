@@ -1518,6 +1518,7 @@
     <Compile Include="Core\Common\AppState.cs" />
     <Compile Include="Forms\Admin\AdminUi.cs" />
     <Compile Include="Core\Common\ErrorReporter.cs" />
+    <Compile Include="Core\Common\UserError.cs" />
     <Compile Include="Core\Logging\AppLog.cs" />
     <Compile Include="Core\Logging\ActivityLog.cs" />
     <Compile Include="Data\Connection\AppDatabase.cs" />

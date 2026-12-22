@@ -34,13 +34,13 @@ namespace STM_AnNinh.Integration.Api
         public static List<ExtractedFace> Extract(string imagePath, string filePrefix)
         {
             if (string.IsNullOrEmpty(AppState.configs.apiFaceIP))
-                throw new InvalidOperationException(ReportText.T("Chưa cấu hình địa chỉ server nhận dạng khuôn mặt.", "The face recognition server is not configured."));
+                throw new UserMessageException(ReportText.T("Chưa cấu hình địa chỉ server nhận dạng khuôn mặt.", "The face recognition server is not configured."));
 
             string target = ImageService.CreateImageFolder_DKXeThang() + "\\" + filePrefix + DateTime.Now.ToString("HH_mm_ss_tttt") + "_KhuonMat.jpg";
             string base64;
             using (var img = ReportImages.LoadPreferLocal(imagePath))
             {
-                if (img == null) throw new InvalidOperationException(ReportText.T("Không đọc được ảnh.", "The image could not be read."));
+                if (img == null) throw new UserMessageException(ReportText.T("Không đọc được ảnh.", "The image could not be read."));
                 using (var bmp = new Bitmap(img))
                 {
                     bmp.Save(target, ImageFormat.Jpeg);
@@ -61,9 +61,10 @@ namespace STM_AnNinh.Integration.Api
 
             var response = client.Execute(request);
             if (response.ErrorException != null)
-                throw new InvalidOperationException(ReportText.T("Không kết nối được server nhận dạng khuôn mặt: ", "Could not reach the face recognition server: ") + response.ErrorException.Message, response.ErrorException);
+                throw new UserMessageException(ReportText.T("Không kết nối được máy chủ nhận dạng khuôn mặt. Vui lòng thử lại hoặc báo quản trị viên.", "Cannot reach the face recognition server. Please try again or contact the administrator."), response.ErrorException);
             if (response.StatusCode != HttpStatusCode.OK)
-                throw new InvalidOperationException(ReportText.T("Server nhận dạng khuôn mặt trả lỗi: ", "The face recognition server returned: ") + (int)response.StatusCode + " " + response.StatusDescription);
+                throw new UserMessageException(ReportText.T("Máy chủ nhận dạng khuôn mặt báo lỗi. Vui lòng thử lại hoặc báo quản trị viên.", "The face recognition server returned an error. Please try again or contact the administrator."),
+                    new Exception("HTTP " + (int)response.StatusCode + " " + response.StatusDescription));
 
             var result = new List<ExtractedFace>();
             var found = JsonConvert.DeserializeObject<List<ObjectResponseAIFace>>(response.Content);

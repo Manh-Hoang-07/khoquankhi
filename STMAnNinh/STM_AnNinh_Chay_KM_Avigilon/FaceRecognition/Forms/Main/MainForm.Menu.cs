@@ -96,7 +96,7 @@ namespace STM_AnNinh.Forms.Main
             {
                 // lỗi khi mở form cấu hình: ghi log và báo để không bị "bấm không thấy gì"
                 AppLog.Add(LogType.Error, LogModule.UI, "Mở form cấu hình hệ thống lỗi", ex);
-                MessageBox.Show("Không mở được form cấu hình hệ thống:\r\n" + ex.ToString(), "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Không mở được form cấu hình hệ thống:\r\n" + UserError.Text(ex), "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             finally
             {
@@ -213,7 +213,7 @@ namespace STM_AnNinh.Forms.Main
             catch (Exception ex)
             {
                 AppLog.Add(LogType.Error, LogModule.UI, "Mở danh mục máy xử lý lỗi", ex);
-                MessageBox.Show(this, "Không mở được danh mục máy xử lý:\r\n" + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(this, "Không mở được danh mục máy xử lý:\r\n" + UserError.Text(ex), "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
         #endregion

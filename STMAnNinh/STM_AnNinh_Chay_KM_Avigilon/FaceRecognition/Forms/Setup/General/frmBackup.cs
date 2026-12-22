@@ -124,11 +124,11 @@ namespace STM_AnNinh.Forms.Setup.General
             try
             {
                 if (edited.Folder.Length == 0)
-                    throw new InvalidOperationException("Chưa chọn thư mục lưu.");
+                    throw new UserMessageException("Chưa chọn thư mục lưu.");
                 if (!Path.IsPathRooted(edited.Folder) || (edited.CopyFolder.Length > 0 && !Path.IsPathRooted(edited.CopyFolder)))
-                    throw new InvalidOperationException("Thư mục phải là đường dẫn đầy đủ, ví dụ D:\\SaoLuuCSDL hoặc \\\\NAS\\SaoLuu.");
+                    throw new UserMessageException("Thư mục phải là đường dẫn đầy đủ, ví dụ D:\\SaoLuuCSDL hoặc \\\\NAS\\SaoLuu.");
                 if (edited.CopyFolder.Length > 0 && string.Equals(Path.GetFullPath(edited.CopyFolder).TrimEnd('\\'), Path.GetFullPath(edited.Folder).TrimEnd('\\'), StringComparison.OrdinalIgnoreCase))
-                    throw new InvalidOperationException("Nơi chép thêm đang trùng với thư mục lưu.");
+                    throw new UserMessageException("Nơi chép thêm đang trùng với thư mục lưu.");
                 Directory.CreateDirectory(edited.Folder);
                 if (edited.Enabled || edited.PgToolsFolder.Length > 0)
                     foreach (string tool in new[] { "pg_dump.exe", "pg_restore.exe", "psql.exe" })
@@ -283,7 +283,7 @@ namespace STM_AnNinh.Forms.Setup.General
         void ShowError(string what, Exception ex)
         {
             AppLog.Add(LogType.Error, LogModule.UI, what, ex);
-            MessageBox.Show(this, what + ":\r\n" + ex.Message, Text, MessageBoxButtons.OK, MessageBoxIcon.Error);
+            MessageBox.Show(this, what + ":\r\n" + UserError.Text(ex), Text, MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
 }

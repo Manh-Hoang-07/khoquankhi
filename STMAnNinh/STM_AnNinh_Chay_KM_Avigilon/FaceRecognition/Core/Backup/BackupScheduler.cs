@@ -4,6 +4,7 @@ using System.Threading;
 using STM_AnNinh.Core.Logging;
 using STM_AnNinh.Core.Startup;
 using STM_AnNinh.Core.Stores;
+using STM_AnNinh.Core.Common;
 
 namespace STM_AnNinh.Core.Backup
 {
@@ -72,7 +73,7 @@ namespace STM_AnNinh.Core.Backup
                     }
                     catch (Exception ex)
                     {
-                        lastError = ex.Message;
+                        lastError = UserError.Text(ex);
                         retryAt = now + RetryAfterFailure;
                         AppLog.Add(LogType.Error, LogModule.Db, "Sao lưu CSDL tự động lỗi", ex);
                         ActivityLog.Record("system", "system.backup", "Sao lưu CSDL tự động lỗi", result: ActivityLog.Fail,
@@ -89,7 +90,7 @@ namespace STM_AnNinh.Core.Backup
             }
             catch (Exception ex)
             {
-                Warning = "Sao lưu CSDL: " + ex.Message;
+                Warning = "Sao lưu CSDL: " + UserError.Text(ex);
                 AppLog.Add(LogType.Error, LogModule.Db, "BackupScheduler lỗi", ex);
             }
             finally

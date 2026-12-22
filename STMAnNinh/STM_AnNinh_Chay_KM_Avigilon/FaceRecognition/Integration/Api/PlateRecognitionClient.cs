@@ -51,13 +51,13 @@ namespace STM_AnNinh.Integration.Api
         public static List<RecognizedPlate> Recognize(string imagePath, PlateRequestOptions options = null)
         {
             if (string.IsNullOrEmpty(AppState.configs.apiBienSoIP))
-                throw new InvalidOperationException(ReportText.T("Chưa cấu hình địa chỉ server nhận dạng biển số.", "The plate recognition server is not configured."));
+                throw new UserMessageException(ReportText.T("Chưa cấu hình địa chỉ server nhận dạng biển số.", "The plate recognition server is not configured."));
 
             string sent = PrepareImage(imagePath);
             Size size;
             using (var img = ReportImages.LoadPreferLocal(sent))
             {
-                if (img == null) throw new InvalidOperationException(ReportText.T("Không đọc được ảnh.", "The image could not be read."));
+                if (img == null) throw new UserMessageException(ReportText.T("Không đọc được ảnh.", "The image could not be read."));
                 size = img.Size;
             }
 
@@ -108,9 +108,10 @@ namespace STM_AnNinh.Integration.Api
                 response = content.Length > 800 ? content.Substring(0, 800) : content,
             });
             if (response.ErrorException != null)
-                throw new InvalidOperationException(ReportText.T("Không kết nối được server nhận dạng biển số: ", "Could not reach the plate recognition server: ") + response.ErrorException.Message, response.ErrorException);
+                throw new UserMessageException(ReportText.T("Không kết nối được máy chủ nhận dạng biển số. Vui lòng thử lại hoặc báo quản trị viên.", "Cannot reach the plate recognition server. Please try again or contact the administrator."), response.ErrorException);
             if (response.StatusCode != System.Net.HttpStatusCode.OK)
-                throw new InvalidOperationException(ReportText.T("Server nhận dạng biển số trả lỗi: ", "The plate recognition server returned: ") + (int)response.StatusCode + " " + response.StatusDescription);
+                throw new UserMessageException(ReportText.T("Máy chủ nhận dạng biển số báo lỗi. Vui lòng thử lại hoặc báo quản trị viên.", "The plate recognition server returned an error. Please try again or contact the administrator."),
+                    new Exception("HTTP " + (int)response.StatusCode + " " + response.StatusDescription));
 
             return Parse(response.Content);
         }
@@ -160,7 +161,7 @@ namespace STM_AnNinh.Integration.Api
             string target = Path.Combine(folder, DateTime.Now.ToString("HHmmss_fff") + "_DangKyBienSo.jpg");
             using (var img = ReportImages.LoadPreferLocal(imagePath))
             {
-                if (img == null) throw new InvalidOperationException(ReportText.T("Không đọc được ảnh: ", "The image could not be read: ") + System.IO.Path.GetFileName(imagePath));
+                if (img == null) throw new UserMessageException(ReportText.T("Không đọc được ảnh: ", "The image could not be read: ") + System.IO.Path.GetFileName(imagePath));
                 using (var bmp = new Bitmap(img.Width, img.Height, PixelFormat.Format24bppRgb))
                 {
                     using (var g = Graphics.FromImage(bmp))

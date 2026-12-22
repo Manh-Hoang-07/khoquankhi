@@ -88,7 +88,7 @@ namespace STM_AnNinh.Forms.Setup.Devices
             }
             catch (Exception ex)
             {
-                loi = ex.Message;
+                loi = UserError.Text(ex);
                 AppLog.Add(LogType.Error, LogModule.UI, "Đọc danh sách máy xử lý lỗi", ex);
             }
             finally
@@ -153,7 +153,7 @@ namespace STM_AnNinh.Forms.Setup.Devices
             }
             catch (Exception ex)
             {
-                loi = ex.Message;
+                loi = UserError.Text(ex);
                 AppLog.Add(LogType.Error, LogModule.UI, "Đọc camera của máy xử lý lỗi", ex);
             }
             if (IsDisposed || luot != luotNapCamera) return;
@@ -318,7 +318,7 @@ namespace STM_AnNinh.Forms.Setup.Devices
             }
             catch (Exception ex)
             {
-                loi = ex.Message;
+                loi = UserError.Text(ex);
                 AppLog.Add(LogType.Error, LogModule.UI, "Thêm máy xử lý lỗi", ex);
             }
             finally
@@ -413,7 +413,7 @@ namespace STM_AnNinh.Forms.Setup.Devices
             }
             catch (Exception ex)
             {
-                loi = ex.Message;
+                loi = UserError.Text(ex);
                 AppLog.Add(LogType.Error, LogModule.UI, "Thao tác máy xử lý lỗi", ex, new { action = dangLam });
             }
             finally

@@ -74,7 +74,7 @@ namespace STM_AnNinh.Forms.Vehicles
             catch (Exception ex)
             {
                 AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong Register", ex);
-                MessageBox.Show(owner, (en ? "Could not add the vehicle: " : "Không thêm được xe: ") + ex.Message, StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(owner, (en ? "Could not add the vehicle: " : "Không thêm được xe: ") + UserError.Text(ex), StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
             return false;
         }

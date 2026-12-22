@@ -6,6 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using STM_AnNinh.Core.Common;
 
 namespace STM_Shared.Reports
 {
@@ -110,7 +111,7 @@ namespace STM_Shared.Reports
             try { Process.Start(new ProcessStartInfo(path) { UseShellExecute = true }); }
             catch (Exception ex)
             {
-                MessageBox.Show(owner, ex.Message, ReportHost.DialogTitle, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(owner, UserError.Text(ex), ReportHost.DialogTitle, MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 

@@ -93,7 +93,7 @@ namespace STM_AnNinh.Forms.Reports.Common
                     }
                     else File.Copy(currentPath, dlg.FileName, true);
                 }
-                catch (Exception ex) { MessageBox.Show(this, ex.Message, StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning); }
+                catch (Exception ex) { MessageBox.Show(this, UserError.Text(ex), StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning); }
             }
         }
 

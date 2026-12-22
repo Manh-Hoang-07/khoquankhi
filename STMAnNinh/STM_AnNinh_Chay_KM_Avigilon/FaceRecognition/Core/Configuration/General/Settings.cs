@@ -29,6 +29,7 @@ using STM_AnNinh.Data.Repository;
 using STM_AnNinh.Models.Settings;
 using STM_AnNinh.Core.Stores;
 using STM_AnNinh.Core.Logging;
+using STM_AnNinh.Core.Common;
 
 namespace STM_AnNinh.Core
 {
@@ -179,7 +180,7 @@ namespace STM_AnNinh.Core
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString());
+                MessageBox.Show(UserError.Text(ex));
                 AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong GhiFileCauHinh", ex);
             }
         }

@@ -303,7 +303,7 @@ namespace STM_AnNinh.Core.Logging
         static void WriteDb(LogEntry e)
         {
             Configuration configs = DatabaseReady ? AppState.configs : null;
-            if (configs == null || configs.Repo == null) throw new InvalidOperationException("Chưa kết nối CSDL");
+            if (configs == null || configs.Repo == null) throw new UserMessageException("Chưa kết nối CSDL");
             configs.Repo.Logs.Write(e);
         }
         #endregion

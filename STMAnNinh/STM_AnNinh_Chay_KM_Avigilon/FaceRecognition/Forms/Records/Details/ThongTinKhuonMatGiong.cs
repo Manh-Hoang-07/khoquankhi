@@ -200,7 +200,7 @@ namespace STM_AnNinh.Forms.Records.Details
             catch (Exception ex)
             {
                 AppLog.Add(LogType.Error, LogModule.UI, "Không lưu được ảnh khuôn mặt", ex);
-                MessageBox.Show(this, ex.Message);
+                MessageBox.Show(this, UserError.Text(ex));
             }
         }
 

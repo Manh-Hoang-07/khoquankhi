@@ -137,7 +137,7 @@ namespace STM_AnNinh.Core.Services
             }
             catch (Exception ex)
             {
-                ErrorReporter.Report(ex.ToString());
+                ErrorReporter.Report(UserError.Text(ex));
             }
         }
 
@@ -178,7 +178,7 @@ namespace STM_AnNinh.Core.Services
             }
             catch (Exception ex)
             {
-                ErrorReporter.Report(ex.ToString());
+                ErrorReporter.Report(UserError.Text(ex));
             }
             return false;
         }
@@ -325,7 +325,7 @@ namespace STM_AnNinh.Core.Services
             }
             catch (Exception ex)
             {
-                ErrorReporter.Report(ex.ToString());
+                ErrorReporter.Report(UserError.Text(ex));
 
                 return false;
             }
@@ -363,7 +363,7 @@ namespace STM_AnNinh.Core.Services
             }
             catch (Exception ex)
             {
-                ErrorReporter.Report(ex.ToString());
+                ErrorReporter.Report(UserError.Text(ex));
 
                 return false;
             }

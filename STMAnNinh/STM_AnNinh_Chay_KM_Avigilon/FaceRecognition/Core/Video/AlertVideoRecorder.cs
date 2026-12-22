@@ -7,6 +7,7 @@ using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 using STM_AnNinh.Core.Imaging;
 using STM_AnNinh.Core.Logging;
+using STM_AnNinh.Core.Common;
 
 namespace STM_AnNinh.Core.Video
 {
@@ -153,7 +154,7 @@ namespace STM_AnNinh.Core.Video
         {
             string error;
             try { error = ImageService.ghiHinhFileMp4(link, s.Output, s.Seconds, fileOffset); }
-            catch (Exception ex) { error = ex.Message; }
+            catch (Exception ex) { error = UserError.Text(ex); }
 
             List<string> shared;
             lock (gate)
@@ -196,7 +197,7 @@ namespace STM_AnNinh.Core.Video
             catch (Exception ex)
             {
                 AppLog.Add(LogType.Warning, LogModule.Camera, "Không tạo được video cảnh báo dùng chung", ex, new { camera = cameraName, source = source, target = target });
-                return "Không tạo được file video: " + ex.Message;
+                return "Không tạo được file video: " + UserError.Text(ex);
             }
         }
 

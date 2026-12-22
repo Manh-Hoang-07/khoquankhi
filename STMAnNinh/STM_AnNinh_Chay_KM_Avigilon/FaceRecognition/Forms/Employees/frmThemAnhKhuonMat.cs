@@ -94,7 +94,7 @@ namespace STM_AnNinh.Forms.Employees
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString());
+                MessageBox.Show(UserError.Text(ex));
                 AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong btnOK_Click", ex);
             }
         }
@@ -143,7 +143,7 @@ namespace STM_AnNinh.Forms.Employees
             catch (Exception ex)
             {
                 AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong btnMoFile_Click", ex);
-                MessageBox.Show((StaticPool.language != "en-US" ? "Lỗi service nhận dạng khuôn mặt:\n" : "Face recognition service error:\n") + ex.Message);
+                MessageBox.Show((StaticPool.language != "en-US" ? "Lỗi service nhận dạng khuôn mặt:\n" : "Face recognition service error:\n") + UserError.Text(ex));
             }
             finally
             {

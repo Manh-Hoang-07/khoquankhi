@@ -3,6 +3,7 @@ using System.Drawing;
 using System.IO;
 using System.Net;
 using System.Threading.Tasks;
+using STM_AnNinh.Core.Common;
 
 namespace STM_AnNinh.Core.Maps
 {
@@ -62,7 +63,7 @@ namespace STM_AnNinh.Core.Maps
                 }
                 catch (Exception ex)
                 {
-                    return ex.Message;
+                    return UserError.Text(ex);
                 }
             });
         }

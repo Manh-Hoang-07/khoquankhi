@@ -7,6 +7,7 @@ using System.Text.RegularExpressions;
 using Npgsql;
 using STM_AnNinh.Core.Logging;
 using STM_AnNinh.Core.Stores;
+using STM_AnNinh.Core.Common;
 
 namespace STM_AnNinh.Core.Backup
 {
@@ -51,7 +52,7 @@ namespace STM_AnNinh.Core.Backup
         {
             warning = null;
             if (string.IsNullOrWhiteSpace(settings.Folder))
-                throw new InvalidOperationException("Chưa chọn thư mục lưu bản sao lưu.");
+                throw new UserMessageException("Chưa chọn thư mục lưu bản sao lưu.");
             Directory.CreateDirectory(settings.Folder);
 
             DateTime now = DateTime.Now;
@@ -84,11 +85,11 @@ namespace STM_AnNinh.Core.Backup
                 }
                 catch (Exception ex)
                 {
-                    warnings.Add("Không chép được sang nơi lưu thứ hai: " + ex.Message);
+                    warnings.Add("Không chép được sang nơi lưu thứ hai: " + UserError.Text(ex));
                 }
             }
             try { Rotate(settings.Folder, cfg.Database, settings); }
-            catch (Exception ex) { warnings.Add("Không dọn được bản cũ: " + ex.Message); }
+            catch (Exception ex) { warnings.Add("Không dọn được bản cũ: " + UserError.Text(ex)); }
 
             if (warnings.Count > 0) warning = string.Join("\r\n", warnings);
             AppLog.Add(LogType.Info, LogModule.Db, "Đã sao lưu CSDL", data: new { file = target, warning });

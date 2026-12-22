@@ -199,7 +199,7 @@ namespace STM_AnNinh.Forms.Vehicles
             }
             catch (Exception ex)
             {
-                lblStatus.Text = ReportText.T("Không dán được ảnh: ", "Could not paste the image: ") + ex.Message;
+                lblStatus.Text = ReportText.T("Không dán được ảnh: ", "Could not paste the image: ") + UserError.Text(ex);
             }
         }
 
@@ -240,7 +240,7 @@ namespace STM_AnNinh.Forms.Vehicles
             {
                 if (my != session || IsDisposed) return;
                 AppLog.Add(LogType.Error, LogModule.UI, "Nhận dạng biển số từ ảnh", ex);
-                lblStatus.Text = ReportText.T("Lỗi: ", "Error: ") + ex.Message + ReportText.T(" — có thể nhập biển số bằng tay.", " — you can type the plate manually.");
+                lblStatus.Text = ReportText.T("Lỗi: ", "Error: ") + UserError.Text(ex) + ReportText.T(" — có thể nhập biển số bằng tay.", " — you can type the plate manually.");
             }
             finally
             {

@@ -90,7 +90,7 @@ namespace STM_AnNinh.Forms.Main
             catch (Exception ex)
             {
                 AppLog.Add(LogType.Error, LogModule.UI, "Mở báo cáo", ex);
-                MessageBox.Show(this, ex.Message, StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(this, UserError.Text(ex), StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 

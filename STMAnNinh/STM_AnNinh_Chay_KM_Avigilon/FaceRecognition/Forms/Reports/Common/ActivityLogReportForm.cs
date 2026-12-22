@@ -209,7 +209,7 @@ namespace STM_AnNinh.Forms.Reports.Common
             catch (Exception ex)
             {
                 AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong ExportList", ex);
-                MessageBox.Show(this, ex.Message);
+                MessageBox.Show(this, UserError.Text(ex));
             }
             finally
             {

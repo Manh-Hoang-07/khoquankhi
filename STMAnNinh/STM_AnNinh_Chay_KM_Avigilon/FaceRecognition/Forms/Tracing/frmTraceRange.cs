@@ -5,6 +5,7 @@ using STM_AnNinh.Core.Logging;
 using STM_AnNinh.Core.Maps;
 using STM_AnNinh.Core.Reports;
 using STM_AnNinh.Core.Tracing;
+using STM_AnNinh.Core.Common;
 
 namespace STM_AnNinh.Forms.Tracing
 {
@@ -101,7 +102,7 @@ namespace STM_AnNinh.Forms.Tracing
             catch (Exception ex)
             {
                 AppLog.Add(LogType.Error, LogModule.UI, "Lỗi khi truy vết", ex);
-                if (!owner.IsDisposed) Message(owner, ReportText.T("Không truy vết được: ", "Trace failed: ") + ex.Message);
+                if (!owner.IsDisposed) Message(owner, ReportText.T("Không truy vết được: ", "Trace failed: ") + UserError.Text(ex));
             }
             finally
             {

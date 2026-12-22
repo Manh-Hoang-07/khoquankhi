@@ -51,7 +51,7 @@ namespace STM_AnNinh.Forms.Employees
             catch (Exception ex)
             {
                 AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong PersonRegistration.Register", ex);
-                MessageBox.Show(owner, (en ? "Could not add the person: " : "Không thêm được người: ") + ex.Message, StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(owner, (en ? "Could not add the person: " : "Không thêm được người: ") + UserError.Text(ex), StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return false;
             }
         }
