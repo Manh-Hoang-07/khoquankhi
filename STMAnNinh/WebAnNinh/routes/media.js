@@ -26,7 +26,7 @@ router.get(/^\/remote-media\/([A-Za-z0-9.-]+(?::\d{1,5})?)\/([a-f0-9]{16})\/(.+)
 function forward(req, res, target, onDenied) {
     var headers = {};
     ['range', 'if-modified-since', 'if-none-match'].forEach(function (h) { if (req.headers[h]) headers[h] = req.headers[h]; });
-    var upstream = http.get(Object.assign({ headers: headers, timeout: TIMEOUT }, target), function (remote) {
+    var upstream = http.request(Object.assign({ method: req.method, headers: headers, timeout: TIMEOUT }, target), function (remote) {
         if (remote.statusCode === 401 && onDenied) {
             remote.resume();
             return onDenied();
@@ -45,6 +45,7 @@ function forward(req, res, target, onDenied) {
         console.log('Không tải được ảnh/video từ máy ' + target.host + ':' + target.port + ': ' + err.message);
         if (!res.headersSent) res.sendStatus(404); else res.destroy();
     });
+    upstream.end();
     res.on('close', function () { upstream.destroy(); });   // người xem đóng giữa chừng (tua video)
 }
 

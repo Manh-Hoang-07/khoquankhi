@@ -6,6 +6,7 @@
     var sources = {};   // id nút video -> { url, missing: câu báo khi không phát được }
     var labels = {};    // id nút video -> chữ ban đầu trên nút
     var shown = null;   // id nút đang xem video
+    var eventVersion = 0;
     $(video).closest('.modal').find('.btn-video').each(function () { labels[this.id] = $(this).text(); });
 
     // hiện lại ảnh (hoặc khung zoom nếu đang bật zoom) thay cho video
@@ -19,6 +20,14 @@
         shown = null;
     }
 
+    function resetVideoButtons() {
+        Object.keys(labels).forEach(function (id) {
+            var button = document.getElementById(id);
+            button.disabled = false;
+            button.textContent = labels[id];
+        });
+    }
+
     // video của máy ghi hình: báo máy chủ cắt sẵn đoạn ngay khi mở cửa sổ, bấm nút đỡ phải chờ
     function precut(url) {
         if (url && url.indexOf('?from=') > 0) fetch(url, { method: 'HEAD' }).catch(function () {});
@@ -26,6 +35,8 @@
 
     // gọi khi mở cửa sổ (xóa dữ liệu của sự kiện trước) và khi có đường dẫn video / tọa độ
     window.setEventMedia = function (videoUrl, gps) {
+        eventVersion++;
+        resetVideoButtons();
         showImage();
         // chỉ tải khi bấm nút xem (máy chủ phải cắt đoạn video, không làm sẵn cho mọi cửa sổ mở ra)
         video.removeAttribute('autoplay');
@@ -83,17 +94,42 @@
     }
     $(video).closest('.modal').on('shown.bs.modal', drawMap);
 
-    window.xemvideoClick = function (button) {
+    window.xemvideoClick = async function (button) {
         var id = button ? button.id : 'btnVideo';
         var watching = shown === id && !video.hidden;
         showImage();
         if (watching || !sources[id]) return;
         if (!sources[id].url) { alert(sources[id].missing); return; }
+        var version = eventVersion;
+        var control = document.getElementById(id);
+        control.disabled = true;
+        control.textContent = 'Đang kiểm tra video...';
+        try {
+            var response = await fetch(sources[id].url, { method: 'HEAD', cache: 'no-store' });
+            if (version !== eventVersion) return;
+            if (response.status !== 200) {
+                var recording = false;
+                try {
+                    var partial = await fetch(sources[id].url + '.part.mp4', { method: 'HEAD', cache: 'no-store' });
+                    recording = partial.status === 200;
+                } catch (e) { /* video không sẵn sàng */ }
+                if (version === eventVersion)
+                    alert(recording ? 'Video cảnh báo đang được ghi, hãy thử lại sau ít phút.' : sources[id].missing);
+                return;
+            }
+        } catch (e) {
+            if (version === eventVersion) alert(sources[id].missing);
+            return;
+        } finally {
+            control.disabled = false;
+            if (version === eventVersion && shown !== id) control.textContent = labels[id];
+        }
+        if (version !== eventVersion) return;
         shown = id;
         video.setAttribute('src', sources[id].url);
         $('#xemAnh, #divZoomAnh').prop('hidden', true);
         video.hidden = false;
-        $('#' + id).text('Đang tải video...');
+        control.textContent = 'Đang tải video...';
         video.load();
         var playing = video.play();
         if (playing && playing.catch) playing.catch(function () {});
@@ -111,5 +147,9 @@
         alert(message);
     }, true);
 
-    $(video).closest('.modal').on('hidden.bs.modal', function () { video.pause(); });
+    $(video).closest('.modal').on('hidden.bs.modal', function () {
+        eventVersion++;
+        resetVideoButtons();
+        video.pause();
+    });
 })();
