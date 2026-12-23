@@ -38,7 +38,7 @@ namespace STM_AnNinh.Cameras
     {
         #region Task nhan dang AI nguoi
         private int numOfHeadTask = 0;
-        private void NhanDangAINguoi(bool isCoChupAnhVungCam, bool isCoChupAnhDD, bool isCoChupAnhRoiDi, string anhChupYeuCauNDNguoi, DateTime ngayGio, Rectangle recGioiHan)
+        private void NhanDangAINguoi(bool isCoChupAnhVungCam, bool isCoChupAnhDD, bool isCoChupAnhRoiDi, string anhChupYeuCauNDNguoi, DateTime ngayGio, Rectangle recGioiHan, bool canDeleteFrame)
         {
             try
             {
@@ -116,7 +116,9 @@ namespace STM_AnNinh.Cameras
                                 }
                                 else
                                 {
-                                    XoaFileAnToan(anhChupYeuCauNDNguoi);
+                                    // cảnh báo rời đi vẽ trên chính khung hình không có người, XuLyRoiDi bên dưới còn cần ảnh
+                                    if (canDeleteFrame && !isCoChupAnhRoiDi)
+                                        XoaFileAnToan(anhChupYeuCauNDNguoi);
                                 }
                             }
 
@@ -127,17 +129,20 @@ namespace STM_AnNinh.Cameras
                         }
                         else
                         {
-                            XoaFileAnToan(anhChupYeuCauNDNguoi);
+                            if (canDeleteFrame)
+                                XoaFileAnToan(anhChupYeuCauNDNguoi);
                         }
                     }
                     else
                     {
-                        XoaFileAnToan(anhChupYeuCauNDNguoi);
+                        if (canDeleteFrame)
+                            XoaFileAnToan(anhChupYeuCauNDNguoi);
                     }
                 }
                 else
                 {
-                    XoaFileAnToan(anhChupYeuCauNDNguoi);
+                    if (canDeleteFrame)
+                        XoaFileAnToan(anhChupYeuCauNDNguoi);
                 }
 
                 AppLog.Add(LogType.Debug, LogModule.AI, "end NDNGUOI", data: new { cameraId = currentCamera.ID, cameraName = currentCamera.Name, ngayGio = ngayGio.ToString("dd/MM/yyyy HH:mm:ss.fff") });

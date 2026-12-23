@@ -47,7 +47,7 @@ namespace STM_AnNinh.Cameras
         // ảnh đang chờ AI biển số: worker chưa được dọn. Chỉ ảnh đọc ra biển số mới vào listFileCoDuLieu_BSs
         private readonly ConcurrentDictionary<string, string> platePendingFrames = new ConcurrentDictionary<string, string>();
 
-        private async Task NhanDangBienSo(AnhChupNhanDang anhChupYeuCauNDBS, Rectangle recGioiHan)
+        private async Task NhanDangBienSo(AnhChupNhanDang anhChupYeuCauNDBS, Rectangle recGioiHan, bool canDeleteFrame)
         {
             try
             {
@@ -328,17 +328,20 @@ namespace STM_AnNinh.Cameras
                             }
                             else
                             {
-                                XoaFileAnToan(anhChupYeuCauNDBS.pathAnhChup);
+                                if (canDeleteFrame)
+                                    XoaFileAnToan(anhChupYeuCauNDBS.pathAnhChup);
                             }
                         }
                         else
                         {
-                            XoaFileAnToan(anhChupYeuCauNDBS.pathAnhChup);
+                            if (canDeleteFrame)
+                                XoaFileAnToan(anhChupYeuCauNDBS.pathAnhChup);
                         }
                     }
                     else
                     {
-                        XoaFileAnToan(anhChupYeuCauNDBS.pathAnhChup);
+                        if (canDeleteFrame)
+                            XoaFileAnToan(anhChupYeuCauNDBS.pathAnhChup);
                     }
                     #endregion
 

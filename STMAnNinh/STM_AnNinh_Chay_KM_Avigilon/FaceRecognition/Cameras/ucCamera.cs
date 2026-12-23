@@ -1141,7 +1141,10 @@ namespace STM_AnNinh.Cameras
                                             }
                                         }
 
-                                        Task.Run(() => NhanDangBienSo(anhChupYeuCauNDBS, recGioiHan));
+                                        // như khói cháy: ảnh dùng chung với AI khác thì không xóa sớm, để worker dọn file (chừa ảnh có sự kiện)
+                                        bool plateOnly = !(isCoChupAnhKM || isCoChupAnhKC || isCoChupAnhVK || isCoChupAnhVungCam || isCoChupAnhDD
+                                            || isCoChupAnhRoiDi || isCoChupAnhNga || isCoChupAnhDanhNhau);
+                                        Task.Run(() => NhanDangBienSo(anhChupYeuCauNDBS, recGioiHan, plateOnly));
                                     }
                                     #endregion
 
@@ -1159,7 +1162,9 @@ namespace STM_AnNinh.Cameras
                                             }
                                         }
 
-                                        Task.Run(() => NhanDangAINguoi(isCoChupAnhVungCam, isCoChupAnhDD, isCoChupAnhRoiDi, anhGoc, ngayGio, recGioiHan));
+                                        bool personOnly = !(isCoChupAnhKM || isCoChupAnhBS || isCoChupAnhKC || isCoChupAnhVK
+                                            || isCoChupAnhNga || isCoChupAnhDanhNhau);
+                                        Task.Run(() => NhanDangAINguoi(isCoChupAnhVungCam, isCoChupAnhDD, isCoChupAnhRoiDi, anhGoc, ngayGio, recGioiHan, personOnly));
                                     }
                                     #endregion
 
