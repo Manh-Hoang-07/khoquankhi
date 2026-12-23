@@ -22,6 +22,8 @@ namespace STM_CanhBao.Forms.Setup.Devices
         public frmTuKyThuat()
         {
             InitializeComponent();
+            // Danh sách kênh là số: phải khai kiểu, nếu không giá trị vừa chọn bị lưu thành chữ và ô hiện lại 0
+            colKenh.ValueType = typeof(int);
             // kiểu dáng viết trong Designer; ở đây chỉ gán icon xóa (vẽ bằng GDI+) và đánh lại STT khi thêm/xóa dòng
             iconXoa = AppTheme.DeleteBitmap;
             colXoaBaoDong.Image = iconXoa;
