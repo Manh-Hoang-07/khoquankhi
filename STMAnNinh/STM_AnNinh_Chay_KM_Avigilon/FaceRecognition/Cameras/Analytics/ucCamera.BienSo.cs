@@ -44,11 +44,16 @@ namespace STM_AnNinh.Cameras
         ConcurrentQueue<ObjectBS_ElasticSearch> hangDoiLuuES = new ConcurrentQueue<ObjectBS_ElasticSearch>();
         ConcurrentDictionary<string, DateTime> DanhSachBienSoOkGanNhat = new ConcurrentDictionary<string, DateTime>();
         private int numOfANPRTask = 0;
+        // ảnh đang chờ AI biển số: worker chưa được dọn. Chỉ ảnh đọc ra biển số mới vào listFileCoDuLieu_BSs
+        private readonly ConcurrentDictionary<string, string> platePendingFrames = new ConcurrentDictionary<string, string>();
 
         private async Task NhanDangBienSo(AnhChupNhanDang anhChupYeuCauNDBS, Rectangle recGioiHan)
         {
             try
             {
+                // đánh dấu ngay từ đầu để worker dọn file (xóa ảnh sau 10s) không xóa mất ảnh khi AI phản hồi chậm
+                platePendingFrames.TryAdd(anhChupYeuCauNDBS.pathAnhChup, anhChupYeuCauNDBS.pathAnhChup);
+
                 Action myaction = () =>
                 {
                     Stopwatch stopwatch = new Stopwatch();
@@ -56,10 +61,6 @@ namespace STM_AnNinh.Cameras
                     AppLog.Add(LogType.Debug, LogModule.AI, "start NDBS", data: new { cameraId = currentCamera.ID, cameraName = currentCamera.Name, ngayGio = anhChupYeuCauNDBS.ngayGio.ToString("dd/MM/yyyy HH:mm:ss.fff") });
 
                     Interlocked.Increment(ref numOfANPRTask);
-
-                    // Đánh dấu ảnh đang được xử lý biển số ngay từ đầu để worker dọn file (xóa ảnh sau 10s)
-                    // không xóa mất ảnh khi AI phản hồi chậm.
-                    listFileCoDuLieu_BSs.TryAdd(anhChupYeuCauNDBS.pathAnhChup, anhChupYeuCauNDBS.pathAnhChup);
 
                     if (!File.Exists(anhChupYeuCauNDBS.pathAnhChup))
                     {
@@ -358,6 +359,7 @@ namespace STM_AnNinh.Cameras
             }
             finally
             {
+                platePendingFrames.TryRemove(anhChupYeuCauNDBS.pathAnhChup, out _);
                 Interlocked.Decrement(ref numOfANPRTask);
             }
         }

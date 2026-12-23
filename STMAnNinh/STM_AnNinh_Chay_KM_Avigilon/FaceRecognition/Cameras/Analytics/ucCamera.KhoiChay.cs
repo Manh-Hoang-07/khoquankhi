@@ -80,6 +80,7 @@ namespace STM_AnNinh.Cameras
                     }));
                     // xử lý sau khi đủ các vùng: box của cả lượt gửi SigLIP một lần
                     bool coPhatHien = XuLyKetQuaKhoiChay(anh, ngayGio, gioiHan, kqs);
+                    pendingFireFrame = null;    // đã đọc xong ảnh, bỏ cờ trước khi tự xóa
                     // các vùng dùng chung một ảnh: chỉ xóa khi tất cả đã xong, không vùng nào lỗi và không phát hiện gì
                     if (duocXoaAnh && !coPhatHien && kqs.All(k => !k.Loi))
                         XoaFileAnToan(anh);

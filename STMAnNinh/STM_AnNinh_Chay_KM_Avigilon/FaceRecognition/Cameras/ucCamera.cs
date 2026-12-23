@@ -523,8 +523,9 @@ namespace STM_AnNinh.Cameras
         {
             try
             {
-                // ảnh dùng chung nhiều AI: AI khác không thấy gì cũng không được xóa ảnh đã có sự kiện khói cháy / vũ khí
-                if (!string.IsNullOrEmpty(path) && !fireWeaponEventFrames.ContainsKey(path) && File.Exists(path))
+                // ảnh dùng chung nhiều AI: AI khác không thấy gì cũng không được xóa ảnh mà khói cháy / vũ khí còn chờ AI
+                // hoặc đã có sự kiện. Xét pendingFireFrame trước: lượt khói cháy đánh dấu sự kiện xong mới bỏ cờ chờ
+                if (!string.IsNullOrEmpty(path) && path != pendingFireFrame && !fireWeaponEventFrames.ContainsKey(path) && File.Exists(path))
                     File.Delete(path);
             }
             catch (UnauthorizedAccessException) { }
@@ -566,7 +567,8 @@ namespace STM_AnNinh.Cameras
 
             foreach (FileChoXoa fileChoXoa in listFileChoXoas.Keys)
             {
-                if (fileChoXoa.ngaygio > gioiHan || fileChoXoa.fileanh == pendingFireFrame)
+                // khói cháy / AI biển số còn chờ AI thì chưa xét, để lượt dọn sau
+                if (fileChoXoa.ngaygio > gioiHan || fileChoXoa.fileanh == pendingFireFrame || platePendingFrames.ContainsKey(fileChoXoa.fileanh))
                     continue;
 
                 DateTime outDT;
@@ -1081,6 +1083,43 @@ namespace STM_AnNinh.Cameras
                                     }
                                     #endregion
 
+                                    #region khói cháy, vũ khí
+                                    // gửi trước AI biển số / người: đánh dấu pendingFireFrame rồi thì hai AI đó không xóa được ảnh
+                                    if (isCoChupAnhKC || isCoChupAnhVK)
+                                    {
+                                        fileChoXoa.isCoNDChay = true;
+                                        Rectangle recGioiHan = new Rectangle(0, 0, 0, 0);
+
+                                        Rectangle[] cacVung;
+                                        if (isCoChupAnhKC && hieuUngAIs.chiaNhoKhungHinh)
+                                        {
+                                            // chỉ đọc phần đầu file lấy kích thước, không giải mã cả ảnh
+                                            using (var luong = new FileStream(anhGoc, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
+                                            using (Image image = Image.FromStream(luong, false, false))
+                                            {
+                                                // Lấy thông số width và height
+                                                int width = image.Width;
+                                                int height = image.Height;
+                                                cacVung = new Rectangle[]
+                                                {
+                                                    new Rectangle(0, 0, (int)(width * 0.7), (int)(height * 0.7)),
+                                                    new Rectangle((int)(width * 0.3), 0, (int)(width * 0.7), (int)(height * 0.7)),
+                                                    new Rectangle((int)(width * 0.3), (int)(height * 0.3), (int)(width * 0.7), (int)(height * 0.7)),
+                                                    new Rectangle(0, (int)(height * 0.3), (int)(width * 0.7), (int)(height * 0.7))
+                                                };
+                                            }
+                                        }
+                                        else
+                                        {
+                                            cacVung = new Rectangle[] { recGioiHan };
+                                        }
+                                        // ảnh gốc dùng chung với AI khác thì không xóa sớm (AI kia còn đọc), để worker dọn file xử lý sau
+                                        bool chiCoKhoiChay = !(isCoChupAnhKM || isCoChupAnhBS || isCoChupAnhVungCam || isCoChupAnhDD
+                                            || isCoChupAnhRoiDi || isCoChupAnhNga || isCoChupAnhDanhNhau);
+                                        GuiNhanDangKhoiChay(anhGoc, ngayGio, cacVung, isCoChupAnhKC && hieuUngAIs.reCheck, hieuUngAIs.gioiHan, chiCoKhoiChay, isCoChupAnhKC, isCoChupAnhVK);
+                                    }
+                                    #endregion
+
                                     #region ndbs
                                     if (isCoChupAnhBS)
                                     {
@@ -1121,42 +1160,6 @@ namespace STM_AnNinh.Cameras
                                         }
 
                                         Task.Run(() => NhanDangAINguoi(isCoChupAnhVungCam, isCoChupAnhDD, isCoChupAnhRoiDi, anhGoc, ngayGio, recGioiHan));
-                                    }
-                                    #endregion
-
-                                    #region khói cháy, vũ khí
-                                    if (isCoChupAnhKC || isCoChupAnhVK)
-                                    {
-                                        fileChoXoa.isCoNDChay = true;
-                                        Rectangle recGioiHan = new Rectangle(0, 0, 0, 0);
-
-                                        Rectangle[] cacVung;
-                                        if (isCoChupAnhKC && hieuUngAIs.chiaNhoKhungHinh)
-                                        {
-                                            // chỉ đọc phần đầu file lấy kích thước, không giải mã cả ảnh
-                                            using (var luong = new FileStream(anhGoc, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
-                                            using (Image image = Image.FromStream(luong, false, false))
-                                            {
-                                                // Lấy thông số width và height
-                                                int width = image.Width;
-                                                int height = image.Height;
-                                                cacVung = new Rectangle[]
-                                                {
-                                                    new Rectangle(0, 0, (int)(width * 0.7), (int)(height * 0.7)),
-                                                    new Rectangle((int)(width * 0.3), 0, (int)(width * 0.7), (int)(height * 0.7)),
-                                                    new Rectangle((int)(width * 0.3), (int)(height * 0.3), (int)(width * 0.7), (int)(height * 0.7)),
-                                                    new Rectangle(0, (int)(height * 0.3), (int)(width * 0.7), (int)(height * 0.7))
-                                                };
-                                            }
-                                        }
-                                        else
-                                        {
-                                            cacVung = new Rectangle[] { recGioiHan };
-                                        }
-                                        // ảnh gốc dùng chung với AI khác thì không xóa sớm (AI kia còn đọc), để worker dọn file xử lý sau
-                                        bool chiCoKhoiChay = !(isCoChupAnhKM || isCoChupAnhBS || isCoChupAnhVungCam || isCoChupAnhDD
-                                            || isCoChupAnhRoiDi || isCoChupAnhNga || isCoChupAnhDanhNhau);
-                                        GuiNhanDangKhoiChay(anhGoc, ngayGio, cacVung, isCoChupAnhKC && hieuUngAIs.reCheck, hieuUngAIs.gioiHan, chiCoKhoiChay, isCoChupAnhKC, isCoChupAnhVK);
                                     }
                                     #endregion
 
