@@ -259,7 +259,7 @@
     <value>173, 20</value>
   </data>
   <data name="chkDuLieuLuuTam.Text" xml:space="preserve">
-    <value>Temporarily saved data</value>
+    <value>Temporarily deleted</value>
   </data>
   <data name="lblTieuDe.Text" xml:space="preserve">
     <value>IMAGE</value>
@@ -314,5 +314,11 @@
   </data>
   <data name="$this.Text" xml:space="preserve">
     <value>SECURITY EVENTS</value>
+  </data>
+  <data name="cmiKhoiPhuc.Size" type="System.Drawing.Size, System.Drawing">
+    <value>160, 22</value>
+  </data>
+  <data name="cmiKhoiPhuc.Text" xml:space="preserve">
+    <value>Restore</value>
   </data>
 </root>

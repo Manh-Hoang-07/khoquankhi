@@ -54,6 +54,7 @@
             this.contextMenuStrip1 = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.cmiCopyAnh = new System.Windows.Forms.ToolStripMenuItem();
             this.cmiXoaDuLieu = new System.Windows.Forms.ToolStripMenuItem();
+            this.cmiKhoiPhuc = new System.Windows.Forms.ToolStripMenuItem();
             this.cmiXacNhanXuLy = new System.Windows.Forms.ToolStripMenuItem();
             this.cmiGhiChu = new System.Windows.Forms.ToolStripMenuItem();
             this.label3 = new System.Windows.Forms.Label();
@@ -317,9 +318,11 @@
             this.contextMenuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.cmiCopyAnh,
             this.cmiXoaDuLieu,
+            this.cmiKhoiPhuc,
             this.cmiXacNhanXuLy,
             this.cmiGhiChu});
             this.contextMenuStrip1.Name = "contextMenuStrip1";
+            this.contextMenuStrip1.Opening += new System.ComponentModel.CancelEventHandler(this.contextMenuStrip1_Opening);
             // 
             // cmiCopyAnh
             // 
@@ -332,6 +335,12 @@
             resources.ApplyResources(this.cmiXoaDuLieu, "cmiXoaDuLieu");
             this.cmiXoaDuLieu.Name = "cmiXoaDuLieu";
             this.cmiXoaDuLieu.Click += new System.EventHandler(this.cmiXoaDuLieu_Click);
+            // 
+            // cmiKhoiPhuc
+            // 
+            resources.ApplyResources(this.cmiKhoiPhuc, "cmiKhoiPhuc");
+            this.cmiKhoiPhuc.Name = "cmiKhoiPhuc";
+            this.cmiKhoiPhuc.Click += new System.EventHandler(this.cmiKhoiPhuc_Click);
             // 
             // cmiXacNhanXuLy
             // 
@@ -526,6 +535,7 @@
             this.chkDuLieuLuuTam.Margin = new System.Windows.Forms.Padding(0, 24, 8, 6);
             this.chkDuLieuLuuTam.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left;
             this.chkDuLieuLuuTam.UseVisualStyleBackColor = true;
+            this.chkDuLieuLuuTam.CheckedChanged += new System.EventHandler(this.chkDuLieuLuuTam_CheckedChanged);
             // 
             // timkiemWorker
             // 
@@ -1245,6 +1255,7 @@
         private System.Windows.Forms.ContextMenuStrip contextMenuStrip1;
         private System.Windows.Forms.ToolStripMenuItem cmiCopyAnh;
         private System.Windows.Forms.ToolStripMenuItem cmiXoaDuLieu;
+        private System.Windows.Forms.ToolStripMenuItem cmiKhoiPhuc;
         private FontAwesome.Sharp.IconButton btnFind;
         private System.Windows.Forms.ToolStripMenuItem btnXuatExcell;
         private STM_KhaiThac_AnNinh.Core.Common.ComboLoc cbxLoaiBaoCao;

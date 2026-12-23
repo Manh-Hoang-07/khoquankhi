@@ -207,7 +207,10 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
                 picLoading.Visible = true;
 
                 if (!timkiemWorker.IsBusy)
+                {
+                    chkDuLieuLuuTam.Enabled = false;   // tải xong danh sách mới cho đổi tiếp
                     timkiemWorker.RunWorkerAsync();
+                }
 
 
                 printTitle1 = StaticPool.language != "en-US" ? "Từ " : "From: " + dateFrom.ToString("dd/MM/yyyy HH:mm:ss") + StaticPool.language != "en-US" ? " đến " : " to " + dateTo.ToString("dd/MM/yyyy HH:mm:ss");
@@ -367,6 +370,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
         private void timkiemWorker_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
         {
             picLoading.Visible = false;
+            chkDuLieuLuuTam.Enabled = true;
             tongsoBanGhi = (int)Math.Min(tongSoTimThay, int.MaxValue);
             if (tongsoBanGhi > 0)
             {
@@ -639,44 +643,84 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
         
         private void cmiXoaDuLieu_Click(object sender, EventArgs e)
         {
+            if (!xacNhanXoa) DoiTrangThaiXoaTam(true);
+        }
+
+        private void cmiKhoiPhuc_Click(object sender, EventArgs e)
+        {
+            if (xacNhanXoa) DoiTrangThaiXoaTam(false);
+        }
+
+        // đang xem danh sách xóa tạm thì chỉ có Khôi phục, danh sách bình thường thì chỉ có Xóa
+        private void contextMenuStrip1_Opening(object sender, CancelEventArgs e)
+        {
+            cmiXoaDuLieu.Visible = !xacNhanXoa;
+            cmiKhoiPhuc.Visible = xacNhanXoa;
+        }
+
+        private void chkDuLieuLuuTam_CheckedChanged(object sender, EventArgs e)
+        {
+            btnFind_Click(null, null);
+        }
+
+        /// <summary>Xóa tạm (xoa = true) hoặc khôi phục các dòng đang chọn.</summary>
+        private void DoiTrangThaiXoaTam(bool xoa)
+        {
             try
             {
-                if (AccessManager.currentUser.Has("event_report.delete"))
+                if (!AccessManager.currentUser.Has("event_report.delete"))
                 {
-                    frmQuestion frm = new frmQuestion();
-                    frm.Message = StaticPool.language != "en-US" ? "Bạn có chắc muốn xóa thông tin này ?" : "Are you sure you want to delete this information?";
-                    if (frm.ShowDialog() == DialogResult.OK && dataGridView.SelectedRows.Count > 0)
+                    frmMessage msg = new frmMessage();
+                    msg.Message = ReportText.T("Tài khoản của bạn không được quyền thao tác này", "Your account is not authorized to do this");
+                    msg.ShowDialog();
+                    return;
+                }
+
+                var rows = dataGridView.SelectedRows.Cast<DataGridViewRow>().ToList();
+                if (rows.Count == 0) return;
+
+                frmQuestion frm = new frmQuestion();
+                frm.Message = xoa
+                    ? string.Format(ReportText.T("Xóa tạm {0} bản ghi đã chọn? Có thể khôi phục lại ở mục \"Xóa tạm\".", "Temporarily delete {0} selected record(s)? They can be restored from \"Temporarily deleted\"."), rows.Count)
+                    : string.Format(ReportText.T("Khôi phục {0} bản ghi đã chọn?", "Restore {0} selected record(s)?"), rows.Count);
+                if (frm.ShowDialog() != DialogResult.OK) return;
+
+                int done = 0;
+                foreach (DataGridViewRow row in rows)
+                {
+                    Int64 idEvent = Convert.ToInt64(row.Cells["IDEventColumn"].Value.ToString());
+                    string bangEvent = row.Cells["BangEventColumn"].Value.ToString();
+                    var sets = new Dictionary<string, object> { { "XacNhanXoa", xoa } };
+                    if (AppState.Database.Try(() => AppState.configs.Repo.Reports.UpdateEvent(bangEvent, idEvent, sets)))
                     {
-                        foreach (DataGridViewRow row in dataGridView.SelectedRows)
-                        {
-                            Int64 idFaceEvent = Convert.ToInt64(row.Cells["IDEventColumn"].Value.ToString());
-                            string bangEvent = dataGridView.CurrentRow.Cells["BangEventColumn"].Value.ToString();
-                            var sets = new Dictionary<string, object> { { "XacNhanXoa", true } };
-
-                            if (AppState.Database.Try(() => AppState.configs.Repo.Reports.UpdateEvent(bangEvent, idFaceEvent, sets)))
-                            {
-                                dataGridView.Rows.RemoveAt(row.Index);
-                            }
-                        }
-
-                        hienThongTin(dataGridView.CurrentRow);
+                        dataGridView.Rows.Remove(row);
+                        done++;
                     }
                 }
+
+                if (done > 0)
+                    ActivityLog.Record("report", xoa ? "event.delete" : "event.restore",
+                        (xoa ? "Xóa tạm " : "Khôi phục ") + done + " sự kiện an ninh", permission: "event_report.delete");
+                if (done < rows.Count)
+                    MessageBox.Show(string.Format(ReportText.T("Không lưu được {0}/{1} bản ghi.", "Could not save {0}/{1} record(s)."), rows.Count - done, rows.Count),
+                        StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+
+                if (dataGridView.CurrentRow != null) hienThongTin(dataGridView.CurrentRow);
                 else
                 {
-                    frmMessage frm = new frmMessage();
-                    frm.Message = StaticPool.language != "en-US" ?  "Tài khoản của bạn không được quyền thao tác này" : "Your account is not authorized to do this";
-                    frm.ShowDialog();
+                    UiHelper.SetImagePictureBox(picObject, null);
+                    UiHelper.SetImagePictureBox(picAnh, null);
+                    alertImagePath = "";
+                    UpdateVideoButtons();
                 }
-
-
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong cmiXoaDuLieu_Click", ex);
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi xóa tạm / khôi phục sự kiện an ninh", ex);
+                MessageBox.Show(UserError.Text(ex));
             }
         }
-        
+
         // chuột phải thì chọn luôn dòng đó, để menu làm đúng sự kiện đang chỉ vào
         private void dataGridView_CellMouseDown(object sender, DataGridViewCellMouseEventArgs e)
         {
@@ -1078,9 +1122,11 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
                     case Keys.F12:
                         tssKiemDuyetKM_Click(null, null);
                         break;
-                    case Keys.Delete:
+                    case Keys.Control | Keys.Delete:
+                        // phím tắt ẩn: xóa tạm dòng đang chọn (chỉ khi đang đứng trên danh sách)
+                        if (!dataGridView.ContainsFocus) break;
                         cmiXoaDuLieu_Click(null, null);
-                        break;
+                        return true;
                 }
             }
 

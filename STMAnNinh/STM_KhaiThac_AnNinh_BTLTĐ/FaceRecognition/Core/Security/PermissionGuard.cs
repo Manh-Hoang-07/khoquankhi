@@ -89,6 +89,7 @@ namespace STM_KhaiThac_AnNinh.Core.Security
         {
             switch (code)
             {
+                case "event_report.delete": return En ? "Temporarily delete / restore events" : "Xóa tạm, khôi phục sự kiện";
                 case AlertView: return En ? "Receive live alerts" : "Nhận cảnh báo trực tiếp";
                 case ReportExport: return En ? "Export data (Excel, PDF, print)" : "Xuất dữ liệu (Excel, PDF, in)";
                 case VideoView: return En ? "View video / camera" : "Xem video, camera";

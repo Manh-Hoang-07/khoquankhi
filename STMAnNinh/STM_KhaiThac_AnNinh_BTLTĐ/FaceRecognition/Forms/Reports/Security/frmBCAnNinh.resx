@@ -1335,7 +1335,7 @@
     <value>numDoTinCay</value>
   </data>
   <data name="chkDuLieuLuuTam.Text" xml:space="preserve">
-    <value>Dữ liệu lưu tạm</value>
+    <value>Xóa tạm</value>
   </data>
   <data name="btnXemVideo.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
     <value>MiddleLeft</value>
@@ -1587,6 +1587,18 @@
     <value>cmiGhiChu</value>
   </data>
   <data name="&gt;&gt;cmiGhiChu.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="cmiKhoiPhuc.Size" type="System.Drawing.Size, System.Drawing">
+    <value>160, 22</value>
+  </data>
+  <data name="cmiKhoiPhuc.Text" xml:space="preserve">
+    <value>Khôi phục</value>
+  </data>
+  <data name="&gt;&gt;cmiKhoiPhuc.Name" xml:space="preserve">
+    <value>cmiKhoiPhuc</value>
+  </data>
+  <data name="&gt;&gt;cmiKhoiPhuc.Type" xml:space="preserve">
     <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
 </root>
