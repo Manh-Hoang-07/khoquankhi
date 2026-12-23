@@ -1,10 +1,10 @@
-﻿# Build gói cập nhật nhỏ (chỉ file chạy đã bảo vệ) vào D:\BienBac\Softwares\Khoqk\Updates.
+﻿# Build gói cập nhật nhỏ (chỉ file chạy đã bảo vệ) vào D:\BienBac\Softwares\Khoqk\update.
 # Chạy:  powershell -ExecutionPolicy Bypass -File build-updates.ps1 [-App AvigilonPlate,AvigilonFireSmoke,KhaiThac,Server,Client,Monitor,Web]
 # Gói cập nhật chỉ dùng khi sửa code. Đổi thư viện hoặc thêm file đi kèm thì dùng bộ cài (build-all-apps.ps1).
 # Cần: Visual Studio (MSBuild), Inno Setup 6, .NET Reactor có license; web cần Node.js. NuGet đã restore sẵn.
 param(
     [string[]]$App,
-    [string]$Dist = 'D:\BienBac\Softwares\Khoqk\Updates',
+    [string]$Dist = 'D:\BienBac\Softwares\Khoqk\update',
     [string]$MSBuild = 'C:\Program Files\Microsoft Visual Studio\18\Insiders\MSBuild\Current\Bin\MSBuild.exe',
     [string]$Iscc = "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe"
 )
