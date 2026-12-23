@@ -42,11 +42,14 @@ namespace STM_AnNinh.Cameras
     {
         #region xuly Nga
         List<DSRecAnNinh>[] listDSCanhBaoNgas = new List<DSRecAnNinh>[] { new List<DSRecAnNinh>(), new List<DSRecAnNinh>(), new List<DSRecAnNinh>(), new List<DSRecAnNinh>(), new List<DSRecAnNinh>(), new List<DSRecAnNinh>(), new List<DSRecAnNinh>(), new List<DSRecAnNinh>(), new List<DSRecAnNinh>(), new List<DSRecAnNinh>() };
+        // ảnh đang chờ AI ngã (tới 60s): worker chưa được dọn. Chỉ ảnh có người ngã mới vào listFileCoDuLieu_Ngas
+        private readonly ConcurrentDictionary<string, string> fallPendingFrames = new ConcurrentDictionary<string, string>();
 
         private async Task nhanDangNga(string anhChupYeuCauNDNga, DateTime ngayGio, Rectangle recGioiHan)
         {
             try
             {
+                fallPendingFrames.TryAdd(anhChupYeuCauNDNga, anhChupYeuCauNDNga);
                 Stopwatch stopwatch = new Stopwatch();
                 stopwatch.Start();
                 int index = 0;
@@ -131,11 +134,16 @@ namespace STM_AnNinh.Cameras
             {
                 AppLog.Add(LogType.Error, LogModule.AI, "Lỗi trong nhanDangNga", ex);
             }
+            finally
+            {
+                fallPendingFrames.TryRemove(anhChupYeuCauNDNga, out _);
+            }
         }
         private async Task nhanDangNga_Nguoi_Only(string anhChupYeuCauNDNga, DateTime ngayGio, Rectangle recGioiHan)
         {
             try
             {
+                fallPendingFrames.TryAdd(anhChupYeuCauNDNga, anhChupYeuCauNDNga);
                 Stopwatch stopwatch = new Stopwatch();
                 stopwatch.Start();
                 int index = 0;
@@ -278,6 +286,10 @@ namespace STM_AnNinh.Cameras
             catch (Exception ex)
             {
                 AppLog.Add(LogType.Error, LogModule.AI, "Lỗi trong nhanDangNga_Nguoi_Only", ex);
+            }
+            finally
+            {
+                fallPendingFrames.TryRemove(anhChupYeuCauNDNga, out _);
             }
         }
 

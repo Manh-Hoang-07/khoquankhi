@@ -567,8 +567,9 @@ namespace STM_AnNinh.Cameras
 
             foreach (FileChoXoa fileChoXoa in listFileChoXoas.Keys)
             {
-                // khói cháy / AI biển số còn chờ AI thì chưa xét, để lượt dọn sau
-                if (fileChoXoa.ngaygio > gioiHan || fileChoXoa.fileanh == pendingFireFrame || platePendingFrames.ContainsKey(fileChoXoa.fileanh))
+                // khói cháy / biển số / ngã còn chờ AI thì chưa xét, để lượt dọn sau
+                if (fileChoXoa.ngaygio > gioiHan || fileChoXoa.fileanh == pendingFireFrame
+                    || platePendingFrames.ContainsKey(fileChoXoa.fileanh) || fallPendingFrames.ContainsKey(fileChoXoa.fileanh))
                     continue;
 
                 DateTime outDT;
