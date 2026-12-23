@@ -90,6 +90,7 @@ namespace STM_AnNinh.Controls.Reports
 
         void Select(ImageTile t)
         {
+            Focus();   // để Ctrl+Delete tác động đúng ảnh vừa bấm
             if (selected == t) return;
             if (selected != null) selected.Selected = false;
             selected = t;

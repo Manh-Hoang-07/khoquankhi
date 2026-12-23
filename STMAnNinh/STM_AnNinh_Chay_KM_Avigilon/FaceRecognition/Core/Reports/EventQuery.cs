@@ -20,6 +20,16 @@ namespace STM_AnNinh.Core.Reports
         public abstract List<EventItem> GetPage(long offset, int size);
         public abstract IEnumerable<List<EventItem>> ReadAll(int batch);
 
+        /// <summary>Đếm và tải lại sau khi xóa tạm / khôi phục: tổng số đổi, trang đang xem có thể không còn.</summary>
+        public static Tuple<EventQuery, List<EventItem>, int> Reload(ReportFilter f, Func<int, string> cameraName, int page, int size)
+        {
+            var q = Create(f, cameraName);
+            var items = q.Open(size);
+            int p = (int)Math.Max(1, Math.Min(page, (q.Total + size - 1) / size));
+            if (p > 1) items = q.GetPage((long)(p - 1) * size, size);
+            return Tuple.Create(q, items, p);
+        }
+
         /// <summary>Tạo truy vấn phù hợp loại sự kiện. cameraName dùng để điền tên camera cho biển số.</summary>
         public static EventQuery Create(ReportFilter f, Func<int, string> cameraName)
         {

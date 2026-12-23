@@ -68,6 +68,7 @@ namespace STM_AnNinh.Forms.Reports.Common
             this.filter.Location = new System.Drawing.Point(0, 36);
             this.filter.Name = "filter";
             this.filter.Padding = new System.Windows.Forms.Padding(12, 8, 12, 10);
+            this.filter.ShowDeletedOption = true;
             this.filter.Size = new System.Drawing.Size(1000, 203);
             this.filter.TabIndex = 2;
             this.filter.SearchClicked += new System.EventHandler(this.filter_SearchClicked);

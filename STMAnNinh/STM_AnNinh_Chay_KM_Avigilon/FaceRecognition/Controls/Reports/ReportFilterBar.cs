@@ -150,7 +150,7 @@ namespace STM_AnNinh.Controls.Reports
             SourceChanged?.Invoke(this, EventArgs.Empty);
         }
 
-        /// <summary>Hiện ô "Xóa tạm" (xem danh sách bản ghi đã xóa tạm). Chỉ Báo cáo sự kiện bật.</summary>
+        /// <summary>Hiện ô "Xóa tạm" (xem danh sách bản ghi đã xóa tạm). Báo cáo sự kiện và Báo cáo ảnh bật.</summary>
         [System.ComponentModel.DefaultValue(false)]
         public bool ShowDeletedOption
         {

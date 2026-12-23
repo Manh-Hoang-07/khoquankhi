@@ -25,6 +25,7 @@ namespace STM_AnNinh.Forms.Reports.Common
         int pageSize = DefaultPageSize;   // số ảnh mỗi trang của lần tìm đang hiển thị
         EventQuery query;
         int session;
+        int currentPage = 1;
 
         public ImageReportForm() : this(null)
         {
@@ -48,6 +49,12 @@ namespace STM_AnNinh.Forms.Reports.Common
         void ImageReportForm_KeyDown(object sender, KeyEventArgs e)
         {
             if (e.KeyCode == Keys.Escape) Close(); else if (e.KeyCode == Keys.F5) Search();
+            else if (e.KeyData == (Keys.Control | Keys.Delete) && tiles.ContainsFocus)
+            {
+                // phím tắt ẩn: xóa tạm ảnh đang chọn
+                e.Handled = e.SuppressKeyPress = true;
+                if (query != null && !query.Filter.Deleted) SetDeleted(tiles.Selected, true);
+            }
         }
 
         protected override async void OnLoad(EventArgs e)
@@ -110,6 +117,7 @@ namespace STM_AnNinh.Forms.Reports.Common
 
         void ShowItems(List<EventItem> items, int page)
         {
+            currentPage = page;
             tiles.SetItems(items);
             pager.PageSize = pageSize;
             pager.Set(query.Total, page);
@@ -130,7 +138,7 @@ namespace STM_AnNinh.Forms.Reports.Common
             if (busy) pager.Status = status;
             else if (query != null)
                 pager.Status = ReportText.T("Tìm thấy ", "Found ") + query.Total.ToString("#,##0", ReportText.Vi)
-                             + ReportText.T(" ảnh sự kiện", " event images") + " — " + query.Filter.Source.Name + ", " + new DateRange(query.Filter.From, query.Filter.To);
+                             + ReportText.T(" ảnh sự kiện", " event images") + (query.Filter.Deleted ? ReportText.T(" đã xóa tạm", " temporarily deleted") : "") + " — " + query.Filter.Source.Name + ", " + new DateRange(query.Filter.From, query.Filter.To);
         }
 
         void ShowError(Exception ex)
@@ -148,6 +156,8 @@ namespace STM_AnNinh.Forms.Reports.Common
             if (e == null) { args.Cancel = true; return; }
             menu.Items.Add(ReportText.T("Xem ảnh lớn", "View image"), null, (s, a) => ViewImages(e));
             menu.Items.Add(ReportText.T("Xem chi tiết", "Details"), null, (s, a) => OpenDetail(e));
+            if (query != null && query.Filter.Deleted)
+                menu.Items.Add(new ToolStripMenuItem(ReportText.T("Khôi phục", "Restore"), null, (s, a) => SetDeleted(e, false)) { Name = "miRestore" });
             EventReportForm.AddReviewItems(menu, this, e, () => pager.Status = ReportText.T("Đã lưu: ", "Saved: ") + e.Status + (e.Note != "" ? " — " + e.Note : ""));
             if (e.Kind == SourceKind.Plate)
             {
@@ -169,6 +179,34 @@ namespace STM_AnNinh.Forms.Reports.Common
         {
             try { EventReportForm.ShowDetail(this, e); }
             catch (Exception ex) { ShowError(ex); }
+        }
+
+        /// <summary>Xóa tạm (deleted = true) hoặc khôi phục một sự kiện rồi tải lại trang đang xem.</summary>
+        async void SetDeleted(EventItem e, bool deleted)
+        {
+            if (e == null || query == null || UseWaitCursor || !EventReportForm.ConfirmDeleted(this, e, deleted)) return;
+
+            var f = query.Filter;
+            int page = currentPage, size = pageSize;
+            int my = ++session;
+            SetBusy(true, deleted ? ReportText.T("Đang xóa tạm...", "Deleting...") : ReportText.T("Đang khôi phục...", "Restoring..."));
+            try
+            {
+                await Task.Run(() => EventReportForm.SaveDeleted(e, deleted));
+                var result = await Task.Run(() => EventQuery.Reload(f, filter.CameraName, page, size));
+                if (my != session) return;
+                query = result.Item1;
+                ShowItems(result.Item2, result.Item3);
+            }
+            catch (Exception ex)
+            {
+                AppLog.Add(LogType.Error, LogModule.UI, "Báo cáo ảnh: xóa tạm / khôi phục", ex);
+                if (my == session) MessageBox.Show(this, UserError.Text(ex), StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+            finally
+            {
+                if (my == session) SetBusy(false, null);
+            }
         }
 
         async void Export(ExportFormat format)
