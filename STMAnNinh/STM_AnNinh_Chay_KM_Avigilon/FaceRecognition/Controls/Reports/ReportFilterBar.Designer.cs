@@ -46,6 +46,7 @@ namespace STM_AnNinh.Controls.Reports
             this.lblPlateFormat = new System.Windows.Forms.Label();
             this.cbxPlateFormat = new System.Windows.Forms.ComboBox();
             this.cbxGroup = new System.Windows.Forms.ComboBox();
+            this.chkDeleted = new System.Windows.Forms.CheckBox();
             this.btnSearch = new FontAwesome.Sharp.IconButton();
             this.flowTools = new System.Windows.Forms.FlowLayoutPanel();
             this.btnSort = new FontAwesome.Sharp.IconButton();
@@ -122,6 +123,7 @@ namespace STM_AnNinh.Controls.Reports
             this.flowFields.Controls.Add(this.fieldPlateColor);
             this.flowFields.Controls.Add(this.fieldPlateFormat);
             this.flowFields.Controls.Add(this.fieldGroup);
+            this.flowFields.Controls.Add(this.chkDeleted);
             this.flowFields.Controls.Add(this.btnSearch);
             this.flowFields.Margin = new System.Windows.Forms.Padding(0, 0, 0, 0);
             this.flowFields.Name = "flowFields";
@@ -368,6 +370,17 @@ namespace STM_AnNinh.Controls.Reports
             this.cbxPlateFormat.Size = new System.Drawing.Size(140, 25);
             this.cbxPlateFormat.TabIndex = 1;
             // 
+            // chkDeleted
+            // 
+            this.chkDeleted.AutoSize = true;
+            this.chkDeleted.Margin = new System.Windows.Forms.Padding(0, 22, 12, 4);
+            this.chkDeleted.Name = "chkDeleted";
+            this.chkDeleted.TabIndex = 6;
+            this.chkDeleted.Text = "Xóa tạm";
+            this.chkDeleted.UseVisualStyleBackColor = true;
+            this.chkDeleted.Visible = false;
+            this.chkDeleted.CheckedChanged += new System.EventHandler(this.chkDeleted_CheckedChanged);
+            // 
             // btnSearch
             // 
             this.btnSearch.BackColor = System.Drawing.Color.FromArgb(0, 79, 159);
@@ -577,6 +590,7 @@ namespace STM_AnNinh.Controls.Reports
         private System.Windows.Forms.Label lblPlateFormat;
         private System.Windows.Forms.ComboBox cbxPlateFormat;
         private System.Windows.Forms.ComboBox cbxGroup;
+        private System.Windows.Forms.CheckBox chkDeleted;
         private FontAwesome.Sharp.IconButton btnSearch;
         private System.Windows.Forms.FlowLayoutPanel flowTools;
         private FontAwesome.Sharp.IconButton btnSort;

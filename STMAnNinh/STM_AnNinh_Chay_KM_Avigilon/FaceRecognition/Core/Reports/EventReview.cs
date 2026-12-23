@@ -92,6 +92,14 @@ namespace STM_AnNinh.Core.Reports
             return AppState.Database.Try(() => { AppState.configs.Repo.Events.SetReviewNote(t.Table, t.Id, note); return true; });
         }
 
+        /// <summary>Xóa tạm (deleted = true) hoặc khôi phục một sự kiện.</summary>
+        public static bool SetDeleted(ReviewTarget t, bool deleted)
+        {
+            if (!t.IsPlate)
+                return AppState.Database.Try(() => { AppState.configs.Repo.Events.SetDeleted(t.Table, t.Id, deleted); return true; });
+            return UpdatePlate(t, new BienSoLuuES_Delete { XacNhanXoa = deleted });
+        }
+
         static bool UpdatePlate<T>(ReviewTarget t, T doc) where T : class
         {
             try

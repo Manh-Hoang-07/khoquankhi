@@ -182,6 +182,14 @@ namespace STM_AnNinh.Data.Repository
                 db.Execute("update " + Table(table) + " set review_status = @s, reviewer = @r, review_note = @n where id = @id", new { s = status, r = reviewer, n = note, id });
         }
 
+        /// <summary>Xóa tạm (deleted = true) hoặc khôi phục: sự kiện khuôn mặt dùng is_temp_deleted, cảnh báo AI dùng is_confirmed_delete.</summary>
+        public void SetDeleted(string table, long id, bool deleted)
+        {
+            string name = Table(table);
+            string column = name == EventTables.Face ? "is_temp_deleted" : "is_confirmed_delete";
+            db.Execute("update " + name + " set " + column + " = @d where id = @id", new { d = deleted, id });
+        }
+
         /// <summary>Chỉ ghi chú, không đổi trạng thái xử lý.</summary>
         public void SetReviewNote(string table, long id, string note)
         {

@@ -298,6 +298,12 @@ namespace STM_AnNinh.Models.Results
         public string ChucVu { get; set; }
     }
 
+    /// <summary>Xóa tạm / khôi phục một sự kiện biển số.</summary>
+    public class BienSoLuuES_Delete
+    {
+        public bool XacNhanXoa { get; set; }
+    }
+
     public class BienSoLuuES_Note
     {
         public string LyDoBoBienSo { get; set; }

@@ -226,8 +226,8 @@ namespace STM_AnNinh.Controls.Common
                 case "event_report":
                     label = En ? "Event reports" : "Báo cáo sự kiện";
                     tip = En
-                        ? "View: opens Report > Event report (search, export Excel/PDF/CSV). Edit: handle alerts. Delete: used by the other STM applications."
-                        : "Xem: mở Báo cáo > Báo cáo sự kiện (tìm kiếm, xuất Excel/PDF/CSV). Sửa: xử lý cảnh báo. Xóa: dùng ở các ứng dụng STM khác.";
+                        ? "View: opens Report > Event report (search, export Excel/PDF/CSV). Edit: handle alerts. Delete: temporarily delete (Ctrl+Delete) and restore events."
+                        : "Xem: mở Báo cáo > Báo cáo sự kiện (tìm kiếm, xuất Excel/PDF/CSV). Sửa: xử lý cảnh báo. Xóa: xóa tạm (Ctrl+Delete) và khôi phục sự kiện.";
                     break;
                 case "thumbnail_report":
                     label = En ? "Image reports" : "Báo cáo ảnh";

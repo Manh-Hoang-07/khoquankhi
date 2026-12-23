@@ -224,7 +224,7 @@ namespace STM_AnNinh.Data.Repository
             }
             if (f.Source.Kind == SourceKind.Ai)
             {
-                w += " and coalesce(is_confirmed_delete, false) = false";
+                w += " and coalesce(is_confirmed_delete, false) = " + (f.Deleted ? "true" : "false");
                 if (f.Source.AiType > 0)
                 {
                     w += " and event_type = @type";
@@ -240,7 +240,7 @@ namespace STM_AnNinh.Data.Repository
             }
             else
             {
-                w += " and coalesce(is_temp_deleted, false) = false";
+                w += " and coalesce(is_temp_deleted, false) = " + (f.Deleted ? "true" : "false");
             }
             if (f.CameraId.HasValue)
             {

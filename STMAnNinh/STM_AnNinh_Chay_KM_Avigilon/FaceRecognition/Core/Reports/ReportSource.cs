@@ -130,12 +130,16 @@ namespace STM_AnNinh.Core.Reports
 
         public bool NewestFirst = true;
 
+        /// <summary>true = chỉ lấy bản ghi đã xóa tạm; false (mặc định) = bỏ các bản ghi đó.</summary>
+        public bool Deleted;
+
         public ReportFilter Clone() { return (ReportFilter)MemberwiseClone(); }
 
         /// <summary>Các dòng mô tả điều kiện lọc để in trên đầu file xuất.</summary>
         public List<string> Describe()
         {
             var lines = new List<string>();
+            if (Deleted) lines.Add(ReportText.T("Dữ liệu đã xóa tạm", "Temporarily deleted data"));
             lines.Add(ReportText.T("Thời gian: ", "Time: ") + new DateRange(From, To));
             if (Source != null) lines.Add(ReportText.T("Loại sự kiện: ", "Event type: ") + Source.Name);
             lines.Add(ReportText.T("Camera: ", "Camera: ") + (CameraId.HasValue ? CameraName : ReportText.T("Tất cả", "All")));

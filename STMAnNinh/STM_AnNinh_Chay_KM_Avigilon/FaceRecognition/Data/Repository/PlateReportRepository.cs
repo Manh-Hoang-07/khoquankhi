@@ -173,7 +173,7 @@ namespace STM_AnNinh.Data.Repository
             return r.Count;
         }
 
-        /// <summary>Câu truy vấn theo bộ lọc (chụp giá trị lúc gọi). Luôn bỏ các bản ghi đã xác nhận xóa.</summary>
+        /// <summary>Câu truy vấn theo bộ lọc (chụp giá trị lúc gọi). Bỏ các bản ghi đã xóa, trừ khi f.Deleted (chỉ lấy đúng các bản ghi đó).</summary>
         public static Func<QueryContainerDescriptor<BienSoLuuES>, QueryContainer> BuildQuery(ReportFilter f)
         {
             var filters = new List<QueryContainer>
@@ -205,10 +205,13 @@ namespace STM_AnNinh.Data.Repository
             if (f.PlateFormatValid.HasValue)
                 filters.Add(new TermQuery { Field = Infer.Field<BienSoLuuES>(x => x.IsDungDinhDangBS), Value = f.PlateFormatValid.Value });
 
+            var deleted = new TermQuery { Field = Infer.Field<BienSoLuuES>(x => x.XacNhanXoa), Value = true };
+            if (f.Deleted) filters.Add(deleted);
+
             QueryContainer query = new BoolQuery
             {
                 Filter = filters,
-                MustNot = new QueryContainer[] { new TermQuery { Field = Infer.Field<BienSoLuuES>(x => x.XacNhanXoa), Value = true } }
+                MustNot = f.Deleted ? new QueryContainer[0] : new QueryContainer[] { deleted }
             };
             return q => query;
         }

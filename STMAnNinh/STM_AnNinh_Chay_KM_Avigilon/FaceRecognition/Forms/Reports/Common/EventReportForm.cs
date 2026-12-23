@@ -38,6 +38,7 @@ namespace STM_AnNinh.Forms.Reports.Common
         EventQuery query;
         int pageSize = DefaultPageSize;   // số bản ghi mỗi trang của lần tìm đang hiển thị
         List<EventItem> current = new List<EventItem>();
+        int currentPage = 1;
         SourceKind? gridKind;
         List<EventColumn> gridColumns;
         int session;
@@ -217,6 +218,7 @@ namespace STM_AnNinh.Forms.Reports.Common
         void ShowItems(List<EventItem> items, int page)
         {
             current = items;
+            currentPage = page;
             EnsureColumns(query.Filter.Source.Kind);
             grid.SuspendLayout();
             grid.Rows.Clear();
@@ -279,7 +281,7 @@ namespace STM_AnNinh.Forms.Reports.Common
             if (busy) pager.Status = status;
             else if (query != null)
                 pager.Status = ReportText.T("Tìm thấy ", "Found ") + query.Total.ToString("#,##0", ReportText.Vi)
-                             + ReportText.T(" sự kiện", " events") + " — " + query.Filter.Source.Name + ", " + new DateRange(query.Filter.From, query.Filter.To);
+                             + ReportText.T(" sự kiện", " events") + (query.Filter.Deleted ? ReportText.T(" đã xóa tạm", " temporarily deleted") : "") + " — " + query.Filter.Source.Name + ", " + new DateRange(query.Filter.From, query.Filter.To);
         }
 
         void ShowError(Exception ex)
@@ -454,6 +456,8 @@ namespace STM_AnNinh.Forms.Reports.Common
             if (e == null) { args.Cancel = true; return; }
             menu.Items.Add(ReportText.T("Xem ảnh lớn", "View image"), null, (s, a) => ViewImages(e));
             menu.Items.Add(ReportText.T("Xem chi tiết", "Details"), null, (s, a) => OpenDetail(e));
+            if (query != null && query.Filter.Deleted)
+                menu.Items.Add(new ToolStripMenuItem(ReportText.T("Khôi phục", "Restore"), null, (s, a) => SetDeleted(e, false)) { Name = "miRestore" });
             AddReviewItems(menu, this, e, () => RefreshRow(e));
             if (btnVmsVideo.Visible)
             {
@@ -620,6 +624,72 @@ namespace STM_AnNinh.Forms.Reports.Common
         {
             if (e == null || e.Kind != SourceKind.Plate) return;
             VehicleRegistration.Register(this, e.Plate, e.VehicleType, e.VehicleColor, blackList);
+        }
+
+        #endregion
+
+        #region Xóa tạm, khôi phục
+
+        // phím tắt ẩn: Ctrl+Delete xóa tạm sự kiện đang chọn
+        void grid_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyData != (Keys.Control | Keys.Delete)) return;
+            e.Handled = e.SuppressKeyPress = true;
+            if (query != null && !query.Filter.Deleted) SetDeleted(Selected, true);
+        }
+
+        /// <summary>Xóa tạm (deleted = true) hoặc khôi phục một sự kiện rồi tải lại trang đang xem.</summary>
+        async void SetDeleted(EventItem e, bool deleted)
+        {
+            // pager.NavigationEnabled = false khi đang tải: không nhận thêm lệnh
+            if (e == null || query == null || UseWaitCursor) return;
+            if (!AccessManager.Can("event_report.delete"))
+            {
+                MessageBox.Show(this, ReportText.T("Tài khoản của bạn không được quyền thao tác này", "Your account is not authorized to do this"),
+                    StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            string what = (e.Kind == SourceKind.Plate && e.Plate != "" ? e.Plate : e.TypeName) + " - " + e.Time.ToString("dd/MM/yyyy HH:mm:ss");
+            string question = deleted
+                ? ReportText.T("Xóa tạm bản ghi này?\n{0}\n\nCó thể khôi phục lại ở mục \"Xóa tạm\".", "Temporarily delete this record?\n{0}\n\nIt can be restored from \"Temporarily deleted\".")
+                : ReportText.T("Khôi phục bản ghi này?\n{0}", "Restore this record?\n{0}");
+            if (MessageBox.Show(this, string.Format(question, what), StaticPool.Information, MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) != DialogResult.Yes)
+                return;
+
+            var target = TargetOf(e);
+            var f = query.Filter;
+            int page = currentPage, size = pageSize;
+            int my = ++session;
+            SetBusy(true, deleted ? ReportText.T("Đang xóa tạm...", "Deleting...") : ReportText.T("Đang khôi phục...", "Restoring..."));
+            try
+            {
+                if (!await Task.Run(() => EventReview.SetDeleted(target, deleted)))
+                    throw new UserMessageException(ReportText.T("Không lưu được bản ghi. Vui lòng thử lại.", "Could not save the record. Please try again."));
+                ActivityLog.Record("report", deleted ? "event.delete" : "event.restore",
+                    (deleted ? "Xóa tạm sự kiện " : "Khôi phục sự kiện ") + what, permission: "event_report.delete");
+
+                // đếm và tải lại: tổng số đổi, trang cuối có thể không còn
+                var result = await Task.Run(() =>
+                {
+                    var q = EventQuery.Create(f, filter.CameraName);
+                    var items = q.Open(size);
+                    int p = (int)Math.Max(1, Math.Min(page, (q.Total + size - 1) / size));
+                    if (p > 1) items = q.GetPage((long)(p - 1) * size, size);
+                    return Tuple.Create(q, items, p);
+                });
+                if (my != session) return;
+                query = result.Item1;
+                ShowItems(result.Item2, result.Item3);
+            }
+            catch (Exception ex)
+            {
+                AppLog.Add(LogType.Error, LogModule.UI, "Báo cáo sự kiện: xóa tạm / khôi phục", ex);
+                if (my == session) MessageBox.Show(this, UserError.Text(ex), StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+            finally
+            {
+                if (my == session) SetBusy(false, null);
+            }
         }
 
         #endregion

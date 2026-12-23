@@ -120,6 +120,7 @@ namespace STM_AnNinh.Controls.Reports
             lblPlateColor.Text = "Plate color";
             lblPlateFormat.Text = "Plate format";
             lblGroup.Text = "Group";
+            chkDeleted.Text = "Temporarily deleted";
             btnSearch.Text = "Search";
             toolTip.SetToolTip(btnExport, "Export data to a file");
             btnExport.Text = "Export";
@@ -131,7 +132,7 @@ namespace STM_AnNinh.Controls.Reports
             fieldPlate.Visible = fieldVehicle.Visible = fieldPlateColor.Visible = fieldPlateFormat.Visible = show;
             fieldGroup.Visible = Source != null && Source.Kind == SourceKind.Face;
             // hiện lại control chưa có handle thì WinForms đẩy nó xuống cuối danh sách: xếp lại đúng thứ tự
-            Control[] order = { fieldSource, fieldPlate, fieldCamera, fieldVehicle, fieldPlateColor, fieldPlateFormat, fieldGroup, btnSearch };
+            Control[] order = { fieldSource, fieldPlate, fieldCamera, fieldVehicle, fieldPlateColor, fieldPlateFormat, fieldGroup, chkDeleted, btnSearch };
             for (int i = 0; i < order.Length; i++) flowFields.Controls.SetChildIndex(order[i], i);
             LayoutRow();
         }
@@ -147,6 +148,22 @@ namespace STM_AnNinh.Controls.Reports
         {
             ShowPlateFilters(Source != null && Source.Kind == SourceKind.Plate);
             SourceChanged?.Invoke(this, EventArgs.Empty);
+        }
+
+        /// <summary>Hiện ô "Xóa tạm" (xem danh sách bản ghi đã xóa tạm). Chỉ Báo cáo sự kiện bật.</summary>
+        [System.ComponentModel.DefaultValue(false)]
+        public bool ShowDeletedOption
+        {
+            get { return showDeletedOption; }
+            set { showDeletedOption = chkDeleted.Visible = value; }
+        }
+        bool showDeletedOption;
+
+        // tích ô là tìm luôn; bản ghi xe lặp lại (tự xóa) không được đánh dấu đúng định dạng nên xem xóa tạm thì lấy mọi định dạng
+        void chkDeleted_CheckedChanged(object sender, EventArgs e)
+        {
+            cbxPlateFormat.SelectedIndex = Array.IndexOf(PlateCodes.PlateFormatChoices, chkDeleted.Checked ? (bool?)null : true);
+            SearchClicked?.Invoke(this, EventArgs.Empty);
         }
 
         void btnSearch_Click(object sender, EventArgs e) { SearchClicked?.Invoke(this, EventArgs.Empty); }
@@ -193,7 +210,7 @@ namespace STM_AnNinh.Controls.Reports
         /// <summary>Khóa / mở các nút khi đang tải.</summary>
         public bool Busy
         {
-            set { btnSearch.Enabled = btnExport.Enabled = !value; }
+            set { btnSearch.Enabled = btnExport.Enabled = chkDeleted.Enabled = !value; }
         }
 
         /// <summary>Nạp danh sách camera (mọi máy xử lý) từ CSDL ở luồng nền.</summary>
@@ -241,6 +258,7 @@ namespace STM_AnNinh.Controls.Reports
                 CameraId = cam == null ? (int?)null : cam.Id,
                 CameraName = cam == null ? null : cam.Name,
                 NewestFirst = newestFirst,
+                Deleted = showDeletedOption && chkDeleted.Checked,
             };
             if (Source.Kind == SourceKind.Face && cbxGroup.SelectedIndex > 0)
                 f.GroupName = cbxGroup.Text;
