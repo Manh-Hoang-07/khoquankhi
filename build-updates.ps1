@@ -1,43 +1,36 @@
-﻿# Build gói cập nhật nhỏ (chỉ file chạy đã bảo vệ) vào D:\BienBac\Softwares\Khoqk\update.
+﻿# Build file chạy đã bảo vệ để chép đè lên máy đã cài, vào D:\BienBac\Softwares\Khoqk\update\<phần mềm>\.
 # Chạy:  powershell -ExecutionPolicy Bypass -File build-updates.ps1 [-App AvigilonPlate,AvigilonFireSmoke,KhaiThac,Server,Client,Monitor,Web]
-# Gói cập nhật chỉ dùng khi sửa code. Đổi thư viện hoặc thêm file đi kèm thì dùng bộ cài (build-all-apps.ps1).
-# Cần: Visual Studio (MSBuild), Inno Setup 6, .NET Reactor có license; web cần Node.js. NuGet đã restore sẵn.
+# Chỉ chép exe khi sửa code. Đổi thư viện hoặc thêm file đi kèm thì dùng bộ cài (build-all-apps.ps1).
+# Cần: Visual Studio (MSBuild), .NET Reactor có license; web cần Node.js. NuGet đã restore sẵn.
 param(
     [string[]]$App,
     [string]$Dist = 'D:\BienBac\Softwares\Khoqk\update',
-    [string]$MSBuild = 'C:\Program Files\Microsoft Visual Studio\18\Insiders\MSBuild\Current\Bin\MSBuild.exe',
-    [string]$Iscc = "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe"
+    [string]$MSBuild = 'C:\Program Files\Microsoft Visual Studio\18\Insiders\MSBuild\Current\Bin\MSBuild.exe'
 )
 $ErrorActionPreference = 'Stop'
 $src = Join-Path $PSScriptRoot 'STMAnNinh'
 
-# Guid: AppId của bộ cài đầy đủ (Installer\*.iss), gói cập nhật dựa vào đó để tìm thư mục đã cài.
+# File: tên thư mục con trong $Dist (hai bản Avigilon trùng tên exe nên phải tách thư mục).
 $apps = [ordered]@{
     AvigilonPlate     = @{ Dir = 'STM_AnNinh_Chay_KM_Avigilon'; Project = 'FaceRecognition\STM_AnNinh.csproj'; Platform = 'x64'; Edition = 'Plate'
-                           Out = 'FaceRecognition\bin\x64\Update_Plate'; Exe = 'CMS-AIS.exe'; Iss = 'CMS-AIS.iss'; Protected = 'Protected_Plate'
-                           Guid = '6F0B7C1E-3D0A-4C57-9B6E-2A9D4E51C7B4'; Title = 'CMS-AIS - Nhận diện biển số'; File = 'PlateRecognition' }
+                           Out = 'FaceRecognition\bin\x64\Update_Plate'; Exe = 'CMS-AIS.exe'; Protected = 'Protected_Plate'; File = 'PlateRecognition' }
     AvigilonFireSmoke = @{ Dir = 'STM_AnNinh_Chay_KM_Avigilon'; Project = 'FaceRecognition\STM_AnNinh.csproj'; Platform = 'x64'; Edition = 'FireSmoke'
-                           Out = 'FaceRecognition\bin\x64\Update_FireSmoke'; Exe = 'CMS-AIS.exe'; Iss = 'CMS-AIS.iss'; Protected = 'Protected_FireSmoke'
-                           Guid = '6F0B7C1E-3D0A-4C57-9B6E-2A9D4E51C7B5'; Title = 'CMS-AIS - Nhận dạng khói, cháy'; File = 'FireSmokeDetection' }
+                           Out = 'FaceRecognition\bin\x64\Update_FireSmoke'; Exe = 'CMS-AIS.exe'; Protected = 'Protected_FireSmoke'; File = 'FireSmokeDetection' }
     KhaiThac          = @{ Dir = 'STM_KhaiThac_AnNinh_BTL*'; Project = 'FaceRecognition\STM_ANNINH_BaoCao.csproj'; Platform = 'x64'
-                           Out = 'FaceRecognition\bin\x64\Release'; Exe = 'CMS-AIS_Client.exe'; Iss = 'CMS-AIS_Client.iss'; Protected = 'Protected'
-                           Guid = 'B3A94D72-8E15-4F6A-A0C9-71D2E5B83F40'; Title = 'CMS-AIS - Khai thác'; File = 'Reporting' }
+                           Out = 'FaceRecognition\bin\x64\Release'; Exe = 'CMS-AIS_Client.exe'; Protected = 'Protected'; File = 'Reporting' }
     Server            = @{ Dir = 'STM_CanhBao_Server'; Project = 'STM_CanhBao\STM_CanhBao.csproj'; Platform = 'x86'
-                           Out = 'STM_CanhBao\bin\x86\Release'; Exe = 'CMS-AIS_TT_ThietBi.exe'; Iss = 'Setup.iss'; Protected = 'Protected'
-                           Guid = 'C1D7E2A4-5B60-4C8F-9A13-E2F4B6D80A51'; Title = 'CMS-AIS - Cảnh báo Server'; File = 'AlertServer' }
+                           Out = 'STM_CanhBao\bin\x86\Release'; Exe = 'CMS-AIS_TT_ThietBi.exe'; Protected = 'Protected'; File = 'AlertServer' }
     Client            = @{ Dir = 'STM_CanhBao_Client'; Project = 'STM_CanhBao\STM_CanhBao.csproj'; Platform = 'x86'
-                           Out = 'STM_CanhBao\bin\x86\Release'; Exe = 'CMS-AIS_TT_ThietBi_Client.exe'; Iss = 'Setup.iss'; Protected = 'Protected'
-                           Guid = 'D8A35F19-2C74-4E0B-8B6A-5F19C3E7A264'; Title = 'CMS-AIS - Cảnh báo Client'; File = 'AlertClient' }
+                           Out = 'STM_CanhBao\bin\x86\Release'; Exe = 'CMS-AIS_TT_ThietBi_Client.exe'; Protected = 'Protected'; File = 'AlertClient' }
     Monitor           = @{ Dir = 'STM_Monitor_MayTinh'; Project = 'STM_Monitor\STM_Monitor.csproj'; Platform = 'x86'
-                           Out = 'STM_Monitor\bin\x86\Release'; Exe = 'CMS-AIS_Monitor.exe'; Iss = 'Setup.iss'; Protected = 'Protected'
-                           Guid = 'E4F62B8D-91A5-4D37-BC20-7A8E1D54F9C3'; Title = 'CMS-AIS - Monitor'; File = 'Monitor' }
+                           Out = 'STM_Monitor\bin\x86\Release'; Exe = 'CMS-AIS_Monitor.exe'; Protected = 'Protected'; File = 'Monitor' }
     Web               = @{ Dir = 'WebAnNinh' }
 }
 $order = @($apps.Keys)
 
 # Không truyền -App (bấm đúp build-updates.bat): hiện menu để chọn.
 if (-not $App) {
-    Write-Host "`nChọn phần mềm cần build gói cập nhật:" -ForegroundColor Cyan
+    Write-Host "`nChọn phần mềm cần build bản cập nhật:" -ForegroundColor Cyan
     for ($i = 0; $i -lt $order.Count; $i++) { Write-Host ("  {0}. {1}" -f ($i + 1), $order[$i]) }
     Write-Host "  A. Tất cả"
     Write-Host "  Q. Thoát"
@@ -64,19 +57,16 @@ if ($unknown) { throw "Không có phần mềm: $($unknown -join ', '). Chọn t
 New-Item -ItemType Directory -Force $Dist | Out-Null
 $Dist = (Resolve-Path -LiteralPath $Dist).Path
 
-function New-EmptyDirectory([string]$Path) {
-    if (Test-Path -LiteralPath $Path) { Remove-Item -LiteralPath $Path -Recurse -Force }
-    New-Item -ItemType Directory -Force $Path | Out-Null
-}
-
 # Web không cài đặt: gói cập nhật chỉ có .exe và script chạy ẩn, giải nén đè lên thư mục đang chạy.
-function Build-WebUpdate([string]$Dir, [string]$Stage) {
+function Build-WebUpdate([string]$Dir) {
     Push-Location
     try { & (Join-Path $Dir 'build-exe.ps1') | Out-Host }
     finally { Pop-Location }
     $out = Join-Path $Dir 'dist\CMS-AIS_Web'
-    $root = Join-Path $Stage 'CMS-AIS_Web'
-    New-EmptyDirectory (Join-Path $root 'startup')
+    $stage = Join-Path $env:TEMP 'cms-web-update'
+    $root = Join-Path $stage 'CMS-AIS_Web'
+    if (Test-Path -LiteralPath $stage) { Remove-Item -LiteralPath $stage -Recurse -Force }
+    New-Item -ItemType Directory -Force (Join-Path $root 'startup') | Out-Null
     Copy-Item -LiteralPath (Join-Path $out 'CMS-AIS_Web.exe') $root
     Copy-Item -LiteralPath (Join-Path $out 'startup\start-web-hidden.vbs') (Join-Path $root 'startup')
 
@@ -92,15 +82,15 @@ function Build-WebUpdate([string]$Dir, [string]$Stage) {
         $file = Join-Path $Dist "$name.zip"
         Compress-Archive -LiteralPath $root -DestinationPath $file -Force
     }
+    Remove-Item -LiteralPath $stage -Recurse -Force
     return $file
 }
 
-function Build-DesktopUpdate($Item, [string]$Dir, [string]$Stage) {
+function Build-ExeUpdate($Item, [string]$Dir) {
     $installer = Join-Path $Dir 'Installer'
-    $iss = Join-Path $installer $Item.Iss
-    if (-not (Select-String -LiteralPath $iss -SimpleMatch $Item.Guid -Quiet)) {
-        throw "AppId trong build-updates.ps1 không khớp $iss"
-    }
+    $target = Join-Path $Dist "$($Item.File)\$($Item.Exe)"
+    # xóa bản lần trước: build lỗi thì không để lại file cũ cho người chép nhầm
+    if (Test-Path -LiteralPath $target) { Remove-Item -LiteralPath $target -Force }
 
     # thư viện đổi sau lần đóng bộ cài gần nhất thì chỉ chép file chạy sẽ thiếu DLL
     $packages = Join-Path (Split-Path (Join-Path $Dir $Item.Project)) 'packages.config'
@@ -123,55 +113,34 @@ function Build-DesktopUpdate($Item, [string]$Dir, [string]$Stage) {
         $global:LASTEXITCODE = 0
     }
 
+    # bảo vệ vào Installer\Protected* rồi chỉ chép exe ra: .NET Reactor để .pdb cạnh file đích
     $protected = Join-Path $installer "$($Item.Protected)\$($Item.Exe)"
     & (Join-Path $installer 'Protect-Exe.ps1') -Source (Join-Path $out $Item.Exe) -Target $protected | Out-Host
 
-    New-EmptyDirectory $Stage
-    Copy-Item -LiteralPath $protected $Stage
-    Copy-Item -LiteralPath (Join-Path $out "$($Item.Exe).config") $Stage
-    $resources = [IO.Path]::GetFileNameWithoutExtension($Item.Exe) + '.resources.dll'
-    foreach ($culture in 'en-US', 'vi', 'vi-VN') {
-        $file = Join-Path $out "$culture\$resources"
-        if (Test-Path -LiteralPath $file) {
-            New-Item -ItemType Directory -Force (Join-Path $Stage $culture) | Out-Null
-            Copy-Item -LiteralPath $file (Join-Path $Stage $culture)
-        }
-    }
-
-    $version = [Diagnostics.FileVersionInfo]::GetVersionInfo((Join-Path $out $Item.Exe))
-    $version = '{0}.{1}.{2}.{3}' -f $version.FileMajorPart, $version.FileMinorPart, $version.FileBuildPart, $version.FilePrivatePart
-    $name = "CMS-AIS_$($Item.File)_Update_$version"
-    $isl = Join-Path $src 'STM_AnNinh_Chay_KM_Avigilon\Installer\Vietnamese.isl'
-    & $Iscc /Q "/DAppGuid=$($Item.Guid)" "/DAppName=$($Item.Title)" "/DAppVersion=$version" "/DExeName=$($Item.Exe)" `
-        "/DStage=$Stage" "/DOutDir=$Dist" "/DOutName=$name" "/DIsl=$isl" (Join-Path $PSScriptRoot 'update-package.iss') | Out-Host
-    if ($LASTEXITCODE -ne 0) { throw 'Đóng gói lỗi' }
-
+    New-Item -ItemType Directory -Force (Split-Path $target) | Out-Null
+    Copy-Item -LiteralPath $protected $target
     if ($Item.Edition) { Remove-Item -LiteralPath $out -Recurse -Force }
-    return (Join-Path $Dist "$name.exe")
+    return $target
 }
 
 $results = @()
 foreach ($key in $App) {
     $item = $apps[$key]
     Write-Host "`n########## $key ##########" -ForegroundColor Yellow
-    $stage = Join-Path $env:TEMP "cms-update\$key"
     try {
         $dir = (Resolve-Path (Join-Path $src $item.Dir)).Path
-        if ($key -eq 'Web') { $file = Build-WebUpdate $dir $stage }
-        else { $file = Build-DesktopUpdate $item $dir $stage }
+        if ($key -eq 'Web') { $file = Build-WebUpdate $dir }
+        else { $file = Build-ExeUpdate $item $dir }
         $size = '{0:N1} MB' -f ((Get-Item -LiteralPath $file).Length / 1MB)
-        $results += [pscustomobject]@{ App = $key; Result = 'OK'; Size = $size; File = Split-Path $file -Leaf }
+        $results += [pscustomobject]@{ App = $key; Result = 'OK'; Size = $size; File = $file.Substring($Dist.Length + 1) }
     }
     catch {
         Write-Host $_.Exception.Message -ForegroundColor Red
         $results += [pscustomobject]@{ App = $key; Result = 'LỖI'; Size = ''; File = $_.Exception.Message }
     }
-    finally {
-        if (Test-Path -LiteralPath $stage) { Remove-Item -LiteralPath $stage -Recurse -Force }
-    }
 }
 
-Write-Host "`nThư mục gói cập nhật: $Dist" -ForegroundColor Green
+Write-Host "`nThư mục bản cập nhật: $Dist" -ForegroundColor Green
 $results | Format-Table -AutoSize -Wrap | Out-String | Write-Host
 if (@($results | Where-Object { $_.Result -eq 'LỖI' }).Count -gt 0) { exit 1 }
 exit 0
