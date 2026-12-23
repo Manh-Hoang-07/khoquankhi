@@ -118,9 +118,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
                                          T("Xanh lá", "Green"), T("Xanh lơ", "Cyan"), T("Nâu", "Brown"), T("Nâu nhạt", "Beige"), T("Đỏ rượu vang", "Bordeaux"),
                                          T("Vàng", "Yellow"), T("Cam", "Orange"), T("Tím", "Purple"), T("Hồng", "Pink") })
                 cbxMauXe.Items.Add(s);
-            // 0 tất cả, 1 cảnh báo, 2 không cảnh báo, 3 đã xóa (đúng / sai định dạng chọn ở ô "Định dạng biển")
-            foreach (string s in new[] { T("Tất cả biển số", "All plates"), T("Cảnh báo", "Alerts"), T("Không cảnh báo", "No alert"),
-                                         T("Biển số đã xóa", "Deleted plates") })
+            // 0 tất cả, 1 cảnh báo, 2 không cảnh báo (đã xóa tạm chọn ở ô "Xóa tạm", đúng / sai định dạng ở ô "Định dạng biển")
+            foreach (string s in new[] { T("Tất cả biển số", "All plates"), T("Cảnh báo", "Alerts"), T("Không cảnh báo", "No alert") })
                 cbxHienThi_BS.Items.Add(s);
             FillPlateFormats();
             foreach (string s in new[] { T("Mới nhất trước", "Newest first"), T("Cũ nhất trước", "Oldest first") })
@@ -139,7 +138,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             lblTieuDe.Text = "Event image";
             btnBatZoom.Text = "Large view"; btnVmsVideo.Text = "VMS video";
             btnCopyAnh.Text = cmiCopyAnh.Text = "Save image"; btnCopyAnhGoc.Text = "Save original"; btnSaveImage.Text = "Save image"; btnDetail.Text = "Details"; btnRegPlate.Text = "Register alert plate";
-            cmiXoaDuLieu.Text = "Delete"; cmiSuaBienSo.Text = "Edit plate";
+            cmiXoaDuLieu.Text = "Delete"; cmiKhoiPhuc.Text = "Restore"; cmiSuaBienSo.Text = "Edit plate"; chkXoaTam.Text = "Temporarily deleted";
             IDColumn.HeaderText = "No."; ChonColumn.HeaderText = "Select"; DateColumn.HeaderText = "Date"; TimeColumn.HeaderText = "Time";
             PlateNumberColumn.HeaderText = "Plate"; VehicleTypeByAIColumn.HeaderText = "Vehicle (AI)"; MauBienColumn.HeaderText = "Plate color";
             MauXeColumn.HeaderText = "Vehicle color"; DoiChieuThanhCongColumn.HeaderText = "Alert match"; HoTenDoiTuongColumn.HeaderText = "Subject";
@@ -387,27 +386,21 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
                 #endregion
 
                 #region Chọn hiển thị
-                // 0-Tất cả biển số; 1-Cảnh báo; 2-Không cảnh báo; 3-Đã xóa
+                // 0-Tất cả biển số; 1-Cảnh báo; 2-Không cảnh báo
                 switch (cbxHienThi_BS.SelectedIndex)
                 {
                     case 0:
-                        xacNhanXoa = "false";
                         isDoiChieuThanhCong = "";
                         break;
                     case 1:
-                        xacNhanXoa = "false";
                         isDoiChieuThanhCong = "true";
                         break;
                     case 2:
-                        xacNhanXoa = "false";
                         isDoiChieuThanhCong = "false";
                         break;
-                    case DeletedViewIndex:
-                        xacNhanXoa = "true";
-                        isDoiChieuThanhCong = "";
-                        btnLayLaiDuLieu.Visible = true;
-                        break;
                 }
+                xacNhanXoa = chkXoaTam.Checked ? "true" : "false";
+                btnLayLaiDuLieu.Visible = chkXoaTam.Checked;
                 isDungDinhDangBS = PlateFormatQuery;
 
                 #endregion
@@ -544,7 +537,10 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
                 progressBar1.Visible = picLoading.Visible = true;
 
                 if (!timkiemWorker.IsBusy)
+                {
+                    chkXoaTam.Enabled = false;   // tải xong danh sách mới cho đổi tiếp
                     timkiemWorker.RunWorkerAsync();
+                }
             }
             catch (Exception ex)
             {
@@ -562,16 +558,13 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
         int viTriDauTrang = 0;                                 // số thứ tự (từ 0) của dòng đầu trang đang hiển thị
         int phienTimKiem = 0;                                  // tăng mỗi lần tìm: bỏ kết quả lật trang của lần tìm cũ
 
-        const int DeletedViewIndex = 3;     // vị trí mục "Biển số đã xóa" trong ô Hiển thị
-        bool deletedView;   // đang xem "Biển số đã xóa"
+        bool DangXemXoaTam { get { return xacNhanXoa == "true"; } }
 
-        /// <summary>Xe lặp lại (tự xóa) không được đánh dấu đúng định dạng, nên xem biển đã xóa thì mặc định lấy mọi định dạng.</summary>
-        private void cbxHienThi_BS_SelectedIndexChanged(object sender, EventArgs e)
+        /// <summary>Xe lặp lại (tự xóa) không được đánh dấu đúng định dạng, nên xem biển xóa tạm thì mặc định lấy mọi định dạng.</summary>
+        private void chkXoaTam_CheckedChanged(object sender, EventArgs e)
         {
-            bool deleted = cbxHienThi_BS.SelectedIndex == DeletedViewIndex;
-            if (deleted == deletedView || cbxPlateFormat.Items.Count == 0) return;
-            deletedView = deleted;
-            cbxPlateFormat.SelectedIndex = Array.IndexOf(PlateCodes.PlateFormatChoices, deleted ? (bool?)null : true);
+            cbxPlateFormat.SelectedIndex = Array.IndexOf(PlateCodes.PlateFormatChoices, chkXoaTam.Checked ? (bool?)null : true);
+            btnFind_Click(null, null);
         }
 
         void FillPlateFormats()
@@ -649,6 +642,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
         private void timkiemWorker_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
         {
             progressBar1.Visible = picLoading.Visible = false;
+            chkXoaTam.Enabled = true;
 
             timKiemBienSo = timKiemMoi;
             currentPage = 1;
@@ -1595,61 +1589,67 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
 
         private void cmiXoaDuLieu_Click(object sender, EventArgs e)
         {
+            if (!DangXemXoaTam) DoiTrangThaiXoaTam(true);
+        }
+
+        // đang xem danh sách xóa tạm thì chỉ có Khôi phục, danh sách bình thường thì chỉ có Xóa
+        private void contextMenuStrip1_Opening(object sender, CancelEventArgs e)
+        {
+            cmiXoaDuLieu.Visible = !DangXemXoaTam;
+            cmiKhoiPhuc.Visible = DangXemXoaTam;
+        }
+
+        /// <summary>Xóa tạm (xoa = true) hoặc khôi phục các dòng đang chọn.</summary>
+        private void DoiTrangThaiXoaTam(bool xoa)
+        {
             try
             {
+                if (!PermissionGuard.Demand("event_report.delete")) return;
+
+                var rows = dataGridView.SelectedRows.Cast<DataGridViewRow>().ToList();
+                if (rows.Count == 0) return;
+
+                frmQuestion frm = new frmQuestion();
+                frm.Message = xoa
+                    ? string.Format(T("Xóa tạm {0} bản ghi đã chọn? Có thể khôi phục lại ở mục \"Xóa tạm\".", "Temporarily delete {0} selected record(s)? They can be restored from \"Temporarily deleted\"."), rows.Count)
+                    : string.Format(T("Khôi phục {0} bản ghi đã chọn?", "Restore {0} selected record(s)?"), rows.Count);
+                if (frm.ShowDialog() != DialogResult.OK) return;
+
+                int done = 0;
+                foreach (DataGridViewRow row in rows)
                 {
-                    frmQuestion frm = new frmQuestion();
-                    frm.Message = Lang.T("Bạn có chắc muốn xóa thông tin này ?");
-                    if (frm.ShowDialog() == DialogResult.OK)
+                    string idEvent = row.Cells["IDEventColumn"].Value.ToString();
+                    string bangEvent = row.Cells["BangEventColumn"].Value.ToString();
+                    string bienso = row.Cells["PlateNumberColumn"].Value.ToString();
+                    // Refresh: tìm lại ngay sau đó thấy đúng trạng thái mới
+                    var response = xoa
+                        ? AppState.configs.clientES.Update<BienSoLuuES, BienSoLuuES_update>(idEvent, d => d.Index(bangEvent)
+                            .Doc(new BienSoLuuES_update { PlateNumber = bienso, XacNhanXoa = true })
+                            .Refresh(Elasticsearch.Net.Refresh.True))
+                        : AppState.configs.clientES.Update<BienSoLuuES, BienSoLuuES_PlateUpdate>(idEvent, d => d.Index(bangEvent)
+                            .Doc(new BienSoLuuES_PlateUpdate { PlateNumber = bienso, XacNhanXoa = false, IsDungDinhDangBS = PlateFormat.IsValid(bienso) })
+                            .Refresh(Elasticsearch.Net.Refresh.True));
+                    if (response.IsValid)
                     {
-                        if (dataGridView.RowCount > 0 && dataGridView.CurrentRow != null)
-                        {
-                            foreach (DataGridViewRow row in dataGridView.SelectedRows)
-                            {
-                                string idEvent = row.Cells["IDEventColumn"].Value.ToString();
-                                string bangEvent = row.Cells["BangEventColumn"].Value.ToString();
-                                string bienso = row.Cells["PlateNumberColumn"].Value.ToString();
-                                var response = AppState.configs.clientES.Update<BienSoLuuES, BienSoLuuES_update>(idEvent, d => d
-                                .Index(bangEvent)
-                                .Doc(new BienSoLuuES_update
-                                {
-                                    PlateNumber = bienso,
-                                    XacNhanXoa = true
-                                }));
-                                if (response.Result == Result.Updated)
-                                {
-                                    dataGridView.Rows.RemoveAt(row.Index);
-                                }
-
-                                //ISearchResponse<BienSoLuuES> response = AppState.configs.clientES.Search<BienSoLuuES>(s => s
-                                //    .Index(bangEvent) //or specify index via settings.DefaultIndex("mytweetindex");
-                                //    .Size(1)
-                                //    .Query(q => q
-                                //        .Bool(b => b
-                                //            .Must(mu => mu
-                                //                .Match(m => m
-                                //                    .Field(f => f.PlateNumber)
-                                //                    .Query(bienso)
-                                //                ), mu => mu
-                                //                .Match(m => m
-                                //                    .Field(f => f.VehicleImagePath)
-                                //                    .Query(vehicleImagePath)
-                                //                )
-                                //            )
-
-
-
-
-
-                            }
-
-                        }
+                        dataGridView.Rows.Remove(row);
+                        done++;
                     }
+                    else
+                        AppLog.Add(LogType.Error, LogModule.UI, "Không cập nhật được sự kiện biển số", data: new { idEvent, bangEvent, error = response.DebugInformation });
                 }
+
+                if (done > 0)
+                    ActivityLog.Record("report", xoa ? "event.delete" : "event.restore",
+                        (xoa ? "Xóa tạm " : "Khôi phục ") + done + " sự kiện biển số", permission: "event_report.delete");
+                if (done < rows.Count)
+                    MessageBox.Show(string.Format(T("Không lưu được {0}/{1} bản ghi.", "Could not save {0}/{1} record(s)."), rows.Count - done, rows.Count),
+                        StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                dataGridView1_CellClick(null, null);
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong cmiXoaDuLieu_Click", ex);
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi xóa tạm / khôi phục sự kiện biển số", ex);
+                MessageBox.Show(UserError.Text(ex));
             }
         }
 
@@ -1665,44 +1665,10 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             Clipboard.SetText(lblChiTietBS.Text);
         }
 
+        // nút "Lấy lại dữ liệu" và menu "Khôi phục"
         private void btnLayLaiDuLieu_Click(object sender, EventArgs e)
         {
-            try
-            {
-                {
-                    frmQuestion frm = new frmQuestion();
-                    frm.Message = Lang.T("Bạn có chắc muốn lấy lại thông tin này ?");
-                    if (frm.ShowDialog() == DialogResult.OK)
-                    {
-                        if (dataGridView.RowCount > 0 && dataGridView.CurrentRow != null)
-                        {
-                            foreach (DataGridViewRow row in dataGridView.SelectedRows)
-                            {
-                                string idEvent = row.Cells["IDEventColumn"].Value.ToString();
-                                string bangEvent = row.Cells["BangEventColumn"].Value.ToString();
-                                string bienso = row.Cells["PlateNumberColumn"].Value.ToString();
-                                var response = AppState.configs.clientES.Update<BienSoLuuES, BienSoLuuES_PlateUpdate>(idEvent, d => d
-                                .Index(bangEvent)
-                                .Doc(new BienSoLuuES_PlateUpdate
-                                {
-                                    PlateNumber = bienso,
-                                    XacNhanXoa = false,
-                                    IsDungDinhDangBS = PlateFormat.IsValid(bienso)
-                                }));
-                                if (response.Result == Result.Updated)
-                                {
-                                    dataGridView.Rows.RemoveAt(row.Index);
-                                }
-                            }
-
-                        }
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong btnLayLaiDuLieu_Click", ex);
-            }
+            if (DangXemXoaTam) DoiTrangThaiXoaTam(false);
         }
 
         private void btnSaveImage_Click(object sender, EventArgs e)
@@ -2015,6 +1981,11 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             {
                 switch (keyData)
                 {
+                    case Keys.Control | Keys.Delete:
+                        // phím tắt ẩn: xóa tạm dòng đang chọn (chỉ khi đang đứng trên danh sách)
+                        if (!dataGridView.ContainsFocus) break;
+                        cmiXoaDuLieu_Click(null, null);
+                        return true;
                     case Keys.Enter:
                         if (lastThayDoiBienSo.AddSeconds(20) > DateTime.Now)
                         {

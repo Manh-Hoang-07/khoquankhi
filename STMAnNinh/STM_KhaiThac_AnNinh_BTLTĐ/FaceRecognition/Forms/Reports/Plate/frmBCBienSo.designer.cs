@@ -135,6 +135,8 @@
             this.contextMenuStrip1 = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.cmiCopyAnh = new System.Windows.Forms.ToolStripMenuItem();
             this.cmiXoaDuLieu = new System.Windows.Forms.ToolStripMenuItem();
+            this.cmiKhoiPhuc = new System.Windows.Forms.ToolStripMenuItem();
+            this.chkXoaTam = new System.Windows.Forms.CheckBox();
             this.cmiSuaBienSo = new System.Windows.Forms.ToolStripMenuItem();
             this.cmiXacNhanXuLy = new System.Windows.Forms.ToolStripMenuItem();
             this.cmiGhiChu = new System.Windows.Forms.ToolStripMenuItem();
@@ -255,6 +257,7 @@
             this.flowFilter.Controls.Add(this.cellMauXe);
             this.flowFilter.Controls.Add(this.cellHienThi_BS);
             this.flowFilter.Controls.Add(this.cellPlateFormat);
+            this.flowFilter.Controls.Add(this.chkXoaTam);
             this.flowFilter.Controls.Add(this.btnFind);
             this.flowFilter.Controls.Add(this.btnSort);
             this.flowFilter.Controls.Add(this.cellSapXep_BS);
@@ -369,7 +372,6 @@
             this.cbxHienThi_BS.Size = new System.Drawing.Size(160, 25);
             this.cbxHienThi_BS.TabIndex = 9;
             this.cbxHienThi_BS.Name = "cbxHienThi_BS";
-            this.cbxHienThi_BS.SelectedIndexChanged += new System.EventHandler(this.cbxHienThi_BS_SelectedIndexChanged);
             // 
             // label4
             // 
@@ -1368,11 +1370,13 @@
             this.contextMenuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.cmiCopyAnh,
             this.cmiXoaDuLieu,
+            this.cmiKhoiPhuc,
             this.cmiSuaBienSo,
             this.cmiXacNhanXuLy,
             this.cmiGhiChu});
             this.contextMenuStrip1.Size = new System.Drawing.Size(160, 70);
             this.contextMenuStrip1.Name = "contextMenuStrip1";
+            this.contextMenuStrip1.Opening += new System.ComponentModel.CancelEventHandler(this.contextMenuStrip1_Opening);
             // 
             // cmiCopyAnh
             // 
@@ -1385,6 +1389,23 @@
             this.cmiXoaDuLieu.Text = "Xóa thông tin";
             this.cmiXoaDuLieu.Click += new System.EventHandler(this.cmiXoaDuLieu_Click);
             this.cmiXoaDuLieu.Name = "cmiXoaDuLieu";
+            // 
+            // cmiKhoiPhuc
+            // 
+            this.cmiKhoiPhuc.Size = new System.Drawing.Size(159, 22);
+            this.cmiKhoiPhuc.Text = "Khôi phục";
+            this.cmiKhoiPhuc.Click += new System.EventHandler(this.btnLayLaiDuLieu_Click);
+            this.cmiKhoiPhuc.Name = "cmiKhoiPhuc";
+            // 
+            // chkXoaTam
+            // 
+            this.chkXoaTam.AutoSize = true;
+            this.chkXoaTam.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.chkXoaTam.Margin = new System.Windows.Forms.Padding(0, 22, 14, 6);
+            this.chkXoaTam.Name = "chkXoaTam";
+            this.chkXoaTam.Text = "Xóa tạm";
+            this.chkXoaTam.UseVisualStyleBackColor = true;
+            this.chkXoaTam.CheckedChanged += new System.EventHandler(this.chkXoaTam_CheckedChanged);
             // 
             // cmiSuaBienSo
             // 
@@ -1822,6 +1843,8 @@
         private System.Windows.Forms.Button btnHienChonTracking;
         private System.Windows.Forms.Button btnTracking;
         private System.Windows.Forms.Button btnLayLaiDuLieu;
+        private System.Windows.Forms.ToolStripMenuItem cmiKhoiPhuc;
+        private System.Windows.Forms.CheckBox chkXoaTam;
         private System.Windows.Forms.Panel panelBody;
         private System.Windows.Forms.PictureBox picLoading;
         private System.Windows.Forms.DataGridView dataGridView;
