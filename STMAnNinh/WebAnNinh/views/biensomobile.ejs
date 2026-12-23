@@ -11,7 +11,7 @@
 
           <div class="thumbnail">
 
-            <img src="<%=bienso.FileAnhGoc%>.VeHinhBS.jpg" onerror="this.onerror=null;this.src=this.getAttribute('data-anhbs')" width="100%" data-isdoichieuthanhcong="<%=bienso.IsDoiChieuThanhCong%>" data-ngaygio="<%=bienso.EventDateTimeRec%>" data-thoigian="<%=bienso.EventDateTime%>" data-vitri="<%=bienso.TenCam%>" data-bienso="<%=bienso.PlateNumber%>" data-tenbangsql="<%=bienso.Tenbangsql%>" data-idevent="<%=bienso.ID%>" data-anhbs="<%=bienso.FileAnhGoc%>" data-anhbsonly="<%=bienso.VehicleImagePath%>.jpg" data-video="<%=bienso.VehicleImagePath%>" data-toggle="modal" data-target="#modalChiTietBienSo">
+            <img src="<%=bienso.FileAnhGoc%>.VeHinhBS.jpg" onerror="this.onerror=null;this.src=this.getAttribute('data-anhbs')" width="100%" data-isdoichieuthanhcong="<%=bienso.IsDoiChieuThanhCong%>" data-ngaygio="<%=bienso.EventDateTimeRec%>" data-thoigian="<%=bienso.EventDateTime%>" data-vitri="<%=bienso.TenCam%>" data-bienso="<%=bienso.PlateNumber%>" data-tenbangsql="<%=bienso.Tenbangsql%>" data-idevent="<%=bienso.ID%>" data-anhbs="<%=bienso.FileAnhGoc%>" data-anhbsonly="<%=bienso.VehicleImage%>" data-video="<%=bienso.VehicleImagePath%>" data-toggle="modal" data-target="#modalChiTietBienSo">
 
 
             <div class="caption">
@@ -19,17 +19,17 @@
               <div class="media">
                 <div class="media-left">
                   <% if (bienso.IsDoiChieuThanhCong == true) { %>
-                    <img src=<%=bienso.VehicleImagePath%>.jpg height="70px" width="100px" data-isdoichieuthanhcong="<%=bienso.IsDoiChieuThanhCong%>" data-ngaygio="<%=bienso.EventDateTimeRec%>" data-thoigian="<%=bienso.EventDateTime%>" data-vitri="<%=bienso.TenCam%>" data-bienso="<%=bienso.PlateNumber%>" data-tenbangsql="<%=bienso.Tenbangsql%>" data-idevent="<%=bienso.ID%>" data-anhbs="<%=bienso.FileAnhGoc%>" data-anhbsonly="<%=bienso.VehicleImagePath%>.jpg" data-video="<%=bienso.VehicleImagePath%>" data-toggle="modal" data-target="#modalChiTietBienSo">
+                    <img src="<%=bienso.VehicleImage%>" data-anhbien="<%=bienso.VehicleImagePath%>.jpg" onerror="this.onerror=null;this.src=this.getAttribute('data-anhbien')" height="70px" width="100px" style="object-fit:contain" data-isdoichieuthanhcong="<%=bienso.IsDoiChieuThanhCong%>" data-ngaygio="<%=bienso.EventDateTimeRec%>" data-thoigian="<%=bienso.EventDateTime%>" data-vitri="<%=bienso.TenCam%>" data-bienso="<%=bienso.PlateNumber%>" data-tenbangsql="<%=bienso.Tenbangsql%>" data-idevent="<%=bienso.ID%>" data-anhbs="<%=bienso.FileAnhGoc%>" data-anhbsonly="<%=bienso.VehicleImage%>" data-video="<%=bienso.VehicleImagePath%>" data-toggle="modal" data-target="#modalChiTietBienSo">
 
                     <% } else { -%>
-                        <img src=<%=bienso.VehicleImagePath%>.jpg height="70px" width="100px" data-isdoichieuthanhcong="<%=bienso.IsDoiChieuThanhCong%>" data-ngaygio="<%=bienso.EventDateTimeRec%>" data-thoigian="<%=bienso.EventDateTime%>" data-vitri="<%=bienso.TenCam%>" data-bienso="<%=bienso.PlateNumber%>" data-tenbangsql="<%=bienso.Tenbangsql%>" data-idevent="<%=bienso.ID%>" data-anhbs="<%=bienso.FileAnhGoc%>" data-anhbsonly="<%=bienso.VehicleImagePath%>.jpg" data-video="<%=bienso.VehicleImagePath%>" data-toggle="modal" data-target="#modalChiTietBienSo">
+                        <img src="<%=bienso.VehicleImage%>" data-anhbien="<%=bienso.VehicleImagePath%>.jpg" onerror="this.onerror=null;this.src=this.getAttribute('data-anhbien')" height="70px" width="100px" style="object-fit:contain" data-isdoichieuthanhcong="<%=bienso.IsDoiChieuThanhCong%>" data-ngaygio="<%=bienso.EventDateTimeRec%>" data-thoigian="<%=bienso.EventDateTime%>" data-vitri="<%=bienso.TenCam%>" data-bienso="<%=bienso.PlateNumber%>" data-tenbangsql="<%=bienso.Tenbangsql%>" data-idevent="<%=bienso.ID%>" data-anhbs="<%=bienso.FileAnhGoc%>" data-anhbsonly="<%=bienso.VehicleImage%>" data-video="<%=bienso.VehicleImagePath%>" data-toggle="modal" data-target="#modalChiTietBienSo">
                       <% } -%>
                 </div>
                 <div class="media-body">
 
                     <% if (bienso.IsDoiChieuThanhCong == true) { %>
                       <label id="lblBienSo<%=index%>" style="color:red"><%=bienso.PlateNumber%></label>
-                      <button class="btn btn-default btn-xs" type="button" data-isdoichieuthanhcong="<%=bienso.IsDoiChieuThanhCong%>" data-ngaygio="<%=bienso.EventDateTimeRec%>" data-thoigian="<%=bienso.EventDateTime%>" data-vitri="<%=bienso.TenCam%>" data-bienso="<%=bienso.PlateNumber%>" data-tenbangsql="<%=bienso.Tenbangsql%>" data-idevent="<%=bienso.ID%>" data-anhbs="<%=bienso.FileAnhGoc%>" data-anhbsonly="<%=bienso.VehicleImagePath%>.jpg" data-video="<%=bienso.VehicleImagePath%>" data-toggle="modal" data-target="#modalChiTietBienSo">
+                      <button class="btn btn-default btn-xs" type="button" data-isdoichieuthanhcong="<%=bienso.IsDoiChieuThanhCong%>" data-ngaygio="<%=bienso.EventDateTimeRec%>" data-thoigian="<%=bienso.EventDateTime%>" data-vitri="<%=bienso.TenCam%>" data-bienso="<%=bienso.PlateNumber%>" data-tenbangsql="<%=bienso.Tenbangsql%>" data-idevent="<%=bienso.ID%>" data-anhbs="<%=bienso.FileAnhGoc%>" data-anhbsonly="<%=bienso.VehicleImage%>" data-video="<%=bienso.VehicleImagePath%>" data-toggle="modal" data-target="#modalChiTietBienSo">
                         <i class="glyphicon glyphicon-alert" style="color:red"></i>
                       </button>
                       <br>
