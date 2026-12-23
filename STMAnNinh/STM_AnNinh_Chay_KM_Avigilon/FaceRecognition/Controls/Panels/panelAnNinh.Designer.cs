@@ -53,7 +53,7 @@
             this.pictureBoxFaceImage.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pictureBoxFaceImage.Location = new System.Drawing.Point(0, 0);
             this.pictureBoxFaceImage.Name = "pictureBoxFaceImage";
-            this.pictureBoxFaceImage.Size = new System.Drawing.Size(125, 112);
+            this.pictureBoxFaceImage.Size = new System.Drawing.Size(125, 104);
             this.pictureBoxFaceImage.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.pictureBoxFaceImage.TabIndex = 0;
             this.pictureBoxFaceImage.TabStop = false;
@@ -64,9 +64,9 @@
             this.labelThongTin.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.labelThongTin.Font = new System.Drawing.Font("Arial", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.labelThongTin.ForeColor = System.Drawing.Color.Yellow;
-            this.labelThongTin.Location = new System.Drawing.Point(0, 112);
+            this.labelThongTin.Location = new System.Drawing.Point(0, 104);
             this.labelThongTin.Name = "labelThongTin";
-            this.labelThongTin.Size = new System.Drawing.Size(125, 38);
+            this.labelThongTin.Size = new System.Drawing.Size(125, 46);
             this.labelThongTin.TabIndex = 0;
             this.labelThongTin.Text = "...";
             this.labelThongTin.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;

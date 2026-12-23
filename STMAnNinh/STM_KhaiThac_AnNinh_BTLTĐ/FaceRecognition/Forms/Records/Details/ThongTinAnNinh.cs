@@ -68,7 +68,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
             {
                 int fontSize = 30;
                 Font font = new Font("Arial", fontSize, FontStyle.Bold, GraphicsUnit.Pixel);
-                lblThongTin.Text = objectAN.TenCam + " - " + objectAN.EventDateTime.ToString("HH:mm:ss"); ;
+                lblThongTin.Text = objectAN.TenCam;
+                lblNgayGio.Text = objectAN.EventDateTime.ToString("dd/MM/yyyy  HH:mm:ss");
                 lblGps.Text = MapView.FormatText(objectAN.ViDo, objectAN.KinhDo);
                 mapCard.ShowLocation(objectAN.ViDo, objectAN.KinhDo);
 

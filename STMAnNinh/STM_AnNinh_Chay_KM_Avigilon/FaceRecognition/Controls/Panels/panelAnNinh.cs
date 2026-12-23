@@ -34,25 +34,25 @@ namespace STM_AnNinh.Controls.Panels
                 {
                     UiHelper.SetControlPropertyValue(labelThongTin, "BackColor", Color.DarkOrange);
                     UiHelper.SetControlPropertyValue(labelThongTin, "ForeColor", Color.White);
-                    UiHelper.SetControlPropertyValue(labelThongTin, "Text", (StaticPool.language != "en-US" ? "VÙNG CẤM \n" : "PROHIBITED ZONE \n") + objectAN.TenCam + " - " + objectAN.EventDateTime.ToString("HH:mm:ss"));
+                    UiHelper.SetControlPropertyValue(labelThongTin, "Text", (StaticPool.language != "en-US" ? "VÙNG CẤM \n" : "PROHIBITED ZONE \n") + CameraAndTime());
                 }
                 else if (objectAN.LoaiBaoCao == "dam_dong")
                 {
                     UiHelper.SetControlPropertyValue(labelThongTin, "BackColor", Color.Purple);
                     UiHelper.SetControlPropertyValue(labelThongTin, "ForeColor", Color.White);
-                    UiHelper.SetControlPropertyValue(labelThongTin, "Text", (StaticPool.language != "en-US" ? "ĐÁM ĐÔNG \n" : "CROWD \n") + objectAN.TenCam + " - " + objectAN.EventDateTime.ToString("HH:mm:ss"));
+                    UiHelper.SetControlPropertyValue(labelThongTin, "Text", (StaticPool.language != "en-US" ? "ĐÁM ĐÔNG \n" : "CROWD \n") + CameraAndTime());
                 }
                 else if (objectAN.LoaiBaoCao == "vu_khi")
                 {
                     UiHelper.SetControlPropertyValue(labelThongTin, "BackColor", Color.Crimson);
                     UiHelper.SetControlPropertyValue(labelThongTin, "ForeColor", Color.White);
-                    UiHelper.SetControlPropertyValue(labelThongTin, "Text", (StaticPool.language != "en-US" ? "VŨ KHÍ\n" : "WEAPON\n") + objectAN.TenCam + " - " + objectAN.EventDateTime.ToString("HH:mm:ss"));
+                    UiHelper.SetControlPropertyValue(labelThongTin, "Text", (StaticPool.language != "en-US" ? "VŨ KHÍ\n" : "WEAPON\n") + CameraAndTime());
                 }
                 else if (objectAN.LoaiBaoCao == "khoi_chay")
                 {
                     UiHelper.SetControlPropertyValue(labelThongTin, "BackColor", Color.DarkRed);
                     UiHelper.SetControlPropertyValue(labelThongTin, "ForeColor", Color.White);
-                    UiHelper.SetControlPropertyValue(labelThongTin, "Text", (StaticPool.language != "en-US" ? "KHÓI CHÁY\n" : "FIRE SMOKE\n") + objectAN.TenCam + " - " + objectAN.EventDateTime.ToString("HH:mm:ss"));
+                    UiHelper.SetControlPropertyValue(labelThongTin, "Text", (StaticPool.language != "en-US" ? "KHÓI CHÁY\n" : "FIRE SMOKE\n") + CameraAndTime());
                 }
                 else if (objectAN.LoaiBaoCao == "khautrang_kinhram")
                 {
@@ -64,16 +64,30 @@ namespace STM_AnNinh.Controls.Panels
                 {
                     UiHelper.SetControlPropertyValue(labelThongTin, "BackColor", Color.DarkOrange);
                     UiHelper.SetControlPropertyValue(labelThongTin, "ForeColor", Color.White);
-                    UiHelper.SetControlPropertyValue(labelThongTin, "Text", (StaticPool.language != "en-US" ? "NGƯỜI NẰM \n" : "FALL \n") + objectAN.TenCam + " - " + objectAN.EventDateTime.ToString("HH:mm:ss"));
+                    UiHelper.SetControlPropertyValue(labelThongTin, "Text", (StaticPool.language != "en-US" ? "NGƯỜI NẰM \n" : "FALL \n") + CameraAndTime());
                 }
                 else if (objectAN.LoaiBaoCao == "roi_di")
                 {
                     UiHelper.SetControlPropertyValue(labelThongTin, "BackColor", Color.DarkRed);
                     UiHelper.SetControlPropertyValue(labelThongTin, "ForeColor", Color.White);
-                    UiHelper.SetControlPropertyValue(labelThongTin, "Text", (StaticPool.language != "en-US" ? "RỜI VỊ TRÍ\n" : "LEAVE POSITION\n") + objectAN.TenCam + " - " + objectAN.EventDateTime.ToString("HH:mm:ss"));
+                    UiHelper.SetControlPropertyValue(labelThongTin, "Text", (StaticPool.language != "en-US" ? "RỜI VỊ TRÍ\n" : "LEAVE POSITION\n") + CameraAndTime());
                 }
             }
         }
+        // Camera và giờ mỗi thứ một dòng; tên camera dài thì rút gọn bằng "…" để không đẩy mất dòng giờ
+        private string CameraAndTime()
+        {
+            string camera = objectAN.TenCam ?? "";
+            int width = labelThongTin.ClientSize.Width - 4;
+            if (TextRenderer.MeasureText(camera, labelThongTin.Font).Width > width)
+            {
+                while (camera.Length > 1 && TextRenderer.MeasureText(camera + "…", labelThongTin.Font).Width > width)
+                    camera = camera.Substring(0, camera.Length - 1);
+                camera += "…";
+            }
+            return camera + "\n" + objectAN.EventDateTime.ToString("HH:mm:ss");
+        }
+
         public string MaUID = Ulid.NewUlid().ToString();
 
         Bitmap napSanAnh;
