@@ -48,6 +48,10 @@ namespace STM_AnNinh
         static void Main()
         {
             AppLog.Init();
+            // .NET mặc định chỉ mở 2 kết nối cùng lúc tới một máy chủ ở máy khác (địa chỉ + cổng). AI khuôn mặt, người,
+            // khói cháy, biển số thường chung một cổng: lệnh phải đợi kết nối vẫn bị tính vào timeout. Đặt trước lệnh HTTP đầu tiên.
+            // Giá trị này áp cả cho máy chủ cùng máy (vốn không giới hạn), nên đặt đủ rộng.
+            System.Net.ServicePointManager.DefaultConnectionLimit = 100;
             STM.Shared.Security.DbSecrets.LogError = (message, ex) => AppLog.Add(LogType.Error, LogModule.Db, message, ex);
             ErrorReporter.Show = message => MessageBox.Show(message, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             AppLog.Add(LogType.Info, LogModule.App, "Khởi động chương trình", data: new { version = Application.ProductVersion, machine = Environment.MachineName });

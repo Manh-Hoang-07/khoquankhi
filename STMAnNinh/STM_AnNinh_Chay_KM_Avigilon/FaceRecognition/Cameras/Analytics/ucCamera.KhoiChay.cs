@@ -44,9 +44,8 @@ namespace STM_AnNinh.Cameras
 
         private const int FireAiTimeoutMs = 10000;
 
-        // Máy chủ AI khói cháy dùng chung cho mọi camera. .NET Framework chỉ mở 2 kết nối cùng lúc tới một máy chủ,
-        // lệnh phải đợi kết nối vẫn bị tính vào timeout: 2 camera chia 4 vùng là các lệnh sau hết giờ dù máy chủ vẫn chạy.
-        // Vì vậy xếp hàng ở đây, tới lượt mới gửi và tính giờ.
+        // Máy chủ AI khói cháy dùng chung cho mọi camera: gửi tối đa 2 lệnh cùng lúc để không dồn quá sức máy chủ.
+        // Xếp hàng ở đây, tới lượt mới gửi và tính giờ, nên thời gian chờ lượt không bị tính vào timeout.
         private static readonly SemaphoreSlim FireAiSlots = new SemaphoreSlim(2);
 
         private volatile string pendingFireFrame;   // ảnh đang chờ AI khói cháy: worker chưa được dọn
