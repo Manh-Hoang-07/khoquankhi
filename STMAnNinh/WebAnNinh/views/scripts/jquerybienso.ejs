@@ -7,6 +7,14 @@
    $(this).find(".modal-body").css("max-height", height);
   });
 
+  // ảnh phương tiện trong cửa sổ chi tiết; tệp thiếu thì dùng ảnh biển số như danh sách
+  function setPlateEventImage($img, src, fallback) {
+    $img.off('.plateImage')
+      .on('load.plateImage', function () { $img.off('.plateImage'); })
+      .on('error.plateImage', function () { $img.off('.plateImage').attr('src', fallback); })
+      .attr('src', src);
+  }
+
   //kich hien anh
   $('#modalChiTietBienSo').on('show.bs.modal', function(e) {
     if (e.relatedTarget == undefined) {
@@ -269,7 +277,7 @@
       $(e.currentTarget).find('#lblBienSo_modal').text("Biển số: " + $(e.relatedTarget).data('bienso'));
       $(e.currentTarget).find('#lblThoiGian_modal').text($(e.relatedTarget).data('thoigian'));
       $(e.currentTarget).find('#lblViTri_modal').text($(e.relatedTarget).data('vitri'));
-      $(e.currentTarget).find('#anhKMDoiTuong_modal').attr("src", anhbsonly);
+      setPlateEventImage($(e.currentTarget).find('#anhKMDoiTuong_modal'), anhbsonly, $(e.relatedTarget).data('video') + '.jpg');
       setEventMedia('', '');   // xóa video / tọa độ của sự kiện trước
       $.post("/veTrenAnhBienSo", datapost, function(data, status) {
         if (status == 'success') {
@@ -520,7 +528,7 @@
       $(e.currentTarget).find('#lblBienSo_modal').text("Biển số: " + $(e.relatedTarget).data('bienso'));
       $(e.currentTarget).find('#lblThoiGian_modal').text($(e.relatedTarget).data('thoigian'));
       $(e.currentTarget).find('#lblViTri_modal').text($(e.relatedTarget).data('vitri'));
-      $(e.currentTarget).find('#anhKMDoiTuong_modal').attr("src", anhbsonly);
+      setPlateEventImage($(e.currentTarget).find('#anhKMDoiTuong_modal'), anhbsonly, $(e.relatedTarget).data('video') + '.jpg');
       setEventMedia('', '');   // xóa video / tọa độ của sự kiện trước
       $.post("/veTrenAnhBienSo", datapost, function(data, status) {
         if (status == 'success') {

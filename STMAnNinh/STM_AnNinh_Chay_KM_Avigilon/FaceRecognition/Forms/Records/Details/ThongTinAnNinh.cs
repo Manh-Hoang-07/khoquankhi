@@ -41,6 +41,9 @@ namespace STM_AnNinh.Forms.Records.Details
             }
         }
 
+        /// <summary>Popup còn đang tự đếm ngược, người dùng chưa thao tác gì: được thay bằng sự kiện mới hơn.</summary>
+        internal bool CanReplace { get { return timerAutoClose.Enabled; } }
+
         public ThongTinAnNinh()
         {
             InitializeComponent();
@@ -162,6 +165,9 @@ namespace STM_AnNinh.Forms.Records.Details
 
         private void btnCopyAnh_Click(object sender, EventArgs e)
         {
+            // đang chọn nơi lưu thì không để popup tự đóng
+            timerAutoClose.Stop();
+            lblTime.Visible = false;
             try
             {
                 string anh = ReportImages.ToLocalFile(objectAN.PathImageToanCanh);

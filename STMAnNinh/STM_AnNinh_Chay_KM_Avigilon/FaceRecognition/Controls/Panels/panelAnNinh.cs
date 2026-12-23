@@ -6,6 +6,7 @@ using STM_AnNinh.Core;
 using STM_AnNinh.Models.Results;
 using STM_AnNinh.Controls.Common;
 using STM_AnNinh.Forms.Records.Details;
+using STM_AnNinh.Forms.Main;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Ui;
 using STM_AnNinh.Core.Imaging;
@@ -142,7 +143,7 @@ namespace STM_AnNinh.Controls.Panels
                 // mở sau khi xử lý xong chuột, trên form: thẻ này có thể bị gỡ bất cứ lúc nào
                 Form owner = FindForm();
                 if (owner != null)
-                    owner.BeginInvoke((MethodInvoker)(() => ShowDetails(first)));
+                    owner.BeginInvoke((MethodInvoker)(() => ShowDetails(first, owner as MainForm)));
                 return;
             }
 
@@ -150,7 +151,15 @@ namespace STM_AnNinh.Controls.Panels
                 firstClick = new FirstClick { Event = objectAN, Uid = MaUID, RepeatCount = countLapLai, Position = position, Tick = now };
         }
 
-        private static void ShowDetails(FirstClick click)
+        private static void ShowDetails(FirstClick click, MainForm main)
+        {
+            // popup cảnh báo mới chờ đến khi đóng màn này (thẻ mới vẫn vào danh sách)
+            main?.HoldAlertPopups();
+            try { OpenDetail(click); }
+            finally { main?.ReleaseAlertPopups(); }
+        }
+
+        private static void OpenDetail(FirstClick click)
         {
             // giống màn mở từ báo cáo; sự kiện không lưu bản ghi thì dùng màn gọn
             using (var detail = ThongTinChiTietCanhBao.ForLiveEvent(click.Event))

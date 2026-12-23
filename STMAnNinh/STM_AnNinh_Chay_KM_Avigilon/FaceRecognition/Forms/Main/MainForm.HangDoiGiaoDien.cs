@@ -137,6 +137,18 @@ namespace STM_AnNinh.Forms.Main
         // Chỉ truy cập trên luồng giao diện
         private readonly Queue<Func<Form>> hangDoiPopup = new Queue<Func<Form>>();
         private bool dangHienPopup;
+        private int popupHolds;   // người dùng đang mở màn chi tiết: popup cảnh báo chờ
+
+        internal void HoldAlertPopups() { popupHolds++; }
+
+        internal void ReleaseAlertPopups()
+        {
+            if (--popupHolds > 0 || IsDisposed || !IsHandleCreated) return;
+            BeginInvoke((MethodInvoker)delegate
+            {
+                if (!dangHienPopup && popupHolds == 0) HienPopupTiepTheo();
+            });
+        }
 
         /// <summary>Hiện popup cảnh báo không chặn luồng gọi. Popup hiện lần lượt; quá 20 cái chờ thì bỏ cái cũ nhất.</summary>
         private void HienPopupCanhBao(Func<Form> taoForm)
@@ -147,7 +159,9 @@ namespace STM_AnNinh.Forms.Main
             {
                 BeginInvoke((MethodInvoker)delegate
                 {
-                    hangDoiPopup.Enqueue(taoForm);
+                    // popup "cảnh báo mới nhất" (cùng một hàm tạo) chỉ xếp một chỗ, không đẩy popup khác ra khỏi hàng
+                    if (!hangDoiPopup.Contains(taoForm))
+                        hangDoiPopup.Enqueue(taoForm);
                     while (hangDoiPopup.Count > GioiHanHangDoiPopup)
                         hangDoiPopup.Dequeue();
                     if (!dangHienPopup)
@@ -163,7 +177,7 @@ namespace STM_AnNinh.Forms.Main
             dangHienPopup = true;
             try
             {
-                while (hangDoiPopup.Count > 0 && !IsDisposed && !StaticPool.prepareToRestartOrShutdown)
+                while (hangDoiPopup.Count > 0 && popupHolds == 0 && !IsDisposed && !StaticPool.prepareToRestartOrShutdown)
                 {
                     Func<Form> taoForm = hangDoiPopup.Dequeue();
                     try

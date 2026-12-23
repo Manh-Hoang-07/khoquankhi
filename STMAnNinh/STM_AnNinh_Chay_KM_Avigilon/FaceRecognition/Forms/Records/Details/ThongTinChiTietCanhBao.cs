@@ -76,6 +76,8 @@ namespace STM_AnNinh.Forms.Records.Details
         int secondsLeft;
         int loadVersion;
         bool shown;   // cửa sổ đã hiện hẳn; trước đó CanFocus chưa có nghĩa
+        KetQuaObjectAI liveAlert;   // cảnh báo vừa phát hiện; null khi mở từ báo cáo
+        string shownImage;          // ảnh đang hiện hoặc đang đọc
 
         /// <summary>Màn chi tiết như mở từ báo cáo, cho sự kiện vừa phát hiện.
         /// null khi sự kiện đó không được lưu thành bản ghi (vd. người rời vị trí).</summary>
@@ -87,6 +89,8 @@ namespace STM_AnNinh.Forms.Records.Details
             form.SetEvent(alert, type);
             return form;
         }
+
+        internal static bool HasDetail(KetQuaObjectAI alert) { return DetailTypeOf(alert) >= 0; }
 
         static int DetailTypeOf(KetQuaObjectAI alert)
         {
@@ -106,6 +110,7 @@ namespace STM_AnNinh.Forms.Records.Details
 
         void SetEvent(KetQuaObjectAI alert, int type)
         {
+            liveAlert = alert;
             IDEvent = alert.IdEvent;
             tblTenBang = EventTables.Events;
             loaiBaoCao = type;
@@ -173,11 +178,15 @@ namespace STM_AnNinh.Forms.Records.Details
             {
                 if (version > 1) ClearValues();
                 ShowHeader();
-                DataTable table = AppState.Database.Try(() => AppState.configs.Repo.Events.GetTableById(tblTenBang, IDEvent), (DataTable)null);
-                if (table != null && table.Rows.Count > 0)
-                    await ShowData(table.Rows[0], version);
-                else
-                    await ShowData(null, version);
+                // cảnh báo vừa phát hiện đã mang sẵn thông tin: hiện ngay, không đợi cơ sở dữ liệu
+                Task alertImages = liveAlert != null ? ShowAlert(liveAlert, version) : Task.CompletedTask;
+
+                string tableName = tblTenBang;
+                long eventId = IDEvent;
+                DataTable table = await Task.Run(() => AppState.Database.Try(() => AppState.configs.Repo.Events.GetTableById(tableName, eventId), (DataTable)null));
+                if (IsDisposed || version != loadVersion) return;
+                await ShowData(table != null && table.Rows.Count > 0 ? table.Rows[0] : null, version);
+                await alertImages;
             }
             catch (Exception ex)
             {
@@ -210,18 +219,76 @@ namespace STM_AnNinh.Forms.Records.Details
             }
         }
 
-        /// <summary>Đổ dòng sự kiện lên form; không đọc được dòng thì các ô để "—".</summary>
-        async Task ShowData(DataRow row, int version)
+        /// <summary>Đổ thông tin đi kèm cảnh báo lên form, trong lúc đọc dòng sự kiện (hoặc khi không đọc được).</summary>
+        Task ShowAlert(KetQuaObjectAI alert, int version)
         {
-            bool face = loaiBaoCao == 0;
+            ShowFields(false);
+            tenCam = alert.TenCam ?? "";
+            lblCamera.Text = Or(tenCam);
+            lblThoiGian.Text = alert.EventDateTime.ToString("dd/MM/yyyy  HH:mm:ss");
+            lblGps.Text = Or(EventItem.FormatGps(alert.ViDo, alert.KinhDo));
+            if (mapCard.ShowLocation(alert.ViDo, alert.KinhDo)) GrowForMap();
+            AppendContent(alert.LoiViPham);
+            imageFile = fileAnhGoc = alert.FileAnh ?? "";
+            pointCode = alert.MaSoDiemGS;
+            cameraId = alert.IndexCam;
+            ShowVideoButtons();
+            return ShowImages(version);
+        }
+
+        /// <summary>Ô và ảnh có ở loại sự kiện này.</summary>
+        void ShowFields(bool face)
+        {
             // mã, đơn vị chỉ có ở sự kiện khuôn mặt
             icoMaDoiTuong.Visible = lblMaDoiTuongKey.Visible = lblMaDoiTuong.Visible = face;
             icoDonVi.Visible = lblDonViKey.Visible = lblDonVi.Visible = face;
-
             // cảnh báo khói cháy, biển số không có ảnh cắt đối tượng
-            bool hasCrop = loaiBaoCao != 7 && loaiBaoCao != 1;
-            ShowCrop(hasCrop);
+            ShowCrop(HasCropImage);
+        }
+
+        bool HasCropImage { get { return loaiBaoCao != 7 && loaiBaoCao != 1; } }
+
+        /// <summary>Vũ khí, khói cháy: ghi thêm loại phát hiện sau tên cảnh báo.</summary>
+        void AppendContent(string alertContent)
+        {
+            if (loaiBaoCao != 5 && loaiBaoCao != 7) return;
+            string content = EventItem.AlertContentName(alertContent ?? "");
+            if (content != "") lblTen.Text += " - " + content;
+        }
+
+        void ShowVideoButtons()
+        {
+            // chỉ cảnh báo AI (2..8); khuôn mặt (0), biển số (1, 9..11) không có nút. Video cảnh báo: chỉ loại có tự ghi (4..7: đám đông, vũ khí, ngã, khói cháy)
+            bool canViewVideo = AccessManager.Can("video.view");
+            btnVmsVideo.Visible = canViewVideo && loaiBaoCao >= 2 && loaiBaoCao <= 8;
+            btnAlertVideo.Visible = canViewVideo && imageFile != "" && loaiBaoCao >= 4 && loaiBaoCao <= 7;
+        }
+
+        async Task ShowImages(int version)
+        {
+            if (imageFile == "") { ShowCrop(false); return; }
+            if (imageFile == shownImage) return;
+
+            string path = shownImage = imageFile;
+            Image full = await Task.Run(() => ReportImages.LoadPreferLocal(path));
+            // đã đóng, hoặc đã chuyển sang sự kiện khác trong lúc đọc ảnh
+            if (IsDisposed || version != loadVersion) { full?.Dispose(); return; }
+            picAnhToanCanh.Image = full;
+
+            if (!HasCropImage) return;
+            Image crop = await Task.Run(() => ReportImages.LoadPreferLocal(path + ".jpg"));
+            if (IsDisposed || version != loadVersion) { crop?.Dispose(); return; }
+            picDoiTuong.Image = crop;
+            ShowCrop(crop != null);
+        }
+
+        /// <summary>Đổ dòng sự kiện lên form; không đọc được dòng thì giữ những gì đang hiện.</summary>
+        async Task ShowData(DataRow row, int version)
+        {
+            bool face = loaiBaoCao == 0;
+            if (liveAlert == null) ShowFields(face);
             if (row == null) return;
+            ShowHeader();   // tên loại về mặc định trước khi ghi thêm từ dòng sự kiện
 
             DateTime time = Convert.ToDateTime(row["event_time"]);
             tenCam = Text_(row, "camera_name");
@@ -247,10 +314,7 @@ namespace STM_AnNinh.Forms.Records.Details
                 btnTrace.Visible = AllowTrace && matched && AccessManager.Can("event_report.view");
             }
             else if (loaiBaoCao == 5 || loaiBaoCao == 7)
-            {
-                string content = EventItem.AlertContentName(Text_(row, "alert_content"));
-                if (content != "") lblTen.Text += " - " + content;
-            }
+                AppendContent(Text_(row, "alert_content"));
             else if (loaiBaoCao >= 9 && Text_(row, "plate_number") != "")
                 lblTen.Text += " - " + Text_(row, "plate_number");
 
@@ -258,23 +322,8 @@ namespace STM_AnNinh.Forms.Records.Details
             fileAnhGoc = imageFile;
             int.TryParse(Text_(row, "point_code"), out pointCode);
             int.TryParse(Text_(row, "camera_index"), out cameraId);
-            // chỉ cảnh báo AI (2..8); khuôn mặt (0), biển số (1, 9..11) không có nút. Video cảnh báo: chỉ loại có tự ghi (4..7: đám đông, vũ khí, ngã, khói cháy)
-            bool canViewVideo = AccessManager.Can("video.view");
-            btnVmsVideo.Visible = canViewVideo && loaiBaoCao >= 2 && loaiBaoCao <= 8;
-            btnAlertVideo.Visible = canViewVideo && imageFile != "" && loaiBaoCao >= 4 && loaiBaoCao <= 7;
-            if (imageFile == "") { ShowCrop(false); return; }
-
-            string path = imageFile;
-            Image full = await Task.Run(() => ReportImages.LoadPreferLocal(path));
-            // đã đóng, hoặc đã chuyển sang sự kiện khác trong lúc đọc ảnh
-            if (IsDisposed || version != loadVersion) { full?.Dispose(); return; }
-            picAnhToanCanh.Image = full;
-
-            if (!hasCrop) return;
-            Image crop = await Task.Run(() => ReportImages.LoadPreferLocal(path + ".jpg"));
-            if (IsDisposed || version != loadVersion) { crop?.Dispose(); return; }
-            picDoiTuong.Image = crop;
-            ShowCrop(crop != null);
+            ShowVideoButtons();
+            await ShowImages(version);
         }
 
         /// <summary>Hàng ảnh đối tượng cao theo tỉ lệ ảnh (như thẻ biển số); không có ảnh cắt thì ẩn hàng.</summary>
@@ -304,6 +353,7 @@ namespace STM_AnNinh.Forms.Records.Details
             lblCamera.Text = lblThoiGian.Text = lblGps.Text = lblTrangThai.Text = lblNote.Text = "—";
             btnVmsVideo.Visible = btnAlertVideo.Visible = false;
             tenCam = imageFile = fileAnhGoc = "";
+            shownImage = null;
             pointCode = 0;
             cameraId = 0;
         }
