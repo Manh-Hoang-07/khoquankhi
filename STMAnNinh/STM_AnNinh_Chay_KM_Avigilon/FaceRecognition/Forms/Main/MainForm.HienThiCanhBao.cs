@@ -567,7 +567,8 @@ namespace STM_AnNinh.Forms.Main
             {
                 BeginInvoke((MethodInvoker)delegate
                 {
-                    if (frmThongTinBienSo != null && !frmThongTinBienSo.IsDisposed)
+                    // người dùng đang thao tác trên popup: không đổi nội dung, sự kiện mới hiện sau khi họ đóng
+                    if (frmThongTinBienSo != null && !frmThongTinBienSo.IsDisposed && frmThongTinBienSo.CanReplace)
                     {
                         frmThongTinBienSo.ObjectBS = ketQua;
                         frmThongTinBienSo.CountDemNguoc = demNguoc;

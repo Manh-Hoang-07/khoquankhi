@@ -64,6 +64,7 @@
             this.btnCopyAnh = new STM_AnNinh.Controls.Common.RoundButton();
             this.btnTrace = new STM_AnNinh.Controls.Common.RoundButton();
             this.btnAdd = new STM_AnNinh.Controls.Common.RoundButton();
+            this.btnVmsVideo = new STM_AnNinh.Controls.Common.RoundButton();
             this.picAnhToanCanh = new STM_AnNinh.Controls.Reports.ZoomPictureBox();
             this.panelImage = new System.Windows.Forms.Panel();
             this.saveFileDialog1 = new System.Windows.Forms.SaveFileDialog();
@@ -140,7 +141,8 @@
             // panelTop
             // 
             this.panelTop.BackColor = System.Drawing.Color.White;
-            this.panelTop.ColumnCount = 6;
+            this.panelTop.ColumnCount = 7;
+            this.panelTop.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
             this.panelTop.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.panelTop.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
             this.panelTop.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
@@ -150,9 +152,10 @@
             this.panelTop.Controls.Add(this.lblTieuDe, 0, 0);
             this.panelTop.Controls.Add(this.btnTrace, 2, 0);
             this.panelTop.Controls.Add(this.lblTime, 1, 0);
-            this.panelTop.Controls.Add(this.btnAdd, 3, 0);
-            this.panelTop.Controls.Add(this.btnXacNhanXuLy, 4, 0);
-            this.panelTop.Controls.Add(this.btnCopyAnh, 5, 0);
+            this.panelTop.Controls.Add(this.btnVmsVideo, 3, 0);
+            this.panelTop.Controls.Add(this.btnAdd, 4, 0);
+            this.panelTop.Controls.Add(this.btnXacNhanXuLy, 5, 0);
+            this.panelTop.Controls.Add(this.btnCopyAnh, 6, 0);
             this.panelTop.Dock = System.Windows.Forms.DockStyle.Top;
             this.panelTop.Name = "panelTop";
             this.panelTop.Padding = new System.Windows.Forms.Padding(14, 9, 14, 9);
@@ -674,6 +677,30 @@
             this.btnTrace.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
             this.btnTrace.UseVisualStyleBackColor = false;
             this.btnTrace.Click += new System.EventHandler(this.btnTrace_Click);
+            //
+            // btnVmsVideo
+            //
+            this.btnVmsVideo.BackColor = System.Drawing.Color.White;
+            this.btnVmsVideo.BorderColor = System.Drawing.Color.FromArgb(214, 220, 228);
+            this.btnVmsVideo.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnVmsVideo.FlatAppearance.BorderSize = 0;
+            this.btnVmsVideo.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(232, 240, 251);
+            this.btnVmsVideo.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnVmsVideo.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnVmsVideo.ForeColor = System.Drawing.Color.FromArgb(30, 36, 44);
+            this.btnVmsVideo.IconChar = FontAwesome.Sharp.IconChar.Play;
+            this.btnVmsVideo.IconColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            this.btnVmsVideo.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            this.btnVmsVideo.IconSize = 18;
+            this.btnVmsVideo.Margin = new System.Windows.Forms.Padding(8, 0, 0, 0);
+            this.btnVmsVideo.Name = "btnVmsVideo";
+            this.btnVmsVideo.Size = new System.Drawing.Size(130, 38);
+            this.btnVmsVideo.TabIndex = 7;
+            this.btnVmsVideo.Text = "Video VMS";
+            this.btnVmsVideo.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.btnVmsVideo.UseVisualStyleBackColor = false;
+            this.btnVmsVideo.Visible = false;
+            this.btnVmsVideo.Click += new System.EventHandler(this.btnVmsVideo_Click);
             // 
             // btnAdd
             // 
@@ -774,6 +801,7 @@
         private System.Windows.Forms.TableLayoutPanel panelTop;
         private System.Windows.Forms.Label lblTieuDe;
         private System.Windows.Forms.Label lblTime;
+        private STM_AnNinh.Controls.Common.RoundButton btnVmsVideo;
         private STM_AnNinh.Controls.Common.CardTable cardPlate;
         private System.Windows.Forms.PictureBox picBienSo;
         private System.Windows.Forms.Label lblBienSo;

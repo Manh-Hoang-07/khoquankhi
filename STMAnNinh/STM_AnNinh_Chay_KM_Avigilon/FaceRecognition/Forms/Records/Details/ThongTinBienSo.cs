@@ -32,7 +32,11 @@ namespace STM_AnNinh.Forms.Records.Details
 
         /// <summary>false khi mở từ màn hình hành trình: không truy vết lồng nhau.</summary>
         public bool AllowTrace = true;
-        bool tracing; // đang truy vết: cửa sổ cảnh báo không tự đóng
+
+        /// <summary>Tên địa điểm để tra ghi hình khi mở từ báo cáo (ở đó TenCam là tên camera). Cảnh báo vừa phát hiện để trống: TenCam đã là tên địa điểm.</summary>
+        public string LocationName = "";
+
+        bool shown;   // cửa sổ đã hiện hẳn; trước đó CanFocus chưa có nghĩa
 
         private KetQuaObjectAI objectBS = null;
         public KetQuaObjectAI ObjectBS
@@ -52,6 +56,7 @@ namespace STM_AnNinh.Forms.Records.Details
             InitializeComponent();
             ApplyLanguage();
             Disposed += (s, e) => DisposeImages();
+            Shown += (s, e) => shown = true;
         }
 
         /// <summary>Chữ tiếng Anh khi chạy ở ngôn ngữ en-US (giao diện thiết kế dùng tiếng Việt).</summary>
@@ -65,6 +70,7 @@ namespace STM_AnNinh.Forms.Records.Details
             btnCopyAnh.Text = "Save image";
             btnAdd.Text = "Add to list";
             btnTrace.Text = "Trace";
+            btnVmsVideo.Text = "VMS video";
             lblThoiGianKey.Text = "Time";
             lblLoaiXeKey.Text = "Vehicle type";
             lblMauBienKey.Text = "Plate color";
@@ -107,6 +113,7 @@ namespace STM_AnNinh.Forms.Records.Details
             bool canAdd = !objectBS.IsDoiChieuOK && !string.IsNullOrWhiteSpace(objectBS.BienSo);
             btnAdd.Visible = canAdd;
             btnTrace.Visible = AllowTrace && !string.IsNullOrWhiteSpace(objectBS.BienSo) && AccessManager.Can("event_report.view");
+            btnVmsVideo.Visible = AccessManager.Can("video.view");
 
             ShowVehicle();
 
@@ -206,6 +213,7 @@ namespace STM_AnNinh.Forms.Records.Details
 
         private void btnCopyAnh_Click(object sender, EventArgs e)
         {
+            StopAutoClose();
             try
             {
                 string anh = STM_AnNinh.Core.Reports.ReportImages.ToLocalFile(objectBS.PathImageToanCanh);
@@ -237,31 +245,20 @@ namespace STM_AnNinh.Forms.Records.Details
             }
         }
 
-        private async void btnTrace_Click(object sender, EventArgs e)
+        /// <summary>Popup còn đang tự đếm ngược, người dùng chưa thao tác gì: được thay bằng sự kiện mới hơn.</summary>
+        internal bool CanReplace { get { return timerAutoClose.Enabled; } }
+
+        /// <summary>Người dùng đã thao tác thì popup ở lại đến khi họ tự đóng.</summary>
+        void StopAutoClose()
         {
-            // người dùng đang thao tác: thôi đếm ngược tự đóng
             timerAutoClose.Stop();
             lblTime.Visible = false;
-            string plate = objectBS.BienSo; // cửa sổ cảnh báo có thể đổi sang sự kiện khác trong lúc đang tìm
-            tracing = true;
-            try
-            {
-                await frmTraceRange.OpenTrace(this, btnTrace, objectBS.EventDateTime, plate, (from, to) => TraceService.FindPlate(plate, from, to));
-            }
-            finally
-            {
-                tracing = false;
-            }
         }
 
         private void timerAutoClose_Tick(object sender, EventArgs e)
         {
-            if (tracing) return;
-            TickAutoClose();
-        }
-
-        void TickAutoClose()
-        {
+            // đang mở cửa sổ con (bản đồ, video, xác nhận...) thì popup bị khóa: người dùng đang xem, không tự đóng
+            if (shown && !CanFocus) { StopAutoClose(); return; }
             if (countDemNguoc > 0)
             {
                 lblTime.Text = countDemNguoc.ToString();
@@ -274,9 +271,29 @@ namespace STM_AnNinh.Forms.Records.Details
         }
         #endregion
 
+        private async void btnTrace_Click(object sender, EventArgs e)
+        {
+            StopAutoClose();
+            string plate = objectBS.BienSo;
+            await frmTraceRange.OpenTrace(this, btnTrace, objectBS.EventDateTime, plate, (from, to) => TraceService.FindPlate(plate, from, to));
+        }
+
+        private async void btnVmsVideo_Click(object sender, EventArgs e)
+        {
+            StopAutoClose();
+            btnVmsVideo.Enabled = false;
+            try
+            {
+                var item = new EventItem { Kind = SourceKind.Plate, PointCode = objectBS.MaSoDiemGS, CameraId = objectBS.IndexCam, CameraName = objectBS.TenCam, LocationName = LocationName, Time = objectBS.EventDateTime };
+                await STM_AnNinh.Core.Video.EventVideoPlayer.PlayAsync(this, item);
+            }
+            finally { btnVmsVideo.Enabled = true; }
+        }
+
         /// <summary>Bấm ảnh biển số: xem lớn ảnh toàn cảnh / ảnh biển (lăn chuột để phóng).</summary>
         private void picBienSo_Click(object sender, EventArgs e)
         {
+            StopAutoClose();
             var images = new[]
             {
                 new KeyValuePair<string, string>(ReportText.T("Ảnh toàn cảnh", "Overview"), objectBS.PathImageToanCanh),
@@ -287,6 +304,7 @@ namespace STM_AnNinh.Forms.Records.Details
 
         private void btnXacNhanXuLy_Click(object sender, EventArgs e)
         {
+            StopAutoClose();
             try
             {
                 if (AccessManager.currentUser == null)
@@ -314,6 +332,7 @@ namespace STM_AnNinh.Forms.Records.Details
 
         private void btnAdd_Click(object sender, EventArgs e)
         {
+            StopAutoClose();
             try
             {
                 if (AccessManager.currentUser == null)

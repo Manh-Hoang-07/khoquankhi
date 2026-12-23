@@ -585,7 +585,7 @@ namespace STM_AnNinh.Forms.Reports.Common
                 RecPhuongTien = ParseRect(d.RecPhuongTien),
                 RecBienSo = ParseRect(d.RecBienSo),
             };
-            using (var f = new ThongTinBienSo { AllowTrace = allowTrace })
+            using (var f = new ThongTinBienSo { AllowTrace = allowTrace, LocationName = e.LocationName })
             {
                 f.ObjectBS = kq;
                 f.ShowDialog(owner);
