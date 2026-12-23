@@ -20,7 +20,9 @@ namespace STM_AnNinh.Core.Reports
         public string TypeName = "";
         public int CameraId;
         public string CameraName = "";
-        /// <summary>Mã điểm giám sát (0 = sự kiện không lưu mã; khi đó tìm theo tên camera).</summary>
+        /// <summary>Tên địa điểm lưu trong sự kiện. Báo cáo thay <see cref="CameraName"/> bằng tên camera để hiển thị, còn tra ghi hình thì cần tên gốc này.</summary>
+        public string LocationName = "";
+        /// <summary>Mã điểm giám sát (0 = sự kiện không lưu mã; khi đó tìm theo tên địa điểm).</summary>
         public int PointCode;
 
         // biển số
@@ -123,6 +125,7 @@ namespace STM_AnNinh.Core.Reports
                 CameraId = d.CamID,
                 PointCode = d.MaSoDiemGS,
                 CameraName = !string.IsNullOrEmpty(cameraName(d.CamID)) ? cameraName(d.CamID) : d.ViTri,
+                LocationName = d.ViTri ?? "",
                 Plate = d.PlateNumber ?? "",
                 VehicleTypeRaw = d.VehicleTypeByAI ?? "",
                 VehicleType = PlateCodes.VehicleTypeName(d.VehicleTypeByAI),
@@ -160,6 +163,7 @@ namespace STM_AnNinh.Core.Reports
                 TypeName = ReportSource.AiTypeName(type),
                 CameraId = ToInt(r["camera_index"]),
                 CameraName = Str(r["camera_name"]),
+                LocationName = Str(r["camera_name"]),
                 PointCode = r.Table.Columns.Contains("point_code") ? ToInt(r["point_code"]) : 0,
                 Content = AlertContentName(Str(r["alert_content"])),
                 ImagePath = Str(r["image_file"]),
@@ -181,6 +185,7 @@ namespace STM_AnNinh.Core.Reports
                 TypeName = ReportSource.Face.Name,
                 CameraId = ToInt(r["camera_index"]),
                 CameraName = Str(r["camera_name"]),
+                LocationName = Str(r["camera_name"]),
                 ImagePath = Str(r["image_file"]),
                 FullImagePath = Str(r["original_image_file"]),
                 ProcessingIp = Str(r["processing_ip"]),

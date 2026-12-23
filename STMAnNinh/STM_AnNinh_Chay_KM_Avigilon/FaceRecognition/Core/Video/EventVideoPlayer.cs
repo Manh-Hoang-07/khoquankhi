@@ -74,7 +74,7 @@ namespace STM_AnNinh.Core.Video
             }
 
             int point = e.PointCode;
-            string camera = e.CameraName;
+            string camera = string.IsNullOrEmpty(e.LocationName) ? e.CameraName : e.LocationName;
             int cameraId = e.CameraId;
             DateTime at = e.Time;
             try
