@@ -21,13 +21,19 @@ namespace STM_KhaiThac_AnNinh.Controls.Devices
     public partial class CameraControl : UserControl
     {
         public bool isChoPhepKichDup = true;
+        public bool useSubStream;   // lưới nhiều ô: xem luồng phụ cho nhẹ
         public ObjectCamera ob = new ObjectCamera();
         public CameraControl()
         {
             InitializeComponent();
             Lang.Apply(this);
+            toolTip.SetToolTip(btnHome, Lang.T(toolTip.GetToolTip(btnHome)));   // Lang.Apply không đi tới tooltip
         }
         Camera camera;
+        VXVideoPlayer player;       // trình phát nằm trong khung video, null nếu camera dùng loại trình phát khác
+        int zoomRatio;
+        Point panStart, panOffset;
+        bool panning;
 
         private void kichDupChuot(object sender, EventArgs e)
         {
@@ -45,6 +51,7 @@ namespace STM_KhaiThac_AnNinh.Controls.Devices
             try
             {
                 btnFullScreen.Visible = isChoPhepKichDup;
+                btnHome.Visible = false;
                 lblTieuDe.Text = ob.tenCam;
                 // trình nạp FFmpeg nhận đường dẫn tương đối (API ANSI, thư mục cài có dấu tiếng Việt thì đường dẫn đầy đủ hỏng);
                 // hộp thoại mở / lưu file làm đổi thư mục làm việc nên đặt lại trước khi nạp
@@ -52,6 +59,7 @@ namespace STM_KhaiThac_AnNinh.Controls.Devices
                 Utils.RegisterFFmpeg(@"FFmpeg\x64");
 
                 camera = LiveCameraFactory.Create(ob.settings);
+                if (useSubStream) LiveCameraFactory.UseSubStream(camera);
                 camera.CameraError += camera_CameraError;
                 camera.Start();
 
@@ -60,6 +68,7 @@ namespace STM_KhaiThac_AnNinh.Controls.Devices
                 view.Dock = DockStyle.Fill;
                 view.DoubleClick += kichDupChuot;
                 panel1.Controls.Add(view);
+                EnableZoom(view);
             }
             catch (System.Runtime.InteropServices.COMException ex) when (ex.ErrorCode == unchecked((int)0x80040154))
             {
@@ -85,6 +94,41 @@ namespace STM_KhaiThac_AnNinh.Controls.Devices
             Core.Logging.AppLog.Add(Core.Logging.LogType.Error, Core.Logging.LogModule.Camera, "Lỗi camera khi xem trực tiếp", data: new { camera = ob.tenCam, error = errorString });
         }
 
+        // lăn chuột phóng to, giữ chuột kéo hình, nút trên thanh tiêu đề đưa về toàn cảnh
+        void EnableZoom(Control view)
+        {
+            player = view.Controls.OfType<VXVideoPlayer>().FirstOrDefault();
+            if (player == null) return;
+            btnHome.Visible = true;
+            player.MouseWheel += (s, e) =>
+            {
+                if (e.Delta == 0) return;
+                zoomRatio = Math.Max(0, zoomRatio + (e.Delta > 0 ? 15 : -15));
+                player.SetZoom(zoomRatio);
+            };
+            player.MouseDown += (s, e) =>
+            {
+                panning = true;
+                panStart = e.Location;
+                panOffset = new Point(player.PanXOffset, player.PanYOffset);
+            };
+            player.MouseMove += (s, e) =>
+            {
+                // nháy đúp mở hộp thoại thì có thể không nhận được MouseUp, nên xét cả nút chuột còn giữ không
+                if (!panning || e.Button == MouseButtons.None) return;
+                player.PanXOffset = panOffset.X + e.X - panStart.X;
+                player.PanYOffset = panOffset.Y + e.Y - panStart.Y;
+            };
+            player.MouseUp += (s, e) => panning = false;
+        }
+
+        private void btnHome_Click(object sender, EventArgs e)
+        {
+            if (player == null) return;
+            zoomRatio = 0;
+            player.ResetDPTZ();
+        }
+
         public void StopCam()
         {
             if (camera == null) return;
@@ -102,6 +146,7 @@ namespace STM_KhaiThac_AnNinh.Controls.Devices
                 Core.Logging.AppLog.Add(Core.Logging.LogType.Error, Core.Logging.LogModule.Camera, "Lỗi dừng camera", ex, new { camera = ob.tenCam });
             }
             camera = null;
+            player = null;
         }
     }
 }

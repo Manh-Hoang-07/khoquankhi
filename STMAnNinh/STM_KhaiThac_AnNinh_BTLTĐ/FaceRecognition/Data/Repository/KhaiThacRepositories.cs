@@ -192,20 +192,34 @@ namespace STM_KhaiThac_AnNinh.Data.Repository
         }
 
         /// <summary>
-        /// Cấu hình camera xem trực tiếp của điểm giám sát, lấy ở CSDL chính đúng như phần mềm nhận dạng đã khai (tbl_cameras).
-        /// Khớp camera theo IP trước (nhiều camera chung IP thì lấy cái đúng địa điểm / tên), không thấy thì theo địa điểm, rồi theo tên.
-        /// Kết quả chứa mật khẩu: không hiển thị, không ghi log nguyên văn.
+        /// Hàm tra cấu hình camera xem trực tiếp theo số điểm giám sát, dùng cho một lượt mở (một hay nhiều camera):
+        /// bảng camera chỉ đọc một lần cho cả lượt, lượt sau tạo hàm mới nên thấy cấu hình vừa sửa.
         /// </summary>
-        public Dictionary<string, string> GetLiveCamera(int pointCode)
+        public Func<int, Dictionary<string, string>> CreateLiveCameraLookup()
+        {
+            var cameras = new Lazy<List<KeyValuePair<LiveCameraRow, Dictionary<string, string>>>>(LoadLiveCameras);
+            return pointCode => FindLiveCamera(pointCode, cameras.Value);
+        }
+
+        List<KeyValuePair<LiveCameraRow, Dictionary<string, string>>> LoadLiveCameras()
+        {
+            return db.Query<LiveCameraRow>("select name as Name, video_source as Source, camera_type as Type, settings_json as Json from tbl_cameras order by enable desc, id")
+                .ConvertAll(row => new KeyValuePair<LiveCameraRow, Dictionary<string, string>>(row,
+                    string.IsNullOrWhiteSpace(row.Json) ? new Dictionary<string, string>() : Newtonsoft.Json.JsonConvert.DeserializeObject<Dictionary<string, string>>(row.Json)));
+        }
+
+        /// <summary>
+        /// Cấu hình camera của điểm giám sát, lấy ở CSDL chính đúng như phần mềm nhận dạng đã khai (tbl_cameras).
+        /// Khớp camera theo IP trước (nhiều camera chung IP thì lấy cái đúng địa điểm / tên), không thấy thì theo địa điểm, rồi theo tên.
+        /// Điểm chưa có camera nào thì trả null. Kết quả chứa mật khẩu: không hiển thị, không ghi log nguyên văn.
+        /// </summary>
+        Dictionary<string, string> FindLiveCamera(int pointCode, List<KeyValuePair<LiveCameraRow, Dictionary<string, string>>> cameras)
         {
             var point = db.QueryFirstOrDefault<PointInfo>("select point_ip as Ip, name as Name from tbl_monitoring_points where point_code = @c order by id limit 1", new { c = pointCode });
             if (point == null)
                 throw new UserMessageException(Lang.T("Không có điểm giám sát số ") + pointCode + Lang.T(" trong CSDL chính."));
 
             string ip = HostOnly(point.Ip), name = (point.Name ?? "").Trim();
-            var cameras = db.Query<LiveCameraRow>("select name as Name, video_source as Source, camera_type as Type, settings_json as Json from tbl_cameras order by enable desc, id")
-                .ConvertAll(row => new KeyValuePair<LiveCameraRow, Dictionary<string, string>>(row,
-                    string.IsNullOrWhiteSpace(row.Json) ? new Dictionary<string, string>() : Newtonsoft.Json.JsonConvert.DeserializeObject<Dictionary<string, string>>(row.Json)));
 
             Predicate<KeyValuePair<LiveCameraRow, Dictionary<string, string>>> sameLocation = c => name != "" && SameText(Value(c.Value, "laneLocation"), name);
             Predicate<KeyValuePair<LiveCameraRow, Dictionary<string, string>>> sameName = c => name != "" && SameText(c.Key.Name, name);
@@ -215,10 +229,10 @@ namespace STM_KhaiThac_AnNinh.Data.Repository
             var found = candidates.Find(sameLocation);
             if (found.Key == null) found = candidates.Find(sameName);
             if (found.Key == null && sameIp.Count > 0) found = sameIp[0];
-            if (found.Key == null)
-                throw new UserMessageException(Lang.T("Điểm giám sát số ") + pointCode + Lang.T(" chưa có camera nào được khai ở phần mềm nhận dạng (khớp theo IP, địa điểm hoặc tên)."));
+            if (found.Key == null) return null;   // điểm chưa gán camera là bình thường, không phải lỗi
 
-            var settings = found.Value;
+            // chép ra bản riêng: hai điểm có thể khớp cùng một camera, mật khẩu chỉ được giải mã một lần trên mỗi bản
+            var settings = new Dictionary<string, string>(found.Value);
             settings["name"] = found.Key.Name ?? "";
             settings["videoSource"] = found.Key.Source ?? "";
             settings["cameraType"] = found.Key.Type ?? "";

@@ -411,6 +411,7 @@ Theo kỳ:	By period:
 Hiện cảnh báo	Show alerts
 Chọn nhiều camera (giữ Shift và kéo chuột trái)	Select several cameras (hold Shift and drag with the left mouse button)
 Tìm camera	Search cameras
+Chưa có camera nào được gán cho điểm giám sát đã chọn.	No camera is assigned to the selected monitoring points.
 Hiện danh sách camera	Show camera list
 Chọn tất cả	Select all
 chưa có tọa độ	no coordinates
@@ -977,3 +978,4 @@ Mở bằng trình duyệt	Open in browser
 Không khởi tạo được trình duyệt nhúng.	Cannot start the embedded browser.
 Không mở được trang	Cannot open the page
 Nhập địa chỉ web báo cáo, rồi bấm Mở.	Enter the report web address, then click Open.
+Thu về toàn cảnh	Reset zoom

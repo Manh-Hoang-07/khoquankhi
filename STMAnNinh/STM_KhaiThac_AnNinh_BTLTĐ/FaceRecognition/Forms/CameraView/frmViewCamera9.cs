@@ -31,63 +31,63 @@ namespace STM_KhaiThac_AnNinh.Forms.CameraView
                 {
                     if (i == 0)
                     {
-                        CameraControl cameraControl = new CameraControl();
+                        CameraControl cameraControl = new CameraControl { useSubStream = true };
                         cameraControl.Dock = DockStyle.Fill;
                         cameraControl.ob = listObjectCameras[i];
                         panel1.Controls.Add(cameraControl);
                     }
                     else if (i == 1)
                     {
-                        CameraControl cameraControl = new CameraControl();
+                        CameraControl cameraControl = new CameraControl { useSubStream = true };
                         cameraControl.Dock = DockStyle.Fill;
                         cameraControl.ob = listObjectCameras[i];
                         panel2.Controls.Add(cameraControl);
                     }
                     else if (i == 2)
                     {
-                        CameraControl cameraControl = new CameraControl();
+                        CameraControl cameraControl = new CameraControl { useSubStream = true };
                         cameraControl.Dock = DockStyle.Fill;
                         cameraControl.ob = listObjectCameras[i];
                         panel3.Controls.Add(cameraControl);
                     }
                     else if (i == 3)
                     {
-                        CameraControl cameraControl = new CameraControl();
+                        CameraControl cameraControl = new CameraControl { useSubStream = true };
                         cameraControl.Dock = DockStyle.Fill;
                         cameraControl.ob = listObjectCameras[i];
                         panel4.Controls.Add(cameraControl);
                     }
                     else if (i == 4)
                     {
-                        CameraControl cameraControl = new CameraControl();
+                        CameraControl cameraControl = new CameraControl { useSubStream = true };
                         cameraControl.Dock = DockStyle.Fill;
                         cameraControl.ob = listObjectCameras[i];
                         panel5.Controls.Add(cameraControl);
                     }
                     else if (i == 5)
                     {
-                        CameraControl cameraControl = new CameraControl();
+                        CameraControl cameraControl = new CameraControl { useSubStream = true };
                         cameraControl.Dock = DockStyle.Fill;
                         cameraControl.ob = listObjectCameras[i];
                         panel6.Controls.Add(cameraControl);
                     }
                     else if (i == 6)
                     {
-                        CameraControl cameraControl = new CameraControl();
+                        CameraControl cameraControl = new CameraControl { useSubStream = true };
                         cameraControl.Dock = DockStyle.Fill;
                         cameraControl.ob = listObjectCameras[i];
                         panel7.Controls.Add(cameraControl);
                     }
                     else if (i == 7)
                     {
-                        CameraControl cameraControl = new CameraControl();
+                        CameraControl cameraControl = new CameraControl { useSubStream = true };
                         cameraControl.Dock = DockStyle.Fill;
                         cameraControl.ob = listObjectCameras[i];
                         panel8.Controls.Add(cameraControl);
                     }
                     else if (i == 8)
                     {
-                        CameraControl cameraControl = new CameraControl();
+                        CameraControl cameraControl = new CameraControl { useSubStream = true };
                         cameraControl.Dock = DockStyle.Fill;
                         cameraControl.ob = listObjectCameras[i];
                         panel9.Controls.Add(cameraControl);

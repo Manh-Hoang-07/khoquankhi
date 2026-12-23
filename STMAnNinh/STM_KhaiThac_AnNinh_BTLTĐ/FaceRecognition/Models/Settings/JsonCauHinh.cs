@@ -345,7 +345,7 @@ namespace STM_KhaiThac_AnNinh.Models.Settings
             tenCam = "";
         }
 
-        /// <summary>Cấu hình camera như phần mềm nhận dạng đã khai (RecordingFiles.GetLiveCamera).</summary>
+        /// <summary>Cấu hình camera như phần mềm nhận dạng đã khai (RecordingFiles.CreateLiveCameraLookup).</summary>
         public System.Collections.Generic.Dictionary<string, string> settings { get; set; }
         public string tenCam { get; set; }
     }

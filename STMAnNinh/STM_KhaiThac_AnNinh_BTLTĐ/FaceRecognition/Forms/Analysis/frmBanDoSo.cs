@@ -119,9 +119,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
             timer1.Start();
 
             LoadCanhBaoKhuonMat();
-            DateTime dateFrom_ = new DateTime(DateTime.Now.Year, DateTime.Now.Month, DateTime.Now.Day, 0, 0, 0);
-            Int64 countBS_CanhBao = 0;
-            LoadCanhBaoBienSo(dateFrom_, ref countBS_CanhBao);
+            LoadCanhBaoBienSo(DateTime.Today);
         }
         public void LoadCanhBaoKhuonMat()
         {
@@ -136,12 +134,13 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
 
         }
 
-        public void LoadCanhBaoBienSo(DateTime dateFrom_, ref Int64 countBS_CanhBao)
+        public async void LoadCanhBaoBienSo(DateTime dateFrom_)
         {
             try
             {
-                List<KetQuaObjectAI> items = PlateAlertLoader.Load(dateFrom_, 20);
-                countBS_CanhBao = items.Count;
+                // máy Elasticsearch không trả lời thì lời đọc chờ hơn 20 giây: đọc ở luồng nền để bản đồ mở và kéo được ngay
+                List<KetQuaObjectAI> items = await Task.Run(() => PlateAlertLoader.Load(dateFrom_, 20));
+                if (IsDisposed) return;
 
                 flpBSCanhBao.SuspendLayout();
                 try
@@ -181,7 +180,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
             public int PointCode;
             public string Name;
             public PointLatLng? Location; // null: chưa khai báo tọa độ, không vẽ được lên bản đồ
-            public bool Checked;
         }
         // camera đang vẽ trên bản đồ; chấm trên bản đồ (cả hai loại) tham chiếu bằng vị trí trong danh sách này
         readonly List<CameraEntry> shownCameras = new List<CameraEntry>();
@@ -204,30 +202,26 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
                 if (string.IsNullOrWhiteSpace(camera.Name)) camera.Name = points[i].MoTaDiemGS;
                 if (string.IsNullOrWhiteSpace(camera.Name)) camera.Name = "ID " + points[i].ID;
                 PointLatLng location;
-                if (MapView.TryParsePoint(points[i].ViDo, points[i].KinhDo, out location))
-                {
-                    camera.Location = location;
-                    camera.Checked = true;
-                }
+                if (MapView.TryParsePoint(points[i].ViDo, points[i].KinhDo, out location)) camera.Location = location;
 
                 string text = camera.Location.HasValue ? camera.Name : "⚠ " + camera.Name + " (" + Lang.T("chưa có tọa độ") + ")";
-                DataGridViewRow row = gridCameras.Rows[gridCameras.Rows.Add(camera.Checked, i + 1, text)];
+                DataGridViewRow row = gridCameras.Rows[gridCameras.Rows.Add(text)];
                 row.Tag = camera;
                 row.Cells[colName.Index].ToolTipText = text + "\n" + Lang.T("Bấm để tới vị trí, bấm đúp để xem camera");
                 if (!camera.Location.HasValue) row.DefaultCellStyle.ForeColor = row.DefaultCellStyle.SelectionForeColor = Color.FromArgb(200, 110, 0);
             }
             gridCameras.ClearSelection();
-            ShowCheckedCameras(true);
+            UpdateCameraSummary();
+            DrawCameras();
         }
 
-        // vẽ các camera đang tích; fit: đưa bản đồ tới camera đầu tiên (lúc mở)
-        void ShowCheckedCameras(bool fit)
+        // vẽ các camera đã có tọa độ và đưa bản đồ tới camera đầu tiên
+        void DrawCameras()
         {
-            UpdateCameraSummary();
             try
             {
                 shownCameras.Clear();
-                shownCameras.AddRange(Cameras.Where(c => c.Checked && c.Location.HasValue));
+                shownCameras.AddRange(Cameras.Where(c => c.Location.HasValue));
 
                 Bitmap icon = Properties.Resources.blue;
                 if (useOffline && cameraIconUrl == null)
@@ -249,7 +243,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
 
                 if (useOffline)
                 {
-                    webMap.ShowCameras(points, fit);
+                    webMap.ShowCameras(points, true);
                     return;
                 }
 
@@ -273,7 +267,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
                 }
                 map.Overlays.Add(SovereigntyOverlay());
                 map.Overlays.Add(markers);
-                if (fit && points.Count > 0)
+                if (points.Count > 0)
                 {
                     map.Position = new PointLatLng(points[0].lat, points[0].lng);
                     map.Zoom = MapView.EventZoom;
@@ -282,25 +276,14 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong ShowCheckedCameras", ex);
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong DrawCameras", ex);
             }
         }
 
         void UpdateCameraSummary()
         {
-            int total = gridCameras.Rows.Count, shown = Cameras.Count(c => c.Checked);
+            int total = gridCameras.Rows.Count, shown = Cameras.Count(c => c.Location.HasValue);
             lblCameraCount.Text = "Camera (" + shown + "/" + total + ")";
-
-            // "Chọn tất cả" tính trên các dòng đang hiện sau khi lọc theo ô tìm
-            List<CameraEntry> selectable = SelectableCameras().Select(r => (CameraEntry)r.Tag).ToList();
-            int on = selectable.Count(c => c.Checked);
-            chkAllCameras.Enabled = selectable.Count > 0;
-            chkAllCameras.CheckState = on == 0 ? CheckState.Unchecked : on == selectable.Count ? CheckState.Checked : CheckState.Indeterminate;
-        }
-
-        List<DataGridViewRow> SelectableCameras()
-        {
-            return gridCameras.Rows.Cast<DataGridViewRow>().Where(r => r.Visible && ((CameraEntry)r.Tag).Location.HasValue).ToList();
         }
 
         private void txtCameraSearch_TextChanged(object sender, EventArgs e)
@@ -310,42 +293,14 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
             foreach (DataGridViewRow row in gridCameras.Rows)
                 row.Visible = key.Length == 0
                     || CultureInfo.CurrentCulture.CompareInfo.IndexOf(((CameraEntry)row.Tag).Name, key, CompareOptions.IgnoreCase | CompareOptions.IgnoreNonSpace) >= 0;
-            UpdateCameraSummary();
-        }
-
-        private void chkAllCameras_Click(object sender, EventArgs e)
-        {
-            bool check = chkAllCameras.CheckState != CheckState.Checked;
-            foreach (DataGridViewRow row in SelectableCameras())
-            {
-                ((CameraEntry)row.Tag).Checked = check;
-                row.Cells[colShow.Index].Value = check;
-            }
-            ShowCheckedCameras(false);
         }
 
         private void gridCameras_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0) return;
-            DataGridViewRow row = gridCameras.Rows[e.RowIndex];
-            var camera = (CameraEntry)row.Tag;
+            var camera = (CameraEntry)gridCameras.Rows[e.RowIndex].Tag;
             if (!camera.Location.HasValue) return;
 
-            if (e.ColumnIndex == colShow.Index)
-            {
-                camera.Checked = !camera.Checked;
-                row.Cells[colShow.Index].Value = camera.Checked;
-                ShowCheckedCameras(false);
-                return;
-            }
-
-            // bấm tên camera đang ẩn: hiện nó rồi mới đưa bản đồ tới
-            if (!camera.Checked)
-            {
-                camera.Checked = true;
-                row.Cells[colShow.Index].Value = true;
-                ShowCheckedCameras(false);
-            }
             if (useOffline) webMap.FocusPoint(camera.Location.Value, MapView.EventZoom);
             else
             {
@@ -356,7 +311,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
 
         private void gridCameras_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex < 0 || e.ColumnIndex != colName.Index) return;
+            if (e.RowIndex < 0) return;
             OpenCameras(new List<CameraEntry> { (CameraEntry)gridCameras.Rows[e.RowIndex].Tag });
         }
 
@@ -399,17 +354,15 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
             try
             {
                 if (selected.Count == 0 || selected.Count > 16) return;
-                // camera nào không lấy được cấu hình thì báo, vẫn mở các camera còn lại
+                // điểm chưa gán camera thì bỏ qua; lỗi thật khi lấy cấu hình thì báo, vẫn mở các camera còn lại
                 var cameras = new List<ObjectCamera>();
                 var errors = new List<string>();
+                var findCamera = AppState.configs.Repo.RecordingFiles.CreateLiveCameraLookup();
                 foreach (CameraEntry camera in selected)
                     try
                     {
-                        cameras.Add(new ObjectCamera
-                        {
-                            tenCam = camera.Name,
-                            settings = AppState.configs.Repo.RecordingFiles.GetLiveCamera(camera.PointCode)
-                        });
+                        var settings = findCamera(camera.PointCode);
+                        if (settings != null) cameras.Add(new ObjectCamera { tenCam = camera.Name, settings = settings });
                     }
                     catch (Exception ex)
                     {
@@ -417,7 +370,12 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
                         errors.Add(camera.Name + ": " + UserError.Text(ex));
                     }
                 if (errors.Count > 0) MessageBox.Show(string.Join("\n", errors));
-                if (cameras.Count == 0) return;
+                if (cameras.Count == 0)
+                {
+                    // bấm mà không có gì để mở thì vẫn nói một câu, tránh tưởng phần mềm không nhận thao tác
+                    if (errors.Count == 0) MessageBox.Show(Lang.T("Chưa có camera nào được gán cho điểm giám sát đã chọn."));
+                    return;
+                }
                 if (cameras.Count == 1)
                     using (var frm = new frmViewCamera { objectCamera = cameras[0] }) frm.ShowDialog();
                 else if (cameras.Count <= 4)

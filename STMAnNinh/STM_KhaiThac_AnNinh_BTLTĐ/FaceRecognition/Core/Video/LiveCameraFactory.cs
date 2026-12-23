@@ -21,7 +21,12 @@ namespace STM_KhaiThac_AnNinh.Core.Video
             new[] {"streamType2", "StreamType2"}, new[] {"flipX", "FlipX"}, new[] {"flipY", "FlipY"}, new[] {"rotare90", "Rotare90"},
             new[] {"displayRate", "DisplayRate"}, new[] {"displayStream", "DisplayStream"},
             new[] {"usingDeinterlaceFilter", "UsingDeinterlaceFilter"}, new[] {"deinterlaceFilterName", "DeinterlaceFilterName"},
-            new[] {"description", "Description"}, new[] {"videoPath", "VideoPath"}, new[] {"videoPath2", "VideoPath2"}
+            new[] {"description", "Description"}, new[] {"videoPath", "VideoPath"}, new[] {"videoPath2", "VideoPath2"},
+            // trình phát đã chọn cho camera (3 = VXVideoPlayer); thiếu thì thư viện dùng FFmpegVideoPlayer, loại này
+            // không nạp được FFmpeg khi thư mục cài có chữ ngoài bảng mã ANSI (vd. "Đ") nên khung hình đen
+            new[] {"usingPlugins", "UsingPlugins"},
+            // card đồ hoạ đã chọn cho camera; thư viện tự đưa vào trình phát, việc giải mã bằng card thư viện đã bật sẵn
+            new[] {"gpuAdapter", "GPUAdapter"}
         };
 
         public static Camera Create(IDictionary<string, string> settings)
@@ -46,6 +51,36 @@ namespace STM_KhaiThac_AnNinh.Core.Video
             }
             camera.Enable = true;
             return camera;
+        }
+
+        /// <summary>
+        /// Chuyển camera sang luồng phụ. Số luồng phụ mỗi hãng một khác (theo link thư viện ghép ra cho từng StreamIndex);
+        /// hãng không có luồng phụ trong thư viện thì giữ luồng đang khai.
+        /// </summary>
+        public static void UseSubStream(Camera camera)
+        {
+            switch (camera.CameraType.ToString())
+            {
+                case "IPRO":
+                case "Panasonic":
+                case "PanasonicPro":
+                case "Dahua":
+                case "KBVision":
+                case "BOSCH":
+                    camera.StreamIndex = 1;
+                    break;
+                case "HIKVISION":
+                case "UNIVIEW":
+                case "Sony":
+                case "Vivotek":
+                case "AvigilonH264":
+                    camera.StreamIndex = 2;
+                    break;
+                default:
+                    // camera khai đường dẫn riêng: luồng thứ hai là video_path2
+                    if (camera.EnableDualStream && !string.IsNullOrWhiteSpace(camera.VideoPath2)) camera.VideoPath = camera.VideoPath2;
+                    break;
+            }
         }
 
         // cách đổi chuỗi giống phần mềm nhận dạng (CameraRepository)

@@ -41,10 +41,7 @@
             this.pnlCameraLine = new System.Windows.Forms.Panel();
             this.chkShowCameraList = new System.Windows.Forms.CheckBox();
             this.txtCameraSearch = new System.Windows.Forms.TextBox();
-            this.chkAllCameras = new System.Windows.Forms.CheckBox();
             this.gridCameras = new System.Windows.Forms.DataGridView();
-            this.colShow = new System.Windows.Forms.DataGridViewCheckBoxColumn();
-            this.colNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colName = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.chkHienCanhBao = new System.Windows.Forms.CheckBox();
             this.chkIsChonNhieuCam = new System.Windows.Forms.CheckBox();
@@ -168,17 +165,15 @@
             this.pnlCameras.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.pnlCameras.Controls.Add(this.lblCameraCount, 0, 0);
             this.pnlCameras.Controls.Add(this.txtCameraSearch, 0, 1);
-            this.pnlCameras.Controls.Add(this.chkAllCameras, 0, 2);
-            this.pnlCameras.Controls.Add(this.gridCameras, 0, 3);
+            this.pnlCameras.Controls.Add(this.gridCameras, 0, 2);
             this.pnlCameras.Dock = System.Windows.Forms.DockStyle.Left;
             this.pnlCameras.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.pnlCameras.Location = new System.Drawing.Point(0, 0);
             this.pnlCameras.Name = "pnlCameras";
             this.pnlCameras.Padding = new System.Windows.Forms.Padding(14, 8, 14, 14);
-            this.pnlCameras.RowCount = 4;
+            this.pnlCameras.RowCount = 3;
             this.pnlCameras.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 38F));
             this.pnlCameras.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 34F));
-            this.pnlCameras.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 36F));
             this.pnlCameras.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.pnlCameras.Size = new System.Drawing.Size(320, 507);
             this.pnlCameras.Visible = false;
@@ -216,19 +211,6 @@
             this.txtCameraSearch.TabIndex = 1;
             this.txtCameraSearch.TextChanged += new System.EventHandler(this.txtCameraSearch_TextChanged);
             //
-            // chkAllCameras
-            //
-            this.chkAllCameras.Anchor = System.Windows.Forms.AnchorStyles.Left;
-            this.chkAllCameras.AutoCheck = false;
-            this.chkAllCameras.AutoSize = true;
-            this.chkAllCameras.ForeColor = System.Drawing.Color.FromArgb(95, 104, 116);
-            this.chkAllCameras.Margin = new System.Windows.Forms.Padding(8, 0, 0, 0);
-            this.chkAllCameras.Name = "chkAllCameras";
-            this.chkAllCameras.TabIndex = 2;
-            this.chkAllCameras.Text = "Chọn tất cả";
-            this.chkAllCameras.UseVisualStyleBackColor = true;
-            this.chkAllCameras.Click += new System.EventHandler(this.chkAllCameras_Click);
-            //
             // gridCameras
             //
             this.gridCameras.AllowUserToAddRows = false;
@@ -253,8 +235,6 @@
             this.gridCameras.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             this.gridCameras.EnableHeadersVisualStyles = false;
             this.gridCameras.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.colShow,
-            this.colNo,
             this.colName});
             cameraCellStyle.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
             cameraCellStyle.SelectionBackColor = System.Drawing.Color.FromArgb(204, 226, 250);
@@ -275,23 +255,6 @@
             this.gridCameras.TabIndex = 3;
             this.gridCameras.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.gridCameras_CellClick);
             this.gridCameras.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.gridCameras_CellDoubleClick);
-            //
-            // colShow
-            //
-            this.colShow.HeaderText = "";
-            this.colShow.Name = "colShow";
-            this.colShow.ReadOnly = true;
-            this.colShow.Resizable = System.Windows.Forms.DataGridViewTriState.False;
-            this.colShow.Width = 34;
-            //
-            // colNo
-            //
-            this.colNo.HeaderText = "STT";
-            this.colNo.Name = "colNo";
-            this.colNo.ReadOnly = true;
-            this.colNo.Resizable = System.Windows.Forms.DataGridViewTriState.False;
-            this.colNo.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
-            this.colNo.Width = 48;
             //
             // colName
             //
@@ -531,10 +494,7 @@
         private System.Windows.Forms.Panel pnlCameraLine;
         private System.Windows.Forms.CheckBox chkShowCameraList;
         private System.Windows.Forms.TextBox txtCameraSearch;
-        private System.Windows.Forms.CheckBox chkAllCameras;
         private System.Windows.Forms.DataGridView gridCameras;
-        private System.Windows.Forms.DataGridViewCheckBoxColumn colShow;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colNo;
         private System.Windows.Forms.DataGridViewTextBoxColumn colName;
         private STM_KhaiThac_AnNinh.Controls.Maps.WebMapView webMap;
 
