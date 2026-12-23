@@ -16,6 +16,8 @@ using STM_AnNinh.Core.Tracing;
 using STM_AnNinh.Forms.Tracing;
 using STM_AnNinh.Core.Security;
 using STM_AnNinh.Core.Imaging;
+using STM_AnNinh.Data.Repository;
+using STM_AnNinh.Models.Results;
 
 namespace STM_AnNinh.Forms.Records.Details
 {
@@ -38,6 +40,7 @@ namespace STM_AnNinh.Forms.Records.Details
         string fileAnhGoc = "";
         string tenCam = "";
         int pointCode;   // mã điểm giám sát của sự kiện, để tìm file ghi hình trên VMS
+        int cameraId;    // camera đã sinh sự kiện, để lấy đúng video khi nhiều camera chung địa điểm
 
         /// <summary>false khi mở từ màn hình hành trình: không truy vết lồng nhau.</summary>
         public bool AllowTrace = true;
@@ -47,6 +50,7 @@ namespace STM_AnNinh.Forms.Records.Details
             InitializeComponent();
             ApplyLanguage();
             Disposed += (s, e) => DisposeImages();
+            Shown += (s, e) => shown = true;
         }
 
         /// <summary>Chữ tiếng Anh khi chạy ở ngôn ngữ en-US (giao diện thiết kế dùng tiếng Việt).</summary>
@@ -67,22 +71,113 @@ namespace STM_AnNinh.Forms.Records.Details
             lblNoteKey.Text = "Note";
         }
 
+        #region Cảnh báo vừa phát hiện (mở từ thẻ hoặc popup)
+
+        int secondsLeft;
+        int loadVersion;
+        bool shown;   // cửa sổ đã hiện hẳn; trước đó CanFocus chưa có nghĩa
+
+        /// <summary>Màn chi tiết như mở từ báo cáo, cho sự kiện vừa phát hiện.
+        /// null khi sự kiện đó không được lưu thành bản ghi (vd. người rời vị trí).</summary>
+        internal static ThongTinChiTietCanhBao ForLiveEvent(KetQuaObjectAI alert)
+        {
+            int type = DetailTypeOf(alert);
+            if (type < 0) return null;
+            var form = new ThongTinChiTietCanhBao();
+            form.SetEvent(alert, type);
+            return form;
+        }
+
+        static int DetailTypeOf(KetQuaObjectAI alert)
+        {
+            if (alert == null || alert.IdEvent <= 0) return -1;
+            switch (alert.LoaiBaoCao)
+            {
+                case "danh_nhau": return 2;
+                case "vung_cam": return 3;
+                case "dam_dong": return 4;
+                case "vu_khi": return 5;
+                case "nga": return 6;
+                case "khoi_chay": return 7;
+                case "cam_che": return 8;
+                default: return -1;
+            }
+        }
+
+        void SetEvent(KetQuaObjectAI alert, int type)
+        {
+            IDEvent = alert.IdEvent;
+            tblTenBang = EventTables.Events;
+            loaiBaoCao = type;
+            dtEvent = alert.EventDateTime;
+        }
+
+        /// <summary>Đổi popup đang mở sang sự kiện mới hơn; false khi sự kiện đó không có màn này.</summary>
+        internal bool TryShowEvent(KetQuaObjectAI alert)
+        {
+            int type = DetailTypeOf(alert);
+            if (type < 0) return false;
+            SetEvent(alert, type);
+            LoadEvent();
+            return true;
+        }
+
+        /// <summary>Số giây popup tự đóng; chỉ gán khi mở làm popup cảnh báo.</summary>
+        public int CountDemNguoc
+        {
+            set
+            {
+                secondsLeft = value;
+                lblCountdown.Text = secondsLeft.ToString();
+                lblCountdown.Visible = true;
+                timerAutoClose.Start();
+            }
+        }
+
+        /// <summary>Popup còn đang tự đếm ngược, người dùng chưa thao tác gì: được thay bằng sự kiện mới hơn.</summary>
+        internal bool CanReplace { get { return timerAutoClose.Enabled; } }
+
+        /// <summary>Người dùng đã thao tác thì popup ở lại đến khi họ tự đóng.</summary>
+        void StopAutoClose()
+        {
+            timerAutoClose.Stop();
+            lblCountdown.Visible = false;
+        }
+
+        private void timerAutoClose_Tick(object sender, EventArgs e)
+        {
+            // đang mở cửa sổ con (bản đồ, video, xác nhận...) thì popup bị khóa: người dùng đang xem, không tự đóng
+            if (shown && !CanFocus) { StopAutoClose(); return; }
+            if (--secondsLeft > 0) lblCountdown.Text = secondsLeft.ToString();
+            else Close();
+        }
+
+        #endregion
+
         private async void btnTrace_Click(object sender, EventArgs e)
         {
+            StopAutoClose();
             long eventId = IDEvent;
             await frmTraceRange.OpenTrace(this, btnTrace, dtEvent, lblTen.Text, (from, to) => TraceService.FindPerson(eventId, from, to));
         }
 
-        private async void ThongTinDoiTuong_Load(object sender, EventArgs e)
+        private void ThongTinDoiTuong_Load(object sender, EventArgs e)
         {
+            LoadEvent();
+        }
+
+        async void LoadEvent()
+        {
+            int version = ++loadVersion;
             try
             {
+                if (version > 1) ClearValues();
                 ShowHeader();
                 DataTable table = AppState.Database.Try(() => AppState.configs.Repo.Events.GetTableById(tblTenBang, IDEvent), (DataTable)null);
                 if (table != null && table.Rows.Count > 0)
-                    await ShowData(table.Rows[0]);
+                    await ShowData(table.Rows[0], version);
                 else
-                    await ShowData(null);
+                    await ShowData(null, version);
             }
             catch (Exception ex)
             {
@@ -116,7 +211,7 @@ namespace STM_AnNinh.Forms.Records.Details
         }
 
         /// <summary>Đổ dòng sự kiện lên form; không đọc được dòng thì các ô để "—".</summary>
-        async Task ShowData(DataRow row)
+        async Task ShowData(DataRow row, int version)
         {
             bool face = loaiBaoCao == 0;
             // mã, đơn vị chỉ có ở sự kiện khuôn mặt
@@ -162,6 +257,7 @@ namespace STM_AnNinh.Forms.Records.Details
             imageFile = Text_(row, loaiBaoCao >= 9 ? "VehicleImagePath" : "image_file");
             fileAnhGoc = imageFile;
             int.TryParse(Text_(row, "point_code"), out pointCode);
+            int.TryParse(Text_(row, "camera_index"), out cameraId);
             // chỉ cảnh báo AI (2..8); khuôn mặt (0), biển số (1, 9..11) không có nút. Video cảnh báo: chỉ loại có tự ghi (4..7: đám đông, vũ khí, ngã, khói cháy)
             bool canViewVideo = AccessManager.Can("video.view");
             btnVmsVideo.Visible = canViewVideo && loaiBaoCao >= 2 && loaiBaoCao <= 8;
@@ -170,12 +266,13 @@ namespace STM_AnNinh.Forms.Records.Details
 
             string path = imageFile;
             Image full = await Task.Run(() => ReportImages.LoadPreferLocal(path));
-            if (IsDisposed) { full?.Dispose(); return; }
+            // đã đóng, hoặc đã chuyển sang sự kiện khác trong lúc đọc ảnh
+            if (IsDisposed || version != loadVersion) { full?.Dispose(); return; }
             picAnhToanCanh.Image = full;
 
             if (!hasCrop) return;
             Image crop = await Task.Run(() => ReportImages.LoadPreferLocal(path + ".jpg"));
-            if (IsDisposed) { crop?.Dispose(); return; }
+            if (IsDisposed || version != loadVersion) { crop?.Dispose(); return; }
             picDoiTuong.Image = crop;
             ShowCrop(crop != null);
         }
@@ -200,6 +297,17 @@ namespace STM_AnNinh.Forms.Records.Details
             if (Visible) CenterToScreen();
         }
 
+        /// <summary>Xóa nội dung sự kiện trước khi popup chuyển sang sự kiện khác.</summary>
+        void ClearValues()
+        {
+            DisposeImages();
+            lblCamera.Text = lblThoiGian.Text = lblGps.Text = lblTrangThai.Text = lblNote.Text = "—";
+            btnVmsVideo.Visible = btnAlertVideo.Visible = false;
+            tenCam = imageFile = fileAnhGoc = "";
+            pointCode = 0;
+            cameraId = 0;
+        }
+
         static string Text_(DataRow row, string column) { return row.Table.Columns.Contains(column) ? Convert.ToString(row[column]) : ""; }
 
         static string Or(string value) { return string.IsNullOrWhiteSpace(value) ? "—" : value; }
@@ -215,6 +323,7 @@ namespace STM_AnNinh.Forms.Records.Details
         /// <summary>Bấm ảnh đối tượng: xem lớn ảnh sự kiện / ảnh đối tượng.</summary>
         private void picDoiTuong_Click(object sender, EventArgs e)
         {
+            StopAutoClose();
             if (string.IsNullOrEmpty(imageFile)) return;
             var images = new[]
             {
@@ -226,6 +335,7 @@ namespace STM_AnNinh.Forms.Records.Details
 
         private void btnCopyAnh_Click(object sender, EventArgs e)
         {
+            StopAutoClose();
             try
             {
                 Bitmap bmp = picAnhToanCanh.Image as Bitmap;
@@ -243,10 +353,11 @@ namespace STM_AnNinh.Forms.Records.Details
 
         private async void btnVmsVideo_Click(object sender, EventArgs e)
         {
+            StopAutoClose();
             btnVmsVideo.Enabled = false;
             try
             {
-                var item = new EventItem { Kind = SourceKind.Ai, PointCode = pointCode, CameraName = tenCam, Time = dtEvent };
+                var item = new EventItem { Kind = SourceKind.Ai, PointCode = pointCode, CameraId = cameraId, CameraName = tenCam, Time = dtEvent };
                 await STM_AnNinh.Core.Video.EventVideoPlayer.PlayAsync(this, item);
             }
             finally { btnVmsVideo.Enabled = true; }
@@ -254,6 +365,7 @@ namespace STM_AnNinh.Forms.Records.Details
 
         private async void btnAlertVideo_Click(object sender, EventArgs e)
         {
+            StopAutoClose();
             btnAlertVideo.Enabled = false;
             try { await STM_AnNinh.Core.Video.AlertVideoPlayer.PlayAsync(this, imageFile); }
             finally { btnAlertVideo.Enabled = true; }
@@ -261,6 +373,7 @@ namespace STM_AnNinh.Forms.Records.Details
 
         private void btnXacNhanXuLy_Click(object sender, EventArgs e)
         {
+            StopAutoClose();
             try
             {
                 if (AccessManager.currentUser.Has("event_report.update"))

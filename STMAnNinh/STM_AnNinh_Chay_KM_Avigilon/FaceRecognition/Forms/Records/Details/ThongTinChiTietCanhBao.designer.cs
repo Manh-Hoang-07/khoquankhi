@@ -23,7 +23,10 @@
             this.tblSide = new System.Windows.Forms.TableLayoutPanel();
             this.mapCard = new STM_AnNinh.Controls.Maps.LocationMapCard();
             this.panelTop = new System.Windows.Forms.TableLayoutPanel();
+            this.components = new System.ComponentModel.Container();
             this.lblTieuDe = new System.Windows.Forms.Label();
+            this.lblCountdown = new System.Windows.Forms.Label();
+            this.timerAutoClose = new System.Windows.Forms.Timer(this.components);
             this.cardObject = new STM_AnNinh.Controls.Common.CardTable();
             this.picDoiTuong = new System.Windows.Forms.PictureBox();
             this.lblTen = new System.Windows.Forms.Label();
@@ -105,7 +108,8 @@
             // panelTop
             // 
             this.panelTop.BackColor = System.Drawing.Color.White;
-            this.panelTop.ColumnCount = 6;
+            this.panelTop.ColumnCount = 7;
+            this.panelTop.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
             this.panelTop.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.panelTop.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
             this.panelTop.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
@@ -113,11 +117,12 @@
             this.panelTop.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
             this.panelTop.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
             this.panelTop.Controls.Add(this.lblTieuDe, 0, 0);
-            this.panelTop.Controls.Add(this.btnTrace, 1, 0);
-            this.panelTop.Controls.Add(this.btnVmsVideo, 2, 0);
-            this.panelTop.Controls.Add(this.btnAlertVideo, 3, 0);
-            this.panelTop.Controls.Add(this.btnXacNhanXuLy, 4, 0);
-            this.panelTop.Controls.Add(this.btnCopyAnh, 5, 0);
+            this.panelTop.Controls.Add(this.lblCountdown, 1, 0);
+            this.panelTop.Controls.Add(this.btnTrace, 2, 0);
+            this.panelTop.Controls.Add(this.btnVmsVideo, 3, 0);
+            this.panelTop.Controls.Add(this.btnAlertVideo, 4, 0);
+            this.panelTop.Controls.Add(this.btnXacNhanXuLy, 5, 0);
+            this.panelTop.Controls.Add(this.btnCopyAnh, 6, 0);
             this.panelTop.Dock = System.Windows.Forms.DockStyle.Top;
             this.panelTop.Padding = new System.Windows.Forms.Padding(14, 9, 14, 9);
             this.panelTop.RowCount = 1;
@@ -125,6 +130,21 @@
             this.panelTop.Size = new System.Drawing.Size(1200, 56);
             this.panelTop.TabIndex = 0;
             this.panelTop.Name = "panelTop";
+            // 
+            // lblCountdown
+            // 
+            this.lblCountdown.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            this.lblCountdown.AutoSize = true;
+            this.lblCountdown.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
+            this.lblCountdown.ForeColor = System.Drawing.Color.Crimson;
+            this.lblCountdown.Margin = new System.Windows.Forms.Padding(0, 0, 14, 0);
+            this.lblCountdown.Name = "lblCountdown";
+            this.lblCountdown.Visible = false;
+            // 
+            // timerAutoClose
+            // 
+            this.timerAutoClose.Interval = 1000;
+            this.timerAutoClose.Tick += new System.EventHandler(this.timerAutoClose_Tick);
             // 
             // lblTieuDe
             // 
@@ -647,6 +667,8 @@
         private STM_AnNinh.Controls.Maps.LocationMapCard mapCard;
         private System.Windows.Forms.TableLayoutPanel panelTop;
         private System.Windows.Forms.Label lblTieuDe;
+        private System.Windows.Forms.Label lblCountdown;
+        private System.Windows.Forms.Timer timerAutoClose;
         private STM_AnNinh.Controls.Common.CardTable cardObject;
         private System.Windows.Forms.PictureBox picDoiTuong;
         private System.Windows.Forms.Label lblTen;

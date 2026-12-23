@@ -481,6 +481,9 @@ namespace STM_AnNinh.Forms.Main
             }
         }
 
+        private ThongTinChiTietCanhBao securityDetailPopup;
+        private KetQuaObjectAI pendingSecurityAlert;
+
         /// <summary>Popup an ninh đang mở thì chỉ cập nhật nội dung; chưa có thì xếp hàng hiện (không chặn luồng gọi).</summary>
         private void HienPopupAnNinh(KetQuaObjectAI ketQua, int demNguoc)
         {
@@ -489,29 +492,53 @@ namespace STM_AnNinh.Forms.Main
             {
                 BeginInvoke((MethodInvoker)delegate
                 {
-                    if (frmThongTinAnNinh != null && !frmThongTinAnNinh.IsDisposed)
-                    {
-                        frmThongTinAnNinh.ObjectAN = ketQua;
-                        frmThongTinAnNinh.CountDemNguoc = demNguoc;
-                        frmThongTinAnNinh.BringToFront();
-                        return;
-                    }
+                    if (TryUpdateSecurityPopup(ketQua, demNguoc)) return;
+                    // nhiều sự kiện dồn lại trong lúc chờ thì chỉ hiện cái mới nhất
+                    pendingSecurityAlert = ketQua;
                     HienPopupCanhBao(() =>
                     {
-                        // trong lúc chờ có thể đã có popup khác cùng loại được mở
-                        if (frmThongTinAnNinh != null && !frmThongTinAnNinh.IsDisposed)
-                        {
-                            frmThongTinAnNinh.ObjectAN = ketQua;
-                            frmThongTinAnNinh.CountDemNguoc = demNguoc;
-                            return null;
-                        }
-                        frmThongTinAnNinh = new ThongTinAnNinh { ObjectAN = ketQua, CountDemNguoc = demNguoc };
-                        return frmThongTinAnNinh;
+                        KetQuaObjectAI alert = pendingSecurityAlert;
+                        pendingSecurityAlert = null;
+                        return alert == null ? null : CreateSecurityPopup(alert, demNguoc);
                     });
                 });
             }
             catch (ObjectDisposedException) { }
             catch (InvalidOperationException) { }
+        }
+
+        private bool TryUpdateSecurityPopup(KetQuaObjectAI alert, int seconds)
+        {
+            var detail = securityDetailPopup;
+            if (detail != null && !detail.IsDisposed && detail.Visible)
+            {
+                // người dùng đang thao tác trên popup: không đổi nội dung, sự kiện mới hiện sau khi họ đóng
+                if (!detail.CanReplace) return false;
+                if (!detail.TryShowEvent(alert)) { detail.Close(); return false; }
+                detail.CountDemNguoc = seconds;
+                detail.BringToFront();
+                return true;
+            }
+            if (frmThongTinAnNinh != null && !frmThongTinAnNinh.IsDisposed && frmThongTinAnNinh.Visible)
+            {
+                frmThongTinAnNinh.ObjectAN = alert;
+                frmThongTinAnNinh.CountDemNguoc = seconds;
+                frmThongTinAnNinh.BringToFront();
+                return true;
+            }
+            return false;
+        }
+
+        /// <summary>Popup giống màn mở từ báo cáo; sự kiện không lưu bản ghi thì dùng màn gọn.</summary>
+        private Form CreateSecurityPopup(KetQuaObjectAI alert, int seconds)
+        {
+            var detail = ThongTinChiTietCanhBao.ForLiveEvent(alert);
+            if (detail != null)
+            {
+                detail.CountDemNguoc = seconds;
+                return securityDetailPopup = detail;
+            }
+            return frmThongTinAnNinh = new ThongTinAnNinh { ObjectAN = alert, CountDemNguoc = seconds };
         }
 
         /// <summary>Popup biển số: cùng cách với popup an ninh.</summary>

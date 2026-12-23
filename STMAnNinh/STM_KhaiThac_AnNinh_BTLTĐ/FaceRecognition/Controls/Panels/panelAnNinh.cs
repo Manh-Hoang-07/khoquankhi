@@ -106,6 +106,12 @@ namespace STM_KhaiThac_AnNinh.Controls.Panels
                     DetailOpener(this.objectAN);
                     return;
                 }
+                // giống màn mở từ báo cáo; sự kiện không lưu bản ghi thì dùng màn gọn
+                using (var detail = ThongTinChiTietCanhBao.ForLiveEvent(this.objectAN))
+                {
+                    if (detail != null) { detail.ShowDialog(); return; }
+                }
+
                 ThongTinAnNinh frm = new ThongTinAnNinh();
                 frm.countLapLai = this.countLapLai;
                 frm.ObjectAN = this.objectAN;

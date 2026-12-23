@@ -152,6 +152,11 @@ namespace STM_AnNinh.Controls.Panels
 
         private static void ShowDetails(FirstClick click)
         {
+            // giống màn mở từ báo cáo; sự kiện không lưu bản ghi thì dùng màn gọn
+            using (var detail = ThongTinChiTietCanhBao.ForLiveEvent(click.Event))
+            {
+                if (detail != null) { detail.ShowDialog(); return; }
+            }
             AppState.configs.isKichHienThongTinBS = true;
             using (ThongTinAnNinh frm = new ThongTinAnNinh())
             {

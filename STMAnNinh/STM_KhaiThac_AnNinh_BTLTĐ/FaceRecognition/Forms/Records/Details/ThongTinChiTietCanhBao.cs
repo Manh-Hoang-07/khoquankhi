@@ -35,6 +35,27 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
             Disposed += (s, e) => DisposeImages();
         }
 
+        /// <summary>Màn chi tiết như mở từ báo cáo, cho sự kiện vừa phát hiện.
+        /// null khi loại đó không được lưu thành bản ghi (vd. người rời vị trí).</summary>
+        internal static ThongTinChiTietCanhBao ForLiveEvent(Models.AI.KetQuaObjectAI alert)
+        {
+            if (alert == null || alert.IdEvent <= 0) return null;
+            int type;
+            string table;
+            switch (alert.LoaiBaoCao)
+            {
+                case "danh_nhau": type = 2; table = EventTables.Fight; break;
+                case "vung_cam": type = 3; table = EventTables.RestrictedArea; break;
+                case "dam_dong": type = 4; table = EventTables.Crowd; break;
+                case "vu_khi": type = 5; table = EventTables.Weapon; break;
+                case "nga": type = 6; table = EventTables.Fall; break;
+                case "khoi_chay": type = 7; table = EventTables.FireSmoke; break;
+                case "cam_che": type = 8; table = EventTables.CameraTamper; break;
+                default: return null;
+            }
+            return new ThongTinChiTietCanhBao { IDEvent = alert.IdEvent, tblTenBang = table, loaiBaoCao = type, dtEvent = alert.EventDateTime };
+        }
+
         public Int64 IDEvent = -1;
         public string fileAnhAI = "";
         public string tblTenBang = "";
@@ -52,7 +73,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
         string imageFile = "";
         string fileAnhGoc = "";
         string tenCam = "";
-        int siteCode;          // điểm giám sát và thời điểm của sự kiện, để tìm file ghi hình
+        int siteCode;          // điểm giám sát, camera và thời điểm của sự kiện, để tìm file ghi hình
+        int cameraId;
         DateTime eventTime;
 
         private async void btnAlertVideo_Click(object sender, EventArgs e)
@@ -65,7 +87,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
         private async void btnVmsVideo_Click(object sender, EventArgs e)
         {
             if (!PermissionGuard.Demand(PermissionGuard.VideoView)) return;
-            await VideoPlayback.XemVideoSuKien(siteCode, tenCam, eventTime);
+            await VideoPlayback.XemVideoSuKien(siteCode, tenCam, eventTime, cameraId);
         }
 
         private async void ThongTinDoiTuong_Load(object sender, EventArgs e)
@@ -136,6 +158,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
             if (int.TryParse(Value(row, "MaSoDiemGS"), out siteCode))
             {
                 tenCam = vitri;
+                int.TryParse(Value(row, "indexCamera"), out cameraId);
                 eventTime = dtTime;
                 btnVmsVideo.Enabled = true;
             }
