@@ -146,7 +146,7 @@
             // btnTestVms
             // 
             this.btnTestVms.Name = "btnTestVms";
-            this.btnTestVms.Location = new System.Drawing.Point(151, 339);
+            this.btnTestVms.Location = new System.Drawing.Point(151, 369);
             this.btnTestVms.Size = new System.Drawing.Size(160, 25);
             this.btnTestVms.Text = "Kiểm tra kết nối";
             this.btnTestVms.UseVisualStyleBackColor = true;
@@ -214,7 +214,7 @@
             this.tabs.Location = new System.Drawing.Point(12, 12);
             this.tabs.Name = "tabs";
             this.tabs.SelectedIndex = 0;
-            this.tabs.Size = new System.Drawing.Size(640, 400);
+            this.tabs.Size = new System.Drawing.Size(640, 430);
             this.tabs.TabIndex = 0;
             // 
             // tabDatabase
@@ -804,7 +804,7 @@
             // lblKetQua
             // 
             this.lblKetQua.AutoEllipsis = true;
-            this.lblKetQua.Location = new System.Drawing.Point(16, 416);
+            this.lblKetQua.Location = new System.Drawing.Point(16, 446);
             this.lblKetQua.Name = "lblKetQua";
             this.lblKetQua.Size = new System.Drawing.Size(634, 44);
             this.lblKetQua.TabIndex = 46;
@@ -815,7 +815,7 @@
             this.pnlFooter.Controls.Add(this.btnCancel);
             this.pnlFooter.BackColor = System.Drawing.Color.FromArgb(240, 240, 240);
             this.pnlFooter.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.pnlFooter.Location = new System.Drawing.Point(0, 462);
+            this.pnlFooter.Location = new System.Drawing.Point(0, 492);
             this.pnlFooter.Name = "pnlFooter";
             this.pnlFooter.Size = new System.Drawing.Size(664, 48);
             this.pnlFooter.TabIndex = 47;
@@ -857,7 +857,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.BackColor = System.Drawing.Color.White;
             this.CancelButton = this.btnCancel;
-            this.ClientSize = new System.Drawing.Size(664, 510);
+            this.ClientSize = new System.Drawing.Size(664, 540);
             this.Controls.Add(this.tabs);
             this.Controls.Add(this.lblKetQua);
             this.Controls.Add(this.pnlFooter);
