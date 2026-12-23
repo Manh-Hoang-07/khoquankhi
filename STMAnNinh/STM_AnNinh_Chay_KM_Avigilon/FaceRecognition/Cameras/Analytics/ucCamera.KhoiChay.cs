@@ -389,6 +389,8 @@ namespace STM_AnNinh.Cameras
                 if (ob != null)
                 {
                     idEvent = Int64.Parse(ob.ToString());
+                    // đánh dấu khi pendingFireFrame còn giữ ảnh, worker dọn file sẽ thấy trước khi xét xóa
+                    fireWeaponEventFrames.TryAdd(fileAnhGoc, fileAnhGoc);
 
                     //luu thong tin vao bang temp
                     var cols_commandTemp = new Dictionary<string, object>

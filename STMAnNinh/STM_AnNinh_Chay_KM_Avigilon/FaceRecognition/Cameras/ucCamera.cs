@@ -103,6 +103,8 @@ namespace STM_AnNinh.Cameras
         public ConcurrentDictionary<string, string> listFileCoDuLieu_DanhNhaus = new ConcurrentDictionary<string, string>();
         public ConcurrentDictionary<string, string> listFileCoDuLieu_Ngas = new ConcurrentDictionary<string, string>();
         public ConcurrentDictionary<string, string> listFileCoDuLieu_RoiDis = new ConcurrentDictionary<string, string>();
+        // ảnh gốc đã lưu sự kiện khói cháy / vũ khí (original_image_file trỏ tới)
+        private readonly ConcurrentDictionary<string, string> fireWeaponEventFrames = new ConcurrentDictionary<string, string>();
 
         public int indexCamera = -1;
         private Camera currentCamera = null;
@@ -517,11 +519,12 @@ namespace STM_AnNinh.Cameras
         #region xóa file ảnh an toàn
         // Ảnh gốc có thể đang được luồng khác giữ/đã ở trạng thái chờ xóa -> Windows trả "Access denied".
         // Bỏ qua lỗi này (file còn sót sẽ được dọn theo cơ chế xóa dữ liệu định kỳ), không làm hỏng luồng nhận dạng.
-        private static void XoaFileAnToan(string path)
+        private void XoaFileAnToan(string path)
         {
             try
             {
-                if (!string.IsNullOrEmpty(path) && File.Exists(path))
+                // ảnh dùng chung nhiều AI: AI khác không thấy gì cũng không được xóa ảnh đã có sự kiện khói cháy / vũ khí
+                if (!string.IsNullOrEmpty(path) && !fireWeaponEventFrames.ContainsKey(path) && File.Exists(path))
                     File.Delete(path);
             }
             catch (UnauthorizedAccessException) { }
@@ -558,7 +561,7 @@ namespace STM_AnNinh.Cameras
             ConcurrentDictionary<string, string>[] cacDanhSachCoDuLieu =
             {
                 listFileCoDuLieu_KMs, listFileCoDuLieu_BSs, listFileCoDuLieu_DamDongs, listFileCoDuLieu_VungCams,
-                listFileCoDuLieu_DanhNhaus, listFileCoDuLieu_Ngas, listFileCoDuLieu_RoiDis
+                listFileCoDuLieu_DanhNhaus, listFileCoDuLieu_Ngas, listFileCoDuLieu_RoiDis, fireWeaponEventFrames
             };
 
             foreach (FileChoXoa fileChoXoa in listFileChoXoas.Keys)
