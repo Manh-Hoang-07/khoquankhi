@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Data;
 using STM_KhaiThac_AnNinh.Core.Common;
 using STM_KhaiThac_AnNinh.Core.Logging;
+using STM_KhaiThac_AnNinh.Core.Plates;
 using STM_KhaiThac_AnNinh.Models.Results;
 
 namespace STM_KhaiThac_AnNinh.Core.Reports
@@ -101,6 +102,16 @@ namespace STM_KhaiThac_AnNinh.Core.Reports
         static bool UpdateRow(ReviewTarget t, Dictionary<string, object> sets)
         {
             return AppState.Database.Try(() => AppState.configs.Repo.Reports.UpdateEvent(t.Table, t.Id, sets));
+        }
+
+        /// <summary>Xóa tạm (deleted = true) hoặc khôi phục một sự kiện. plate = biển số, chỉ cần với sự kiện biển số.</summary>
+        public static bool SetDeleted(ReviewTarget t, bool deleted, string plate)
+        {
+            if (!t.IsPlate)
+                return AppState.Database.Try(() => AppState.configs.Repo.Reports.UpdateEvent(t.Table, t.Id, new Dictionary<string, object> { { "XacNhanXoa", deleted } }));
+            if (deleted) return UpdatePlate(t, new BienSoLuuES_update { PlateNumber = plate, XacNhanXoa = true });
+            // khôi phục: tính lại cờ định dạng vì xe lặp lại (tự xóa) không được đánh dấu đúng định dạng
+            return UpdatePlate(t, new BienSoLuuES_PlateUpdate { PlateNumber = plate, XacNhanXoa = false, IsDungDinhDangBS = PlateFormat.IsValid(plate) });
         }
 
         static bool UpdatePlate<T>(ReviewTarget t, T doc) where T : class

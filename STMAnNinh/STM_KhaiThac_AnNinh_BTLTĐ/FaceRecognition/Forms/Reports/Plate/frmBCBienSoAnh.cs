@@ -41,15 +41,18 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
         public frmBCBienSoAnh()
         {
             InitializeComponent();
-            // 0 tất cả, 1 cảnh báo, 2 không cảnh báo, 3 đã xóa
+            // 0 tất cả, 1 cảnh báo, 2 không cảnh báo (đã xóa tạm chọn ở ô "Xóa tạm")
             cbxHienThi_BS.Items.AddRange(new object[] {
                 ReportText.T("Tất cả biển số", "All plates"), ReportText.T("Cảnh báo", "Alerts"),
-                ReportText.T("Không cảnh báo", "No alert"), ReportText.T("Biển số đã xóa", "Deleted plates") });
+                ReportText.T("Không cảnh báo", "No alert") });
             FillPlateFormats();
             STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.FitHeight(panelFilter, flowFilter);
             STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.BindSortButton(btnSort, menuSort, cbxSapXep);
             Lang.Apply(this);
             tileMenu = new EventTileMenu(this, menuReview, cmiXacNhanXuLy, cmiGhiChu, message => pager.Status = message);
+            tileMenu.EnableTempDelete(flpDoiChieu, cmiKhoiPhuc, "sự kiện biển số", () => xacNhanXoa == "true",
+                (tile, target, delete) => EventReview.SetDeleted(target, delete, ((panelBienSo)tile).ObjectBS.BienSo), TaiLaiSauKhiXoa);
+            if (ReportText.En) chkXoaTam.Text = "Temporarily deleted";
             if (ReportText.En) btnExport.Text = "Export file";
             PermissionGuard.ApplyTo(this);   // ẩn nút xuất dữ liệu nếu không có quyền
             lblPlateFormat.Text = ReportText.T("Định dạng biển", "Plate format");
@@ -179,22 +182,16 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
                 switch (cbxHienThi_BS.SelectedIndex)
                 {
                     case 0:
-                        xacNhanXoa = "false";
                         chonIsDoiChieuThanhCong_BS = "";
                         break;
                     case 1:
-                        xacNhanXoa = "false";
                         chonIsDoiChieuThanhCong_BS = "true";
                         break;
                     case 2:
-                        xacNhanXoa = "false";
                         chonIsDoiChieuThanhCong_BS = "false";
                         break;
-                    case DeletedViewIndex:
-                        xacNhanXoa = "true";
-                        chonIsDoiChieuThanhCong_BS = "";
-                        break;
                 }
+                xacNhanXoa = chkXoaTam.Checked ? "true" : "false";
                 chonIsDungDinhDang_BS = PlateFormatQuery;
 
 
@@ -482,16 +479,18 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             }
         }
 
-        const int DeletedViewIndex = 3;     // vị trí mục "Biển số đã xóa" trong ô Hiển thị
-        bool deletedView;   // đang xem "Biển số đã xóa"
-
-        /// <summary>Xe lặp lại (tự xóa) không được đánh dấu đúng định dạng, nên xem biển đã xóa thì mặc định lấy mọi định dạng.</summary>
-        private void cbxHienThi_BS_SelectedIndexChanged(object sender, EventArgs e)
+        /// <summary>Xe lặp lại (tự xóa) không được đánh dấu đúng định dạng, nên xem biển xóa tạm thì mặc định lấy mọi định dạng.</summary>
+        private void chkXoaTam_CheckedChanged(object sender, EventArgs e)
         {
-            bool deleted = cbxHienThi_BS.SelectedIndex == DeletedViewIndex;
-            if (deleted == deletedView || cbxPlateFormat.Items.Count == 0) return;
-            deletedView = deleted;
-            cbxPlateFormat.SelectedIndex = Array.IndexOf(PlateCodes.PlateFormatChoices, deleted ? (bool?)null : true);
+            cbxPlateFormat.SelectedIndex = Array.IndexOf(PlateCodes.PlateFormatChoices, chkXoaTam.Checked ? (bool?)null : true);
+            btnRunReport_Click(null, null);
+        }
+
+        // vừa xóa tạm / khôi phục một ảnh: bớt một bản ghi, trang cuối có thể không còn
+        private void TaiLaiSauKhiXoa()
+        {
+            if (currentPage > 1 && tongAnh - 1 <= (currentPage - 1) * pageRows) currentPage--;
+            rebindGridForPageChange();
         }
 
         void FillPlateFormats()
@@ -729,6 +728,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
                 {
                     case Keys.Enter:
                         btnRunReport_Click(null, null);
+                        break;
+                    case Keys.Control | Keys.Delete:
+                        if (tileMenu.DeleteSelected()) return true;
                         break;
 
                 }

@@ -45,6 +45,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
             STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.BindSortButton(btnSort, menuSort, cbxSapXep);
             Lang.Apply(this);
             tileMenu = new EventTileMenu(this, menuReview, cmiXacNhanXuLy, cmiGhiChu, message => pager.Status = message);
+            tileMenu.EnableTempDelete(flpDoiChieu, cmiKhoiPhuc, "sự kiện an ninh", () => xacNhanXoa,
+                (tile, target, delete) => EventReview.SetDeleted(target, delete, null), TaiLaiSauKhiXoa);
+            if (ReportText.En) chkXoaTam.Text = "Temporarily deleted";
             if (ReportText.En) btnExport.Text = "Export file";
             PermissionGuard.ApplyTo(this);   // ẩn nút xuất dữ liệu nếu không có quyền
             Text = ReportText.T("Báo cáo ảnh an ninh", "Security photo report");
@@ -163,7 +166,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
             try
             {
                 loaiBaoCaoAnh = (LoaiCanhBaoAnNinh)cbxLoaiBaoCao.SelectedIndex;
-                xacNhanXoa = false;
+                xacNhanXoa = chkXoaTam.Checked;
                 flpDoiChieu.Controls.ClearAndDispose();
                 indexChonSapXep = cbxSapXep.SelectedIndex;
 
@@ -194,6 +197,20 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
                 picLoadingAnh.Visible = false;
                 AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong btnRunReport_Click", ex);
             }
+        }
+
+        private void chkXoaTam_CheckedChanged(object sender, EventArgs e)
+        {
+            btnRunReport_Click(null, null);
+        }
+
+        // vừa xóa tạm / khôi phục một ảnh: bớt một bản ghi, trang cuối có thể không còn
+        private async void TaiLaiSauKhiXoa()
+        {
+            tongAnh = Math.Max(0, tongAnh - 1);
+            pagesCount = Math.Max(1, (int)Math.Ceiling(tongAnh * 1.0 / pageRows));
+            currentPage = Math.Min(currentPage, pagesCount);
+            await TaiTrangAnh(++phienTim);
         }
 
         private void CopyFileAnh(string filePath)
@@ -348,6 +365,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
                 {
                     case Keys.Enter:
                         btnRunReport_Click(null, null);
+                        break;
+                    case Keys.Control | Keys.Delete:
+                        if (tileMenu.DeleteSelected()) return true;
                         break;
 
                 }
