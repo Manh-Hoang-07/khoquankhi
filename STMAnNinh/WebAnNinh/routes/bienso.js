@@ -817,7 +817,7 @@ async function LayThongTinTuElasticSearch (req, res, caulenh) {
            ghiChuDoiTuong: biensos.ghiChuDoiTuong,
            donVi: biensos.donVi,
            // giống phần mềm khai thác: video là <ảnh toàn cảnh>.mp4; tọa độ lấy theo sự kiện, thiếu thì lấy của điểm giám sát
-           fileRec: await vmsVideoLink({ point: biensos.maSoDiemGS, name: biensos.viTri, ip: biensos.iPMay,
+           fileRec: await vmsVideoLink({ point: biensos.maSoDiemGS, camera: biensos.camID, name: biensos.viTri, ip: biensos.iPMay,
                                         at: moment(biensos.eventDateTime).format("YYYY-MM-DD HH:mm:ss") }) || (biensos.pathImageToanCanh ? videoOfImage(GetLinkAnh(biensos.pathImageToanCanh, biensos.iPMay, isIPNoiMang)) : ""),
            gps: formatGps(biensos.viDo, biensos.kinhDo) || await toaDoDiemGS(biensos.maSoDiemGS),
            deltaTime : 0

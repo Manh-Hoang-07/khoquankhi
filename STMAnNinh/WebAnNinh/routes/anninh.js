@@ -211,7 +211,7 @@ async function baocaoanninhTimKiem(req, res, typeKey, dateFrom, dateTo, cameraIn
             PanoramaImagePath: GetLinkAnh(r.FileAnhGoc, ipMayXuLy, isIPNoiMang),
             anninhPath: GetLinkAnh(r.FileAnh, ipMayXuLy, isIPNoiMang),
             Gps: formatGps(r.ViDo, r.KinhDo),
-            RecordingPath: await vmsVideoLink({ name: r.ViTri, ip: r.IPMayXuLy, at: db.formatTime(r.EventDateTime, 'YYYY-MM-DD HH:mm:ss') }),
+            RecordingPath: await vmsVideoLink({ camera: r.indexCamera, name: r.ViTri, ip: r.IPMayXuLy, at: db.formatTime(r.EventDateTime, 'YYYY-MM-DD HH:mm:ss') }),
             TenCam: tencam,
             LaneLocation: r.ViTri,
             DiemGiamSat: diemGS.GetThongTinDiemGS_all(),

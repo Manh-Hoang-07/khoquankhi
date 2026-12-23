@@ -40,6 +40,28 @@ async function vmsCameraId(ip, name) {
     return null;
 }
 
+// Camera VMS cùng IP với camera đã sinh sự kiện (hai camera chung địa điểm chỉ theo camera mới ra đúng video), giống phần mềm khai thác.
+// null nếu không chắc chắn, khi đó tìm theo điểm giám sát. IP camera đọc qua view v_camera_hosts (db/tao_role_web.sql).
+async function vmsCameraOfEvent(cameraId, pointName, eventName) {
+    var id = parseInt(cameraId, 10);
+    if (!(id > 0)) return null;
+    try {
+        var camera = (await db.query('select host as "Host", location as "Location" from v_camera_hosts where id = $1', [id]))[0];
+        if (!camera || !camera.Host) return null;
+        var location = String(camera.Location || '').trim();
+        var same = function (text) { return String(text || '').trim().toLowerCase() === location.toLowerCase(); };
+        // camera đã gán sang địa điểm khác sau sự kiện: IP hiện tại của nó không còn ứng với sự kiện
+        if (location && !same(pointName) && !same(eventName)) return null;
+        var matches = (await vms().query("select id, name from tbl_cameras where split_part(trim(ip_address), ':', 1) = $1", [camera.Host])).rows;
+        if (matches.length === 1) return matches[0].id;
+        var named = matches.filter(function (m) { return location && same(m.name); });
+        return named.length === 1 ? named[0].id : null;
+    } catch (err) {
+        console.log('Không tra được camera của sự kiện, tìm theo điểm giám sát: ' + err.message);
+        return null;
+    }
+}
+
 // File bắt đầu gần nhất trước sự kiện. at = 'YYYY-MM-DD HH:mm:ss' (giờ địa phương).
 // Trả { location, offset (giây trong file) }; null nếu đoạn chứa sự kiện chưa được lưu.
 async function findRecording(cameraId, at) {
@@ -52,4 +74,4 @@ async function findRecording(cameraId, at) {
     return row && row.covered ? { location: row.location, offset: Number(row.offset_seconds) } : null;
 }
 
-module.exports = { monitoringPoint, vmsCameraId, findRecording };
+module.exports = { monitoringPoint, vmsCameraOfEvent, vmsCameraId, findRecording };

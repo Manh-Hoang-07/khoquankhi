@@ -10,13 +10,14 @@ const enabled = () => !!(process.env.VMS_USER && process.env.VMS_PASSWORD);
 const sign = (host, location) =>
     crypto.createHmac('sha256', process.env.SESSION_SECRET || '').update('vms:' + host + '\n' + location).digest('hex').slice(0, 16);
 
-// event: { point (mã điểm giám sát), name (tên điểm / camera), at ('YYYY-MM-DD HH:mm:ss'), ip (máy xử lý) }
+// event: { point (mã điểm giám sát), camera (số camera sinh sự kiện), name (tên điểm / camera), at ('YYYY-MM-DD HH:mm:ss'), ip (máy xử lý) }
 // Không có / lỗi thì trả '' (nơi gọi dùng file .mp4 cạnh ảnh).
 async function vmsVideoLink(event) {
     if (!enabled()) return '';
     try {
         var point = await recordings.monitoringPoint(event.point, event.name);
-        var camera = await recordings.vmsCameraId(point && point.Ip, (point && point.Name) || event.name);
+        var camera = await recordings.vmsCameraOfEvent(event.camera, point && point.Name, event.name)
+            || await recordings.vmsCameraId(point && point.Ip, (point && point.Name) || event.name);
         if (!camera) return '';
         var file = await recordings.findRecording(camera, event.at);
         if (!file) return '';

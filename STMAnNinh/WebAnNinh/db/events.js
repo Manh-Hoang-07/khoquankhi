@@ -142,7 +142,7 @@ async function searchFace(from, to, opts, page, pageSize) {
 // Chi tiết một sự kiện khuôn mặt, theo id hoặc (nhánh tìm theo ảnh) theo tên file ảnh. isMatch: lấy thêm thông tin đối tượng trùng khớp.
 async function faceDetail(ref, isMatch) {
     var cols = 'detail_json as "ChiTietJson", gender as "GioiTinh", age as "Tuoi", emotion_text as "CamXuc", mask as "KhauTrang", ' +
-               'glasses as "DeoKinh", beard as "RauRia", display_match_score as "DiemDoiChieuHienThi", match_trackbar_threshold as "NguongChonTrackbarDoiChieu", event_time as "EventDateTime", camera_name as "TenCam", original_image_file as "FileAnhGoc", processing_ip as "IPMayXuLy", latitude as "ViDo", longitude as "KinhDo"';
+               'glasses as "DeoKinh", beard as "RauRia", display_match_score as "DiemDoiChieuHienThi", match_trackbar_threshold as "NguongChonTrackbarDoiChieu", event_time as "EventDateTime", camera_name as "TenCam", camera_index as "indexCamera", original_image_file as "FileAnhGoc", processing_ip as "IPMayXuLy", latitude as "ViDo", longitude as "KinhDo"';
     if (isMatch) {
         cols += ', employee_name as "TenNhanVien", birth_year as "NamSinh", alias as "BietDanh", case_name as "VuViec", ' +
                 'alert_unit as "DonViCanCanhBao", matched_image_file as "FileAnhTrungKhop"';

@@ -408,7 +408,7 @@ router.post("/veTrenAnhKhuonMat", isLoggedInApi, yeuCau("khuonMat"), timTheoAnhC
          fileAnhTrungKhop : GetLinkAnh(fileAnhTrungKhop || "", ipMayXuLy, isIPNoiMang),
          diemDoiChieuHienThi : diemDoiChieuHienThi + "/" + diemDoiChieuGH,
          // giống phần mềm khai thác: video là <ảnh toàn cảnh>.mp4
-         fileRec: await vmsVideoLink({ name: r.TenCam, ip: r.IPMayXuLy, at: db.formatTime(r.EventDateTime, "YYYY-MM-DD HH:mm:ss") })
+         fileRec: await vmsVideoLink({ camera: r.indexCamera, name: r.TenCam, ip: r.IPMayXuLy, at: db.formatTime(r.EventDateTime, "YYYY-MM-DD HH:mm:ss") })
                   || (r.FileAnhGoc ? videoOfImage(GetLinkAnh(r.FileAnhGoc, r.IPMayXuLy, isIPNoiMang)) : ""),
          gps: formatGps(r.ViDo, r.KinhDo),
          deltaTime : 0
