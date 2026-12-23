@@ -16,6 +16,8 @@ GRANT SELECT ON tbl_users, tbl_vehicles, tbl_employees, tbl_events, tbl_face_eve
 GRANT UPDATE (password, updated_at) ON tbl_users TO webanninh;
 -- phân quyền (bắt buộc, thiếu thì web không khởi động) và danh sách camera cho ô chọn
 GRANT SELECT ON tbl_roles, tbl_permissions, tbl_role_permissions, tbl_user_roles TO webanninh;
+-- điểm giám sát dùng làm fallback tra camera VMS
+GRANT SELECT ON tbl_monitoring_points TO webanninh;
 -- camera: chỉ ba cột web dùng; settings_json có tài khoản camera
 GRANT SELECT (id, name, enable) ON tbl_cameras TO webanninh;
 

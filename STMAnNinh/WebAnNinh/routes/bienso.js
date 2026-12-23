@@ -166,8 +166,8 @@ async function baocaobiensoTimKiem (req, res, query, reqbody, bangdbs) {
 
                 IsDoiChieuThanhCong: document._source.isDoiChieuThanhCong,
                 VehicleImagePath: GetLinkAnh(vehicleImagePath, ipMayXuLy, isIPNoiMang),
-                // ảnh cắt phương tiện; sự kiện cũ không có thì dùng ảnh biển số
-                VehicleImage: GetLinkAnh(document._source.pathImagePhuongTien || document._source.pathImageBienSo, ipMayXuLy, isIPNoiMang),
+                // ảnh chính của danh sách: ưu tiên ảnh cắt phương tiện, sự kiện cũ thì dùng ảnh toàn cảnh
+                VehicleImage: GetLinkAnh(document._source.pathImagePhuongTien || document._source.pathImageToanCanh || fileAnhGoc, ipMayXuLy, isIPNoiMang),
                 FileAnhGoc: GetLinkAnh(fileAnhGoc, ipMayXuLy, isIPNoiMang),
                 TenCam: tencam,
                 DiemGiamSat: diemGS.GetThongTinDiemGS_all(1, 1),

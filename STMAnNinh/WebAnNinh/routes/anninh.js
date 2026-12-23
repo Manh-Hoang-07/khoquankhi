@@ -209,9 +209,10 @@ async function baocaoanninhTimKiem(req, res, typeKey, dateFrom, dateTo, cameraIn
             PlateNumber: "",
             VehicleImagePath: GetLinkAnh(r.FileAnh, ipMayXuLy, isIPNoiMang),
             PanoramaImagePath: GetLinkAnh(r.FileAnhGoc, ipMayXuLy, isIPNoiMang),
-            anninhPath: GetLinkAnh(r.FileAnh, ipMayXuLy, isIPNoiMang),
+            // Danh sách ưu tiên ảnh cắt đối tượng; chỉ dùng ảnh toàn cảnh nếu sự kiện cũ thiếu ảnh cắt.
+            anninhPath: GetLinkAnh(r.FileAnh || r.FileAnhGoc, ipMayXuLy, isIPNoiMang),
             Gps: formatGps(r.ViDo, r.KinhDo),
-            RecordingPath: await vmsVideoLink({ camera: r.indexCamera, name: r.ViTri, ip: r.IPMayXuLy, at: db.formatTime(r.EventDateTime, 'YYYY-MM-DD HH:mm:ss') }),
+            RecordingPath: await vmsVideoLink({ point: r.PointCode, camera: r.indexCamera, name: r.ViTri, ip: r.IPMayXuLy, at: db.formatTime(r.EventDateTime, 'YYYY-MM-DD HH:mm:ss') }),
             TenCam: tencam,
             LaneLocation: r.ViTri,
             DiemGiamSat: diemGS.GetThongTinDiemGS_all(),

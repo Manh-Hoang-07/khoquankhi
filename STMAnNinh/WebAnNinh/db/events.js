@@ -47,7 +47,7 @@ function typeKeyOfReportIndex(i) {
 }
 
 const AI_SELECT =
-    'id as "ID", event_time as "EventDateTime", camera_index as "indexCamera", original_image_file as "FileAnhGoc", ' +
+    'id as "ID", event_time as "EventDateTime", camera_index as "indexCamera", point_code as "PointCode", original_image_file as "FileAnhGoc", ' +
     'image_file as "FileAnh", alert_content as "NoiDungCanhBao", processing_ip as "IPMayXuLy", camera_name as "ViTri", ' +
     'alert_coordinates as "ToaDoCanhBao", review_status as "TrangThaiKiemDuyet", latitude as "ViDo", longitude as "KinhDo"';
 

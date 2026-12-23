@@ -4,6 +4,7 @@ const { Pool } = require('pg');
 const db = require('./index');
 
 let pool;
+let recordingSchema;
 function vms() {
     if (!pool) {
         const e = process.env;
@@ -14,6 +15,33 @@ function vms() {
         pool.on('error', function (err) { console.log('CSDL ghi hình: ' + err.message); });
     }
     return pool;
+}
+
+async function recordingSchemaInfo() {
+    if (recordingSchema) return recordingSchema;
+    const r = await vms().query(
+        "select table_schema, table_name, column_name from information_schema.columns " +
+        "where lower(table_name) in ('tblrecordingfile', 'tbl_recording_files') " +
+        "order by table_schema, table_name, ordinal_position");
+    if (!r.rows.length) throw new Error('Không tìm thấy bảng ghi hình tblRecordingFile/tbl_recording_files');
+
+    const schema = r.rows[0].table_schema;
+    const table = r.rows[0].table_name;
+    const columns = {};
+    r.rows.forEach(function (row) {
+        if (row.table_schema === schema && row.table_name === table)
+            columns[row.column_name.replace(/_/g, '').toLowerCase()] = '"' + row.column_name.replace(/"/g, '""') + '"';
+    });
+    const quoteTable = '"' + schema.replace(/"/g, '""') + '"."' + table.replace(/"/g, '""') + '"';
+    const camera = columns.cameraid;
+    const location = columns.location;
+    const created = columns.creationtime || columns.createdat;
+    const lastWrite = columns.lastwritetime;
+    if (!camera || !location || !created)
+        throw new Error('Bảng ghi hình thiếu cột CameraID/camera_id, Location hoặc CreationTime/created_at');
+
+    recordingSchema = { quoteTable, camera, location, created, lastWrite };
+    return recordingSchema;
 }
 
 // Điểm giám sát của sự kiện: theo mã điểm; sự kiện không lưu mã thì theo tên
@@ -65,10 +93,14 @@ async function vmsCameraOfEvent(cameraId, pointName, eventName) {
 // File bắt đầu gần nhất trước sự kiện. at = 'YYYY-MM-DD HH:mm:ss' (giờ địa phương).
 // Trả { location, offset (giây trong file) }; null nếu đoạn chứa sự kiện chưa được lưu.
 async function findRecording(cameraId, at) {
+    const s = await recordingSchemaInfo();
     var r = await vms().query(
-        'select location, extract(epoch from ($2::timestamp - creation_time)) as offset_seconds, ' +
-        "last_write_time is null or $2::timestamp <= last_write_time + interval '3 seconds' as covered " +
-        'from tbl_recording_files where camera_id = $1 and creation_time <= $2::timestamp order by creation_time desc limit 1',
+        'select ' + s.location + ' as location, extract(epoch from ($2::timestamp - ' + s.created + ')) as offset_seconds, ' +
+        (s.lastWrite
+            ? '(' + s.lastWrite + ' is not null and $2::timestamp <= ' + s.lastWrite + " + interval '3 seconds') as covered "
+            : 'false as covered ') +
+        'from ' + s.quoteTable + ' where ' + s.camera + ' = $1 and ' + s.created +
+        ' <= $2::timestamp order by ' + s.created + ' desc limit 1',
         [cameraId, at]);
     var row = r.rows[0];
     return row && row.covered ? { location: row.location, offset: Number(row.offset_seconds) } : null;
