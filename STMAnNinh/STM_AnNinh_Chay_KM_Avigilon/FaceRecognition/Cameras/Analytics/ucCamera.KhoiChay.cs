@@ -42,19 +42,42 @@ namespace STM_AnNinh.Cameras
         #region Task nhan dang AI khói cháy, vũ khí
         private int numOfFireSmokeTask = 0;
 
+        private const int FireAiTimeoutMs = 10000;
+
+        // Máy chủ AI khói cháy dùng chung cho mọi camera. .NET Framework chỉ mở 2 kết nối cùng lúc tới một máy chủ,
+        // lệnh phải đợi kết nối vẫn bị tính vào timeout: 2 camera chia 4 vùng là các lệnh sau hết giờ dù máy chủ vẫn chạy.
+        // Vì vậy xếp hàng ở đây, tới lượt mới gửi và tính giờ.
+        private static readonly SemaphoreSlim FireAiSlots = new SemaphoreSlim(2);
+
+        private volatile string pendingFireFrame;   // ảnh đang chờ AI khói cháy: worker chưa được dọn
+
         // Mỗi camera chỉ có một lượt khói cháy đang chờ AI. AI trả lời chậm hơn tốc độ chụp thì lệnh dồn lại,
-        // phần lớn hết 5s chờ mà không có kết quả, lại giữ luồng của thread pool mà việc khác đang cần.
+        // phần lớn hết giờ chờ mà không có kết quả, lại giữ luồng của thread pool mà việc khác đang cần.
         // Một lượt gồm 1 vùng (cả khung hình) hoặc 4 vùng chia nhỏ gửi cùng lúc trên cùng một ảnh.
         // Khói cháy và vũ khí dùng chung một service: một lượt phục vụ cả hai, timChay / timVuKhi cho biết lượt này lấy nhãn nào.
         private void GuiNhanDangKhoiChay(string anh, DateTime ngayGio, Rectangle[] cacVung, bool reCheck, bool gioiHan, bool duocXoaAnh, bool timChay, bool timVuKhi)
         {
             if (Interlocked.CompareExchange(ref khoiChayDangCho, 1, 0) != 0)
                 return;
+            pendingFireFrame = anh;
             Task.Run(async () =>
             {
                 try
                 {
-                    KetQuaVungKhoiChay[] kqs = await Task.WhenAll(cacVung.Select(vung => Task.Run(() => NhanDangAIKhoiChay(anh, ngayGio, vung, reCheck, gioiHan, timChay, timVuKhi))));
+                    KetQuaVungKhoiChay[] kqs = await Task.WhenAll(cacVung.Select(async vung =>
+                    {
+                        Stopwatch waiting = Stopwatch.StartNew();
+                        await FireAiSlots.WaitAsync();
+                        try
+                        {
+                            long waitedMs = waiting.ElapsedMilliseconds;
+                            return await Task.Run(() => NhanDangAIKhoiChay(anh, ngayGio, vung, reCheck, gioiHan, timChay, timVuKhi, waitedMs));
+                        }
+                        finally
+                        {
+                            FireAiSlots.Release();
+                        }
+                    }));
                     // xử lý sau khi đủ các vùng: box của cả lượt gửi SigLIP một lần
                     bool coPhatHien = XuLyKetQuaKhoiChay(anh, ngayGio, gioiHan, kqs);
                     // các vùng dùng chung một ảnh: chỉ xóa khi tất cả đã xong, không vùng nào lỗi và không phát hiện gì
@@ -67,6 +90,7 @@ namespace STM_AnNinh.Cameras
                 }
                 finally
                 {
+                    pendingFireFrame = null;
                     Interlocked.Exchange(ref khoiChayDangCho, 0);
                 }
             });
@@ -110,7 +134,7 @@ namespace STM_AnNinh.Cameras
             return kqs.Any(k => k.Chays.Count > 0 || k.VuKhis.Count > 0);
         }
 
-        private KetQuaVungKhoiChay NhanDangAIKhoiChay(string anhChupYeuCauNDKhoiChay, DateTime ngayGio, Rectangle recGioiHan, bool reCheck, bool gioiHan, bool timChay, bool timVuKhi)
+        private KetQuaVungKhoiChay NhanDangAIKhoiChay(string anhChupYeuCauNDKhoiChay, DateTime ngayGio, Rectangle recGioiHan, bool reCheck, bool gioiHan, bool timChay, bool timVuKhi, long waitedMs)
         {
             var kq = new KetQuaVungKhoiChay { Vung = recGioiHan };
             try
@@ -125,7 +149,7 @@ namespace STM_AnNinh.Cameras
                 #region send request to AI SERVER
                 string diaChiAPI = "http://" + AppState.configs.apiVuKhiIP + ":" + AppState.configs.apiVuKhiPort.ToString();
                 var client = new RestSharp.RestClient(diaChiAPI);
-                client.Timeout = 5000;
+                client.Timeout = FireAiTimeoutMs;
 
                 var request = new RestSharp.RestRequest
                 {
@@ -179,7 +203,7 @@ namespace STM_AnNinh.Cameras
                 }
                 else
                 {
-                    AppLog.Add(LogType.Error, LogModule.AI, "Gọi AI khói cháy thất bại", data: new { cameraId = currentCamera.ID, api = diaChiAPI + "/NhanDangKhoiChayAI", status = response.StatusCode.ToString(), error = response.ErrorMessage });
+                    AppLog.Add(LogType.Error, LogModule.AI, "Gọi AI khói cháy thất bại", data: new { cameraId = currentCamera.ID, api = diaChiAPI + "/NhanDangKhoiChayAI", status = response.StatusCode.ToString(), error = response.ErrorMessage, elapsedMs = stopwatch.ElapsedMilliseconds, waitedMs });
                 }
 
                 AppLog.Add(LogType.Debug, LogModule.AI, "end NDNGUOI", data: new { cameraId = currentCamera.ID, cameraName = currentCamera.Name, ngayGio = ngayGio.ToString("dd/MM/yyyy HH:mm:ss.fff") });

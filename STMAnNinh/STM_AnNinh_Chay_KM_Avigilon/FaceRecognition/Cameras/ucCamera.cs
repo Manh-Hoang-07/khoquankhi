@@ -563,7 +563,7 @@ namespace STM_AnNinh.Cameras
 
             foreach (FileChoXoa fileChoXoa in listFileChoXoas.Keys)
             {
-                if (fileChoXoa.ngaygio > gioiHan)
+                if (fileChoXoa.ngaygio > gioiHan || fileChoXoa.fileanh == pendingFireFrame)
                     continue;
 
                 DateTime outDT;
