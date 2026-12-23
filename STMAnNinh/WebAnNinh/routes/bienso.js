@@ -12,6 +12,7 @@ const catalog = require("../db/catalog");
 const { formatGps, videoOfImage, imageLink: GetLinkAnh } = require("../utils/media");
 const { isLoggedIn, isLoggedInApi } = middleware;
 const { yeuCau, duocDung } = require("../middleware/quyen");
+const { searchPage } = require("../utils/eventPage");
 
 // tên index sự kiện biển số do trình duyệt gửi lại: chỉ nhận đúng dạng tbleventbs_yyyy_MM
 function indexHopLe(req, res, next) {
@@ -91,7 +92,7 @@ async function CheckIpNoiMang(remoteIPAddress){
     return false;
   }
 }
-async function baocaobiensoTimKiem (req, res, caulenhs, reqbody, bangdbs) {
+async function baocaobiensoTimKiem (req, res, query, reqbody, bangdbs) {
   try {
     md = new MobileDetect(req.headers['user-agent']);
     var tenGiaoDienHienThi = "bienso"
@@ -106,56 +107,17 @@ async function baocaobiensoTimKiem (req, res, caulenhs, reqbody, bangdbs) {
       var totalViPhams = 0,
           pageSize = configFile.pageSize,
           pageCount = 0,
-          currentPage = 1,
-          lastIDEvent = -1,
-          totalViPhams = 0,
-          viphams = [],
-          viphamsArrays = [],
-          viphamsList = [],
-          viphamHienThis = []
-      for (var i = 0; i < caulenhs.length ; i++) {
-        var caulenh = caulenhs[i];
-        var bangdb = bangdbs[i];
-        var result = null;
-        try {
-          result = await client.search(caulenh);
-        } catch (esErr) {
-          console.log("Elasticsearch search failed for index " + bangdb + ": " + (esErr && esErr.message ? esErr.message : esErr));
-          result = null;
-        }
-        if(result != null && result.timed_out == false && result.hits.total.value > 0)
-        {
-          totalViPhams = totalViPhams + result.hits.total.value;
-          var biensos = result.hits.hits;
-//          console.log(biensos)
-          for (var j = 0; j < biensos.length; j++) {
-            viphams.push({
-                ID: biensos[j]._id,
-                bangdb: bangdb
-            });
-          }
+          currentPage = Math.max(1, parseInt(req.body.page, 10) || 1),
+          viphamHienThis = [];
 
-        }
-      }
-      pageCount = parseInt(totalViPhams/pageSize);
-      if (pageCount*pageSize < totalViPhams) {
-              pageCount = pageCount+1;
-          }
-
-      //split list into groups
-      while (viphams.length > 0) {
-          viphamsArrays.push(viphams.splice(0, pageSize));
-      }
-
-      if (typeof req.body.page !== 'undefined') {
-          currentPage = +req.body.page;
-      }
-
-      //show list of viphams from group
-      viphamsList = viphamsArrays[+currentPage - 1];
+      // một truy vấn chung cho mọi tháng, chỉ lấy đúng trang đang xem
+      const found = await searchPage(client, bangdbs, query, (currentPage - 1) * pageSize, pageSize);
+      totalViPhams = found.total;
+      pageCount = Math.ceil(totalViPhams / pageSize);
+      const viphamsList = found.hits.map(function (h) { return { ID: h._id, bangdb: h._index }; });
 
       var commandTimKiem = '';
-      if(viphamsList != undefined && viphamsList.length > 0)
+      if (viphamsList.length > 0)
       {
 
         for (var i = 0; i < viphamsList.length; i++) {
@@ -672,46 +634,13 @@ router.post("/bienso", isLoggedIn, yeuCau("bienSo"), function(req, res){
 
             reqbody.lblThongTin = lblThongTin;
 
-            var monthFrom = datefrom_DateTime.month();
-            var monthTo = dateto_DateTime.month();
-           var soThangTimKiem =  monthTo - monthFrom;
-           if (soThangTimKiem < 0){
-               soThangTimKiem += 12;
-           }
-        //    console.log(dateto_DateTime);
-        //    console.log(datefrom_DateTime);
-        //    console.log(soThangTimKiem);
-
-            var bangdbs = []
-            var caulenhs = []
-           for (var i = soThangTimKiem; i >= 0; i--) {
-             if (moment(datefrom).add(i, 'months') >= moment("2022-08-23 00:00:00")) {
-                 // console.log(i);
-              var bangdb = "tbleventbs_" + moment(datefrom).add(i, 'months').format("YYYY_MM");  //tbleventbs_2022_08_13
-                 // console.log(bangdb);
-              var caulenh = {
-                index: bangdb,
-                track_total_hits: true,
-                _source: false,
-                // from: datasourcestartIndex,
-                // size: configFile.pageSize,
-                from: 0,
-                size: 10000,
-                query: {
-                  bool: {
-                    must_not: mustNOTtimkiem,
-                    must: musttimkiem
-                  }
-                },
-                sort : [
-                  {eventDateTime : {order : "desc"}}
-               ]
-              }
-
-              bangdbs.push(bangdb)
-              caulenhs.push(caulenh)
-           }
-         }
+            // index của từng tháng trong khoảng tìm (từ tháng đầu tiên có dữ liệu đến nay)
+            var bangdbs = [];
+            var thang = moment.max(moment(datefrom), moment(ngayDauTienCoDuLieu)).startOf("month");
+            var thangCuoi = moment.min(moment(dateto), moment().add(1, "months"));
+            for (; thang.isSameOrBefore(thangCuoi); thang.add(1, "months")) {
+                bangdbs.push("tbleventbs_" + thang.format("YYYY_MM"));
+            }
 
             // var bangdb = "tbleventbs_" + datefrom_DateTime.format("YYYY_MM_DD");  //tbleventbs_2022_08_13
             // var caulenh = {
@@ -730,7 +659,8 @@ router.post("/bienso", isLoggedIn, yeuCau("bienSo"), function(req, res){
             //  ]
             // }
 
-            baocaobiensoTimKiem(req, res, caulenhs, reqbody, bangdbs);
+            var query = { bool: { must_not: mustNOTtimkiem, must: musttimkiem } };
+            baocaobiensoTimKiem(req, res, query, reqbody, bangdbs);
     }
     catch (err) {
         console.log(err);
