@@ -1,4 +1,5 @@
-﻿
+﻿using STM_KhaiThac_AnNinh.Core.Ui;
+
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
@@ -32,6 +33,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
         public frmDuLieuHeThong()
         {
             InitializeComponent();
+            dgvNhom.EnableDoubleBuffer();   // cuộn bảng cho mượt
+            dgvGhiChu.EnableDoubleBuffer();   // cuộn bảng cho mượt
             Lang.Apply(this);
 
             if (StaticPool.language == "en-US")

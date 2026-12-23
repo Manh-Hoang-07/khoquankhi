@@ -43,6 +43,7 @@ namespace STM_AnNinh.Forms.Vehicles
         public frmDanhSachXeCB()
         {
             InitializeComponent();
+            dataGridView1.EnableDoubleBuffer();   // cuộn bảng cho mượt
 
             AppTheme.SetActionIcon(colEdit, IconChar.PenToSquare, AppTheme.EditIcon, StaticPool.language != "en-US" ? "Sửa" : "Edit");
             AppTheme.SetActionIcon(colDelete, IconChar.TrashCan, AppTheme.DeleteIcon, StaticPool.language != "en-US" ? "Xóa" : "Delete");

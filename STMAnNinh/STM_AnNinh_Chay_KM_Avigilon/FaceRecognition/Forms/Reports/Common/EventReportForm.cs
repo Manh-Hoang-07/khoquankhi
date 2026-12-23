@@ -1,4 +1,5 @@
-﻿using System;
+﻿using STM_AnNinh.Core.Ui;
+using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
@@ -58,6 +59,7 @@ namespace STM_AnNinh.Forms.Reports.Common
         public EventReportForm(ReportSource initial)
         {
             InitializeComponent();
+            grid.EnableDoubleBuffer();   // cuộn bảng cho mượt
             ApplyLanguage();
             filter.SetSources(ReportSource.ForEventReports());
             if (initial != null) filter.SelectSource(initial);

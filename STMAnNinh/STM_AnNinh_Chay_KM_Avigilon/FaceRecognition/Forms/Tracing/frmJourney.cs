@@ -1,3 +1,4 @@
+using STM_AnNinh.Core.Ui;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -26,6 +27,7 @@ namespace STM_AnNinh.Forms.Tracing
         {
             this.items = items;
             InitializeComponent();
+            grid.EnableDoubleBuffer();   // cuộn bảng cho mượt
             ApplyLanguage();
             if (subject != "") Text += " - " + subject;
             mapView.MarkerOpened += OpenDetail;

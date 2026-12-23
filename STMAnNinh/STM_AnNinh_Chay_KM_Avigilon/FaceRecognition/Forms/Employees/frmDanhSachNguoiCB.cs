@@ -44,6 +44,7 @@ namespace STM_AnNinh.Forms.Employees
         public frmDanhSachNguoiCB()
         {
             InitializeComponent();
+            dataGridView.EnableDoubleBuffer();   // cuộn bảng cho mượt
 
             bool en = StaticPool.language == "en-US";
             AppTheme.SetActionIcon(colEdit, IconChar.PenToSquare, AppTheme.EditIcon, en ? "Edit" : "Sửa");

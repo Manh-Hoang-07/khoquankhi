@@ -45,6 +45,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
         public frmTimNguoiTiepXuc()
         {
             InitializeComponent();
+            dataGridView1.EnableDoubleBuffer();   // cuộn bảng cho mượt
             Lang.Apply(this);
 
         }

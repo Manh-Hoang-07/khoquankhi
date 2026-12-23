@@ -1,3 +1,4 @@
+using STM_AnNinh.Core.Ui;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -46,6 +47,8 @@ namespace STM_AnNinh.Forms.Setup.Devices
         public frmMayXuLy()
         {
             InitializeComponent();
+            dgvMay.EnableDoubleBuffer();   // cuộn bảng cho mượt
+            dgvCamera.EnableDoubleBuffer();   // cuộn bảng cho mượt
             dgvMay.AutoGenerateColumns = false;
             dgvCamera.AutoGenerateColumns = false;
         }

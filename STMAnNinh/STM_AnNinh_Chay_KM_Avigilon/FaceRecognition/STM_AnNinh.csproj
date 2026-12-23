@@ -768,6 +768,7 @@
       <DependentUpon>LocationMapForm.cs</DependentUpon>
     </Compile>
     <Compile Include="Core\Configuration\General\MachineSettings.cs" />
+    <Compile Include="Core\Ui\ControlExtensions.cs" />
     <Compile Include="Core\Ui\UiHelper.cs" />
     <Compile Include="Integration\Notify\NotifyChannels.cs" />
     <Compile Include="Integration\Notify\NotifyQueue.cs" />

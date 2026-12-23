@@ -1,4 +1,5 @@
-﻿using System;
+﻿using STM_AnNinh.Core.Ui;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Forms;
@@ -30,6 +31,7 @@ namespace STM_AnNinh.Forms.Setup.Notifications
         public frmSpeakerRelays()
         {
             InitializeComponent();
+            gridRelays.EnableDoubleBuffer();   // cuộn bảng cho mượt
             Load += (s, e) => LoadRows();
             Load += (s, e) => btnSave.Enabled = AccessManager.Can("camera.manage");
         }

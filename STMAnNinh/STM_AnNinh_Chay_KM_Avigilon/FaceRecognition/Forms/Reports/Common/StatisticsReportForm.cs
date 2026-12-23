@@ -1,4 +1,5 @@
-﻿using System;
+﻿using STM_AnNinh.Core.Ui;
+using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
@@ -36,6 +37,7 @@ namespace STM_AnNinh.Forms.Reports.Common
         public StatisticsReportForm()
         {
             InitializeComponent();
+            grid.EnableDoubleBuffer();   // cuộn bảng cho mượt
             ApplyLanguage();
             if (AppState.configs != null && !AccessManager.Can("report.export"))   // null = đang mở trong Designer
                 btnExport.Visible = false;

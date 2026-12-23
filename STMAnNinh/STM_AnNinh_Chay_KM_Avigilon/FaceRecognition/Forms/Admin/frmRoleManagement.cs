@@ -1,3 +1,4 @@
+using STM_AnNinh.Core.Ui;
 using System;
 using System.Linq;
 using System.Windows.Forms;
@@ -20,6 +21,7 @@ namespace STM_AnNinh.Forms.Admin
         public frmRoleManagement()
         {
             InitializeComponent();
+            dgvRoles.EnableDoubleBuffer();   // cuộn bảng cho mượt
             if (En) Text = "Role management";
 
             AppTheme.SetActionIcon(colEdit, IconChar.PenToSquare, AppTheme.EditIcon, T("Sửa vai trò", "Edit role"));

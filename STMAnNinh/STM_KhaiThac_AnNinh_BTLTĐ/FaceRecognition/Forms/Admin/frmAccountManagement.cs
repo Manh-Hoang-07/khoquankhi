@@ -1,3 +1,4 @@
+using STM_KhaiThac_AnNinh.Core.Ui;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -23,6 +24,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Admin
         public frmAccountManagement()
         {
             InitializeComponent();
+            dgvAccounts.EnableDoubleBuffer();   // cuộn bảng cho mượt
             Lang.Apply(this);
             if (En) Text = "Account management";
 

@@ -1,3 +1,4 @@
+using STM_AnNinh.Core.Ui;
 using System;
 using System.Windows.Forms;
 using FontAwesome.Sharp;
@@ -20,6 +21,7 @@ namespace STM_AnNinh.Forms.Setup.Notifications
         public frmNotifyRecipients()
         {
             InitializeComponent();
+            gridRecipients.EnableDoubleBuffer();   // cuộn bảng cho mượt
             canEdit = AccessManager.Can("notify.manage");
 
             AppTheme.SetActionIcon(colEdit, IconChar.PenToSquare, AppTheme.EditIcon, "Sửa");

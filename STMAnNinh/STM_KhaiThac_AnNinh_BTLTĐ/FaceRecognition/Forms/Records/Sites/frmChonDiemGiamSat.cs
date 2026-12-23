@@ -1,4 +1,5 @@
-﻿using System;
+﻿using STM_KhaiThac_AnNinh.Core.Ui;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -17,6 +18,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Sites
         public frmChonDiemGiamSat()
         {
             InitializeComponent();
+            dataGridView.EnableDoubleBuffer();   // cuộn bảng cho mượt
             Lang.Apply(this);
         }
 

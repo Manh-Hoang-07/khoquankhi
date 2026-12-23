@@ -1,4 +1,5 @@
-﻿using System;
+﻿using STM_KhaiThac_AnNinh.Core.Ui;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -44,6 +45,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
         public frmBaoCaoCanhBao()
         {
             InitializeComponent();
+            dataGridViewTuKyThuat.EnableDoubleBuffer();   // cuộn bảng cho mượt
+            dataGridViewMayTinh.EnableDoubleBuffer();   // cuộn bảng cho mượt
             Lang.Apply(this);
             PermissionGuard.ApplyTo(this);   // ẩn nút xuất dữ liệu nếu không có quyền
             cbxReportType.SelectedIndex = 0;
@@ -500,10 +503,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
                 dataGridViewTuKyThuat.SuspendLayout();
                 dataGridViewTuKyThuat.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.None;
                 dataGridViewTuKyThuat.RowsDefaultCellStyle.WrapMode = DataGridViewTriState.False;
-                // Tắt DoubleBuffered để giảm memory usage
-                typeof(DataGridView).InvokeMember("DoubleBuffered", 
-                    System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.SetProperty,
-                    null, dataGridViewTuKyThuat, new object[] { false });
             }
             else
             {
@@ -674,10 +673,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
                 dataGridViewMayTinh.SuspendLayout();
                 dataGridViewMayTinh.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.None;
                 dataGridViewMayTinh.RowsDefaultCellStyle.WrapMode = DataGridViewTriState.False;
-                // Tắt DoubleBuffered để giảm memory usage
-                typeof(DataGridView).InvokeMember("DoubleBuffered", 
-                    System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.SetProperty,
-                    null, dataGridViewMayTinh, new object[] { false });
             }
             else
             {

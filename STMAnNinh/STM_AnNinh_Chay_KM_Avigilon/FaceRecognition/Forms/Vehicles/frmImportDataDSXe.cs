@@ -1,4 +1,5 @@
-﻿using System;
+﻿using STM_AnNinh.Core.Ui;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -42,6 +43,7 @@ namespace STM_AnNinh.Forms.Vehicles
         public frmImportDataDSXe()
         {
             InitializeComponent();
+            dataGridView1.EnableDoubleBuffer();   // cuộn bảng cho mượt
 
             UISync.Init(this);
         }

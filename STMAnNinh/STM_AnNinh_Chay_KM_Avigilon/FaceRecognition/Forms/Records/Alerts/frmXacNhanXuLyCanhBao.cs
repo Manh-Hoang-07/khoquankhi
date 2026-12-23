@@ -1,4 +1,5 @@
-﻿using System;
+﻿using STM_AnNinh.Core.Ui;
+using System;
 using System.Windows.Forms;
 using STM_AnNinh.Core;
 using STM_AnNinh.Core.Reports;
@@ -16,6 +17,7 @@ namespace STM_AnNinh.Forms.Records.Alerts
         public frmXacNhanXuLyCanhBao()
         {
             InitializeComponent();
+            dataGridView1.EnableDoubleBuffer();   // cuộn bảng cho mượt
             if (ReportText.En)
             {
                 Text = "Process alert";

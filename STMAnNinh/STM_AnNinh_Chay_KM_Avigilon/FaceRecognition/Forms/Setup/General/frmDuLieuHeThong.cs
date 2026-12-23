@@ -1,4 +1,5 @@
-﻿using System;
+﻿using STM_AnNinh.Core.Ui;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Forms;
@@ -22,6 +23,8 @@ namespace STM_AnNinh.Forms.Setup.General
         public frmDuLieuHeThong()
         {
             InitializeComponent();
+            dgvNhom.EnableDoubleBuffer();   // cuộn bảng cho mượt
+            dgvGhiChu.EnableDoubleBuffer();   // cuộn bảng cho mượt
             bool en = StaticPool.language == "en-US";
 
             if (en)

@@ -58,6 +58,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
         public frmBCKhuonMatDoiChieu()
         {
             InitializeComponent();
+            dataGridView.EnableDoubleBuffer();   // cuộn bảng cho mượt
             Lang.Apply(this);
             ApplyLanguage();
         }

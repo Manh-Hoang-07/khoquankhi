@@ -40,6 +40,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
         public frmChiTietNguoiCB()
         {
             InitializeComponent();
+            dataGridViewKM.EnableDoubleBuffer();   // cuộn bảng cho mượt
             Lang.Apply(this);
             if (StaticPool.language == "en-US")
             {

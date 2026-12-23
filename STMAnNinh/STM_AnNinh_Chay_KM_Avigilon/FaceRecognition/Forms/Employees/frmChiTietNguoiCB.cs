@@ -1,4 +1,5 @@
-﻿using System;
+﻿using STM_AnNinh.Core.Ui;
+using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Windows.Forms;
@@ -40,6 +41,7 @@ namespace STM_AnNinh.Forms.Employees
         public frmChiTietNguoiCB()
         {
             InitializeComponent();
+            dataGridViewKM.EnableDoubleBuffer();   // cuộn bảng cho mượt
 
             bool en = StaticPool.language == "en-US";
             AppTheme.SetActionIcon(colEdit, IconChar.PenToSquare, AppTheme.EditIcon, en ? "Edit image" : "Sửa ảnh");

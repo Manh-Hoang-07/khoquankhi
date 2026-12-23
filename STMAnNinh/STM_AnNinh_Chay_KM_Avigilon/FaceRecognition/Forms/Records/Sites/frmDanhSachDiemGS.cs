@@ -1,3 +1,4 @@
+using STM_AnNinh.Core.Ui;
 using System;
 using System.Windows.Forms;
 using FontAwesome.Sharp;
@@ -23,6 +24,7 @@ namespace STM_AnNinh.Forms.Records.Sites
         public frmDanhSachDiemGS()
         {
             InitializeComponent();
+            dataGridView1.EnableDoubleBuffer();   // cuộn bảng cho mượt
             AppTheme.SetActionIcon(colEdit, IconChar.PenToSquare, AppTheme.EditIcon, T("Sửa điểm giám sát", "Edit location"));
             AppTheme.SetActionIcon(colDelete, IconChar.TrashCan, AppTheme.DeleteIcon, T("Xóa điểm giám sát", "Delete location"));
             AppTheme.EnableActionColumns(dataGridView1);

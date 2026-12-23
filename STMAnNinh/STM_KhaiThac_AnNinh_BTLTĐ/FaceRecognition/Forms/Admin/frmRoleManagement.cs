@@ -1,3 +1,4 @@
+using STM_KhaiThac_AnNinh.Core.Ui;
 using System;
 using System.Linq;
 using System.Windows.Forms;
@@ -20,6 +21,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Admin
         public frmRoleManagement()
         {
             InitializeComponent();
+            dgvRoles.EnableDoubleBuffer();   // cuộn bảng cho mượt
             Lang.Apply(this);
             if (En) Text = "Role management";
 

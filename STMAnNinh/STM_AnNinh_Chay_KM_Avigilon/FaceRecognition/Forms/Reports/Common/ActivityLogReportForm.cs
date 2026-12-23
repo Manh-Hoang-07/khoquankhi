@@ -1,4 +1,5 @@
-﻿using System;
+﻿using STM_AnNinh.Core.Ui;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
@@ -62,6 +63,7 @@ namespace STM_AnNinh.Forms.Reports.Common
         public ActivityLogReportForm()
         {
             InitializeComponent();
+            dataGridView.EnableDoubleBuffer();   // cuộn bảng cho mượt
             btnXuatExcell.Visible = AccessManager.Can("report.export");   // ẩn nút xuất dữ liệu nếu không có quyền
 
             if (En)

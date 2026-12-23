@@ -1,3 +1,4 @@
+using STM_KhaiThac_AnNinh.Core.Ui;
 using System;
 using System.Data;
 using System.Windows.Forms;
@@ -21,6 +22,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.Notifications
         public frmNotifyRecipients()
         {
             InitializeComponent();
+            gridRecipients.EnableDoubleBuffer();   // cuộn bảng cho mượt
             Lang.Apply(this);
             canEdit = AccessManager.currentUser.Has("notify.manage");
 

@@ -37,6 +37,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
         public frmPhanTichVideo2()
         {
             InitializeComponent();
+            dataGridView2.EnableDoubleBuffer();   // cuộn bảng cho mượt
             Lang.Apply(this);
 
         }

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using STM_AnNinh.Core.Ui;
+using System;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
@@ -28,6 +29,7 @@ namespace STM_AnNinh.Forms.Setup.Devices
         public frmBoIO()
         {
             InitializeComponent();
+            dgv.EnableDoubleBuffer();   // cuộn bảng cho mượt
             AppTheme.SetActionIcon(colSua, FontAwesome.Sharp.IconChar.PenToSquare, AppTheme.EditIcon, "Sửa bộ IO");
             AppTheme.SetActionIcon(colXoa, FontAwesome.Sharp.IconChar.TrashCan, AppTheme.DeleteIcon, "Xóa bộ IO");
             AppTheme.EnableActionColumns(dgv);

@@ -1,3 +1,4 @@
+using STM_AnNinh.Core.Ui;
 using System;
 using System.Diagnostics;
 using System.IO;
@@ -25,6 +26,7 @@ namespace STM_AnNinh.Forms.Setup.General
         public frmBackup()
         {
             InitializeComponent();
+            dgvBackups.EnableDoubleBuffer();   // cuộn bảng cho mượt
             AppTheme.StyleGrid(dgvBackups);
             dgvBackups.ColumnHeadersDefaultCellStyle.Font = AppTheme.BaseFont;
             dgvBackups.ColumnHeadersHeight = 28;
