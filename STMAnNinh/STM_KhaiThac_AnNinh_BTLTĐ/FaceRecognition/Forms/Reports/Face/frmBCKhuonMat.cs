@@ -557,7 +557,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
         private string currentFileAnhGoc = "";
 
         DateTime EventDateTime_current = DateTime.Now;
-        int MaSoDiemGS_current = 0;
         string TenCam_current = "";
         int cameraId_current = 0;
 
@@ -677,7 +676,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
                     currentDateTime = Convert.ToDateTime(dtr["EventDateTime"].ToString());
 
                     EventDateTime_current = DateTime.Parse(dtr["EventDateTime"].ToString());
-                    MaSoDiemGS_current = Convert.ToInt32(dtr["CameraID"].ToString());
                     TenCam_current = dtr["TenCam"].ToString();
                     int.TryParse(dtr["indexCamera"].ToString(), out cameraId_current);
                 }
@@ -1593,7 +1591,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
         private async void btnVmsVideo_Click(object sender, EventArgs e)
         {
             if (!PermissionGuard.Demand(PermissionGuard.VideoView)) return;
-            await VideoPlayback.XemVideoSuKien(MaSoDiemGS_current, TenCam_current, EventDateTime_current, cameraId_current);
+            // sự kiện khuôn mặt không lưu mã điểm giám sát: tra theo camera của sự kiện rồi theo tên địa điểm
+            await VideoPlayback.XemVideoSuKien(0, TenCam_current, EventDateTime_current, cameraId_current);
         }
 
 

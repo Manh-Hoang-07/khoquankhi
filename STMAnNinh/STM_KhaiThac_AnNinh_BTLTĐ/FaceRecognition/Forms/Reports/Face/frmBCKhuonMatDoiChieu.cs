@@ -1021,7 +1021,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
                             chiTietKhuonMat.RecBienSo = new Rectangle(chiTietKhuonMat.FaceRecX, chiTietKhuonMat.FaceRecY, chiTietKhuonMat.FaceRecWidth, chiTietKhuonMat.FaceRecHeight);
                             chiTietKhuonMat.KinhDo = dtr["KinhDo"].ToString();
                             chiTietKhuonMat.ViDo = dtr["ViDo"].ToString();
-                            chiTietKhuonMat.MaSoDiemGS = Convert.ToInt32(dtr["CameraID"].ToString());
 
                             panelKhuonMat1Anh faceInfoPanel = new panelKhuonMat1Anh(); // Panel hien thi cac doi tuong phat hien
                             faceInfoPanel.ObjectKM = chiTietKhuonMat;

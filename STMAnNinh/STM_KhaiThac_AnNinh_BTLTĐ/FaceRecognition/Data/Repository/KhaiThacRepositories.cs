@@ -130,7 +130,7 @@ namespace STM_KhaiThac_AnNinh.Data.Repository
                 Guid? byName = v.QueryFirstOrDefault<Guid?>("select id from tbl_cameras where lower(name) = lower(@n) limit 1", new { n = name });
                 if (byName.HasValue) return byName.Value;
             }
-            throw new UserMessageException(Lang.T("Không tìm thấy camera trong CSDL ghi hình (vms.tbl_cameras) ứng với điểm giám sát số ") + pointCode +
+            throw new UserMessageException(Lang.T("Không tìm thấy camera trong CSDL ghi hình (vms.tbl_cameras) ứng với điểm giám sát số ") + (pointCode > 0 ? pointCode.ToString() : "—") +
                 " (IP camera '" + ip + Lang.T("', tên '") + name + Lang.T("'). Cần khai báo camera này trong VMS với đúng IP hoặc tên."));
         }
 

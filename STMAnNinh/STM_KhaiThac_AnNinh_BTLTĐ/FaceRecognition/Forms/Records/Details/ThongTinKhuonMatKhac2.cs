@@ -80,8 +80,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
                     objectKM.LoaiBaoCao = "khuon_mat";
                     objectKM.IndexCam = Convert.ToInt32(dtr["indexCamera"].ToString());
 
-                    objectKM.MaSoDiemGS = Convert.ToInt32(dtr["CameraID"].ToString());
-
                     objectKM.IsDoiChieuOK = Convert.ToBoolean(dtr["IsDoiChieuThanhCong"].ToString());
 
                     objectKM.IdDoiTuong = Convert.ToInt32(dtr["IDNhanVien"].ToString());

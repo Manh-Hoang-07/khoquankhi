@@ -123,7 +123,7 @@ namespace STM_AnNinh.Data.Repository
                 Guid? byName = vms.QueryFirstOrDefault<Guid?>("select id from tbl_cameras where lower(name) = lower(@n) limit 1", new { n = name });
                 if (byName.HasValue) return byName.Value;
             }
-            throw new UserMessageException("Không tìm thấy camera ghi hình ứng với điểm giám sát số " + pointCode +
+            throw new UserMessageException("Không tìm thấy camera ghi hình ứng với điểm giám sát số " + (pointCode > 0 ? pointCode.ToString() : "—") +
                 " (IP camera '" + ip + "', tên '" + name + "'). Cần khai báo camera này trong VMS với đúng IP hoặc tên.");
         }
 
