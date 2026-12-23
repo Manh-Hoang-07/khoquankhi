@@ -126,6 +126,9 @@
   
   
   
+  <data name="tabVmsShare.Text" xml:space="preserve">
+    <value>Chia sẻ dữ liệu VMS</value>
+  </data>
   <data name="tabStorage.Text" xml:space="preserve">
     <value>Lưu trữ</value>
   </data>

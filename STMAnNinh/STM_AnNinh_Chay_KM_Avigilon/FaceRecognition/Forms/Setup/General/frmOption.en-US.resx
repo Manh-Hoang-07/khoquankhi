@@ -2765,6 +2765,9 @@
   <data name="hdr_groupBox6.Text" xml:space="preserve">
     <value>Delete image data</value>
   </data>
+  <data name="tabVmsShare.Text" xml:space="preserve">
+    <value>VMS data sharing</value>
+  </data>
   <data name="tabStorage.Text" xml:space="preserve">
     <value>Storage</value>
   </data>

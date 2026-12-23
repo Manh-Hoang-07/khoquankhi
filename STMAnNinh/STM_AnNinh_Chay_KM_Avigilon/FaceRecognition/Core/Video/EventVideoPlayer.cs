@@ -204,6 +204,13 @@ namespace STM_AnNinh.Core.Video
         }
 
         /// <summary>Một kết nối CSDL VMS dùng lại cho các lần bấm; đổi cấu hình thì tạo lại.</summary>
+        /// <summary>CSDL của VMS theo cấu hình (tab "VMS (xem video)"); null nếu chưa cấu hình.</summary>
+        internal static Db GetVmsDb()
+        {
+            VideoPlaybackConfig cfg = Config;
+            return cfg == null || !cfg.HasVmsDatabase ? null : VmsDb(cfg);
+        }
+
         static Db VmsDb(VideoPlaybackConfig cfg)
         {
             string key = cfg.VmsDbHost + "|" + cfg.VmsDbPort + "|" + cfg.VmsDbName + "|" + cfg.VmsDbUsername + "|" + cfg.VmsDbPasswordProtected;

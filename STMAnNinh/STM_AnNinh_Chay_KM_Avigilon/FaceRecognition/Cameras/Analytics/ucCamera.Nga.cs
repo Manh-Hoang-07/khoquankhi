@@ -506,6 +506,7 @@ namespace STM_AnNinh.Cameras
                         kqNga.PathImageToanCanhVeHinh = fileAnhViPham;
                         kqNga.LoiViPham = "nga";
                         kqNga.IdEvent = idEvent;
+                        kqNga.RecSuKien = recCanhBao;
 
                         if (NhanDangNgaCompleteEvent != null)
                         {

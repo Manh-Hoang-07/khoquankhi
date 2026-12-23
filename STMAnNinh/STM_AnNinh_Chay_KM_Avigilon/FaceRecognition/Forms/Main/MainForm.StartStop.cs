@@ -94,6 +94,7 @@ namespace STM_AnNinh.Forms.Main
         {
             if (!StaticPool.prepareToRestartOrShutdown)
             {
+                ChiaSeVms(listKQBienSos);
                 List<KetQuaObjectAI> banSao = listKQBienSos != null ? listKQBienSos.ToList() : null;
                 QueueRealtimeUi("HienThiBSLenGiaoDien", () => HienThiBSLenGiaoDien(banSao));
             }
@@ -103,6 +104,7 @@ namespace STM_AnNinh.Forms.Main
         {
             if (!StaticPool.prepareToRestartOrShutdown)
             {
+                ChiaSeVms(kqRoiDi);
                 QueueRealtimeUi("HienThiCanhBaoLenGiaoDien", () => HienThiCanhBaoLenGiaoDien(kqRoiDi, "redalert.wav"));
             }
         }
@@ -111,6 +113,7 @@ namespace STM_AnNinh.Forms.Main
         {
             if (!StaticPool.prepareToRestartOrShutdown)
             {
+                ChiaSeVms(kqNga);
                 QueueRealtimeUi("HienThiCanhBaoLenGiaoDien", () => HienThiCanhBaoLenGiaoDien(kqNga, "redalert.wav"));
             }
         }
@@ -119,6 +122,7 @@ namespace STM_AnNinh.Forms.Main
         {
             if (!StaticPool.prepareToRestartOrShutdown)
             {
+                ChiaSeVms(kqAnNinh);
                 QueueRealtimeUi("HienThiCanhBaoLenGiaoDien", () => HienThiCanhBaoLenGiaoDien(kqAnNinh, "redalert.wav"));
             }
         }
@@ -127,6 +131,7 @@ namespace STM_AnNinh.Forms.Main
         {
             if (!StaticPool.prepareToRestartOrShutdown)
             {
+                ChiaSeVms(kqDamDong);
                 QueueRealtimeUi("HienThiCanhBaoLenGiaoDien", () => HienThiCanhBaoLenGiaoDien(kqDamDong, kqDamDong.LoaiBaoCao == "vu_khi" ? "redalert.wav" : "khoichay.wav"));
             }
         }
@@ -135,6 +140,7 @@ namespace STM_AnNinh.Forms.Main
         {
             if (!StaticPool.prepareToRestartOrShutdown)
             {
+                ChiaSeVms(kqDamDong);
                 QueueRealtimeUi("HienThiCanhBaoLenGiaoDien", () => HienThiCanhBaoLenGiaoDien(kqDamDong, "redalert.wav"));
             }
         }
@@ -143,6 +149,7 @@ namespace STM_AnNinh.Forms.Main
         {
             if (!StaticPool.prepareToRestartOrShutdown)
             {
+                ChiaSeVms(kqDamDong);
                 QueueRealtimeUi("HienThiCanhBaoLenGiaoDien", () => HienThiCanhBaoLenGiaoDien(kqDamDong, "vungcam.wav"));
             }
         }

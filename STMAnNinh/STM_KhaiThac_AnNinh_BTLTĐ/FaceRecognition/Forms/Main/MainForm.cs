@@ -394,6 +394,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                 ShowIf(icbHT_ApiDocs, true);   // tài liệu công khai, ai đăng nhập Khai thác cũng xem được
                 // Bộ IO đang ẩn (nút đặt Visible = False); khi dùng thì bỏ chú thích: ShowIf(icbHT_BoIO, user.Has("device.manage"));
                 ShowIf(icbHT_ConnectionSettings, sc);
+                ShowIf(icbHT_ChiaSeDuLieu, so);
 
                 // Du lieu
                 ShowIf(icbDuLieu, emp || sd);
@@ -440,6 +441,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                 icbHT_ApiDocs.Enabled = false;
                 icbHT_BoIO.Enabled = false;
                 icbHT_ConnectionSettings.Enabled = false;
+                icbHT_ChiaSeDuLieu.Enabled = false;
 
                 // Du lieu
                 icbDuLieu.Enabled = false;
@@ -1473,6 +1475,19 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
             icbHome_Click(this.icbTrangChu, null);
         }
 
+        // Cấu hình gửi sự kiện sang VMS (phần mềm xử lý là nơi gửi), cùng quyền với Tùy chọn
+        private void icbHT_ChiaSeDuLieu_Click(object sender, EventArgs e)
+        {
+            if (!PermissionGuard.Demand(PermissionGuard.SystemOption)) return;
+            ActivateSubMenuButton(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);
+            foreach (Form f in panelBaoCao.Controls) { f.Hide(); }
+
+            using (var frm = new STM_KhaiThac_AnNinh.Forms.Setup.General.frmChiaSeDuLieu() { Icon = Icon })
+                frm.ShowDialog(this);
+
+            icbHome_Click(this.icbTrangChu, null);
+        }
+
         // Danh sách bộ IO dùng chung (tbl_io_modules), giống menu Khai báo > Bộ IO của CMS-AIS_TT_ThietBi
         private void icbHT_BoIO_Click(object sender, EventArgs e)
         {
@@ -1491,7 +1506,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
             ActivateSubMenuButton(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);
             foreach (Form f in panelBaoCao.Controls) { f.Hide(); }
 
-            using (var frm = new STM_KhaiThac_AnNinh.Forms.Setup.General.frmApiDocs())
+            using (var frm = new STM_KhaiThac_AnNinh.Forms.Setup.General.frmApiDocs() { Icon = Icon })
                 frm.ShowDialog(this);
 
             icbHome_Click(this.icbTrangChu, null);

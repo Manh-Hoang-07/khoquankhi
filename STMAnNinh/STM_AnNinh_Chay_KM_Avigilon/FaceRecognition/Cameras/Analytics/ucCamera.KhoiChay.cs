@@ -452,6 +452,9 @@ namespace STM_AnNinh.Cameras
                         kqKhoiChay.PathImageToanCanhVeHinh = fileAnhViPham;
                         kqKhoiChay.LoiViPham = vuKhiChayAI.tennhan;
                         kqKhoiChay.IdEvent = idEvent;
+                        kqKhoiChay.DoTinCay = vuKhiChayAI.confident;
+                        kqKhoiChay.NhanAI = vuKhiChayAI.tennhan;
+                        kqKhoiChay.RecSuKien = recCanhBao;
 
                         if (NhanDangKhoiChayCompleteEvent != null && !isXoaTam)
                         {

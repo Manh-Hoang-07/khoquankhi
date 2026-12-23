@@ -776,6 +776,9 @@
     <Compile Include="Integration\Io\IoModuleClient.cs" />
     <Compile Include="Integration\Io\IoModuleStore.cs" />
     <Compile Include="Integration\Notify\NotifyService.cs" />
+    <EmbeddedResource Include="Controls\Vms\ucVmsShare.resx">
+      <DependentUpon>ucVmsShare.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Controls\Reports\ReportFilterBar.resx">
       <DependentUpon>ReportFilterBar.cs</DependentUpon>
     </EmbeddedResource>
@@ -786,6 +789,14 @@
     <EmbeddedResource Include="..\Database\V002__initial_data.sql">
       <Link>Database\V002__initial_data.sql</Link>
       <LogicalName>Migrations.V002__initial_data.sql</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\Database\V004__vms_share.sql">
+      <Link>Database\V004__vms_share.sql</Link>
+      <LogicalName>Migrations.V004__vms_share.sql</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\Database\V005__vms_self_signed.sql">
+      <Link>Database\V005__vms_self_signed.sql</Link>
+      <LogicalName>Migrations.V005__vms_self_signed.sql</LogicalName>
     </EmbeddedResource>
     <Compile Include="Core\Backup\BackupScheduler.cs" />
     <Compile Include="Core\Backup\RestoreService.cs" />
@@ -929,6 +940,16 @@
     <Compile Include="Data\Pg\Migrator.cs" />
     <Compile Include="Data\Pg\DbBootstrapper.cs" />
     <Compile Include="Data\Repository\MachineRepository.cs" />
+    <Compile Include="Data\Repository\VmsShareRepository.cs" />
+    <Compile Include="Integration\Vms\VmsWebhookClient.cs" />
+    <Compile Include="Controls\Vms\ucVmsShare.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\Vms\ucVmsShare.Designer.cs">
+      <DependentUpon>ucVmsShare.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Integration\Vms\VmsEventPayload.cs" />
+    <Compile Include="Integration\Vms\VmsShareService.cs" />
     <Compile Include="Data\Repository\MachineLayoutRepository.cs" />
     <Compile Include="Core\Security\Shared\MasterKey.cs" />
     <Compile Include="Core\Security\Shared\SecretCipher.cs" />

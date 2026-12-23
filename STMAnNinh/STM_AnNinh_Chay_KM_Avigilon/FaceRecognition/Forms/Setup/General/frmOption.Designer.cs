@@ -169,6 +169,8 @@
             this.chkSMS = new System.Windows.Forms.CheckBox();
             this.btnSMS = new System.Windows.Forms.Button();
             this.tabElasticSearch = new System.Windows.Forms.TabControl();
+            this.tabVmsShare = new System.Windows.Forms.TabPage();
+            this.ucVmsShare = new STM_AnNinh.Controls.Vms.ucVmsShare();
             this.tabDisplay = new System.Windows.Forms.TabPage();
             this.grpAlertDisplay = new System.Windows.Forms.Panel();
             this.hdr_grpAlertDisplay = new System.Windows.Forms.Label();
@@ -399,6 +401,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.numGHSoHangDoiGuiDenAi)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numTGDemNguocCanhBao)).BeginInit();
             this.tabElasticSearch.SuspendLayout();
+            this.tabVmsShare.SuspendLayout();
             this.tabDisplay.SuspendLayout();
             this.grpAlertDisplay.SuspendLayout();
             this.tabPage3.SuspendLayout();
@@ -1588,11 +1591,25 @@
             this.tabElasticSearch.Controls.Add(this.tabDisplay);
             this.tabElasticSearch.Controls.Add(this.tabStorage);
             this.tabElasticSearch.Controls.Add(this.tabPage3);
+            this.tabElasticSearch.Controls.Add(this.tabVmsShare);
             this.tabElasticSearch.Controls.Add(this.tabPageCompany);
             resources.ApplyResources(this.tabElasticSearch, "tabElasticSearch");
             this.tabElasticSearch.Name = "tabElasticSearch";
             this.tabElasticSearch.SelectedIndex = 0;
             this.tabElasticSearch.SelectedIndexChanged += new System.EventHandler(this.tabControl1_SelectedIndexChanged);
+            // 
+            // tabVmsShare
+            // 
+            this.tabVmsShare.BackColor = System.Drawing.Color.White;
+            this.tabVmsShare.Controls.Add(this.ucVmsShare);
+            resources.ApplyResources(this.tabVmsShare, "tabVmsShare");
+            this.tabVmsShare.Name = "tabVmsShare";
+            // 
+            // ucVmsShare
+            // 
+            this.ucVmsShare.BackColor = System.Drawing.Color.White;
+            resources.ApplyResources(this.ucVmsShare, "ucVmsShare");
+            this.ucVmsShare.Name = "ucVmsShare";
             // 
             // tabDisplay
             // 
@@ -3264,6 +3281,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.numGHSoHangDoiGuiDenAi)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numTGDemNguocCanhBao)).EndInit();
             this.tabElasticSearch.ResumeLayout(false);
+            this.tabVmsShare.ResumeLayout(false);
             this.tabDisplay.ResumeLayout(false);
             this.grpAlertDisplay.ResumeLayout(false);
             this.grpAlertDisplay.PerformLayout();
@@ -3350,6 +3368,8 @@
         private System.Windows.Forms.Panel line_groupBoxCompany;
 
         private System.Windows.Forms.TabPage tabDisplay;
+        private System.Windows.Forms.TabPage tabVmsShare;
+        private STM_AnNinh.Controls.Vms.ucVmsShare ucVmsShare;
         private System.Windows.Forms.Panel grpAlertDisplay;
         private System.Windows.Forms.Label hdr_grpAlertDisplay;
         private System.Windows.Forms.Panel line_grpAlertDisplay;

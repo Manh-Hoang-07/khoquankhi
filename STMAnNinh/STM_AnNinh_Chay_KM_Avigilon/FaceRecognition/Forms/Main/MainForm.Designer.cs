@@ -40,6 +40,7 @@ namespace STM_AnNinh.Forms.Main
             this.tsANPRServer = new System.Windows.Forms.ToolStripStatusLabel();
             this.tsHeadServer = new System.Windows.Forms.ToolStripStatusLabel();
             this.tsCountFileChoXoa = new System.Windows.Forms.ToolStripStatusLabel();
+            this.tsBackupWarning = new System.Windows.Forms.ToolStripStatusLabel();
             this.tsStatus = new System.Windows.Forms.ToolStripStatusLabel();
             this.tsDateTime = new System.Windows.Forms.ToolStripStatusLabel();
             this.timerStatus = new System.Windows.Forms.Timer(this.components);
@@ -53,10 +54,9 @@ namespace STM_AnNinh.Forms.Main
             this.icbHeThong = new FontAwesome.Sharp.IconButton();
             this.icbTrangChu = new FontAwesome.Sharp.IconButton();
             this.panelSubMenuHeThong = new System.Windows.Forms.Panel();
-            this.icbHT_KetNoiCSDL = new FontAwesome.Sharp.IconButton();
+            this.icbHT_NhatKy = new FontAwesome.Sharp.IconButton();
             this.icbHT_Backup = new FontAwesome.Sharp.IconButton();
-            this.tsBackupWarning = new System.Windows.Forms.ToolStripStatusLabel();
-            this.timerBackupWarning = new System.Windows.Forms.Timer(this.components);
+            this.icbHT_KetNoiCSDL = new FontAwesome.Sharp.IconButton();
             this.icbHT_MayXuLy = new FontAwesome.Sharp.IconButton();
             this.icbHT_BoIO = new FontAwesome.Sharp.IconButton();
             this.icbCamSetting = new FontAwesome.Sharp.IconButton();
@@ -64,11 +64,11 @@ namespace STM_AnNinh.Forms.Main
             this.icbHT_DoiMatKhau = new FontAwesome.Sharp.IconButton();
             this.icbHT_QuantriNguoiDung = new FontAwesome.Sharp.IconButton();
             this.icbHT_Roles = new FontAwesome.Sharp.IconButton();
+            this.timerBackupWarning = new System.Windows.Forms.Timer(this.components);
             this.icbDuLieu = new FontAwesome.Sharp.IconButton();
             this.icbBaoCao = new FontAwesome.Sharp.IconButton();
             this.panelSubMenuBaoCao = new System.Windows.Forms.Panel();
             this.icbBC_ThongKe = new FontAwesome.Sharp.IconButton();
-            this.icbHT_NhatKy = new FontAwesome.Sharp.IconButton();
             this.icbBC_Anh = new FontAwesome.Sharp.IconButton();
             this.icbBC_SuKien = new FontAwesome.Sharp.IconButton();
             this.panelSubMenuDuLieu = new System.Windows.Forms.Panel();
@@ -85,14 +85,14 @@ namespace STM_AnNinh.Forms.Main
             this.panelMenu = new System.Windows.Forms.Panel();
             this.panel1 = new System.Windows.Forms.Panel();
             this.labelWelcome = new System.Windows.Forms.Label();
+            this.headerAccountButton = new FontAwesome.Sharp.IconButton();
+            this.icbDangXuat = new FontAwesome.Sharp.IconButton();
             this.iconCurrentChildForm = new FontAwesome.Sharp.IconPictureBox();
             this.labelTitleChildForm = new System.Windows.Forms.Label();
             this.lblRuningMode = new System.Windows.Forms.Label();
             this.btnMenu = new FontAwesome.Sharp.IconButton();
             this.lblVach = new System.Windows.Forms.Label();
             this.chkHienThiAnh = new System.Windows.Forms.CheckBox();
-            this.headerAccountButton = new FontAwesome.Sharp.IconButton();
-            this.icbDangXuat = new FontAwesome.Sharp.IconButton();
             this.headerLanguageButton = new FontAwesome.Sharp.IconButton();
             this.headerLanguageMenu = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.headerVietnameseItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -110,6 +110,7 @@ namespace STM_AnNinh.Forms.Main
             this.miMayXuLy = new System.Windows.Forms.ToolStripMenuItem();
             this.miKetNoiCSDL = new System.Windows.Forms.ToolStripMenuItem();
             this.miBackup = new System.Windows.Forms.ToolStripMenuItem();
+            this.miHT_NhatKy = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripSeparator4 = new System.Windows.Forms.ToolStripSeparator();
             this.miExit = new System.Windows.Forms.ToolStripMenuItem();
             this.msData = new System.Windows.Forms.ToolStripMenuItem();
@@ -122,7 +123,6 @@ namespace STM_AnNinh.Forms.Main
             this.miBC_SuKien = new System.Windows.Forms.ToolStripMenuItem();
             this.miBC_Anh = new System.Windows.Forms.ToolStripMenuItem();
             this.miBC_ThongKe = new System.Windows.Forms.ToolStripMenuItem();
-            this.miHT_NhatKy = new System.Windows.Forms.ToolStripMenuItem();
             this.msHelp = new System.Windows.Forms.ToolStripMenuItem();
             this.miHelp = new System.Windows.Forms.ToolStripMenuItem();
             this.miAbout = new System.Windows.Forms.ToolStripMenuItem();
@@ -199,19 +199,6 @@ namespace STM_AnNinh.Forms.Main
             this.tsMainDatabaseStatus.ForeColor = System.Drawing.Color.White;
             this.tsMainDatabaseStatus.Name = "tsMainDatabaseStatus";
             resources.ApplyResources(this.tsMainDatabaseStatus, "tsMainDatabaseStatus");
-            //
-            // tsBackupWarning
-            //
-            this.tsBackupWarning.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(108)))), ((int)(((byte)(182)))));
-            this.tsBackupWarning.ForeColor = System.Drawing.Color.Yellow;
-            this.tsBackupWarning.Name = "tsBackupWarning";
-            this.tsBackupWarning.Visible = false;
-            //
-            // timerBackupWarning
-            //
-            this.timerBackupWarning.Enabled = true;
-            this.timerBackupWarning.Interval = 15000;
-            this.timerBackupWarning.Tick += new System.EventHandler(this.timerBackupWarning_Tick);
             // 
             // tsTrangThaiES
             // 
@@ -250,6 +237,13 @@ namespace STM_AnNinh.Forms.Main
             this.tsCountFileChoXoa.ForeColor = System.Drawing.Color.White;
             this.tsCountFileChoXoa.Name = "tsCountFileChoXoa";
             resources.ApplyResources(this.tsCountFileChoXoa, "tsCountFileChoXoa");
+            // 
+            // tsBackupWarning
+            // 
+            this.tsBackupWarning.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(108)))), ((int)(((byte)(182)))));
+            this.tsBackupWarning.ForeColor = System.Drawing.Color.Yellow;
+            this.tsBackupWarning.Name = "tsBackupWarning";
+            resources.ApplyResources(this.tsBackupWarning, "tsBackupWarning");
             // 
             // tsStatus
             // 
@@ -356,14 +350,29 @@ namespace STM_AnNinh.Forms.Main
             this.panelSubMenuHeThong.Controls.Add(this.icbHT_Roles);
             resources.ApplyResources(this.panelSubMenuHeThong, "panelSubMenuHeThong");
             this.panelSubMenuHeThong.Name = "panelSubMenuHeThong";
-            //
+            // 
+            // icbHT_NhatKy
+            // 
+            this.icbHT_NhatKy.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
+            resources.ApplyResources(this.icbHT_NhatKy, "icbHT_NhatKy");
+            this.icbHT_NhatKy.FlatAppearance.BorderSize = 0;
+            this.icbHT_NhatKy.ForeColor = System.Drawing.Color.White;
+            this.icbHT_NhatKy.IconChar = FontAwesome.Sharp.IconChar.ClockRotateLeft;
+            this.icbHT_NhatKy.IconColor = System.Drawing.Color.White;
+            this.icbHT_NhatKy.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            this.icbHT_NhatKy.IconSize = 20;
+            this.icbHT_NhatKy.Name = "icbHT_NhatKy";
+            this.icbHT_NhatKy.Tag = "Nhật ký hoạt động";
+            this.icbHT_NhatKy.UseVisualStyleBackColor = false;
+            this.icbHT_NhatKy.Click += new System.EventHandler(this.icbHT_NhatKy_Click);
+            // 
             // icbHT_Backup
-            //
+            // 
             this.icbHT_Backup.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
             resources.ApplyResources(this.icbHT_Backup, "icbHT_Backup");
             this.icbHT_Backup.FlatAppearance.BorderSize = 0;
             this.icbHT_Backup.ForeColor = System.Drawing.Color.White;
-            this.icbHT_Backup.IconChar = FontAwesome.Sharp.IconChar.Save;
+            this.icbHT_Backup.IconChar = FontAwesome.Sharp.IconChar.FloppyDisk;
             this.icbHT_Backup.IconColor = System.Drawing.Color.White;
             this.icbHT_Backup.IconFont = FontAwesome.Sharp.IconFont.Auto;
             this.icbHT_Backup.IconSize = 20;
@@ -387,21 +396,6 @@ namespace STM_AnNinh.Forms.Main
             this.icbHT_KetNoiCSDL.UseVisualStyleBackColor = false;
             this.icbHT_KetNoiCSDL.Click += new System.EventHandler(this.icbHT_KetNoiCSDL_Click);
             // 
-            // icbHT_BoIO
-            // 
-            this.icbHT_BoIO.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
-            resources.ApplyResources(this.icbHT_BoIO, "icbHT_BoIO");
-            this.icbHT_BoIO.FlatAppearance.BorderSize = 0;
-            this.icbHT_BoIO.ForeColor = System.Drawing.Color.White;
-            this.icbHT_BoIO.IconChar = FontAwesome.Sharp.IconChar.Plug;
-            this.icbHT_BoIO.IconColor = System.Drawing.Color.White;
-            this.icbHT_BoIO.IconFont = FontAwesome.Sharp.IconFont.Auto;
-            this.icbHT_BoIO.IconSize = 20;
-            this.icbHT_BoIO.Name = "icbHT_BoIO";
-            this.icbHT_BoIO.Tag = "Bộ IO";
-            this.icbHT_BoIO.UseVisualStyleBackColor = false;
-            this.icbHT_BoIO.Click += new System.EventHandler(this.icbHT_BoIO_Click);
-            // 
             // icbHT_MayXuLy
             // 
             this.icbHT_MayXuLy.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
@@ -416,6 +410,21 @@ namespace STM_AnNinh.Forms.Main
             this.icbHT_MayXuLy.Tag = "Máy xử lý";
             this.icbHT_MayXuLy.UseVisualStyleBackColor = false;
             this.icbHT_MayXuLy.Click += new System.EventHandler(this.icbHT_MayXuLy_Click);
+            // 
+            // icbHT_BoIO
+            // 
+            this.icbHT_BoIO.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
+            resources.ApplyResources(this.icbHT_BoIO, "icbHT_BoIO");
+            this.icbHT_BoIO.FlatAppearance.BorderSize = 0;
+            this.icbHT_BoIO.ForeColor = System.Drawing.Color.White;
+            this.icbHT_BoIO.IconChar = FontAwesome.Sharp.IconChar.Plug;
+            this.icbHT_BoIO.IconColor = System.Drawing.Color.White;
+            this.icbHT_BoIO.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            this.icbHT_BoIO.IconSize = 20;
+            this.icbHT_BoIO.Name = "icbHT_BoIO";
+            this.icbHT_BoIO.Tag = "Bộ IO";
+            this.icbHT_BoIO.UseVisualStyleBackColor = false;
+            this.icbHT_BoIO.Click += new System.EventHandler(this.icbHT_BoIO_Click);
             // 
             // icbCamSetting
             // 
@@ -492,6 +501,12 @@ namespace STM_AnNinh.Forms.Main
             this.icbHT_Roles.UseVisualStyleBackColor = false;
             this.icbHT_Roles.Click += new System.EventHandler(this.icbHT_Roles_Click);
             // 
+            // timerBackupWarning
+            // 
+            this.timerBackupWarning.Enabled = true;
+            this.timerBackupWarning.Interval = 15000;
+            this.timerBackupWarning.Tick += new System.EventHandler(this.timerBackupWarning_Tick);
+            // 
             // icbDuLieu
             // 
             this.icbDuLieu.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(31)))), ((int)(((byte)(65)))));
@@ -530,30 +545,6 @@ namespace STM_AnNinh.Forms.Main
             this.panelSubMenuBaoCao.Controls.Add(this.icbBC_SuKien);
             resources.ApplyResources(this.panelSubMenuBaoCao, "panelSubMenuBaoCao");
             this.panelSubMenuBaoCao.Name = "panelSubMenuBaoCao";
-            // 
-            // icbHT_NhatKy
-            // 
-            this.icbHT_NhatKy.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
-            this.icbHT_NhatKy.Dock = System.Windows.Forms.DockStyle.Top;
-            this.icbHT_NhatKy.FlatAppearance.BorderSize = 0;
-            this.icbHT_NhatKy.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.icbHT_NhatKy.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
-            this.icbHT_NhatKy.ForeColor = System.Drawing.Color.White;
-            this.icbHT_NhatKy.IconChar = FontAwesome.Sharp.IconChar.ClockRotateLeft;
-            this.icbHT_NhatKy.IconColor = System.Drawing.Color.White;
-            this.icbHT_NhatKy.IconFont = FontAwesome.Sharp.IconFont.Auto;
-            this.icbHT_NhatKy.IconSize = 20;
-            this.icbHT_NhatKy.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.icbHT_NhatKy.Location = new System.Drawing.Point(0, 120);
-            this.icbHT_NhatKy.Name = "icbHT_NhatKy";
-            this.icbHT_NhatKy.Padding = new System.Windows.Forms.Padding(15, 0, 0, 0);
-            this.icbHT_NhatKy.Size = new System.Drawing.Size(230, 40);
-            this.icbHT_NhatKy.Tag = "Nhật ký hoạt động";
-            this.icbHT_NhatKy.Text = "   Nhật ký hoạt động";
-            this.icbHT_NhatKy.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.icbHT_NhatKy.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
-            this.icbHT_NhatKy.UseVisualStyleBackColor = false;
-            this.icbHT_NhatKy.Click += new System.EventHandler(this.icbHT_NhatKy_Click);
             // 
             // icbBC_ThongKe
             // 
@@ -750,7 +741,6 @@ namespace STM_AnNinh.Forms.Main
             this.icbNon.IconFont = FontAwesome.Sharp.IconFont.Auto;
             this.icbNon.IconSize = 30;
             this.icbNon.Name = "icbNon";
-            this.icbNon.Visible = false;
             this.icbNon.Tag = "";
             this.icbNon.UseVisualStyleBackColor = false;
             // 
@@ -786,6 +776,42 @@ namespace STM_AnNinh.Forms.Main
             this.labelWelcome.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(31)))), ((int)(((byte)(65)))));
             this.labelWelcome.Name = "labelWelcome";
             // 
+            // headerAccountButton
+            // 
+            this.headerAccountButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(31)))), ((int)(((byte)(65)))));
+            this.headerAccountButton.Cursor = System.Windows.Forms.Cursors.Hand;
+            resources.ApplyResources(this.headerAccountButton, "headerAccountButton");
+            this.headerAccountButton.FlatAppearance.BorderSize = 0;
+            this.headerAccountButton.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(110)))), ((int)(((byte)(180)))));
+            this.headerAccountButton.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(110)))), ((int)(((byte)(180)))));
+            this.headerAccountButton.ForeColor = System.Drawing.Color.White;
+            this.headerAccountButton.IconChar = FontAwesome.Sharp.IconChar.CircleUser;
+            this.headerAccountButton.IconColor = System.Drawing.Color.White;
+            this.headerAccountButton.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            this.headerAccountButton.IconSize = 30;
+            this.headerAccountButton.Name = "headerAccountButton";
+            this.headerAccountButton.TabStop = false;
+            this.headerAccountButton.UseVisualStyleBackColor = false;
+            this.headerAccountButton.Click += new System.EventHandler(this.HeaderAccountButton_Click);
+            // 
+            // icbDangXuat
+            // 
+            this.icbDangXuat.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(31)))), ((int)(((byte)(65)))));
+            this.icbDangXuat.Cursor = System.Windows.Forms.Cursors.Hand;
+            resources.ApplyResources(this.icbDangXuat, "icbDangXuat");
+            this.icbDangXuat.FlatAppearance.BorderSize = 0;
+            this.icbDangXuat.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(110)))), ((int)(((byte)(180)))));
+            this.icbDangXuat.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(110)))), ((int)(((byte)(180)))));
+            this.icbDangXuat.ForeColor = System.Drawing.Color.White;
+            this.icbDangXuat.IconChar = FontAwesome.Sharp.IconChar.SignOutAlt;
+            this.icbDangXuat.IconColor = System.Drawing.Color.White;
+            this.icbDangXuat.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            this.icbDangXuat.IconSize = 30;
+            this.icbDangXuat.Name = "icbDangXuat";
+            this.icbDangXuat.TabStop = false;
+            this.icbDangXuat.UseVisualStyleBackColor = false;
+            this.icbDangXuat.Click += new System.EventHandler(this.miLogout_Click);
+            // 
             // iconCurrentChildForm
             // 
             this.iconCurrentChildForm.BackColor = System.Drawing.Color.Transparent;
@@ -810,7 +836,6 @@ namespace STM_AnNinh.Forms.Main
             this.lblRuningMode.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.lblRuningMode.ForeColor = System.Drawing.Color.White;
             this.lblRuningMode.Name = "lblRuningMode";
-            this.lblRuningMode.Visible = false;
             // 
             // btnMenu
             // 
@@ -839,43 +864,6 @@ namespace STM_AnNinh.Forms.Main
             this.chkHienThiAnh.CheckState = System.Windows.Forms.CheckState.Checked;
             this.chkHienThiAnh.Name = "chkHienThiAnh";
             this.chkHienThiAnh.UseVisualStyleBackColor = true;
-            // 
-            // headerAccountButton
-            // 
-            resources.ApplyResources(this.headerAccountButton, "headerAccountButton");
-            this.headerAccountButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(31)))), ((int)(((byte)(65)))));
-            this.headerAccountButton.ForeColor = System.Drawing.Color.White;
-            this.headerAccountButton.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.headerAccountButton.FlatAppearance.BorderSize = 0;
-            this.headerAccountButton.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(110)))), ((int)(((byte)(180)))));
-            this.headerAccountButton.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(110)))), ((int)(((byte)(180)))));
-            this.headerAccountButton.IconChar = FontAwesome.Sharp.IconChar.CircleUser;
-            this.headerAccountButton.IconColor = System.Drawing.Color.White;
-            this.headerAccountButton.IconFont = FontAwesome.Sharp.IconFont.Auto;
-            this.headerAccountButton.IconSize = 30;
-            this.headerAccountButton.Name = "headerAccountButton";
-            this.headerAccountButton.TabStop = false;
-            this.headerAccountButton.UseVisualStyleBackColor = false;
-            this.headerAccountButton.Click += new System.EventHandler(this.HeaderAccountButton_Click);
-            // 
-            // icbDangXuat
-            // 
-            resources.ApplyResources(this.icbDangXuat, "icbDangXuat");
-            this.icbDangXuat.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(31)))), ((int)(((byte)(65)))));
-            this.icbDangXuat.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.icbDangXuat.FlatAppearance.BorderSize = 0;
-            this.icbDangXuat.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(110)))), ((int)(((byte)(180)))));
-            this.icbDangXuat.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(110)))), ((int)(((byte)(180)))));
-            this.icbDangXuat.ForeColor = System.Drawing.Color.White;
-            this.icbDangXuat.IconChar = FontAwesome.Sharp.IconChar.RightFromBracket;
-            this.icbDangXuat.IconColor = System.Drawing.Color.White;
-            this.icbDangXuat.IconFont = FontAwesome.Sharp.IconFont.Auto;
-            this.icbDangXuat.IconSize = 30;
-            this.icbDangXuat.Name = "icbDangXuat";
-            this.icbDangXuat.TabStop = false;
-            this.icbDangXuat.UseVisualStyleBackColor = false;
-            this.icbDangXuat.Visible = false;
-            this.icbDangXuat.Click += new System.EventHandler(this.miLogout_Click);
             // 
             // headerLanguageButton
             // 
@@ -1004,12 +992,18 @@ namespace STM_AnNinh.Forms.Main
             this.miKetNoiCSDL.Name = "miKetNoiCSDL";
             resources.ApplyResources(this.miKetNoiCSDL, "miKetNoiCSDL");
             this.miKetNoiCSDL.Click += new System.EventHandler(this.miKetNoiCSDL_Click);
-            //
+            // 
             // miBackup
-            //
+            // 
             this.miBackup.Name = "miBackup";
             resources.ApplyResources(this.miBackup, "miBackup");
             this.miBackup.Click += new System.EventHandler(this.miBackup_Click);
+            // 
+            // miHT_NhatKy
+            // 
+            this.miHT_NhatKy.Name = "miHT_NhatKy";
+            resources.ApplyResources(this.miHT_NhatKy, "miHT_NhatKy");
+            this.miHT_NhatKy.Click += new System.EventHandler(this.miHT_NhatKy_Click);
             // 
             // toolStripSeparator4
             // 
@@ -1089,13 +1083,6 @@ namespace STM_AnNinh.Forms.Main
             this.miBC_ThongKe.Name = "miBC_ThongKe";
             resources.ApplyResources(this.miBC_ThongKe, "miBC_ThongKe");
             this.miBC_ThongKe.Click += new System.EventHandler(this.miBC_ThongKe_Click);
-            // 
-            // miHT_NhatKy
-            // 
-            this.miHT_NhatKy.Name = "miHT_NhatKy";
-            this.miHT_NhatKy.Size = new System.Drawing.Size(180, 22);
-            this.miHT_NhatKy.Text = "Nhật ký hoạt động";
-            this.miHT_NhatKy.Click += new System.EventHandler(this.miHT_NhatKy_Click);
             // 
             // msHelp
             // 

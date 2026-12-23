@@ -168,6 +168,12 @@
   <data name="tsCountFileChoXoa.Text" xml:space="preserve">
     <value>Count</value>
   </data>
+  <data name="tsBackupWarning.Size" type="System.Drawing.Size, System.Drawing">
+    <value>0, 20</value>
+  </data>
+  <data name="tsBackupWarning.Visible" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
   <data name="tsStatus.Size" type="System.Drawing.Size, System.Drawing">
     <value>1304, 20</value>
   </data>
@@ -277,7 +283,7 @@
     <value>10, 0, 0, 0</value>
   </data>
   <data name="icbHeThong.Size" type="System.Drawing.Size, System.Drawing">
-    <value>230, 40</value>
+    <value>213, 40</value>
   </data>
   <data name="icbHeThong.TabIndex" type="System.Int32, mscorlib">
     <value>15</value>
@@ -322,7 +328,7 @@
     <value>10, 0, 0, 0</value>
   </data>
   <data name="icbTrangChu.Size" type="System.Drawing.Size, System.Drawing">
-    <value>230, 40</value>
+    <value>213, 40</value>
   </data>
   <data name="icbTrangChu.TabIndex" type="System.Int32, mscorlib">
     <value>41</value>
@@ -348,6 +354,96 @@
   <data name="&gt;&gt;icbTrangChu.ZOrder" xml:space="preserve">
     <value>9</value>
   </data>
+  <data name="icbHT_NhatKy.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="icbHT_NhatKy.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
+  </data>
+  <data name="icbHT_NhatKy.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Arial, 10pt, style=Bold</value>
+  </data>
+  <data name="icbHT_NhatKy.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="icbHT_NhatKy.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 360</value>
+  </data>
+  <data name="icbHT_NhatKy.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>15, 0, 0, 0</value>
+  </data>
+  <data name="icbHT_NhatKy.Size" type="System.Drawing.Size, System.Drawing">
+    <value>213, 40</value>
+  </data>
+  <data name="icbHT_NhatKy.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="icbHT_NhatKy.Text" xml:space="preserve">
+    <value>   Nhật ký hoạt động</value>
+  </data>
+  <data name="icbHT_NhatKy.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="icbHT_NhatKy.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
+    <value>ImageBeforeText</value>
+  </data>
+  <data name="&gt;&gt;icbHT_NhatKy.Name" xml:space="preserve">
+    <value>icbHT_NhatKy</value>
+  </data>
+  <data name="&gt;&gt;icbHT_NhatKy.Type" xml:space="preserve">
+    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
+  </data>
+  <data name="&gt;&gt;icbHT_NhatKy.Parent" xml:space="preserve">
+    <value>panelSubMenuHeThong</value>
+  </data>
+  <data name="&gt;&gt;icbHT_NhatKy.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="icbHT_Backup.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="icbHT_Backup.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
+  </data>
+  <data name="icbHT_Backup.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Arial, 10pt, style=Bold</value>
+  </data>
+  <data name="icbHT_Backup.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="icbHT_Backup.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 320</value>
+  </data>
+  <data name="icbHT_Backup.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>15, 0, 0, 0</value>
+  </data>
+  <data name="icbHT_Backup.Size" type="System.Drawing.Size, System.Drawing">
+    <value>213, 40</value>
+  </data>
+  <data name="icbHT_Backup.TabIndex" type="System.Int32, mscorlib">
+    <value>16</value>
+  </data>
+  <data name="icbHT_Backup.Text" xml:space="preserve">
+    <value>   Sao lưu &amp;&amp; phục hồi</value>
+  </data>
+  <data name="icbHT_Backup.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="icbHT_Backup.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
+    <value>ImageBeforeText</value>
+  </data>
+  <data name="&gt;&gt;icbHT_Backup.Name" xml:space="preserve">
+    <value>icbHT_Backup</value>
+  </data>
+  <data name="&gt;&gt;icbHT_Backup.Type" xml:space="preserve">
+    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
+  </data>
+  <data name="&gt;&gt;icbHT_Backup.Parent" xml:space="preserve">
+    <value>panelSubMenuHeThong</value>
+  </data>
+  <data name="&gt;&gt;icbHT_Backup.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
   <data name="icbHT_KetNoiCSDL.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Top</value>
   </data>
@@ -361,13 +457,13 @@
     <value>MiddleLeft</value>
   </data>
   <data name="icbHT_KetNoiCSDL.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 240</value>
+    <value>0, 280</value>
   </data>
   <data name="icbHT_KetNoiCSDL.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>15, 0, 0, 0</value>
   </data>
   <data name="icbHT_KetNoiCSDL.Size" type="System.Drawing.Size, System.Drawing">
-    <value>230, 40</value>
+    <value>213, 40</value>
   </data>
   <data name="icbHT_KetNoiCSDL.TabIndex" type="System.Int32, mscorlib">
     <value>15</value>
@@ -391,43 +487,7 @@
     <value>panelSubMenuHeThong</value>
   </data>
   <data name="&gt;&gt;icbHT_KetNoiCSDL.ZOrder" xml:space="preserve">
-    <value>0</value>
-  </data>
-  <data name="icbHT_BoIO.Visible" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
-  <data name="icbHT_BoIO.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Top</value>
-  </data>
-  <data name="icbHT_BoIO.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
-    <value>Flat</value>
-  </data>
-  <data name="icbHT_BoIO.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Arial, 10pt, style=Bold</value>
-  </data>
-  <data name="icbHT_BoIO.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleLeft</value>
-  </data>
-  <data name="icbHT_BoIO.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 200</value>
-  </data>
-  <data name="icbHT_BoIO.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>15, 0, 0, 0</value>
-  </data>
-  <data name="icbHT_BoIO.Size" type="System.Drawing.Size, System.Drawing">
-    <value>230, 40</value>
-  </data>
-  <data name="icbHT_BoIO.TabIndex" type="System.Int32, mscorlib">
-    <value>14</value>
-  </data>
-  <data name="icbHT_BoIO.Text" xml:space="preserve">
-    <value>   Bộ IO</value>
-  </data>
-  <data name="icbHT_BoIO.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleLeft</value>
-  </data>
-  <data name="icbHT_BoIO.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
-    <value>ImageBeforeText</value>
+    <value>2</value>
   </data>
   <data name="icbHT_MayXuLy.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Top</value>
@@ -442,13 +502,13 @@
     <value>MiddleLeft</value>
   </data>
   <data name="icbHT_MayXuLy.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 200</value>
+    <value>0, 240</value>
   </data>
   <data name="icbHT_MayXuLy.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>15, 0, 0, 0</value>
   </data>
   <data name="icbHT_MayXuLy.Size" type="System.Drawing.Size, System.Drawing">
-    <value>230, 40</value>
+    <value>213, 40</value>
   </data>
   <data name="icbHT_MayXuLy.TabIndex" type="System.Int32, mscorlib">
     <value>14</value>
@@ -472,7 +532,55 @@
     <value>panelSubMenuHeThong</value>
   </data>
   <data name="&gt;&gt;icbHT_MayXuLy.ZOrder" xml:space="preserve">
-    <value>1</value>
+    <value>3</value>
+  </data>
+  <data name="icbHT_BoIO.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="icbHT_BoIO.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
+  </data>
+  <data name="icbHT_BoIO.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Arial, 10pt, style=Bold</value>
+  </data>
+  <data name="icbHT_BoIO.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="icbHT_BoIO.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 200</value>
+  </data>
+  <data name="icbHT_BoIO.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>15, 0, 0, 0</value>
+  </data>
+  <data name="icbHT_BoIO.Size" type="System.Drawing.Size, System.Drawing">
+    <value>213, 40</value>
+  </data>
+  <data name="icbHT_BoIO.TabIndex" type="System.Int32, mscorlib">
+    <value>14</value>
+  </data>
+  <data name="icbHT_BoIO.Text" xml:space="preserve">
+    <value>   Bộ IO</value>
+  </data>
+  <data name="icbHT_BoIO.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="icbHT_BoIO.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
+    <value>ImageBeforeText</value>
+  </data>
+  <data name="icbHT_BoIO.Visible" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="&gt;&gt;icbHT_BoIO.Name" xml:space="preserve">
+    <value>icbHT_BoIO</value>
+  </data>
+  <data name="&gt;&gt;icbHT_BoIO.Type" xml:space="preserve">
+    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
+  </data>
+  <data name="&gt;&gt;icbHT_BoIO.Parent" xml:space="preserve">
+    <value>panelSubMenuHeThong</value>
+  </data>
+  <data name="&gt;&gt;icbHT_BoIO.ZOrder" xml:space="preserve">
+    <value>4</value>
   </data>
   <data name="icbCamSetting.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Top</value>
@@ -496,7 +604,7 @@
     <value>15, 0, 0, 0</value>
   </data>
   <data name="icbCamSetting.Size" type="System.Drawing.Size, System.Drawing">
-    <value>230, 40</value>
+    <value>213, 40</value>
   </data>
   <data name="icbCamSetting.TabIndex" type="System.Int32, mscorlib">
     <value>13</value>
@@ -520,7 +628,7 @@
     <value>panelSubMenuHeThong</value>
   </data>
   <data name="&gt;&gt;icbCamSetting.ZOrder" xml:space="preserve">
-    <value>2</value>
+    <value>5</value>
   </data>
   <data name="icbHT_TuyChon.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Top</value>
@@ -544,7 +652,7 @@
     <value>15, 0, 0, 0</value>
   </data>
   <data name="icbHT_TuyChon.Size" type="System.Drawing.Size, System.Drawing">
-    <value>230, 40</value>
+    <value>213, 40</value>
   </data>
   <data name="icbHT_TuyChon.TabIndex" type="System.Int32, mscorlib">
     <value>12</value>
@@ -568,7 +676,7 @@
     <value>panelSubMenuHeThong</value>
   </data>
   <data name="&gt;&gt;icbHT_TuyChon.ZOrder" xml:space="preserve">
-    <value>3</value>
+    <value>6</value>
   </data>
   <data name="icbHT_DoiMatKhau.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Top</value>
@@ -592,7 +700,7 @@
     <value>15, 0, 0, 0</value>
   </data>
   <data name="icbHT_DoiMatKhau.Size" type="System.Drawing.Size, System.Drawing">
-    <value>230, 40</value>
+    <value>213, 40</value>
   </data>
   <data name="icbHT_DoiMatKhau.TabIndex" type="System.Int32, mscorlib">
     <value>11</value>
@@ -616,7 +724,7 @@
     <value>panelSubMenuHeThong</value>
   </data>
   <data name="&gt;&gt;icbHT_DoiMatKhau.ZOrder" xml:space="preserve">
-    <value>4</value>
+    <value>7</value>
   </data>
   <data name="icbHT_QuantriNguoiDung.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Top</value>
@@ -640,7 +748,7 @@
     <value>15, 0, 0, 0</value>
   </data>
   <data name="icbHT_QuantriNguoiDung.Size" type="System.Drawing.Size, System.Drawing">
-    <value>230, 40</value>
+    <value>213, 40</value>
   </data>
   <data name="icbHT_QuantriNguoiDung.TabIndex" type="System.Int32, mscorlib">
     <value>10</value>
@@ -664,7 +772,7 @@
     <value>panelSubMenuHeThong</value>
   </data>
   <data name="&gt;&gt;icbHT_QuantriNguoiDung.ZOrder" xml:space="preserve">
-    <value>5</value>
+    <value>8</value>
   </data>
   <data name="icbHT_Roles.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Top</value>
@@ -685,7 +793,7 @@
     <value>15, 0, 0, 0</value>
   </data>
   <data name="icbHT_Roles.Size" type="System.Drawing.Size, System.Drawing">
-    <value>230, 40</value>
+    <value>213, 40</value>
   </data>
   <data name="icbHT_Roles.TabIndex" type="System.Int32, mscorlib">
     <value>16</value>
@@ -709,7 +817,7 @@
     <value>panelSubMenuHeThong</value>
   </data>
   <data name="&gt;&gt;icbHT_Roles.ZOrder" xml:space="preserve">
-    <value>6</value>
+    <value>9</value>
   </data>
   <data name="panelSubMenuHeThong.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Top</value>
@@ -718,7 +826,7 @@
     <value>0, 174</value>
   </data>
   <data name="panelSubMenuHeThong.Size" type="System.Drawing.Size, System.Drawing">
-    <value>230, 280</value>
+    <value>213, 280</value>
   </data>
   <data name="panelSubMenuHeThong.TabIndex" type="System.Int32, mscorlib">
     <value>17</value>
@@ -735,6 +843,9 @@
   <data name="&gt;&gt;panelSubMenuHeThong.ZOrder" xml:space="preserve">
     <value>7</value>
   </data>
+  <metadata name="timerBackupWarning.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>17, 17</value>
+  </metadata>
   <data name="icbDuLieu.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Top</value>
   </data>
@@ -757,7 +868,7 @@
     <value>10, 0, 0, 0</value>
   </data>
   <data name="icbDuLieu.Size" type="System.Drawing.Size, System.Drawing">
-    <value>230, 40</value>
+    <value>213, 40</value>
   </data>
   <data name="icbDuLieu.TabIndex" type="System.Int32, mscorlib">
     <value>28</value>
@@ -799,13 +910,13 @@
     <value>NoControl</value>
   </data>
   <data name="icbBaoCao.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 664</value>
+    <value>0, 694</value>
   </data>
   <data name="icbBaoCao.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>10, 0, 0, 0</value>
   </data>
   <data name="icbBaoCao.Size" type="System.Drawing.Size, System.Drawing">
-    <value>230, 40</value>
+    <value>213, 40</value>
   </data>
   <data name="icbBaoCao.TabIndex" type="System.Int32, mscorlib">
     <value>40</value>
@@ -850,7 +961,7 @@
     <value>15, 0, 0, 0</value>
   </data>
   <data name="icbBC_ThongKe.Size" type="System.Drawing.Size, System.Drawing">
-    <value>230, 40</value>
+    <value>213, 40</value>
   </data>
   <data name="icbBC_ThongKe.TabIndex" type="System.Int32, mscorlib">
     <value>0</value>
@@ -895,7 +1006,7 @@
     <value>15, 0, 0, 0</value>
   </data>
   <data name="icbBC_Anh.Size" type="System.Drawing.Size, System.Drawing">
-    <value>230, 40</value>
+    <value>213, 40</value>
   </data>
   <data name="icbBC_Anh.TabIndex" type="System.Int32, mscorlib">
     <value>1</value>
@@ -940,7 +1051,7 @@
     <value>15, 0, 0, 0</value>
   </data>
   <data name="icbBC_SuKien.Size" type="System.Drawing.Size, System.Drawing">
-    <value>230, 40</value>
+    <value>213, 40</value>
   </data>
   <data name="icbBC_SuKien.TabIndex" type="System.Int32, mscorlib">
     <value>2</value>
@@ -970,10 +1081,10 @@
     <value>Top</value>
   </data>
   <data name="panelSubMenuBaoCao.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 704</value>
+    <value>0, 734</value>
   </data>
   <data name="panelSubMenuBaoCao.Size" type="System.Drawing.Size, System.Drawing">
-    <value>230, 160</value>
+    <value>213, 160</value>
   </data>
   <data name="panelSubMenuBaoCao.TabIndex" type="System.Int32, mscorlib">
     <value>37</value>
@@ -1012,7 +1123,7 @@
     <value>15, 0, 0, 0</value>
   </data>
   <data name="icbDL_NguoiNhanCB.Size" type="System.Drawing.Size, System.Drawing">
-    <value>230, 40</value>
+    <value>213, 40</value>
   </data>
   <data name="icbDL_NguoiNhanCB.TabIndex" type="System.Int32, mscorlib">
     <value>0</value>
@@ -1060,7 +1171,7 @@
     <value>15, 0, 0, 0</value>
   </data>
   <data name="icbDL_DSBienSoCB.Size" type="System.Drawing.Size, System.Drawing">
-    <value>230, 40</value>
+    <value>213, 40</value>
   </data>
   <data name="icbDL_DSBienSoCB.TabIndex" type="System.Int32, mscorlib">
     <value>17</value>
@@ -1111,7 +1222,7 @@
     <value>15, 0, 0, 0</value>
   </data>
   <data name="icbDL_DSKhuonMatCB.Size" type="System.Drawing.Size, System.Drawing">
-    <value>230, 40</value>
+    <value>213, 40</value>
   </data>
   <data name="icbDL_DSKhuonMatCB.TabIndex" type="System.Int32, mscorlib">
     <value>16</value>
@@ -1159,7 +1270,7 @@
     <value>15, 0, 0, 0</value>
   </data>
   <data name="icbDL_DSDiemGS.Size" type="System.Drawing.Size, System.Drawing">
-    <value>230, 40</value>
+    <value>213, 40</value>
   </data>
   <data name="icbDL_DSDiemGS.TabIndex" type="System.Int32, mscorlib">
     <value>15</value>
@@ -1207,7 +1318,7 @@
     <value>15, 0, 0, 0</value>
   </data>
   <data name="icbDL_DuLieuHeThong.Size" type="System.Drawing.Size, System.Drawing">
-    <value>230, 40</value>
+    <value>213, 40</value>
   </data>
   <data name="icbDL_DuLieuHeThong.TabIndex" type="System.Int32, mscorlib">
     <value>14</value>
@@ -1240,7 +1351,7 @@
     <value>0, 494</value>
   </data>
   <data name="panelSubMenuDuLieu.Size" type="System.Drawing.Size, System.Drawing">
-    <value>230, 200</value>
+    <value>213, 200</value>
   </data>
   <data name="panelSubMenuDuLieu.TabIndex" type="System.Int32, mscorlib">
     <value>30</value>
@@ -1273,13 +1384,13 @@
     <value>NoControl</value>
   </data>
   <data name="icbTroGiup.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 824</value>
+    <value>0, 894</value>
   </data>
   <data name="icbTroGiup.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>10, 0, 0, 0</value>
   </data>
   <data name="icbTroGiup.Size" type="System.Drawing.Size, System.Drawing">
-    <value>230, 40</value>
+    <value>213, 40</value>
   </data>
   <data name="icbTroGiup.TabIndex" type="System.Int32, mscorlib">
     <value>29</value>
@@ -1321,13 +1432,13 @@
     <value>NoControl</value>
   </data>
   <data name="icbTG_GioiThieu.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 80</value>
+    <value>0, 40</value>
   </data>
   <data name="icbTG_GioiThieu.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>15, 0, 0, 0</value>
   </data>
   <data name="icbTG_GioiThieu.Size" type="System.Drawing.Size, System.Drawing">
-    <value>230, 40</value>
+    <value>213, 40</value>
   </data>
   <data name="icbTG_GioiThieu.TabIndex" type="System.Int32, mscorlib">
     <value>21</value>
@@ -1375,7 +1486,7 @@
     <value>15, 0, 0, 0</value>
   </data>
   <data name="icbTG_HDSD.Size" type="System.Drawing.Size, System.Drawing">
-    <value>230, 40</value>
+    <value>213, 40</value>
   </data>
   <data name="icbTG_HDSD.TabIndex" type="System.Int32, mscorlib">
     <value>19</value>
@@ -1399,16 +1510,16 @@
     <value>panelSubMenuTroGiup</value>
   </data>
   <data name="&gt;&gt;icbTG_HDSD.ZOrder" xml:space="preserve">
-    <value>2</value>
+    <value>1</value>
   </data>
   <data name="panelSubMenuTroGiup.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Top</value>
   </data>
   <data name="panelSubMenuTroGiup.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 864</value>
+    <value>0, 934</value>
   </data>
   <data name="panelSubMenuTroGiup.Size" type="System.Drawing.Size, System.Drawing">
-    <value>230, 80</value>
+    <value>213, 80</value>
   </data>
   <data name="panelSubMenuTroGiup.TabIndex" type="System.Int32, mscorlib">
     <value>31</value>
@@ -1441,13 +1552,13 @@
     <value>NoControl</value>
   </data>
   <data name="icbNon.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 1026</value>
+    <value>0, 1014</value>
   </data>
   <data name="icbNon.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>10, 0, 0, 0</value>
   </data>
   <data name="icbNon.Size" type="System.Drawing.Size, System.Drawing">
-    <value>230, 15</value>
+    <value>213, 15</value>
   </data>
   <data name="icbNon.TabIndex" type="System.Int32, mscorlib">
     <value>36</value>
@@ -1457,6 +1568,9 @@
   </data>
   <data name="icbNon.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
     <value>ImageBeforeText</value>
+  </data>
+  <data name="icbNon.Visible" type="System.Boolean, mscorlib">
+    <value>False</value>
   </data>
   <data name="&gt;&gt;icbNon.Name" xml:space="preserve">
     <value>icbNon</value>
@@ -1486,7 +1600,7 @@
     <value>0, 0</value>
   </data>
   <data name="labelWelcome.Size" type="System.Drawing.Size, System.Drawing">
-    <value>230, 94</value>
+    <value>213, 94</value>
   </data>
   <data name="labelWelcome.TabIndex" type="System.Int32, mscorlib">
     <value>0</value>
@@ -1516,7 +1630,7 @@
     <value>0, 0</value>
   </data>
   <data name="panel1.Size" type="System.Drawing.Size, System.Drawing">
-    <value>230, 94</value>
+    <value>213, 94</value>
   </data>
   <data name="panel1.TabIndex" type="System.Int32, mscorlib">
     <value>38</value>
@@ -1532,6 +1646,99 @@
   </data>
   <data name="&gt;&gt;panel1.ZOrder" xml:space="preserve">
     <value>10</value>
+  </data>
+  <data name="headerAccountButton.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Bottom</value>
+  </data>
+  <data name="headerAccountButton.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
+  </data>
+  <data name="headerAccountButton.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Arial, 10pt, style=Bold</value>
+  </data>
+  <data name="headerAccountButton.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="headerAccountButton.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 1029</value>
+  </data>
+  <data name="headerAccountButton.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>10, 0, 0, 0</value>
+  </data>
+  <data name="headerAccountButton.Size" type="System.Drawing.Size, System.Drawing">
+    <value>213, 40</value>
+  </data>
+  <data name="headerAccountButton.TabIndex" type="System.Int32, mscorlib">
+    <value>269</value>
+  </data>
+  <data name="headerAccountButton.Text" xml:space="preserve">
+    <value>   ĐĂNG NHẬP</value>
+  </data>
+  <data name="headerAccountButton.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="headerAccountButton.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
+    <value>ImageBeforeText</value>
+  </data>
+  <data name="&gt;&gt;headerAccountButton.Name" xml:space="preserve">
+    <value>headerAccountButton</value>
+  </data>
+  <data name="&gt;&gt;headerAccountButton.Type" xml:space="preserve">
+    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
+  </data>
+  <data name="&gt;&gt;headerAccountButton.Parent" xml:space="preserve">
+    <value>panelMenu</value>
+  </data>
+  <data name="&gt;&gt;headerAccountButton.ZOrder" xml:space="preserve">
+    <value>11</value>
+  </data>
+  <data name="icbDangXuat.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Bottom</value>
+  </data>
+  <data name="icbDangXuat.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
+  </data>
+  <data name="icbDangXuat.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Arial, 10pt, style=Bold</value>
+  </data>
+  <data name="icbDangXuat.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="icbDangXuat.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 1069</value>
+  </data>
+  <data name="icbDangXuat.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>10, 0, 0, 0</value>
+  </data>
+  <data name="icbDangXuat.Size" type="System.Drawing.Size, System.Drawing">
+    <value>213, 40</value>
+  </data>
+  <data name="icbDangXuat.TabIndex" type="System.Int32, mscorlib">
+    <value>270</value>
+  </data>
+  <data name="icbDangXuat.Text" xml:space="preserve">
+    <value>   ĐĂNG XUẤT</value>
+  </data>
+  <data name="icbDangXuat.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="icbDangXuat.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
+    <value>ImageBeforeText</value>
+  </data>
+  <data name="icbDangXuat.Visible" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="&gt;&gt;icbDangXuat.Name" xml:space="preserve">
+    <value>icbDangXuat</value>
+  </data>
+  <data name="&gt;&gt;icbDangXuat.Type" xml:space="preserve">
+    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
+  </data>
+  <data name="&gt;&gt;icbDangXuat.Parent" xml:space="preserve">
+    <value>panelMenu</value>
+  </data>
+  <data name="&gt;&gt;icbDangXuat.ZOrder" xml:space="preserve">
+    <value>12</value>
   </data>
   <data name="panelMenu.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Left</value>
@@ -1579,7 +1786,7 @@
     <value>panelTilebar</value>
   </data>
   <data name="&gt;&gt;iconCurrentChildForm.ZOrder" xml:space="preserve">
-    <value>11</value>
+    <value>10</value>
   </data>
   <data name="labelTitleChildForm.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -1612,7 +1819,7 @@
     <value>panelTilebar</value>
   </data>
   <data name="&gt;&gt;labelTitleChildForm.ZOrder" xml:space="preserve">
-    <value>10</value>
+    <value>9</value>
   </data>
   <data name="lblRuningMode.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top, Right</value>
@@ -1638,6 +1845,9 @@
   <data name="lblRuningMode.Text" xml:space="preserve">
     <value>v2.5.5</value>
   </data>
+  <data name="lblRuningMode.Visible" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
   <data name="&gt;&gt;lblRuningMode.Name" xml:space="preserve">
     <value>lblRuningMode</value>
   </data>
@@ -1648,7 +1858,7 @@
     <value>panelTilebar</value>
   </data>
   <data name="&gt;&gt;lblRuningMode.ZOrder" xml:space="preserve">
-    <value>9</value>
+    <value>8</value>
   </data>
   <data name="btnMenu.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
@@ -1675,7 +1885,7 @@
     <value>panelTilebar</value>
   </data>
   <data name="&gt;&gt;btnMenu.ZOrder" xml:space="preserve">
-    <value>8</value>
+    <value>7</value>
   </data>
   <data name="lblVach.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -1708,7 +1918,7 @@
     <value>panelTilebar</value>
   </data>
   <data name="&gt;&gt;lblVach.ZOrder" xml:space="preserve">
-    <value>7</value>
+    <value>6</value>
   </data>
   <data name="chkHienThiAnh.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top, Right</value>
@@ -1742,131 +1952,6 @@
   </data>
   <data name="&gt;&gt;chkHienThiAnh.ZOrder" xml:space="preserve">
     <value>4</value>
-  </data>
-  <data name="icbDangXuat.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Bottom</value>
-  </data>
-  <data name="icbDangXuat.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
-    <value>Flat</value>
-  </data>
-  <data name="icbDangXuat.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Arial, 10pt, style=Bold</value>
-  </data>
-  <data name="icbDangXuat.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleLeft</value>
-  </data>
-  <data name="icbDangXuat.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 1070</value>
-  </data>
-  <data name="icbDangXuat.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>10, 0, 0, 0</value>
-  </data>
-  <data name="icbDangXuat.Size" type="System.Drawing.Size, System.Drawing">
-    <value>230, 40</value>
-  </data>
-  <data name="icbDangXuat.TabIndex" type="System.Int32, mscorlib">
-    <value>270</value>
-  </data>
-  <data name="icbDangXuat.Text" xml:space="preserve">
-    <value>   ĐĂNG XUẤT</value>
-  </data>
-  <data name="icbDangXuat.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleLeft</value>
-  </data>
-  <data name="icbDangXuat.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
-    <value>ImageBeforeText</value>
-  </data>
-  <data name="&gt;&gt;icbDangXuat.Name" xml:space="preserve">
-    <value>icbDangXuat</value>
-  </data>
-  <data name="&gt;&gt;icbDangXuat.Type" xml:space="preserve">
-    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
-  </data>
-  <data name="&gt;&gt;icbDangXuat.Parent" xml:space="preserve">
-    <value>panelMenu</value>
-  </data>
-  <data name="&gt;&gt;icbDangXuat.ZOrder" xml:space="preserve">
-    <value>0</value>
-  </data>  <data name="headerAccountButton.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Bottom</value>
-  </data>
-  <data name="headerAccountButton.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Arial, 10pt, style=Bold</value>
-  </data>
-  <data name="headerAccountButton.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleLeft</value>
-  </data>
-  <data name="headerAccountButton.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>10, 0, 0, 0</value>
-  </data>
-  <data name="headerAccountButton.Text" xml:space="preserve">
-    <value>   ĐĂNG NHẬP</value>
-  </data>
-  <data name="headerAccountButton.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleLeft</value>
-  </data>
-  <data name="headerAccountButton.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
-    <value>ImageBeforeText</value>
-  </data>
-  <metadata name="headerAccountMenu.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
-    <value>17, 17</value>
-  </metadata>
-  <data name="headerAccountName.Size" type="System.Drawing.Size, System.Drawing">
-    <value>0, 0</value>
-  </data>
-  <data name="headerAccountSeparator.Size" type="System.Drawing.Size, System.Drawing">
-    <value>142, 6</value>
-  </data>
-  <data name="headerLoginItem.Size" type="System.Drawing.Size, System.Drawing">
-    <value>145, 22</value>
-  </data>
-  <data name="headerLoginItem.Text" xml:space="preserve">
-    <value>Đăng nhập</value>
-  </data>
-  <data name="headerChangePasswordItem.Size" type="System.Drawing.Size, System.Drawing">
-    <value>145, 22</value>
-  </data>
-  <data name="headerChangePasswordItem.Text" xml:space="preserve">
-    <value>Đổi mật khẩu</value>
-  </data>
-  <data name="headerLogoutItem.Size" type="System.Drawing.Size, System.Drawing">
-    <value>145, 22</value>
-  </data>
-  <data name="headerLogoutItem.Text" xml:space="preserve">
-    <value>Đăng xuất</value>
-  </data>
-  <data name="headerAccountMenu.Size" type="System.Drawing.Size, System.Drawing">
-    <value>146, 88</value>
-  </data>
-  <data name="&gt;&gt;headerAccountMenu.Name" xml:space="preserve">
-    <value>headerAccountMenu</value>
-  </data>
-  <data name="&gt;&gt;headerAccountMenu.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ContextMenuStrip, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="headerAccountButton.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
-    <value>Flat</value>
-  </data>
-  <data name="headerAccountButton.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 1110</value>
-  </data>
-  <data name="headerAccountButton.Size" type="System.Drawing.Size, System.Drawing">
-    <value>230, 40</value>
-  </data>
-  <data name="headerAccountButton.TabIndex" type="System.Int32, mscorlib">
-    <value>269</value>
-  </data>
-  <data name="&gt;&gt;headerAccountButton.Name" xml:space="preserve">
-    <value>headerAccountButton</value>
-  </data>
-  <data name="&gt;&gt;headerAccountButton.Type" xml:space="preserve">
-    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
-  </data>
-  <data name="&gt;&gt;headerAccountButton.Parent" xml:space="preserve">
-    <value>panelMenu</value>
-  </data>
-  <data name="&gt;&gt;headerAccountButton.ZOrder" xml:space="preserve">
-    <value>5</value>
   </data>
   <data name="headerLanguageButton.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top, Right</value>
@@ -1917,7 +2002,7 @@
     <value>panelTilebar</value>
   </data>
   <data name="&gt;&gt;headerLanguageButton.ZOrder" xml:space="preserve">
-    <value>6</value>
+    <value>5</value>
   </data>
   <metadata name="menuStrip1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
     <value>356, 17</value>
@@ -1997,6 +2082,18 @@
   <data name="miKetNoiCSDL.Text" xml:space="preserve">
     <value>Cấu hình CSDL</value>
   </data>
+  <data name="miBackup.Size" type="System.Drawing.Size, System.Drawing">
+    <value>219, 22</value>
+  </data>
+  <data name="miBackup.Text" xml:space="preserve">
+    <value>Sao lưu &amp;&amp; phục hồi</value>
+  </data>
+  <data name="miHT_NhatKy.Size" type="System.Drawing.Size, System.Drawing">
+    <value>219, 22</value>
+  </data>
+  <data name="miHT_NhatKy.Text" xml:space="preserve">
+    <value>Nhật ký hoạt động</value>
+  </data>
   <data name="toolStripSeparator4.Size" type="System.Drawing.Size, System.Drawing">
     <value>216, 6</value>
   </data>
@@ -2067,13 +2164,13 @@
     <value>False</value>
   </data>
   <data name="miHelp.Size" type="System.Drawing.Size, System.Drawing">
-    <value>235, 22</value>
+    <value>194, 22</value>
   </data>
   <data name="miHelp.Text" xml:space="preserve">
     <value>Hướng dẫn sử dụng</value>
   </data>
   <data name="miAbout.Size" type="System.Drawing.Size, System.Drawing">
-    <value>235, 22</value>
+    <value>194, 22</value>
   </data>
   <data name="miAbout.Text" xml:space="preserve">
     <value>Giới thiệu</value>
@@ -2142,7 +2239,7 @@
     <value>_MinButton</value>
   </data>
   <data name="&gt;&gt;_MinButton.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.ButtonZ, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>STM_AnNinh.Controls.Common.ButtonZ, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="&gt;&gt;_MinButton.Parent" xml:space="preserve">
     <value>panelTilebar</value>
@@ -2175,7 +2272,7 @@
     <value>_MaxButton</value>
   </data>
   <data name="&gt;&gt;_MaxButton.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.MinMaxButton, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>STM_AnNinh.Controls.Common.MinMaxButton, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="&gt;&gt;_MaxButton.Parent" xml:space="preserve">
     <value>panelTilebar</value>
@@ -2211,7 +2308,7 @@
     <value>_CloseButton</value>
   </data>
   <data name="&gt;&gt;_CloseButton.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.ButtonZ, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>STM_AnNinh.Controls.Common.ButtonZ, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="&gt;&gt;_CloseButton.Parent" xml:space="preserve">
     <value>panelTilebar</value>
@@ -3722,6 +3819,12 @@
   <data name="&gt;&gt;tsCountFileChoXoa.Type" xml:space="preserve">
     <value>System.Windows.Forms.ToolStripStatusLabel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
+  <data name="&gt;&gt;tsBackupWarning.Name" xml:space="preserve">
+    <value>tsBackupWarning</value>
+  </data>
+  <data name="&gt;&gt;tsBackupWarning.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ToolStripStatusLabel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
   <data name="&gt;&gt;tsStatus.Name" xml:space="preserve">
     <value>tsStatus</value>
   </data>
@@ -3776,35 +3879,11 @@
   <data name="&gt;&gt;timerLiveImage.Type" xml:space="preserve">
     <value>System.Windows.Forms.Timer, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="&gt;&gt;headerAccountName.Name" xml:space="preserve">
-    <value>headerAccountName</value>
+  <data name="&gt;&gt;timerBackupWarning.Name" xml:space="preserve">
+    <value>timerBackupWarning</value>
   </data>
-  <data name="&gt;&gt;headerAccountName.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ToolStripLabel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;headerAccountSeparator.Name" xml:space="preserve">
-    <value>headerAccountSeparator</value>
-  </data>
-  <data name="&gt;&gt;headerAccountSeparator.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ToolStripSeparator, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;headerLoginItem.Name" xml:space="preserve">
-    <value>headerLoginItem</value>
-  </data>
-  <data name="&gt;&gt;headerLoginItem.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;headerChangePasswordItem.Name" xml:space="preserve">
-    <value>headerChangePasswordItem</value>
-  </data>
-  <data name="&gt;&gt;headerChangePasswordItem.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;headerLogoutItem.Name" xml:space="preserve">
-    <value>headerLogoutItem</value>
-  </data>
-  <data name="&gt;&gt;headerLogoutItem.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="&gt;&gt;timerBackupWarning.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Timer, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;headerVietnameseItem.Name" xml:space="preserve">
     <value>headerVietnameseItem</value>
@@ -3882,6 +3961,18 @@
     <value>miKetNoiCSDL</value>
   </data>
   <data name="&gt;&gt;miKetNoiCSDL.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;miBackup.Name" xml:space="preserve">
+    <value>miBackup</value>
+  </data>
+  <data name="&gt;&gt;miBackup.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;miHT_NhatKy.Name" xml:space="preserve">
+    <value>miHT_NhatKy</value>
+  </data>
+  <data name="&gt;&gt;miHT_NhatKy.Type" xml:space="preserve">
     <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;toolStripSeparator4.Name" xml:space="preserve">
@@ -3979,62 +4070,5 @@
   </data>
   <data name="&gt;&gt;$this.Type" xml:space="preserve">
     <value>System.Windows.Forms.Form, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="icbHT_Backup.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Top</value>
-  </data>
-  <data name="icbHT_Backup.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
-    <value>Flat</value>
-  </data>
-  <data name="icbHT_Backup.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Arial, 10pt, style=Bold</value>
-  </data>
-  <data name="icbHT_Backup.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleLeft</value>
-  </data>
-  <data name="icbHT_Backup.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 280</value>
-  </data>
-  <data name="icbHT_Backup.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>15, 0, 0, 0</value>
-  </data>
-  <data name="icbHT_Backup.Size" type="System.Drawing.Size, System.Drawing">
-    <value>230, 40</value>
-  </data>
-  <data name="icbHT_Backup.TabIndex" type="System.Int32, mscorlib">
-    <value>16</value>
-  </data>
-  <data name="icbHT_Backup.Text" xml:space="preserve">
-    <value>   Sao lưu &amp;&amp; phục hồi</value>
-  </data>
-  <data name="icbHT_Backup.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleLeft</value>
-  </data>
-  <data name="icbHT_Backup.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
-    <value>ImageBeforeText</value>
-  </data>
-  <data name="&gt;&gt;icbHT_Backup.Name" xml:space="preserve">
-    <value>icbHT_Backup</value>
-  </data>
-  <data name="&gt;&gt;icbHT_Backup.Type" xml:space="preserve">
-    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
-  </data>
-  <data name="&gt;&gt;icbHT_Backup.Parent" xml:space="preserve">
-    <value>panelSubMenuHeThong</value>
-  </data>
-  <data name="&gt;&gt;icbHT_Backup.ZOrder" xml:space="preserve">
-    <value>1</value>
-  </data>
-  <data name="miBackup.Size" type="System.Drawing.Size, System.Drawing">
-    <value>219, 22</value>
-  </data>
-  <data name="miBackup.Text" xml:space="preserve">
-    <value>Sao lưu &amp;&amp; phục hồi</value>
-  </data>
-  <data name="&gt;&gt;miBackup.Name" xml:space="preserve">
-    <value>miBackup</value>
-  </data>
-  <data name="&gt;&gt;miBackup.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
 </root>

@@ -212,14 +212,6 @@ namespace STM_AnNinh.Core.Startup
                 AppLog.Add(LogType.Info, LogModule.Db, "Đã tạo CSDL mới", data: new { database = cfg.Database });
 
             Db db = OpenSetupDb(cfg);
-            if (HasPreMergeHistory(db))
-            {
-                report("Tạo partition bảng sự kiện...");
-                db.Execute("select fn_create_all_event_partitions(12)");
-                report("Hoàn tất: CSDL ở phiên bản " + LatestVersion + " (lịch sử trước khi gộp V003).");
-                return new MigrationResult { CurrentVersion = LatestVersion };
-            }
-
             int cur = Migrator.GetCurrentVersion(db, Module);
             if (cur > LatestVersion)
                 throw new SchemaTooNewException(cur, LatestVersion);
@@ -227,7 +219,8 @@ namespace STM_AnNinh.Core.Startup
             report(cur < LatestVersion
                 ? "Nâng cấp cấu trúc CSDL từ phiên bản " + cur + " lên " + LatestVersion + "..."
                 : "Cấu trúc CSDL đã mới nhất (phiên bản " + cur + "), kiểm tra lại...");
-            MigrationResult r = Migrator.Run(db, Module, Scripts);
+            // lịch sử trước khi gộp V003: V001, V002 khác checksum nhưng tương đương, chỉ chạy các script sau đó
+            MigrationResult r = Migrator.Run(db, Module, HasPreMergeHistory(db) ? Scripts.Where(s => s.Version > PreMergeHistory.Length) : Scripts);
             if (r.Applied.Count > 0)
                 AppLog.Add(LogType.Info, LogModule.Db, "Migrate CSDL: đã áp dụng", data: new { database = cfg.Database, v = string.Join(", ", r.Applied.Select(v => "V" + v.ToString("000"))) });
 
@@ -241,7 +234,7 @@ namespace STM_AnNinh.Core.Startup
         /// <summary>
         /// Lịch sử của CSDL dựng trước khi các V003 được gộp vào V001, V002: V001, V002 bản cũ + V003__digital_map_permission.
         /// Cấu trúc tương đương V002 hiện tại (riêng tbl_encryption_info và quyền sao lưu / phục hồi được thêm bằng tay).
-        /// Không ghi lại lịch sử, vì phần mềm bản cũ còn chạy trên CSDL này kiểm đúng các checksum đó khi khởi động.
+        /// Không ghi lại lịch sử; các script mới chạy tiếp từ V004. Vì vậy không dùng lại số V003.
         /// </summary>
         static readonly string[] PreMergeHistory =
         {
@@ -252,10 +245,10 @@ namespace STM_AnNinh.Core.Startup
 
         static bool HasPreMergeHistory(Db db)
         {
-            // có script mới hơn V002 thì không còn coi là tương đương: phải xử lý lịch sử trước
-            if (LatestVersion != 2 || !db.Scalar<bool>("select to_regclass('tbl_schema_versions') is not null"))
+            if (!db.Scalar<bool>("select to_regclass('tbl_schema_versions') is not null"))
                 return false;
-            List<string> rows = db.Query<string>("select version || ':' || checksum from tbl_schema_versions where module = @m order by version", new { m = Module });
+            List<string> rows = db.Query<string>("select version || ':' || checksum from tbl_schema_versions where module = @m and version <= @last order by version",
+                new { m = Module, last = PreMergeHistory.Length });
             return rows.SequenceEqual(PreMergeHistory);
         }
 
@@ -263,7 +256,7 @@ namespace STM_AnNinh.Core.Startup
         public static int GetSchemaVersion(ConnectionConfig cfg)
         {
             Db db = OpenSetupDb(cfg);
-            return HasPreMergeHistory(db) ? LatestVersion : Migrator.GetCurrentVersion(db, Module);
+            return Migrator.GetCurrentVersion(db, Module);
         }
 
         /// <summary>Lịch sử migrate của module: version, name, applied_at (mới nhất trước).</summary>

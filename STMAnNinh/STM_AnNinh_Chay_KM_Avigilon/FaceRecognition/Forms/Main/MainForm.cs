@@ -29,6 +29,8 @@ using FontAwesome.Sharp;
 using System.Security.AccessControl;
 using System.Globalization;
 using STM_AnNinh.Core;
+using STM_AnNinh.Models.Results;
+using STM_AnNinh.Integration.Vms;
 using STM_AnNinh.Integration.Notify;
 using STM_AnNinh.Models.Users;
 using STM_AnNinh.Controls.Common;
@@ -495,8 +497,32 @@ namespace STM_AnNinh.Forms.Main
         #region load main form        
         private NotifyService notifyService;
 
+        // gửi sự kiện sang VMS (cấu hình: Tùy chọn > Chia sẻ dữ liệu VMS, hoặc menu Chia sẻ dữ liệu của phần mềm khai thác)
+        private VmsShareService vmsShareService;
+
+        /// <summary>Xếp sự kiện chờ gửi sang VMS; gọi trước hàng đợi giao diện vì hàng đợi đó bỏ bớt khi đầy.</summary>
+        private void ChiaSeVms(KetQuaObjectAI suKien)
+        {
+            if (vmsShareService != null) vmsShareService.Enqueue(suKien);
+        }
+
+        private void ChiaSeVms(List<KetQuaObjectAI> suKiens)
+        {
+            if (vmsShareService != null) vmsShareService.Enqueue(suKiens);
+        }
+
         private void MainForm_Load(object sender, EventArgs e)
         {
+            try
+            {
+                vmsShareService = new VmsShareService(AppState.configs.db, STM_AnNinh.Core.Startup.DatabaseBootstrap.Current.MachineId.Value);
+                vmsShareService.Start();
+            }
+            catch (Exception ex)
+            {
+                AppLog.Add(LogType.Error, LogModule.UI, "Không khởi động được VmsShareService", ex);
+            }
+
             // Luồng gửi cảnh báo Email/Zalo/SMS; chỉ máy được chọn trong tbl_notify_settings.sender_machine mới gửi
             try
             {
@@ -791,6 +817,7 @@ namespace STM_AnNinh.Forms.Main
                         // stop update status
                         timerStatus.Stop();
                         if (notifyService != null) notifyService.Stop();
+                        if (vmsShareService != null) vmsShareService.Stop();
                         // tắt loa đang kêu (relay giữ trạng thái bật nếu thoát giữa chừng)
                         try { STM_AnNinh.Integration.Notify.SpeakerRelayDriver.AllOff(); } catch { }
                         backgroundWorkerReloadDatabase.CancelAsync();

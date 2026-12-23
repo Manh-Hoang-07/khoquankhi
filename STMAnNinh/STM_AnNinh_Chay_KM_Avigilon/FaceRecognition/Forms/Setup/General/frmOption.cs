@@ -526,9 +526,61 @@ namespace STM_AnNinh.Forms.Setup.General
             }
         }
 
+        #region chia sẻ dữ liệu VMS
+        bool vmsShareOpened;   // chỉ đọc CSDL khi người dùng mở tab
+
+        // loại sự kiện của các tính năng đang bật trên máy này (features.json, và tùy chọn khẩu trang / kính)
+        static List<string> EnabledVmsTypes()
+        {
+            var types = new List<string>();
+            if (StaticPool.isCoKhuonMat) types.Add("khuon_mat");
+            if (StaticPool.isCoKhuonMat && AppState.configs.isFaceKhauTrangKinhRau) types.Add("khautrang_kinhram");
+            if (StaticPool.isCoBienSo) types.Add("bien_so");
+            if (StaticPool.isCoKhoiChay) types.Add("khoi_chay");
+            if (StaticPool.isCoVuKhi) types.Add("vu_khi");
+            if (StaticPool.isCoDamDong) types.Add("dam_dong");
+            if (StaticPool.isCoVungCam) types.Add("vung_cam");
+            if (StaticPool.isCoNga) types.Add("nga");
+            if (StaticPool.isCoNguoiRoiViTri) types.Add("roi_di");
+            return types;
+        }
+
+        /// <summary>false: dữ liệu nhập sai hoặc không ghi được, form phải ở lại.</summary>
+        bool SaveVmsShare()
+        {
+            if (!ucVmsShare.Loaded) return true;
+            if (!ucVmsShare.ValidateInput())
+            {
+                tabElasticSearch.SelectedTab = tabVmsShare;
+                return false;
+            }
+            try
+            {
+                bool settingsChanged;
+                int cameras = ucVmsShare.SaveChanges(out settingsChanged);
+                if (settingsChanged || cameras > 0)
+                    ActivityLog.Record("config", "vms_share.update", "Cập nhật cấu hình chia sẻ dữ liệu VMS", permission: "system.option", detail: new { settingsChanged, changedCameras = cameras });
+                return true;
+            }
+            catch (Exception ex)
+            {
+                AppLog.Add(LogType.Error, LogModule.UI, "Không lưu được cấu hình chia sẻ VMS", ex);
+                tabElasticSearch.SelectedTab = tabVmsShare;
+                MessageBox.Show(this, ReportText.T("Không lưu được cấu hình chia sẻ dữ liệu VMS: ", "Could not save the VMS data sharing settings: ") + UserError.Text(ex),
+                    tabVmsShare.Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
+            }
+        }
+        #endregion
+
         #region save setting
         private void btnSave_Click(object sender, EventArgs e)
         {            
+            if (!SaveVmsShare())
+            {
+                DialogResult = DialogResult.None;   // nút Lưu mặc định đóng form
+                return;
+            }
             var settingsBefore = AppState.configs.SnapshotSettings();
             #region setting 1
             // khởi động cùng với windows
@@ -840,6 +892,11 @@ namespace STM_AnNinh.Forms.Setup.General
 
         private void tabControl1_SelectedIndexChanged(object sender, EventArgs e)
         {
+            if (tabElasticSearch.SelectedTab == tabVmsShare && !vmsShareOpened)
+            {
+                vmsShareOpened = true;
+                ucVmsShare.LoadData(AppState.configs.db, DatabaseBootstrap.Current.MachineId, STM_AnNinh.Core.Video.EventVideoPlayer.GetVmsDb, EnabledVmsTypes());
+            }
         }
 
         private void label37_DoubleClick(object sender, EventArgs e)

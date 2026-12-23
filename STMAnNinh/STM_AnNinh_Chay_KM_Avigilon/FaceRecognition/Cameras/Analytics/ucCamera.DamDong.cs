@@ -287,6 +287,7 @@ namespace STM_AnNinh.Cameras
                             kqDamDong.PathImageToanCanhVeHinh = fileAnhViPham;
                             kqDamDong.LoiViPham = "DamDong";
                             kqDamDong.IdEvent = idEvent;
+                            kqDamDong.SoNguoiAI = listObjectNguois.Count;
 
                             if (NhanDangDamDongCompleteEvent != null)
                             {

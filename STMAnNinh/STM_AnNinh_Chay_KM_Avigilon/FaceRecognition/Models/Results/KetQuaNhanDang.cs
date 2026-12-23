@@ -297,6 +297,20 @@ namespace STM_AnNinh.Models.Results
 
         public bool IsThemMoiXuLy { get; set; }
 
+        // Chỉ dùng khi chia sẻ sang VMS, không nằm trong bản tin MQTT
+        /// <summary>Độ tin cậy AI trả về (0-1 hoặc 0-100); 0 = không có.</summary>
+        [Newtonsoft.Json.JsonIgnore]
+        public double DoTinCay { get; set; }
+        /// <summary>Nhãn AI (fire, smoke, gun...); null = không có.</summary>
+        [Newtonsoft.Json.JsonIgnore]
+        public string NhanAI { get; set; }
+        /// <summary>Khung đối tượng gây sự kiện trên ảnh toàn cảnh.</summary>
+        [Newtonsoft.Json.JsonIgnore]
+        public Rectangle RecSuKien { get; set; }
+        /// <summary>Số người trong sự kiện đám đông; 0 = không có.</summary>
+        [Newtonsoft.Json.JsonIgnore]
+        public int SoNguoiAI { get; set; }
+
     }
 
     public class AnhChupNhanDang

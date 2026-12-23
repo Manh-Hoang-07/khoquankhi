@@ -50,6 +50,7 @@ namespace STM_AnNinh.Forms.Main
         {
             if (!StaticPool.prepareToRestartOrShutdown)
             {
+                ChiaSeVms(listKQKhuonMats);
                 List<KetQuaObjectAI> banSao = listKQKhuonMats != null ? listKQKhuonMats.ToList() : null;
                 QueueRealtimeUi("HienThiKMLenGiaoDien", () => HienThiKMLenGiaoDien(banSao));
             }

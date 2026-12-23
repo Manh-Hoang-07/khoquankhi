@@ -603,6 +603,8 @@ namespace STM_AnNinh.Cameras
 
                         kqVungCam.LoiViPham = "VungCam";
                         kqVungCam.IdEvent = idEvent;
+                        kqVungCam.DoTinCay = vuKhiChayAI.confident;
+                        kqVungCam.RecSuKien = recCanhBao;
 
                         if(NhanDangVungCamCompleteEvent != null)
                         {
