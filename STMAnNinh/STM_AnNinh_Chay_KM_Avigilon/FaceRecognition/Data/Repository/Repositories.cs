@@ -12,7 +12,7 @@ namespace STM_AnNinh.Data.Repository
         /// <summary>Ghi 1 dòng nhật ký thao tác (bản cũ, chỉ có mô tả).</summary>
         public bool Write(string computerIp, System.DateTime at, string loginName, string fullName, string description)
         {
-            return Write(new LogEntry { ComputerIp = computerIp, At = at, LoginName = loginName, FullName = fullName, Description = description });
+            return Write(new LogEntry { ComputerIp = computerIp, At = at, LoginName = loginName, FullName = fullName, Description = description, Result = "ok" });
         }
 
         // Cột có cấu trúc do Database\V001__initial_schema.sql thêm. Phần mềm có thể chạy trước khi CSDL được nâng cấp
