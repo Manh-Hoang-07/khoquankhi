@@ -453,7 +453,7 @@
             this.btnLayLaiDuLieu.Margin = new System.Windows.Forms.Padding(0, 20, 8, 6);
             this.btnLayLaiDuLieu.Size = new System.Drawing.Size(140, 25);
             this.btnLayLaiDuLieu.TabIndex = 16;
-            this.btnLayLaiDuLieu.Text = "Lấy lại dữ liệu";
+            this.btnLayLaiDuLieu.Text = "Khôi phục";
             this.btnLayLaiDuLieu.Click += new System.EventHandler(this.btnLayLaiDuLieu_Click);
             this.btnLayLaiDuLieu.Visible = false;
             this.btnLayLaiDuLieu.Name = "btnLayLaiDuLieu";

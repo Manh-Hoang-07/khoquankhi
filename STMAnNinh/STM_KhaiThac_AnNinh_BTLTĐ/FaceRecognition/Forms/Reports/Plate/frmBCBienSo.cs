@@ -134,7 +134,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             label11.Text = "Show"; lblPlateFormat.Text = "Plate format"; label4.Text = "Sort";
             STM_KhaiThac_AnNinh.Controls.Common.AppTheme.SetPlaceholder(txtBienSo, "e.g. 29A*123");
             btnFind.Text = "Search";
-            btnHienChonTracking.Text = "Select tracking"; btnLayLaiDuLieu.Text = "Restore data";
+            btnHienChonTracking.Text = "Select tracking"; btnLayLaiDuLieu.Text = "Restore";
             lblTieuDe.Text = "Event image";
             btnBatZoom.Text = "Large view"; btnVmsVideo.Text = "VMS video";
             btnCopyAnh.Text = cmiCopyAnh.Text = "Save image"; btnCopyAnhGoc.Text = "Save original"; btnSaveImage.Text = "Save image"; btnDetail.Text = "Details"; btnRegPlate.Text = "Register alert plate";
@@ -1665,7 +1665,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             Clipboard.SetText(lblChiTietBS.Text);
         }
 
-        // nút "Lấy lại dữ liệu" và menu "Khôi phục"
+        // nút và menu "Khôi phục"
         private void btnLayLaiDuLieu_Click(object sender, EventArgs e)
         {
             if (DangXemXoaTam) DoiTrangThaiXoaTam(false);
