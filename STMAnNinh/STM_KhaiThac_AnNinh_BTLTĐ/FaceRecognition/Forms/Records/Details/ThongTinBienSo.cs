@@ -11,6 +11,7 @@ using System.Runtime.InteropServices;
 using System.Linq;
 using FontAwesome.Sharp;
 using System.Data;
+using STM_KhaiThac_AnNinh.Core.Maps;
 using STM_KhaiThac_AnNinh.Core;
 using STM_KhaiThac_AnNinh.Forms.Main;
 using STM_KhaiThac_AnNinh.Forms.Vehicles;
@@ -69,7 +70,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
             // các dòng luôn hiện như khung xem trước của báo cáo, chưa có dữ liệu thì ghi "—"
             lblNote.Text = Or(objectBS.GhiChuBienSoDen);
             lblDoiTuong.Text = objectBS.TenDoiTuong == objectBS.BienSo ? "—" : Or(objectBS.TenDoiTuong);
-            lblGps.Text = string.IsNullOrWhiteSpace(objectBS.ViDo) || string.IsNullOrWhiteSpace(objectBS.KinhDo) ? "—" : objectBS.ViDo.Trim() + ", " + objectBS.KinhDo.Trim();
+            lblGps.Text = MapView.FormatText(objectBS.ViDo, objectBS.KinhDo);
             mapCard.ShowLocation(objectBS.ViDo, objectBS.KinhDo);
 
             // trùng danh sách: hiện nhãn cảnh báo, viền thẻ biển số đổi màu, thêm thẻ thông tin truy tìm

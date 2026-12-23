@@ -39,6 +39,8 @@
             this.lblKey_lblMauXe = new System.Windows.Forms.Label();
             this.lblMauXe = new System.Windows.Forms.Label();
             this.cardInfo = new STM_KhaiThac_AnNinh.Controls.Common.CardTable();
+            this.lblKey_lblGps = new System.Windows.Forms.Label();
+            this.lblGps = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.lblBienSoDangKy = new System.Windows.Forms.Label();
@@ -286,6 +288,28 @@
             this.lblMauXe.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.lblMauXe.Name = "lblMauXe";
             // 
+            // lblKey_lblGps
+            // 
+            this.lblKey_lblGps.AutoSize = true;
+            this.lblKey_lblGps.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.lblKey_lblGps.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblKey_lblGps.ForeColor = System.Drawing.Color.FromArgb(118, 128, 142);
+            this.lblKey_lblGps.Margin = new System.Windows.Forms.Padding(0, 5, 0, 5);
+            this.lblKey_lblGps.Text = "Tọa độ GPS";
+            this.lblKey_lblGps.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblKey_lblGps.Name = "lblKey_lblGps";
+            // 
+            // lblGps
+            // 
+            this.lblGps.AutoSize = true;
+            this.lblGps.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.lblGps.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.lblGps.ForeColor = System.Drawing.Color.FromArgb(30, 36, 44);
+            this.lblGps.Margin = new System.Windows.Forms.Padding(0, 5, 0, 5);
+            this.lblGps.Text = "—";
+            this.lblGps.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblGps.Name = "lblGps";
+            // 
             // cardInfo
             // 
             this.cardInfo.ColumnCount = 2;
@@ -301,6 +325,8 @@
             this.cardInfo.Controls.Add(this.lblMauBien, 1, 3);
             this.cardInfo.Controls.Add(this.lblKey_lblMauXe, 0, 4);
             this.cardInfo.Controls.Add(this.lblMauXe, 1, 4);
+            this.cardInfo.Controls.Add(this.lblKey_lblGps, 0, 5);
+            this.cardInfo.Controls.Add(this.lblGps, 1, 5);
             this.cardInfo.AutoSize = true;
             this.cardInfo.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.cardInfo.BackColor = System.Drawing.Color.White;
@@ -308,12 +334,13 @@
             this.cardInfo.Margin = new System.Windows.Forms.Padding(0, 0, 0, 10);
             this.cardInfo.Padding = new System.Windows.Forms.Padding(12);
             this.cardInfo.Name = "cardInfo";
-            this.cardInfo.RowCount = 5;
+            this.cardInfo.RowCount = 6;
             this.cardInfo.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 26F));
             this.cardInfo.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.cardInfo.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 26F));
             this.cardInfo.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 26F));
             this.cardInfo.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 26F));
+            this.cardInfo.RowStyles.Add(new System.Windows.Forms.RowStyle());
             // 
             // label1
             // 
@@ -424,6 +451,7 @@
             this.mapCard.Dock = System.Windows.Forms.DockStyle.Top;
             this.mapCard.Margin = new System.Windows.Forms.Padding(0, 0, 0, 10);
             this.mapCard.Name = "mapCard";
+            this.mapCard.ShowCoordinates = false;
             this.mapCard.Size = new System.Drawing.Size(290, 240);
             this.mapCard.Visible = false;
             // 
@@ -520,6 +548,8 @@
         private System.Windows.Forms.Label lblKey_lblMauXe;
         private System.Windows.Forms.Label lblMauXe;
         private STM_KhaiThac_AnNinh.Controls.Common.CardTable cardInfo;
+        private System.Windows.Forms.Label lblKey_lblGps;
+        private System.Windows.Forms.Label lblGps;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label lblBienSoDangKy;

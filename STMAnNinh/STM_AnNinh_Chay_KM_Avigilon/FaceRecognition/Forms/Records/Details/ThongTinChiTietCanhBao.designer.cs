@@ -100,6 +100,7 @@
             this.mapCard.TabIndex = 2;
             this.mapCard.Visible = false;
             this.mapCard.Name = "mapCard";
+            this.mapCard.ShowCoordinates = false;
             // 
             // panelTop
             // 

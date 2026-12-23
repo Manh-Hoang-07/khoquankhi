@@ -87,6 +87,7 @@
             this.mapCard.Dock = System.Windows.Forms.DockStyle.Top;
             this.mapCard.Margin = new System.Windows.Forms.Padding(0, 0, 0, 10);
             this.mapCard.Name = "mapCard";
+            this.mapCard.ShowCoordinates = false;
             this.mapCard.Size = new System.Drawing.Size(290, 240);
             this.mapCard.TabIndex = 3;
             this.mapCard.Visible = false;

@@ -13,6 +13,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Web.UI.WebControls;
 using System.Windows.Forms;
+using STM_KhaiThac_AnNinh.Core.Maps;
 using STM_KhaiThac_AnNinh.Core;
 using STM_KhaiThac_AnNinh.Forms.Main;
 using STM_KhaiThac_AnNinh.Models.Results;
@@ -101,6 +102,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
                         }
 
                         idElasticBienSo_LoadDatabase = item.Id;
+                        lblGps.Text = MapView.FormatText(Convert.ToString(item.Source.ViDo), Convert.ToString(item.Source.KinhDo));
                         mapCard.ShowLocation(Convert.ToString(item.Source.ViDo), Convert.ToString(item.Source.KinhDo));
 
 

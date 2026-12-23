@@ -64,6 +64,13 @@ namespace STM_KhaiThac_AnNinh.Core.Maps
             return double.TryParse((s ?? "").Trim().Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture, out value);
         }
 
+        /// <summary>Chữ cho dòng tọa độ trên form chi tiết; chưa có tọa độ thì "—".</summary>
+        public static string FormatText(string latitude, string longitude)
+        {
+            PointLatLng p;
+            return TryParsePoint(latitude, longitude, out p) ? Format(p) : "—";
+        }
+
         public static string Format(PointLatLng p)
         {
             return p.Lat.ToString("0.000000", CultureInfo.InvariantCulture) + ", " + p.Lng.ToString("0.000000", CultureInfo.InvariantCulture);

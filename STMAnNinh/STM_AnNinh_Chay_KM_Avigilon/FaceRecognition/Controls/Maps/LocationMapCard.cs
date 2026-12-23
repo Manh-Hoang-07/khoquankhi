@@ -14,6 +14,15 @@ namespace STM_AnNinh.Controls.Maps
         PointLatLng point;
         bool hasMap;
 
+        /// <summary>false khi form đã có dòng tọa độ ở phần thông tin: ô bản đồ không ghi lại tọa độ.</summary>
+        [System.ComponentModel.DefaultValue(true)]
+        public bool ShowCoordinates
+        {
+            get { return showCoordinates; }
+            set { showCoordinates = lblCoordinates.Visible = value; }
+        }
+        bool showCoordinates = true;
+
         public LocationMapCard()
         {
             InitializeComponent();

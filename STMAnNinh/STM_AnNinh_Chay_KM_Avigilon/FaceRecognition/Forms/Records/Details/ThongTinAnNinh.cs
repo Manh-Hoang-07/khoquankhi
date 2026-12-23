@@ -56,6 +56,7 @@ namespace STM_AnNinh.Forms.Records.Details
             btnAlertVideo.Text = "Alert video";
             lblKey_lblBienSo.Text = "Alert type";
             lblKey_lblNgayGio.Text = "Time";
+            lblKey_lblGps.Text = "GPS";
         }
 
         private void ThongTinAnNinh_Load(object sender, EventArgs e)
@@ -74,6 +75,8 @@ namespace STM_AnNinh.Forms.Records.Details
                 bool coGhiVideo = objectAN.LoaiBaoCao == "khoi_chay" || objectAN.LoaiBaoCao == "vu_khi"
                                   || objectAN.LoaiBaoCao == "dam_dong" || objectAN.LoaiBaoCao == "nga";
                 btnAlertVideo.Visible = coGhiVideo && !string.IsNullOrEmpty(objectAN.FileAnh) && AccessManager.Can("video.view");
+                string gps = EventItem.FormatGps(objectAN.ViDo, objectAN.KinhDo);
+                lblGps.Text = gps == "" ? "—" : gps;
                 mapCard.ShowLocation(objectAN.ViDo, objectAN.KinhDo);
 
                 picObject.Image = ReportImages.Load(objectAN.PathImageAIObj);

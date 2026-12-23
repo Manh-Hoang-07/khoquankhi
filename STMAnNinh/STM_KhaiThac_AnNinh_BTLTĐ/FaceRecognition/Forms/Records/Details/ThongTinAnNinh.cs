@@ -10,6 +10,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using static SilverSea.Video.Tools.CHCNetSDK;
+using STM_KhaiThac_AnNinh.Core.Maps;
 using STM_KhaiThac_AnNinh.Core;
 using STM_KhaiThac_AnNinh.Models.AI;
 using STM_KhaiThac_AnNinh.Core.Security;
@@ -68,6 +69,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
                 int fontSize = 30;
                 Font font = new Font("Arial", fontSize, FontStyle.Bold, GraphicsUnit.Pixel);
                 lblThongTin.Text = objectAN.TenCam + " - " + objectAN.EventDateTime.ToString("HH:mm:ss"); ;
+                lblGps.Text = MapView.FormatText(objectAN.ViDo, objectAN.KinhDo);
                 mapCard.ShowLocation(objectAN.ViDo, objectAN.KinhDo);
 
                 if (objectAN.LoaiBaoCao == "dam_dong")

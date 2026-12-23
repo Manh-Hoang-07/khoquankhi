@@ -34,6 +34,8 @@
             this.lblKey_lblThongTin = new System.Windows.Forms.Label();
             this.lblThongTin = new System.Windows.Forms.Label();
             this.cardInfo = new STM_KhaiThac_AnNinh.Controls.Common.CardTable();
+            this.lblKey_lblGps = new System.Windows.Forms.Label();
+            this.lblGps = new System.Windows.Forms.Label();
             this.tblSide = new System.Windows.Forms.TableLayoutPanel();
             this.mapCard = new STM_KhaiThac_AnNinh.Controls.Maps.LocationMapCard();
             this.picAnhToanCanh = new STM_KhaiThac_AnNinh.Controls.Reports.ZoomPictureBox();
@@ -220,6 +222,28 @@
             this.lblThongTin.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.lblThongTin.Name = "lblThongTin";
             // 
+            // lblKey_lblGps
+            // 
+            this.lblKey_lblGps.AutoSize = true;
+            this.lblKey_lblGps.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.lblKey_lblGps.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblKey_lblGps.ForeColor = System.Drawing.Color.FromArgb(118, 128, 142);
+            this.lblKey_lblGps.Margin = new System.Windows.Forms.Padding(0, 5, 0, 5);
+            this.lblKey_lblGps.Text = "Tọa độ GPS";
+            this.lblKey_lblGps.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblKey_lblGps.Name = "lblKey_lblGps";
+            // 
+            // lblGps
+            // 
+            this.lblGps.AutoSize = true;
+            this.lblGps.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.lblGps.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.lblGps.ForeColor = System.Drawing.Color.FromArgb(30, 36, 44);
+            this.lblGps.Margin = new System.Windows.Forms.Padding(0, 5, 0, 5);
+            this.lblGps.Text = "—";
+            this.lblGps.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblGps.Name = "lblGps";
+            // 
             // cardInfo
             // 
             this.cardInfo.ColumnCount = 2;
@@ -229,6 +253,8 @@
             this.cardInfo.Controls.Add(this.lblBienSo, 1, 0);
             this.cardInfo.Controls.Add(this.lblKey_lblThongTin, 0, 1);
             this.cardInfo.Controls.Add(this.lblThongTin, 1, 1);
+            this.cardInfo.Controls.Add(this.lblKey_lblGps, 0, 2);
+            this.cardInfo.Controls.Add(this.lblGps, 1, 2);
             this.cardInfo.AutoSize = true;
             this.cardInfo.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.cardInfo.BackColor = System.Drawing.Color.White;
@@ -236,7 +262,8 @@
             this.cardInfo.Margin = new System.Windows.Forms.Padding(0, 0, 0, 10);
             this.cardInfo.Padding = new System.Windows.Forms.Padding(12);
             this.cardInfo.Name = "cardInfo";
-            this.cardInfo.RowCount = 2;
+            this.cardInfo.RowCount = 3;
+            this.cardInfo.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.cardInfo.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.cardInfo.RowStyles.Add(new System.Windows.Forms.RowStyle());
             // 
@@ -245,6 +272,7 @@
             this.mapCard.Dock = System.Windows.Forms.DockStyle.Top;
             this.mapCard.Margin = new System.Windows.Forms.Padding(0, 0, 0, 10);
             this.mapCard.Name = "mapCard";
+            this.mapCard.ShowCoordinates = false;
             this.mapCard.Size = new System.Drawing.Size(290, 240);
             this.mapCard.Visible = false;
             // 
@@ -332,6 +360,8 @@
         private System.Windows.Forms.Label lblKey_lblThongTin;
         private System.Windows.Forms.Label lblThongTin;
         private STM_KhaiThac_AnNinh.Controls.Common.CardTable cardInfo;
+        private System.Windows.Forms.Label lblKey_lblGps;
+        private System.Windows.Forms.Label lblGps;
         private System.Windows.Forms.TableLayoutPanel tblSide;
         private STM_KhaiThac_AnNinh.Controls.Maps.LocationMapCard mapCard;
         private STM_KhaiThac_AnNinh.Controls.Reports.ZoomPictureBox picAnhToanCanh;
