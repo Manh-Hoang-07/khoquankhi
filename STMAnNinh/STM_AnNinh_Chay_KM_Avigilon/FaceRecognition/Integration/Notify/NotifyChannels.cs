@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Imaging;
 using System.IO;
@@ -108,6 +109,8 @@ namespace STM_AnNinh.Integration.Notify
         const string MessageUrl = "https://openapi.zalo.me/v3.0/oa/message/cs";
         const string UploadUrl = "https://openapi.zalo.me/v2.0/oa/upload/image";
         const int MaxImageBytes = 1000 * 1000;   // Zalo giới hạn ảnh 1 MB
+        const int SmallImageBytes = 300 * 1000;  // ảnh không quá mức này thì tải lên nguyên bản
+        const int ImageMaxSide = 1280;
 
         static readonly HttpClient http = new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
         static readonly object tokenLock = new object();
@@ -127,31 +130,89 @@ namespace STM_AnNinh.Integration.Notify
             string text = string.IsNullOrEmpty(item.Subject) ? item.Body : item.Subject + "\n" + item.Body;
             if (text != null && text.Length > 2000) text = text.Substring(0, 2000);
 
-            var payload = new JObject
+            // Tải ảnh lên trước rồi gửi chữ kèm ảnh trong một tin: gửi chữ trước thì người nhận còn phải chờ ảnh tải lên xong mới thấy
+            var watch = Stopwatch.StartNew();
+            int imageBytes;
+            string attachmentId = UploadImage(item.ImagePath, ref token, out imageBytes);
+            long uploadMs = watch.ElapsedMilliseconds;
+
+            bool combined = false;
+            if (attachmentId != null)
             {
-                ["recipient"] = new JObject { ["user_id"] = item.ToAddress },
-                ["message"] = new JObject { ["text"] = text }
-            };
+                JObject both = SendMessage(item.ToAddress, new JObject { ["text"] = text, ["attachment"] = ImageAttachment(attachmentId) }, ref token);
+                combined = ErrorCode(both) == 0;
+                if (!combined)
+                    AppLog.Add(LogType.Warning, LogModule.Notify, "Zalo: không nhận tin chữ kèm ảnh, gửi tách hai tin", data: new { id = item.Id, error = ErrorCode(both), message = (string)both["message"] });
+            }
+            if (!combined)
+            {
+                CheckError(SendMessage(item.ToAddress, new JObject { ["text"] = text }, ref token), "gửi tin Zalo");
+                // Ảnh gửi sau tin chữ, thất bại không làm hỏng tin (chữ đã tới nơi).
+                if (attachmentId != null)
+                {
+                    try { CheckError(SendMessage(item.ToAddress, new JObject { ["attachment"] = ImageAttachment(attachmentId) }, ref token), "gửi ảnh Zalo"); }
+                    catch (Exception ex) { AppLog.Add(LogType.Warning, LogModule.Notify, "Zalo: gửi ảnh thất bại (tin chữ đã gửi)", ex); }
+                }
+            }
+            // thời gian từng bước, để biết chậm ở tải ảnh hay ở gửi tin
+            AppLog.Add(LogType.Info, LogModule.Notify, "Zalo: thời gian gửi", data: new { id = item.Id, imageKb = imageBytes / 1000, uploadMs, sendMs = watch.ElapsedMilliseconds - uploadMs, combined });
+        }
+
+        JObject SendMessage(string userId, JObject message, ref string token)
+        {
+            var payload = new JObject { ["recipient"] = new JObject { ["user_id"] = userId }, ["message"] = message };
             JObject r = PostJson(MessageUrl, payload, token);
             if (IsTokenError(r))
             {
                 token = GetAccessToken(true);
                 r = PostJson(MessageUrl, payload, token);
             }
-            CheckError(r, "gửi tin Zalo");
+            return r;
+        }
 
-            // Ảnh: gửi sau tin chữ, thất bại không làm hỏng tin (chữ đã tới nơi).
-            if (!string.IsNullOrEmpty(item.ImagePath) && File.Exists(item.ImagePath))
+        static JObject ImageAttachment(string attachmentId)
+        {
+            return new JObject
             {
-                try { SendImage(item, token); }
-                catch (Exception ex) { AppLog.Add(LogType.Warning, LogModule.Notify, "Zalo: gửi ảnh thất bại (tin chữ đã gửi)", ex); }
+                ["type"] = "template",
+                ["payload"] = new JObject
+                {
+                    ["template_type"] = "media",
+                    ["elements"] = new JArray(new JObject { ["media_type"] = "image", ["attachment_id"] = attachmentId })
+                }
+            };
+        }
+
+        /// <summary>Tải ảnh lên Zalo, trả attachment_id; null nếu không có ảnh hoặc lỗi (khi đó vẫn gửi tin chữ).</summary>
+        string UploadImage(string path, ref string token, out int bytes)
+        {
+            bytes = 0;
+            if (string.IsNullOrEmpty(path) || !File.Exists(path)) return null;
+            try
+            {
+                byte[] data = ReadImageForUpload(path);
+                if (data == null) return null;
+                bytes = data.Length;
+                JObject up = PostImage(data, token);
+                if (IsTokenError(up))
+                {
+                    token = GetAccessToken(true);
+                    up = PostImage(data, token);
+                }
+                CheckError(up, "tải ảnh lên Zalo");
+                string attachmentId = (string)up.SelectToken("data.attachment_id");
+                if (string.IsNullOrEmpty(attachmentId)) throw new UserMessageException("Zalo không trả attachment_id");
+                return attachmentId;
+            }
+            catch (Exception ex)
+            {
+                AppLog.Add(LogType.Warning, LogModule.Notify, "Zalo: tải ảnh lên thất bại (vẫn gửi tin chữ)", ex);
+                return null;
             }
         }
 
-        void SendImage(NotifyItem item, string token)
+        JObject PostImage(byte[] data, string token)
         {
-            byte[] data = ReadImageUnderLimit(item.ImagePath);
-            if (data == null) return;
             using (var form = new MultipartFormDataContent())
             {
                 var file = new ByteArrayContent(data);
@@ -159,47 +220,33 @@ namespace STM_AnNinh.Integration.Notify
                 form.Add(file, "file", "canhbao.jpg");
                 var req = new HttpRequestMessage(HttpMethod.Post, UploadUrl) { Content = form };
                 req.Headers.Add("access_token", token);
-                JObject up = JObject.Parse(http.SendAsync(req).GetAwaiter().GetResult().Content.ReadAsStringAsync().GetAwaiter().GetResult());
-                CheckError(up, "tải ảnh lên Zalo");
-                string attachmentId = (string)up.SelectToken("data.attachment_id");
-                if (string.IsNullOrEmpty(attachmentId)) throw new UserMessageException("Zalo không trả attachment_id");
-
-                var payload = new JObject
-                {
-                    ["recipient"] = new JObject { ["user_id"] = item.ToAddress },
-                    ["message"] = new JObject
-                    {
-                        ["attachment"] = new JObject
-                        {
-                            ["type"] = "template",
-                            ["payload"] = new JObject
-                            {
-                                ["template_type"] = "media",
-                                ["elements"] = new JArray(new JObject { ["media_type"] = "image", ["attachment_id"] = attachmentId })
-                            }
-                        }
-                    }
-                };
-                CheckError(PostJson(MessageUrl, payload, token), "gửi ảnh Zalo");
+                return JObject.Parse(http.SendAsync(req).GetAwaiter().GetResult().Content.ReadAsStringAsync().GetAwaiter().GetResult());
             }
         }
 
-        /// <summary>Đọc ảnh; lớn hơn 1 MB thì nén lại JPEG. Vẫn lớn hơn thì bỏ qua (trả null).</summary>
-        static byte[] ReadImageUnderLimit(string path)
+        /// <summary>
+        /// Ảnh để tải lên: ảnh lớn thì thu cạnh dài còn <see cref="ImageMaxSide"/> điểm và nén JPEG, tải lên nhanh hơn mà xem
+        /// trên điện thoại vẫn rõ. Vẫn quá giới hạn 1 MB của Zalo thì bỏ qua (trả null).
+        /// </summary>
+        static byte[] ReadImageForUpload(string path)
         {
             byte[] raw = File.ReadAllBytes(path);
-            if (raw.Length <= MaxImageBytes) return raw;
+            if (raw.Length <= SmallImageBytes) return raw;
             using (var src = new Bitmap(new MemoryStream(raw)))
             {
-                var enc = ImageCodecInfo.GetImageEncoders().First(e => e.FormatID == ImageFormat.Jpeg.Guid);
-                foreach (long q in new long[] { 80L, 60L, 40L })
+                double scale = Math.Min(1.0, (double)ImageMaxSide / Math.Max(src.Width, src.Height));
+                using (var small = new Bitmap(src, Math.Max(1, (int)(src.Width * scale)), Math.Max(1, (int)(src.Height * scale))))
                 {
-                    using (var ms = new MemoryStream())
-                    using (var ps = new EncoderParameters(1))
+                    var enc = ImageCodecInfo.GetImageEncoders().First(e => e.FormatID == ImageFormat.Jpeg.Guid);
+                    foreach (long q in new long[] { 80L, 60L, 40L })
                     {
-                        ps.Param[0] = new EncoderParameter(System.Drawing.Imaging.Encoder.Quality, q);
-                        src.Save(ms, enc, ps);
-                        if (ms.Length <= MaxImageBytes) return ms.ToArray();
+                        using (var ms = new MemoryStream())
+                        using (var ps = new EncoderParameters(1))
+                        {
+                            ps.Param[0] = new EncoderParameter(System.Drawing.Imaging.Encoder.Quality, q);
+                            small.Save(ms, enc, ps);
+                            if (ms.Length <= MaxImageBytes) return ms.ToArray();
+                        }
                     }
                 }
             }
@@ -224,9 +271,14 @@ namespace STM_AnNinh.Integration.Notify
             return code == -216 || code == -124 || code == -118;   // token sai / hết hạn
         }
 
+        static int ErrorCode(JObject r)
+        {
+            return r["error"] != null ? (int)r["error"] : 0;
+        }
+
         static void CheckError(JObject r, string action)
         {
-            int code = r["error"] != null ? (int)r["error"] : 0;
+            int code = ErrorCode(r);
             if (code != 0) throw new UserMessageException("Zalo lỗi khi " + action + ": " + code + " " + (string)r["message"]);
         }
 

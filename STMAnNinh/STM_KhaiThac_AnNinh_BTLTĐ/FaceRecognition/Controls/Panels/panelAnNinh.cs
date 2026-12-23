@@ -23,58 +23,65 @@ namespace STM_KhaiThac_AnNinh.Controls.Panels
 
                 if (objectAN.LoaiBaoCao == "vung_cam")
                 {
-                    UiHelper.SetControlPropertyValue(labelThongTin, "BackColor", Color.DarkOrange);
-                    UiHelper.SetControlPropertyValue(labelThongTin, "ForeColor", Color.White);
-                    UiHelper.SetControlPropertyValue(labelThongTin, "Text", (StaticPool.language != "en-US" ? "VÙNG CẤM \n" : "PROHIBITED ZONE \n") + CameraAndTime());
+                    ShowCaption(Color.DarkOrange, "VÙNG CẤM", "PROHIBITED ZONE", CameraAndTime());
                     ThumbnailLoader.Load(pictureBoxFaceImage, objectAN.PathImageAIObj);
                 }
                 else if (objectAN.LoaiBaoCao == "dam_dong")
                 {
-                    UiHelper.SetControlPropertyValue(labelThongTin, "BackColor", Color.Purple);
-                    UiHelper.SetControlPropertyValue(labelThongTin, "ForeColor", Color.White);
-                    UiHelper.SetControlPropertyValue(labelThongTin, "Text", (StaticPool.language != "en-US" ? "ĐÁM ĐÔNG \n" : "CROWD \n") + CameraAndTime());
+                    ShowCaption(Color.Purple, "ĐÁM ĐÔNG", "CROWD", CameraAndTime());
                     ThumbnailLoader.Load(pictureBoxFaceImage, objectAN.PathImageAIObj);
                 }
                 else if (objectAN.LoaiBaoCao == "khoi_chay")
                 {
-                    UiHelper.SetControlPropertyValue(labelThongTin, "BackColor", Color.DarkRed);
-                    UiHelper.SetControlPropertyValue(labelThongTin, "ForeColor", Color.White);
-                    UiHelper.SetControlPropertyValue(labelThongTin, "Text", (StaticPool.language != "en-US" ? "KHÓI CHÁY \n" : "FIRE SMOKE \n") + CameraAndTime());
+                    ShowCaption(Color.DarkRed, "KHÓI CHÁY", "FIRE SMOKE", CameraAndTime());
                     ThumbnailLoader.Load(pictureBoxFaceImage, objectAN.PathImageAIObj);
                 }
                 else if (objectAN.LoaiBaoCao == "khautrang_kinhram")
                 {
-                    UiHelper.SetControlPropertyValue(labelThongTin, "BackColor", Color.Purple);
-                    UiHelper.SetControlPropertyValue(labelThongTin, "ForeColor", Color.White);
-                    UiHelper.SetControlPropertyValue(labelThongTin, "Text", (StaticPool.language != "en-US" ? "KHẨU TRANG & KÍNH RÂM \n" : "MASKS & SUNGLASSES \n") + objectAN.EventDateTime.ToString("HH:mm:ss"));
+                    ShowCaption(Color.Purple, "KHẨU TRANG & KÍNH RÂM", "MASKS & SUNGLASSES", objectAN.EventDateTime.ToString("HH:mm:ss"));
                     ThumbnailLoader.Load(pictureBoxFaceImage, objectAN.PathImageAIObj);
                 }
                 else if (objectAN.LoaiBaoCao == "nga")
                 {
-                    UiHelper.SetControlPropertyValue(labelThongTin, "BackColor", Color.DarkOrange);
-                    UiHelper.SetControlPropertyValue(labelThongTin, "ForeColor", Color.White);
-                    UiHelper.SetControlPropertyValue(labelThongTin, "Text", (StaticPool.language != "en-US" ? "NGƯỜI NẰM \n" : "FALL \n") + CameraAndTime());
+                    ShowCaption(Color.DarkOrange, "NGƯỜI NẰM", "FALL", CameraAndTime());
                     ThumbnailLoader.Load(pictureBoxFaceImage, objectAN.PathImageAIObj);
                 }
                 else if (objectAN.LoaiBaoCao == "vung_cam_km")
                 {
-                    UiHelper.SetControlPropertyValue(labelThongTin, "BackColor", Color.DarkOrange);
-                    UiHelper.SetControlPropertyValue(labelThongTin, "ForeColor", Color.White);
-                    UiHelper.SetControlPropertyValue(labelThongTin, "Text", (StaticPool.language != "en-US" ? "VÙNG CẤM (KM) \n" : "PROHIBITED ZONE (KM) \n") + CameraAndTime());
+                    ShowCaption(Color.DarkOrange, "VÙNG CẤM (KM)", "PROHIBITED ZONE (KM)", CameraAndTime());
                     ThumbnailLoader.Load(pictureBoxFaceImage, objectAN.PathImageAIObj.Substring(0, objectAN.PathImageAIObj.Length - 4) + "KM.jpg");
                 }
                 AppLog.Add(LogType.Info, LogModule.UI, "Ảnh đối tượng AI", data: new { path = objectAN.PathImageAIObj });
 
             }
         }
+        // Loại cảnh báo chữ đậm, camera và giờ bên dưới; hai nhãn tự cao theo chữ, ảnh lấy phần còn lại
+        private void ShowCaption(Color color, string titleVi, string titleEn, string info)
+        {
+            foreach (Label label in new[] { labelTitle, labelThongTin })
+            {
+                UiHelper.SetControlPropertyValue(label, "BackColor", color);
+                UiHelper.SetControlPropertyValue(label, "ForeColor", Color.White);
+            }
+            UiHelper.SetControlPropertyValue(labelTitle, "Text", StaticPool.language != "en-US" ? titleVi : titleEn);
+            UiHelper.SetControlPropertyValue(labelThongTin, "Text", info);
+        }
+
+        // nhãn tắt UseMnemonic nên lúc đo cũng phải tính "&" như một chữ thường, nếu không tên có "&" bị tràn dòng
+        private int TextWidth(string text)
+        {
+            return TextRenderer.MeasureText(text, labelThongTin.Font, Size.Empty, TextFormatFlags.NoPrefix).Width;
+        }
+
         // Camera và giờ mỗi thứ một dòng; tên camera dài thì rút gọn bằng "…" để không đẩy mất dòng giờ
         private string CameraAndTime()
         {
             string camera = objectAN.TenCam ?? "";
-            int width = labelThongTin.ClientSize.Width - 4;
-            if (TextRenderer.MeasureText(camera, labelThongTin.Font).Width > width)
+            // nhãn cần thêm lề quanh chữ so với số đo, chừa một chiều cao chữ cho chắc (đúng cả khi Windows phóng chữ)
+            int width = labelThongTin.ClientSize.Width - labelThongTin.Font.Height;
+            if (TextWidth(camera) > width)
             {
-                while (camera.Length > 1 && TextRenderer.MeasureText(camera + "…", labelThongTin.Font).Width > width)
+                while (camera.Length > 1 && TextWidth(camera + "…") > width)
                     camera = camera.Substring(0, camera.Length - 1);
                 camera += "…";
             }

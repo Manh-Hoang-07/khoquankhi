@@ -31,20 +31,19 @@
             this.panel2 = new System.Windows.Forms.Panel();
             this.pictureBoxBSImage = new System.Windows.Forms.PictureBox();
             this.labelThongTin = new System.Windows.Forms.Label();
+            this.labelTitle = new System.Windows.Forms.Label();
             this.panel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBoxBSImage)).BeginInit();
             this.SuspendLayout();
             // 
             // panel2
             // 
-            this.panel2.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
             this.panel2.BackColor = System.Drawing.Color.Gray;
             this.panel2.Controls.Add(this.pictureBoxBSImage);
+            this.panel2.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panel2.Location = new System.Drawing.Point(0, 0);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(125, 112);
+            this.panel2.Size = new System.Drawing.Size(125, 97);
             this.panel2.TabIndex = 2;
             // 
             // pictureBoxBSImage
@@ -53,23 +52,46 @@
             this.pictureBoxBSImage.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pictureBoxBSImage.Location = new System.Drawing.Point(0, 0);
             this.pictureBoxBSImage.Name = "pictureBoxBSImage";
-            this.pictureBoxBSImage.Size = new System.Drawing.Size(125, 112);
+            this.pictureBoxBSImage.Size = new System.Drawing.Size(125, 97);
             this.pictureBoxBSImage.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.pictureBoxBSImage.TabIndex = 0;
             this.pictureBoxBSImage.TabStop = false;
             this.pictureBoxBSImage.DoubleClick += new System.EventHandler(this.hienThiChiTiet);
             // 
+            // labelTitle
+            // 
+            this.labelTitle.AutoSize = true;
+            this.labelTitle.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.labelTitle.Font = new System.Drawing.Font("Arial", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.labelTitle.ForeColor = System.Drawing.Color.Yellow;
+            this.labelTitle.Location = new System.Drawing.Point(0, 97);
+            this.labelTitle.MaximumSize = new System.Drawing.Size(125, 0);
+            this.labelTitle.MinimumSize = new System.Drawing.Size(125, 0);
+            this.labelTitle.Name = "labelTitle";
+            this.labelTitle.Padding = new System.Windows.Forms.Padding(0, 4, 0, 1);
+            this.labelTitle.Size = new System.Drawing.Size(125, 19);
+            this.labelTitle.TabIndex = 1;
+            this.labelTitle.Text = "...";
+            this.labelTitle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.labelTitle.UseMnemonic = false;
+            this.labelTitle.DoubleClick += new System.EventHandler(this.hienThiChiTiet);
+            // 
             // labelThongTin
             // 
+            this.labelThongTin.AutoSize = true;
             this.labelThongTin.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.labelThongTin.Font = new System.Drawing.Font("Arial", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.labelThongTin.Font = new System.Drawing.Font("Arial", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.labelThongTin.ForeColor = System.Drawing.Color.Yellow;
-            this.labelThongTin.Location = new System.Drawing.Point(0, 115);
+            this.labelThongTin.Location = new System.Drawing.Point(0, 116);
+            this.labelThongTin.MaximumSize = new System.Drawing.Size(125, 0);
+            this.labelThongTin.MinimumSize = new System.Drawing.Size(125, 0);
             this.labelThongTin.Name = "labelThongTin";
-            this.labelThongTin.Size = new System.Drawing.Size(125, 35);
+            this.labelThongTin.Padding = new System.Windows.Forms.Padding(0, 0, 0, 4);
+            this.labelThongTin.Size = new System.Drawing.Size(125, 34);
             this.labelThongTin.TabIndex = 0;
             this.labelThongTin.Text = "...";
             this.labelThongTin.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.labelThongTin.UseMnemonic = false;
             this.labelThongTin.DoubleClick += new System.EventHandler(this.hienThiChiTiet);
             // 
             // panelBienSo
@@ -77,6 +99,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.BackColor = System.Drawing.Color.Gray;
             this.Controls.Add(this.panel2);
+            this.Controls.Add(this.labelTitle);
             this.Controls.Add(this.labelThongTin);
             this.MinimumSize = new System.Drawing.Size(80, 100);
             this.Name = "panelBienSo";
@@ -86,6 +109,7 @@
             this.panel2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBoxBSImage)).EndInit();
             this.ResumeLayout(false);
+            this.PerformLayout();
 
         }
 
@@ -94,5 +118,6 @@
         private System.Windows.Forms.PictureBox pictureBoxBSImage;
         private System.Windows.Forms.Panel panel2;
         private System.Windows.Forms.Label labelThongTin;
+        private System.Windows.Forms.Label labelTitle;
     }
 }

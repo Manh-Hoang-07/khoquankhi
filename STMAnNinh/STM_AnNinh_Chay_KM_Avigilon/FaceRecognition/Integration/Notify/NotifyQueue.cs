@@ -13,7 +13,7 @@ namespace STM_AnNinh.Integration.Notify
     /// <summary>
     /// Xếp cảnh báo vào hàng đợi gửi (tbl_notify_queue). Dùng cho luồng quét của NotifyService và cho nơi phát sinh cảnh báo trực tiếp (biển số).
     /// Mỗi người nhận chỉ nhận qua kênh họ đã chọn (tbl_notify_recipients.channels), đúng loại cảnh báo họ đã chọn (alert_types),
-    /// và kênh phải đang bật ("enabled" trong tbl_notify_channel_config). Mỗi cảnh báo đều gửi, không chặn lặp.
+    /// và kênh phải đang bật ("enabled" trong tbl_notify_channel_config). Hàng đợi không chặn lặp: nơi gọi tự bỏ bản lặp.
     /// </summary>
     public static class NotifyQueue
     {
@@ -88,25 +88,39 @@ namespace STM_AnNinh.Integration.Notify
         public static void EnqueueAlert(Db db, string source, long sourceId, string typeToken, string keyPrefix, string subject, string body, string image)
         {
             List<string> on = EnabledChannels(db);
-            if (on.Count == 0) return;
+            if (on.Count == 0)
+            {
+                AppLog.Add(LogType.Warning, LogModule.Notify, "Không tạo thông báo: không có kênh nào đang bật", data: new { source, key = keyPrefix });
+                return;
+            }
             EnqueueAlert(db, on, source, sourceId, typeToken, keyPrefix, subject, body, image);
         }
 
         public static void EnqueueAlert(Db db, List<string> channelNames, string source, long sourceId, string typeToken, string keyPrefix, string subject, string body, string image)
         {
             var cfg = db.Query<Settings>("select include_image from tbl_notify_settings where id = 0").FirstOrDefault() ?? new Settings();
+            var counts = new List<string>();
+            int total = 0;
             foreach (string ch in channelNames)
             {
+                int n;
                 switch (ch)
                 {
                     case SpeakerChannel.ChannelName:
-                        EnqueueSpeaker(db, source, sourceId, typeToken, keyPrefix, subject, body);
+                        n = EnqueueSpeaker(db, source, sourceId, typeToken, keyPrefix, subject, body);
                         break;
                     default:
-                        EnqueueRecipients(db, cfg, ch, source, sourceId, typeToken, keyPrefix, subject, body, image);
+                        n = EnqueueRecipients(db, cfg, ch, source, sourceId, typeToken, keyPrefix, subject, body, image);
                         break;
                 }
+                total += n;
+                counts.Add(ch + "=" + n);
             }
+            var data = new { source, type = typeToken, key = keyPrefix, rows = string.Join(", ", counts) };
+            if (total > 0)
+                AppLog.Add(LogType.Info, LogModule.Notify, "Đã tạo thông báo chờ gửi", data: data);
+            else
+                AppLog.Add(LogType.Warning, LogModule.Notify, "Không tạo được thông báo: không người nhận nào khớp (đang dùng, có địa chỉ, chọn kênh và loại cảnh báo)", data: data);
         }
 
         /// <summary>
@@ -114,11 +128,11 @@ namespace STM_AnNinh.Integration.Notify
         /// Không lọc người nhận (loa đang kêu thì chỉ gia hạn);
         /// chỉ bỏ qua khi còn dòng cùng khóa đang chờ. Lỗi ở đây không chặn các kênh khác.
         /// </summary>
-        static void EnqueueSpeaker(Db db, string source, long sourceId, string typeToken, string keyPrefix, string subject, string body)
+        static int EnqueueSpeaker(Db db, string source, long sourceId, string typeToken, string keyPrefix, string subject, string body)
         {
             try
             {
-                db.Execute(@"insert into tbl_notify_queue (source, source_id, channel, to_address, alert_type, subject, body, dedupe_key)
+                return db.Execute(@"insert into tbl_notify_queue (source, source_id, channel, to_address, alert_type, subject, body, dedupe_key)
                              select @source, @sid, @ch, s.io_module_id::text, @token, @subject, @body, @prefix || ':' || @ch
                              from tbl_speaker_relays s
                              where s.alert_type = @token
@@ -139,13 +153,14 @@ namespace STM_AnNinh.Integration.Notify
             catch (Exception ex)
             {
                 AppLog.Add(LogType.Error, LogModule.Notify, "NotifyQueue: không xếp được cảnh báo loa", ex);
+                return 0;
             }
         }
 
         /// <summary>Email / Zalo / SMS: mỗi người nhận có chọn kênh và loại cảnh báo này một dòng.</summary>
-        static void EnqueueRecipients(Db db, Settings cfg, string ch, string source, long sourceId, string typeToken, string keyPrefix, string subject, string body, string image)
+        static int EnqueueRecipients(Db db, Settings cfg, string ch, string source, long sourceId, string typeToken, string keyPrefix, string subject, string body, string image)
         {
-            db.Execute(@"insert into tbl_notify_queue (source, source_id, recipient_id, channel, to_address, alert_type, subject, body, image_path, dedupe_key)
+            return db.Execute(@"insert into tbl_notify_queue (source, source_id, recipient_id, channel, to_address, alert_type, subject, body, image_path, dedupe_key)
                          select @source, @sid, r.id, @ch,
                                 case @ch when 'email' then r.email when 'zalo' then r.zalo_user_id else r.phone end,
                                 @token, @subject, @body, @img, @prefix || ':' || r.id || ':' || @ch

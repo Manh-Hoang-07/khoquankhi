@@ -64,10 +64,34 @@ namespace STM_AnNinh.Controls.Panels
         {
             if (objectBS.IsDoiChieuOK || !objectBS.IsDungDinhDangBS)
             {
+                UiHelper.SetControlPropertyValue(labelTitle, "BackColor", Color.Red);
                 UiHelper.SetControlPropertyValue(labelThongTin, "BackColor", Color.Red);
+                UiHelper.SetControlPropertyValue(labelTitle, "ForeColor", Color.White);
                 UiHelper.SetControlPropertyValue(labelThongTin, "ForeColor", Color.White);
             }
-            UiHelper.SetControlPropertyValue(labelThongTin, "Text", objectBS.BienSo + " \n" + objectBS.TenCam + " " + objectBS.EventDateTime.ToString("HH:mm:ss"));
+            UiHelper.SetControlPropertyValue(labelTitle, "Text", objectBS.BienSo);
+            UiHelper.SetControlPropertyValue(labelThongTin, "Text", CameraAndTime());
+        }
+
+        // nhãn tắt UseMnemonic nên lúc đo cũng phải tính "&" như một chữ thường, nếu không tên có "&" bị tràn dòng
+        private int TextWidth(string text)
+        {
+            return TextRenderer.MeasureText(text, labelThongTin.Font, Size.Empty, TextFormatFlags.NoPrefix).Width;
+        }
+
+        // Biển số chữ đậm; camera và giờ mỗi thứ một dòng, tên camera dài thì rút gọn bằng "…" để không đẩy mất dòng giờ
+        private string CameraAndTime()
+        {
+            string camera = objectBS.TenCam ?? "";
+            // nhãn cần thêm lề quanh chữ so với số đo, chừa một chiều cao chữ cho chắc (đúng cả khi Windows phóng chữ)
+            int width = labelThongTin.ClientSize.Width - labelThongTin.Font.Height;
+            if (TextWidth(camera) > width)
+            {
+                while (camera.Length > 1 && TextWidth(camera + "…") > width)
+                    camera = camera.Substring(0, camera.Length - 1);
+                camera += "…";
+            }
+            return camera + "\n" + objectBS.EventDateTime.ToString("HH:mm:ss");
         }
 
         public string MaUID = Ulid.NewUlid().ToString();

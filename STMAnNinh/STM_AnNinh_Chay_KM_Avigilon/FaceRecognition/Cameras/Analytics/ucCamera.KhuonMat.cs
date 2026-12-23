@@ -170,6 +170,9 @@ namespace STM_AnNinh.Cameras
 
                                         if (!StaticPool.prepareToRestartOrShutdown)
                                         {
+                                            // vẽ trước khi lưu sự kiện: luồng gửi thông báo đọc sự kiện ngay và cần ảnh này để đính kèm
+                                            LuuAnhTCVeHinhKM(pathAnhGoc, pathAnhVeHinh, objResponseAIFace);
+
                                             #region Đối chiếu với danh sách đối tượng và lưu vào CSDL
                                             for (int i = 0; i < objResponseAIFace.Count; i++)
                                             {
@@ -433,10 +436,6 @@ namespace STM_AnNinh.Cameras
                                                 #endregion
                                             }
                                             #endregion
-
-                                            /**/
-                                            Bitmap bmp = ImageService.NapAnhBanSao(pathAnhGoc);
-                                            LuuAnhTCVeHinhKM(bmp, pathAnhVeHinh, listKQKhuonMats);
                                         }
                                     }
                                 }
@@ -469,40 +468,35 @@ namespace STM_AnNinh.Cameras
             }
         }
 
-        private void LuuAnhTCVeHinhKM(Bitmap bmp, string pathAnhVeHinh, List<KetQuaObjectAI> listKQKhuonMats)
+        /// <summary>Ảnh toàn cảnh khoanh mọi khuôn mặt AI trả về, ghi tên người có trong danh sách đối tượng.</summary>
+        private void LuuAnhTCVeHinhKM(string pathAnhGoc, string pathAnhVeHinh, List<ObjectResponseAIFace> khuonMats)
         {
             try
             {
                 if (!File.Exists(pathAnhVeHinh))
                 {
-                    Font arialFont = new Font("Arial", 20);
-                    Pen penRed = new Pen(Color.Red, 2);
-                    Pen penYellor = new Pen(Color.Yellow, 2);
-
-                    List<Rectangle> listRecVe = new List<Rectangle>();
-                    using (Graphics g = Graphics.FromImage(bmp))
+                    using (Bitmap bmp = ImageService.NapAnhBanSao(pathAnhGoc))
+                    using (Font arialFont = new Font("Arial", 20))
+                    using (Pen penYellow = new Pen(Color.Yellow, 2))
                     {
-                        if (listKQKhuonMats.Count > 0)
+                        using (Graphics g = Graphics.FromImage(bmp))
                         {
-                            for (int i = 0; i < listKQKhuonMats.Count; i++)
+                            foreach (ObjectResponseAIFace khuonMat in khuonMats)
                             {
-                                Rectangle rec = new Rectangle(listKQKhuonMats[i].RecBienSo.X, listKQKhuonMats[i].RecBienSo.Y, listKQKhuonMats[i].RecBienSo.Width, listKQKhuonMats[i].RecBienSo.Height);
+                                Rectangle rec = new Rectangle(khuonMat.x, khuonMat.y, khuonMat.w, khuonMat.h);
+                                g.DrawRectangle(penYellow, rec);
 
-                                listRecVe.Add(rec);
-                                string doituong_ = listKQKhuonMats[i].TenDoiTuong;
-
-                                if (doituong_ != "")
-                                    g.DrawString(doituong_, arialFont, Brushes.Yellow, rec.X, rec.Y - 30);
-                            }
-
-                            if (listRecVe.Count > 0)
-                            {
-                                Rectangle[] recs = listRecVe.ToArray();
-                                g.DrawRectangles(penYellor, recs);
+                                Int64 id;
+                                if (khuonMat.identificationResults.Count > 0 && Int64.TryParse(khuonMat.identificationResults[0].face_id, out id) && id > -1)
+                                {
+                                    NhanVien nhanVien = EmployeeService.nhanViens.GetNhanVienByID(id);
+                                    if (nhanVien != null)
+                                        g.DrawString(nhanVien.HoTen, arialFont, Brushes.Yellow, rec.X, rec.Y - 30);
+                                }
                             }
                         }
+                        ImageService.SaveImage(bmp, pathAnhVeHinh);
                     }
-                    ImageService.SaveImage(bmp, pathAnhVeHinh);
                 }
             }
             catch (Exception ex)

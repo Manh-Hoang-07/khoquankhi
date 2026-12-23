@@ -123,13 +123,15 @@ namespace STM_AnNinh.Cameras
             if (kqs.Any(k => k.VuKhis.Count > 0))
                 lastTimeCoVuKhi = DateTime.UtcNow;
 
+            // đánh số chung cho mọi vùng: các vùng dùng chung một ảnh gốc, đánh số riêng thì ảnh khoanh của vùng sau đè vùng trước
+            int soChay = 0, soVuKhi = 0;
             foreach (KetQuaVungKhoiChay k in kqs)
             {
                 // vùng giới hạn chỉ cài cho khói cháy; vũ khí xét cả khung hình
                 if (k.Chays.Count > 0)
-                    XuLyPhatHien(EventTypes.FireSmoke, k.Chays, gioiHan, ngayGio, k.Vung, k.TraLoi, anh, loaiBo);
+                    XuLyPhatHien(EventTypes.FireSmoke, k.Chays, gioiHan, ngayGio, k.Vung, k.TraLoi, anh, ref soChay, loaiBo);
                 if (k.VuKhis.Count > 0)
-                    XuLyPhatHien(EventTypes.Weapon, k.VuKhis, false, ngayGio, k.Vung, k.TraLoi, anh);
+                    XuLyPhatHien(EventTypes.Weapon, k.VuKhis, false, ngayGio, k.Vung, k.TraLoi, anh, ref soVuKhi);
             }
             return kqs.Any(k => k.Chays.Count > 0 || k.VuKhis.Count > 0);
         }
@@ -274,7 +276,7 @@ namespace STM_AnNinh.Cameras
         }
 
         /// <summary>Mỗi đối tượng AI trả về thành một sự kiện loại loaiSuKien. loaiBo: box SigLIP loại -> lưu ở dạng xóa tạm.</summary>
-        private void XuLyPhatHien(int loaiSuKien, List<VuKhiChayAI> doiTuongs, bool gioiHan, DateTime ngayGio, Rectangle recGioiHan, TraLoiFull_AI_KhoiChay traLoi, string anhGoc, Dictionary<VuKhiChayAI, string> loaiBo = null)
+        private void XuLyPhatHien(int loaiSuKien, List<VuKhiChayAI> doiTuongs, bool gioiHan, DateTime ngayGio, Rectangle recGioiHan, TraLoiFull_AI_KhoiChay traLoi, string anhGoc, ref int soThuTu, Dictionary<VuKhiChayAI, string> loaiBo = null)
         {
             List<Rectangle> recs = doiTuongs.Select(o => new Rectangle(o.rec_x, o.rec_y, o.rec_w, o.rec_h)).ToList();
             for (int i = 0; i < doiTuongs.Count; i++)
@@ -283,7 +285,7 @@ namespace STM_AnNinh.Cameras
                 {
                     string lyDoLoai = null;
                     loaiBo?.TryGetValue(doiTuongs[i], out lyDoLoai);
-                    XuLyKhoiChay(loaiSuKien, i + 1, ngayGio, recs[i], recGioiHan, recs, traLoi, anhGoc, doiTuongs[i], lyDoLoai);
+                    XuLyKhoiChay(loaiSuKien, ++soThuTu, ngayGio, recs[i], recGioiHan, recs, traLoi, anhGoc, doiTuongs[i], lyDoLoai);
                 }
             }
         }

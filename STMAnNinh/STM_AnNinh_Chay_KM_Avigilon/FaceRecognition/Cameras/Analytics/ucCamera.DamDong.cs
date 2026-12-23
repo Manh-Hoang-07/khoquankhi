@@ -501,9 +501,9 @@ namespace STM_AnNinh.Cameras
 
                 using (var canvas = Graphics.FromImage(image))
                 {
-                    //vẽ vùng cấm
-                    canvas.DrawRectangle(penRed, recVungCam);
-                    canvas.DrawPolygon(penYellow, listPoints);
+                    // như các cảnh báo khác: vùng giám sát màu vàng, đối tượng bị cảnh báo khoanh đỏ (ảnh này gửi kèm thông báo)
+                    canvas.DrawRectangle(penYellow, recVungCam);
+                    canvas.DrawPolygon(penRed, listPoints);
                     canvas.Flush();
                 }
 

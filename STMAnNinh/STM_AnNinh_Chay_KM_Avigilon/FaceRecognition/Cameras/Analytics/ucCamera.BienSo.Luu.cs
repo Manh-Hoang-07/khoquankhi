@@ -379,12 +379,26 @@ namespace STM_AnNinh.Cameras
                 AppLog.Add(LogType.Error, LogModule.AI, "Lỗi trong NhanDangMauXe_DauDuoi", ex);
             }
         }
-        /// <summary>Biển số đối chiếu thành công với danh sách biển số cảnh báo: xếp vào hàng đợi gửi thông báo (Email / Zalo / SMS). Không làm chậm luồng lưu biển số.</summary>
+        /// <summary>Biển số đối chiếu thành công với danh sách biển số cảnh báo: xếp vào hàng đợi gửi thông báo (Email / Zalo / SMS). Không làm chậm luồng lưu biển số.
+        /// Bản đọc lặp (XacNhanXoa) không gửi, giống như không hiện lên màn hình.</summary>
         private void XepThongBaoBienSo(BienSoLuuES biensoluu, DateTime ngayGio)
         {
-            if (!biensoluu.IsDoiChieuThanhCong || !StaticPool.isCoBienSo) return;
+            if (biensoluu.XacNhanXoa) return;
+            if (!biensoluu.IsDoiChieuThanhCong)
+            {
+                // popup này giống popup biển số cảnh báo nên ghi rõ vì sao không gửi
+                if (!biensoluu.IsDungDinhDangBS && AppState.configs.isCanhBaoFormat)
+                    AppLog.Add(LogType.Info, LogModule.Notify, "Không gửi thông báo: biển số không có trong danh sách cảnh báo (chỉ cảnh báo sai định dạng)", data: new { plate = biensoluu.PlateNumber });
+                return;
+            }
+            if (!StaticPool.isCoBienSo)
+            {
+                AppLog.Add(LogType.Warning, LogModule.Notify, "Không gửi thông báo: chức năng biển số đang tắt", data: new { plate = biensoluu.PlateNumber });
+                return;
+            }
             string bienSo = biensoluu.PlateNumber, viTri = biensoluu.ViTri, tenDoiTuong = biensoluu.HoTenDoiTuong, donVi = biensoluu.RegDonViCanCanhBao;
-            string anh = biensoluu.PathImagePhuongTien;
+            // gửi ảnh toàn cảnh đã khoanh biển số (như cảnh báo camera AI); chưa vẽ được thì gửi ảnh toàn cảnh gốc
+            string anh = File.Exists(biensoluu.PathImageToanCanhVeHinh) ? biensoluu.PathImageToanCanhVeHinh : biensoluu.PathImageToanCanh;
             int camId = biensoluu.CamID;
             System.Threading.Tasks.Task.Run(() =>
             {
