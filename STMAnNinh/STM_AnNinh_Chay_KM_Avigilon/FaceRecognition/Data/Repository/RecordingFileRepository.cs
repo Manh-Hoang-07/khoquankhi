@@ -4,6 +4,7 @@ using System.Data;
 using System.Linq;
 using Pg;
 using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Data.Repository
 {
@@ -19,7 +20,7 @@ namespace STM_AnNinh.Data.Repository
 
     /// <summary>
     /// Tra file ghi hình trong CSDL ViewPro/VMS (mục "video" của connections.json; bảng tblRecordingFile hoặc tbl_recording_files, tự nhận cột theo tên).
-    /// Chuyển từ phần mềm khai thác. Camera của sự kiện được đổi sang camera trong VMS theo IP điểm giám sát, không có thì theo tên.
+    /// Chuyển từ phần mềm khai thác. Camera của sự kiện được đổi sang camera trong VMS theo IP camera đã sinh sự kiện, không được thì theo IP điểm giám sát, rồi theo tên.
     /// </summary>
     public class RecordingFileRepository
     {
@@ -73,20 +74,21 @@ namespace STM_AnNinh.Data.Repository
         }
 
         /// <summary>
-        /// uuid camera trong tbl_cameras của VMS ứng với điểm giám sát số <paramref name="pointCode"/>: khớp IP camera (point_ip = ip_address),
+        /// uuid camera trong tbl_cameras của VMS ứng với sự kiện: trước hết theo camera đã sinh sự kiện (<paramref name="eventCameraId"/>, hai camera chung
+        /// địa điểm vẫn ra đúng), không xác định được thì theo điểm giám sát số <paramref name="pointCode"/>: khớp IP camera (point_ip = ip_address),
         /// không thấy thì khớp tên điểm giám sát (hoặc tên camera của sự kiện) với tên camera. Không tìm được thì ném lỗi nói rõ.
         /// </summary>
-        Guid FindVmsCamera(int pointCode, string cameraName)
+        Guid FindVmsCamera(int pointCode, string cameraName, int eventCameraId)
         {
             // camera ứng với điểm giám sát ít đổi: nhớ ít phút để các lần xem sau khỏi tra lại (không nhớ kết quả lỗi)
-            string key = pointCode + "|" + (cameraName ?? "");
+            string key = pointCode + "|" + eventCameraId + "|" + (cameraName ?? "");
             lock (cameraCache)
             {
                 CachedCamera hit;
                 if (cameraCache.TryGetValue(key, out hit) && (DateTime.UtcNow - hit.At).TotalSeconds < CameraCacheSeconds)
                     return hit.Id;
             }
-            Guid id = FindVmsCameraNoCache(pointCode, cameraName);
+            Guid id = FindVmsCameraNoCache(pointCode, cameraName, eventCameraId);
             lock (cameraCache) cameraCache[key] = new CachedCamera { Id = id, At = DateTime.UtcNow };
             return id;
         }
@@ -95,14 +97,18 @@ namespace STM_AnNinh.Data.Repository
         class CachedCamera { public Guid Id; public DateTime At; }
         readonly Dictionary<string, CachedCamera> cameraCache = new Dictionary<string, CachedCamera>();
 
-        Guid FindVmsCameraNoCache(int pointCode, string cameraName)
+        Guid FindVmsCameraNoCache(int pointCode, string cameraName, int eventCameraId)
         {
             PointInfo point = pointCode > 0
                 ? db.QueryFirstOrDefault<PointInfo>("select point_ip as Ip, name as Name from tbl_monitoring_points where point_code = @c order by id limit 1", new { c = pointCode })
                 : null;
             if (point == null && !string.IsNullOrWhiteSpace(cameraName))   // sự kiện không lưu mã điểm giám sát: tìm điểm theo tên để vẫn có IP camera
-                point = db.QueryFirstOrDefault<PointInfo>("select point_ip as Ip, name as Name from tbl_monitoring_points where lower(name) = lower(@n) order by id limit 1", new { n = cameraName.Trim() })
-                    ?? new PointInfo { Name = cameraName };
+                point = db.QueryFirstOrDefault<PointInfo>("select point_ip as Ip, name as Name from tbl_monitoring_points where lower(name) = lower(@n) order by id limit 1", new { n = cameraName.Trim() });
+
+            Guid? byEventCamera = FindByEventCamera(eventCameraId, point == null ? null : point.Name, cameraName);
+            if (byEventCamera.HasValue) return byEventCamera.Value;
+
+            if (point == null && !string.IsNullOrWhiteSpace(cameraName)) point = new PointInfo { Name = cameraName };
             if (point == null)
                 throw new UserMessageException("Không có điểm giám sát số " + pointCode + " trong CSDL chính.");
 
@@ -121,12 +127,57 @@ namespace STM_AnNinh.Data.Repository
                 " (IP camera '" + ip + "', tên '" + name + "'). Cần khai báo camera này trong VMS với đúng IP hoặc tên.");
         }
 
+        /// <summary>
+        /// Camera VMS cùng IP với camera đã sinh sự kiện (tbl_cameras.id = camera_index lưu trong sự kiện); null nếu không chắc chắn: sự kiện không lưu camera,
+        /// camera đã chuyển sang địa điểm khác, VMS không có IP đó, hoặc nhiều camera VMS chung IP mà tên không chỉ ra đúng một camera.
+        /// </summary>
+        Guid? FindByEventCamera(int eventCameraId, string pointName, string eventName)
+        {
+            if (eventCameraId <= 0) return null;
+            try
+            {
+                var camera = db.QueryFirstOrDefault<EventCamera>(
+                    "select video_source as Source, nullif(trim(settings_json), '')::json->>'laneLocation' as Location from tbl_cameras where id = @id", new { id = eventCameraId });
+                if (camera == null) return null;
+                string location = (camera.Location ?? "").Trim();
+                // camera đã gán sang địa điểm khác sau sự kiện: IP hiện tại của nó không còn ứng với sự kiện
+                if (location != "" && !SameText(pointName, location) && !SameText(eventName, location)) return null;
+                string ip = SourceHost(camera.Source);
+                if (ip == "") return null;
+                var matches = vms.Query<VmsCameraName>("select id as Id, name as Name from tbl_cameras where split_part(trim(ip_address), ':', 1) = @ip", new { ip });
+                if (matches.Count == 1) return matches[0].Id;
+                var named = matches.FindAll(c => location != "" && SameText(c.Name, location));
+                return named.Count == 1 ? named[0].Id : (Guid?)null;
+            }
+            catch (Exception ex)
+            {
+                AppLog.Add(LogType.Warning, LogModule.App, "[XemVideo] Không tra được camera của sự kiện, tìm theo điểm giám sát", ex);
+                return null;
+            }
+        }
+
+        class EventCamera { public string Source { get; set; } public string Location { get; set; } }
+        class VmsCameraName { public Guid Id { get; set; } public string Name { get; set; } }
+
+        static bool SameText(string a, string b)
+        {
+            return string.Equals((a ?? "").Trim(), b, StringComparison.CurrentCultureIgnoreCase);
+        }
+
+        /// <summary>Tên máy / IP trong nguồn camera: "ip", "ip:cổng" hoặc link đầy đủ.</summary>
+        static string SourceHost(string source)
+        {
+            Uri uri;
+            string s = (source ?? "").Trim();
+            return s.Contains("://") && Uri.TryCreate(s, UriKind.Absolute, out uri) ? uri.Host : s.Split(':')[0].Trim();
+        }
+
         /// <summary>File ghi hình gần nhất của camera bắt đầu trước (hoặc đúng) thời điểm sự kiện; null nếu không có.</summary>
-        public RecordingFile GetLatestBefore(int pointCode, string cameraName, DateTime at)
+        public RecordingFile GetLatestBefore(int pointCode, string cameraName, DateTime at, int eventCameraId)
         {
             Resolve();
             string cam = Col("cameraid"), created = Col("creationtime", "createdat"), lastWrite = Col("lastwritetime");
-            Guid camGuid = FindVmsCamera(pointCode, cameraName);
+            Guid camGuid = FindVmsCamera(pointCode, cameraName, eventCameraId);
             DataTable t = vms.GetTable(
                 "select " + created + " as created, " + (lastWrite ?? "null") + " as last_write, " + Col("location") + " as location from " + vmsTable +
                 " where " + cam + " = @cam and " + created + " <= @at order by " + created + " desc limit 1",
@@ -149,13 +200,13 @@ namespace STM_AnNinh.Data.Repository
         /// Các file ghi hình của camera giao với khoảng [from, to], theo thứ tự thời gian. File chưa có thời điểm ghi xong chỉ lấy khi nó bắt đầu
         /// trong khoảng (không lấy các dòng cũ thiếu giá trị). CSDL VMS không có cột thời điểm ghi xong thì trả danh sách rỗng.
         /// </summary>
-        public List<RecordingFile> GetRange(int pointCode, string cameraName, DateTime from, DateTime to)
+        public List<RecordingFile> GetRange(int pointCode, string cameraName, DateTime from, DateTime to, int eventCameraId)
         {
             Resolve();
             var files = new List<RecordingFile>();
             string cam = Col("cameraid"), created = Col("creationtime", "createdat"), lastWrite = Col("lastwritetime");
             if (lastWrite == null) return files;
-            Guid camGuid = FindVmsCamera(pointCode, cameraName);
+            Guid camGuid = FindVmsCamera(pointCode, cameraName, eventCameraId);
             DataTable t = vms.GetTable(
                 "select " + created + " as created, " + lastWrite + " as last_write, " + Col("location") + " as location from " + vmsTable +
                 " where " + cam + " = @cam and " + created + " <= @t2 and (" + lastWrite + " >= @t1 or (" + lastWrite + " is null and " + created + " >= @t1))" +

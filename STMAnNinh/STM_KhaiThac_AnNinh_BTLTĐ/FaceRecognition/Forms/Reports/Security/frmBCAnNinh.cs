@@ -496,6 +496,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
         DateTime EventDateTime_current = DateTime.Now;
         int MaSoDiemGS_current = 0;
         string TenCam_current = "";
+        int cameraId_current = 0;
         public void hienThongTin(DataGridViewRow row)
         {
             try
@@ -523,7 +524,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
                 //D:\DuLieuAnh\2023_Thang_05\30_05_2023\Cam3\095732_338_Cam3_View100ID_63_63_1BBAI.jpgVHDD.jpg              SQL[FileAnh]
                 //D:\DuLieuAnh\2023_Thang_05\30_05_2023\Cam3\095732_338_Cam3_View100ID_63_63_1BBAI.jpgVHDD.jpg.jpg          Ko lưu đường dẫn
 
-                DataTable dt = AppState.configs.Repo.Reports.Event(bangEvent, idEvent, new[] { "FileAnhGoc", "FileAnh", "EventDateTime", "ViTri", "IPMayXuLy", "MaSoDiemGS", "KinhDo", "ViDo" });
+                DataTable dt = AppState.configs.Repo.Reports.Event(bangEvent, idEvent, new[] { "FileAnhGoc", "FileAnh", "EventDateTime", "ViTri", "IPMayXuLy", "MaSoDiemGS", "KinhDo", "ViDo", "indexCamera" });
                 if (dt != null && dt.Rows.Count > 0)
                 {
 
@@ -532,6 +533,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
                     EventDateTime_current = DateTime.Parse(dtr["EventDateTime"].ToString());
                     MaSoDiemGS_current = Convert.ToInt32(dtr["MaSoDiemGS"].ToString());
                     TenCam_current = dtr["ViTri"].ToString();
+                    int.TryParse(dtr["indexCamera"].ToString(), out cameraId_current);
 
                     string loiCanhBao = TenCanhBao(loaiBaoCaoAnNinh);
 
@@ -1158,7 +1160,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
         private async void btnVmsVideo_Click(object sender, EventArgs e)
         {
             if (!PermissionGuard.Demand(PermissionGuard.VideoView)) return;
-            await VideoPlayback.XemVideoSuKien(MaSoDiemGS_current, TenCam_current, EventDateTime_current);
+            await VideoPlayback.XemVideoSuKien(MaSoDiemGS_current, TenCam_current, EventDateTime_current, cameraId_current);
         }
     }
 }

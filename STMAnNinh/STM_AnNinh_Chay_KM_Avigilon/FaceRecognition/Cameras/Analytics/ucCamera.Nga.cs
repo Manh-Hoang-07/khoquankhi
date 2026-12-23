@@ -393,7 +393,7 @@ namespace STM_AnNinh.Cameras
 
                 ViPhamAnNinh viPham = new ViPhamAnNinh();
                 viPham.EventDateTime = eventDateTime;
-                viPham.indexCamera = index;
+                viPham.indexCamera = currentCamera.ID;
                 viPham.FileAnhGoc = fileAnhGoc;
                 viPham.FileAnh = fileAnhViPham;
                 viPham.RecognizeTime = 0;

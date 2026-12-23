@@ -559,6 +559,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
         DateTime EventDateTime_current = DateTime.Now;
         int MaSoDiemGS_current = 0;
         string TenCam_current = "";
+        int cameraId_current = 0;
 
         public void hienThongTin(DataGridViewRow row)
         {
@@ -678,6 +679,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
                     EventDateTime_current = DateTime.Parse(dtr["EventDateTime"].ToString());
                     MaSoDiemGS_current = Convert.ToInt32(dtr["CameraID"].ToString());
                     TenCam_current = dtr["TenCam"].ToString();
+                    int.TryParse(dtr["indexCamera"].ToString(), out cameraId_current);
                 }
 
             }
@@ -1591,7 +1593,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
         private async void btnVmsVideo_Click(object sender, EventArgs e)
         {
             if (!PermissionGuard.Demand(PermissionGuard.VideoView)) return;
-            await VideoPlayback.XemVideoSuKien(MaSoDiemGS_current, TenCam_current, EventDateTime_current);
+            await VideoPlayback.XemVideoSuKien(MaSoDiemGS_current, TenCam_current, EventDateTime_current, cameraId_current);
         }
 
 

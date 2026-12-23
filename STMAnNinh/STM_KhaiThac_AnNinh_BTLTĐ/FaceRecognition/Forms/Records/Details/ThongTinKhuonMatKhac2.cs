@@ -476,7 +476,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
         private async void btnVmsVideo_Click(object sender, EventArgs e)
         {
             if (!PermissionGuard.Demand(PermissionGuard.VideoView)) return;
-            await VideoPlayback.XemVideoSuKien(Convert.ToInt32(objectKM.MaSoDiemGS), objectKM.TenCam, Convert.ToDateTime(objectKM.EventDateTime));
+            await VideoPlayback.XemVideoSuKien(Convert.ToInt32(objectKM.MaSoDiemGS), objectKM.TenCam, Convert.ToDateTime(objectKM.EventDateTime), objectKM.IndexCam);
         }
 
         private void btnXacNhanXuLy_Click(object sender, EventArgs e)

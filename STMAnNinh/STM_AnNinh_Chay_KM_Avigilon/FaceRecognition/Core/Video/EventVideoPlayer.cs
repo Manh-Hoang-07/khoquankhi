@@ -75,13 +75,14 @@ namespace STM_AnNinh.Core.Video
 
             int point = e.PointCode;
             string camera = e.CameraName;
+            int cameraId = e.CameraId;
             DateTime at = e.Time;
             try
             {
                 // lấy token song song với tra file (hai việc không phụ thuộc nhau)
                 Task<string> tokenTask = Task.Run(() => GetToken(cfg.RecorderHost, cfg.ApiPort, cfg.VmsUser, cfg.VmsPassword));
                 RecordingFileRepository repo = GetRepo(cfg);
-                RecordingFile file = await Task.Run(() => repo.GetLatestBefore(point, camera, at));
+                RecordingFile file = await Task.Run(() => repo.GetLatestBefore(point, camera, at, cameraId));
                 // máy VMS = máy chủ khai báo ở tab "VMS (xem video)" của Cấu hình cơ sở dữ liệu
                 string vmsIp = cfg.RecorderHost;
                 if (file == null)
@@ -135,7 +136,7 @@ namespace STM_AnNinh.Core.Video
                 bool insideOneFile = windowFrom >= file.CreationTime && windowTo <= file.LastWriteTime.Value;
                 List<VideoSegment> segments = insideOneFile
                     ? new List<VideoSegment>()
-                    : await Task.Run(() => PlanSegments(repo, point, camera, windowFrom, windowTo));
+                    : await Task.Run(() => PlanSegments(repo, point, camera, cameraId, windowFrom, windowTo));
 
                 // tùy chọn dạng ":tên=giá trị" đứng sau địa chỉ nào thì chỉ áp dụng cho file đó
                 Func<string, int, int, string> item = (source, from, to) => "\"" + source + "?token=" + Uri.EscapeDataString(token) + "\""
@@ -184,11 +185,11 @@ namespace STM_AnNinh.Core.Video
         }
 
         /// <summary>Các đoạn cần phát để phủ [from, to]; lỗi tra CSDL thì trả danh sách rỗng (người gọi phát trong một file).</summary>
-        static List<VideoSegment> PlanSegments(RecordingFileRepository repo, int point, string camera, DateTime from, DateTime to)
+        static List<VideoSegment> PlanSegments(RecordingFileRepository repo, int point, string camera, int cameraId, DateTime from, DateTime to)
         {
             try
             {
-                return VideoSegmentPlanner.Plan(repo.GetRange(point, camera, from, to), from, to);
+                return VideoSegmentPlanner.Plan(repo.GetRange(point, camera, from, to, cameraId), from, to);
             }
             catch (Exception ex)
             {

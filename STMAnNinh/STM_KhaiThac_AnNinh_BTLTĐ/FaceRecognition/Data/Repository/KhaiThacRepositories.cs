@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Data;
 using Pg;
 using STM_KhaiThac_AnNinh.Core.Common;
+using STM_KhaiThac_AnNinh.Core.Logging;
 using STM_KhaiThac_AnNinh.Core.Reports;
 
 namespace STM_KhaiThac_AnNinh.Data.Repository
@@ -101,15 +102,20 @@ namespace STM_KhaiThac_AnNinh.Data.Repository
         }
 
         /// <summary>
-        /// uuid camera trong vms.tbl_cameras ứng với điểm giám sát số <paramref name="pointCode"/>: khớp IP camera (tbl_monitoring_points.point_ip = tbl_cameras.ip_address),
+        /// uuid camera trong vms.tbl_cameras của sự kiện: trước hết theo camera đã sinh sự kiện (<paramref name="eventCameraId"/>, hai camera chung địa điểm vẫn ra đúng),
+        /// không xác định được thì theo điểm giám sát số <paramref name="pointCode"/>: khớp IP camera (tbl_monitoring_points.point_ip = tbl_cameras.ip_address),
         /// không thấy thì khớp tên điểm giám sát với tên camera. Không tìm được thì ném lỗi nói rõ.
         /// </summary>
-        Guid FindVmsCamera(Db v, int pointCode, string cameraName = null)
+        Guid FindVmsCamera(Db v, int pointCode, string cameraName, int eventCameraId)
         {
             var point = db.QueryFirstOrDefault<PointInfo>("select point_ip as Ip, name as Name from tbl_monitoring_points where point_code = @c order by id limit 1", new { c = pointCode });
             if (point == null && !string.IsNullOrWhiteSpace(cameraName))   // sự kiện không lưu mã điểm giám sát: tìm điểm theo tên để vẫn có IP camera
-                point = db.QueryFirstOrDefault<PointInfo>("select point_ip as Ip, name as Name from tbl_monitoring_points where lower(name) = lower(@n) order by id limit 1", new { n = cameraName.Trim() })
-                    ?? new PointInfo { Name = cameraName };
+                point = db.QueryFirstOrDefault<PointInfo>("select point_ip as Ip, name as Name from tbl_monitoring_points where lower(name) = lower(@n) order by id limit 1", new { n = cameraName.Trim() });
+
+            Guid? byEventCamera = FindByEventCamera(v, eventCameraId, point == null ? null : point.Name, cameraName);
+            if (byEventCamera.HasValue) return byEventCamera.Value;
+
+            if (point == null && !string.IsNullOrWhiteSpace(cameraName)) point = new PointInfo { Name = cameraName };
             if (point == null)
                 throw new UserMessageException(Lang.T("Không có điểm giám sát số ") + pointCode + Lang.T(" trong CSDL chính."));
 
@@ -127,6 +133,38 @@ namespace STM_KhaiThac_AnNinh.Data.Repository
             throw new UserMessageException(Lang.T("Không tìm thấy camera trong CSDL ghi hình (vms.tbl_cameras) ứng với điểm giám sát số ") + pointCode +
                 " (IP camera '" + ip + Lang.T("', tên '") + name + Lang.T("'). Cần khai báo camera này trong VMS với đúng IP hoặc tên."));
         }
+
+        /// <summary>
+        /// Camera VMS cùng IP với camera đã sinh sự kiện (tbl_cameras.id = camera_index lưu trong sự kiện); null nếu không chắc chắn: sự kiện không lưu camera,
+        /// camera đã chuyển sang địa điểm khác, VMS không có IP đó, hoặc nhiều camera VMS chung IP mà tên không chỉ ra đúng một camera.
+        /// </summary>
+        Guid? FindByEventCamera(Db v, int eventCameraId, string pointName, string eventName)
+        {
+            if (eventCameraId <= 0) return null;
+            try
+            {
+                var camera = db.QueryFirstOrDefault<EventCamera>(
+                    "select video_source as Source, nullif(trim(settings_json), '')::json->>'laneLocation' as Location from tbl_cameras where id = @id", new { id = eventCameraId });
+                if (camera == null) return null;
+                string location = (camera.Location ?? "").Trim();
+                // camera đã gán sang địa điểm khác sau sự kiện: IP hiện tại của nó không còn ứng với sự kiện
+                if (location != "" && !SameText(pointName, location) && !SameText(eventName, location)) return null;
+                string ip = SourceHost(camera.Source);
+                if (ip == "") return null;
+                var matches = v.Query<VmsCameraName>("select id as Id, name as Name from tbl_cameras where split_part(trim(ip_address), ':', 1) = @ip", new { ip });
+                if (matches.Count == 1) return matches[0].Id;
+                var named = matches.FindAll(c => location != "" && SameText(c.Name, location));
+                return named.Count == 1 ? named[0].Id : (Guid?)null;
+            }
+            catch (Exception ex)
+            {
+                AppLog.Add(LogType.Warning, LogModule.App, "[XemVideo] Không tra được camera của sự kiện, tìm theo điểm giám sát", ex);
+                return null;
+            }
+        }
+
+        class EventCamera { public string Source { get; set; } public string Location { get; set; } }
+        class VmsCameraName { public Guid Id { get; set; } public string Name { get; set; } }
 
         /// <summary>IP lưu dạng "ip" hoặc "ip:cổng": chỉ lấy phần IP để so khớp.</summary>
         static string HostOnly(string address)
@@ -217,7 +255,7 @@ namespace STM_KhaiThac_AnNinh.Data.Repository
         }
 
         /// <summary>File ghi hình gần nhất của camera có thời điểm bắt đầu &lt;= thời điểm sự kiện. Cột trả về theo tên cũ: ID, CameraID, CreationTime, LastWriteTime, Location, VideoSize, IsProtected, Description, RecordingServerID.</summary>
-        public DataTable GetLatestBefore(int cameraId, DateTime at, string cameraName = null)
+        public DataTable GetLatestBefore(int cameraId, DateTime at, string cameraName, int eventCameraId)
         {
             Db v = vmsProvider != null ? vmsProvider() : null;
             if (v != null)
@@ -230,8 +268,8 @@ namespace STM_KhaiThac_AnNinh.Data.Repository
                     Alias("LastWriteTime", "lastwritetime"), Alias("Location", "location"), Alias("VideoSize", "videosize"),
                     Alias("IsProtected", "isprotected"), Alias("Description", "description"), Alias("RecordingServerID", "recordingserverid")
                 });
-                // VMS mới dùng uuid cho camera: đổi điểm giám sát (số) sang uuid camera trong vms.tbl_cameras (theo IP camera, không có thì theo tên)
-                Guid camGuid = FindVmsCamera(v, cameraId, cameraName);
+                // VMS mới dùng uuid cho camera: đổi sang uuid camera trong vms.tbl_cameras (theo camera của sự kiện, không được thì theo điểm giám sát)
+                Guid camGuid = FindVmsCamera(v, cameraId, cameraName, eventCameraId);
                 return v.GetTable("select " + select + " from " + vmsTable + " where " + cam + " = @cam and " + created + " <= @at order by " + created + " desc limit 1",
                     new { cam = camGuid, at = at });
             }
@@ -240,7 +278,7 @@ namespace STM_KhaiThac_AnNinh.Data.Repository
                 "select id as \"ID\", camera_id as \"CameraID\", created_at as \"CreationTime\", last_write_time as \"LastWriteTime\", " +
                 "location as \"Location\", video_size as \"VideoSize\", is_protected as \"IsProtected\", description as \"Description\", recording_server_id as \"RecordingServerID\" " +
                 "from tbl_recording_files where camera_id = @cam and created_at <= @at order by created_at desc limit 1",
-                new { cam = cameraId, at = at });
+                new { cam = cameraId > 0 ? cameraId : eventCameraId, at = at });   // sự kiện khuôn mặt không có mã điểm giám sát
         }
     }
 }

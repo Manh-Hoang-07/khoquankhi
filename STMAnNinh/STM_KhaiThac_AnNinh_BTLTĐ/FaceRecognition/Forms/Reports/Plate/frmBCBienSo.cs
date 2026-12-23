@@ -989,6 +989,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
         DateTime EventDateTime_current = DateTime.Now;
         int MaSoDiemGS_current = 0;
         string TenCam_current = "";
+        int cameraId_current = 0;
         public void hienThongTin(DataGridViewRow row)
         {
             try
@@ -1016,6 +1017,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
                         EventDateTime_current = item.Source.EventDateTime;
                         MaSoDiemGS_current = item.Source.MaSoDiemGS;
                         TenCam_current = item.Source.ViTri;
+                        cameraId_current = item.Source.CamID;
 
 
                         DateTime dtTime = item.Source.EventDateTime;
@@ -1750,7 +1752,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
         private async void btnVmsVideo_Click(object sender, EventArgs e)
         {
             if (!PermissionGuard.Demand(PermissionGuard.VideoView)) return;
-            await VideoPlayback.XemVideoSuKien(MaSoDiemGS_current, TenCam_current, EventDateTime_current);
+            await VideoPlayback.XemVideoSuKien(MaSoDiemGS_current, TenCam_current, EventDateTime_current, cameraId_current);
         }
         #endregion
 

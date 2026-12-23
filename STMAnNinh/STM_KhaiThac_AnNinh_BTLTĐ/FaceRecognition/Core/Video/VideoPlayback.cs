@@ -80,11 +80,11 @@ namespace STM_KhaiThac_AnNinh.Core.Video
         /// (file chứa sự kiện đang ghi dở nên chưa có trong CSDL, hoặc mất file) thì báo chưa có video, KHÔNG ép VMS cắt file. Không phát
         /// nhầm cuối file cũ (trước đây vẫn phát file cũ ở giây vượt quá độ dài file nên xem không thấy gì).
         /// </summary>
-        public static async Task XemVideoSuKien(int maSoDiemGS, string tenCamera, DateTime thoiDiemSuKien)
+        public static async Task XemVideoSuKien(int maSoDiemGS, string tenCamera, DateTime thoiDiemSuKien, int cameraId)
         {
             try
             {
-                DataTable dt = await Task.Run(() => AppState.configs.Repo.RecordingFiles.GetLatestBefore(maSoDiemGS, thoiDiemSuKien, tenCamera));
+                DataTable dt = await Task.Run(() => AppState.configs.Repo.RecordingFiles.GetLatestBefore(maSoDiemGS, thoiDiemSuKien, tenCamera, cameraId));
                 DataRow dtr = (dt != null && dt.Rows.Count > 0) ? dt.Rows[0] : null;
                 if (dtr == null)
                 {
