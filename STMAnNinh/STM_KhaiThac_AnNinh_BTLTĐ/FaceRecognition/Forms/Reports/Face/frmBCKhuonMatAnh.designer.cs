@@ -102,6 +102,8 @@
             this.menuReview = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.cmiXacNhanXuLy = new System.Windows.Forms.ToolStripMenuItem();
             this.cmiGhiChu = new System.Windows.Forms.ToolStripMenuItem();
+            this.cmiKhoiPhuc = new System.Windows.Forms.ToolStripMenuItem();
+            this.chkXoaTam = new System.Windows.Forms.CheckBox();
             this.miExportExcel = new System.Windows.Forms.ToolStripMenuItem();
             this.miExportPdf = new System.Windows.Forms.ToolStripMenuItem();
             this.miExportCsv = new System.Windows.Forms.ToolStripMenuItem();
@@ -696,6 +698,7 @@
             this.flowFilter.Controls.Add(this.cellKinh);
             this.flowFilter.Controls.Add(this.cellHienThi);
             this.flowFilter.Controls.Add(this.chkGomNhom);
+            this.flowFilter.Controls.Add(this.chkXoaTam);
             this.flowFilter.Controls.Add(this.btnFind);
             this.flowFilter.Controls.Add(this.btnSort);
             this.flowFilter.Controls.Add(this.cellSapXep);
@@ -941,7 +944,7 @@
             // 
             // menuReview
             // 
-            this.menuReview.Items.AddRange(new System.Windows.Forms.ToolStripItem[] { this.cmiXacNhanXuLy, this.cmiGhiChu });
+            this.menuReview.Items.AddRange(new System.Windows.Forms.ToolStripItem[] { this.cmiXacNhanXuLy, this.cmiGhiChu, this.cmiKhoiPhuc });
             this.menuReview.Name = "menuReview";
             resources.ApplyResources(this.menuReview, "menuReview");
             // 
@@ -954,6 +957,23 @@
             // 
             this.cmiGhiChu.Name = "cmiGhiChu";
             resources.ApplyResources(this.cmiGhiChu, "cmiGhiChu");
+            // 
+            // cmiKhoiPhuc
+            // 
+            this.cmiKhoiPhuc.Name = "cmiKhoiPhuc";
+            this.cmiKhoiPhuc.Size = new System.Drawing.Size(164, 22);
+            this.cmiKhoiPhuc.Text = "Khôi phục";
+            this.cmiKhoiPhuc.Visible = false;
+            // 
+            // chkXoaTam
+            // 
+            this.chkXoaTam.AutoSize = true;
+            this.chkXoaTam.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.chkXoaTam.Margin = new System.Windows.Forms.Padding(0, 24, 14, 6);
+            this.chkXoaTam.Name = "chkXoaTam";
+            this.chkXoaTam.Text = "Xóa tạm";
+            this.chkXoaTam.UseVisualStyleBackColor = true;
+            this.chkXoaTam.CheckedChanged += new System.EventHandler(this.chkXoaTam_CheckedChanged);
             // 
             // cellSapXep
             // 
@@ -1079,6 +1099,8 @@
         private System.Windows.Forms.ContextMenuStrip menuReview;
         private System.Windows.Forms.ToolStripMenuItem cmiXacNhanXuLy;
         private System.Windows.Forms.ToolStripMenuItem cmiGhiChu;
+        private System.Windows.Forms.ToolStripMenuItem cmiKhoiPhuc;
+        private System.Windows.Forms.CheckBox chkXoaTam;
         private System.Windows.Forms.ToolStripMenuItem miExportExcel;
         private System.Windows.Forms.ToolStripMenuItem miExportPdf;
         private System.Windows.Forms.ToolStripMenuItem miExportCsv;

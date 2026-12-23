@@ -47,6 +47,8 @@
             this.label2 = new System.Windows.Forms.Label();
             this.cboNhom = new System.Windows.Forms.ComboBox();
             this.chkGomNhom = new System.Windows.Forms.CheckBox();
+            this.cmiKhoiPhuc = new System.Windows.Forms.ToolStripMenuItem();
+            this.chkXoaTam = new System.Windows.Forms.CheckBox();
             this.btnFind = new FontAwesome.Sharp.IconButton();
             this.label23 = new System.Windows.Forms.Label();
             this.txtTenNhanVienTimKiem = new System.Windows.Forms.TextBox();
@@ -186,9 +188,11 @@
             this.contextMenuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.cmiCopyAnh,
             this.cmiXoaDuLieu,
+            this.cmiKhoiPhuc,
             this.cmiXacNhanXuLy,
             this.cmiGhiChu});
             this.contextMenuStrip1.Name = "contextMenuStrip1";
+            this.contextMenuStrip1.Opening += new System.ComponentModel.CancelEventHandler(this.contextMenuStrip1_Opening);
             //
             // cmiCopyAnh
             //
@@ -202,6 +206,23 @@
             resources.ApplyResources(this.cmiXoaDuLieu, "cmiXoaDuLieu");
             this.cmiXoaDuLieu.Name = "cmiXoaDuLieu";
             this.cmiXoaDuLieu.Click += new System.EventHandler(this.cmiXoaDuLieu_Click);
+            // 
+            // cmiKhoiPhuc
+            // 
+            this.cmiKhoiPhuc.Name = "cmiKhoiPhuc";
+            this.cmiKhoiPhuc.Size = new System.Drawing.Size(164, 22);
+            this.cmiKhoiPhuc.Text = "Khôi phục";
+            this.cmiKhoiPhuc.Click += new System.EventHandler(this.cmiKhoiPhuc_Click);
+            // 
+            // chkXoaTam
+            // 
+            this.chkXoaTam.AutoSize = true;
+            this.chkXoaTam.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.chkXoaTam.Margin = new System.Windows.Forms.Padding(0, 24, 14, 6);
+            this.chkXoaTam.Name = "chkXoaTam";
+            this.chkXoaTam.Text = "Xóa tạm";
+            this.chkXoaTam.UseVisualStyleBackColor = true;
+            this.chkXoaTam.CheckedChanged += new System.EventHandler(this.chkXoaTam_CheckedChanged);
             //
             // cmiXacNhanXuLy
             //
@@ -988,6 +1009,7 @@
             this.flowFilter.Controls.Add(this.cellKinh);
             this.flowFilter.Controls.Add(this.cellHienThi);
             this.flowFilter.Controls.Add(this.chkGomNhom);
+            this.flowFilter.Controls.Add(this.chkXoaTam);
             this.flowFilter.Controls.Add(this.btnFind);
             this.flowFilter.Controls.Add(this.btnSort);
             this.flowFilter.Controls.Add(this.cellSapXep);
@@ -1410,6 +1432,8 @@
         private System.Windows.Forms.Label lblRegisteredFace;
         private System.Windows.Forms.ToolStripMenuItem btnCopyAnh;
         private System.Windows.Forms.CheckBox chkGomNhom;
+        private System.Windows.Forms.ToolStripMenuItem cmiKhoiPhuc;
+        private System.Windows.Forms.CheckBox chkXoaTam;
         private System.Windows.Forms.TextBox txtBietDanh;
         private System.Windows.Forms.Button btnHienChonTracking;
         private System.Windows.Forms.Button btnTracking;

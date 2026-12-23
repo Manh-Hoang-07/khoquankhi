@@ -45,6 +45,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
             STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.BindSortButton(btnSort, menuSort, cbxSapXep);
             Lang.Apply(this);
             tileMenu = new EventTileMenu(this, menuReview, cmiXacNhanXuLy, cmiGhiChu, message => pager.Status = message);
+            tileMenu.EnableTempDelete(flpDoiChieu, cmiKhoiPhuc, "sự kiện khuôn mặt", () => xacNhanXoa,
+                (tile, target, delete) => { idVuaDoi = target.Id; return EventReview.SetDeleted(target, delete, null); }, BoAnhVuaDoi);
+            if (ReportText.En) chkXoaTam.Text = "Temporarily deleted";
             if (ReportText.En) btnExport.Text = "Export file";
             PermissionGuard.ApplyTo(this);   // ẩn nút xuất dữ liệu nếu không có quyền
             ApplyLanguage();
@@ -224,7 +227,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
             try
             {
                 dataGridView1.Rows.Clear();
-                xacNhanXoa = false;
+                xacNhanXoa = chkXoaTam.Checked;
                 tongsoViPham = 0;
                 currentPage = 1;
                 refreshPagination();
@@ -543,7 +546,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
                         {
                             string bangDatabase = EventTables.Face;
                             var dieuKien = new List<EventCond>(commandStringDK);
-                            dieuKien.Add(new EventCond("isXoaTam", "=", false));
+                            dieuKien.Add(new EventCond("isXoaTam", "=", xacNhanXoa));
                             if (isCoGomNhom)
                                 dieuKien.Add(new EventCond("CountLapLai", "<", 1));
                             DataTable table = AppState.configs.Repo.Reports.CountByDate(bangDatabase, listDateTimeTimKiems[j].dateTimeFrom, listDateTimeTimKiems[j].dateTimeTo, dieuKien, true);
@@ -644,7 +647,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
                             dtTo = dateTo_timkiem;
 
                         var dieuKien2 = new List<EventCond>(commandStringDK);
-                        dieuKien2.Add(new EventCond("isXoaTam", "=", false));
+                        dieuKien2.Add(new EventCond("isXoaTam", "=", xacNhanXoa));
                         if (isCoGomNhom)
                             dieuKien2.Add(new EventCond("CountLapLai", "<", 1));
                         DataTable table = AppState.configs.Repo.Reports.Events(EventTables.Face, dtFrom, dtTo, dieuKien2, new[] { "ID", "IPMayXuLy", "EventDateTime", "TenNhanVien", "FileAnh", "FileAnhTrungKhop", "TenCam", "MaKhongMoCua" }, indexChonSapXep == 0);
@@ -738,6 +741,33 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
             {
                 MessageBox.Show(UserError.Text(ex));
             }
+        }
+
+        private void chkXoaTam_CheckedChanged(object sender, EventArgs e)
+        {
+            btnRunReport_Click(null, null);
+        }
+
+        long idVuaDoi;   // sự kiện vừa xóa tạm / khôi phục
+
+        // bỏ ảnh đó khỏi danh sách đã tải và trừ số đếm của ngày đang xem
+        private void BoAnhVuaDoi()
+        {
+            dsChiTietKhuonMat.RemoveAll(x => x.IdEvent == idVuaDoi);
+            tongsoViPham = dsChiTietKhuonMat.Count;
+            pagesCount = Math.Max(1, (int)Math.Ceiling(tongsoViPham * 1.0 / pageRows));
+            currentPage = Math.Min(currentPage, pagesCount);
+
+            var dong = dataGridView1.CurrentRow;
+            if (dong != null && dong.Index < dsTongHopKhuonMat.Count)
+            {
+                var ngay = dsTongHopKhuonMat[dong.Index];
+                ngay.countKhuonMat = Math.Max(0, ngay.countKhuonMat - 1);
+                dataGridView1.InvalidateRow(dong.Index);
+            }
+
+            rebindGridForPageChange();
+            refreshPagination();
         }
 
         #region che do phan trang
@@ -965,6 +995,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
                     case Keys.Enter:
                         btnRunReport_Click(null, null);
                         break;
+                    case Keys.Control | Keys.Delete:
+                        if (tileMenu.DeleteSelected()) return true;
+                        break;
 
                 }
             }
@@ -995,7 +1028,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
                 picLoading.Visible = true;
                 // điều kiện của lần tìm gần nhất (chưa tìm thì không có gì để xuất)
                 var source = new List<EventCond>(commandStringDK);
-                source.Add(new EventCond("isXoaTam", "=", false));
+                source.Add(new EventCond("isXoaTam", "=", xacNhanXoa));
                 if (isCoGomNhom) source.Add(new EventCond("CountLapLai", "<", 1));
                 DateTime from = dateFrom_timkiem, to = dateTo_timkiem;
                 long total = !hasSearched || from > to ? 0

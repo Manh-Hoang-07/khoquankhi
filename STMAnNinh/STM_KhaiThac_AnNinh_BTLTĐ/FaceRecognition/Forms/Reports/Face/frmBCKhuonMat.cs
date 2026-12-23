@@ -50,7 +50,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
             STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.FitHeight(panelFilter, flowFilter);
             STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.BindSortButton(btnSort, menuSort, cbxSapXep);
             Lang.Apply(this);
-            if (ReportText.En) cmiGhiChu.Text = "Note...";
+            if (ReportText.En) { cmiGhiChu.Text = "Note..."; cmiKhoiPhuc.Text = "Restore"; chkXoaTam.Text = "Temporarily deleted"; }
             ApplyLanguage();
             PermissionGuard.ApplyTo(this);   // ẩn nút xuất dữ liệu / xem video nếu không có quyền
         }
@@ -153,6 +153,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
                 chonKinh = cboKinh.SelectedIndex;
 
                 resetThongTin();
+                xacNhanXoa = chkXoaTam.Checked;
 
                 if (timkiemWorker.IsBusy)
                     timkiemWorker.CancelAsync();
@@ -252,6 +253,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
 
                 if (!timkiemWorker.IsBusy)
                 {
+                    chkXoaTam.Enabled = false;   // tải xong danh sách mới cho đổi tiếp
                     timkiemWorker.RunWorkerAsync();
                 }
 
@@ -298,7 +300,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
 
                 // Dữ liệu sự kiện khuôn mặt: bảng tbl_face_events (partition theo tháng), tìm một lượt cả khoảng thời gian
                 var dieuKien = new List<EventCond>(commandDK);
-                dieuKien.Add(new EventCond("isXoaTam", "=", false));
+                dieuKien.Add(new EventCond("isXoaTam", "=", xacNhanXoa));
                 tuNgayTimKiem = dateFrom;
                 denNgayTimKiem = dateTo;
                 sapXepGiamDan = indexSapXep == 0;
@@ -375,6 +377,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
         private void timkiemWorker_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
         {
             picLoading.Visible = false;
+            chkXoaTam.Enabled = true;
             tongsoBanGhi = (int)Math.Min(tongSoTimThay, int.MaxValue);
             if (tongsoBanGhi > 0)
                 pagesCount = Convert.ToInt32(Math.Ceiling(tongsoBanGhi * 1.0 / pageRows));
@@ -785,39 +788,85 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
 
         private void cmiXoaDuLieu_Click(object sender, EventArgs e)
         {
+            if (!xacNhanXoa) DoiTrangThaiXoaTam(true);
+        }
+
+        private void cmiKhoiPhuc_Click(object sender, EventArgs e)
+        {
+            if (xacNhanXoa) DoiTrangThaiXoaTam(false);
+        }
+
+        private void contextMenuStrip1_Opening(object sender, CancelEventArgs e)
+        {
+            cmiXoaDuLieu.Visible = !xacNhanXoa;
+            cmiKhoiPhuc.Visible = xacNhanXoa;
+        }
+
+        private void chkXoaTam_CheckedChanged(object sender, EventArgs e)
+        {
+            btnFind_Click(null, null);
+        }
+
+        /// <summary>Xóa tạm (xoa = true) hoặc khôi phục các dòng đang chọn.</summary>
+        private void DoiTrangThaiXoaTam(bool xoa)
+        {
             try
             {
-                if (AccessManager.currentUser.Has("event_report.delete"))
+                if (!AccessManager.currentUser.Has("event_report.delete"))
                 {
-                    frmQuestion frm = new frmQuestion();
-                    frm.Message = StaticPool.language != "en-US" ? "Bạn có chắc muốn xóa thông tin này ?" : "Are you sure you want to delete this information?";
-                    if (frm.ShowDialog() == DialogResult.OK && dataGridView.SelectedRows.Count > 0)
-                    {
-                        foreach (DataGridViewRow row in dataGridView.SelectedRows)
-                        {
-                            Int64 idFaceEvent = Convert.ToInt64(row.Cells["IDEventColumn"].Value.ToString());
-                            string bangEvent = dataGridView.CurrentRow.Cells["BangEventColumn"].Value.ToString();
-                            var sets = new Dictionary<string, object> { { "isXoaTam", true } };
-                            if (AppState.Database.Try(() => AppState.configs.Repo.Reports.UpdateEvent(bangEvent, idFaceEvent, sets)))
-                            {
-                                dataGridView.Rows.RemoveAt(row.Index);
-                            }
-                        }
-                    }
-                }
-                else
-                {
-                    frmMessage frm = new frmMessage();
-                    frm.Message = StaticPool.language != "en-US" ?  "Tài khoản của bạn không được quyền thao tác này" : "Your account is not authorized to do this";
-                    frm.ShowDialog(this);
+                    frmMessage msg = new frmMessage();
+                    msg.Message = ReportText.T("Tài khoản của bạn không được quyền thao tác này", "Your account is not authorized to do this");
+                    msg.ShowDialog(this);
+                    return;
                 }
 
-               
+                var rows = dataGridView.SelectedRows.Cast<DataGridViewRow>().ToList();
+                if (rows.Count == 0) return;
+
+                frmQuestion frm = new frmQuestion();
+                frm.Message = xoa
+                    ? string.Format(ReportText.T("Xóa tạm {0} bản ghi đã chọn? Có thể khôi phục lại ở mục \"Xóa tạm\".", "Temporarily delete {0} selected record(s)? They can be restored from \"Temporarily deleted\"."), rows.Count)
+                    : string.Format(ReportText.T("Khôi phục {0} bản ghi đã chọn?", "Restore {0} selected record(s)?"), rows.Count);
+                if (frm.ShowDialog() != DialogResult.OK) return;
+
+                int done = 0;
+                foreach (DataGridViewRow row in rows)
+                {
+                    var target = RowTarget(row);
+                    if (EventReview.SetDeleted(target, xoa, null))
+                    {
+                        dataGridView.Rows.Remove(row);
+                        done++;
+                    }
+                }
+
+                if (done > 0)
+                    ActivityLog.Record("report", xoa ? "event.delete" : "event.restore",
+                        (xoa ? "Xóa tạm " : "Khôi phục ") + done + " sự kiện khuôn mặt", permission: "event_report.delete");
+                if (done < rows.Count)
+                    MessageBox.Show(ReportText.T("Không lưu được bản ghi. Vui lòng thử lại.", "Could not save the record. Please try again."),
+                        StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+
+                if (dataGridView.CurrentRow != null) hienThongTin(dataGridView.CurrentRow);
+                else XoaThongTinChiTiet();
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong cmiXoaDuLieu_Click", ex);
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi xóa tạm / khôi phục sự kiện khuôn mặt", ex);
             }
+        }
+
+        // danh sách hết dòng: bỏ ảnh và thông tin của sự kiện vừa chuyển đi
+        private void XoaThongTinChiTiet()
+        {
+            UiHelper.SetControlPropertyValue(txtTenNhanVien, "Text", "");
+            UiHelper.SetControlPropertyValue(txtVuViec, "Text", "");
+            UiHelper.SetControlPropertyValue(txtBietDanh, "Text", "");
+            UiHelper.SetControlPropertyValue(txtDonViCanCanhBao, "Text", "");
+            UiHelper.SetImagePictureBox(picKhuonMatDK, null);
+            UiHelper.SetImagePictureBox(picKhuonMat, null);
+            UiHelper.SetImagePictureBox(picAnh, null);
+            panelXemAnh.Visible = false;
         }
 
         // chuột phải thì chọn luôn dòng đó, để menu làm đúng sự kiện đang chỉ vào
@@ -1515,6 +1564,11 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
                     case Keys.F12:
                         tssKiemDuyetKM_Click(null, null);
                         break;
+                    case Keys.Control | Keys.Delete:
+                        // phím tắt ẩn: xóa tạm dòng đang chọn (chỉ khi đang đứng trên danh sách)
+                        if (!dataGridView.ContainsFocus) break;
+                        cmiXoaDuLieu_Click(null, null);
+                        return true;
 
                 }
             }
