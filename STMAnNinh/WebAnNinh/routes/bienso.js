@@ -670,13 +670,6 @@ router.post("/bienso", isLoggedIn, yeuCau("bienSo"), function(req, res){
 //              });
 //            }
 
-            mustNOTtimkiem.push({
-                match: { maSoDiemGS: 47 }
-            });
-            mustNOTtimkiem.push({
-                match: { maSoDiemGS: 48 }
-            });
-
             reqbody.lblThongTin = lblThongTin;
 
             var monthFrom = datefrom_DateTime.month();
