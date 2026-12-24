@@ -8,7 +8,8 @@ var express     = require("express"),
 var router      = express.Router();
 const middleware = require("../middleware");
 const { vmsVideoLink } = require("../utils/vms");
-const { formatGps, imageLink: GetLinkAnh } = require("../utils/media");
+const { formatGps, imageLink: GetLinkAnh, processingMediaLink } = require("../utils/media");
+const alertVideoLog = require("../utils/alertVideoLog");
 const { isLoggedIn } = middleware;
 const { yeuCau } = require("../middleware/quyen");
 var MobileDetect = require('mobile-detect');
@@ -202,6 +203,19 @@ async function baocaoanninhTimKiem(req, res, typeKey, dateFrom, dateTo, cameraIn
                 tencam = tencam.substr(0, 22)
             }
         }
+        var alertVideoPath = r.FileAnh ? processingMediaLink(r.FileAnh, ipMayXuLy) + '.mp4' : '';
+        var alertVideoRoute = alertVideoPath.indexOf('/remote-media/') === 0 ? 'remote_proxy'
+            : (/^[A-Za-z]:[\\/]/.test(alertVideoPath) ? 'unmapped_source_path' : (alertVideoPath ? 'local_static' : 'none'));
+        alertVideoLog[r.FileAnh ? 'info' : 'warn'](
+            r.FileAnh ? 'event.video_link_created' : 'event.video_source_missing',
+            {
+                eventId: r.ID,
+                eventAt: db.formatTime(r.EventDateTime, 'YYYY-MM-DD HH:mm:ss'),
+                processingHost: ipMayXuLy || '',
+                sourceImage: r.FileAnh || '',
+                route: alertVideoRoute
+            }
+        );
         viphamHienThis.push({
             ID: r.ID,
             LoaiBaoCao: loaiBaoCao,
@@ -212,6 +226,7 @@ async function baocaoanninhTimKiem(req, res, typeKey, dateFrom, dateTo, cameraIn
             // Danh sách ưu tiên ảnh cắt đối tượng; chỉ dùng ảnh toàn cảnh nếu sự kiện cũ thiếu ảnh cắt.
             anninhPath: GetLinkAnh(r.FileAnh || r.FileAnhGoc, ipMayXuLy, isIPNoiMang),
             Gps: formatGps(r.ViDo, r.KinhDo),
+            AlertVideoPath: alertVideoPath,
             RecordingPath: await vmsVideoLink({ point: r.PointCode, camera: r.indexCamera, name: r.ViTri, ip: r.IPMayXuLy, at: db.formatTime(r.EventDateTime, 'YYYY-MM-DD HH:mm:ss') }),
             TenCam: tencam,
             LaneLocation: r.ViTri,

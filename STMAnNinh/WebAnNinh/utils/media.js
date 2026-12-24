@@ -32,7 +32,7 @@ function signHost(host) {
 
 // "D:\\DuLieuAnh\\2026_...\\a.jpg" -> link cho trình duyệt. Giống phần mềm: sự kiện của máy xử lý khác thì lấy
 // http://<máy xử lý>:85/<phần sau thư mục DuLieuAnh*>, ở đây web tải hộ qua /remote-media (xem routes/media.js).
-function imageLink(path, host) {
+function mediaLink(path, host, useImageServer) {
     if (typeof path !== 'string' || !path) return '';
     // thư mục lưu do người dùng chọn, tên gì cũng được: lấy từ thư mục tháng trở đi
     var m = path.match(/^([A-Za-z]:(?:[\\/]+[^\\/]+)*?)[\\/]+((?:AnhDangKy[\\/]+)?\d{4}_Thang_\d{2}[\\/].+)$/i);
@@ -41,10 +41,18 @@ function imageLink(path, host) {
         m = [m[0], m[2]];
     } else m = path.match(/^[A-Za-z]:[\\/]+DuLieuAnh[A-Za-z]*[\\/]+(.+)$/i);
     if (!m) return path;
-    var server = imageServer();
+    var server = useImageServer ? imageServer() : '';
     host = server || String(host || '').trim();
     if (!server && (isThisMachine(host) || !HOST_PORT.test(host))) return m[1];
     return '/remote-media/' + host + '/' + signHost(host) + '/' + m[1].split(/[\\/]+/).map(encodeURIComponent).join('/');
+}
+
+function imageLink(path, host) {
+    return mediaLink(path, host, true);
+}
+
+function processingMediaLink(path, host) {
+    return mediaLink(path, host, false);
 }
 
 // chiều ngược lại, cho dịch vụ khuôn mặt (nhận đường dẫn trên đĩa của máy xử lý)
@@ -92,4 +100,4 @@ function videoOfImage(imageLink) {
     return imageLink ? imageLink + '.mp4' : '';
 }
 
-module.exports = { formatGps, videoOfImage, imageLink, diskPath, signHost, serveStored };
+module.exports = { formatGps, videoOfImage, imageLink, processingMediaLink, diskPath, signHost, serveStored };

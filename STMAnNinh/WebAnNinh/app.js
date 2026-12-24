@@ -36,6 +36,7 @@ app.set("views", path.join(__dirname, "views"));
 app.set("view engine", "ejs");
 app.locals.imageLink = require("./utils/media").imageLink;
 app.locals.mapEnabled = !!require("./utils/map").tileTemplate(process.env.MAP_URL);
+const alertVideoLog = require('./utils/alertVideoLog');
 // chỉ công khai thư mục public/ và đúng các thư mục thư viện giao diện đang dùng (không công khai mã nguồn, cấu hình, chứng chỉ)
 app.use(express.static(path.join(__dirname, 'public')));
 [
@@ -43,6 +44,22 @@ app.use(express.static(path.join(__dirname, 'public')));
     'datatables.net/js', 'datatables.net-bs/js', 'datatables.net-dt/css', 'datatables.net-dt/images'
 ].forEach(function (dir) {
     app.use('/node_modules/' + dir, express.static(path.join(__dirname, 'node_modules', dir)));
+});
+app.use(function (req, res, next) {
+    if ((req.method === 'GET' || req.method === 'HEAD') && /\.mp4$/i.test(req.path) &&
+        !/^\/(?:remote-media|vms-video)\//i.test(req.path)) {
+        var startedAt = Date.now();
+        res.on('finish', function () {
+            alertVideoLog.info('local.response_completed', {
+                method: req.method,
+                file: req.path,
+                statusCode: res.statusCode,
+                contentLength: res.getHeader('content-length') || '',
+                durationMs: Date.now() - startedAt
+            });
+        });
+    }
+    next();
 });
 //day file anh su kien len mang
 app.use(express.static('C:/DuLieuAnh/'));

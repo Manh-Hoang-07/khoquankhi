@@ -21,8 +21,35 @@
 //   IP_KHUONMAT_LAN/_INTERNET, IP_ANNINH_..., IP_DENDO_..., IP_BIENSO_...   địa chỉ máy ảnh khi truy cập từ ngoài mạng nội bộ
 //   IP_VMS1_LAN/_INTERNET ... IP_VMS7_...                                   tương tự, cho link xem lại video
 // đọc .env và giải mã các giá trị bí mật (utils/secrets.js)
-try { require('./utils/secrets').loadEnv(); }
-catch (err) { console.error(err.message); process.exit(1); }
+const fs = require('fs');
+const path = require('path');
+const secrets = require('./utils/secrets');
+const vmsLog = require('./utils/vmsLog');
+try {
+    secrets.loadEnv();
+    var e = process.env;
+    vmsLog.info('startup.config_loaded', {
+        baseDir: secrets.baseDir,
+        envFileExists: fs.existsSync(path.join(secrets.baseDir, '.env')),
+        masterKeyExists: fs.existsSync(path.join(secrets.baseDir, 'key', 'master.key')),
+        vmsHost: e.VMS_HOST || '',
+        vmsApiPort: e.VMS_API_PORT || '10243',
+        vmsRecordPort: e.VMS_RECORD_PORT || '10248',
+        vmsUserConfigured: !!e.VMS_USER,
+        vmsApiPasswordConfigured: !!e.VMS_PASSWORD,
+        vmsDbHost: e.VMS_PGHOST || e.PGHOST || '',
+        vmsDbPort: e.VMS_PGPORT || e.PGPORT || '',
+        vmsDbName: e.VMS_PGDATABASE || 'vms',
+        vmsDbUser: e.VMS_PGUSER || e.PGUSER || '',
+        vmsDbHostSource: e.VMS_PGHOST ? 'VMS_PGHOST' : 'PGHOST',
+        vmsDbPasswordSource: e.VMS_PGPASSWORD ? 'VMS_PGPASSWORD' : (e.PGPASSWORD ? 'PGPASSWORD' : 'missing'),
+        vmsDbPasswordConfigured: !!(e.VMS_PGPASSWORD || e.PGPASSWORD)
+    });
+} catch (err) {
+    vmsLog.error('startup.config_failed', { message: err.message });
+    console.error(err.message);
+    process.exit(1);
+}
 
 const REQUIRED = ['PGHOST', 'PGPORT', 'PGDATABASE', 'PGUSER', 'PGPASSWORD', 'SESSION_SECRET', 'JWT_SECRET', 'FACE_API_KEY', 'ES_USER', 'ES_PASSWORD'];
 

@@ -38,6 +38,6 @@
 
     // chỉ khói cháy, đám đông, ngã, vũ khí được máy xử lý tự ghi video (như phần mềm)
     var coGhiVideo = ['khoichay', 'damdong', 'nga', 'vukhi'].indexOf(tenbangsql) !== -1;
-    setEventVideos(nut.data('video'), coGhiVideo && anh ? anh + '.mp4' : '', nut.data('gps'));
+    setEventVideos(nut.data('video'), coGhiVideo ? (nut.data('alert-video') || '') : '', nut.data('gps'));
   });
 </script>

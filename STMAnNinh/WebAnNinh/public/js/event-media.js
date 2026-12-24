@@ -33,8 +33,37 @@
         if (url && url.indexOf('?from=') > 0) fetch(url, { method: 'HEAD' }).catch(function () {});
     }
 
+    function reportPlaybackDiagnostic(source, reason, extra) {
+        var context = source.context || {};
+        var error = video.error;
+        var errorMessage = error && error.message ? String(error.message)
+            .replace(/(\/(?:vms-video|remote-media)\/[^/\s]+\/)[a-f0-9]{16}\//gi, '$1[redacted]/')
+            .replace(/([?&]token=)[^&\s]+/gi, '$1[redacted]')
+            .slice(0, 300) : '';
+        var detail = {
+            mediaType: source.mediaType || 'vms',
+            reason: reason,
+            eventId: context.eventId || '',
+            pointCode: context.pointCode || '',
+            eventCameraId: context.eventCameraId || '',
+            eventAt: context.eventAt || '',
+            statusCode: extra && extra.statusCode || '',
+            errorName: extra && extra.errorName || '',
+            errorCode: error && error.code || '',
+            errorMessage: errorMessage,
+            networkState: video.networkState,
+            readyState: video.readyState
+        };
+        fetch('/media-playback-diagnostic', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify(detail),
+            keepalive: true
+        }).catch(function () {});
+    }
+
     // gọi khi mở cửa sổ (xóa dữ liệu của sự kiện trước) và khi có đường dẫn video / tọa độ
-    window.setEventMedia = function (videoUrl, gps) {
+    window.setEventMedia = function (videoUrl, gps, keepVideoButton, context) {
         eventVersion++;
         resetVideoButtons();
         showImage();
@@ -42,9 +71,15 @@
         video.removeAttribute('autoplay');
         video.removeAttribute('src');
         video.preload = 'none';
-        sources.btnVideo = { url: videoUrl, missing: 'Chưa có video cho sự kiện này.' };
+        sources.btnVideo = {
+            url: videoUrl,
+            missing: keepVideoButton ? 'Không tìm thấy video VMS cho sự kiện này.' : 'Chưa có video cho sự kiện này.',
+            checkPartial: false,
+            mediaType: context && context.mediaType || 'vms',
+            context: context || {}
+        };
         precut(videoUrl);
-        $('#btnVideo').toggle(!!videoUrl);
+        $('#btnVideo').toggle(!!videoUrl || !!keepVideoButton);
         gps = String(gps || '').trim();
         $('#divGps_modal').prop('hidden', gps === '');
         showLocation(gps);
@@ -53,9 +88,15 @@
     // cửa sổ an ninh có 2 nút: video máy ghi hình (VMS) và video cảnh báo do máy xử lý ghi
     // alertUrl rỗng: loại cảnh báo không tự ghi video
     window.setEventVideos = function (vmsUrl, alertUrl, gps) {
-        window.setEventMedia(alertUrl, gps);
+        window.setEventMedia(alertUrl, gps, false, { mediaType: 'alert' });
         sources.btnVideo.missing = 'Chưa có video cảnh báo cho sự kiện này (có thể đang ghi dở, thử lại sau ít phút).';
-        sources.btnVideoVms = { url: vmsUrl, missing: 'Không có video VMS cho sự kiện này (không tìm thấy file ghi hình, hoặc web chưa kết nối được máy ghi hình).' };
+        sources.btnVideo.checkPartial = true;
+        sources.btnVideoVms = {
+            url: vmsUrl,
+            missing: 'Không có video VMS cho sự kiện này (không tìm thấy file ghi hình, hoặc web chưa kết nối được máy ghi hình).',
+            mediaType: 'vms',
+            context: {}
+        };
         precut(vmsUrl);
     };
 
@@ -99,7 +140,11 @@
         var watching = shown === id && !video.hidden;
         showImage();
         if (watching || !sources[id]) return;
-        if (!sources[id].url) { alert(sources[id].missing); return; }
+        if (!sources[id].url) {
+            reportPlaybackDiagnostic(sources[id], 'url_missing');
+            alert(sources[id].missing);
+            return;
+        }
         var version = eventVersion;
         var control = document.getElementById(id);
         control.disabled = true;
@@ -107,17 +152,21 @@
         try {
             var response = await fetch(sources[id].url, { method: 'HEAD', cache: 'no-store' });
             if (version !== eventVersion) return;
-            if (response.status !== 200) {
+            if ([200, 206].indexOf(response.status) === -1) {
+                reportPlaybackDiagnostic(sources[id], 'preflight_http', { statusCode: response.status });
                 var recording = false;
-                try {
-                    var partial = await fetch(sources[id].url + '.part.mp4', { method: 'HEAD', cache: 'no-store' });
-                    recording = partial.status === 200;
-                } catch (e) { /* video không sẵn sàng */ }
+                if (sources[id].checkPartial) {
+                    try {
+                        var partial = await fetch(sources[id].url + '.part.mp4', { method: 'HEAD', cache: 'no-store' });
+                        recording = partial.status === 200;
+                    } catch (e) { /* video không sẵn sàng */ }
+                }
                 if (version === eventVersion)
                     alert(recording ? 'Video cảnh báo đang được ghi, hãy thử lại sau ít phút.' : sources[id].missing);
                 return;
             }
         } catch (e) {
+            reportPlaybackDiagnostic(sources[id], 'preflight_failed', { errorName: e.name || '' });
             if (version === eventVersion) alert(sources[id].missing);
             return;
         } finally {
@@ -132,7 +181,9 @@
         control.textContent = 'Đang tải video...';
         video.load();
         var playing = video.play();
-        if (playing && playing.catch) playing.catch(function () {});
+        if (playing && playing.catch) playing.catch(function (e) {
+            reportPlaybackDiagnostic(sources[id], 'play_rejected', { errorName: e && e.name || '' });
+        });
     };
 
     video.addEventListener('loadeddata', function () {
@@ -142,6 +193,7 @@
     // chưa có file video (camera chưa cấu hình ghi hình, hoặc đang ghi dở): quay lại ảnh và báo
     video.addEventListener('error', function () {
         if (!shown || video.hidden) return;
+        reportPlaybackDiagnostic(sources[shown], 'video_error');
         var message = sources[shown].missing;
         showImage();
         alert(message);

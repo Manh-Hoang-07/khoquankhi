@@ -9,7 +9,7 @@ var router      = express.Router();
 const middleware = require("../middleware");
 const { vmsVideoLink } = require("../utils/vms");
 const catalog = require("../db/catalog");
-const { formatGps, videoOfImage, imageLink: GetLinkAnh } = require("../utils/media");
+const { formatGps, imageLink: GetLinkAnh } = require("../utils/media");
 const { isLoggedIn, isLoggedInApi } = middleware;
 const { yeuCau, duocDung } = require("../middleware/quyen");
 const { searchPage } = require("../utils/eventPage");
@@ -808,6 +808,14 @@ async function LayThongTinTuElasticSearch (req, res, caulenh) {
                  mauxe = "hồng";
              }
          }
+        var eventAt = moment.parseZone(biensos.eventDateTime).format("YYYY-MM-DD HH:mm:ss");
+        var videoEvent = {
+            eventId: parseInt(req.body.idevent, 10) || '',
+            pointCode: biensos.maSoDiemGS || '',
+            eventCameraId: biensos.camID || '',
+            eventAt: eventAt,
+            mediaType: 'vms'
+        };
         var traloi = {
            mauBien : maubien,
            mauXe : mauxe,
@@ -816,9 +824,10 @@ async function LayThongTinTuElasticSearch (req, res, caulenh) {
            diaChiDoiTuong: biensos.diaChiDoiTuong,
            ghiChuDoiTuong: biensos.ghiChuDoiTuong,
            donVi: biensos.donVi,
-           // giống phần mềm khai thác: video là <ảnh toàn cảnh>.mp4; tọa độ lấy theo sự kiện, thiếu thì lấy của điểm giám sát
-           fileRec: await vmsVideoLink({ point: biensos.maSoDiemGS, camera: biensos.camID, name: biensos.viTri, ip: biensos.iPMay,
-                                        at: moment(biensos.eventDateTime).format("YYYY-MM-DD HH:mm:ss") }) || (biensos.pathImageToanCanh ? videoOfImage(GetLinkAnh(biensos.pathImageToanCanh, biensos.iPMay, isIPNoiMang)) : ""),
+           // Biển số xem video VMS; không fallback sang video máy xử lý nếu không tìm được file VMS.
+           fileRec: await vmsVideoLink({ point: biensos.maSoDiemGS, camera: biensos.camID, name: biensos.viTri,
+                                        at: eventAt, eventId: videoEvent.eventId, source: 'plate' }),
+           videoEvent: videoEvent,
            gps: formatGps(biensos.viDo, biensos.kinhDo) || await toaDoDiemGS(biensos.maSoDiemGS),
            deltaTime : 0
         }

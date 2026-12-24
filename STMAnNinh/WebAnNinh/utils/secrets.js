@@ -7,7 +7,7 @@ const fs = require('fs');
 const path = require('path');
 
 const PREFIX = 'enc:';
-const SECRET_NAMES = ['PGPASSWORD', 'SESSION_SECRET', 'JWT_SECRET', 'WEB_AES_KEY', 'WEB_AES_IV', 'FACE_API_KEY', 'ES_PASSWORD', 'VMS_PASSWORD'];
+const SECRET_NAMES = ['PGPASSWORD', 'SESSION_SECRET', 'JWT_SECRET', 'WEB_AES_KEY', 'WEB_AES_IV', 'FACE_API_KEY', 'ES_PASSWORD', 'VMS_PASSWORD', 'VMS_PGPASSWORD'];
 
 // thư mục chứa .env, key\, ssl\, configFile\: cạnh .exe khi đã build, cạnh app.js khi chạy từ source
 const packaged = !!process.pkg;

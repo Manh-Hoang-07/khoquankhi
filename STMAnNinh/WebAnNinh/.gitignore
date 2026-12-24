@@ -6,3 +6,7 @@ configFile/features.json
 
 # ban build .exe (build-exe.ps1)
 dist/
+vms.log
+vms.log.old
+alert-video.log
+alert-video.log.old
