@@ -344,7 +344,7 @@ namespace STM_CanhBao.Controls.Devices
             }
         }
 
-        // Kết nối TCP tới cổng RTSP (2554): bằng chứng cứng hơn ICMP, không bị chặn bởi firewall ICMP
+        // Kết nối TCP tới cổng RTSP (mặc định 554): bằng chứng cứng hơn ICMP, không bị chặn bởi firewall ICMP
         static async Task<bool> PortOpen(string ip, int port)
         {
             try
@@ -363,7 +363,7 @@ namespace STM_CanhBao.Controls.Devices
         }
 
         // Kết nối được coi là OK khi ICMP thông HOẶC cổng RTSP mở được (nhiều camera chặn ICMP)
-        // Tách host và port từ ô địa chỉ: chấp nhận 'ip', 'ip:port' (ví dụ 14.248.94.114:2554); mặc định 2554
+        // Tách host và port từ ô địa chỉ: chấp nhận 'ip', 'ip:port' (ví dụ 14.248.94.114:554); mặc định 554
         static string TachHost(string diaChi)
         {
             if (string.IsNullOrEmpty(diaChi)) return diaChi;
@@ -371,7 +371,7 @@ namespace STM_CanhBao.Controls.Devices
             return vt > 0 ? diaChi.Substring(0, vt) : diaChi;
         }
 
-        static int TachPort(string diaChi, int macDinh = 2554)
+        static int TachPort(string diaChi, int macDinh = 554)
         {
             if (string.IsNullOrEmpty(diaChi)) return macDinh;
             int vt = diaChi.LastIndexOf(':');
@@ -380,7 +380,7 @@ namespace STM_CanhBao.Controls.Devices
             return int.TryParse(diaChi.Substring(vt + 1), out port) && port > 0 && port <= 65535 ? port : macDinh;
         }
 
-        // Kết nối OK khi ICMP thông HOẶC cổng TCP (port lấy từ 'ip:port', mặc định 2554) mở được
+        // Kết nối OK khi ICMP thông HOẶC cổng TCP (port lấy từ 'ip:port', mặc định 554) mở được
         static async Task<bool> KetNoiCamOk(CabinetCameraObject cam)
         {
             if (await PingOk(TachHost(cam.IP))) return true;
@@ -418,7 +418,7 @@ namespace STM_CanhBao.Controls.Devices
                 }
                 mqtt_TuKyThuat_Object.trangThaiAdam = tongHopBoIO;
 
-                // camera: ping ICMP hoặc TCP 2554 song song (chỉ chứng minh KẾT NỐI); hoạt động suy ra từ tbl_camera_status do CMS-AIS ghi
+                // camera: ping ICMP hoặc TCP port khai báo song song (chỉ chứng minh KẾT NỐI); hoạt động suy ra từ tbl_camera_status do CMS-AIS ghi
                 Task<bool>[] pings = camRows.Select(c => KetNoiCamOk(c.Cam)).ToArray();
                 if (pings.Length > 0) Task.WaitAll(pings);
                 var camStatus = DocCameraStatus();
