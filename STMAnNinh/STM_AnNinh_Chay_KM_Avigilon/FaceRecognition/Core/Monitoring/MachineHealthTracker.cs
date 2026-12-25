@@ -224,22 +224,21 @@ namespace STM_AnNinh.Core.Monitoring
                     healthDb.Execute("delete from tbl_camera_status where machine_id = @id", new { id = machineId });
                     return;
                 }
-                // dùng table-valued qua unnest: truyền mảng giá trị, 1 round-trip
+                // dùng table-valued qua unnest: truyền mảng giá trị, 1 round-trip.
+                // Mảng có kiểu thật (int[], DateTime?[], string[]) được Npgsql tự suy ra kiểu;
+                // tuyệt đối không dùng Object[] vì Npgsql không suy được kiểu.
+                int[] ids = list.Select(x => x.Key).ToArray();
+                DateTime?[] frames = list.Select(x => x.Value.lastFrameTicks > 0 ? (DateTime?)new DateTime(x.Value.lastFrameTicks, DateTimeKind.Utc) : null).ToArray();
+                string[] errs = list.Select(x => x.Value.lastError).ToArray();
                 healthDb.Execute(
                     "insert into tbl_camera_status (camera_id, machine_id, last_frame_at, last_error, enable, updated_at)" +
-                    " select v.camera_id, @id, v.last_frame_at, v.last_error, true, now() from unnest(@ids::integer[], @frames::timestamp[], @errs::text[]) as v(camera_id, last_frame_at, last_error)" +
+                    " select v.camera_id, @id, v.last_frame_at, v.last_error, true, now() from unnest(@ids, @frames, @errs) as v(camera_id, last_frame_at, last_error)" +
                     " on conflict (camera_id) do update set last_frame_at = excluded.last_frame_at, last_error = excluded.last_error, enable = true, updated_at = now()",
-                    new
-                    {
-                        id = machineId,
-                        ids = list.Select(x => x.Key).ToArray(),
-                        frames = list.Select(x => x.Value.lastFrameTicks > 0 ? (object)new DateTime(x.Value.lastFrameTicks, DateTimeKind.Utc) : DBNull.Value).ToArray(),
-                        errs = list.Select(x => (object)x.Value.lastError ?? DBNull.Value).ToArray(),
-                    });
+                    new { id = machineId, ids, frames, errs });
                 // xóa camera đã tắt/gỡ khỏi bảng
                 healthDb.Execute(
                     "delete from tbl_camera_status where machine_id = @id and camera_id <> all(@ids::integer[])",
-                    new { id = machineId, ids = list.Select(x => x.Key).ToArray() });
+                    new { id = machineId, ids });
             }
             catch (Exception ex)
             {

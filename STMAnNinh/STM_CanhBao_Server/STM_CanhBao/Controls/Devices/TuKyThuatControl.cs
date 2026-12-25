@@ -185,18 +185,32 @@ namespace STM_CanhBao.Controls.Devices
         private void SetDot(ItemRow row, int hoatDong, string bangChung)
         {
             if (row == null || row.Dot == null) return;
-            row.Dot.ForeColor = hoatDong == 2 ? Color.LimeGreen : (hoatDong == 1 ? Color.Red : Color.Silver);
+            Color mau = hoatDong == 2 ? Color.LimeGreen : (hoatDong == 1 ? Color.Red : Color.Silver);
             string tip = hoatDong == 2 ? "Đang hoạt động" : (hoatDong == 1 ? "Có tín hiệu lỗi" : "Chưa đủ dữ liệu kết luận");
             if (!string.IsNullOrEmpty(bangChung)) tip += ": " + bangChung;
-            tipDevices.SetToolTip(row.Dot, tip);
+            // gọi từ luồng nền (BackgroundWorker): mọi thao tác control phải về luồng giao diện
+            this.SafeInvoke(ct =>
+            {
+                ct.SetDot(row, mau, tip);
+            });
         }
 
-        /// <summary>Gắn tooltip cho dòng (chấm hoạt động + cả label).</summary>
+        /// <summary>Gắn tooltip cho dòng (chấm hoạt động + cả label); an toàn khi gọi từ luồng nền.</summary>
         private void SetRowTooltip(ItemRow row, string tip)
         {
             if (row == null) return;
-            if (row.Dot != null) tipDevices.SetToolTip(row.Dot, tip);
-            if (row.Lbl != null) tipDevices.SetToolTip(row.Lbl, tip);
+            this.SafeInvoke(ct =>
+            {
+                if (row.Dot != null) tipDevices.SetToolTip(row.Dot, tip);
+                if (row.Lbl != null) tipDevices.SetToolTip(row.Lbl, tip);
+            });
+        }
+
+        // phần vẽ thật, chỉ chạy trên luồng giao diện
+        private void SetDot(ItemRow row, Color mau, string tip)
+        {
+            row.Dot.ForeColor = mau;
+            tipDevices.SetToolTip(row.Dot, tip);
         }
 
         /// <summary>
