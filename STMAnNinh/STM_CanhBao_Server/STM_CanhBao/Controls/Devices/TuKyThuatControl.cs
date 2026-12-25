@@ -28,16 +28,28 @@ namespace STM_CanhBao.Controls.Devices
     {
         const int RowHeight = 24;
 
-        // Một dòng hiển thị (biểu tượng + tên) và trạng thái gửi MQTT tương ứng
+        // Một dòng hiển thị (biểu tượng + tên + chấm hoạt động) và trạng thái gửi MQTT tương ứng
         class ItemRow
         {
             public PictureBox Pic;
             public Label Lbl;
+            public Label Dot;      // chấm "hoạt động": xám = chưa biết, vàng = thiếu bằng chứng, xanh = đang hoạt động, đỏ = có lỗi
             public MQTT_TrangThaiThietBi Mq;
         }
         class ModuleRow : ItemRow { public IoModuleObject Module; }
         class AlarmRow : ItemRow { public AlarmPointObject Point; public IoModuleObject Module; }
         class CamRow : ItemRow { public CabinetCameraObject Cam; }
+
+        // dòng dữ liệu đọc từ tbl_camera_status (CMS-AIS ghi), khớp theo IP camera
+        class CamStatusRow
+        {
+            public int camera_id { get; set; }
+            public string video_source { get; set; }
+            public DateTime? last_frame_at { get; set; }
+            public string last_error { get; set; }
+        }
+
+        private readonly ToolTip tipDevices = new ToolTip();
 
         readonly List<ModuleRow> moduleRows = new List<ModuleRow>();
         readonly List<AlarmRow> alarmRows = new List<AlarmRow>();
@@ -94,6 +106,8 @@ namespace STM_CanhBao.Controls.Devices
                 var row = new ModuleRow { Module = m };
                 AddRow(row, "Bộ IO " + m.ToString(), ref y);
                 row.Mq = new MQTT_TrangThaiThietBi { ten = m.Name, ip = m.IP, trangThai = 0 };
+                row.Mq.ketNoi = 0;
+                row.Mq.hoatDong = 0;
                 mqtt_TuKyThuat_Object.boIO.Add(row.Mq);
                 moduleRows.Add(row);
             }
@@ -104,6 +118,8 @@ namespace STM_CanhBao.Controls.Devices
                 var row = new AlarmRow { Point = a, Module = IoModuleService.GetIoModule(a.IoModuleID) };
                 AddRow(row, a.Name, ref y);
                 row.Mq = new MQTT_TrangThaiThietBi { ten = a.Name, ip = row.Module != null ? row.Module.IP : "", trangThai = 0 };
+                row.Mq.ketNoi = 0;
+                row.Mq.hoatDong = 0;
                 mqtt_TuKyThuat_Object.baoDong.Add(row.Mq);
                 alarmRows.Add(row);
             }
@@ -115,6 +131,8 @@ namespace STM_CanhBao.Controls.Devices
                 var row = new CamRow { Cam = c };
                 AddRow(row, c.Name, ref y);
                 row.Mq = new MQTT_TrangThaiThietBi { ten = c.Name, ip = c.IP, trangThai = 0 };
+                row.Mq.ketNoi = 0;
+                row.Mq.hoatDong = 0;
                 mqtt_TuKyThuat_Object.cam.Add(row.Mq);
                 camRows.Add(row);
             }
@@ -139,13 +157,60 @@ namespace STM_CanhBao.Controls.Devices
             row.Lbl.Font = new Font("Times New Roman", 12F, FontStyle.Regular, GraphicsUnit.Point, ((byte)(0)));
             row.Lbl.ForeColor = Color.Black;
             row.Lbl.Location = new Point(37, y + 3);
-            row.Lbl.Size = new Size(200, 21);
+            row.Lbl.Size = new Size(178, 21);
             row.Lbl.Text = text;
+
+            // chấm hoạt động bên phải dòng: icon chính (Pic) chỉ nói KẾT NỐI, chấm này nói HOẠT ĐỘNG
+            row.Dot = new Label();
+            row.Dot.Location = new Point(221, y + 7);
+            row.Dot.Size = new Size(12, 12);
+            row.Dot.Font = new Font("Microsoft Sans Serif", 9F);
+            row.Dot.Text = "●";
+            row.Dot.ForeColor = Color.Silver;
+            row.Dot.TextAlign = ContentAlignment.MiddleCenter;
 
             pnlItems.Controls.Add(row.Pic);
             pnlItems.Controls.Add(row.Lbl);
+            pnlItems.Controls.Add(row.Dot);
             y += RowHeight;
         }
+
+        /// <summary>Vẽ chấm hoạt động của một dòng theo trường hoatDong trong payload MQTT (0 xám, 1 đỏ, 2 xanh).</summary>
+        private void SetDot(ItemRow row, int hoatDong, string bangChung)
+        {
+            if (row == null || row.Dot == null) return;
+            row.Dot.ForeColor = hoatDong == 2 ? Color.LimeGreen : (hoatDong == 1 ? Color.Red : Color.Silver);
+            string tip = hoatDong == 2 ? "Đang hoạt động" : (hoatDong == 1 ? "Có tín hiệu lỗi" : "Chưa đủ dữ liệu kết luận");
+            if (!string.IsNullOrEmpty(bangChung)) tip += ": " + bangChung;
+            tipDevices.SetToolTip(row.Dot, tip);
+        }
+
+        /// <summary>Gắn tooltip cho dòng (chấm hoạt động + cả label).</summary>
+        private void SetRowTooltip(ItemRow row, string tip)
+        {
+            if (row == null) return;
+            if (row.Dot != null) tipDevices.SetToolTip(row.Dot, tip);
+            if (row.Lbl != null) tipDevices.SetToolTip(row.Lbl, tip);
+        }
+
+        /// <summary>
+        /// Đọc tbl_camera_status do CMS-AIS ghi (bằng chứng khung hình thật) theo từng camera trong tủ.
+        /// Bảng chưa migrate hoặc CSDL chập chờn: trả null, không ảnh hưởng luồng ping kết nối.
+        /// </summary>
+        Dictionary<string, CamStatusRow> DocCameraStatus()
+        {
+            try
+            {
+                var list = AppState.Database.Try(() => AppState.Database.Connection.Query<CamStatusRow>(
+                    "select camera_id, video_source, last_frame_at, last_error from tbl_camera_status"), null);
+                if (list == null) return null;
+                var map = new Dictionary<string, CamStatusRow>();
+                foreach (var r in list) map[r.video_source] = r;
+                return map;
+            }
+            catch { return null; }
+        }
+
         #endregion
 
         #region Cập nhật trạng thái (timer 1 giây, luồng giao diện)
@@ -187,6 +252,8 @@ namespace STM_CanhBao.Controls.Devices
                 if (r.Module == null)
                 {
                     SetRow(r, STM_CanhBao.Properties.Resources.NA, r.Point.Name + " ???", Color.Red, 0);
+                    r.Mq.hoatDong = 1;
+                    SetRowTooltip(r, "Chưa gán bộ IO cho điểm báo động này");
                     continue;
                 }
 
@@ -196,10 +263,16 @@ namespace STM_CanhBao.Controls.Devices
                 if (!st.Connected || st.Inputs == null || r.Point.Channel < 0 || r.Point.Channel >= st.Inputs.Length)
                 {
                     SetRow(r, STM_CanhBao.Properties.Resources.NA, r.Point.Name + " ???", Color.Red, 0);
+                    r.Mq.ketNoi = 1;
+                    r.Mq.hoatDong = 1;
+                    SetRowTooltip(r, "Bộ IO " + r.Module.Name + " mất kết nối, không đọc được trạng thái điểm báo động");
                 }
                 else if (st.Inputs[r.Point.Channel])
                 {
                     SetRow(r, STM_CanhBao.Properties.Resources.NG, r.Point.Name + " - Bất thường", Color.Red, 1);
+                    r.Mq.ketNoi = 2;
+                    r.Mq.hoatDong = 1;
+                    SetRowTooltip(r, "Điểm báo động đang báo động (mất nguồn)");
                     anyAlarm = true;
                     if (desc.ToString().IndexOf(r.Point.Name, StringComparison.Ordinal) < 0)
                         desc.Append("Lỗi bộ báo động " + r.Point.Name + " - Mất nguồn, ");
@@ -207,6 +280,28 @@ namespace STM_CanhBao.Controls.Devices
                 else
                 {
                     SetRow(r, STM_CanhBao.Properties.Resources.OK, r.Point.Name, Color.Black, 2);
+                    r.Mq.ketNoi = 2;
+                    r.Mq.hoatDong = 2;
+                    SetRowTooltip(r, "Bộ IO poll tốt, điểm báo động bình thường");
+                }
+            }
+
+            // bộ IO: kết nối = poll được, hoạt động = đọc được input thật
+            foreach (ModuleRow r in moduleRows)
+            {
+                IoModuleState st = IoModuleService.ioHub.GetState(r.Module);
+                if (!st.Checked) { r.Mq.ketNoi = 0; r.Mq.hoatDong = 0; continue; }
+                if (st.Connected)
+                {
+                    r.Mq.ketNoi = 2;
+                    r.Mq.hoatDong = 2;
+                    SetRowTooltip(r, "Bộ IO đang poll tốt, đọc được trạng thái input");
+                }
+                else
+                {
+                    r.Mq.ketNoi = 1;
+                    r.Mq.hoatDong = 1;
+                    SetRowTooltip(r, "Bộ IO " + r.Module.Name + " (" + r.Module.IP + ") mất kết nối");
                 }
             }
 
@@ -280,9 +375,10 @@ namespace STM_CanhBao.Controls.Devices
                 }
                 mqtt_TuKyThuat_Object.trangThaiAdam = tongHopBoIO;
 
-                // camera: ping song song (chỉ chứng minh KẾT NỐI; hoạt động do CMS-AIS báo khung hình, xem tbl_camera_status)
+                // camera: ping song song (chỉ chứng minh KẾT NỐI); hoạt động suy ra từ tbl_camera_status do CMS-AIS ghi
                 Task<bool>[] pings = camRows.Select(c => PingOk(c.Cam.IP)).ToArray();
                 if (pings.Length > 0) Task.WaitAll(pings);
+                var camStatus = DocCameraStatus();
                 for (int i = 0; i < camRows.Count; i++)
                 {
                     CamRow c = camRows[i];
@@ -293,6 +389,34 @@ namespace STM_CanhBao.Controls.Devices
                         UiHelper.SetControlPropertyValue(c.Pic, "Image", STM_CanhBao.Properties.Resources.OK);
                         UiHelper.SetControlPropertyValue(c.Lbl, "Text", c.Cam.Name);
                         UiHelper.SetControlPropertyValue(c.Lbl, "ForeColor", Color.Black);
+
+                        // hoạt động: chỉ xanh khi có bằng chứng khung hình thật còn mới (tbl_camera_status)
+                        DateTime lastFrame;
+                        bool co = false;
+                        string err = null;
+                        if (camStatus != null && camStatus.TryGetValue(c.Cam.IP, out var rowCam))
+                        {
+                            DateTime? vFrame = rowCam.last_frame_at;
+                            lastFrame = vFrame ?? default(DateTime);
+                            err = rowCam.last_error;
+                            co = lastFrame != default(DateTime) && (DateTime.Now - lastFrame).TotalSeconds <= 90;
+                        }
+                        if (co)
+                        {
+                            c.Mq.hoatDong = 2;
+                            SetRowTooltip(c, "Ping OK + còn khung hình trong 90 giây: đang hoạt động");
+                        }
+                        else if (!string.IsNullOrEmpty(err))
+                        {
+                            c.Mq.hoatDong = 1;
+                            SetRowTooltip(c, "Ping OK nhưng có lỗi stream: " + err);
+                        }
+                        else
+                        {
+                            c.Mq.hoatDong = 0;
+                            SetRowTooltip(c, "Ping OK nhưng chưa có bằng chứng khung hình (chờ CMS-AIS báo tbl_camera_status)");
+                        }
+                        SetDot(c, c.Mq.hoatDong, null);
                     }
                     else
                     {
@@ -303,6 +427,8 @@ namespace STM_CanhBao.Controls.Devices
                         UiHelper.SetControlPropertyValue(c.Pic, "Image", STM_CanhBao.Properties.Resources.NG);
                         UiHelper.SetControlPropertyValue(c.Lbl, "Text", c.Cam.Name + " - Lỗi");
                         UiHelper.SetControlPropertyValue(c.Lbl, "ForeColor", Color.Red);
+                        SetRowTooltip(c, "Ping thất bại: mất kết nối tới " + c.Cam.IP);
+                        SetDot(c, 1, null);
                         moTa.Append("Lỗi IP Cam " + c.Cam.Name + ", ");
                     }
                 }
