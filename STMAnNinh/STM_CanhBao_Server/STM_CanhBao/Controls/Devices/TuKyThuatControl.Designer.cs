@@ -63,7 +63,7 @@
             // timerCheckIP
             //
             this.timerCheckIP.Enabled = true;
-            this.timerCheckIP.Interval = 2000;
+            this.timerCheckIP.Interval = 10000;
             this.timerCheckIP.Tick += new System.EventHandler(this.timerCheckIP_Tick);
             //
             // lblUpdateTime
