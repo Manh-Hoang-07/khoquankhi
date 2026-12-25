@@ -61,6 +61,23 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
         }
         #endregion
 
+        #region chọn file VLC
+        private void btnChonVlc_Click(object sender, EventArgs e)
+        {
+            using (OpenFileDialog ofd = new OpenFileDialog())
+            {
+                ofd.Filter = "vlc.exe|vlc.exe|Chương trình (*.exe)|*.exe";
+                ofd.Title = "Chọn đường dẫn VLC";
+                // đường dẫn hiện tại nếu có thì mở thẳng thư mục chứa
+                string hienTai = (txtDuongDanVLC.Text ?? "").Trim();
+                if (hienTai.Length > 0 && System.IO.File.Exists(hienTai))
+                    ofd.InitialDirectory = System.IO.Path.GetDirectoryName(hienTai);
+                if (ofd.ShowDialog(this) == DialogResult.OK)
+                    txtDuongDanVLC.Text = ofd.FileName;
+            }
+        }
+        #endregion
+
         #region form load
         private void frmOption_Load(object sender, EventArgs e)
         {
@@ -139,7 +156,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
                 }
                 StaticPool.SetValue(numSoNgayXoaDuLieuTuDong, AppState.configs.soNgayTuDongXoaDuLieu);
                 StaticPool.SetValue(numDungLuongXoaTran, Math.Max(1, AppState.configs.dungLuongXoaTran));
-                chkSMS.Checked = false;   // kênh SMS đang ẩn
                 chkEmail.Checked = AppState.configs.isEmail;
                 LoadNotifyChannelFlags();
                 txtAPIFaceIP.Text = AppState.configs.apiFaceIP;
@@ -357,7 +373,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
             try
             {
                 var db = AppState.configs.db;
-                chkSMS.Checked = false;   // kênh SMS đang ẩn: lưu lại thì tắt SMS
+                chkSMS.Checked = NotifyConfigStore.IsEnabled(db, NotifyConfigStore.Sms);
                 chkEmail.Checked = NotifyConfigStore.IsEnabled(db, NotifyConfigStore.Email);
                 chkZalo.Checked = NotifyConfigStore.IsEnabled(db, NotifyConfigStore.Zalo);
                 chkIoModule.Checked = NotifyConfigStore.IsEnabled(db, NotifyConfigStore.IoModule);

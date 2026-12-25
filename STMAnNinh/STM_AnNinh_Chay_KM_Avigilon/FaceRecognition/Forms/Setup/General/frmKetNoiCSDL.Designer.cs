@@ -100,9 +100,6 @@ namespace STM_AnNinh.Forms.Setup.General
             this.lblVmsPass = new System.Windows.Forms.Label();
             this.txtVmsPass = new System.Windows.Forms.TextBox();
             this.grpVmsPhat = new System.Windows.Forms.GroupBox();
-            this.lblVlcPath = new System.Windows.Forms.Label();
-            this.txtVlcPath = new System.Windows.Forms.TextBox();
-            this.btnChonVlc = new System.Windows.Forms.Button();
             this.lblGiayTruoc = new System.Windows.Forms.Label();
             this.numGiayTruoc = new System.Windows.Forms.NumericUpDown();
             this.lblGiaySau = new System.Windows.Forms.Label();
@@ -1010,52 +1007,22 @@ namespace STM_AnNinh.Forms.Setup.General
             //
             this.grpVmsPhat.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.grpVmsPhat.Controls.Add(this.lblVlcPath);
-            this.grpVmsPhat.Controls.Add(this.txtVlcPath);
-            this.grpVmsPhat.Controls.Add(this.btnChonVlc);
             this.grpVmsPhat.Controls.Add(this.lblGiayTruoc);
             this.grpVmsPhat.Controls.Add(this.numGiayTruoc);
             this.grpVmsPhat.Controls.Add(this.lblGiaySau);
             this.grpVmsPhat.Controls.Add(this.numGiaySau);
             this.grpVmsPhat.Location = new System.Drawing.Point(11, 346);
             this.grpVmsPhat.Name = "grpVmsPhat";
-            this.grpVmsPhat.Size = new System.Drawing.Size(610, 96);
+            this.grpVmsPhat.Size = new System.Drawing.Size(610, 60);
             this.grpVmsPhat.TabIndex = 2;
             this.grpVmsPhat.TabStop = false;
             this.grpVmsPhat.Text = "Phát video";
-            //
-            // lblVlcPath
-            //
-            this.lblVlcPath.AutoSize = true;
-            this.lblVlcPath.Location = new System.Drawing.Point(16, 24);
-            this.lblVlcPath.Name = "lblVlcPath";
-            this.lblVlcPath.TabIndex = 0;
-            this.lblVlcPath.Text = "Đường dẫn VLC:";
-            //
-            // txtVlcPath
-            //
-            this.txtVlcPath.AutoSize = false;
-            this.txtVlcPath.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.txtVlcPath.Location = new System.Drawing.Point(140, 22);
-            this.txtVlcPath.Name = "txtVlcPath";
-            this.txtVlcPath.Size = new System.Drawing.Size(370, 25);
-            this.txtVlcPath.TabIndex = 1;
-            this.toolTip.SetToolTip(this.txtVlcPath, "Để trống thì tự tìm vlc.exe trong Program Files.");
-            //
-            // btnChonVlc
-            //
-            this.btnChonVlc.Location = new System.Drawing.Point(516, 22);
-            this.btnChonVlc.Name = "btnChonVlc";
-            this.btnChonVlc.Size = new System.Drawing.Size(80, 25);
-            this.btnChonVlc.TabIndex = 2;
-            this.btnChonVlc.Text = "Chọn...";
-            this.btnChonVlc.UseVisualStyleBackColor = true;
-            this.btnChonVlc.Click += new System.EventHandler(this.btnChonVlc_Click);
+            // đường dẫn VLC đã chuyển sang Tùy chọn > Thiết lập chung (tabPageSetting1 của frmOption)
             //
             // lblGiayTruoc
             //
             this.lblGiayTruoc.AutoSize = true;
-            this.lblGiayTruoc.Location = new System.Drawing.Point(16, 60);
+            this.lblGiayTruoc.Location = new System.Drawing.Point(16, 24);
             this.lblGiayTruoc.Name = "lblGiayTruoc";
             this.lblGiayTruoc.TabIndex = 3;
             this.lblGiayTruoc.Text = "Phát trước (giây):";
@@ -1063,7 +1030,7 @@ namespace STM_AnNinh.Forms.Setup.General
             // numGiayTruoc
             //
             this.numGiayTruoc.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.numGiayTruoc.Location = new System.Drawing.Point(140, 58);
+            this.numGiayTruoc.Location = new System.Drawing.Point(140, 22);
             this.numGiayTruoc.Maximum = new decimal(new int[] { 600, 0, 0, 0 });
             this.numGiayTruoc.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
             this.numGiayTruoc.Name = "numGiayTruoc";
@@ -1074,7 +1041,7 @@ namespace STM_AnNinh.Forms.Setup.General
             // lblGiaySau
             //
             this.lblGiaySau.AutoSize = true;
-            this.lblGiaySau.Location = new System.Drawing.Point(250, 60);
+            this.lblGiaySau.Location = new System.Drawing.Point(250, 26);
             this.lblGiaySau.Name = "lblGiaySau";
             this.lblGiaySau.TabIndex = 5;
             this.lblGiaySau.Text = "Phát sau (giây):";
@@ -1082,7 +1049,7 @@ namespace STM_AnNinh.Forms.Setup.General
             // numGiaySau
             //
             this.numGiaySau.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.numGiaySau.Location = new System.Drawing.Point(370, 58);
+            this.numGiaySau.Location = new System.Drawing.Point(370, 22);
             this.numGiaySau.Maximum = new decimal(new int[] { 600, 0, 0, 0 });
             this.numGiaySau.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
             this.numGiaySau.Name = "numGiaySau";
@@ -1408,9 +1375,6 @@ namespace STM_AnNinh.Forms.Setup.General
         private System.Windows.Forms.Label lblVmsPass;
         private System.Windows.Forms.TextBox txtVmsPass;
         private System.Windows.Forms.GroupBox grpVmsPhat;
-        private System.Windows.Forms.Label lblVlcPath;
-        private System.Windows.Forms.TextBox txtVlcPath;
-        private System.Windows.Forms.Button btnChonVlc;
         private System.Windows.Forms.Label lblGiayTruoc;
         private System.Windows.Forms.NumericUpDown numGiayTruoc;
         private System.Windows.Forms.Label lblGiaySau;

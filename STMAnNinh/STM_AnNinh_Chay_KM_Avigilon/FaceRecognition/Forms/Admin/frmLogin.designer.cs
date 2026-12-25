@@ -29,117 +29,175 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmLogin));
-            this.label1 = new System.Windows.Forms.Label();
-            this.txtLogin = new System.Windows.Forms.TextBox();
+            this.picKeyBoard = new System.Windows.Forms.PictureBox();
+            this.chkRememberLogin = new System.Windows.Forms.CheckBox();
+            this.label3 = new System.Windows.Forms.Label();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.btnCancel = new System.Windows.Forms.Button();
+            this.btnOK = new System.Windows.Forms.Button();
             this.txtPassword = new System.Windows.Forms.TextBox();
             this.label2 = new System.Windows.Forms.Label();
-            this.btnOK = new System.Windows.Forms.Button();
-            this.btnCancel = new System.Windows.Forms.Button();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
-            this.labelSystemName = new System.Windows.Forms.Label();
-            this.chkRememberLogin = new System.Windows.Forms.CheckBox();
-            this.labelSystemDescription = new System.Windows.Forms.Label();
-            this.picKeyBoard = new System.Windows.Forms.PictureBox();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
+            this.txtLogin = new System.Windows.Forms.TextBox();
+            this.label1 = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.picKeyBoard)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
-            // label1
+            // picKeyBoard
             // 
-            resources.ApplyResources(this.label1, "label1");
-            this.label1.Name = "label1";
+            this.picKeyBoard.Image = ((System.Drawing.Image)(resources.GetObject("picKeyBoard.Image")));
+            this.picKeyBoard.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.picKeyBoard.Location = new System.Drawing.Point(2, 212);
+            this.picKeyBoard.Name = "picKeyBoard";
+            this.picKeyBoard.Size = new System.Drawing.Size(28, 22);
+            this.picKeyBoard.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.picKeyBoard.TabIndex = 20;
+            this.picKeyBoard.TabStop = false;
+            this.picKeyBoard.Click += new System.EventHandler(this.picKeyBoard_Click);
             // 
-            // txtLogin
+            // chkRememberLogin
             // 
-            this.txtLogin.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            resources.ApplyResources(this.txtLogin, "txtLogin");
-            this.txtLogin.Name = "txtLogin";
-            this.txtLogin.TextChanged += new System.EventHandler(this.txtUserName_TextChanged);
+            this.chkRememberLogin.AutoSize = true;
+            this.chkRememberLogin.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.chkRememberLogin.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.chkRememberLogin.Location = new System.Drawing.Point(198, 155);
+            this.chkRememberLogin.Margin = new System.Windows.Forms.Padding(4);
+            this.chkRememberLogin.Name = "chkRememberLogin";
+            this.chkRememberLogin.Size = new System.Drawing.Size(227, 22);
+            this.chkRememberLogin.TabIndex = 19;
+            this.chkRememberLogin.Text = "Nhớ tên truy cập và mật khẩu";
+            this.chkRememberLogin.UseVisualStyleBackColor = true;
             // 
-            // txtPassword
+            // label3
             // 
-            this.txtPassword.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            resources.ApplyResources(this.txtPassword, "txtPassword");
-            this.txtPassword.Name = "txtPassword";
-            this.txtPassword.UseSystemPasswordChar = true;
+            this.label3.AutoSize = true;
+            this.label3.Font = new System.Drawing.Font("Arial", 20.25F, System.Drawing.FontStyle.Bold);
+            this.label3.ForeColor = System.Drawing.Color.Red;
+            this.label3.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label3.Location = new System.Drawing.Point(159, 18);
+            this.label3.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(127, 32);
+            this.label3.TabIndex = 10;
+            this.label3.Text = "CMS-AIS";
             // 
-            // label2
+            // pictureBox1
             // 
-            resources.ApplyResources(this.label2, "label2");
-            this.label2.Name = "label2";
-            // 
-            // btnOK
-            // 
-            resources.ApplyResources(this.btnOK, "btnOK");
-            this.btnOK.Name = "btnOK";
-            this.btnOK.UseVisualStyleBackColor = true;
-            this.btnOK.Click += new System.EventHandler(this.btnOK_Click);
+            this.pictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox1.Image")));
+            this.pictureBox1.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.pictureBox1.Location = new System.Drawing.Point(8, 65);
+            this.pictureBox1.Margin = new System.Windows.Forms.Padding(4);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(114, 125);
+            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.pictureBox1.TabIndex = 16;
+            this.pictureBox1.TabStop = false;
             // 
             // btnCancel
             // 
             this.btnCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            resources.ApplyResources(this.btnCancel, "btnCancel");
+            this.btnCancel.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnCancel.Image = ((System.Drawing.Image)(resources.GetObject("btnCancel.Image")));
+            this.btnCancel.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.btnCancel.Location = new System.Drawing.Point(312, 191);
+            this.btnCancel.Margin = new System.Windows.Forms.Padding(4);
             this.btnCancel.Name = "btnCancel";
+            this.btnCancel.Size = new System.Drawing.Size(102, 40);
+            this.btnCancel.TabIndex = 18;
+            this.btnCancel.Text = "Hủy bỏ";
+            this.btnCancel.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
             this.btnCancel.UseVisualStyleBackColor = true;
             // 
-            // pictureBox1
+            // btnOK
             // 
-            resources.ApplyResources(this.pictureBox1, "pictureBox1");
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.TabStop = false;
+            this.btnOK.Enabled = false;
+            this.btnOK.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnOK.Image = ((System.Drawing.Image)(resources.GetObject("btnOK.Image")));
+            this.btnOK.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.btnOK.Location = new System.Drawing.Point(202, 191);
+            this.btnOK.Margin = new System.Windows.Forms.Padding(4);
+            this.btnOK.Name = "btnOK";
+            this.btnOK.Size = new System.Drawing.Size(102, 40);
+            this.btnOK.TabIndex = 17;
+            this.btnOK.Text = "Đồng ý";
+            this.btnOK.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.btnOK.UseVisualStyleBackColor = true;
+            this.btnOK.Click += new System.EventHandler(this.btnOK_Click);
             // 
-            // labelSystemName
+            // txtPassword
             // 
-            resources.ApplyResources(this.labelSystemName, "labelSystemName");
-            this.labelSystemName.ForeColor = System.Drawing.Color.Red;
-            this.labelSystemName.Name = "labelSystemName";
+            this.txtPassword.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtPassword.Location = new System.Drawing.Point(215, 114);
+            this.txtPassword.Margin = new System.Windows.Forms.Padding(4);
+            this.txtPassword.MaxLength = 50;
+            this.txtPassword.Name = "txtPassword";
+            this.txtPassword.Size = new System.Drawing.Size(200, 26);
+            this.txtPassword.TabIndex = 15;
+            this.txtPassword.UseSystemPasswordChar = true;
             // 
-            // chkRememberLogin
+            // label2
             // 
-            resources.ApplyResources(this.chkRememberLogin, "chkRememberLogin");
-            this.chkRememberLogin.Name = "chkRememberLogin";
-            this.chkRememberLogin.UseVisualStyleBackColor = true;
+            this.label2.AutoSize = true;
+            this.label2.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label2.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label2.Location = new System.Drawing.Point(140, 117);
+            this.label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(71, 18);
+            this.label2.TabIndex = 14;
+            this.label2.Text = "Mật khẩu";
             // 
-            // labelSystemDescription
+            // txtLogin
             // 
-            resources.ApplyResources(this.labelSystemDescription, "labelSystemDescription");
-            this.labelSystemDescription.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(108)))), ((int)(((byte)(182)))));
-            this.labelSystemDescription.Name = "labelSystemDescription";
+            this.txtLogin.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtLogin.Location = new System.Drawing.Point(215, 79);
+            this.txtLogin.Margin = new System.Windows.Forms.Padding(4);
+            this.txtLogin.MaxLength = 50;
+            this.txtLogin.Name = "txtLogin";
+            this.txtLogin.Size = new System.Drawing.Size(200, 26);
+            this.txtLogin.TabIndex = 13;
+            this.txtLogin.TextChanged += new System.EventHandler(this.txtUserName_TextChanged);
             // 
-            // picKeyBoard
+            // label1
             // 
-            resources.ApplyResources(this.picKeyBoard, "picKeyBoard");
-            this.picKeyBoard.Name = "picKeyBoard";
-            this.picKeyBoard.TabStop = false;
-            this.picKeyBoard.Click += new System.EventHandler(this.picKeyBoard_Click);
+            this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label1.Location = new System.Drawing.Point(122, 82);
+            this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(92, 18);
+            this.label1.TabIndex = 12;
+            this.label1.Text = "Tên truy cập";
             // 
             // frmLogin
             // 
-            this.AcceptButton = this.btnOK;
-            resources.ApplyResources(this, "$this");
+            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.White;
-            this.CancelButton = this.btnCancel;
-            this.Controls.Add(this.labelSystemName);
-            this.Controls.Add(this.label1);
-            this.Controls.Add(this.txtLogin);
-            this.Controls.Add(this.pictureBox1);
+            this.ClientSize = new System.Drawing.Size(443, 236);
             this.Controls.Add(this.picKeyBoard);
-            this.Controls.Add(this.btnCancel);
-            this.Controls.Add(this.label2);
-            this.Controls.Add(this.btnOK);
             this.Controls.Add(this.chkRememberLogin);
-            this.Controls.Add(this.labelSystemDescription);
+            this.Controls.Add(this.label3);
+            this.Controls.Add(this.pictureBox1);
+            this.Controls.Add(this.btnCancel);
+            this.Controls.Add(this.btnOK);
             this.Controls.Add(this.txtPassword);
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.Controls.Add(this.label2);
+            this.Controls.Add(this.txtLogin);
+            this.Controls.Add(this.label1);
+            this.Font = new System.Drawing.Font("Arial", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
+            this.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "frmLogin";
-            this.ShowInTaskbar = false;
-            this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.frmLogin_FormClosing);
+            this.ShowIcon = false;
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.Text = "Đăng nhập";
+            this.TopMost = true;
             this.Load += new System.EventHandler(this.frmLogin_Load);
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.picKeyBoard)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -147,16 +205,16 @@
 
         #endregion
 
-        private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.TextBox txtLogin;
+        private System.Windows.Forms.PictureBox picKeyBoard;
+        private System.Windows.Forms.CheckBox chkRememberLogin;
+        private System.Windows.Forms.Label label3;
+        private System.Windows.Forms.PictureBox pictureBox1;
+        private System.Windows.Forms.Button btnCancel;
+        private System.Windows.Forms.Button btnOK;
         private System.Windows.Forms.TextBox txtPassword;
         private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.Button btnOK;
-        private System.Windows.Forms.Button btnCancel;
-        private System.Windows.Forms.PictureBox pictureBox1;
-        private System.Windows.Forms.Label labelSystemName;
-        private System.Windows.Forms.CheckBox chkRememberLogin;
-        private System.Windows.Forms.Label labelSystemDescription;
-        private System.Windows.Forms.PictureBox picKeyBoard;
+        private System.Windows.Forms.TextBox txtLogin;
+        private System.Windows.Forms.Label label1;
+
     }
 }

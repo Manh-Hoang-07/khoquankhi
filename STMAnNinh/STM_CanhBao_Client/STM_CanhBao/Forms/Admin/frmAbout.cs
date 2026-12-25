@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
+using System;
 using System.Windows.Forms;
 using STM_CanhBao.Core.Common;
 
@@ -19,39 +13,67 @@ namespace STM_CanhBao.Forms.Admin
 
         private void frmAbout_Load(object sender, EventArgs e)
         {
-            // dòng nào có key trong about.txt thì hiện (kể cả giá trị rỗng), thiếu key thì ẩn dòng đó
-            lblVersion.Visible = StaticPool.coVersion;
-            if (lblVersion.Visible) lblVersion.Text = "Version: " + StaticPool.Version;
+            this.TopMost = true;
 
-            label1.Visible = StaticPool.coSystemName;
-            if (label1.Visible) label1.Text = StaticPool.SystemName;
-
-            label7.Visible = StaticPool.coSystemDescription;
-            if (label7.Visible) label7.Text = StaticPool.SystemDescription;
-
-            label2.Visible = StaticPool.coCopyright;
-            if (label2.Visible) label2.Text = StaticPool.Copyright;
-
-            label4.Visible = StaticPool.coBuildDate;
-            if (label4.Visible) label4.Text = "Build Date: " + StaticPool.BuildDate;
-
-            label3.Visible = StaticPool.coRights;
-            if (label3.Visible) label3.Text = StaticPool.Rights;
-
-            label5.Visible = StaticPool.coSupport;
-            if (label5.Visible) label5.Text = StaticPool.Support;
-
-            label6.Visible = StaticPool.coCompany;
-            if (label6.Visible) label6.Text = StaticPool.Company;
-
-            labelLicensePeriod.Visible = StaticPool.coLicensePeriod;
-            if (labelLicensePeriod.Visible) labelLicensePeriod.Text = StaticPool.LicensePeriod;
-
-            label8.Visible = StaticPool.coLicenseInfo || StaticPool.coLicenseKey;
-            if (label8.Visible)
+            // dòng nào có key trong about.txt thì hiện (kể cả giá trị rỗng), thiếu key thì ẩn dòng đó.
+            // Tọa độ theo template chuẩn: cột x=232, bắt đầu y=112, bước 23px.
+            // Form 600x320 thống nhất với các app còn lại; bước giãn tự co khi nhiều dòng.
+            int nextY = 112;
+            const int standardStep = 23;
+            int footerTop = panelFooter.Top - 8;
+            int visible = 0;
+            Label[] rows = { labelCopyright, label2, lblVersion, labelBuildDate, lblLicense, lblLicensePeriod, lblSupport, lblRights, lblCompany };
+            foreach (Label l in rows) if (l.Visible) visible++;
+            int step = standardStep;
+            if (visible > 1)
             {
-                if (StaticPool.coLicenseInfo) label8.Text = StaticPool.LicenseInfo;
-                else label8.Text = "BẢN QUYỀN: " + StaticPool.LicenseKey;
+                int maxStep = (footerTop - nextY) / (visible - 1);
+                if (maxStep < step) step = maxStep;
+            }
+
+            lblVersion.Visible = StaticPool.coVersion;
+            if (lblVersion.Visible) lblVersion.Text = "Version " + StaticPool.Version;
+
+            labelInfo1.Visible = StaticPool.coSystemName;
+            if (labelInfo1.Visible) labelInfo1.Text = StaticPool.SystemName;
+
+            labelInfo2.Visible = StaticPool.coSystemDescription;
+            if (labelInfo2.Visible) labelInfo2.Text = StaticPool.SystemDescription;
+
+            labelCopyright.Visible = StaticPool.coCopyright;
+            if (labelCopyright.Visible) labelCopyright.Text = StaticPool.Copyright;
+
+            label2.Visible = StaticPool.coMadeIn;
+            if (label2.Visible) label2.Text = StaticPool.MadeIn;
+
+            labelBuildDate.Visible = StaticPool.coBuildDate;
+            if (labelBuildDate.Visible) labelBuildDate.Text = "Build Date: " + StaticPool.BuildDate;
+
+            lblLicense.Visible = StaticPool.coLicenseInfo || StaticPool.coLicenseKey;
+            if (lblLicense.Visible)
+            {
+                if (StaticPool.coLicenseInfo) lblLicense.Text = StaticPool.LicenseInfo;
+                else lblLicense.Text = "BẢN QUYỀN: " + StaticPool.LicenseKey;
+            }
+
+            lblLicensePeriod.Visible = StaticPool.coLicensePeriod;
+            if (lblLicensePeriod.Visible) lblLicensePeriod.Text = StaticPool.LicensePeriod;
+
+            lblSupport.Visible = StaticPool.coSupport;
+            if (lblSupport.Visible) lblSupport.Text = StaticPool.Support;
+
+            lblRights.Visible = StaticPool.coRights;
+            if (lblRights.Visible) lblRights.Text = StaticPool.Rights;
+
+            lblCompany.Visible = StaticPool.coCompany;
+            if (lblCompany.Visible) lblCompany.Text = StaticPool.Company;
+
+            // xếp theo thứ tự template Avigilon; dòng ẩn không chiếm chỗ
+            foreach (Label l in rows)
+            {
+                if (!l.Visible) continue;
+                l.Location = new System.Drawing.Point(232, nextY);
+                nextY += step;
             }
         }
     }

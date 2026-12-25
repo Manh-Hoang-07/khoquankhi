@@ -35,6 +35,9 @@
             this.labelBuildDate = new System.Windows.Forms.Label();
             this.lblLicense = new System.Windows.Forms.Label();
             this.lblLicensePeriod = new System.Windows.Forms.Label();
+            this.lblSupport = new System.Windows.Forms.Label();
+            this.lblRights = new System.Windows.Forms.Label();
+            this.lblCompany = new System.Windows.Forms.Label();
             this.panelFooter = new System.Windows.Forms.Panel();
             this.btnOK = new System.Windows.Forms.Button();
             this.panelHeader = new System.Windows.Forms.Panel();
@@ -103,6 +106,30 @@
             this.lblLicensePeriod.TabIndex = 6;
             this.lblLicensePeriod.Text = "";
             this.lblLicensePeriod.Name = "lblLicensePeriod";
+            //
+            // lblSupport
+            //
+            this.lblSupport.AutoSize = true;
+            this.lblSupport.Location = new System.Drawing.Point(232, 253);
+            this.lblSupport.TabIndex = 7;
+            this.lblSupport.Text = "";
+            this.lblSupport.Name = "lblSupport";
+            //
+            // lblRights
+            //
+            this.lblRights.AutoSize = true;
+            this.lblRights.Location = new System.Drawing.Point(232, 276);
+            this.lblRights.TabIndex = 8;
+            this.lblRights.Text = "";
+            this.lblRights.Name = "lblRights";
+            //
+            // lblCompany
+            //
+            this.lblCompany.AutoSize = true;
+            this.lblCompany.Location = new System.Drawing.Point(232, 299);
+            this.lblCompany.TabIndex = 9;
+            this.lblCompany.Text = "";
+            this.lblCompany.Name = "lblCompany";
             // 
             // panelFooter
             // 
@@ -169,6 +196,9 @@
             this.Controls.Add(this.labelBuildDate);
             this.Controls.Add(this.lblLicense);
             this.Controls.Add(this.lblLicensePeriod);
+            this.Controls.Add(this.lblSupport);
+            this.Controls.Add(this.lblRights);
+            this.Controls.Add(this.lblCompany);
             this.Controls.Add(this.panelFooter);
             this.Controls.Add(this.panelHeader);
             this.Font = new System.Drawing.Font("Segoe UI", 9F);
@@ -205,6 +235,9 @@
         private System.Windows.Forms.Panel panelFooter;
         private System.Windows.Forms.Button btnOK;
         private System.Windows.Forms.Panel panelHeader;
+        private System.Windows.Forms.Label lblSupport;
+        private System.Windows.Forms.Label lblRights;
+        private System.Windows.Forms.Label lblCompany;
         private System.Windows.Forms.Label labelInfo1;
         private System.Windows.Forms.Label labelInfo2;
     }

@@ -269,7 +269,6 @@ namespace STM_AnNinh.Forms.Setup.Notifications
             this.chkSms.Name = "chkSms";
             this.chkSms.TabIndex = 8;
             this.chkSms.Text = "SMS";
-            this.chkSms.Visible = false;
             this.chkSms.UseVisualStyleBackColor = true;
             this.chkSms.CheckedChanged += new System.EventHandler(this.chkChannel_CheckedChanged);
             //

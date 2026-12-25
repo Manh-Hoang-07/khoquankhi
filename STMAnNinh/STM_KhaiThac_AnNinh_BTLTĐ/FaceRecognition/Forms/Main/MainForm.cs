@@ -69,6 +69,10 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
         {
             InitializeComponent();
             Lang.Apply(this);
+            // giống app Avigilon: sidebar hiện tên phần mềm bằng chữ, bỏ ảnh logo
+            pictureBox1.Visible = false;
+            labelWelcome.Text = StaticPool.SystemName;
+            labelWelcome.ForeColor = System.Drawing.Color.Black;
             // màn báo cáo bị ẩn khi chuyển màn: tạm dừng timer của nó cho tới khi hiện lại (trừ màn đánh dấu IKeepRunningWhenHidden)
             panelBaoCao.ControlAdded += (s, e) =>
             {

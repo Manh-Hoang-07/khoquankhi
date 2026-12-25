@@ -59,6 +59,11 @@
             this.btnTestSound = new System.Windows.Forms.Button();
             this.txtAmThanhCanhBao = new System.Windows.Forms.TextBox();
             this.btnChonAmThanh = new System.Windows.Forms.Button();
+            // (grpVideo đã bỏ: đường dẫn VLC chuyển vào groupBox2 "Tùy chọn hệ thống")
+            this.lblDuongDanVlc = new System.Windows.Forms.Label();
+            this.txtDuongDanVlc = new System.Windows.Forms.TextBox();
+            this.btnChonVlc = new System.Windows.Forms.Button();
+            this.toolTipOption = new System.Windows.Forms.ToolTip();
             this.tabPageSetting1 = new System.Windows.Forms.TabPage();
             this.groupBox13 = new System.Windows.Forms.Panel();
             this.label32 = new System.Windows.Forms.Label();
@@ -368,6 +373,7 @@
             this.groupBox16.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picCompanyLogo)).BeginInit();
             this.tabPageSetting1.SuspendLayout();
+            // (grpVideo đã bỏ: đường dẫn VLC chuyển vào groupBox2 "Tùy chọn hệ thống")
             this.groupBox13.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numGioiHanTongThoiGianAi)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numNDTDKhuonMat)).BeginInit();
@@ -649,7 +655,37 @@
             this.tabPageSetting1.Controls.Add(this.grpMap);
             resources.ApplyResources(this.tabPageSetting1, "tabPageSetting1");
             this.tabPageSetting1.Name = "tabPageSetting1";
-            // 
+            //
+            // lblDuongDanVlc
+            // nằm trong groupBox2 "Tùy chọn hệ thống", ngay dưới checkbox tự động bật
+            //
+            // Y=29: hàng VLC nằm TRÊN checkbox "Tự động bật phần mềm" (checkbox hạ xuống Y=58)
+            this.lblDuongDanVlc.AutoSize = true;
+            this.lblDuongDanVlc.Location = new System.Drawing.Point(19, 29);
+            this.lblDuongDanVlc.Name = "lblDuongDanVlc";
+            this.lblDuongDanVlc.Size = new System.Drawing.Size(96, 15);
+            this.lblDuongDanVlc.Text = "Đường dẫn VLC:";
+            this.lblDuongDanVlc.ForeColor = System.Drawing.Color.Black;
+            //
+            // txtDuongDanVlc
+            //
+            this.txtDuongDanVlc.Location = new System.Drawing.Point(118, 26);
+            this.txtDuongDanVlc.Name = "txtDuongDanVlc";
+            this.txtDuongDanVlc.Size = new System.Drawing.Size(730, 23);
+            this.txtDuongDanVlc.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+                        | System.Windows.Forms.AnchorStyles.Right)));
+            this.toolTipOption.SetToolTip(this.txtDuongDanVlc, "Để trống thì tự tìm vlc.exe trong Program Files.");
+            //
+            // btnChonVlc
+            //
+            this.btnChonVlc.Location = new System.Drawing.Point(854, 25);
+            this.btnChonVlc.Name = "btnChonVlc";
+            this.btnChonVlc.Size = new System.Drawing.Size(85, 25);
+            this.btnChonVlc.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnChonVlc.Text = "Chọn...";
+            this.btnChonVlc.UseVisualStyleBackColor = true;
+            this.btnChonVlc.Click += new System.EventHandler(this.btnChonVlc_Click);
+            //
             // groupBox13
             // 
             this.groupBox13.Controls.Add(this.label32);
@@ -784,19 +820,38 @@
             this.line_groupBox13.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(213)))), ((int)(((byte)(216)))), ((int)(((byte)(222)))));
             resources.ApplyResources(this.line_groupBox13, "line_groupBox13");
             this.line_groupBox13.Name = "line_groupBox13";
+            this.line_groupBox13.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+                        | System.Windows.Forms.AnchorStyles.Right)));
+            // groupBox13 chỉ rộng 420 (nửa trái tab): thanh chạy hết panel cha của nó, không phải 955 như các khung rộng
+            this.line_groupBox13.Width = 414;
             // 
             // groupBox2
             // 
+            this.groupBox2.Controls.Add(this.lblDuongDanVlc);
+            this.groupBox2.Controls.Add(this.txtDuongDanVlc);
+            this.groupBox2.Controls.Add(this.btnChonVlc);
             this.groupBox2.Controls.Add(this.chkAutoStartWithWindows);
             this.groupBox2.Controls.Add(this.hdr_groupBox2);
             this.groupBox2.Controls.Add(this.line_groupBox2);
             resources.ApplyResources(this.groupBox2, "groupBox2");
             this.groupBox2.ForeColor = System.Drawing.Color.Green;
             this.groupBox2.Name = "groupBox2";
+            // kéo dài ngang theo tab để thanh phân cách và khung chạy hết bề rộng, không hẹp lại ở giữa.
+            // Giá trị 961 = grpNotify.Left(460) + grpNotify.Width(515) - groupBox2.Left(14) tại thiết kế;
+            // không được tính bằng grpNotify trong InitializeComponent vì groupBox2 chạy TRƯỚC grpNotify và sẽ đọc nhầm 0.
+            this.groupBox2.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+                        | System.Windows.Forms.AnchorStyles.Right)));
+            this.groupBox2.Width = 961;
+            // panel "Gửi cảnh báo" giờ cao 204 (thêm hàng SMS), đáy 216: dịch khung này xuống cho hết chồng lên "Bản đồ"
+            // cao thêm (72 -> 108): hàng VLC ở trên (Y=26..49), checkbox tự động bật ở dưới (Y=58..77)
+            this.groupBox2.Location = new System.Drawing.Point(14, 332);
+            this.groupBox2.Height = 108;
             // 
             // chkAutoStartWithWindows
             // 
+            // hạ checkbox xuống dưới hàng VLC: Y=58 (trước đây 36 từ resx)
             resources.ApplyResources(this.chkAutoStartWithWindows, "chkAutoStartWithWindows");
+            this.chkAutoStartWithWindows.Location = new System.Drawing.Point(17, 58);
             this.chkAutoStartWithWindows.ForeColor = System.Drawing.Color.Black;
             this.chkAutoStartWithWindows.Name = "chkAutoStartWithWindows";
             this.chkAutoStartWithWindows.UseVisualStyleBackColor = true;
@@ -812,12 +867,18 @@
             this.line_groupBox2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(213)))), ((int)(((byte)(216)))), ((int)(((byte)(222)))));
             resources.ApplyResources(this.line_groupBox2, "line_groupBox2");
             this.line_groupBox2.Name = "line_groupBox2";
+            // resx ghi 949 trong khi panel cha rộng 961: neo ngang cho thanh chạy hết bề rộng panel
+            this.line_groupBox2.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+                        | System.Windows.Forms.AnchorStyles.Right)));
+            this.line_groupBox2.Width = 955;
             // 
             // grpNotify
             // 
             this.grpNotify.Controls.Add(this.btnZalo);
             this.grpNotify.Controls.Add(this.btnEmail);
             this.grpNotify.Controls.Add(this.btnIoModule);
+            this.grpNotify.Controls.Add(this.btnSMS);
+            this.grpNotify.Controls.Add(this.chkSMS);
             this.grpNotify.Controls.Add(this.chkIoModule);
             this.grpNotify.Controls.Add(this.chkZalo);
             this.grpNotify.Controls.Add(this.chkEmail);
@@ -826,6 +887,8 @@
             this.grpNotify.Controls.Add(this.line_grpNotify);
             resources.ApplyResources(this.grpNotify, "grpNotify");
             this.grpNotify.Name = "grpNotify";
+            // thêm hàng SMS nên panel cao thêm 34px; phải đặt SAU ApplyResources vì resx ghi 170 và sẽ đè lại
+            this.grpNotify.Size = new System.Drawing.Size(515, 204);
             // 
             // btnZalo
             // 
@@ -845,6 +908,7 @@
             // 
             resources.ApplyResources(this.btnIoModule, "btnIoModule");
             this.btnIoModule.Name = "btnIoModule";
+            this.btnIoModule.Location = new System.Drawing.Point(230, 135); // cùng hàng với chkIoModule đã dịch xuống
             this.btnIoModule.UseVisualStyleBackColor = true;
             this.btnIoModule.Click += new System.EventHandler(this.btnIoModule_Click);
             // 
@@ -853,6 +917,7 @@
             resources.ApplyResources(this.chkIoModule, "chkIoModule");
             this.chkIoModule.ForeColor = System.Drawing.Color.Black;
             this.chkIoModule.Name = "chkIoModule";
+            this.chkIoModule.Location = new System.Drawing.Point(17, 138); // chèn hàng SMS phía trên nên IO dịch xuống
             this.chkIoModule.UseVisualStyleBackColor = true;
             this.chkIoModule.CheckedChanged += new System.EventHandler(this.chkIoModule_CheckedChanged);
             // 
@@ -877,6 +942,7 @@
             resources.ApplyResources(this.chkDaySuKienLenMQTT, "chkDaySuKienLenMQTT");
             this.chkDaySuKienLenMQTT.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(43)))), ((int)(((byte)(60)))));
             this.chkDaySuKienLenMQTT.Name = "chkDaySuKienLenMQTT";
+            this.chkDaySuKienLenMQTT.Location = new System.Drawing.Point(17, 172); // chèn hàng SMS phía trên nên MQTT dịch xuống
             this.chkDaySuKienLenMQTT.UseVisualStyleBackColor = true;
             // 
             // hdr_grpNotify
@@ -890,6 +956,9 @@
             this.line_grpNotify.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(213)))), ((int)(((byte)(216)))), ((int)(((byte)(222)))));
             resources.ApplyResources(this.line_grpNotify, "line_grpNotify");
             this.line_grpNotify.Name = "line_grpNotify";
+            this.line_grpNotify.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+                        | System.Windows.Forms.AnchorStyles.Right)));
+            // neo ngang là đủ: lúc InitializeComponent grpNotify.Width còn là mặc định 200, gán cứng sẽ ra 194
             // 
             // grpMap
             // 
@@ -904,6 +973,12 @@
             this.grpMap.Controls.Add(this.line_grpMap);
             resources.ApplyResources(this.grpMap, "grpMap");
             this.grpMap.Name = "grpMap";
+            this.grpMap.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+                        | System.Windows.Forms.AnchorStyles.Right)));
+            // 975 = grpNotify.Right(975) - grpMap.Left(14) + 14 tại thiết kế; grpMap chạy TRƯỚC grpNotify nên phải là hằng số
+            this.grpMap.Width = 961;
+            // thêm hàng SMS khiến grpNotify cao 204 (đáy 216) và đè lên đầu panel Bản đồ (cũ: y=196): hạ xuống cho hết chồng
+            this.grpMap.Location = new System.Drawing.Point(14, 224);
             // 
             // radMapOffline
             // 
@@ -960,6 +1035,11 @@
             this.line_grpMap.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(213)))), ((int)(((byte)(216)))), ((int)(((byte)(222)))));
             resources.ApplyResources(this.line_grpMap, "line_grpMap");
             this.line_grpMap.Name = "line_grpMap";
+            // thanh phân cách chạy hết bề rộng panel; resx chỉ ghi 949 nên bản này hẹp hơn panel 961
+            this.line_grpMap.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+                        | System.Windows.Forms.AnchorStyles.Right)));
+            // grpMap chạy TRƯỚC grpNotify nên lúc này Width của nó chưa tin được: dùng hằng 955 = 961 - lề 6
+            this.line_grpMap.Width = 955;
             // 
             // tabStorage
             // 
@@ -1575,6 +1655,7 @@
             resources.ApplyResources(this.chkSMS, "chkSMS");
             this.chkSMS.ForeColor = System.Drawing.Color.Black;
             this.chkSMS.Name = "chkSMS";
+            this.chkSMS.Location = new System.Drawing.Point(17, 104); // hàng SMS dưới Zalo; IO đẩy xuống 138, MQTT xuống 172
             this.chkSMS.UseVisualStyleBackColor = true;
             this.chkSMS.CheckedChanged += new System.EventHandler(this.chkSMS_CheckedChanged);
             // 
@@ -1582,7 +1663,10 @@
             // 
             resources.ApplyResources(this.btnSMS, "btnSMS");
             this.btnSMS.Name = "btnSMS";
+            this.btnSMS.Location = new System.Drawing.Point(230, 101); // cùng hàng với chkSMS
+            this.btnSMS.Size = new System.Drawing.Size(100, 27);
             this.btnSMS.UseVisualStyleBackColor = true;
+            this.btnSMS.Visible = false; // chỉ hiện khi bật ô SMS (chkSMS_CheckedChanged)
             this.btnSMS.Click += new System.EventHandler(this.btnSMS_Click);
             // 
             // tabElasticSearch
@@ -3239,6 +3323,7 @@
             this.groupBox16.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picCompanyLogo)).EndInit();
             this.tabPageSetting1.ResumeLayout(false);
+            // (grpVideo đã bỏ)
             this.groupBox13.ResumeLayout(false);
             this.groupBox13.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numGioiHanTongThoiGianAi)).EndInit();
@@ -3496,6 +3581,11 @@
         private System.Windows.Forms.Panel groupBox2;
         private System.Windows.Forms.Panel grpNotify;
         private System.Windows.Forms.Panel grpMap;
+        // (grpVideo đã bỏ: đường dẫn VLC chuyển vào groupBox2 "Tùy chọn hệ thống")
+        private System.Windows.Forms.Label lblDuongDanVlc;
+        private System.Windows.Forms.TextBox txtDuongDanVlc;
+        private System.Windows.Forms.Button btnChonVlc;
+        private System.Windows.Forms.ToolTip toolTipOption;
         private System.Windows.Forms.Label hdr_grpMap;
         private System.Windows.Forms.Panel line_grpMap;
         private System.Windows.Forms.RadioButton radMapOffline;

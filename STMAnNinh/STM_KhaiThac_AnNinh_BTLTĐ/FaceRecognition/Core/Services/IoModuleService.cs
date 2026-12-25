@@ -93,7 +93,7 @@ namespace STM_KhaiThac_AnNinh.Core.Services
                 if (alarms > 0)
                     return Lang.T("Không xóa được: ") + alarms + Lang.T(" điểm báo động của ") + AppState.configs.Repo.IoModules.CountCabinets(m.ID) + Lang.T(" tủ đang dùng bộ IO này. Chuyển hoặc xóa các điểm báo động đó ở form Tủ kỹ thuật trước.");
                 int io = AppState.configs.Repo.IoModules.CountIoAlertRelays(m.ID);
-                if (loa > 0)
+                if (io > 0)
                     return Lang.T("Không xóa được: ") + io + Lang.T(" loại cảnh báo đang gửi qua bộ IO này. Đổi ở CMS-AIS (Tùy chọn → Gửi cảnh báo qua bộ IO → Thiết lập) trước.");
                 AppState.configs.Repo.IoModules.Delete(m.ID);
                 return null;

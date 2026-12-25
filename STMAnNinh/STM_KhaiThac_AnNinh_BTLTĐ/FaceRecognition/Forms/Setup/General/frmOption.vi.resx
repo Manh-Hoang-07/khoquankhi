@@ -871,7 +871,7 @@
     <value />
   </data>
   <data name="chkSMS.Visible" type="System.Boolean, mscorlib">
-    <value>False</value>
+    <value>True</value>
   </data>
   <data name="hdr_grpAlertDisplay.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>

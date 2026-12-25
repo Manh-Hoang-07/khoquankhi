@@ -466,7 +466,6 @@ namespace STM_AnNinh.Forms.Setup.General
             txtVmsDbPass.Text = v.VmsDbPassword;
             txtVmsUser.Text = v.VmsUser;
             txtVmsPass.Text = v.VmsPassword;
-            txtVlcPath.Text = v.VlcPath;
             numGiayTruoc.Value = Clamp(v.SecondsBefore, numGiayTruoc);
             numGiaySau.Value = Clamp(v.SecondsAfter, numGiaySau);
         }
@@ -475,7 +474,7 @@ namespace STM_AnNinh.Forms.Setup.General
         VideoPlaybackConfig BuildVideoConfig()
         {
             if (original.Video == null && txtVmsHost.Text.Trim().Length == 0 && txtVmsDbName.Text.Trim().Length == 0 &&
-                txtVmsPass.Text.Length == 0 && txtVlcPath.Text.Trim().Length == 0)
+                txtVmsPass.Text.Length == 0)
                 return null;
 
             // địa chỉ máy VMS và cổng chỉ sửa trong file; địa chỉ đang trùng máy CSDL ghi hình thì đổi theo
@@ -493,7 +492,8 @@ namespace STM_AnNinh.Forms.Setup.General
                 VmsDbPassword = txtVmsDbPass.Text,
                 VmsUser = txtVmsUser.Text.Trim(),
                 VmsPassword = txtVmsPass.Text,
-                VlcPath = txtVlcPath.Text.Trim(),
+                // đường dẫn VLC không sửa ở đây nữa: giữ nguyên giá trị đã lưu (Tùy chọn > Thiết lập chung)
+                VlcPath = cu.VlcPath,
                 SecondsBefore = (int)numGiayTruoc.Value,
                 SecondsAfter = (int)numGiaySau.Value,
             };
@@ -541,14 +541,6 @@ namespace STM_AnNinh.Forms.Setup.General
             toolTip.SetToolTip(lblVmsTrangThai, text);
         }
 
-        private void btnChonVlc_Click(object sender, EventArgs e)
-        {
-            using (var dlg = new OpenFileDialog { Filter = "vlc.exe|vlc.exe|Chương trình (*.exe)|*.exe" })
-            {
-                if (dlg.ShowDialog(this) == DialogResult.OK)
-                    txtVlcPath.Text = dlg.FileName;
-            }
-        }
         #endregion
 
         #region connection tests (image server, ElasticSearch, VMS account)

@@ -1,16 +1,6 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
 using System.IO;
 using System.Windows.Forms;
-using SilverSea.Registration;
-using CefSharp;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement.Window;
-using System.Runtime.InteropServices;
-using STM_AnNinh.Forms.Main;
 using STM_AnNinh.Models.Users;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Security;
@@ -23,9 +13,6 @@ namespace STM_AnNinh.Forms.Admin
         public frmLogin()
         {
             InitializeComponent();
-
-            labelSystemName.Text = StaticPool.SystemName;
-            labelSystemDescription.Text = StaticPool.SystemDescription;
         }
 
         private void frmLogin_Load(object sender, EventArgs e)
@@ -46,8 +33,7 @@ namespace STM_AnNinh.Forms.Admin
 
         private void btnOK_Click(object sender, EventArgs e)
         {
-            User user = null;
-                user = AccessManager.Authenticate(txtLogin.Text, txtPassword.Text);
+            User user = AccessManager.Authenticate(txtLogin.Text, txtPassword.Text);
 
             if (user == null)
             {
@@ -55,14 +41,12 @@ namespace STM_AnNinh.Forms.Admin
                 MessageBox.Show(StaticPool.language != "en-US" ? "Tên đăng nhập và mật khẩu không đúng. Hãy nhập lại." : "Username and password are incorrect. Please re-enter.", StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-            else
-            {
-                AppState.configs.rememberLogin = this.chkRememberLogin.Checked;
-                AppState.configs.login = this.txtLogin.Text;
-                AppState.configs.password = this.chkRememberLogin.Checked ? this.txtPassword.Text : "";
 
-                AppState.configs.SaveAppSettingFile();
-            }
+            AppState.configs.rememberLogin = this.chkRememberLogin.Checked;
+            AppState.configs.login = this.txtLogin.Text;
+            AppState.configs.password = this.chkRememberLogin.Checked ? this.txtPassword.Text : "";
+
+            AppState.configs.SaveAppSettingFile();
 
             AccessManager.currentUser = user;
             ActivityLog.Record("auth", "auth.login", "Đăng nhập");
@@ -105,10 +89,6 @@ namespace STM_AnNinh.Forms.Admin
             }
 
             System.Diagnostics.Process.Start(osk);
-        }
-
-        private void frmLogin_FormClosing(object sender, FormClosingEventArgs e)
-        {
         }
     }
 }

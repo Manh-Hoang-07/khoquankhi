@@ -69,7 +69,7 @@ namespace STM_AnNinh.Core.Video
             string vlc = FindVlc(cfg.VlcPath);
             if (vlc == null)
             {
-                Info(owner, ReportText.T("Không tìm thấy trình phát VLC. Kiểm tra cài đặt VLC trong Cấu hình cơ sở dữ liệu, tab \"VMS (xem video)\".", "VLC player not found. Check the VLC setting in database settings, \"VMS (xem video)\" tab."));
+                Info(owner, ReportText.T("Không tìm thấy trình phát VLC. Kiểm tra đường dẫn VLC trong Hệ thống → Tùy chọn → Thiết lập chung.", "VLC player not found. Check the VLC path in System -> Options -> Common."));
                 return;
             }
 

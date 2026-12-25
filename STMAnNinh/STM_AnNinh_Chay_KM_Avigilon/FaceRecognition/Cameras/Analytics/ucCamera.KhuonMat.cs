@@ -295,7 +295,7 @@ namespace STM_AnNinh.Cameras
                                                 }
                                                 #endregion
 
-                                                #region lưu vào CSDL SQLServer
+                                                #region lưu vào CSDL PostgreSQL
                                                 string tenBangEvent = "tbl_face_events";
                                                 string tableInsert_commandString = tenBangEvent;
                                                 var cols_commandString = new Dictionary<string, object>

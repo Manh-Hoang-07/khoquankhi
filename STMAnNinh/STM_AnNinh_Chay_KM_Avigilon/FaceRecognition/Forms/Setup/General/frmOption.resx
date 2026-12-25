@@ -3842,7 +3842,7 @@
     <value>Gửi cảnh báo qua SMS</value>
   </data>
   <data name="chkSMS.Visible" type="System.Boolean, mscorlib">
-    <value>False</value>
+    <value>True</value>
   </data>
   <data name="&gt;&gt;chkSMS.Name" xml:space="preserve">
     <value>chkSMS</value>

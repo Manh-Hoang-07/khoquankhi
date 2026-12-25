@@ -233,8 +233,13 @@ namespace STM_CanhBao.Forms.Reports.Security
             cbxOrderTuKyThuat.SelectedIndex = 0;
             cbxOrderMayTinhGiamSat.SelectedIndex = 0;
 
-            CabinetService.LoadTuKyThuat();
-            ComputerService.LoadMayTinhGiamSat();
+            // Chỉ nạp khi danh sách còn trống; nếu nạp lại ở đây thì Clear() sẽ thay
+            // các object đang được các control ở màn hình chính giữ tham chiếu (queue MQTT
+            // bị đứt -> sau 1 phút không có bản tin, trạng thái trên màn hình chính reset về NA).
+            if (CabinetService.tuKyThuats.Count == 0)
+                CabinetService.LoadTuKyThuat();
+            if (ComputerService.mayTinhs.Count == 0)
+                ComputerService.LoadMayTinhGiamSat();
 
             cbxTuKyThuat.Items.Add("Tất cả");
             for (int i = 0; i < CabinetService.tuKyThuats.Count; i++)

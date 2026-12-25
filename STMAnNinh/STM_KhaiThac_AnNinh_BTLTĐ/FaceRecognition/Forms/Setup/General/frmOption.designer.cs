@@ -69,6 +69,7 @@
             this.numSoKhuonMatPhanTrang = new System.Windows.Forms.NumericUpDown();
             this.label6 = new System.Windows.Forms.Label();
             this.txtDuongDanVLC = new System.Windows.Forms.TextBox();
+            this.btnChonVlc = new System.Windows.Forms.Button();
             this.hdr_groupBox4 = new System.Windows.Forms.Label();
             this.line_groupBox4 = new System.Windows.Forms.Panel();
             this.groupBox2 = new System.Windows.Forms.Panel();
@@ -446,6 +447,11 @@
             this.grpMap.Font = new System.Drawing.Font("Segoe UI", 9F);
             resources.ApplyResources(this.grpMap, "grpMap");
             this.grpMap.Name = "grpMap";
+            // "Gửi cảnh báo" giờ cao 170 (thêm hàng SMS), đáy 216: hạ panel Bản đồ xuống cho hết chồng, và kéo nó ra hết bề rộng tab
+            this.grpMap.Location = new System.Drawing.Point(14, 304);
+            this.grpMap.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+                        | System.Windows.Forms.AnchorStyles.Right)));
+            this.grpMap.Width = 1026;
             //
             // hdr_grpMap
             //
@@ -518,6 +524,7 @@
             this.groupBox4.Controls.Add(this.numSoBanGhiPhanTrang);
             this.groupBox4.Controls.Add(this.label12);
             this.groupBox4.Controls.Add(this.numSoKhuonMatPhanTrang);
+            this.groupBox4.Controls.Add(this.btnChonVlc);
             this.groupBox4.Controls.Add(this.label6);
             this.groupBox4.Controls.Add(this.txtDuongDanVLC);
             this.groupBox4.Controls.Add(this.hdr_groupBox4);
@@ -585,7 +592,18 @@
             resources.ApplyResources(this.txtDuongDanVLC, "txtDuongDanVLC");
             this.txtDuongDanVLC.BackColor = System.Drawing.Color.White;
             this.txtDuongDanVLC.Name = "txtDuongDanVLC";
-            this.toolTip1.SetToolTip(this.txtDuongDanVLC, resources.GetString("txtDuongDanVLC.ToolTip"));
+            this.txtDuongDanVLC.Width = 280;   // chừa chỗ cho nút chọn file
+            this.toolTip1.SetToolTip(this.txtDuongDanVLC, "Để trống thì dùng mặc định C:\\Program Files (x86)\\VideoLAN\\VLC\\vlc.exe");
+            // 
+            // btnChonVlc
+            // 
+            this.btnChonVlc.BackColor = System.Drawing.Color.White;
+            this.btnChonVlc.Location = new System.Drawing.Point(416, 97);
+            this.btnChonVlc.Name = "btnChonVlc";
+            this.btnChonVlc.Size = new System.Drawing.Size(60, 25);
+            this.btnChonVlc.Text = "Chọn...";
+            this.btnChonVlc.UseVisualStyleBackColor = false;
+            this.btnChonVlc.Click += new System.EventHandler(this.btnChonVlc_Click);
             // 
             // hdr_groupBox4
             // 
@@ -607,10 +625,16 @@
             this.groupBox2.BackColor = System.Drawing.Color.White;
             this.groupBox2.Controls.Add(this.chkIoModule);
             this.groupBox2.Controls.Add(this.chkZalo);
+            this.groupBox2.Controls.Add(this.chkSMS);
             this.groupBox2.Controls.Add(this.chkEmail);
             this.groupBox2.Controls.Add(this.hdr_groupBox2);
             this.groupBox2.Controls.Add(this.line_groupBox2);
             this.groupBox2.Name = "groupBox2";
+            // Thêm hàng SMS (Email 36 / Zalo 68 / SMS 100 / IO 132) nên panel cao thêm 34px;
+            // gán SAU ApplyResources vì resx ghi 136 và sẽ đè lại giá trị đặt trước đó.
+            this.groupBox2.Size = new System.Drawing.Size(500, 170);
+            // panel này cao thêm 34px (đáy từ 260 lên 294) nhưng grpMap bắt đầu ở y=304: giữ nguyên vị trí gốc 540,12
+            this.groupBox2.Location = new System.Drawing.Point(540, 12);
             this.toolTip1.SetToolTip(this.groupBox2, resources.GetString("groupBox2.ToolTip"));
             // 
             // chkIoModule
@@ -618,6 +642,7 @@
             resources.ApplyResources(this.chkIoModule, "chkIoModule");
             this.chkIoModule.ForeColor = System.Drawing.Color.Black;
             this.chkIoModule.Name = "chkIoModule";
+            this.chkIoModule.Location = new System.Drawing.Point(17, 132); // chèn hàng SMS phía trên nên IO dịch xuống
             this.toolTip1.SetToolTip(this.chkIoModule, resources.GetString("chkIoModule.ToolTip"));
             this.chkIoModule.UseVisualStyleBackColor = true;
             // 
@@ -1052,6 +1077,7 @@
             resources.ApplyResources(this.chkSMS, "chkSMS");
             this.chkSMS.ForeColor = System.Drawing.Color.Black;
             this.chkSMS.Name = "chkSMS";
+            this.chkSMS.Location = new System.Drawing.Point(17, 100); // hàng SMS dưới Zalo (36 / 68 / 100 / 132)
             this.toolTip1.SetToolTip(this.chkSMS, resources.GetString("chkSMS.ToolTip"));
             this.chkSMS.UseVisualStyleBackColor = true;
             // 
@@ -1570,6 +1596,7 @@
         private System.Windows.Forms.NumericUpDown numSoKhuonMatPhanTrang;
         private System.Windows.Forms.Panel groupBox3;
         private System.Windows.Forms.TextBox txtDuongDanVLC;
+        private System.Windows.Forms.Button btnChonVlc;
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.CheckBox chkMayNoiBoCATP;
         private System.Windows.Forms.CheckBox chkEmail;
