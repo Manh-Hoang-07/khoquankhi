@@ -327,6 +327,7 @@ namespace STM_CanhBao.Controls.Devices
         string MoTaLoiBaoDong = "";
         string Last_MoTaLoiBaoDong = "";
 
+        // ICMP ping (1 giây): nhiều camera/server chặn ICMP nên đây chỉ là một bằng chứng kết nối
         static async Task<bool> PingOk(string ip)
         {
             try
@@ -341,6 +342,31 @@ namespace STM_CanhBao.Controls.Devices
             {
                 return false;
             }
+        }
+
+        // Kết nối TCP tới cổng RTSP (2554): bằng chứng cứng hơn ICMP, không bị chặn bởi firewall ICMP
+        static async Task<bool> PortOpen(string ip, int port)
+        {
+            try
+            {
+                using (var client = new System.Net.Sockets.TcpClient())
+                {
+                    var task = client.ConnectAsync(ip, port);
+                    var done = await System.Threading.Tasks.Task.WhenAny(task, System.Threading.Tasks.Task.Delay(1500));
+                    return done == task && client.Connected;
+                }
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        // Kết nối được coi là OK khi ICMP thông HOẶC cổng RTSP mở được (nhiều camera chặn ICMP)
+        static async Task<bool> KetNoiCamOk(CabinetCameraObject cam)
+        {
+            if (await PingOk(cam.IP)) return true;
+            return await PortOpen(cam.IP, 2554);
         }
 
         private void checkIPWorker_DoWork(object sender, DoWorkEventArgs e)
@@ -375,8 +401,8 @@ namespace STM_CanhBao.Controls.Devices
                 }
                 mqtt_TuKyThuat_Object.trangThaiAdam = tongHopBoIO;
 
-                // camera: ping song song (chỉ chứng minh KẾT NỐI); hoạt động suy ra từ tbl_camera_status do CMS-AIS ghi
-                Task<bool>[] pings = camRows.Select(c => PingOk(c.Cam.IP)).ToArray();
+                // camera: ping ICMP hoặc TCP 2554 song song (chỉ chứng minh KẾT NỐI); hoạt động suy ra từ tbl_camera_status do CMS-AIS ghi
+                Task<bool>[] pings = camRows.Select(c => KetNoiCamOk(c.Cam)).ToArray();
                 if (pings.Length > 0) Task.WaitAll(pings);
                 var camStatus = DocCameraStatus();
                 for (int i = 0; i < camRows.Count; i++)
@@ -427,7 +453,7 @@ namespace STM_CanhBao.Controls.Devices
                         UiHelper.SetControlPropertyValue(c.Pic, "Image", STM_CanhBao.Properties.Resources.NG);
                         UiHelper.SetControlPropertyValue(c.Lbl, "Text", c.Cam.Name + " - Lỗi");
                         UiHelper.SetControlPropertyValue(c.Lbl, "ForeColor", Color.Red);
-                        SetRowTooltip(c, "Ping thất bại: mất kết nối tới " + c.Cam.IP);
+                        SetRowTooltip(c, "Mất kết nối: không ping được và không mở được cổng RTSP 2554 của " + c.Cam.IP);
                         SetDot(c, 1, null);
                         moTa.Append("Lỗi IP Cam " + c.Cam.Name + ", ");
                     }
