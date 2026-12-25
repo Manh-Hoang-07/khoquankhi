@@ -421,16 +421,20 @@ namespace STM_CanhBao.Controls.Devices
                 foreach (ModuleRow r in moduleRows)
                 {
                     IoModuleState st = IoModuleService.ioHub.GetState(r.Module);
-                    if (!st.Checked) { r.Mq.trangThai = 0; continue; }
+                    if (!st.Checked) { r.Mq.trangThai = 0; r.Mq.ketNoi = 0; r.Mq.hoatDong = 0; continue; }
                     if (st.Connected)
                     {
                         r.Mq.trangThai = 2;
+                        r.Mq.ketNoi = 2;
+                        r.Mq.hoatDong = 2;   // poll Modbus được = đọc được input thật: bộ IO đang hoạt động
                         UiHelper.SetControlPropertyValue(r.Pic, "Image", STM_CanhBao.Properties.Resources.OK);
                         if (tongHopBoIO == 0) tongHopBoIO = 2;
                     }
                     else
                     {
                         r.Mq.trangThai = 1;
+                        r.Mq.ketNoi = 1;
+                        r.Mq.hoatDong = 1;
                         isCoLoiIP = true;
                         tongHopBoIO = 1;
                         UiHelper.SetControlPropertyValue(r.Pic, "Image", STM_CanhBao.Properties.Resources.NG);
@@ -464,7 +468,9 @@ namespace STM_CanhBao.Controls.Devices
                         else
                         {
                             c.Mq.hoatDong = 1;
+                            isCoLoiIP = true;   // kết nối OK nhưng dịch vụ RTSP không trả lời: vẫn là sự cố cần báo cáo
                             SetRowTooltip(c, "Mở được cổng TCP " + TachPort(c.Cam.IP) + " nhưng dịch vụ RTSP không trả lời: nghi có sự cố");
+                            moTa.Append("Lỗi IP Cam " + c.Cam.Name + " (kết nối OK, RTSP không phản hồi), ");
                         }
                         SetDot(c, c.Mq.hoatDong, null);
                     }
