@@ -8,6 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Net.NetworkInformation;
+using System.Net.Sockets;
 using Newtonsoft.Json;
 using STM_CanhBao.Core;
 using STM_CanhBao.Data.Repository;
@@ -39,21 +40,6 @@ namespace STM_CanhBao.Controls.Devices
         class ModuleRow : ItemRow { public IoModuleObject Module; }
         class AlarmRow : ItemRow { public AlarmPointObject Point; public IoModuleObject Module; }
         class CamRow : ItemRow { public CabinetCameraObject Cam; }
-
-        // dòng dữ liệu đọc từ tbl_camera_status (CMS-AIS ghi), khóa theo camera_id của tbl_cameras
-        class CamStatusRow
-        {
-            public int camera_id { get; set; }
-            public DateTime? last_frame_at { get; set; }
-            public string last_error { get; set; }
-        }
-
-        // tra camera_id của tbl_cameras theo video_source (IP hoặc URL RTSP)
-        class CameraIdRow
-        {
-            public int id { get; set; }
-            public string video_source { get; set; }
-        }
 
         private readonly ToolTip tipDevices = new ToolTip();
 
@@ -211,46 +197,6 @@ namespace STM_CanhBao.Controls.Devices
         {
             row.Dot.ForeColor = mau;
             tipDevices.SetToolTip(row.Dot, tip);
-        }
-
-        /// <summary>
-        /// Đọc tbl_camera_status do CMS-AIS ghi (bằng chứng khung hình thật) theo từng camera trong tủ.
-        /// Bảng chưa migrate hoặc CSDL chập chờn: trả null, không ảnh hưởng luồng ping kết nối.
-        /// </summary>
-        Dictionary<int, CamStatusRow> DocCameraStatus()
-        {
-            try
-            {
-                var list = AppState.Database.Try(() => AppState.Database.Connection.Query<CamStatusRow>(
-                    "select camera_id, last_frame_at, last_error from tbl_camera_status"), null);
-                if (list == null) return null;
-                var map = new Dictionary<int, CamStatusRow>();
-                foreach (var r in list) map[r.camera_id] = r;
-                return map;
-            }
-            catch { return null; }
-        }
-
-        /// <summary>
-        /// Map host của video_source (tbl_cameras) sang camera_id: tbl_camera_status khóa theo id,
-        /// còn ô địa chỉ tủ kỹ thuật ghi IP hoặc URL RTSP nên phải tra id qua tbl_cameras.
-        /// </summary>
-        Dictionary<string, int> DocCameraIds()
-        {
-            var map = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
-            try
-            {
-                var list = AppState.Database.Try(() => AppState.Database.Connection.Query<CameraIdRow>(
-                    "select id, video_source from tbl_cameras where video_source is not null"), null);
-                if (list != null)
-                    foreach (var r in list)
-                    {
-                        string h = TachHost(r.video_source);
-                        if (!string.IsNullOrEmpty(h) && !map.ContainsKey(h)) map[h] = r.id;
-                    }
-            }
-            catch { }
-            return map;
         }
 
         #endregion
@@ -422,19 +368,43 @@ namespace STM_CanhBao.Controls.Devices
             return int.TryParse(diaChi.Substring(vt + 1), out port) && port > 0 && port <= 65535 ? port : macDinh;
         }
 
-        static int CamIdFromTbl(Dictionary<string, int> map, string diaChi)
-        {
-            if (map == null || string.IsNullOrEmpty(diaChi)) return 0;
-            int id;
-            return map.TryGetValue(TachHost(diaChi), out id) ? id : 0;
-        }
-
         // Kết nối OK khi ICMP thông HOẶC cổng TCP (port lấy từ 'ip:port', mặc định 554) mở được
         static async Task<bool> KetNoiCamOk(CabinetCameraObject cam)
         {
             if (await PingOk(TachHost(cam.IP))) return true;
             return await PortOpen(TachHost(cam.IP), TachPort(cam.IP));
-}
+        }
+
+        /// <summary>
+        /// Chứng minh dịch vụ RTSP đang chạy thật: gửi lệnh OPTIONS (chuẩn RFC 2326, không cần đăng nhập,
+        /// không cần tài khoản) vào đúng cổng RTSP và đợi phản hồi "RTSP/1.0 200". Chỉ cần IP + port.
+        /// </summary>
+        static async Task<bool> RtspOptionsOk(string host, int port)
+        {
+            try
+            {
+                using (var client = new TcpClient())
+                {
+                    var connectTask = client.ConnectAsync(host, port);
+                    if (await Task.WhenAny(connectTask, Task.Delay(2000)) != connectTask) return false;
+                    if (!client.Connected) return false;
+                    using (var stream = client.GetStream())
+                    {
+                        byte[] req = Encoding.ASCII.GetBytes("OPTIONS * RTSP/1.0\r\nCSeq: 1\r\n\r\n");
+                        await stream.WriteAsync(req, 0, req.Length);
+                        var buf = new byte[64];
+                        int n = await stream.ReadAsync(buf, 0, buf.Length);
+                        if (n <= 0) return false;
+                        string head = Encoding.ASCII.GetString(buf, 0, n);
+                        return head.StartsWith("RTSP/1.0 200");
+                    }
+                }
+            }
+            catch
+            {
+                return false;
+            }
+        }
         private void checkIPWorker_DoWork(object sender, DoWorkEventArgs e)
         {
             BackgroundWorker worker = sender as BackgroundWorker;
@@ -467,11 +437,12 @@ namespace STM_CanhBao.Controls.Devices
                 }
                 mqtt_TuKyThuat_Object.trangThaiAdam = tongHopBoIO;
 
-                // camera: ping ICMP hoặc TCP port khai báo song song (chỉ chứng minh KẾT NỐI); hoạt động suy ra từ tbl_camera_status do CMS-AIS ghi
+                // camera: KẾT NỐI = ping ICMP hoặc mở được cổng TCP; HOẠT ĐỘNG = dịch vụ RTSP trả lời OPTIONS
+                // (chuẩn RFC 2326, không cần tài khoản, không phụ thuộc CMS-AIS)
                 Task<bool>[] pings = camRows.Select(c => KetNoiCamOk(c.Cam)).ToArray();
+                Task<bool>[] rtsp = camRows.Select(c => RtspOptionsOk(TachHost(c.Cam.IP), TachPort(c.Cam.IP))).ToArray();
                 if (pings.Length > 0) Task.WaitAll(pings);
-                var camStatus = DocCameraStatus();
-                var camIdByIp = DocCameraIds();
+                if (rtsp.Length > 0) Task.WaitAll(rtsp);
                 for (int i = 0; i < camRows.Count; i++)
                 {
                     CamRow c = camRows[i];
@@ -483,32 +454,15 @@ namespace STM_CanhBao.Controls.Devices
                         UiHelper.SetControlPropertyValue(c.Lbl, "Text", c.Cam.Name);
                         UiHelper.SetControlPropertyValue(c.Lbl, "ForeColor", Color.Black);
 
-                        // hoạt động: chỉ xanh khi có bằng chứng khung hình thật còn mới (tbl_camera_status)
-                        DateTime lastFrame;
-                        bool co = false;
-                        string err = null;
-                        int camId = CamIdFromTbl(camIdByIp, c.Cam.IP);
-                        if (camStatus != null && camId > 0 && camStatus.TryGetValue(camId, out var rowCam))
-                        {
-                            DateTime? vFrame = rowCam.last_frame_at;
-                            lastFrame = vFrame ?? default(DateTime);
-                            err = rowCam.last_error;
-                            co = lastFrame != default(DateTime) && (DateTime.Now - lastFrame).TotalSeconds <= 90;
-                        }
-                        if (co)
+                        if (rtsp[i].Result)
                         {
                             c.Mq.hoatDong = 2;
-                            SetRowTooltip(c, "Ping OK + còn khung hình trong 90 giây: đang hoạt động");
-                        }
-                        else if (!string.IsNullOrEmpty(err))
-                        {
-                            c.Mq.hoatDong = 1;
-                            SetRowTooltip(c, "Ping OK nhưng có lỗi stream: " + err);
+                            SetRowTooltip(c, "RTSP trả lời 200 OK lúc " + DateTime.Now.ToString("HH:mm:ss") + " (cổng " + TachPort(c.Cam.IP) + "): dịch vụ hình ảnh đang chạy");
                         }
                         else
                         {
-                            c.Mq.hoatDong = 0;
-                            SetRowTooltip(c, "Ping OK nhưng chưa có bằng chứng khung hình (chờ CMS-AIS báo tbl_camera_status)");
+                            c.Mq.hoatDong = 1;
+                            SetRowTooltip(c, "Mở được cổng TCP " + TachPort(c.Cam.IP) + " nhưng dịch vụ RTSP không trả lời: nghi có sự cố");
                         }
                         SetDot(c, c.Mq.hoatDong, null);
                     }
