@@ -352,6 +352,7 @@ namespace STM_AnNinh.Forms.Main
                             }
 
                             ketQuaKhuonMat.IsThemMoiXuLy = isThemMoiXuLy;
+                            try { STM_AnNinh.Core.Monitoring.MachineHealthTracker.EventProcessed(); } catch { }
                             GuiMQTTEventKM(ketQuaKhuonMat);
                             if (AppState.configs.isKichHienThongTinBS)
                                 break;

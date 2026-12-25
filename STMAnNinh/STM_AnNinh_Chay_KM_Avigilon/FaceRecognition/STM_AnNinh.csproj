@@ -333,6 +333,7 @@
     <Compile Include="Data\Repository\IoModuleRepository.cs" />
     <Compile Include="Models\Domain\IoModuleObject.cs" />
     <Compile Include="Core\Services\IoModuleService.cs" />
+    <Compile Include="Core\Monitoring\MachineHealthTracker.cs" />
     <Compile Include="Forms\Employees\frmDanhSachNguoiCB.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -789,6 +790,10 @@
     <EmbeddedResource Include="..\Database\V002__initial_data.sql">
       <Link>Database\V002__initial_data.sql</Link>
       <LogicalName>Migrations.V002__initial_data.sql</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\Database\V003__machine_health.sql">
+      <Link>Database\V003__machine_health.sql</Link>
+      <LogicalName>Migrations.V003__machine_health.sql</LogicalName>
     </EmbeddedResource>
     <Compile Include="Core\Backup\BackupScheduler.cs" />
     <Compile Include="Core\Backup\RestoreService.cs" />

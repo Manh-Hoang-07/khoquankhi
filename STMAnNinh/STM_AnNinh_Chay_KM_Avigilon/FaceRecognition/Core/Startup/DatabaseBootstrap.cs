@@ -297,6 +297,10 @@ namespace STM_AnNinh.Core.Startup
                 try { new MachineRepository(heartbeatDb).Heartbeat(id); }
                 catch (Exception ex) { AppLog.Add(LogType.Warning, LogModule.Db, "Heartbeat máy xử lý lỗi", ex); }
             }, null, TimeSpan.FromSeconds(30), TimeSpan.FromSeconds(30));
+
+            // Sức khoẻ chi tiết (khung hình, sự kiện, đĩa): tracker riêng, lỗi chỉ log, không ảnh hưởng nhịp tim
+            try { STM_AnNinh.Core.Monitoring.MachineHealthTracker.Start(id); }
+            catch (Exception ex) { AppLog.Add(LogType.Warning, LogModule.Db, "Không bật được theo dõi sức khoẻ máy", ex); }
         }
 
         public static string LocalIp()

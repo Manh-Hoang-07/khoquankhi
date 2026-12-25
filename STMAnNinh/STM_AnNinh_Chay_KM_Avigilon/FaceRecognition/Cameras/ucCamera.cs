@@ -614,6 +614,7 @@ namespace STM_AnNinh.Cameras
         private void camera_CameraError(object sender, string errorString)
         {
             AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi camera", data: new { cameraId = currentCamera.ID, cameraName = currentCamera.Name, error = errorString });
+            try { STM_AnNinh.Core.Monitoring.MachineHealthTracker.CameraError(currentCamera.ID, errorString); } catch { }
         }
 
         private void videoSourcePlayer_DoubleClick(object sender, EventArgs e)
@@ -751,6 +752,9 @@ namespace STM_AnNinh.Cameras
         {
             if (currentCamera != null && !prepareToStop && !StaticPool.prepareToRestartOrShutdown)
             {
+                // bằng chứng "camera đang hoạt động": có lượt chụp theo nhịp timer = còn nhận được hình
+                try { STM_AnNinh.Core.Monitoring.MachineHealthTracker.FrameReceived(currentCamera.ID); } catch { }
+
                 // chụp + nén ảnh chạy nền: chạy trên luồng giao diện thì chặn việc vẽ mọi ô camera (giật hình ở danh sách).
                 // Chế độ chụp theo chuyển động (laneAnalyze) cũng gọi ChupAnhAsync qua Task.Run như vậy.
                 // Timer không chờ lượt trước xong; giới hạn số lượt đang chạy (ChayLuotChup) để AI chậm không làm dồn hàng nghìn task
