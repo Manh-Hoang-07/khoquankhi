@@ -376,8 +376,9 @@ namespace STM_CanhBao.Controls.Devices
         }
 
         /// <summary>
-        /// Chứng minh dịch vụ RTSP đang chạy thật: gửi lệnh OPTIONS (chuẩn RFC 2326, không cần đăng nhập,
-        /// không cần tài khoản) vào đúng cổng RTSP và đợi phản hồi "RTSP/1.0 200". Chỉ cần IP + port.
+        /// Chứng minh dịch vụ RTSP đang chạy thật: gửi lệnh OPTIONS vào đúng cổng RTSP, coi là sống khi
+        /// camera trả lời RTSP hợp lệ (200 OK hoặc 401 Unauthorized - cả hai đều là bằng chứng firmware
+        /// đang chạy dịch vụ; 401 chỉ là bắt đăng nhập, không phải camera chết). Không cần tài khoản.
         /// </summary>
         static async Task<bool> RtspOptionsOk(string host, int port)
         {
@@ -392,11 +393,12 @@ namespace STM_CanhBao.Controls.Devices
                     {
                         byte[] req = Encoding.ASCII.GetBytes("OPTIONS * RTSP/1.0\r\nCSeq: 1\r\n\r\n");
                         await stream.WriteAsync(req, 0, req.Length);
-                        var buf = new byte[64];
+                        var buf = new byte[256];
                         int n = await stream.ReadAsync(buf, 0, buf.Length);
                         if (n <= 0) return false;
                         string head = Encoding.ASCII.GetString(buf, 0, n);
-                        return head.StartsWith("RTSP/1.0 200");
+                        // 200 = hoạt động không cần đăng nhập; 401 = có phản hồi nhưng bắt đăng nhập: vẫn sống
+                        return head.StartsWith("RTSP/1.0 200") || head.StartsWith("RTSP/1.0 401");
                     }
                 }
             }
@@ -457,7 +459,7 @@ namespace STM_CanhBao.Controls.Devices
                         if (rtsp[i].Result)
                         {
                             c.Mq.hoatDong = 2;
-                            SetRowTooltip(c, "RTSP trả lời 200 OK lúc " + DateTime.Now.ToString("HH:mm:ss") + " (cổng " + TachPort(c.Cam.IP) + "): dịch vụ hình ảnh đang chạy");
+                            SetRowTooltip(c, "RTSP phản hồi lúc " + DateTime.Now.ToString("HH:mm:ss") + " (cổng " + TachPort(c.Cam.IP) + "): dịch vụ hình ảnh đang chạy");
                         }
                         else
                         {
