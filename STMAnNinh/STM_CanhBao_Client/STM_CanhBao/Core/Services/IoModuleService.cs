@@ -109,9 +109,9 @@ namespace STM_CanhBao.Core.Services
                 int alarms = Repo.IoModules.CountAlarmPoints(m.ID);
                 if (alarms > 0)
                     return "Không xóa được: " + alarms + " điểm báo động của " + Repo.IoModules.CountCabinets(m.ID) + " tủ đang dùng bộ IO này. Chuyển hoặc xóa các điểm báo động đó ở form Tủ kỹ thuật trước.";
-                int loa = Repo.IoModules.CountSpeakerRelays(m.ID);
-                if (loa > 0)
-                    return "Không xóa được: " + loa + " loại cảnh báo đang bật loa qua bộ IO này. Đổi ở CMS-AIS (Tùy chọn → Gửi cảnh báo qua loa → Thiết lập) trước.";
+                int io = Repo.IoModules.CountIoAlertRelays(m.ID);
+                if (io > 0)
+                    return "Không xóa được: " + io + " loại cảnh báo đang gửi qua bộ IO này. Đổi ở CMS-AIS (Tùy chọn → Gửi cảnh báo qua bộ IO → Thiết lập) trước.";
                 Repo.IoModules.Delete(m.ID);
                 return null;
             }

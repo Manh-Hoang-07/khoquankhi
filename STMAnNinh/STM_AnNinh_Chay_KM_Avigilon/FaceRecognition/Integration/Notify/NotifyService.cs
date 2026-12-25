@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -12,8 +12,8 @@ using STM_AnNinh.Core.Logging;
 namespace STM_AnNinh.Integration.Notify
 {
     /// <summary>
-    /// Luồng nền gửi thông báo (Email / Zalo / SMS / loa) chạy trong CMS-AIS.
-    /// Loa (SpeakerChannel): máy gửi bật relay của bộ IO (Modbus) theo bảng tbl_speaker_relays.
+    /// Luồng nền gửi thông báo (Email / Zalo / SMS / bộ IO) chạy trong CMS-AIS.
+    /// Bộ IO (IoModuleChannel): máy gửi bật relay của bộ IO (Modbus) theo bảng tbl_io_alert_relays.
     /// Mỗi vòng: (1) đọc sự kiện mới từ tbl_events, tbl_face_events, đối chiếu cài đặt chung (tbl_notify_settings) rồi xếp vào
     /// tbl_notify_queue; (2) lấy các dòng chờ gửi và gửi qua kênh. Chỉ một máy gửi (tự nhận, xem IsSenderMachine).
     /// Mỗi người nhận chỉ nhận qua kênh họ chọn và loại cảnh báo họ chọn (xem NotifyQueue); loại đang tắt ở máy gửi thì không gửi.
@@ -22,7 +22,7 @@ namespace STM_AnNinh.Integration.Notify
     /// </summary>
     public class NotifyService
     {
-        // 1 giây: loa phải kêu ngay sau sự kiện (Email / Zalo / SMS không cần nhanh vậy nhưng truy vấn mỗi vòng rất nhẹ)
+        // 1 giây: cảnh báo bộ IO phải phát ngay sau sự kiện (Email / Zalo / SMS không cần nhanh vậy nhưng truy vấn mỗi vòng rất nhẹ)
         const int TickMs = 1000;
 
         readonly Db db;
@@ -33,7 +33,7 @@ namespace STM_AnNinh.Integration.Notify
         public NotifyService(Db db)
         {
             this.db = db;
-            channels = new INotifyChannel[] { new EmailChannel(), new ZaloChannel(db), new SmsChannel(), new SpeakerChannel() }
+            channels = new INotifyChannel[] { new EmailChannel(), new ZaloChannel(db), new SmsChannel(), new IoModuleChannel() }
                 .ToDictionary(c => c.Name, StringComparer.OrdinalIgnoreCase);
         }
 
@@ -70,7 +70,7 @@ namespace STM_AnNinh.Integration.Notify
             {
                 try
                 {
-                    // Máy gửi: quét sự kiện vào hàng đợi; các luồng SendLoop gửi Email / Zalo / SMS và bật loa (bảng tbl_notify_* do Database\V001__initial_schema.sql tạo).
+                    // Máy gửi: quét sự kiện vào hàng đợi; các luồng SendLoop gửi Email / Zalo / SMS và bật relay bộ IO (bảng tbl_notify_* do Database\V001__initial_schema.sql tạo).
                     bool sender;
                     try { sender = IsSenderMachine(); }
                     catch { isSender = false; throw; }     // mất CSDL: các luồng gửi nghỉ, khỏi ghi lỗi dồn dập
@@ -277,8 +277,8 @@ namespace STM_AnNinh.Integration.Notify
         /// <summary>Một luồng gửi của một kênh: gửi lần lượt đến khi hết tin chờ rồi nghỉ.</summary>
         void SendLoop(string channel)
         {
-            // loa phải kêu ngay sau sự kiện
-            int idleMs = channel == SpeakerChannel.ChannelName ? 250 : TickMs;
+            // cảnh báo bộ IO phải phát ngay sau sự kiện
+            int idleMs = channel == IoModuleChannel.ChannelName ? 250 : TickMs;
             while (!stop)
             {
                 bool sent = false;

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using Pg;
@@ -12,7 +12,7 @@ namespace STM_AnNinh.Forms.Setup.Notifications
     /// </summary>
     public static class NotifyConfigStore
     {
-        public const string Email = "email", Zalo = "zalo", Sms = "sms", Speaker = "speaker";
+        public const string Email = "email", Zalo = "zalo", Sms = "sms", IoModule = "io_module";
 
         /// <summary>Các khóa được mã hóa trước khi ghi CSDL.</summary>
         static string[] SecretFields(string channel)

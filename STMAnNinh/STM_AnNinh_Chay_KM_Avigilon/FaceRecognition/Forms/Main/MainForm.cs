@@ -818,8 +818,8 @@ namespace STM_AnNinh.Forms.Main
                         timerStatus.Stop();
                         if (notifyService != null) notifyService.Stop();
                         if (vmsShareService != null) vmsShareService.Stop();
-                        // tắt loa đang kêu (relay giữ trạng thái bật nếu thoát giữa chừng)
-                        try { STM_AnNinh.Integration.Notify.SpeakerRelayDriver.AllOff(); } catch { }
+                        // tắt relay cảnh báo đang bật (giữ trạng thái nếu thoát giữa chừng)
+                        try { STM_AnNinh.Integration.Notify.IoAlertRelayDriver.AllOff(); } catch { }
                         backgroundWorkerReloadDatabase.CancelAsync();
 
                         StopMqttClient();

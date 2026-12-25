@@ -90,8 +90,8 @@ namespace STM_AnNinh.Forms.Setup.General
                 lblMapTestResult.Text = "Map server on the LAN, e.g. http://192.168.1.115:15020";
                 chkEmail.Text = "Send alerts by email";
                 chkZalo.Text = "Send alerts by Zalo";
-                chkSpeaker.Text = "Send alerts to speaker";
-                btnEmail.Text = btnZalo.Text = btnSpeaker.Text = "Settings";
+                chkIoModule.Text = "Send alerts by IO module";
+                btnEmail.Text = btnZalo.Text = btnIoModule.Text = "Settings";
                 tabDisplay.Text = "Display";
                 grpAlertDisplay.Text = hdr_grpAlertDisplay.Text = "On-screen alerts";
                 grpPlateOptions.Text = hdr_grpPlateOptions.Text = "License plate alerts";
@@ -449,7 +449,7 @@ namespace STM_AnNinh.Forms.Setup.General
                 chkSMS.Checked = false;   // kênh SMS đang ẩn: lưu lại thì tắt SMS
                 chkEmail.Checked = NotifyConfigStore.IsEnabled(db, NotifyConfigStore.Email);
                 chkZalo.Checked = NotifyConfigStore.IsEnabled(db, NotifyConfigStore.Zalo);
-                chkSpeaker.Checked = NotifyConfigStore.IsEnabled(db, NotifyConfigStore.Speaker);
+                chkIoModule.Checked = NotifyConfigStore.IsEnabled(db, NotifyConfigStore.IoModule);
             }
             catch (Exception)
             {
@@ -465,7 +465,7 @@ namespace STM_AnNinh.Forms.Setup.General
                 NotifyConfigStore.SetEnabled(db, NotifyConfigStore.Sms, chkSMS.Checked);
                 NotifyConfigStore.SetEnabled(db, NotifyConfigStore.Email, chkEmail.Checked);
                 NotifyConfigStore.SetEnabled(db, NotifyConfigStore.Zalo, chkZalo.Checked);
-                NotifyConfigStore.SetEnabled(db, NotifyConfigStore.Speaker, chkSpeaker.Checked);
+                NotifyConfigStore.SetEnabled(db, NotifyConfigStore.IoModule, chkIoModule.Checked);
             }
             catch (Exception ex)
             {
@@ -476,11 +476,11 @@ namespace STM_AnNinh.Forms.Setup.General
         private void chkSMS_CheckedChanged(object sender, EventArgs e) { btnSMS.Visible = chkSMS.Checked; }
         private void chkEmail_CheckedChanged(object sender, EventArgs e) { btnEmail.Visible = chkEmail.Checked; }
         private void chkZalo_CheckedChanged(object sender, EventArgs e) { btnZalo.Visible = chkZalo.Checked; }
-        private void chkSpeaker_CheckedChanged(object sender, EventArgs e) { btnSpeaker.Visible = chkSpeaker.Checked; }
+        private void chkIoModule_CheckedChanged(object sender, EventArgs e) { btnIoModule.Visible = chkIoModule.Checked; }
 
-        private void btnSpeaker_Click(object sender, EventArgs e)
+        private void btnIoModule_Click(object sender, EventArgs e)
         {
-            using (var frm = new frmSpeakerRelays()) frm.ShowDialog(this);
+            using (var frm = new frmIoAlertRelays()) frm.ShowDialog(this);
         }
 
         private void btnSMS_Click(object sender, EventArgs e)

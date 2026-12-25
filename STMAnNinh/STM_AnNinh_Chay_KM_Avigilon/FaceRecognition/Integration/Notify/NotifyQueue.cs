@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.IO;
 using System.Collections.Generic;
 using System.Linq;
@@ -27,8 +27,8 @@ namespace STM_AnNinh.Integration.Notify
             public bool IncludeImage { get; set; } = true;
         }
 
-        /// <summary>Tất cả các kênh: gửi cho người nhận (email, zalo, sms) và loa (bật relay ở máy có gán relay).</summary>
-        public static readonly string[] AllChannels = { "email", "zalo", "sms", SpeakerChannel.ChannelName };
+        /// <summary>Tất cả các kênh: gửi cho người nhận (email, zalo, sms) và bộ IO (bật relay ở máy có gán relay).</summary>
+        public static readonly string[] AllChannels = { "email", "zalo", "sms", IoModuleChannel.ChannelName };
 
         /// <summary>Các kênh đang bật.</summary>
         public static List<string> EnabledChannels(Db db)
@@ -50,7 +50,7 @@ namespace STM_AnNinh.Integration.Notify
 
         /// <summary>Mỗi (người nhận có chọn loại cảnh báo này và kênh đó × kênh đang bật) một dòng hàng đợi.</summary>
         /// <param name="typeToken">Loại cảnh báo: mã sự kiện camera ("1".."7"), "face", "plate".</param>
-        /// <param name="keyPrefix">Khóa của cảnh báo (ví dụ "plate:51A12345"); kênh loa dùng để gộp lệnh đang chờ.</param>
+        /// <param name="keyPrefix">Khóa của cảnh báo (ví dụ "plate:51A12345"); kênh bộ IO dùng để gộp lệnh đang chờ.</param>
         /// <summary>
         /// Ảnh lưu vào hàng đợi, dùng được ở máy gửi (có thể khác máy xử lý đã chụp ảnh): file nếu máy này đọc được,
         /// không thì http://{máy chủ ảnh}:85/... (web chia sẻ thư mục ảnh, cùng cách app Khai Thác xem ảnh).
@@ -106,8 +106,8 @@ namespace STM_AnNinh.Integration.Notify
                 int n;
                 switch (ch)
                 {
-                    case SpeakerChannel.ChannelName:
-                        n = EnqueueSpeaker(db, source, sourceId, typeToken, keyPrefix, subject, body);
+                    case IoModuleChannel.ChannelName:
+                        n = EnqueueIoModule(db, source, sourceId, typeToken, keyPrefix, subject, body);
                         break;
                     default:
                         n = EnqueueRecipients(db, cfg, ch, source, sourceId, typeToken, keyPrefix, subject, body, image);
@@ -124,17 +124,17 @@ namespace STM_AnNinh.Integration.Notify
         }
 
         /// <summary>
-        /// Loa: loại cảnh báo này có gán loa (tbl_speaker_relays) thì xếp một dòng (to_address = id bộ IO, alert_type = loại).
-        /// Không lọc người nhận (loa đang kêu thì chỉ gia hạn);
+        /// Bộ IO: loại cảnh báo này có gán relay (tbl_io_alert_relays) thì xếp một dòng (to_address = id bộ IO, alert_type = loại).
+        /// Không lọc người nhận (relay đang bật thì chỉ gia hạn);
         /// chỉ bỏ qua khi còn dòng cùng khóa đang chờ. Lỗi ở đây không chặn các kênh khác.
         /// </summary>
-        static int EnqueueSpeaker(Db db, string source, long sourceId, string typeToken, string keyPrefix, string subject, string body)
+        static int EnqueueIoModule(Db db, string source, long sourceId, string typeToken, string keyPrefix, string subject, string body)
         {
             try
             {
                 return db.Execute(@"insert into tbl_notify_queue (source, source_id, channel, to_address, alert_type, subject, body, dedupe_key)
                              select @source, @sid, @ch, s.io_module_id::text, @token, @subject, @body, @prefix || ':' || @ch
-                             from tbl_speaker_relays s
+                             from tbl_io_alert_relays s
                              where s.alert_type = @token
                                and not exists (select 1 from tbl_notify_queue q
                                                where q.dedupe_key = @prefix || ':' || @ch
@@ -143,7 +143,7 @@ namespace STM_AnNinh.Integration.Notify
                     {
                         source,
                         sid = sourceId,
-                        ch = SpeakerChannel.ChannelName,
+                        ch = IoModuleChannel.ChannelName,
                         token = typeToken,
                         subject,
                         body,
@@ -152,7 +152,7 @@ namespace STM_AnNinh.Integration.Notify
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.Notify, "NotifyQueue: không xếp được cảnh báo loa", ex);
+                AppLog.Add(LogType.Error, LogModule.Notify, "NotifyQueue: không xếp được cảnh báo qua bộ IO", ex);
                 return 0;
             }
         }

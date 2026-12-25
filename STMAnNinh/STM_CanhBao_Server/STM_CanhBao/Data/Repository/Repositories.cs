@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Data;
 using Pg;
@@ -31,11 +31,11 @@ namespace STM_CanhBao.Data.Repository
             return Db.Scalar<long>("select count(*) from tbl_io_modules where connection_type = 'serial' and com_port = @comPort and unit_id = @unitId and id <> @id", new { comPort, unitId, id = exceptId }) > 0;
         }
 
-        /// <summary>Số loại cảnh báo đang bật loa qua bộ IO này (bảng tbl_speaker_relays của CMS-AIS; 0 nếu chưa có bảng).</summary>
-        public int CountSpeakerRelays(long moduleId)
+        /// <summary>Số loại cảnh báo đang gửi qua bộ IO này (bảng tbl_io_alert_relays của CMS-AIS; 0 nếu chưa có bảng).</summary>
+        public int CountIoAlertRelays(long moduleId)
         {
-            if (!Db.Scalar<bool>("select to_regclass('tbl_speaker_relays') is not null")) return 0;
-            return Db.Scalar<int>("select count(*) from tbl_speaker_relays where io_module_id = @id", new { id = moduleId });
+            if (!Db.Scalar<bool>("select to_regclass('tbl_io_alert_relays') is not null")) return 0;
+            return Db.Scalar<int>("select count(*) from tbl_io_alert_relays where io_module_id = @id", new { id = moduleId });
         }
 
         /// <summary>Danh mục mẫu bộ IO (tbl_io_module_types); rỗng nếu chưa có bảng.</summary>

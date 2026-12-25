@@ -772,7 +772,7 @@
     <Compile Include="Core\Ui\UiHelper.cs" />
     <Compile Include="Integration\Notify\NotifyChannels.cs" />
     <Compile Include="Integration\Notify\NotifyQueue.cs" />
-    <Compile Include="Integration\Notify\SpeakerChannel.cs" />
+    <Compile Include="Integration\Notify\IoModuleChannel.cs" />
     <Compile Include="Integration\Io\IoModuleClient.cs" />
     <Compile Include="Integration\Io\IoModuleStore.cs" />
     <Compile Include="Integration\Notify\NotifyService.cs" />
@@ -790,14 +790,7 @@
       <Link>Database\V002__initial_data.sql</Link>
       <LogicalName>Migrations.V002__initial_data.sql</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="..\Database\V004__vms_share.sql">
-      <Link>Database\V004__vms_share.sql</Link>
-      <LogicalName>Migrations.V004__vms_share.sql</LogicalName>
-    </EmbeddedResource>
-    <EmbeddedResource Include="..\Database\V005__vms_self_signed.sql">
-      <Link>Database\V005__vms_self_signed.sql</Link>
-      <LogicalName>Migrations.V005__vms_self_signed.sql</LogicalName>
-    </EmbeddedResource>
+
     <Compile Include="Core\Backup\BackupScheduler.cs" />
     <Compile Include="Core\Backup\RestoreService.cs" />
     <Compile Include="Core\Backup\BackupService.cs" />
@@ -1027,7 +1020,7 @@
     <Compile Include="Models\Files\FileXuLy.cs" />
     <Compile Include="Models\Settings\JsonCauHinh.cs" />
     <Compile Include="Models\Settings\AppSettings.cs" />
-    <Compile Include="Models\Settings\SpeakerRelay.cs" />
+    <Compile Include="Models\Settings\IoAlertRelay.cs" />
     <Compile Include="Forms\Setup\Devices\frmImageSetting.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -1077,11 +1070,11 @@
     <Compile Include="Forms\Setup\Notifications\frmNotifyRecipients.Designer.cs">
       <DependentUpon>frmNotifyRecipients.cs</DependentUpon>
     </Compile>
-    <Compile Include="Forms\Setup\Notifications\frmSpeakerRelays.cs">
+    <Compile Include="Forms\Setup\Notifications\frmIoAlertRelays.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Forms\Setup\Notifications\frmSpeakerRelays.Designer.cs">
-      <DependentUpon>frmSpeakerRelays.cs</DependentUpon>
+    <Compile Include="Forms\Setup\Notifications\frmIoAlertRelays.Designer.cs">
+      <DependentUpon>frmIoAlertRelays.cs</DependentUpon>
     </Compile>
     <Compile Include="Forms\Setup\Notifications\frmNotifyRecipientEdit.cs">
       <SubType>Form</SubType>

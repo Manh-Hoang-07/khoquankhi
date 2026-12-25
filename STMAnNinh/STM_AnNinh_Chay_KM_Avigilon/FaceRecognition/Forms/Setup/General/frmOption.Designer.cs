@@ -81,8 +81,8 @@
             this.grpNotify = new System.Windows.Forms.Panel();
             this.btnZalo = new System.Windows.Forms.Button();
             this.btnEmail = new System.Windows.Forms.Button();
-            this.btnSpeaker = new System.Windows.Forms.Button();
-            this.chkSpeaker = new System.Windows.Forms.CheckBox();
+            this.btnIoModule = new System.Windows.Forms.Button();
+            this.chkIoModule = new System.Windows.Forms.CheckBox();
             this.chkZalo = new System.Windows.Forms.CheckBox();
             this.chkEmail = new System.Windows.Forms.CheckBox();
             this.chkDaySuKienLenMQTT = new System.Windows.Forms.CheckBox();
@@ -817,8 +817,8 @@
             // 
             this.grpNotify.Controls.Add(this.btnZalo);
             this.grpNotify.Controls.Add(this.btnEmail);
-            this.grpNotify.Controls.Add(this.btnSpeaker);
-            this.grpNotify.Controls.Add(this.chkSpeaker);
+            this.grpNotify.Controls.Add(this.btnIoModule);
+            this.grpNotify.Controls.Add(this.chkIoModule);
             this.grpNotify.Controls.Add(this.chkZalo);
             this.grpNotify.Controls.Add(this.chkEmail);
             this.grpNotify.Controls.Add(this.chkDaySuKienLenMQTT);
@@ -841,20 +841,20 @@
             this.btnEmail.UseVisualStyleBackColor = true;
             this.btnEmail.Click += new System.EventHandler(this.btnEmail_Click);
             // 
-            // btnSpeaker
+            // btnIoModule
             // 
-            resources.ApplyResources(this.btnSpeaker, "btnSpeaker");
-            this.btnSpeaker.Name = "btnSpeaker";
-            this.btnSpeaker.UseVisualStyleBackColor = true;
-            this.btnSpeaker.Click += new System.EventHandler(this.btnSpeaker_Click);
+            resources.ApplyResources(this.btnIoModule, "btnIoModule");
+            this.btnIoModule.Name = "btnIoModule";
+            this.btnIoModule.UseVisualStyleBackColor = true;
+            this.btnIoModule.Click += new System.EventHandler(this.btnIoModule_Click);
             // 
-            // chkSpeaker
+            // chkIoModule
             // 
-            resources.ApplyResources(this.chkSpeaker, "chkSpeaker");
-            this.chkSpeaker.ForeColor = System.Drawing.Color.Black;
-            this.chkSpeaker.Name = "chkSpeaker";
-            this.chkSpeaker.UseVisualStyleBackColor = true;
-            this.chkSpeaker.CheckedChanged += new System.EventHandler(this.chkSpeaker_CheckedChanged);
+            resources.ApplyResources(this.chkIoModule, "chkIoModule");
+            this.chkIoModule.ForeColor = System.Drawing.Color.Black;
+            this.chkIoModule.Name = "chkIoModule";
+            this.chkIoModule.UseVisualStyleBackColor = true;
+            this.chkIoModule.CheckedChanged += new System.EventHandler(this.chkIoModule_CheckedChanged);
             // 
             // chkZalo
             // 
@@ -3508,8 +3508,8 @@
         private System.Windows.Forms.CheckBox chkSMS;
         private System.Windows.Forms.CheckBox chkEmail;
         private System.Windows.Forms.CheckBox chkZalo;
-        private System.Windows.Forms.CheckBox chkSpeaker;
-        private System.Windows.Forms.Button btnSpeaker;
+        private System.Windows.Forms.CheckBox chkIoModule;
+        private System.Windows.Forms.Button btnIoModule;
         private System.Windows.Forms.Button btnSMS;
         private System.Windows.Forms.Button btnEmail;
         private System.Windows.Forms.Button btnZalo;

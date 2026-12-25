@@ -81,7 +81,7 @@ namespace STM_AnNinh.Data.Repository
             this.db = db;
         }
 
-        /// <summary>CSDL đã có đủ bảng và cột chưa (do phần mềm xử lý tạo khi nâng cấp CSDL, V004 và V005).</summary>
+        /// <summary>CSDL đã có đủ bảng và cột chưa (do phần mềm xử lý tạo khi nâng cấp CSDL, phần chia sẻ VMS trong V001).</summary>
         public bool TablesExist()
         {
             return db.Scalar<bool>("select to_regclass('tbl_vms_share_cameras') is not null and exists (select 1 from pg_attribute where attrelid = to_regclass('tbl_vms_share_settings') and attname = 'accept_self_signed')");

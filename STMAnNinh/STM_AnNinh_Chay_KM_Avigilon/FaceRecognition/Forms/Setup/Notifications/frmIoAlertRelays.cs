@@ -15,20 +15,20 @@ using STM_AnNinh.Core.Security;
 namespace STM_AnNinh.Forms.Setup.Notifications
 {
     /// <summary>
-    /// Gán loa / còi cho từng loại cảnh báo (tbl_speaker_relays, dùng chung toàn hệ thống): bộ IO (tbl_io_modules),
-    /// kênh ra (relay) và số giây kêu. Nhiều loại có thể dùng chung một relay. Việc bật loa do máy gửi thông báo làm
-    /// (NotifyService / SpeakerChannel); nút "Thử loa" bật ngay từ máy này.
+    /// Gán kênh ra bộ IO cho từng loại cảnh báo (tbl_io_alert_relays, dùng chung toàn hệ thống): bộ IO (tbl_io_modules),
+    /// kênh ra (relay) và số giây kêu. Nhiều loại có thể dùng chung một relay. Việc phát cảnh báo do máy gửi thông báo làm
+    /// (NotifyService / IoModuleChannel); nút "Thử bộ IO" bật ngay từ máy này.
     /// </summary>
-    public partial class frmSpeakerRelays : Form
+    public partial class frmIoAlertRelays : Form
     {
-        const string NoDevice = "(không bật loa)";
+        const string NoDevice = "(không bật bộ IO)";
         const int TestSeconds = 3;
 
         List<IoModuleSpec> modules = new List<IoModuleSpec>();
         readonly Dictionary<string, IoModuleSpec> moduleByText = new Dictionary<string, IoModuleSpec>();
         bool loading;
 
-        public frmSpeakerRelays()
+        public frmIoAlertRelays()
         {
             InitializeComponent();
             gridRelays.EnableDoubleBuffer();   // cuộn bảng cho mượt
@@ -38,13 +38,13 @@ namespace STM_AnNinh.Forms.Setup.Notifications
 
         static string ModuleText(IoModuleSpec m)
         {
-            return "#" + m.Id + " " + SpeakerRelayDriver.Ten(m);
+            return "#" + m.Id + " " + IoAlertRelayDriver.Ten(m);
         }
 
         static string OutputText(int ch) { return "DO" + ch; }
 
         /// <summary>Relay của các loại cảnh báo đang tắt (không hiện trên lưới): giữ nguyên khi lưu, bật lại tính năng thì còn cấu hình cũ.</summary>
-        List<SpeakerRelay> hiddenRelays = new List<SpeakerRelay>();
+        List<IoAlertRelay> hiddenRelays = new List<IoAlertRelay>();
 
         /// <summary>Các loại cảnh báo đang bật (như báo cáo): mã dùng trong hàng đợi thông báo + tên hiển thị.</summary>
         static IEnumerable<KeyValuePair<string, string>> AlertTypes()
@@ -64,7 +64,7 @@ namespace STM_AnNinh.Forms.Setup.Notifications
             {
                 var db = AppState.configs.db;
                 modules = IoModuleStore.LoadModules(db);
-                Dictionary<string, SpeakerRelay> map = IoModuleStore.LoadRelays(db);
+                Dictionary<string, IoAlertRelay> map = IoModuleStore.LoadRelays(db);
 
                 moduleByText.Clear();
                 colDevice.Items.Clear();
@@ -81,7 +81,7 @@ namespace STM_AnNinh.Forms.Setup.Notifications
                 hiddenRelays = map.Values.Where(r => !types.Any(t => string.Equals(t.Key, r.AlertType, StringComparison.OrdinalIgnoreCase))).ToList();
                 foreach (KeyValuePair<string, string> t in types)
                 {
-                    SpeakerRelay r;
+                    IoAlertRelay r;
                     IoModuleSpec m = map.TryGetValue(t.Key, out r) ? modules.FirstOrDefault(x => x.Id == r.IoModuleId) : null;
                     int idx = gridRelays.Rows.Add(t.Key, t.Value, m != null ? ModuleText(m) : NoDevice, null, (m != null ? r.SecondsClamped : 10).ToString());
                     DataGridViewRow row = gridRelays.Rows[idx];
@@ -94,8 +94,8 @@ namespace STM_AnNinh.Forms.Setup.Notifications
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.UI, "Không đọc được cấu hình loa", ex);
-                MessageBox.Show(this, "Không đọc được cấu hình loa: " + UserError.Text(ex), "Loa cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                AppLog.Add(LogType.Error, LogModule.UI, "Không đọc được cấu hình cảnh báo qua bộ IO", ex);
+                MessageBox.Show(this, "Không đọc được cấu hình cảnh báo qua bộ IO: " + UserError.Text(ex), "Cảnh báo qua bộ IO", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             finally
             {
@@ -133,15 +133,15 @@ namespace STM_AnNinh.Forms.Setup.Notifications
             FillOutputs(row, RowModule(row), 0);
         }
 
-        /// <summary>Đọc một dòng; null nếu loại đó không bật loa. Ném UserMessageException nếu dữ liệu sai.</summary>
-        SpeakerRelay ReadRow(DataGridViewRow row)
+        /// <summary>Đọc một dòng; null nếu loại đó không gửi qua bộ IO. Ném UserMessageException nếu dữ liệu sai.</summary>
+        IoAlertRelay ReadRow(DataGridViewRow row)
         {
             IoModuleSpec m = RowModule(row);
             if (m == null) return null;
             string name = Convert.ToString(row.Cells[colTypeName.Index].Value);
 
             if (m.DoCount < 1)
-                throw new UserMessageException("Bộ IO " + SpeakerRelayDriver.Ten(m) + " không có kênh ra (khai báo số kênh ra ở CMS-AIS_TT_ThietBi).");
+                throw new UserMessageException("Bộ IO " + IoAlertRelayDriver.Ten(m) + " không có kênh ra (khai báo số kênh ra ở CMS-AIS_TT_ThietBi).");
             string o = Convert.ToString(row.Cells[colOutput.Index].Value) ?? "";
             int output;
             if (!o.StartsWith("DO") || !int.TryParse(o.Substring(2), out output) || output < 0 || output >= m.DoCount)
@@ -151,7 +151,7 @@ namespace STM_AnNinh.Forms.Setup.Notifications
             if (!int.TryParse(Convert.ToString(row.Cells[colSeconds.Index].Value), out seconds) || seconds < 1 || seconds > 600)
                 throw new UserMessageException("Thời gian kêu của \"" + name + "\" phải từ 1 đến 600 giây.");
 
-            return new SpeakerRelay { AlertType = (string)row.Tag, IoModuleId = m.Id, OutputChannel = output, Seconds = seconds };
+            return new IoAlertRelay { AlertType = (string)row.Tag, IoModuleId = m.Id, OutputChannel = output, Seconds = seconds };
         }
 
         private void gridRelays_CellContentClick(object sender, DataGridViewCellEventArgs e)
@@ -160,22 +160,22 @@ namespace STM_AnNinh.Forms.Setup.Notifications
             gridRelays.EndEdit();
             try
             {
-                SpeakerRelay r = ReadRow(gridRelays.Rows[e.RowIndex]);
+                IoAlertRelay r = ReadRow(gridRelays.Rows[e.RowIndex]);
                 if (r == null)
                 {
-                    MessageBox.Show(this, "Hãy chọn bộ IO cho loại cảnh báo này trước.", "Thử loa", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show(this, "Hãy chọn bộ IO cho loại cảnh báo này trước.", "Thử bộ IO", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     return;
                 }
                 IoModuleSpec m = modules.First(x => x.Id == r.IoModuleId);
                 Cursor = Cursors.WaitCursor;
-                try { SpeakerRelayDriver.Trigger(m, r.OutputChannel, TestSeconds); }
+                try { IoAlertRelayDriver.Trigger(m, r.OutputChannel, TestSeconds); }
                 finally { Cursor = Cursors.Default; }
-                MessageBox.Show(this, "Đã bật kênh ra DO" + r.OutputChannel + " của " + SpeakerRelayDriver.Ten(m) + " trong " + TestSeconds + " giây.",
-                    "Thử loa", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(this, "Đã bật kênh ra DO" + r.OutputChannel + " của " + IoAlertRelayDriver.Ten(m) + " trong " + TestSeconds + " giây.",
+                    "Thử bộ IO", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {
-                MessageBox.Show(this, UserError.Text(ex), "Thử loa", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(this, UserError.Text(ex), "Thử bộ IO", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 
@@ -184,25 +184,25 @@ namespace STM_AnNinh.Forms.Setup.Notifications
             gridRelays.EndEdit();
             try
             {
-                var list = new List<SpeakerRelay>(hiddenRelays);
+                var list = new List<IoAlertRelay>(hiddenRelays);
                 foreach (DataGridViewRow row in gridRelays.Rows)
                 {
-                    SpeakerRelay r = ReadRow(row);
+                    IoAlertRelay r = ReadRow(row);
                     if (r != null) list.Add(r);
                 }
                 IoModuleStore.SaveRelays(AppState.configs.db, list);
-                STM_AnNinh.Core.Logging.ActivityLog.Record("config", "notify.speaker.update", "Cập nhật cấu hình loa, relay cảnh báo", permission: "notify.manage");
+                STM_AnNinh.Core.Logging.ActivityLog.Record("config", "notify.io.update", "Cập nhật cấu hình cảnh báo qua bộ IO", permission: "notify.manage");
                 DialogResult = DialogResult.OK;
                 Close();
             }
             catch (UserMessageException ex)
             {
-                MessageBox.Show(this, UserError.Text(ex), "Loa cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(this, UserError.Text(ex), "Cảnh báo qua bộ IO", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.UI, "Không lưu được cấu hình loa", ex);
-                MessageBox.Show(this, "Không lưu được: " + UserError.Text(ex), "Loa cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                AppLog.Add(LogType.Error, LogModule.UI, "Không lưu được cấu hình cảnh báo qua bộ IO", ex);
+                MessageBox.Show(this, "Không lưu được: " + UserError.Text(ex), "Cảnh báo qua bộ IO", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 

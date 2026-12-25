@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using Pg;
@@ -8,7 +8,7 @@ namespace STM_AnNinh.Integration.Io
 {
     /// <summary>
     /// Đọc danh sách bộ IO (tbl_io_modules, khai báo ở phần mềm CMS-AIS_TT_ThietBi → Khai báo → Bộ IO)
-    /// và bảng relay loa theo loại cảnh báo (tbl_speaker_relays). Lỗi DB được ném lên.
+    /// và bảng relay cảnh báo qua bộ IO theo loại cảnh báo (tbl_io_alert_relays). Lỗi DB được ném lên.
     /// </summary>
     public static class IoModuleStore
     {
@@ -36,30 +36,30 @@ namespace STM_AnNinh.Integration.Io
             return db.Query<IoModuleSpec>("select " + ModuleColumns + " from tbl_io_modules where id = @id", new { id }).FirstOrDefault();
         }
 
-        /// <summary>Relay loa theo loại cảnh báo.</summary>
-        public static Dictionary<string, SpeakerRelay> LoadRelays(Db db)
+        /// <summary>Relay cảnh báo qua bộ IO theo loại cảnh báo.</summary>
+        public static Dictionary<string, IoAlertRelay> LoadRelays(Db db)
         {
-            return db.Query<SpeakerRelay>("select alert_type, io_module_id, output_channel, seconds from tbl_speaker_relays")
+            return db.Query<IoAlertRelay>("select alert_type, io_module_id, output_channel, seconds from tbl_io_alert_relays")
                      .Where(r => !string.IsNullOrEmpty(r.AlertType))
                      .ToDictionary(r => r.AlertType, StringComparer.OrdinalIgnoreCase);
         }
 
-        /// <summary>Relay loa của một loại cảnh báo; null nếu loại đó không bật loa.</summary>
-        public static SpeakerRelay GetRelay(Db db, string alertType)
+        /// <summary>Kênh ra bộ IO của một loại cảnh báo; null nếu loại đó không gửi qua bộ IO.</summary>
+        public static IoAlertRelay GetRelay(Db db, string alertType)
         {
-            return db.Query<SpeakerRelay>("select alert_type, io_module_id, output_channel, seconds from tbl_speaker_relays where alert_type = @t",
+            return db.Query<IoAlertRelay>("select alert_type, io_module_id, output_channel, seconds from tbl_io_alert_relays where alert_type = @t",
                 new { t = alertType }).FirstOrDefault();
         }
 
-        /// <summary>Thay toàn bộ bảng relay loa bằng danh sách mới (loại không có trong danh sách thì không bật loa).</summary>
-        public static void SaveRelays(Db db, IEnumerable<SpeakerRelay> relays)
+        /// <summary>Thay toàn bộ bảng relay cảnh báo qua bộ IO bằng danh sách mới (loại không có trong danh sách thì không gửi).</summary>
+        public static void SaveRelays(Db db, IEnumerable<IoAlertRelay> relays)
         {
-            List<SpeakerRelay> list = relays.ToList();
+            List<IoAlertRelay> list = relays.ToList();
             db.InTransaction(tx =>
             {
-                tx.Execute("delete from tbl_speaker_relays");
-                foreach (SpeakerRelay r in list)
-                    tx.Execute(@"insert into tbl_speaker_relays (alert_type, io_module_id, output_channel, seconds, updated_at)
+                tx.Execute("delete from tbl_io_alert_relays");
+                foreach (IoAlertRelay r in list)
+                    tx.Execute(@"insert into tbl_io_alert_relays (alert_type, io_module_id, output_channel, seconds, updated_at)
                                  values (@AlertType, @IoModuleId, @OutputChannel, @s, now())",
                         new { r.AlertType, r.IoModuleId, r.OutputChannel, s = r.SecondsClamped });
             });

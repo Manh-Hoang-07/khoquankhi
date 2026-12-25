@@ -1,6 +1,6 @@
-namespace STM_AnNinh.Forms.Setup.Notifications
+﻿namespace STM_AnNinh.Forms.Setup.Notifications
 {
-    partial class frmSpeakerRelays
+    partial class frmIoAlertRelays
     {
         private System.ComponentModel.IContainer components = null;
 
@@ -54,7 +54,7 @@ namespace STM_AnNinh.Forms.Setup.Notifications
             this.lblHint.Location = new System.Drawing.Point(16, 12);
             this.lblHint.Name = "lblHint";
             this.lblHint.Size = new System.Drawing.Size(728, 44);
-            this.lblHint.Text = "Chọn bộ IO và kênh ra (relay) nối loa / còi cho từng loại cảnh báo đang bật. Để \"(không bật loa)\" thì loại đó không kêu. " +
+            this.lblHint.Text = "Chọn bộ IO và kênh ra (relay) cho từng loại cảnh báo đang bật để bật thiết bị cảnh báo qua bộ IO. Để \"(không bật bộ IO)\" thì loại đó không phát cảnh báo. " +
     "Bộ IO khai báo ở phần mềm CMS-AIS_TT_ThietBi (Khai báo → Bộ IO).";
             //
             // panelBody
@@ -154,7 +154,7 @@ namespace STM_AnNinh.Forms.Setup.Notifications
             this.colTest.FlatStyle = System.Windows.Forms.FlatStyle.System;
             this.colTest.HeaderText = "";
             this.colTest.Name = "colTest";
-            this.colTest.Text = "Thử loa";
+            this.colTest.Text = "Thử bộ IO";
             this.colTest.UseColumnTextForButtonValue = true;
             this.colTest.Width = 90;
             //
@@ -199,7 +199,7 @@ namespace STM_AnNinh.Forms.Setup.Notifications
             this.btnClose.Text = "Đóng";
             this.btnClose.UseVisualStyleBackColor = true;
             //
-            // frmSpeakerRelays
+            // frmIoAlertRelays
             //
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.BackColor = System.Drawing.Color.White;
@@ -212,11 +212,11 @@ namespace STM_AnNinh.Forms.Setup.Notifications
             this.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
             this.MinimizeBox = false;
             this.MinimumSize = new System.Drawing.Size(640, 360);
-            this.Name = "frmSpeakerRelays";
+            this.Name = "frmIoAlertRelays";
             this.ShowIcon = false;
             this.ShowInTaskbar = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "Loa cảnh báo";
+            this.Text = "Cảnh báo qua bộ IO";
             this.panelTop.ResumeLayout(false);
             this.panelBody.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.gridRelays)).EndInit();

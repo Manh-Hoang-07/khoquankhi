@@ -88,7 +88,7 @@ INSERT INTO tbl_permissions (code, resource, action, module, description) VALUES
  ('report.export',          'report',            'export', 'anninh',        'Xuất dữ liệu: Excel, PDF, in báo cáo / danh sách'),
  ('video.view',             'video',             'view',   'anninh',        'Xem video ghi hình, camera trực tiếp'),
  ('digital_map.view',       'digital_map',       'view',   'anninh',        'Xem bản đồ số: vị trí điểm giám sát, cảnh báo biển số'),
- ('camera.manage',          'camera',            'manage', 'anninh_xuly',    'Thiết lập camera, bộ IO, loa (CMS-AIS)')
+ ('camera.manage',          'camera',            'manage', 'anninh_xuly',    'Thiết lập camera, bộ IO, kênh ra cảnh báo (CMS-AIS)')
 ON CONFLICT (code) DO NOTHING;
 
 -- 5. Vai trò mặc định

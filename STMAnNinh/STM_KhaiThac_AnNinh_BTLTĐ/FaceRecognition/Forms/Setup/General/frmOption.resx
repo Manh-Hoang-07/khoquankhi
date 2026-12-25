@@ -204,7 +204,7 @@
   <data name="hdr_groupBox2.TabIndex" type="System.Int32, mscorlib">
     <value>76</value>
   </data>
-  <data name="chkSpeaker.ToolTip" xml:space="preserve">
+  <data name="chkIoModule.ToolTip" xml:space="preserve">
     <value />
   </data>
   <data name="txtCompanyAddress.Size" type="System.Drawing.Size, System.Drawing">
@@ -741,7 +741,7 @@
   <data name="&gt;&gt;label81.Parent" xml:space="preserve">
     <value>groupBox16</value>
   </data>
-  <data name="&gt;&gt;chkSpeaker.Parent" xml:space="preserve">
+  <data name="&gt;&gt;chkIoModule.Parent" xml:space="preserve">
     <value>groupBox2</value>
   </data>
   <data name="&gt;&gt;txtCompanyAddressReport.ZOrder" xml:space="preserve">
@@ -852,7 +852,7 @@
   <data name="label3.Size" type="System.Drawing.Size, System.Drawing">
     <value>134, 17</value>
   </data>
-  <data name="&gt;&gt;chkSpeaker.Type" xml:space="preserve">
+  <data name="&gt;&gt;chkIoModule.Type" xml:space="preserve">
     <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="tabPageCompany.TabIndex" type="System.Int32, mscorlib">
@@ -2011,7 +2011,7 @@
   <data name="numSoBanGhiPhanTrang.ToolTip" xml:space="preserve">
     <value />
   </data>
-  <data name="chkSpeaker.TabIndex" type="System.Int32, mscorlib">
+  <data name="chkIoModule.TabIndex" type="System.Int32, mscorlib">
     <value>0</value>
   </data>
   <data name="grpAlertDisplay.Text" xml:space="preserve">
@@ -2053,8 +2053,8 @@
   <data name="&gt;&gt;numSoBanGhiPhanTrang.Parent" xml:space="preserve">
     <value>groupBox4</value>
   </data>
-  <data name="&gt;&gt;chkSpeaker.Name" xml:space="preserve">
-    <value>chkSpeaker</value>
+  <data name="&gt;&gt;chkIoModule.Name" xml:space="preserve">
+    <value>chkIoModule</value>
   </data>
   <data name="&gt;&gt;groupBox1.Parent" xml:space="preserve">
     <value>tabPage3</value>
@@ -5234,7 +5234,7 @@
   <data name="lblColKey.Size" type="System.Drawing.Size, System.Drawing">
     <value>96, 17</value>
   </data>
-  <data name="&gt;&gt;chkSpeaker.ZOrder" xml:space="preserve">
+  <data name="&gt;&gt;chkIoModule.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
   <data name="chkLuuKMKhongCoDacTrung.ToolTip" xml:space="preserve">
@@ -5249,8 +5249,8 @@
   <data name="&gt;&gt;numGHKetQuaTrongElasticSearch.Parent" xml:space="preserve">
     <value>panelGioiHanDiemDoiChieu</value>
   </data>
-  <data name="chkSpeaker.Text" xml:space="preserve">
-    <value>Gửi cảnh báo qua loa</value>
+  <data name="chkIoModule.Text" xml:space="preserve">
+    <value>Gửi cảnh báo qua bộ IO</value>
   </data>
   <data name="btnSave.Font" type="System.Drawing.Font, System.Drawing">
     <value>Segoe UI, 9pt</value>
@@ -5981,7 +5981,7 @@
   <data name="txtCompanyName.TabIndex" type="System.Int32, mscorlib">
     <value>3</value>
   </data>
-  <data name="chkSpeaker.Location" type="System.Drawing.Point, System.Drawing">
+  <data name="chkIoModule.Location" type="System.Drawing.Point, System.Drawing">
     <value>17, 100</value>
   </data>
   <data name="label39.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">

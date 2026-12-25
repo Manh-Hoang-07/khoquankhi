@@ -360,7 +360,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
                 chkSMS.Checked = false;   // kênh SMS đang ẩn: lưu lại thì tắt SMS
                 chkEmail.Checked = NotifyConfigStore.IsEnabled(db, NotifyConfigStore.Email);
                 chkZalo.Checked = NotifyConfigStore.IsEnabled(db, NotifyConfigStore.Zalo);
-                chkSpeaker.Checked = NotifyConfigStore.IsEnabled(db, NotifyConfigStore.Speaker);
+                chkIoModule.Checked = NotifyConfigStore.IsEnabled(db, NotifyConfigStore.IoModule);
             }
             catch (Exception)
             {
@@ -376,7 +376,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
                 NotifyConfigStore.SetEnabled(db, NotifyConfigStore.Sms, chkSMS.Checked);
                 NotifyConfigStore.SetEnabled(db, NotifyConfigStore.Email, chkEmail.Checked);
                 NotifyConfigStore.SetEnabled(db, NotifyConfigStore.Zalo, chkZalo.Checked);
-                NotifyConfigStore.SetEnabled(db, NotifyConfigStore.Speaker, chkSpeaker.Checked);
+                NotifyConfigStore.SetEnabled(db, NotifyConfigStore.IoModule, chkIoModule.Checked);
             }
             catch (Exception ex)
             {

@@ -435,19 +435,19 @@
   <data name="groupBox4.ToolTip" xml:space="preserve">
     <value />
   </data>
-  <data name="chkSpeaker.AutoSize" type="System.Boolean, mscorlib">
+  <data name="chkIoModule.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
-  <data name="chkSpeaker.Font" type="System.Drawing.Font, System.Drawing">
+  <data name="chkIoModule.Font" type="System.Drawing.Font, System.Drawing">
     <value>Segoe UI, 9pt</value>
   </data>
-  <data name="chkSpeaker.Size" type="System.Drawing.Size, System.Drawing">
-    <value>138, 19</value>
+  <data name="chkIoModule.Size" type="System.Drawing.Size, System.Drawing">
+    <value>195, 19</value>
   </data>
-  <data name="chkSpeaker.TabIndex" type="System.Int32, mscorlib">
+  <data name="chkIoModule.TabIndex" type="System.Int32, mscorlib">
     <value>0</value>
   </data>
-  <data name="chkSpeaker.ToolTip" xml:space="preserve">
+  <data name="chkIoModule.ToolTip" xml:space="preserve">
     <value />
   </data>
   <data name="chkZalo.AutoSize" type="System.Boolean, mscorlib">

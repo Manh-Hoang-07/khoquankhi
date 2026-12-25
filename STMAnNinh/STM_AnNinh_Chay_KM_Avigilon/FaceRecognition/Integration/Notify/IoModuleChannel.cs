@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
@@ -11,15 +11,15 @@ using STM_AnNinh.Core.Logging;
 namespace STM_AnNinh.Integration.Notify
 {
     /// <summary>
-    /// Kênh loa / còi: bật relay của bộ IO trong vài giây. Máy gửi thông báo xử lý (như Email / Zalo / SMS).
-    /// Mỗi dòng hàng đợi ghi loại cảnh báo (alert_type); tra tbl_speaker_relays lúc gửi để biết bộ IO, kênh, số giây.
+    /// Kênh bộ IO: bật relay của bộ IO trong vài giây để phát cảnh báo. Máy gửi thông báo xử lý (như Email / Zalo / SMS).
+    /// Mỗi dòng hàng đợi ghi loại cảnh báo (alert_type); tra tbl_io_alert_relays lúc gửi để biết bộ IO, kênh, số giây.
     /// Không thử lại: cảnh báo đến muộn quá <see cref="MaxDelaySeconds"/> giây thì bỏ, mọi lỗi đều đánh dấu thất bại ngay.
     /// </summary>
-    public class SpeakerChannel : INotifyChannel
+    public class IoModuleChannel : INotifyChannel
     {
-        public const string ChannelName = "speaker";
+        public const string ChannelName = "io_module";
 
-        /// <summary>Dòng hàng đợi cũ hơn số giây này thì không bật loa nữa.</summary>
+        /// <summary>Dòng hàng đợi cũ hơn số giây này thì không phát cảnh báo nữa.</summary>
         public const int MaxDelaySeconds = 60;
 
         public string Name { get { return ChannelName; } }
@@ -27,28 +27,28 @@ namespace STM_AnNinh.Integration.Notify
         public void Send(NotifyItem item, string configJson)
         {
             if (item.AgeSeconds > MaxDelaySeconds)
-                throw new NotifyPermanentException("Quá hạn: cảnh báo đã " + item.AgeSeconds + " giây, không bật loa.");
+                throw new NotifyPermanentException("Quá hạn: cảnh báo đã " + item.AgeSeconds + " giây, không phát cảnh báo.");
             if (string.IsNullOrEmpty(item.AlertType))
-                throw new NotifyPermanentException("Dòng loa không ghi loại cảnh báo.");
+                throw new NotifyPermanentException("Dòng cảnh báo không ghi loại cảnh báo.");
 
             var db = AppState.configs.db;
-            SpeakerRelay r = IoModuleStore.GetRelay(db, item.AlertType);
+            IoAlertRelay r = IoModuleStore.GetRelay(db, item.AlertType);
             if (r == null)
-                throw new NotifyPermanentException("Loại cảnh báo " + item.AlertType + " chưa gán loa.");
+                throw new NotifyPermanentException("Loại cảnh báo " + item.AlertType + " chưa gán relay.");
             IoModuleSpec m = IoModuleStore.GetModule(db, r.IoModuleId);
             if (m == null)
                 throw new NotifyPermanentException("Bộ IO id " + r.IoModuleId + " không còn trong danh sách bộ IO.");
 
-            SpeakerRelayDriver.Trigger(m, r.OutputChannel, r.SecondsClamped);
+            IoAlertRelayDriver.Trigger(m, r.OutputChannel, r.SecondsClamped);
         }
     }
 
     /// <summary>
-    /// Bật / tắt relay loa qua <see cref="IoModuleClient"/>. Giữ một kết nối cho mỗi bộ IO, đổi thông số thì kết nối lại.
+    /// Bật / tắt relay qua <see cref="IoModuleClient"/>. Giữ một kết nối cho mỗi bộ IO, đổi thông số thì kết nối lại.
     /// Bật thêm khi relay đang kêu thì chỉ gia hạn giờ tắt (không nháy relay). Bộ đếm 250 ms tắt các relay đã hết giờ.
-    /// Không phụ thuộc camera: dùng được cả khi chưa bắt đầu giám sát (nút "Thử loa").
+    /// Không phụ thuộc camera: dùng được cả khi chưa bắt đầu giám sát (nút "Thử bộ IO").
     /// </summary>
-    public static class SpeakerRelayDriver
+    public static class IoAlertRelayDriver
     {
         sealed class Relay
         {
@@ -91,7 +91,7 @@ namespace STM_AnNinh.Integration.Notify
             }
         }
 
-        /// <summary>Tắt mọi relay loa đang bật và đóng kết nối (gọi khi thoát phần mềm).</summary>
+        /// <summary>Tắt mọi relay đang bật và đóng kết nối (gọi khi thoát phần mềm).</summary>
         public static void AllOff()
         {
             lock (gate)

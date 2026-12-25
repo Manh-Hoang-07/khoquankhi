@@ -72,7 +72,7 @@
             this.hdr_groupBox4 = new System.Windows.Forms.Label();
             this.line_groupBox4 = new System.Windows.Forms.Panel();
             this.groupBox2 = new System.Windows.Forms.Panel();
-            this.chkSpeaker = new System.Windows.Forms.CheckBox();
+            this.chkIoModule = new System.Windows.Forms.CheckBox();
             this.chkZalo = new System.Windows.Forms.CheckBox();
             this.chkEmail = new System.Windows.Forms.CheckBox();
             this.hdr_groupBox2 = new System.Windows.Forms.Label();
@@ -605,7 +605,7 @@
             // 
             resources.ApplyResources(this.groupBox2, "groupBox2");
             this.groupBox2.BackColor = System.Drawing.Color.White;
-            this.groupBox2.Controls.Add(this.chkSpeaker);
+            this.groupBox2.Controls.Add(this.chkIoModule);
             this.groupBox2.Controls.Add(this.chkZalo);
             this.groupBox2.Controls.Add(this.chkEmail);
             this.groupBox2.Controls.Add(this.hdr_groupBox2);
@@ -613,13 +613,13 @@
             this.groupBox2.Name = "groupBox2";
             this.toolTip1.SetToolTip(this.groupBox2, resources.GetString("groupBox2.ToolTip"));
             // 
-            // chkSpeaker
+            // chkIoModule
             // 
-            resources.ApplyResources(this.chkSpeaker, "chkSpeaker");
-            this.chkSpeaker.ForeColor = System.Drawing.Color.Black;
-            this.chkSpeaker.Name = "chkSpeaker";
-            this.toolTip1.SetToolTip(this.chkSpeaker, resources.GetString("chkSpeaker.ToolTip"));
-            this.chkSpeaker.UseVisualStyleBackColor = true;
+            resources.ApplyResources(this.chkIoModule, "chkIoModule");
+            this.chkIoModule.ForeColor = System.Drawing.Color.Black;
+            this.chkIoModule.Name = "chkIoModule";
+            this.toolTip1.SetToolTip(this.chkIoModule, resources.GetString("chkIoModule.ToolTip"));
+            this.chkIoModule.UseVisualStyleBackColor = true;
             // 
             // chkZalo
             // 
@@ -1575,6 +1575,6 @@
         private System.Windows.Forms.CheckBox chkEmail;
         private System.Windows.Forms.CheckBox chkSMS;
         private System.Windows.Forms.CheckBox chkZalo;
-        private System.Windows.Forms.CheckBox chkSpeaker;
+        private System.Windows.Forms.CheckBox chkIoModule;
     }
 }

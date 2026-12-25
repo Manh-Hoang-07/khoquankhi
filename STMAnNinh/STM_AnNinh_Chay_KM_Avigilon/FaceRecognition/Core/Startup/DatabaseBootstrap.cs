@@ -234,7 +234,7 @@ namespace STM_AnNinh.Core.Startup
         /// <summary>
         /// Lịch sử của CSDL dựng trước khi các V003 được gộp vào V001, V002: V001, V002 bản cũ + V003__digital_map_permission.
         /// Cấu trúc tương đương V002 hiện tại (riêng tbl_encryption_info và quyền sao lưu / phục hồi được thêm bằng tay).
-        /// Không ghi lại lịch sử; các script mới chạy tiếp từ V004. Vì vậy không dùng lại số V003.
+        /// Không ghi lại lịch sử; các script sau đó chạy tiếp từ số còn trống. Số V003-V005 đã được gộp vào V001/V002 từ trước.
         /// </summary>
         static readonly string[] PreMergeHistory =
         {

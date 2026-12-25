@@ -1,13 +1,13 @@
-using System;
+﻿using System;
 
 namespace STM_AnNinh.Models.Settings
 {
     /// <summary>
-    /// Relay bật loa / còi cho một loại cảnh báo (một dòng tbl_speaker_relays, dùng chung toàn hệ thống):
+    /// Relay bộ IO bật thiết bị cảnh báo (loa / còi) cho một loại cảnh báo (một dòng tbl_io_alert_relays, dùng chung toàn hệ thống):
     /// bộ IO nào (tbl_io_modules), kênh đầu ra thứ mấy (0-based) và kêu bao nhiêu giây.
-    /// Loại cảnh báo: "face", "plate" hoặc mã sự kiện camera AI ("1".."7"). Loại không có dòng thì không bật loa.
+    /// Loại cảnh báo: "face", "plate" hoặc mã sự kiện camera AI ("1".."7"). Loại không có dòng thì không gửi qua bộ IO.
     /// </summary>
-    public class SpeakerRelay
+    public class IoAlertRelay
     {
         public string AlertType { get; set; }
         public int IoModuleId { get; set; }
