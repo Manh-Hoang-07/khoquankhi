@@ -187,6 +187,45 @@ namespace STM_CanhBao.Controls.Devices
 
         MQTT_MayTinh_Object mqtt_MayTinh_Object = new MQTT_MayTinh_Object();
 
+        /// <summary>
+        /// Đọc sức khoẻ máy từ tbl_machine_health do CMS-AIS ghi (nhịp tim 30 giây).
+        /// Kết luận "đang hoạt động": heartbeat còn mới (&lt;= 90 giây) và còn camera có khung hình gần đây.
+        /// Không có bảng (CSDL chưa migrate) hoặc lỗi: trả hoatDong = 0, không ảnh hưởng kết nối.
+        /// </summary>
+        void DocSucKhoeMay()
+        {
+            mqtt_MayTinh_Object.hoatDong = 0;
+            mqtt_MayTinh_Object.bangChung = null;
+            try
+            {
+                var h = AppState.Database.Try(() => AppState.Database.Connection.QueryFirstOrDefault<HealthRow>(
+                    "select m.last_heartbeat, x.last_frame_at, x.cam_active, x.cam_total" +
+                    " from tbl_processing_machines m left join tbl_machine_health x on x.machine_id = m.id" +
+                    " where m.host_name = @host order by m.id limit 1",
+                    new { host = mayTinhGSObject.TenMayTinh }), null);
+                if (h == null) return;
+                DateTime? hb = h.last_heartbeat;
+                if (hb == null || (DateTime.Now - hb.Value).TotalSeconds > 90)
+                {
+                    mqtt_MayTinh_Object.hoatDong = 1;
+                    mqtt_MayTinh_Object.bangChung = hb == null ? "Chưa có nhịp tim" : "Mất nhịp tim từ " + hb.Value.ToString("HH:mm:ss");
+                    return;
+                }
+                mqtt_MayTinh_Object.hoatDong = 2;
+                mqtt_MayTinh_Object.bangChung = "Heartbeat " + hb.Value.ToString("HH:mm:ss")
+                    + (h.cam_active > 0 ? ", " + h.cam_active + "/" + (h.cam_total ?? 0) + " camera có hình" : ", không camera nào có hình");
+            }
+            catch { /* bảng chưa có (chưa migrate) hoặc CSDL chập chờn: giữ hoatDong = 0 */ }
+        }
+
+        class HealthRow
+        {
+            public DateTime? last_heartbeat { get; set; }
+            public DateTime? last_frame_at { get; set; }
+            public int? cam_active { get; set; }
+            public int? cam_total { get; set; }
+        }
+
         private void timerCheckIP_Tick(object sender, EventArgs e)
         {
             try
@@ -258,6 +297,7 @@ namespace STM_CanhBao.Controls.Devices
                         mqtt_MayTinh_Object.phanMem1 = software1Text;
                         mqtt_MayTinh_Object.phanMem2 = software2Text;
                         mqtt_MayTinh_Object.phanMem3 = software3Text;
+                        DocSucKhoeMay();   // hoạt động thật của máy (nhịp tim + khung hình từ CMS-AIS), không phải ping
 
                         AppState.mqtt_publisher_WebBaoCao.Publish(JsonConvert.SerializeObject(mqtt_MayTinh_Object, Formatting.Indented), "MayTinh" + mayTinhGSObject.MaSo);
                     }

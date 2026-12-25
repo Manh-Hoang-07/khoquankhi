@@ -47,6 +47,12 @@ namespace STM_CanhBao.Core.Common
         public string ten { get; set; }
         public string ip { get; set; }
         public int trangThai { get; set; }
+        /// <summary>Kết nối: 0 chưa biết, 1 mất kết nối, 2 kết nối được (ping/poll).</summary>
+        public int ketNoi { get; set; }
+        /// <summary>Hoạt động: 0 chưa đủ dữ liệu kết luận, 1 có tín hiệu lỗi, 2 đang hoạt động có bằng chứng (frame/poll/state).</summary>
+        public int hoatDong { get; set; }
+        /// <summary>Bằng chứng gần nhất: "Frame cuối 17:42:10", "Poll cuối ...", "Heartbeat ...". Null nếu chưa có.</summary>
+        public string bangChung { get; set; }
     }
 
     public class MQTT_TuKyThuat_Object
@@ -140,6 +146,10 @@ namespace STM_CanhBao.Core.Common
         public DateTime thoiGian { get; set; }
         public bool isCoCanhBao { get; set; }
         public int trangThaiIP { get; set; }
+        /// <summary>Hoạt động của máy (do CMS-AIS báo lên tbl_machine_health): 0 chưa biết, 1 mất hình/không làm việc, 2 đang hoạt động.</summary>
+        public int hoatDong { get; set; }
+        /// <summary>Bằng chứng gần nhất: "Heartbeat 17:44:05", "Frame cuối 17:42:10", "10/12 camera có hình". Null nếu chưa có.</summary>
+        public string bangChung { get; set; }
         public string cpu { get; set; }
         public string ram { get; set; }
         public string download { get; set; }

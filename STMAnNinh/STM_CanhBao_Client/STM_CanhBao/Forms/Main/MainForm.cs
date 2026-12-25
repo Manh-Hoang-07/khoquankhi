@@ -109,28 +109,30 @@ namespace STM_CanhBao.Forms.Main
         }
         private void Mqtt_Subscriber_NewAIEvent(object sender, string topic, string data)
         {
+            // chỉ đưa bản tin vào hàng đợi của đúng máy/tủ; subscribe đã làm một lần lúc khởi động,
+            // subscribe lại ở đây là dư thừa và tốn round-trip mỗi tin nhắn
             try
             {
-                if (topic.Contains("TuKyThuat"))
+                if (topic.StartsWith("TuKyThuat"))
                 {
                     for (int i = 0; i < CabinetService.tuKyThuats.Count; i++)
                     {
                         if (topic == "TuKyThuat" + CabinetService.tuKyThuats[i].MaTu)
                         {
                             CabinetService.tuKyThuats[i].listDataMQTT.Enqueue(data);
+                            break;
                         }
-                        AppState.mqtt_Subscriber.Subscribe("TuKyThuat" + CabinetService.tuKyThuats[i].MaTu);
                     }
                 }
-                else if (topic.Contains("MayTinh"))
+                else if (topic.StartsWith("MayTinh"))
                 {
                     for (int i = 0; i < ComputerService.mayTinhs.Count; i++)
                     {
                         if (topic == "MayTinh" + ComputerService.mayTinhs[i].MaSo)
                         {
                             ComputerService.mayTinhs[i].listDataMQTT.Enqueue(data);
+                            break;
                         }
-                        AppState.mqtt_Subscriber.Subscribe("MayTinh" + ComputerService.mayTinhs[i].MaSo);
                     }
                 }
             }

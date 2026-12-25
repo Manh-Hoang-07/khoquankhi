@@ -280,7 +280,7 @@ namespace STM_CanhBao.Controls.Devices
                 }
                 mqtt_TuKyThuat_Object.trangThaiAdam = tongHopBoIO;
 
-                // camera: ping song song
+                // camera: ping song song (chỉ chứng minh KẾT NỐI; hoạt động do CMS-AIS báo khung hình, xem tbl_camera_status)
                 Task<bool>[] pings = camRows.Select(c => PingOk(c.Cam.IP)).ToArray();
                 if (pings.Length > 0) Task.WaitAll(pings);
                 for (int i = 0; i < camRows.Count; i++)
@@ -289,6 +289,7 @@ namespace STM_CanhBao.Controls.Devices
                     if (pings[i].Result)
                     {
                         c.Mq.trangThai = 2;
+                        c.Mq.ketNoi = 2;
                         UiHelper.SetControlPropertyValue(c.Pic, "Image", STM_CanhBao.Properties.Resources.OK);
                         UiHelper.SetControlPropertyValue(c.Lbl, "Text", c.Cam.Name);
                         UiHelper.SetControlPropertyValue(c.Lbl, "ForeColor", Color.Black);
@@ -296,6 +297,8 @@ namespace STM_CanhBao.Controls.Devices
                     else
                     {
                         c.Mq.trangThai = 1;
+                        c.Mq.ketNoi = 1;
+                        c.Mq.hoatDong = 1;
                         isCoLoiIP = true;
                         UiHelper.SetControlPropertyValue(c.Pic, "Image", STM_CanhBao.Properties.Resources.NG);
                         UiHelper.SetControlPropertyValue(c.Lbl, "Text", c.Cam.Name + " - Lỗi");
