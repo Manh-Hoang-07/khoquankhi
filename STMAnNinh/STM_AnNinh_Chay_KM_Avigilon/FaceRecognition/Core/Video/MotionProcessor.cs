@@ -59,6 +59,8 @@ namespace STM_AnNinh.Core.Video
                     {
                         if (sourceFrame != null)
                         {
+                            // bằng chứng "camera đang hoạt động": có khung hình thật từ stream (cả chế độ chụp và chuyển động đi qua đây)
+                            try { STM_AnNinh.Core.Monitoring.MachineHealthTracker.FrameReceived(camera.ID); } catch { }
                             bool needResize = sourceFrame.Width > 400; // nếu cỡ ảnh > 320x240 mới cần resize
 
                             // resize lại motion zone theo cỡ ảnh mới
