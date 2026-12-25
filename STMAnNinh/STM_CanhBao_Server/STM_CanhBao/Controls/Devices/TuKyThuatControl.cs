@@ -40,13 +40,19 @@ namespace STM_CanhBao.Controls.Devices
         class AlarmRow : ItemRow { public AlarmPointObject Point; public IoModuleObject Module; }
         class CamRow : ItemRow { public CabinetCameraObject Cam; }
 
-        // dòng dữ liệu đọc từ tbl_camera_status (CMS-AIS ghi), khớp theo IP camera
+        // dòng dữ liệu đọc từ tbl_camera_status (CMS-AIS ghi), khóa theo camera_id của tbl_cameras
         class CamStatusRow
         {
             public int camera_id { get; set; }
-            public string video_source { get; set; }
             public DateTime? last_frame_at { get; set; }
             public string last_error { get; set; }
+        }
+
+        // tra camera_id của tbl_cameras theo video_source (IP hoặc URL RTSP)
+        class CameraIdRow
+        {
+            public int id { get; set; }
+            public string video_source { get; set; }
         }
 
         private readonly ToolTip tipDevices = new ToolTip();
@@ -197,18 +203,40 @@ namespace STM_CanhBao.Controls.Devices
         /// Đọc tbl_camera_status do CMS-AIS ghi (bằng chứng khung hình thật) theo từng camera trong tủ.
         /// Bảng chưa migrate hoặc CSDL chập chờn: trả null, không ảnh hưởng luồng ping kết nối.
         /// </summary>
-        Dictionary<string, CamStatusRow> DocCameraStatus()
+        Dictionary<int, CamStatusRow> DocCameraStatus()
         {
             try
             {
                 var list = AppState.Database.Try(() => AppState.Database.Connection.Query<CamStatusRow>(
-                    "select camera_id, video_source, last_frame_at, last_error from tbl_camera_status"), null);
+                    "select camera_id, last_frame_at, last_error from tbl_camera_status"), null);
                 if (list == null) return null;
-                var map = new Dictionary<string, CamStatusRow>();
-                foreach (var r in list) map[r.video_source] = r;
+                var map = new Dictionary<int, CamStatusRow>();
+                foreach (var r in list) map[r.camera_id] = r;
                 return map;
             }
             catch { return null; }
+        }
+
+        /// <summary>
+        /// Map host của video_source (tbl_cameras) sang camera_id: tbl_camera_status khóa theo id,
+        /// còn ô địa chỉ tủ kỹ thuật ghi IP hoặc URL RTSP nên phải tra id qua tbl_cameras.
+        /// </summary>
+        Dictionary<string, int> DocCameraIds()
+        {
+            var map = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+            try
+            {
+                var list = AppState.Database.Try(() => AppState.Database.Connection.Query<CameraIdRow>(
+                    "select id, video_source from tbl_cameras where video_source is not null"), null);
+                if (list != null)
+                    foreach (var r in list)
+                    {
+                        string h = TachHost(r.video_source);
+                        if (!string.IsNullOrEmpty(h) && !map.ContainsKey(h)) map[h] = r.id;
+                    }
+            }
+            catch { }
+            return map;
         }
 
         #endregion
@@ -380,6 +408,13 @@ namespace STM_CanhBao.Controls.Devices
             return int.TryParse(diaChi.Substring(vt + 1), out port) && port > 0 && port <= 65535 ? port : macDinh;
         }
 
+        static int CamIdFromTbl(Dictionary<string, int> map, string diaChi)
+        {
+            if (map == null || string.IsNullOrEmpty(diaChi)) return 0;
+            int id;
+            return map.TryGetValue(TachHost(diaChi), out id) ? id : 0;
+        }
+
         // Kết nối OK khi ICMP thông HOẶC cổng TCP (port lấy từ 'ip:port', mặc định 554) mở được
         static async Task<bool> KetNoiCamOk(CabinetCameraObject cam)
         {
@@ -422,6 +457,7 @@ namespace STM_CanhBao.Controls.Devices
                 Task<bool>[] pings = camRows.Select(c => KetNoiCamOk(c.Cam)).ToArray();
                 if (pings.Length > 0) Task.WaitAll(pings);
                 var camStatus = DocCameraStatus();
+                var camIdByIp = DocCameraIds();
                 for (int i = 0; i < camRows.Count; i++)
                 {
                     CamRow c = camRows[i];
@@ -437,7 +473,8 @@ namespace STM_CanhBao.Controls.Devices
                         DateTime lastFrame;
                         bool co = false;
                         string err = null;
-                        if (camStatus != null && camStatus.TryGetValue(TachHost(c.Cam.IP), out var rowCam))
+                        int camId = CamIdFromTbl(camIdByIp, c.Cam.IP);
+                        if (camStatus != null && camId > 0 && camStatus.TryGetValue(camId, out var rowCam))
                         {
                             DateTime? vFrame = rowCam.last_frame_at;
                             lastFrame = vFrame ?? default(DateTime);
