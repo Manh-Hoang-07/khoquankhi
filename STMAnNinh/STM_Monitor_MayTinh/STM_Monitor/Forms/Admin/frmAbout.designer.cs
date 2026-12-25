@@ -63,7 +63,7 @@
             this.lblVersion.Name = "lblVersion";
             this.lblVersion.Size = new System.Drawing.Size(81, 15);
             this.lblVersion.TabIndex = 1;
-            this.lblVersion.Text = "Version 1.2.0.0";
+            this.lblVersion.Text = "";
             // 
             // label4
             // 
@@ -72,7 +72,7 @@
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(125, 15);
             this.label4.TabIndex = 2;
-            this.label4.Text = "Build Date: 17/12/2026";
+            this.label4.Text = "";
             // 
             // label2
             // 
@@ -81,7 +81,7 @@
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(158, 15);
             this.label2.TabIndex = 3;
-            this.label2.Text = "Copyright © Silver Sea Software 2010 - 2026";
+            this.label2.Text = "";
             // 
             // label3
             // 
@@ -90,7 +90,7 @@
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(104, 15);
             this.label3.TabIndex = 4;
-            this.label3.Text = "All rights reserved.";
+            this.label3.Text = "";
             // 
             // label5
             // 
@@ -100,7 +100,7 @@
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(175, 15);
             this.label5.TabIndex = 5;
-            this.label5.Text = "HỖ TRỢ KỸ THUẬT: 19006426";
+            this.label5.Text = "";
             // 
             // label8
             // 
@@ -108,7 +108,7 @@
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(480, 20);
             this.label8.TabIndex = 7;
-            this.label8.Text = "BẢN QUYỀN KẾT NỐI 50 THIẾT BỊ: SMO8S-RURFG-RYHVD-FYQ1S";
+            this.label8.Text = "";
             this.label8.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // label6
@@ -118,7 +118,7 @@
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(480, 20);
             this.label6.TabIndex = 8;
-            this.label6.Text = "BẢN QUYỀN PHẦN MỀM THUỘC CÔNG TY CỔ PHẦN BIỂN BẠC";
+            this.label6.Text = "";
             this.label6.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // panelFooter
@@ -161,7 +161,7 @@
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(520, 44);
             this.label1.TabIndex = 0;
-            this.label1.Text = "CMS-AIS";
+            this.label1.Text = "";
             this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // label7
@@ -172,7 +172,7 @@
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(520, 22);
             this.label7.TabIndex = 1;
-            this.label7.Text = "PHẦN MỀM QUẢN LÝ TRẠNG THÁI HỆ THỐNG THIẾT BỊ";
+            this.label7.Text = "";
             this.label7.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // frmAbout

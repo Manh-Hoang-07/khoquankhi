@@ -68,6 +68,8 @@ namespace STM_Monitor.Forms.Main
             try
             {
                 lblXoaFileVideo.Text = "...";
+                // thông tin hiển thị đè qua about.txt; key vắng mặt thì giữ text thiết kế sẵn
+                if (StaticPool.coMainFormTitle) this.Text = StaticPool.MainFormTitle;
                 Environment.CurrentDirectory = Application.StartupPath;
 
                 AppState.configs.LoadSetting();

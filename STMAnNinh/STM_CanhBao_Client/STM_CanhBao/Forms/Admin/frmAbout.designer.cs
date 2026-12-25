@@ -35,6 +35,7 @@
             this.label3 = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
             this.label8 = new System.Windows.Forms.Label();
+            this.labelLicensePeriod = new System.Windows.Forms.Label();
             this.label6 = new System.Windows.Forms.Label();
             this.panelFooter = new System.Windows.Forms.Panel();
             this.btnOK = new System.Windows.Forms.Button();
@@ -63,7 +64,7 @@
             this.lblVersion.Name = "lblVersion";
             this.lblVersion.Size = new System.Drawing.Size(81, 15);
             this.lblVersion.TabIndex = 1;
-            this.lblVersion.Text = "Version 1.3.0.0";
+            this.lblVersion.Text = "";
             // 
             // label4
             // 
@@ -72,7 +73,7 @@
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(125, 15);
             this.label4.TabIndex = 2;
-            this.label4.Text = "Build Date: 17/12/2026";
+            this.label4.Text = "";
             // 
             // label2
             // 
@@ -81,7 +82,7 @@
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(187, 15);
             this.label2.TabIndex = 3;
-            this.label2.Text = "Copyright © Silver Sea Software 2010 - 2026";
+            this.label2.Text = "";
             // 
             // label3
             // 
@@ -90,7 +91,7 @@
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(104, 15);
             this.label3.TabIndex = 4;
-            this.label3.Text = "All rights reserved.";
+            this.label3.Text = "";
             // 
             // label5
             // 
@@ -100,7 +101,7 @@
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(175, 15);
             this.label5.TabIndex = 5;
-            this.label5.Text = "HỖ TRỢ KỸ THUẬT: 19006426";
+            this.label5.Text = "";
             // 
             // label8
             // 
@@ -108,17 +109,26 @@
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(480, 20);
             this.label8.TabIndex = 6;
-            this.label8.Text = "BẢN QUYỀN KẾT NỐI 50 THIẾT BỊ: FTAYW-KYDP8-L7DT7-8OVKD";
+            this.label8.Text = "";
             this.label8.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            //
+            // labelLicensePeriod
+            //
+            this.labelLicensePeriod.Location = new System.Drawing.Point(20, 268);
+            this.labelLicensePeriod.Name = "labelLicensePeriod";
+            this.labelLicensePeriod.Size = new System.Drawing.Size(480, 20);
+            this.labelLicensePeriod.TabIndex = 7;
+            this.labelLicensePeriod.Text = "";
+            this.labelLicensePeriod.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // label6
             // 
             this.label6.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(110)))), ((int)(((byte)(120)))), ((int)(((byte)(135)))));
-            this.label6.Location = new System.Drawing.Point(20, 268);
+            this.label6.Location = new System.Drawing.Point(20, 294);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(480, 20);
             this.label6.TabIndex = 7;
-            this.label6.Text = "BẢN QUYỀN PHẦN MỀM THUỘC CÔNG TY CỔ PHẦN BIỂN BẠC";
+            this.label6.Text = "";
             this.label6.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // panelFooter
@@ -126,7 +136,7 @@
             this.panelFooter.BackColor = System.Drawing.Color.White;
             this.panelFooter.Controls.Add(this.btnOK);
             this.panelFooter.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.panelFooter.Location = new System.Drawing.Point(0, 302);
+            this.panelFooter.Location = new System.Drawing.Point(0, 328);
             this.panelFooter.Name = "panelFooter";
             this.panelFooter.Size = new System.Drawing.Size(520, 50);
             this.panelFooter.TabIndex = 8;
@@ -161,7 +171,7 @@
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(520, 42);
             this.label1.TabIndex = 0;
-            this.label1.Text = "CMS-AIS";
+            this.label1.Text = "";
             this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // label7
@@ -172,7 +182,7 @@
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(520, 22);
             this.label7.TabIndex = 1;
-            this.label7.Text = "PHẦN MỀM QUẢN LÝ TRẠNG THÁI HỆ THỐNG THIẾT BỊ";
+            this.label7.Text = "";
             this.label7.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // frmAbout
@@ -181,7 +191,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
-            this.ClientSize = new System.Drawing.Size(520, 352);
+            this.ClientSize = new System.Drawing.Size(520, 378);
             this.Controls.Add(this.pictureBox1);
             this.Controls.Add(this.lblVersion);
             this.Controls.Add(this.label4);
@@ -189,6 +199,7 @@
             this.Controls.Add(this.label3);
             this.Controls.Add(this.label5);
             this.Controls.Add(this.label8);
+            this.Controls.Add(this.labelLicensePeriod);
             this.Controls.Add(this.label6);
             this.Controls.Add(this.panelFooter);
             this.Controls.Add(this.panelHeader);
@@ -220,6 +231,7 @@
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.Label label8;
+        private System.Windows.Forms.Label labelLicensePeriod;
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.Panel panelFooter;
         private System.Windows.Forms.Button btnOK;

@@ -117,7 +117,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                 btnMaximize.Text = "2";
             }
 
-            this.Text = StaticPool.SystemName + " - Version " + Application.ProductVersion + StaticPool.demoCode;
+            this.Text = (StaticPool.coMainFormTitle ? StaticPool.MainFormTitle : StaticPool.SystemName) + " - Version " + Application.ProductVersion + StaticPool.demoCode;
 
             // start timer for update status
             timerStatus.Start();

@@ -275,6 +275,7 @@
       <DependentUpon>Settings.settings</DependentUpon>
     </Compile>
     <Compile Include="Core\Common\AppState.cs" />
+    <Compile Include="Core\Common\StaticPool.cs" />
     <Compile Include="Core\Security\PasswordHasher.cs" />
     <Compile Include="Core\Security\Shared\SecretCipher.cs" />
     <Compile Include="Core\Security\Shared\MasterKey.cs" />

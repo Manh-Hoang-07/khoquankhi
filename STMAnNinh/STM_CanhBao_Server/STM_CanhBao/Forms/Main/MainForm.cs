@@ -39,7 +39,10 @@ namespace STM_CanhBao.Forms.Main
         //private TuKyThuat[] ucoutdoorBox;
         private void MainForm_Load(object sender, EventArgs e)
         {        
-            
+            // thông tin hiển thị đè qua about.txt; key vắng mặt thì giữ text thiết kế sẵn
+            if (StaticPool.coMainFormTitle) this.Text = StaticPool.MainFormTitle;
+            if (StaticPool.coSystemDescription) labelWelcome.Text = StaticPool.SystemDescription;
+
             AppState.configs.LoadAppSettingFile();
             if (AppState.configs.isPhanMemServer)
             {

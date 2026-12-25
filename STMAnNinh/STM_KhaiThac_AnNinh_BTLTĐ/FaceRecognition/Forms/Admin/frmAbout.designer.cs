@@ -32,6 +32,7 @@
             this.lblVersion = new System.Windows.Forms.Label();
             this.labelBuildDate = new System.Windows.Forms.Label();
             this.lblLicense = new System.Windows.Forms.Label();
+            this.lblLicensePeriod = new System.Windows.Forms.Label();
             this.panelFooter = new System.Windows.Forms.Panel();
             this.btnOK = new System.Windows.Forms.Button();
             this.panelHeader = new System.Windows.Forms.Panel();
@@ -47,7 +48,7 @@
             this.labelCopyright.Location = new System.Drawing.Point(12, 104);
             this.labelCopyright.Size = new System.Drawing.Size(456, 20);
             this.labelCopyright.TabIndex = 0;
-            this.labelCopyright.Text = "Xuất xứ Việt Nam";
+            this.labelCopyright.Text = "";
             this.labelCopyright.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.labelCopyright.Name = "labelCopyright";
             // 
@@ -56,7 +57,7 @@
             this.lblVersion.Location = new System.Drawing.Point(12, 130);
             this.lblVersion.Size = new System.Drawing.Size(456, 20);
             this.lblVersion.TabIndex = 1;
-            this.lblVersion.Text = "Version 1.0.0.0";
+            this.lblVersion.Text = "";
             this.lblVersion.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.lblVersion.Name = "lblVersion";
             // 
@@ -65,7 +66,7 @@
             this.labelBuildDate.Location = new System.Drawing.Point(12, 154);
             this.labelBuildDate.Size = new System.Drawing.Size(456, 20);
             this.labelBuildDate.TabIndex = 2;
-            this.labelBuildDate.Text = "Build Date: 17/12/2026";
+            this.labelBuildDate.Text = "";
             this.labelBuildDate.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.labelBuildDate.Name = "labelBuildDate";
             // 
@@ -74,9 +75,18 @@
             this.lblLicense.Location = new System.Drawing.Point(12, 178);
             this.lblLicense.Size = new System.Drawing.Size(456, 20);
             this.lblLicense.TabIndex = 3;
-            this.lblLicense.Text = "License key:";
+            this.lblLicense.Text = "";
             this.lblLicense.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.lblLicense.Name = "lblLicense";
+            //
+            // lblLicensePeriod
+            //
+            this.lblLicensePeriod.Location = new System.Drawing.Point(12, 202);
+            this.lblLicensePeriod.Size = new System.Drawing.Size(456, 20);
+            this.lblLicensePeriod.TabIndex = 4;
+            this.lblLicensePeriod.Text = "";
+            this.lblLicensePeriod.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lblLicensePeriod.Name = "lblLicensePeriod";
             // 
             // panelFooter
             // 
@@ -115,7 +125,7 @@
             this.labelInfo1.Location = new System.Drawing.Point(0, 8);
             this.labelInfo1.Size = new System.Drawing.Size(480, 42);
             this.labelInfo1.TabIndex = 0;
-            this.labelInfo1.Text = "AI ANNINH";
+            this.labelInfo1.Text = "";
             this.labelInfo1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.labelInfo1.Name = "labelInfo1";
             // 
@@ -126,7 +136,7 @@
             this.labelInfo2.Location = new System.Drawing.Point(0, 54);
             this.labelInfo2.Size = new System.Drawing.Size(480, 22);
             this.labelInfo2.TabIndex = 1;
-            this.labelInfo2.Text = "Nhận dạng khuôn mặt";
+            this.labelInfo2.Text = "";
             this.labelInfo2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.labelInfo2.Name = "labelInfo2";
             // 
@@ -135,11 +145,12 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
-            this.ClientSize = new System.Drawing.Size(480, 268);
+            this.ClientSize = new System.Drawing.Size(480, 292);
             this.Controls.Add(this.labelCopyright);
             this.Controls.Add(this.lblVersion);
             this.Controls.Add(this.labelBuildDate);
             this.Controls.Add(this.lblLicense);
+            this.Controls.Add(this.lblLicensePeriod);
             this.Controls.Add(this.panelFooter);
             this.Controls.Add(this.panelHeader);
             this.Font = new System.Drawing.Font("Segoe UI", 9F);
@@ -169,6 +180,7 @@
         private System.Windows.Forms.Label lblVersion;
         private System.Windows.Forms.Label labelBuildDate;
         private System.Windows.Forms.Label lblLicense;
+        private System.Windows.Forms.Label lblLicensePeriod;
         private System.Windows.Forms.Panel panelFooter;
         private System.Windows.Forms.Button btnOK;
         private System.Windows.Forms.Panel panelHeader;

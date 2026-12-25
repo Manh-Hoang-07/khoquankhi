@@ -55,6 +55,7 @@ namespace STM_AnNinh.Core.Common
         public static string SystemDescription = "CMS-AIS Software";
         public static string copyright = "Copyright © Silver Sea Software 2010 - 2026";
         public static string Information = "Thông báo";
+        // key bản quyền không nắm trong code nữa: cấp qua about.txt (LicenseKey=...), thiếu file thì để trống
         public static string License = "";
 
         #endregion
@@ -98,21 +99,118 @@ namespace STM_AnNinh.Core.Common
 
         #endregion
 
-        #region License
+        #region About / License
 
-        public static void LoadLicense()
+        // Version hiển thị trên form About; dòng chỉ hiện khi about.txt có key version (giá trị có thể rỗng)
+        public static string Version = "";
+
+        // Các key about.txt còn lại của bộ key chuẩn dùng chung cho mọi project; bản AI không có dòng
+        // hiển thị tương ứng trong form About nên chỉ nạp để sau này bổ sung, không ảnh hưởng chạy.
+        public static string BuildDate = "";
+        public static string Support = "";
+        public static string LicenseInfo = "";
+        public static string LicensePeriod = "";
+        public static string Company = "";
+        public static string MainFormTitle = "";
+        public static string MadeIn = "";
+        public static string Rights = "";
+
+        // Có dòng tương ứng trong about.txt không: form About hiện dòng có key, thiếu key thì ẩn dòng đó
+        public static bool coSystemName = false;
+        public static bool coSystemDescription = false;
+        public static bool coCopyright = false;
+        public static bool coLicense = false;
+        public static bool coVersion = false;
+        public static bool coBuildDate = false;
+        public static bool coSupport = false;
+        public static bool coLicenseInfo = false;
+        public static bool coLicensePeriod = false;
+        public static bool coCompany = false;
+        public static bool coMainFormTitle = false;
+        public static bool coMadeIn = false;
+        public static bool coRights = false;
+
+        /// <summary>
+        /// Nạp thông tin hiển thị (form About, màn đăng nhập, tiêu đề MainForm) và key bản quyền từ file about.txt cạnh exe.
+        /// Mỗi dòng một trường "key=gia_tri" viết snake_case;
+        /// Trường nào không có trong file thì cờ co* giữ false để form About ẩn dòng tương ứng.
+        /// </summary>
+        public static void LoadAbout()
         {
             try
             {
-                if (File.Exists(Application.StartupPath + "\\licenses.txt"))
+                string path = Application.StartupPath + "\\about.txt";
+                if (!File.Exists(path)) return;
+
+                foreach (string dong in File.ReadAllLines(path))
                 {
-                    string info = File.ReadAllText(Application.StartupPath + "\\licenses.txt").Trim();
-                    string[] strings = info.Split(';');
-                    if (strings.Length == 2)
+                    string line = dong.Trim();
+                    if (line.Length == 0) continue;
+                    // dòng bắt đầu bằng # là ghi chú: coi như key đó không có trong file
+                    if (line.StartsWith("#")) continue;
+
+                    int vt = line.IndexOf('=');
+                    if (vt < 0) continue;
+
+                    string key = line.Substring(0, vt).Trim().ToLowerInvariant();
+                    string value = line.Substring(vt + 1).Trim();
+
+                    switch (key)
                     {
-                        // bản tách: không lấy tên trong licenses.txt (file dùng chung, dễ lẫn tên bản kia), chỉ lấy key
-                        if (!Edition.IsSplit) SystemDescription = strings[0];
-                        License = strings[1];
+                        // key chuẩn trong about.txt viết snake_case; bản tách Plate / FireSmoke
+                        // vẫn đè được cả system_name vì about.txt là file đặt riêng cho từng bản cài.
+                        case "system_name":
+                            SystemName = value;
+                            coSystemName = true;
+                            break;
+                        case "system_description":
+                            SystemDescription = value;
+                            coSystemDescription = true;
+                            break;
+                        case "copyright":
+                            copyright = value;
+                            coCopyright = true;
+                            break;
+                        case "license_key":
+                            License = value;
+                            coLicense = true;
+                            break;
+                        case "version":
+                            Version = value;
+                            coVersion = true;
+                            break;
+                        case "build_date":
+                            BuildDate = value;
+                            coBuildDate = true;
+                            break;
+                        case "support":
+                            Support = value;
+                            coSupport = true;
+                            break;
+                        case "license_info":
+                            LicenseInfo = value;
+                            coLicenseInfo = true;
+                            break;
+                        case "license_period":
+                            LicensePeriod = value;
+                            coLicensePeriod = true;
+                            break;
+                        case "company":
+                            Company = value;
+                            coCompany = true;
+                            break;
+                        case "main_form_title":
+                            MainFormTitle = value;
+                            coMainFormTitle = true;
+                            break;
+                        case "made_in":
+                            MadeIn = value;
+                            coMadeIn = true;
+                            break;
+                        case "rights":
+                            Rights = value;
+                            coRights = true;
+                            break;
                     }
                 }
             }

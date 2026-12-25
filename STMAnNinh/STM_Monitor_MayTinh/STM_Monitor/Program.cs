@@ -74,7 +74,8 @@ namespace STM_Monitor
                     register.DayDemo = 0;
                     RunType rt = register.ShowDialog();
                     if (rt != RunType.Expired)
-                    {                     
+                    {
+                        StaticPool.LoadAbout();
                         Application.Run(new MainForm());
                     }
                     else Application.Exit();

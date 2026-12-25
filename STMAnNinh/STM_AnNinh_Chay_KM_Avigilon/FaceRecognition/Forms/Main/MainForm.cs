@@ -106,8 +106,8 @@ namespace STM_AnNinh.Forms.Main
                 this.msReport.Visible = false;
             }
 
-            this.labelWelcome.Text = "CMS-AIS";   // tiêu đề ở menu trái: cả 2 bản đều là CMS-AIS (tên đầy đủ theo bản chỉ hiện ở About)
-            this.Text = StaticPool.SystemName;
+            this.labelWelcome.Text = StaticPool.coSystemDescription ? StaticPool.SystemDescription : "CMS-AIS";   // tên đầy đủ theo bản chỉ hiện ở About
+            this.Text = StaticPool.coMainFormTitle ? StaticPool.MainFormTitle : StaticPool.SystemName;
         }
 
         private void InitializeHeaderActions()
@@ -622,7 +622,7 @@ namespace STM_AnNinh.Forms.Main
             // notify icon
 
             // TITLE
-            this.Text = StaticPool.SystemName + " - Version " + Application.ProductVersion + StaticPool.demoCode;
+            this.Text = (StaticPool.coMainFormTitle ? StaticPool.MainFormTitle : StaticPool.SystemName) + " - Version " + Application.ProductVersion + StaticPool.demoCode;
 
             // hiển thị tên công ty ở status bar
             if (AppState.configs.companyName != "")

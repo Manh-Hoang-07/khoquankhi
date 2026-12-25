@@ -147,7 +147,7 @@ namespace STM_AnNinh
                                 AppLog.Add(LogType.Info, LogModule.Db, "Kiểm tra, nâng cấp CSDL (DatabaseBootstrap)");
                                 if (DatabaseBootstrap.Run())
                                 {
-                                    StaticPool.LoadLicense();
+                                    StaticPool.LoadAbout();
                                     // run app
                                     Application.Run(new MainForm());
                                 }

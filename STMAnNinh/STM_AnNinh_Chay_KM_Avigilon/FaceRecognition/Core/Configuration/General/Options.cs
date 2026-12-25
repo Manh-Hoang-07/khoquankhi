@@ -38,25 +38,12 @@ namespace STM_AnNinh.Core
     {
         public void LoadOEMinfo()
         {
+            // Chỉ còn mục đích nhận diện OEM (ẩn menu báo cáo ở MainForm, giao diện báo cáo bản BTLTĐ);
+            // tên / mô tả / copyright hiển thị giờ do about.txt quyết định qua StaticPool.LoadAbout().
             oemInfo = "";
-            // check file existance
             if (File.Exists(oemInfoFilePath))
             {
                 oemInfo = File.ReadAllText(oemInfoFilePath);
-            }
-
-            if (oemInfo == "PMH")
-            {
-                StaticPool.SystemName = "STM AI AN NINH BIỂN BẠC";
-                StaticPool.SystemDescription = "PHẦN MỀM NHẬN DẠNG AI AN NINH";
-                StaticPool.copyright = "Copyright © Silver Sea Software 2010 - 2026";
-            }
-
-            else if (oemInfo == "MOBIFONE")
-            {
-                StaticPool.SystemName = "mFACE RECOGNITION";
-                StaticPool.SystemDescription = "PHẦN MỀM NHẬN DẠNG AI AN NINH";
-                StaticPool.copyright = "Copyright © Mobifone Global - 2023";
             }
         }
 

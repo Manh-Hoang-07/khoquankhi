@@ -79,6 +79,7 @@ namespace STM_CanhBao
                         if (start && DatabaseStartup.Run())
                         {
                             // run app
+                            StaticPool.LoadAbout();
                             Application.Run(new MainForm());
                         }
                     }

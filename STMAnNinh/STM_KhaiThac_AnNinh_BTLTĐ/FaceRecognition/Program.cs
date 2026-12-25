@@ -142,7 +142,7 @@ namespace STM_KhaiThac_AnNinh
                                             frm.TimeDelay = Configuration.timeDemNguoc; //giay
                                             frm.ShowDialog();
                                         }
-                                        StaticPool.LoadLicense();
+                                        StaticPool.LoadAbout();
                                         StaticPool.LoadOEMInfo();
                                         StaticPool.LoadBaoCaoConfig();
                                         // run app
