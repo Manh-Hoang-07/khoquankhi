@@ -127,7 +127,7 @@ namespace STM_CanhBao.Controls.Devices
             // camera (bỏ qua camera chưa có IP thật)
             foreach (CabinetCameraObject c in tuKyThuatObject.Cameras)
             {
-                if (string.IsNullOrWhiteSpace(c.IP) || c.IP == "127.0.0.1") continue;
+                if (string.IsNullOrWhiteSpace(c.IP) || TachHost(c.IP) == "127.0.0.1") continue;
                 var row = new CamRow { Cam = c };
                 AddRow(row, c.Name, ref y);
                 row.Mq = new MQTT_TrangThaiThietBi { ten = c.Name, ip = c.IP, trangThai = 0 };
@@ -363,12 +363,29 @@ namespace STM_CanhBao.Controls.Devices
         }
 
         // Kết nối được coi là OK khi ICMP thông HOẶC cổng RTSP mở được (nhiều camera chặn ICMP)
-        static async Task<bool> KetNoiCamOk(CabinetCameraObject cam)
+        // Tách host và port từ ô địa chỉ: chấp nhận 'ip', 'ip:port' (ví dụ 14.248.94.114:2554); mặc định 2554
+        static string TachHost(string diaChi)
         {
-            if (await PingOk(cam.IP)) return true;
-            return await PortOpen(cam.IP, 2554);
+            if (string.IsNullOrEmpty(diaChi)) return diaChi;
+            int vt = diaChi.LastIndexOf(':');
+            return vt > 0 ? diaChi.Substring(0, vt) : diaChi;
         }
 
+        static int TachPort(string diaChi, int macDinh = 2554)
+        {
+            if (string.IsNullOrEmpty(diaChi)) return macDinh;
+            int vt = diaChi.LastIndexOf(':');
+            if (vt <= 0) return macDinh;
+            int port;
+            return int.TryParse(diaChi.Substring(vt + 1), out port) && port > 0 && port <= 65535 ? port : macDinh;
+        }
+
+        // Kết nối OK khi ICMP thông HOẶC cổng TCP (port lấy từ 'ip:port', mặc định 2554) mở được
+        static async Task<bool> KetNoiCamOk(CabinetCameraObject cam)
+        {
+            if (await PingOk(TachHost(cam.IP))) return true;
+            return await PortOpen(TachHost(cam.IP), TachPort(cam.IP));
+}
         private void checkIPWorker_DoWork(object sender, DoWorkEventArgs e)
         {
             BackgroundWorker worker = sender as BackgroundWorker;
@@ -420,7 +437,7 @@ namespace STM_CanhBao.Controls.Devices
                         DateTime lastFrame;
                         bool co = false;
                         string err = null;
-                        if (camStatus != null && camStatus.TryGetValue(c.Cam.IP, out var rowCam))
+                        if (camStatus != null && camStatus.TryGetValue(TachHost(c.Cam.IP), out var rowCam))
                         {
                             DateTime? vFrame = rowCam.last_frame_at;
                             lastFrame = vFrame ?? default(DateTime);
@@ -453,7 +470,7 @@ namespace STM_CanhBao.Controls.Devices
                         UiHelper.SetControlPropertyValue(c.Pic, "Image", STM_CanhBao.Properties.Resources.NG);
                         UiHelper.SetControlPropertyValue(c.Lbl, "Text", c.Cam.Name + " - Lỗi");
                         UiHelper.SetControlPropertyValue(c.Lbl, "ForeColor", Color.Red);
-                        SetRowTooltip(c, "Mất kết nối: không ping được và không mở được cổng RTSP 2554 của " + c.Cam.IP);
+                        SetRowTooltip(c, "Mất kết nối: không ping được và không mở được cổng TCP " + TachPort(c.Cam.IP) + " của " + TachHost(c.Cam.IP));
                         SetDot(c, 1, null);
                         moTa.Append("Lỗi IP Cam " + c.Cam.Name + ", ");
                     }
