@@ -1,0 +1,6 @@
+global using STM_AnNinh;
+global using STM_AnNinh.Data.Repository;
+global using STM_AnNinh.Models;
+global using STM_AnNinh.Models.Domain;
+global using Pg;
+global using Pg.Crud;
