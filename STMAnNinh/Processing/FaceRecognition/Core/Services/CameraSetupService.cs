@@ -158,20 +158,26 @@ namespace STM_AnNinh.Core.Services
         /// Máy tính này chuyển sang chạy máy xử lý khác: chỉ ghi connections.json (camera của cả hai máy giữ nguyên trong DB).
         /// idMayTinh đang chạy không đổi; phải khởi động lại để nạp camera của máy mới.
         /// Chuyển camera giữa các máy làm ở danh mục máy xử lý (frmMayXuLy).
+        /// Trả về false khi không ghi được (chưa có kết nối, đang chạy đúng máy, hoặc lỗi ghi) — người gọi không được
+        /// báo thành công; lỗi ghi do ConnectionConfigStore.Save ném lên để form hiện thông báo.
         /// </summary>
-        public static void DoiMayXuLy(int machineId)
+        public static bool DoiMayXuLy(int machineId)
         {
             ConnectionConfig cc = DatabaseBootstrap.Current;
             if (cc == null)
-                return;
+            {
+                AppLog.Add(LogType.Warning, LogModule.Camera, "Đổi máy xử lý không thực hiện được: chưa có kết nối CSDL", data: new { to = machineId });
+                return false;
+            }
             ConnectionConfig moi = ConnectionConfigStore.Load() ?? cc.Clone();
             if (moi.MachineId == machineId)
-                return;
+                return false;
             moi.MachineId = machineId;
             // không đổi DatabaseBootstrap.Current: phiên đang chạy vẫn là máy cũ (nạp lại camera giữa chừng không lẫn máy)
             ConnectionConfigStore.Save(moi);
             ActivityLog.Record("config", "machine.change", "Đổi máy xử lý của máy tính này từ " + AppState.configs.idMayTinh + " sang " + machineId, permission: "system.connection", detail: new { from = AppState.configs.idMayTinh, to = machineId });
             AppLog.Add(LogType.Info, LogModule.Camera, "Đổi máy xử lý của máy tính này (áp dụng sau khi khởi động lại)", data: new { from = AppState.configs.idMayTinh, to = machineId });
+            return true;
         }
         #endregion
     }

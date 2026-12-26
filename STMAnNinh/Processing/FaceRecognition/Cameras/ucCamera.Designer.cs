@@ -148,6 +148,7 @@
             // 
             this.SaveBSDatabaseWorker.WorkerSupportsCancellation = true;
             this.SaveBSDatabaseWorker.DoWork += new System.ComponentModel.DoWorkEventHandler(this.SaveBSDatabaseWorker_DoWork);
+            this.SaveBSDatabaseWorker.RunWorkerCompleted += new System.ComponentModel.RunWorkerCompletedEventHandler(this.SaveBSDatabaseWorker_RunWorkerCompleted);
             // 
             // backgroundWorkerMotion1
             // 

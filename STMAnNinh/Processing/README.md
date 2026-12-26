@@ -185,12 +185,10 @@ var rows2 = await db.QueryAsync<T>("...", new { });                     // async
 
 ## Việc còn tồn
 
-Ghi nhận ngày 2026-12-12 từ đọc mã và ghi chép cũ, không chạy phần mềm.
+Ghi nhận ngày 2026-12-12 từ đọc mã và ghi chép cũ, không chạy phần mềm. Đã sửa 2026-12-26: `DoiMayXuLy` trả bool và form chỉ đóng khi ghi thành công; `NapDanhSachMay` đổi sang `async Task` và bọc hết sau `await`; `ToolTip` dùng chung một instance và dispose khi form đóng; `camera_license_limit` áp dụng thật (lấy giá trị nhỏ hơn của giới hạn bản quyền và `MaxCameras` của máy); `NotifyConfigStore.Save` luôn mã hóa secret bằng `DbSecrets`, `GetForSend` dùng được dữ liệu cũ chưa mã hóa và ghi log cảnh báo. Ưu tiên 2 (đã làm một phần): bỏ `saveESTimer` 50 ms; `SaveBSDatabaseWorker` được kích hoạt theo sự kiện enqueue qua `KichHoatLuuBienSo()` (cờ claim `Interlocked`) và kích hoạt lại ở `RunWorkerCompleted` nếu hàng đợi còn item. Chưa đo runtime, chưa thử trên camera thật.
 
-- `Configuration.DoiMayXuLy` thoát im lặng khi không đổi được, form vẫn báo đã đổi máy xử lý.
-- `frmSystemConfiguration.NapDanhSachMay` là `async void`, phần sau `await` không được bọc hết.
-- `frmSystemConfiguration`: mỗi lần dựng dòng camera tạo `ToolTip` mới, không giải phóng; ô hiển thị nằm ngoài lưới bị ghi trống khi Lưu (ghi nhận 08/12, chưa kiểm lại).
-- SMS chưa cài đặt (`SmsChannel`). Chưa thấy mã hóa mật khẩu SMTP và token Zalo trong `tbl_notify_channel_config`.
-- Giới hạn bản quyền `camera_license_limit` được đọc nhưng không áp dụng.
+- `frmSystemConfiguration`: ô hiển thị nằm ngoài lưới bị ghi trống khi Lưu (ghi nhận 08/12, chưa kiểm lại).
+- SMS chưa cài đặt (`SmsChannel`).
 - Làm mới giao diện tiếp: hộp thoại tài khoản, nhóm Hệ thống, nhóm Dữ liệu, form báo cáo; chuẩn hóa chữ (`STT`, không viết hoa mỗi từ).
 - Chưa có ghi nhận đã thử: Email/Zalo với tài khoản thật; kết nối CSDL lần đầu, form chờ khi mất CSDL, danh mục máy xử lý, lưới video động, chuyển cấu hình cũ; chạy trên 10 camera (cần kiểm tra số kênh API máy chủ AI).
+- `Build/Apps/Build-Avigilon*.ps1` và `Build/Helpers/Build-Common.ps1` vẫn trỏ thư mục cũ `STM_AnNinh_Chay_KM_Avigilon` sau khi đổi tên thành `Processing`: build cả bộ cài qua script sẽ lỗi `Resolve-Path`. Build trực tiếp bằng MSBuild vẫn được.

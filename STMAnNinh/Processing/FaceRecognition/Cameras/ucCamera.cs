@@ -62,7 +62,6 @@ namespace STM_AnNinh.Cameras
 
         private bool prepareToStop = false;
 
-        private System.Timers.Timer saveESTimer = new System.Timers.Timer();
         private System.Windows.Forms.Timer autoCaptureTimer = new System.Windows.Forms.Timer();
 
         private string selected_ai = "";
@@ -141,12 +140,6 @@ namespace STM_AnNinh.Cameras
             InitializeComponent();
             // camera chạy lại sau khi đã đăng nhập, hoặc không mở được, vẫn phải hiện đúng nút
             UpdateTileButtons(AccessManager.currentUser != null);
-
-            // saveESTimer timer
-            saveESTimer.AutoReset = true;
-            saveESTimer.Interval = 50; //mili second
-            saveESTimer.Elapsed += new System.Timers.ElapsedEventHandler(SaveESTimer_Tick);
-            GC.KeepAlive(saveESTimer);
         }
 
         #region start/stop camera
@@ -397,8 +390,6 @@ namespace STM_AnNinh.Cameras
                         labelCameraName.SafeInvoke(d => d.ForeColor = Color.Red);
 
                     pnlInfoText.SafeInvoke(d => ShowMotionInfo(currentCamera.CaptureMode == 1));
-
-                    saveESTimer.Start();
                 }
             }
             catch (Exception ex)
@@ -507,7 +498,6 @@ namespace STM_AnNinh.Cameras
                     currentCamera.CameraError -= new CameraErrorEventHandler(camera_CameraError);
                 }
 
-                saveESTimer.Stop();
             }
             catch (Exception ex)
             {

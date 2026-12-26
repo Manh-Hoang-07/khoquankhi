@@ -47,7 +47,9 @@ namespace STM_AnNinh.Forms.Setup.Notifications
             return cfg;
         }
 
-        /// <summary>Cấu hình để gửi tin: null nếu kênh chưa cấu hình; không giải mã được thì ném <see cref="SecretKeyException"/>.</summary>
+        /// <summary>Cấu hình để gửi tin: null nếu kênh chưa cấu hình. Giá trị mật đã mã hóa thì giải mã;
+        /// giá trị cũ chưa mã hóa (chưa qua form cấu hình) vẫn dùng được nhưng ghi log cảnh báo — lưu lại form sẽ mã hóa.
+        /// Không giải mã được và không phải bản rõ thì ném <see cref="SecretKeyException"/>.</summary>
         public static string GetForSend(Db db, string channel)
         {
             string json = ReadJson(db, channel);
@@ -56,11 +58,27 @@ namespace STM_AnNinh.Forms.Setup.Notifications
             try { cfg = JObject.Parse(json); }
             catch (JsonReaderException) { return json; }
             foreach (string field in SecretFields(channel))
-                if (cfg[field] != null) cfg[field] = DbSecrets.Reveal((string)cfg[field]);
+            {
+                if (cfg[field] == null) continue;
+                string stored = (string)cfg[field];
+                if (string.IsNullOrEmpty(stored)) continue;
+                try { cfg[field] = DbSecrets.Reveal(stored); }
+                catch (SecretKeyException)
+                {
+                    if (MasterKey.IsPlain(stored))
+                    {
+                        if (DbSecrets.LogError != null)
+                            DbSecrets.LogError("Giá trị mật của kênh " + channel + "." + field + " chưa được mã hóa. Lưu lại cấu hình kênh để mã hóa.", null);
+                    }
+                    else throw;
+                }
+            }
             return cfg.ToString(Formatting.None);
         }
 
-        /// <summary>Ghi cấu hình: các khóa trong <paramref name="values"/> đè lên cấu hình cũ, khóa khác (enabled, expires_at...) giữ nguyên.</summary>
+        /// <summary>Ghi cấu hình: các khóa trong <paramref name="values"/> đè lên cấu hình cũ, khóa khác (enabled, expires_at...) giữ nguyên.
+        /// Khóa mật luôn được mã hóa bằng DbSecrets (master.key) trước khi ghi; thiếu master.key thì ném
+        /// <see cref="SecretKeyException"/> và không ghi gì — form gọi Save phải hiện lỗi, không đóng như đã lưu.</summary>
         public static void Save(Db db, string channel, JObject values)
         {
             string[] secrets = SecretFields(channel);

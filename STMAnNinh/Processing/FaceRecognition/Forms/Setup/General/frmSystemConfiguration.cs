@@ -49,6 +49,15 @@ namespace STM_AnNinh.Forms.Setup.General
         private int rowPitch;
         private int rowWidth;
 
+        // một ToolTip dùng chung cho mọi dòng camera (tạo mới mỗi dòng thì Panel.Dispose không giải phóng được)
+        private readonly ToolTip tipCameraRows = new ToolTip();
+
+        protected override void OnFormClosing(FormClosingEventArgs e)
+        {
+            tipCameraRows.Dispose();
+            base.OnFormClosing(e);
+        }
+
         /// <summary>Gọi trước mọi thao tác làm thay đổi cấu hình hoặc cần chiếm camera / thiết bị IO.
         /// Bên mở form tự bảo đảm chỉ ngắt một lần.</summary>
         public Action YeuCauDungCamera;
@@ -104,7 +113,7 @@ namespace STM_AnNinh.Forms.Setup.General
         }
 
         // đọc danh mục máy chạy nền, không chặn lúc mở form
-        private async void NapDanhSachMay()
+        private async System.Threading.Tasks.Task NapDanhSachMayAsync()
         {
             int idHienTai = AppState.configs.idMayTinh;
             dangNapMay = true;
@@ -125,20 +134,28 @@ namespace STM_AnNinh.Forms.Setup.General
             }
             if (IsDisposed) return;
 
-            dangNapMay = true;
-            cboMayXuLy.BeginUpdate();
-            cboMayXuLy.Items.Clear();
-            if (ds != null)
-                foreach (MachineRecord m in ds)
-                    if (m.IsActive || m.Id == idHienTai)
-                        cboMayXuLy.Items.Add(new MayItem { May = m });
-            if (ds == null || !ds.Exists(m => m.Id == idHienTai))
-                cboMayXuLy.Items.Insert(0, new MayItem { May = new MachineRecord { Id = idHienTai, Name = ds == null ? "(không đọc được danh mục máy)" : "" } });
-            cboMayXuLy.EndUpdate();
-            ChonMay(idHienTai);
-            dangNapMay = false;
-            cboMayXuLy.Enabled = ds != null && AccessManager.currentUser.Has("camera.manage");
-            CapNhatGoiYMay();
+            try
+            {
+                dangNapMay = true;
+                cboMayXuLy.BeginUpdate();
+                cboMayXuLy.Items.Clear();
+                if (ds != null)
+                    foreach (MachineRecord m in ds)
+                        if (m.IsActive || m.Id == idHienTai)
+                            cboMayXuLy.Items.Add(new MayItem { May = m });
+                if (ds == null || !ds.Exists(m => m.Id == idHienTai))
+                    cboMayXuLy.Items.Insert(0, new MayItem { May = new MachineRecord { Id = idHienTai, Name = ds == null ? "(không đọc được danh mục máy)" : "" } });
+                cboMayXuLy.EndUpdate();
+                ChonMay(idHienTai);
+                dangNapMay = false;
+                cboMayXuLy.Enabled = ds != null && AccessManager.currentUser.Has("camera.manage");
+                CapNhatGoiYMay();
+            }
+            catch (Exception ex)
+            {
+                dangNapMay = false;
+                AppLog.Add(LogType.Error, LogModule.UI, "Hiển thị danh mục máy xử lý lỗi", ex);
+            }
         }
 
         private void ChonMay(int id)
@@ -266,9 +283,8 @@ namespace STM_AnNinh.Forms.Setup.General
             row.ThietLap.Click += delegate { ThietLapCamera(cameraRows.IndexOf(row)); };
 
             row.Play = (Button)SaoChep(btnCamera1_Setting);
-            var tip = new ToolTip();
-            tip.SetToolTip(row.ThietLap, "Thiết lập camera");
-            tip.SetToolTip(row.Play, "Cài đặt ảnh");
+            tipCameraRows.SetToolTip(row.ThietLap, "Thiết lập camera");
+            tipCameraRows.SetToolTip(row.Play, "Cài đặt ảnh");
             row.Play.Click += delegate { CaiDatAnhCamera(cameraRows.IndexOf(row)); };
 
             // nút chữ (Button chuẩn không có icon): xếp từ phải sang trái  [ô chọn vị trí][Thiết lập][Hình ảnh][Xóa], ô thông tin lấy phần còn lại
@@ -288,7 +304,7 @@ namespace STM_AnNinh.Forms.Setup.General
             row.Info.Width = oLeft - gap - row.Info.Left;
             row.Xoa.Enabled = AccessManager.currentUser.Has("camera.manage");
             row.Xoa.Click += delegate { XoaCamera(cameraRows.IndexOf(row)); };
-            new ToolTip().SetToolTip(row.Xoa, "Xóa camera này");
+            tipCameraRows.SetToolTip(row.Xoa, "Xóa camera này");
 
             row.O = new ComboBox(); row.O.DropDownStyle = ComboBoxStyle.DropDownList;
             row.O.Location = new Point(oLeft, row.Info.Top);
@@ -301,7 +317,7 @@ namespace STM_AnNinh.Forms.Setup.General
             int oDaDat;
             row.O.SelectedIndex = camera.ID > 0 && AppState.configs.oHienThiCamera.TryGetValue(camera.ID, out oDaDat) && oDaDat < soO ? oDaDat + 1 : 0;
             row.O.Enabled = AccessManager.currentUser.Has("camera.manage");
-            new ToolTip().SetToolTip(row.O, "Vị trí trên lưới video (đánh số theo cột). \"Tự động\": xếp vào ô trống đầu tiên.");
+            tipCameraRows.SetToolTip(row.O, "Vị trí trên lưới video (đánh số theo cột). \"Tự động\": xếp vào ô trống đầu tiên.");
 
             row.Panel.Controls.Add(row.Info);
             row.Panel.Controls.Add(row.O);
@@ -367,7 +383,10 @@ namespace STM_AnNinh.Forms.Setup.General
 
             if (AppState.configs.cameras.Count >= toiDa)
             {
-                MessageBox.Show("Máy xử lý này chỉ cho tối đa " + toiDa + " camera.\nTăng \"Camera tối đa\" ở danh mục máy xử lý nếu cần thêm.",
+                bool licenseChot = AppState.configs.gioiHanLicenseCam > 0 && toiDa == AppState.configs.gioiHanLicenseCam;
+                MessageBox.Show(licenseChot
+                    ? "Giới hạn bản quyền cho tối đa " + toiDa + " camera. Cần tăng giới hạn bản quyền (camera_license_limit) để thêm camera."
+                    : "Máy xử lý này chỉ cho tối đa " + toiDa + " camera.\nTăng \"Camera tối đa\" ở danh mục máy xử lý nếu cần thêm.",
                     "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
@@ -384,13 +403,20 @@ namespace STM_AnNinh.Forms.Setup.General
                     "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
-        /// <summary>"Camera tối đa" của máy xử lý đang chạy; để trống / 0 thì lấy số ô của lưới video lớn nhất.</summary>
+        /// <summary>
+        /// Số camera tối đa cho máy xử lý đang chạy: lấy giá trị nhỏ hơn của giới hạn bản quyền (camera_license_limit)
+        /// và "Camera tối đa" của máy; để trống / 0 thì lấy số ô của lưới video lớn nhất. Giới hạn bản quyền là trần,
+        /// không được vượt chỉ vì máy được phép nhiều hơn.
+        /// </summary>
         private static int SoCameraToiDa()
         {
             MachineRecord may = AppState.configs.Repo.Machines.Get(AppState.configs.idMayTinh);
-            if (may != null && may.MaxCameras.HasValue && may.MaxCameras.Value > 0)
-                return may.MaxCameras.Value;
-            return MachineLayoutRepository.MaxGrid * MachineLayoutRepository.MaxGrid;
+            int toiDa = may != null && may.MaxCameras.HasValue && may.MaxCameras.Value > 0
+                ? may.MaxCameras.Value
+                : MachineLayoutRepository.MaxGrid * MachineLayoutRepository.MaxGrid;
+            if (AppState.configs.gioiHanLicenseCam > 0 && AppState.configs.gioiHanLicenseCam < toiDa)
+                toiDa = AppState.configs.gioiHanLicenseCam;
+            return toiDa;
         }
 
         private void XoaCamera(int index)
@@ -591,7 +617,8 @@ namespace STM_AnNinh.Forms.Setup.General
                 // enable/disable [Save] button
                 btnSaveLane.Enabled = AccessManager.currentUser.Has("camera.manage");
                 btnAddCamera.Enabled = AccessManager.currentUser.Has("camera.manage");
-                NapDanhSachMay();
+                // fire-and-forget có chủ đích: đọc danh mục máy chạy nền, không chặn lúc mở form
+                _ = NapDanhSachMayAsync();
 
                 HienThiDanhSachCamera();
 
@@ -726,7 +753,12 @@ namespace STM_AnNinh.Forms.Setup.General
             {
                 try
                 {
-                    CameraSetupService.DoiMayXuLy(mayChon.Id);
+                    if (!CameraSetupService.DoiMayXuLy(mayChon.Id))
+                    {
+                        // không ghi được (chưa có kết nối hoặc đang chạy đúng máy): báo thật thay vì đóng form như đã đổi
+                        MessageBox.Show(this, "Chưa đổi được máy xử lý sang " + mayChon.DisplayText + ". Hãy kiểm tra kết nối CSDL rồi thử lại.", "Đổi máy xử lý", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        return;
+                    }
                     MayXuLyMoi = mayChon.Id;
                     this.Close();
                 }

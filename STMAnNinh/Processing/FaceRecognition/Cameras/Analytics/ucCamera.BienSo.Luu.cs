@@ -42,10 +42,38 @@ namespace STM_AnNinh.Cameras
     public partial class ucCamera
     {
         #region Lưu biển số (hàng đợi, màu xe, ElasticSearch, sự kiện)
-        private void SaveESTimer_Tick(object sender, EventArgs e)
+        // Cờ 0/1: 1 nghĩa là SaveBSDatabaseWorker đang chạy (hoặc đã claim lượt chạy). Thay cho timer 50 ms
+        // cũ: worker chỉ được kích hoạt khi có item enqueue, và được kích hoạt lại ở RunWorkerCompleted
+        // nếu hàng đợi còn item. Cờ claim đóng khe race giữa IsBusy chuyển trạng thái và enqueue mới tới.
+        private int saveBSWorkerDangChay;
+
+        /// <summary>Khởi động SaveBSDatabaseWorker nếu hàng đợi không rỗng và worker chưa chạy. An toàn gọi từ nhiều luồng.</summary>
+        private void KichHoatLuuBienSo()
         {
-            if (!hangDoiLuuES.IsEmpty && !SaveBSDatabaseWorker.IsBusy)
-                SaveBSDatabaseWorker.RunWorkerAsync();
+            if (hangDoiLuuES.IsEmpty) return;
+            if (Interlocked.CompareExchange(ref saveBSWorkerDangChay, 1, 0) != 0) return;
+            try
+            {
+                if (!SaveBSDatabaseWorker.IsBusy)
+                {
+                    SaveBSDatabaseWorker.RunWorkerAsync();
+                    return;
+                }
+            }
+            catch (InvalidOperationException)
+            {
+                // Worker vừa kết thúc và RunWorkerCompleted chưa kịp reset cờ; handler đó sẽ kích hoạt lại.
+            }
+            // IsBusy còn true: worker đang chạy, nó sẽ đọc hết hàng đợi trong một lượt; hoặc
+            // RunWorkerCompleted đang đến, nó sẽ kích hoạt lại. Thả cờ để lần enqueue sau thử lại.
+            Interlocked.Exchange(ref saveBSWorkerDangChay, 0);
+        }
+
+        private void SaveBSDatabaseWorker_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
+        {
+            Interlocked.Exchange(ref saveBSWorkerDangChay, 0);
+            if (!prepareToStop && !hangDoiLuuES.IsEmpty)
+                KichHoatLuuBienSo();
         }
 
         private void SaveBSDatabaseWorker_DoWork(object sender, DoWorkEventArgs e)

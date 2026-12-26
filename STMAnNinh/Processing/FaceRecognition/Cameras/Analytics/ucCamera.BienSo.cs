@@ -317,10 +317,7 @@ namespace STM_AnNinh.Cameras
 
                                         // Đẩy thông tin biển số vào hàng đợi ConcurrentQueue và sử dụng backgroundworker để lưu vào CSDL
                                         hangDoiLuuES.Enqueue(objectLuuES);
-                                        if (!SaveBSDatabaseWorker.IsBusy)
-                                        {
-                                            SaveBSDatabaseWorker.RunWorkerAsync();
-                                        }
+                                        KichHoatLuuBienSo();
                                     }
                                 }
                                 #endregion
