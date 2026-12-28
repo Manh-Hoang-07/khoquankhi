@@ -1390,7 +1390,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             this.contextMenuStrip1.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.contextMenuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.cmiCopyAnh,
-            this.cmiXoaDuLieu,
             this.cmiKhoiPhuc,
             this.cmiSuaBienSo,
             this.cmiXacNhanXuLy,

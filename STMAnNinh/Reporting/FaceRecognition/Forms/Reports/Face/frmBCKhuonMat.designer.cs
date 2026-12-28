@@ -200,7 +200,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
             this.contextMenuStrip1.ImageScalingSize = new System.Drawing.Size(24, 24);
             this.contextMenuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.cmiCopyAnh,
-            this.cmiXoaDuLieu,
             this.cmiKhoiPhuc,
             this.cmiXacNhanXuLy,
             this.cmiGhiChu});

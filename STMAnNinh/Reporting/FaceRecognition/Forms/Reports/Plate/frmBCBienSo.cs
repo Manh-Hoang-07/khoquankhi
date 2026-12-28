@@ -2021,12 +2021,11 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
                         if (!dataGridView.ContainsFocus) break;
                         cmiXoaDuLieu_Click(null, null);
                         return true;
+                    case Keys.F5:
+                        btnFind_Click(null, null);   // y Processing: F5 chạy lại tìm kiếm
+                        return true;
                     case Keys.Enter:
-                        if (lastThayDoiBienSo.AddSeconds(20) > DateTime.Now)
-                        {
-                            btnFind_Click(null, null);
-                        }
-                        break;
+                        break;   // Processing không tự tìm kiếm khi bấm Enter; chỉ F5 mới chạy lại
                 }
             }
 
