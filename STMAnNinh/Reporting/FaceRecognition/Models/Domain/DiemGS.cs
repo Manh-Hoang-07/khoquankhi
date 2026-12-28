@@ -35,7 +35,6 @@ namespace STM_KhaiThac_AnNinh.Models.Domain
             IPDiemGiamSat = "" ;
             IPMayVMS = "";
             IPMayXuLy = "";
-            ThuMucLuuAnh = "";
             TrangThaiSuDung =0;
         }
         public int ID { get; set; }
@@ -63,7 +62,6 @@ namespace STM_KhaiThac_AnNinh.Models.Domain
         public string IPDiemGiamSat { get; set; }
         public string IPMayVMS { get; set; }
         public string IPMayXuLy { get; set; }
-        public string ThuMucLuuAnh { get; set; }
         public int TrangThaiSuDung { get; set; }
 
     }

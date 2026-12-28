@@ -71,6 +71,14 @@ namespace STM_AnNinh.Forms.Vehicles
                 OwnerName.HeaderText = "Owner name";
             }
             btnAdd.Enabled = btnEdit.Enabled = btnDelete.Enabled = true;
+            AppTheme.StylePaging(toolStripPaging);
+            panelFooter.Resize += (s, e) => CenterPaging();
+        }
+
+        void CenterPaging()
+        {
+            toolStripPaging.Left = Math.Max(lblNumberRecord.Right + 16, (panelFooter.Width - toolStripPaging.Width) / 2);
+            toolStripPaging.Top = (panelFooter.Height - toolStripPaging.Height) / 2;
         }
         #endregion
 
@@ -751,13 +759,9 @@ namespace STM_AnNinh.Forms.Vehicles
             else
                 btnForward.Enabled = btnLast.Enabled = true;
 
-            for (int i = 0; i < toolStripPaging.Items.Count; i++)
-            {
-                if (toolStripPaging.Items[i].Text == CurrentPage.ToString())
-                    { toolStripPaging.Items[i].BackColor = AppTheme.Blue; toolStripPaging.Items[i].ForeColor = Color.White; }
-                else
-                    { toolStripPaging.Items[i].BackColor = Color.Transparent; toolStripPaging.Items[i].ForeColor = AppTheme.TextMain; }
-            }
+            AppTheme.MarkCurrentPage(toolStripPaging, CurrentPage);
+            toolStripPaging.Visible = PagesCount > 1;
+            CenterPaging();
         }
 
         //Method that handles the pagination button clicks

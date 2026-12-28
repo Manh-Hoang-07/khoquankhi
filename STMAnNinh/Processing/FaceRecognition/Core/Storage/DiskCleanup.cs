@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Threading;
 using System.Collections.Generic;
 using System.Data;
@@ -21,7 +21,6 @@ using Nest;
 using Newtonsoft.Json;
 using Pg;
 using Serilog;
-using SilverSea.IODevice;
 using SilverSea.Registration;
 using SilverSea.Untilities;
 using SilverSea.Video.Tools;

@@ -29,6 +29,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.Notifications
             AppTheme.SetActionIcon(colEdit, IconChar.PenToSquare, AppTheme.EditIcon, Lang.T("Sửa"));
             AppTheme.SetActionIcon(colDelete, IconChar.TrashCan, AppTheme.DeleteIcon, Lang.T("Xóa"));
             AppTheme.EnableActionColumns(gridRecipients);
+            // Danh sách chỉ hiện STT, Họ tên, Kênh nhận, Nhận cảnh báo, Trạng thái và các nút thao tác.
+            colUnit.Visible = colPhone.Visible = colZalo.Visible = colEmail.Visible = false;
 
             AppTheme.SetPlaceholder(txtSearch, Lang.T("Tìm theo tên, đơn vị, email..."));
             btnAdd.Enabled = btnTestEmail.Enabled = btnTestZalo.Enabled = canEdit;
@@ -49,7 +51,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.Notifications
         void Reload()
         {
             object id = CurrentId();
-            var table = db.GetTable(@"select id, full_name, unit, phone, zalo_user_id, email, is_active,
+            var table = db.GetTable(@"select id, full_name, unit, phone, zalo_user_id, email, case when coalesce(is_active, false) then 'Hoạt động' else 'Không hoạt động' end as status_text,
                                                              replace(replace(replace(replace(coalesce(channels, ''), 'email', 'Email'), 'zalo', 'Zalo'), 'sms', 'SMS'), ',', ', ') as channel_summary,
                                                              case when coalesce(alert_types, '') = '' then 'Tất cả'
                                                                   else array_length(string_to_array(alert_types, ','), 1)::text || ' loại' end as alert_summary

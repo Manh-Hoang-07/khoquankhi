@@ -242,6 +242,14 @@
             this.txtVuKhiPath = new System.Windows.Forms.TextBox();
             this.btnBrowseVuKhiPath = new FontAwesome.Sharp.IconButton();
             this.serviceHeaderFireSmoke = new STM_AnNinh.Controls.Panels.ucServiceHeader();
+            this.rowSigLIP = new System.Windows.Forms.Panel();
+            this.lblSvcSigLIP = new System.Windows.Forms.Label();
+            this.txtSigLIPIP = new System.Windows.Forms.TextBox();
+            this.numSigLIPPort = new System.Windows.Forms.NumericUpDown();
+            this.txtSigLIPKey = new System.Windows.Forms.TextBox();
+            this.btnSigLIPTest = new FontAwesome.Sharp.IconButton();
+            this.txtSigLIPPath = new System.Windows.Forms.TextBox();
+            this.btnBrowseSigLIPPath = new FontAwesome.Sharp.IconButton();
             this.lblNoteFireSmoke = new System.Windows.Forms.Label();
             this.tabWeapon = new System.Windows.Forms.TabPage();
             this.serviceHeaderWeapon = new STM_AnNinh.Controls.Panels.ucServiceHeader();
@@ -440,6 +448,8 @@
             this.tabFireSmoke.SuspendLayout();
             this.groupBoxKhoiChayVuKhi.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numAPIVuKhiPort)).BeginInit();
+            this.rowSigLIP.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.numSigLIPPort)).BeginInit();
             this.tabWeapon.SuspendLayout();
             this.rowWeapon.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numWeaponPort)).BeginInit();
@@ -2170,6 +2180,7 @@
             this.tabFireSmoke.BackColor = System.Drawing.Color.White;
             this.tabFireSmoke.Controls.Add(this.groupBoxKhoiChayVuKhi);
             this.tabFireSmoke.Controls.Add(this.serviceHeaderFireSmoke);
+            this.tabFireSmoke.Controls.Add(this.rowSigLIP);
             this.tabFireSmoke.Controls.Add(this.lblNoteFireSmoke);
             resources.ApplyResources(this.tabFireSmoke, "tabFireSmoke");
             this.tabFireSmoke.Name = "tabFireSmoke";
@@ -2252,6 +2263,80 @@
             this.serviceHeaderFireSmoke.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(241)))), ((int)(((byte)(250)))));
             resources.ApplyResources(this.serviceHeaderFireSmoke, "serviceHeaderFireSmoke");
             this.serviceHeaderFireSmoke.Name = "serviceHeaderFireSmoke";
+            // 
+            // rowSigLIP
+            // 
+            this.rowSigLIP.BackColor = System.Drawing.Color.White;
+            this.rowSigLIP.Controls.Add(this.lblSvcSigLIP);
+            this.rowSigLIP.Controls.Add(this.txtSigLIPIP);
+            this.rowSigLIP.Controls.Add(this.numSigLIPPort);
+            this.rowSigLIP.Controls.Add(this.txtSigLIPKey);
+            this.rowSigLIP.Controls.Add(this.btnSigLIPTest);
+            this.rowSigLIP.Controls.Add(this.txtSigLIPPath);
+            this.rowSigLIP.Controls.Add(this.btnBrowseSigLIPPath);
+            resources.ApplyResources(this.rowSigLIP, "rowSigLIP");
+            this.rowSigLIP.Name = "rowSigLIP";
+            // 
+            // lblSvcSigLIP
+            // 
+            this.lblSvcSigLIP.AutoEllipsis = true;
+            resources.ApplyResources(this.lblSvcSigLIP, "lblSvcSigLIP");
+            this.lblSvcSigLIP.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(43)))), ((int)(((byte)(60)))));
+            this.lblSvcSigLIP.Name = "lblSvcSigLIP";
+            // 
+            // txtSigLIPIP
+            // 
+            resources.ApplyResources(this.txtSigLIPIP, "txtSigLIPIP");
+            this.txtSigLIPIP.Name = "txtSigLIPIP";
+            // 
+            // numSigLIPPort
+            // 
+            resources.ApplyResources(this.numSigLIPPort, "numSigLIPPort");
+            this.numSigLIPPort.Maximum = new decimal(new int[] {
+            65535,
+            0,
+            0,
+            0});
+            this.numSigLIPPort.Name = "numSigLIPPort";
+            this.numSigLIPPort.Value = new decimal(new int[] {
+            8010,
+            0,
+            0,
+            0});
+            // 
+            // txtSigLIPKey
+            // 
+            resources.ApplyResources(this.txtSigLIPKey, "txtSigLIPKey");
+            this.txtSigLIPKey.Name = "txtSigLIPKey";
+            this.txtSigLIPKey.ReadOnly = true;
+            // 
+            // btnSigLIPTest
+            // 
+            this.btnSigLIPTest.IconChar = FontAwesome.Sharp.IconChar.Check;
+            this.btnSigLIPTest.IconColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(102)))), ((int)(((byte)(204)))));
+            this.btnSigLIPTest.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            this.btnSigLIPTest.IconSize = 16;
+            resources.ApplyResources(this.btnSigLIPTest, "btnSigLIPTest");
+            this.btnSigLIPTest.Name = "btnSigLIPTest";
+            this.btnSigLIPTest.UseVisualStyleBackColor = true;
+            this.btnSigLIPTest.Click += new System.EventHandler(this.btnSigLIPTest_Click);
+            // 
+            // txtSigLIPPath
+            // 
+            resources.ApplyResources(this.txtSigLIPPath, "txtSigLIPPath");
+            this.txtSigLIPPath.Name = "txtSigLIPPath";
+            this.txtSigLIPPath.Enabled = false;
+            // 
+            // btnBrowseSigLIPPath
+            // 
+            this.btnBrowseSigLIPPath.IconChar = FontAwesome.Sharp.IconChar.FolderOpen;
+            this.btnBrowseSigLIPPath.IconColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(102)))), ((int)(((byte)(204)))));
+            this.btnBrowseSigLIPPath.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            this.btnBrowseSigLIPPath.IconSize = 16;
+            resources.ApplyResources(this.btnBrowseSigLIPPath, "btnBrowseSigLIPPath");
+            this.btnBrowseSigLIPPath.Name = "btnBrowseSigLIPPath";
+            this.btnBrowseSigLIPPath.Enabled = false;
+            this.btnBrowseSigLIPPath.UseVisualStyleBackColor = true;
             // 
             // lblNoteFireSmoke
             // 
@@ -3457,6 +3542,9 @@
             this.groupBoxKhoiChayVuKhi.ResumeLayout(false);
             this.groupBoxKhoiChayVuKhi.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numAPIVuKhiPort)).EndInit();
+            this.rowSigLIP.ResumeLayout(false);
+            this.rowSigLIP.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.numSigLIPPort)).EndInit();
             this.tabWeapon.ResumeLayout(false);
             this.rowWeapon.ResumeLayout(false);
             this.rowWeapon.PerformLayout();
@@ -3585,6 +3673,14 @@
         private System.Windows.Forms.TextBox txtPersonPathLeftPosition;
         private FontAwesome.Sharp.IconButton btnPersonBrowseLeftPosition;
         private System.Windows.Forms.Label lblNoteFireSmoke;
+        private System.Windows.Forms.Panel rowSigLIP;
+        private System.Windows.Forms.Label lblSvcSigLIP;
+        private System.Windows.Forms.TextBox txtSigLIPIP;
+        private System.Windows.Forms.NumericUpDown numSigLIPPort;
+        private System.Windows.Forms.TextBox txtSigLIPKey;
+        private FontAwesome.Sharp.IconButton btnSigLIPTest;
+        private System.Windows.Forms.TextBox txtSigLIPPath;
+        private FontAwesome.Sharp.IconButton btnBrowseSigLIPPath;
         private System.Windows.Forms.Label lblNoteCrowd;
         private System.Windows.Forms.Label lblNoteRestrictedArea;
         private System.Windows.Forms.Label lblNoteFall;

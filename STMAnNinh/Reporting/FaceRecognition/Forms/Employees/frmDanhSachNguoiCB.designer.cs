@@ -64,6 +64,7 @@
             this.ADAcountColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.GhiChuColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.FileAnhChinhColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colAnh = new System.Windows.Forms.DataGridViewImageColumn();
             this.NhomColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colEdit = new System.Windows.Forms.DataGridViewImageColumn();
             this.colDelete = new System.Windows.Forms.DataGridViewImageColumn();
@@ -401,6 +402,7 @@
             this.dataGridView.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.SttColumn,
             this.IDColumn,
+            this.colAnh,
             this.HoTenColumn,
             this.BienSoColumn,
             this.NamSinhColumn,
@@ -621,6 +623,15 @@
             this.NhomColumn.ReadOnly = true;
             this.NhomColumn.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
             this.NhomColumn.Width = 150;
+            // 
+            // colAnh
+            // 
+            this.colAnh.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
+            this.colAnh.HeaderText = "Ảnh";
+            this.colAnh.Name = "colAnh";
+            this.colAnh.ReadOnly = true;
+            this.colAnh.Resizable = System.Windows.Forms.DataGridViewTriState.False;
+            this.colAnh.Width = 64;
             // 
             // colEdit
             // 
@@ -897,6 +908,7 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn FileAnhChinhColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn NhomColumn;
         private System.Windows.Forms.Button btnDoiTenNhom;
+        private System.Windows.Forms.DataGridViewImageColumn colAnh;
         private System.Windows.Forms.DataGridViewImageColumn colEdit;
         private System.Windows.Forms.DataGridViewImageColumn colDelete;
         private System.Windows.Forms.PictureBox picLoading;

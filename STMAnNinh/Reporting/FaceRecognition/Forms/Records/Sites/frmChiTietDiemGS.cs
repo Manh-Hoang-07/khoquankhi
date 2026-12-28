@@ -63,7 +63,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Sites
                 label16.Text = "Status";
                 label17.Text = "Longitude";
                 label18.Text = "Latitude";
-                label19.Text = "Image folder";
                 btbChonToaDo.Text = "Pick location";
                 btnOK.Text = "Save";
                 btnCancel.Text = "Cancel";
@@ -92,7 +91,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Sites
 
             txtKinhDo.Text = MapView.FormatCoordinate(diemGiamSat.KinhDo);
             txtViDo.Text = MapView.FormatCoordinate(diemGiamSat.ViDo);
-            txtThuMucDuLieuAnh.Text = diemGiamSat.ThuMucLuuAnh.ToString();
             cbxTrangThaiSuDung.SelectedIndex = diemGiamSat.TrangThaiSuDung;
 
             tmrMapPreview.Stop();
@@ -121,10 +119,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Sites
                 txtIPMayXuLy.ReadOnly = true;
                 txtKinhDo.ReadOnly = true;
                 txtViDo.ReadOnly = true;
-                txtThuMucDuLieuAnh.ReadOnly = true;
                 cbxTrangThaiSuDung.Enabled = false;
 
-                btnChonThuMucDuLieuAnh.Visible = false;
             }
             #endregion
         }
@@ -151,7 +147,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Sites
             this.DiemGiamSat.IPMayXuLy = txtIPMayXuLy.Text.Trim();
             this.DiemGiamSat.KinhDo = kinhDo;
             this.DiemGiamSat.ViDo = viDo;
-            this.DiemGiamSat.ThuMucLuuAnh = txtThuMucDuLieuAnh.Text.Trim();
             this.DiemGiamSat.TrangThaiSuDung = cbxTrangThaiSuDung.SelectedIndex;
 
             this.DialogResult = DialogResult.OK;
@@ -213,13 +208,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Sites
             }
         }
 
-        private void btnChonThuMucDuLieuAnh_Click(object sender, EventArgs e)
-        {
-            if (folderBrowserDialog.ShowDialog() == System.Windows.Forms.DialogResult.OK)
-            {
-                txtThuMucDuLieuAnh.Text = folderBrowserDialog.SelectedPath;
-            }
-        }
 
 
 

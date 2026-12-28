@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Threading;
 using System.Collections.Generic;
 using System.Data;
@@ -21,7 +21,6 @@ using Nest;
 using Newtonsoft.Json;
 using Pg;
 using Serilog;
-using SilverSea.IODevice;
 using SilverSea.Registration;
 using SilverSea.Untilities;
 using SilverSea.Video.Tools;
@@ -43,7 +42,7 @@ namespace STM_AnNinh.Core.Services
     public static class CameraSetupService
     {
         #region Camera config
-        // Cấu hình camera / thiết bị IO lưu trong PostgreSQL (tbl_cameras, tbl_io_devices) theo từng máy xử lý (idMayTinh).
+        // Cấu hình camera lưu trong PostgreSQL (tbl_cameras) theo từng máy xử lý (idMayTinh).
         // idMayTinh = máy xử lý chọn trong form Cấu hình CSDL (connections.json), bảng do migration tạo.
         static string CamName(Camera c)
         {
@@ -62,8 +61,6 @@ namespace STM_AnNinh.Core.Services
                     AppLog.Add(LogType.Error, LogModule.Camera, "Không đọc được cấu hình camera từ DB", data: new { lastDbError = AppState.Database.LastError });
                 else
                     AppState.configs.oHienThiCamera = oHienThi;
-                if (!CameraRepository.LoadIODevices(AppState.configs.db, AppState.configs.idMayTinh, AppState.configs.ioDevices))
-                    AppLog.Add(LogType.Error, LogModule.Camera, "Không đọc được cấu hình thiết bị IO từ DB", data: new { lastDbError = AppState.Database.LastError });
 
                 // Description chỉ dùng cho URL snapshot (chứa "http"). Dữ liệu cũ có thể còn sót
                 // chuỗi mô tả nguồn video (vd "D:\...\TEST.mp4 - [ VideoFile ]") -> xóa rỗng và ghi lại DB cho gọn
@@ -103,7 +100,7 @@ namespace STM_AnNinh.Core.Services
                 for (int i = 0; i < AppState.configs.cameras.Count; i++)
                     ds.Add(i == index ? cauHinhMoi : AppState.configs.cameras[i]);
 
-                if (CameraRepository.SaveAll(AppState.configs.db, AppState.configs.idMayTinh, ds, AppState.configs.ioDevices))
+                if (CameraRepository.SaveAll(AppState.configs.db, AppState.configs.idMayTinh, ds))
                 {
                     object old = index >= 0 && index < AppState.configs.cameras.Count ? (object)AppState.configs.cameras[index] : null;
                     ActivityLog.Record("camera", "camera.update", "Sửa cấu hình camera " + CamName(cauHinhMoi), target: CamName(cauHinhMoi), permission: "camera.manage", detail: new { changes = ActivityLog.Diff(old, cauHinhMoi) });
@@ -125,7 +122,7 @@ namespace STM_AnNinh.Core.Services
         {
             try
             {
-                if (!CameraRepository.SaveAll(AppState.configs.db, AppState.configs.idMayTinh, AppState.configs.cameras, AppState.configs.ioDevices))
+                if (!CameraRepository.SaveAll(AppState.configs.db, AppState.configs.idMayTinh, AppState.configs.cameras))
                 {
                     AppLog.Add(LogType.Error, LogModule.Camera, "Không lưu được cấu hình camera vào DB", data: new { lastDbError = AppState.Database.LastError });
                     ErrorReporter.Report("Không lưu được cấu hình camera vào CSDL.");

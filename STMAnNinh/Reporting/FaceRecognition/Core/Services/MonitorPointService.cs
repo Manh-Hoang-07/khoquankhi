@@ -73,7 +73,6 @@ namespace STM_KhaiThac_AnNinh.Core.Services
                     d.IPMayVMS = p.VmsIp ?? "";
                     d.GhiChu = p.Note ?? "";
                     d.IPDiemGiamSat = p.PointIp ?? "";
-                    d.ThuMucLuuAnh = p.ImageFolder ?? "";
                     d.ToaDoGPS = p.GpsCoordinates ?? "";
                     d.CoChuGPS = p.HasGpsText;
                     d.IPMayXuLy = p.ProcessingIp ?? "";
@@ -197,7 +196,6 @@ namespace STM_KhaiThac_AnNinh.Core.Services
                                 diemGiamSat.IPDiemGiamSat =  dtr["point_ip"].ToString();
                                 diemGiamSat.IPMayVMS =  dtr["vms_ip"].ToString();
                                 diemGiamSat.IPMayXuLy =  dtr["processing_ip"].ToString();
-                                diemGiamSat.ThuMucLuuAnh =  dtr["image_folder"].ToString();
                                 diemGiamSat.TrangThaiSuDung = Convert.ToInt32(dtr["status"].ToString());
 
                                 loaded.Add(diemGiamSat);
@@ -248,7 +246,6 @@ namespace STM_KhaiThac_AnNinh.Core.Services
                 string ipDiemGiamSat = diemGiamSat.IPDiemGiamSat;
                 string ipMayVMS = diemGiamSat.IPMayVMS;
                 string ipMayXuLy = diemGiamSat.IPMayXuLy;
-                string thuMucLuuAnh = diemGiamSat.ThuMucLuuAnh;
                 int trangThaiSuDung = diemGiamSat.TrangThaiSuDung;
 
 
@@ -257,7 +254,7 @@ namespace STM_KhaiThac_AnNinh.Core.Services
 
 
 
-                var pRec = RepoMap.Point(0, maSoDiemGS, tenDiemGS, moTaDiemGS, maSoHuongGS, moTaHuongGS, donViQuanLy, ghiChu, tenTinhThanh, tenQuanHuyen, tenPhuongXa, tenTuyenDuong, anhBanDo, coChuGPS, diaChiGPSGoogle, toaDoGPS, kinhDo, viDo, donViKhaiThac, ipDiemGiamSat, ipMayVMS, ipMayXuLy, thuMucLuuAnh, trangThaiSuDung);
+                var pRec = RepoMap.Point(0, maSoDiemGS, tenDiemGS, moTaDiemGS, maSoHuongGS, moTaHuongGS, donViQuanLy, ghiChu, tenTinhThanh, tenQuanHuyen, tenPhuongXa, tenTuyenDuong, anhBanDo, coChuGPS, diaChiGPSGoogle, toaDoGPS, kinhDo, viDo, donViKhaiThac, ipDiemGiamSat, ipMayVMS, ipMayXuLy, trangThaiSuDung);
                 if (Database.Try(() => Repo.Points.Insert(pRec) > 0))
                 {
                     return true;
@@ -303,10 +300,9 @@ namespace STM_KhaiThac_AnNinh.Core.Services
                 string ipDiemGiamSat = diemGiamSatNew.IPDiemGiamSat;
                 string ipMayVMS = diemGiamSatNew.IPMayVMS;
                 string ipMayXuLy = diemGiamSat.IPMayXuLy;
-                string thuMucLuuAnh = diemGiamSatNew.ThuMucLuuAnh;
                 int trangThaiSuDung = diemGiamSatNew.TrangThaiSuDung;
 
-                var pRec = RepoMap.Point(diemGiamSat.ID, maSoDiemGS, tenDiemGS, moTaDiemGS, maSoHuongGS, moTaHuongGS, donViQuanLy, ghiChu, tenTinhThanh, tenQuanHuyen, tenPhuongXa, tenTuyenDuong, anhBanDo, coChuGPS, diaChiGPSGoogle, toaDoGPS, kinhDo, viDo, donViKhaiThac, ipDiemGiamSat, ipMayVMS, ipMayXuLy, thuMucLuuAnh, trangThaiSuDung);
+                var pRec = RepoMap.Point(diemGiamSat.ID, maSoDiemGS, tenDiemGS, moTaDiemGS, maSoHuongGS, moTaHuongGS, donViQuanLy, ghiChu, tenTinhThanh, tenQuanHuyen, tenPhuongXa, tenTuyenDuong, anhBanDo, coChuGPS, diaChiGPSGoogle, toaDoGPS, kinhDo, viDo, donViKhaiThac, ipDiemGiamSat, ipMayVMS, ipMayXuLy, trangThaiSuDung);
                 if (Database.Try(() => Repo.Points.Update(pRec)))
                 {
                     diemGiamSat = diemGiamSatNew;

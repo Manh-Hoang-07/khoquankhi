@@ -318,7 +318,7 @@
             // 
             this.lblFaceHint.AutoSize = true;
             this.lblFaceHint.ForeColor = System.Drawing.Color.FromArgb(105, 112, 122);
-            this.lblFaceHint.Location = new System.Drawing.Point(95, 272);
+            this.lblFaceHint.Location = new System.Drawing.Point(120, 272);
             this.lblFaceHint.Name = "lblFaceHint";
             this.lblFaceHint.Size = new System.Drawing.Size(0, 15);
             this.lblFaceHint.Text = "nhấp đúp một dòng để sửa ảnh";
@@ -327,9 +327,9 @@
             // 
             this.lineSectionFace.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
             this.lineSectionFace.BackColor = System.Drawing.Color.FromArgb(213, 216, 222);
-            this.lineSectionFace.Location = new System.Drawing.Point(305, 280);
+            this.lineSectionFace.Location = new System.Drawing.Point(335, 280);
             this.lineSectionFace.Name = "lineSectionFace";
-            this.lineSectionFace.Size = new System.Drawing.Size(619, 1);
+            this.lineSectionFace.Size = new System.Drawing.Size(589, 1);
             // 
             // panel2
             // 
@@ -517,8 +517,8 @@
             this.flpDSAnhKM.AutoScroll = true;
             this.flpDSAnhKM.BackColor = System.Drawing.Color.FromArgb(246, 247, 249);
             this.flpDSAnhKM.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.flpDSAnhKM.Location = new System.Drawing.Point(28, 642);
-            this.flpDSAnhKM.Size = new System.Drawing.Size(896, 148);
+            this.flpDSAnhKM.Location = new System.Drawing.Point(16, 642);
+            this.flpDSAnhKM.Size = new System.Drawing.Size(908, 148);
             this.flpDSAnhKM.TabStop = false;
             this.flpDSAnhKM.Name = "flpDSAnhKM";
             // 
@@ -713,7 +713,7 @@
             this.panelFooter.Controls.Add(this.btnOK);
             this.panelFooter.Controls.Add(this.btnCancel);
             this.panelFooter.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.panelFooter.Location = new System.Drawing.Point(0, 788);
+            this.panelFooter.Location = new System.Drawing.Point(0, 806);
             this.panelFooter.Name = "panelFooter";
             // 
             // lineFooter
@@ -783,7 +783,7 @@
             this.panelBody.Controls.Add(this.label1Star);
             this.panelBody.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelBody.Location = new System.Drawing.Point(0, 0);
-            this.panelBody.Size = new System.Drawing.Size(940, 788);
+            this.panelBody.Size = new System.Drawing.Size(940, 806);
             this.panelBody.Name = "panelBody";
             this.panel2.Controls.Add(this.dataGridViewKM);
             this.panel2.Controls.Add(this.btnThemAnhKM);
@@ -816,7 +816,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.BackColor = System.Drawing.Color.White;
             this.CancelButton = this.btnCancel;
-            this.ClientSize = new System.Drawing.Size(940, 836);
+            this.ClientSize = new System.Drawing.Size(940, 854);
             this.Controls.Add(this.panelBody);
             this.Controls.Add(this.panelFooter);
 

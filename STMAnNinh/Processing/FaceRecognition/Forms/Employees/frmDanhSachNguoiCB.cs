@@ -47,9 +47,11 @@ namespace STM_AnNinh.Forms.Employees
             dataGridView.EnableDoubleBuffer();   // cuộn bảng cho mượt
 
             bool en = StaticPool.language == "en-US";
+            AppTheme.StyleGrid(dataGridView);
             AppTheme.SetActionIcon(colEdit, IconChar.PenToSquare, AppTheme.EditIcon, en ? "Edit" : "Sửa");
             AppTheme.SetActionIcon(colDelete, IconChar.TrashCan, AppTheme.DeleteIcon, en ? "Delete" : "Xóa");
             AppTheme.EnableActionColumns(dataGridView);
+            dataGridView.CurrentCellChanged += dataGridView_CurrentCellChanged;
             if (en)
             {
                 Text = "Watchlist faces";
@@ -77,7 +79,10 @@ namespace STM_AnNinh.Forms.Employees
                 VuViecColumn.HeaderText = "Case";
                 DonViCanCanhBaoColumn.HeaderText = "Alert unit";
                 GhiChuColumn.HeaderText = "Note";
+                colAnh.HeaderText = "Image";
+                NhomColumn.HeaderText = "Group name";
             }
+            AppTheme.StylePaging(toolStripPaging);
         }
 
         #endregion
@@ -257,6 +262,24 @@ namespace STM_AnNinh.Forms.Employees
 
         #region data grid view event
 
+        // Chỉ nạp ảnh của dòng đang chọn; các dòng khác để ô trống. Ảnh vừa 56x56, giữ nguyên trong ô.
+        void NapAnhKhuonMat(int rowIndex)
+        {
+            if (rowIndex < 0 || rowIndex >= dataGridView.RowCount) return;
+            DataGridViewRow row = dataGridView.Rows[rowIndex];
+            object path = row.Cells["FileAnhChinhColumn"].Value;
+            if (path == null || path == DBNull.Value || string.IsNullOrWhiteSpace(path.ToString())) return;
+            Image anh = null;
+            try { anh = STM_AnNinh.Core.Reports.ReportImages.LoadThumbnail(path.ToString(), 56, 56); }
+            catch { anh = null; }
+            row.Cells["colAnh"].Value = anh;
+        }
+
+        private void dataGridView_CurrentCellChanged(object sender, EventArgs e)
+        {
+            if (dataGridView.CurrentRow != null) NapAnhKhuonMat(dataGridView.CurrentRow.Index);
+        }
+
         private void dataGridView_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex >= 0 && e.ColumnIndex >= 0 && !(dataGridView.Columns[e.ColumnIndex] is DataGridViewImageColumn))
@@ -415,18 +438,9 @@ namespace STM_AnNinh.Forms.Employees
                     currentDataTable.Clear();
                     var filter = new EmployeeFilter();
                     #region bộ lọc
-                    if (cbxChucVu.SelectedIndex > 0) filter.Position = cbxChucVu.Text;
-                    if (cbxPhongBan.SelectedIndex > 0) filter.Department = cbxPhongBan.Text;
                     if (cbxNhom.SelectedIndex > 0) filter.Group = cbxNhom.Text;
                     filter.FullName = txtHoTen.Text;
                     filter.BirthYear = txtNamSinh.Text;
-                    filter.Alias = txtBietDanh.Text;
-                    filter.CaseName = txtVuViec.Text;
-                    filter.AlertUnit = txtDonViCanCanhBao.Text;
-                    filter.Note = txtGhiChu.Text;
-                    filter.Phone = txtDienThoai.Text;
-                    filter.EmployeeCode = txtMSNV.Text;
-                    filter.Address = txtDiaChi.Text;
                     filter.Status = 0;   // 0 tất cả (1 bình thường, 2 bị khóa)
                     #endregion
 
@@ -508,7 +522,8 @@ namespace STM_AnNinh.Forms.Employees
                     }
                 }
 
-                dataGridView.Rows.Add(dataGridView.RowCount + 1, nhanVien.ID, nhanVien.HoTen, nhanVien.BienSo, nhanVien.NamSinh, nhanVien.BietDanh, nhanVien.VuViec, nhanVien.DonViCanCanhBao, nhanVien.DienThoai, nhanVien.MaSoNhanVien, gioiTinh, nhanVien.ChucVu, nhanVien.PhongBan, lichMoCuaString, nhanVien.DiaChi, trangThai, nhanVien.ADAcount, nhanVien.GhiChu, nhanVien.FileAnhKhuonMatChinh, nhanVien.Nhom);
+                dataGridView.Rows.Add(dataGridView.RowCount + 1, nhanVien.ID, null, nhanVien.HoTen, nhanVien.BienSo, nhanVien.NamSinh, nhanVien.BietDanh, nhanVien.VuViec, nhanVien.DonViCanCanhBao, nhanVien.DienThoai, nhanVien.MaSoNhanVien, gioiTinh, nhanVien.ChucVu, nhanVien.PhongBan, lichMoCuaString, nhanVien.DiaChi, trangThai, nhanVien.ADAcount, nhanVien.GhiChu, nhanVien.FileAnhKhuonMatChinh, nhanVien.Nhom);
+                NapAnhKhuonMat(dataGridView.RowCount - 1);
 
                 if (trangThai != "")
                     dataGridView.Rows[dataGridView.RowCount - 1].DefaultCellStyle.BackColor = Color.DarkGray;
@@ -564,6 +579,7 @@ namespace STM_AnNinh.Forms.Employees
                 row.Cells["ADAcountColumn"].Value = nhanVien.ADAcount;
                 row.Cells["GhiChuColumn"].Value = nhanVien.GhiChu;
                 row.Cells["FileAnhChinhColumn"].Value = nhanVien.FileAnhKhuonMatChinh;
+                NapAnhKhuonMat(row.Index);
 
                 if (nhanVien.IsKhoaNhanVien)
                     row.DefaultCellStyle.BackColor = Color.DarkGray;
@@ -637,7 +653,8 @@ namespace STM_AnNinh.Forms.Employees
                     string vuViec = dtr["case_name"].ToString();
                     string donViCanCanhBao = dtr["alert_unit"].ToString();
                     string tenNhom = dtr["group_name"].ToString();
-                    dataGridView.Rows.Add((i+1).ToString(), dtr["id"].ToString(), dtr["full_name"].ToString(), dtr["plate_number"].ToString(), namSinh, bietDanh, vuViec, donViCanCanhBao, dtr["phone"].ToString(), dtr["employee_code"].ToString(), gioiTinh, dtr["position"].ToString(), dtr["department"].ToString(), lichMoCuaString, dtr["address"].ToString(), trangThai, dtr["ad_account"].ToString(), dtr["note"].ToString(), dtr["main_face_image_file"].ToString(), tenNhom);
+                    dataGridView.Rows.Add((i+1).ToString(), dtr["id"].ToString(), null, dtr["full_name"].ToString(), dtr["plate_number"].ToString(), namSinh, bietDanh, vuViec, donViCanCanhBao, dtr["phone"].ToString(), dtr["employee_code"].ToString(), gioiTinh, dtr["position"].ToString(), dtr["department"].ToString(), lichMoCuaString, dtr["address"].ToString(), trangThai, dtr["ad_account"].ToString(), dtr["note"].ToString(), dtr["main_face_image_file"].ToString(), tenNhom);
+                    NapAnhKhuonMat(dataGridView.RowCount - 1);
 
                     if (Convert.ToBoolean(dtr["is_locked"].ToString()))
                         dataGridView.Rows[dataGridView.RowCount - 1].DefaultCellStyle.BackColor = Color.DarkGray;
@@ -729,13 +746,8 @@ namespace STM_AnNinh.Forms.Employees
             else
                 btnForward.Enabled = btnLast.Enabled = true;
 
-            for (int i = 0; i < toolStripPaging.Items.Count; i++)
-            {
-                if (toolStripPaging.Items[i].Text == currentPage.ToString())
-                { toolStripPaging.Items[i].BackColor = AppTheme.Blue; toolStripPaging.Items[i].ForeColor = Color.White; }
-                else
-                { toolStripPaging.Items[i].BackColor = Color.Transparent; toolStripPaging.Items[i].ForeColor = AppTheme.TextMain; }
-            }
+            AppTheme.MarkCurrentPage(toolStripPaging, currentPage);
+            toolStripPaging.Visible = pagesCount > 1 && AppState.configs.soBanGhiPhanTrang < 10000000;
         }
 
         private void timerTaiDuLieu_Tick(object sender, EventArgs e)

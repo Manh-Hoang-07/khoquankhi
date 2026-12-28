@@ -33,7 +33,7 @@ namespace STM_AnNinh.Forms.Setup.Notifications
             this.colEmail = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colChannels = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colAlertTypes = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colActive = new System.Windows.Forms.DataGridViewCheckBoxColumn();
+            this.colActive = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colEdit = new System.Windows.Forms.DataGridViewImageColumn();
             this.colDelete = new System.Windows.Forms.DataGridViewImageColumn();
             this.panelFooter = new System.Windows.Forms.Panel();
@@ -228,7 +228,7 @@ namespace STM_AnNinh.Forms.Setup.Notifications
             // colActive
             //
             this.colActive.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
-            this.colActive.DataPropertyName = "is_active";
+            this.colActive.DataPropertyName = "status_text";
             this.colActive.HeaderText = "Hoạt động";
             this.colActive.Name = "colActive";
             this.colActive.Width = 90;
@@ -334,7 +334,7 @@ namespace STM_AnNinh.Forms.Setup.Notifications
         private System.Windows.Forms.DataGridViewTextBoxColumn colEmail;
         private System.Windows.Forms.DataGridViewTextBoxColumn colChannels;
         private System.Windows.Forms.DataGridViewTextBoxColumn colAlertTypes;
-        private System.Windows.Forms.DataGridViewCheckBoxColumn colActive;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colActive;
         private System.Windows.Forms.DataGridViewImageColumn colEdit;
         private System.Windows.Forms.DataGridViewImageColumn colDelete;
         private System.Windows.Forms.Panel panelFooter;

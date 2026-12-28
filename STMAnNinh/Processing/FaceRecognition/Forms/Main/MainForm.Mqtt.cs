@@ -1,4 +1,4 @@
-﻿#region Using 
+#region Using 
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -15,7 +15,6 @@ using System.Linq;
 using System.Drawing.Imaging;
 using System.Threading;
 using SilverSea.Video.Tools;
-using SilverSea.IODevice;
 using RestSharp;
 using ClipperLib;
 using System.Timers;

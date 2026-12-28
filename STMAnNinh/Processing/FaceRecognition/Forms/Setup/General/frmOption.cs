@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using STM_AnNinh.Core.Maps;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -41,13 +41,13 @@ namespace STM_AnNinh.Forms.Setup.General
             lblSvcKM.Text = en ? "Face recognition (local)" : "Nhận dạng khuôn mặt (máy local)";
             lblSvcEMO.Text = en ? "Beard & glasses" : "Nhận dạng râu, kính";
             lblSvcHEAD.Text = en ? "Person, head" : "Người, đầu người";
-            lblSvcWEAPON.Text = en ? "Weapon, smoke, fire" : "Vũ khí, khói, cháy";
+            lblSvcWEAPON.Text = en ? "Smoke, fire" : "Khói, cháy";
             lblSvcFIGHT.Text = en ? "Fighting" : "Đánh nhau";
             lblSvcPOSE.Text = en ? "Skeleton (pose)" : "Khung xương";
             lblSvcPLATE.Text = en ? "License plate" : "Biển số";
             lblSvcPAR.Text = en ? "Person (PAR, whole body)" : "Người toàn thân (PAR)";
             tabPar.Text = en ? "AI person (PAR)" : "AI người (PAR)";
-            TaoDongSigLIP(en);
+            lblSvcSigLIP.Text = en ? "SigLIP re-verify server" : "Máy chủ SigLIP (xác nhận lại)";
             var tip = new ToolTip();
             foreach (var b in new FontAwesome.Sharp.IconButton[] { btnFaceKey, btnFaceEmotionKey, btnHeadKey, btnVuKhiKey, btnDanhNhauKey, btnPoseKey, btnBienSoKey, btnParKey,
                 btnPersonKeyRestrictedArea, btnPersonKeyFall, btnPersonKeyLeftPosition, btnWeaponKey })
@@ -56,7 +56,7 @@ namespace STM_AnNinh.Forms.Setup.General
                 btnPersonBrowseRestrictedArea, btnPersonBrowseFall, btnPersonBrowseLeftPosition, btnWeaponBrowse })
                 tip.SetToolTip(b, en ? "Browse..." : "Chọn đường dẫn...");
             foreach (var row in new Control[] { groupBoxKM, groupBoxRauKinh, groupBoxNguoi, groupBoxKhoiChayVuKhi, groupBoxDanhNhau, groupBoxKhungXuong, groupBoxBienSo,
-                rowPersonRestrictedArea, rowPersonFall, rowPersonLeftPosition, rowWeapon, groupBoxPar })
+                rowPersonRestrictedArea, rowPersonFall, rowPersonLeftPosition, rowWeapon, groupBoxPar, rowSigLIP })
                 row.Paint += (s2, e2) =>
                 {
                     var c = (Control)s2;
@@ -185,48 +185,6 @@ namespace STM_AnNinh.Forms.Setup.General
             LinkText(txtAPIVuKhiKey, txtWeaponKey);
             LinkText(txtVuKhiPath, txtWeaponPath);
             LinkValue(numAPIVuKhiPort, numWeaponPort);
-        }
-
-        // Máy chủ SigLIP xác nhận lại khói cháy: một dòng tạo bằng code dưới dòng vũ khí/khói cháy (không sửa .resx)
-        TextBox txtSigLIPIP, txtSigLIPKey;
-        NumericUpDown numSigLIPPort;
-
-        void TaoDongSigLIP(bool en)
-        {
-            var row = new Panel { Location = new Point(0, groupBoxKhoiChayVuKhi.Bottom + 2), Size = groupBoxKhoiChayVuKhi.Size, BackColor = groupBoxKhoiChayVuKhi.BackColor };
-            var lbl = new Label { Location = lblSvcWEAPON.Location, Size = lblSvcWEAPON.Size, Font = lblSvcWEAPON.Font, ForeColor = lblSvcWEAPON.ForeColor,
-                TextAlign = lblSvcWEAPON.TextAlign, Text = en ? "SigLIP re-verify server" : "Máy chủ SigLIP (xác nhận lại)" };
-            txtSigLIPIP = new TextBox { Location = txtAPIVuKhiIP.Location, Size = txtAPIVuKhiIP.Size, Font = txtAPIVuKhiIP.Font };
-            numSigLIPPort = new NumericUpDown { Location = numAPIVuKhiPort.Location, Size = numAPIVuKhiPort.Size, Font = numAPIVuKhiPort.Font, Minimum = 1, Maximum = 65535, Value = 8010 };
-            txtSigLIPKey = new TextBox { Location = txtAPIVuKhiKey.Location, Size = txtAPIVuKhiKey.Size, Font = txtAPIVuKhiKey.Font };
-            var btnTest = new Button { Location = new Point(btnVuKhiKey.Left, btnVuKhiKey.Top), Size = new Size(90, btnVuKhiKey.Height), Text = en ? "Test" : "Kiểm tra" };
-            var lblTest = new Label { Location = new Point(btnTest.Right + 8, btnTest.Top), Size = new Size(row.Width - btnTest.Right - 16, btnTest.Height),
-                Font = lblSvcWEAPON.Font, TextAlign = ContentAlignment.MiddleLeft, AutoEllipsis = true };
-            btnTest.Click += async (s, e) =>
-            {
-                string url = "http://" + txtSigLIPIP.Text + ":" + numSigLIPPort.Value + "/health";
-                btnTest.Enabled = false;
-                lblTest.ForeColor = SystemColors.GrayText;
-                lblTest.Text = en ? "Checking..." : "Đang kiểm tra...";
-                bool ok = false;
-                string thongTin = "";
-                try
-                {
-                    string ret = await System.Threading.Tasks.Task.Run(() => ImageService.sendGet(url));
-                    var j = string.IsNullOrEmpty(ret) ? null : Newtonsoft.Json.Linq.JObject.Parse(ret);
-                    ok = j != null && (string)j["message"] == "ok";
-                    if (j != null)
-                        thongTin = ((string)j["gpu"] ?? (string)j["device"] ?? "") + (ok ? "" : " - " + (string)j["message"]);
-                }
-                catch (Exception ex) { thongTin = UserError.Text(ex); }
-                lblTest.ForeColor = ok ? Color.Green : Color.Red;
-                lblTest.Text = (ok ? (en ? "Connected" : "Kết nối OK") : (en ? "Cannot connect" : "Không kết nối được"))
-                    + (string.IsNullOrEmpty(thongTin) ? "" : " (" + thongTin.Trim() + ")");
-                btnTest.Enabled = true;
-            };
-            row.Controls.AddRange(new Control[] { lbl, txtSigLIPIP, numSigLIPPort, txtSigLIPKey, btnTest, lblTest });
-            groupBoxKhoiChayVuKhi.Parent.Controls.Add(row);
-            lblNoteFireSmoke.Top = Math.Max(lblNoteFireSmoke.Top, row.Bottom + 6);
         }
 
         static void LinkText(params TextBox[] boxes)
@@ -1138,6 +1096,28 @@ namespace STM_AnNinh.Forms.Setup.General
             }
         }
 
+        private void btnSigLIPTest_Click(object sender, EventArgs e)
+        {
+            bool en = StaticPool.language == "en-US";
+            btnSigLIPTest.Enabled = false;
+            btnSigLIPTest.Text = en ? "Checking..." : "Đang kiểm tra...";
+            btnSigLIPTest.ForeColor = SystemColors.GrayText;
+            bool ok = false;
+            string thongTin = "";
+            try
+            {
+                string ret = ImageService.sendGet("http://" + txtSigLIPIP.Text + ":" + numSigLIPPort.Value + "/health");
+                var j = string.IsNullOrEmpty(ret) ? null : Newtonsoft.Json.Linq.JObject.Parse(ret);
+                ok = j != null && (string)j["message"] == "ok";
+                if (j != null)
+                    thongTin = ((string)j["gpu"] ?? (string)j["device"] ?? "") + (ok ? "" : " - " + (string)j["message"]);
+            }
+            catch (Exception ex) { thongTin = UserError.Text(ex); }
+            btnSigLIPTest.ForeColor = ok ? Color.Green : Color.Red;
+            btnSigLIPTest.Text = (ok ? (en ? "Connected" : "Kết nối OK") : (en ? "Cannot connect" : "Không kết nối được"))
+                + (string.IsNullOrEmpty(thongTin) ? "" : " (" + thongTin.Trim() + ")");
+            btnSigLIPTest.Enabled = true;
+        }
         private void btnParKey_Click(object sender, EventArgs e)
         {
             // Giống mọi btn*Key_Click khác: gọi /getMacActive, mã hóa "ToiYeuBienBac=" + MAC.

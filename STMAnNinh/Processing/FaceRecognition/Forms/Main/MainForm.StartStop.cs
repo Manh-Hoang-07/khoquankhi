@@ -1,4 +1,4 @@
-﻿#region Using 
+#region Using 
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -15,7 +15,6 @@ using System.Linq;
 using System.Drawing.Imaging;
 using System.Threading;
 using SilverSea.Video.Tools;
-using SilverSea.IODevice;
 using RestSharp;
 using ClipperLib;
 using System.Timers;
@@ -80,9 +79,6 @@ namespace STM_AnNinh.Forms.Main
                 if (kenhApi > 10)
                     AppLog.Add(LogType.Warning, LogModule.UI, "Máy chủ AI cần đủ kênh NhanDang cho số camera đang chạy", data: new { cameraCount = kenhApi });
 
-                // start io device
-                for (int i = 0; i < AppState.configs.ioDevices.Length; i++)
-                    StartIODevice(i);
             }
             catch (Exception ex)
             {
@@ -260,9 +256,6 @@ namespace STM_AnNinh.Forms.Main
                     ucCameras[i].StopAnalyze();
                 }
 
-                // stop io device
-                for (int i = 0; i < AppState.configs.ioDevices.Length; i++)
-                    StopIODevice(i);
 
                 foreach (int i in dangChay)
                 {

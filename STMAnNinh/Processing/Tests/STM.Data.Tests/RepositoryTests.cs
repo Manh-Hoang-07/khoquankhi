@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Linq;
 using Pg;
 using Pg.Crud;
@@ -160,7 +160,7 @@ namespace STM.Data.Tests
                 ManagingUnit = "mu", Note = "n", ProvinceName = "HN", DistrictName = "CG", WardName = "NT", StreetName = "B19",
                 MapImage = img, HasGpsText = 1, GoogleGpsAddress = "g", GpsCoordinates = "21.0,105.8",
                 Longitude = "105.8", Latitude = "21.03", OperatingUnit = "ou", PointIp = "10.0.0.1", VmsIp = "10.0.0.2",
-                ProcessingIp = "10.0.0.3", ImageFolder = @"D:\Anh", Status = 1
+                ProcessingIp = "10.0.0.3", Status = 1
             };
             long id = repo.Insert(p);
             var got = repo.Get(id);

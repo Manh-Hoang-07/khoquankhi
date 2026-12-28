@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="12.0">
   <Import Project="..\packages\CefSharp.Common.158.0.70\build\CefSharp.Common.props" Condition="Exists('..\packages\CefSharp.Common.158.0.70\build\CefSharp.Common.props')" />
   <Import Project="..\packages\chromiumembeddedframework.runtime.win-x86.158.0.7\build\chromiumembeddedframework.runtime.win-x86.props" Condition="Exists('..\packages\chromiumembeddedframework.runtime.win-x86.158.0.7\build\chromiumembeddedframework.runtime.win-x86.props')" />
@@ -204,9 +204,6 @@
     <Reference Include="SilverSea.AccessControlX64">
       <HintPath>..\References\Release_X64\SilverSea.AccessControlX64.dll</HintPath>
     </Reference>
-    <Reference Include="SilverSea.IODeviceX64">
-      <HintPath>..\References\Release_X64\SilverSea.IODeviceX64.dll</HintPath>
-    </Reference>
     <Reference Include="Advantech.Adam">
       <HintPath>..\References\Release_X64\Advantech.Adam.dll</HintPath>
     </Reference>
@@ -285,6 +282,10 @@
     <Reference Include="System.Memory, Version=4.0.1.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
       <HintPath>..\packages\System.Memory.4.5.5\lib\net461\System.Memory.dll</HintPath>
     </Reference>
+    <Reference Include="System.ValueTuple, Version=4.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.ValueTuple.4.6.2\lib\net462\System.ValueTuple.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
     <Reference Include="System.Numerics" />
     <Reference Include="System.Numerics.Vectors, Version=4.1.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
       <HintPath>..\packages\System.Numerics.Vectors.4.5.0\lib\net46\System.Numerics.Vectors.dll</HintPath>
@@ -315,21 +316,6 @@
     <Reference Include="WindowsBase" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Forms\Setup\Devices\frmBoIO.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Forms\Setup\Devices\frmBoIO.Designer.cs">
-      <DependentUpon>frmBoIO.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Forms\Setup\Devices\frmBoIOEdit.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Forms\Setup\Devices\frmBoIOEdit.Designer.cs">
-      <DependentUpon>frmBoIOEdit.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Data\Repository\IoModuleRepository.cs" />
-    <Compile Include="Models\Domain\IoModuleObject.cs" />
-    <Compile Include="Core\Services\IoModuleService.cs" />
     <Compile Include="Core\Monitoring\MachineHealthTracker.cs" />
     <Compile Include="Forms\Employees\frmDanhSachNguoiCB.cs">
       <SubType>Form</SubType>
@@ -558,10 +544,6 @@
       <DependentUpon>MainForm.cs</DependentUpon>
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Forms\Main\MainForm.IODevice.cs">
-      <DependentUpon>MainForm.cs</DependentUpon>
-      <SubType>Form</SubType>
-    </Compile>
     <Compile Include="Forms\Main\MainForm.Reports.cs">
       <DependentUpon>MainForm.cs</DependentUpon>
       <SubType>Form</SubType>
@@ -691,12 +673,6 @@
     </Compile>
     <Compile Include="Controls\Panels\panelKhuonMat2Anh.designer.cs">
       <DependentUpon>panelKhuonMat2Anh.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Forms\Setup\Devices\frmIODevice.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Forms\Setup\Devices\frmIODevice.designer.cs">
-      <DependentUpon>frmIODevice.cs</DependentUpon>
     </Compile>
     <Compile Include="Models\Domain\LichMoCua.cs" />
     <Compile Include="Models\Domain\LichMoCuaCollection.cs" />
@@ -1302,12 +1278,6 @@
     <EmbeddedResource Include="Forms\Setup\Devices\frmImageSetting.vi.resx">
       <DependentUpon>frmImageSetting.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Setup\Devices\frmIODevice.en-US.resx">
-      <DependentUpon>frmIODevice.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Setup\Devices\frmIODevice.vi.resx">
-      <DependentUpon>frmIODevice.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="Forms\Setup\General\frmOption.vi.resx">
       <DependentUpon>frmOption.cs</DependentUpon>
     </EmbeddedResource>
@@ -1492,9 +1462,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Controls\Panels\panelKhuonMat2Anh.resx">
       <DependentUpon>panelKhuonMat2Anh.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Setup\Devices\frmIODevice.resx">
-      <DependentUpon>frmIODevice.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Controls\Dialogs\SilverSeaFormMessageBox.resx">
       <DependentUpon>SilverSeaFormMessageBox.cs</DependentUpon>

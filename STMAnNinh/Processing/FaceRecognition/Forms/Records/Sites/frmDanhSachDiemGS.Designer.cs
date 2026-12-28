@@ -1,4 +1,4 @@
-namespace STM_AnNinh.Forms.Records.Sites
+﻿namespace STM_AnNinh.Forms.Records.Sites
 {
     partial class frmDanhSachDiemGS
     {
@@ -39,7 +39,6 @@ namespace STM_AnNinh.Forms.Records.Sites
             this.IPDIemGS = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.IPMayVMS = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.IPMayXuLy = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.ThuMucLuuAnh = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.TrangThaiSuDung = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colEdit = new System.Windows.Forms.DataGridViewImageColumn();
             this.colDelete = new System.Windows.Forms.DataGridViewImageColumn();
@@ -142,7 +141,6 @@ namespace STM_AnNinh.Forms.Records.Sites
             this.IPDIemGS,
             this.IPMayVMS,
             this.IPMayXuLy,
-            this.ThuMucLuuAnh,
             this.TrangThaiSuDung,
             this.colEdit,
             this.colDelete});
@@ -180,11 +178,11 @@ namespace STM_AnNinh.Forms.Records.Sites
             // 
             // TenDiemGS
             // 
-            this.TenDiemGS.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
+            this.TenDiemGS.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
             this.TenDiemGS.HeaderText = "Tên điểm GS";
             this.TenDiemGS.Name = "TenDiemGS";
             this.TenDiemGS.ReadOnly = true;
-            this.TenDiemGS.Width = 200;
+            this.TenDiemGS.MinimumWidth = 200;
             // 
             // MoTaDiemGS
             // 
@@ -265,14 +263,6 @@ namespace STM_AnNinh.Forms.Records.Sites
             this.IPMayXuLy.Name = "IPMayXuLy";
             this.IPMayXuLy.ReadOnly = true;
             this.IPMayXuLy.Width = 120;
-            // 
-            // ThuMucLuuAnh
-            // 
-            this.ThuMucLuuAnh.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
-            this.ThuMucLuuAnh.HeaderText = "Thư mục lưu ảnh";
-            this.ThuMucLuuAnh.Name = "ThuMucLuuAnh";
-            this.ThuMucLuuAnh.ReadOnly = true;
-            this.ThuMucLuuAnh.Width = 220;
             // 
             // TrangThaiSuDung
             // 
@@ -382,7 +372,6 @@ namespace STM_AnNinh.Forms.Records.Sites
         private System.Windows.Forms.DataGridViewTextBoxColumn IPDIemGS;
         private System.Windows.Forms.DataGridViewTextBoxColumn IPMayVMS;
         private System.Windows.Forms.DataGridViewTextBoxColumn IPMayXuLy;
-        private System.Windows.Forms.DataGridViewTextBoxColumn ThuMucLuuAnh;
         private System.Windows.Forms.DataGridViewTextBoxColumn TrangThaiSuDung;
         private System.Windows.Forms.DataGridViewImageColumn colEdit;
         private System.Windows.Forms.DataGridViewImageColumn colDelete;

@@ -5497,7 +5497,207 @@
   <data name="&gt;&gt;tabPlate.ZOrder" xml:space="preserve">
     <value>1</value>
   </data>
-  <data name="lblSvcWEAPON.Font" type="System.Drawing.Font, System.Drawing">
+  <data name="rowSigLIP.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 78</value>
+  </data>
+  <data name="rowSigLIP.Size" type="System.Drawing.Size, System.Drawing">
+    <value>940, 46</value>
+  </data>
+  <data name="rowSigLIP.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name=">>rowSigLIP.Name" xml:space="preserve">
+    <value>rowSigLIP</value>
+  </data>
+  <data name=">>rowSigLIP.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name=">>rowSigLIP.Parent" xml:space="preserve">
+    <value>tabFireSmoke</value>
+  </data>
+  <data name=">>rowSigLIP.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="lblSvcSigLIP.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Segoe UI, 9pt, style=Bold</value>
+  </data>
+  <data name="lblSvcSigLIP.Location" type="System.Drawing.Point, System.Drawing">
+    <value>8, 0</value>
+  </data>
+  <data name="lblSvcSigLIP.Size" type="System.Drawing.Size, System.Drawing">
+    <value>180, 46</value>
+  </data>
+  <data name="lblSvcSigLIP.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="lblSvcSigLIP.Text" xml:space="preserve">
+    <value>Máy chủ SigLIP (xác nhận lại)</value>
+  </data>
+  <data name="lblSvcSigLIP.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name=">>lblSvcSigLIP.Name" xml:space="preserve">
+    <value>lblSvcSigLIP</value>
+  </data>
+  <data name=">>lblSvcSigLIP.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name=">>lblSvcSigLIP.Parent" xml:space="preserve">
+    <value>rowSigLIP</value>
+  </data>
+  <data name=">>lblSvcSigLIP.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="txtSigLIPIP.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Segoe UI, 9pt</value>
+  </data>
+  <data name="txtSigLIPIP.Location" type="System.Drawing.Point, System.Drawing">
+    <value>196, 8</value>
+  </data>
+  <data name="txtSigLIPIP.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>4, 4, 4, 4</value>
+  </data>
+  <data name="txtSigLIPIP.Size" type="System.Drawing.Size, System.Drawing">
+    <value>140, 23</value>
+  </data>
+  <data name="txtSigLIPIP.TabIndex" type="System.Int32, mscorlib">
+    <value>153</value>
+  </data>
+  <data name="txtSigLIPIP.Text" xml:space="preserve">
+    <value>127.0.0.1</value>
+  </data>
+  <data name=">>txtSigLIPIP.Name" xml:space="preserve">
+    <value>txtSigLIPIP</value>
+  </data>
+  <data name=">>txtSigLIPIP.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name=">>txtSigLIPIP.Parent" xml:space="preserve">
+    <value>rowSigLIP</value>
+  </data>
+  <data name=">>txtSigLIPIP.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="numSigLIPPort.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Segoe UI, 9pt</value>
+  </data>
+  <data name="numSigLIPPort.Location" type="System.Drawing.Point, System.Drawing">
+    <value>344, 8</value>
+  </data>
+  <data name="numSigLIPPort.Size" type="System.Drawing.Size, System.Drawing">
+    <value>78, 23</value>
+  </data>
+  <data name="numSigLIPPort.TabIndex" type="System.Int32, mscorlib">
+    <value>154</value>
+  </data>
+  <data name=">>numSigLIPPort.Name" xml:space="preserve">
+    <value>numSigLIPPort</value>
+  </data>
+  <data name=">>numSigLIPPort.Type" xml:space="preserve">
+    <value>System.Windows.Forms.NumericUpDown, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name=">>numSigLIPPort.Parent" xml:space="preserve">
+    <value>rowSigLIP</value>
+  </data>
+  <data name=">>numSigLIPPort.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="txtSigLIPKey.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Segoe UI, 9pt</value>
+  </data>
+  <data name="txtSigLIPKey.Location" type="System.Drawing.Point, System.Drawing">
+    <value>430, 8</value>
+  </data>
+  <data name="txtSigLIPKey.Size" type="System.Drawing.Size, System.Drawing">
+    <value>150, 23</value>
+  </data>
+  <data name="txtSigLIPKey.TabIndex" type="System.Int32, mscorlib">
+    <value>148</value>
+  </data>
+  <data name=">>txtSigLIPKey.Name" xml:space="preserve">
+    <value>txtSigLIPKey</value>
+  </data>
+  <data name=">>txtSigLIPKey.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name=">>txtSigLIPKey.Parent" xml:space="preserve">
+    <value>rowSigLIP</value>
+  </data>
+  <data name=">>txtSigLIPKey.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <data name="btnSigLIPTest.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="btnSigLIPTest.Location" type="System.Drawing.Point, System.Drawing">
+    <value>584, 8</value>
+  </data>
+  <data name="btnSigLIPTest.Size" type="System.Drawing.Size, System.Drawing">
+    <value>34, 25</value>
+  </data>
+  <data name="btnSigLIPTest.TabIndex" type="System.Int32, mscorlib">
+    <value>149</value>
+  </data>
+  <data name=">>btnSigLIPTest.Name" xml:space="preserve">
+    <value>btnSigLIPTest</value>
+  </data>
+  <data name=">>btnSigLIPTest.Type" xml:space="preserve">
+    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
+  </data>
+  <data name=">>btnSigLIPTest.Parent" xml:space="preserve">
+    <value>rowSigLIP</value>
+  </data>
+  <data name=">>btnSigLIPTest.ZOrder" xml:space="preserve">
+    <value>4</value>
+  </data>
+  <data name="txtSigLIPPath.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Segoe UI, 9pt</value>
+  </data>
+  <data name="txtSigLIPPath.Location" type="System.Drawing.Point, System.Drawing">
+    <value>626, 8</value>
+  </data>
+  <data name="txtSigLIPPath.Size" type="System.Drawing.Size, System.Drawing">
+    <value>270, 23</value>
+  </data>
+  <data name="txtSigLIPPath.TabIndex" type="System.Int32, mscorlib">
+    <value>159</value>
+  </data>
+  <data name=">>txtSigLIPPath.Name" xml:space="preserve">
+    <value>txtSigLIPPath</value>
+  </data>
+  <data name=">>txtSigLIPPath.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name=">>txtSigLIPPath.Parent" xml:space="preserve">
+    <value>rowSigLIP</value>
+  </data>
+  <data name=">>txtSigLIPPath.ZOrder" xml:space="preserve">
+    <value>5</value>
+  </data>
+  <data name="btnBrowseSigLIPPath.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="btnBrowseSigLIPPath.Location" type="System.Drawing.Point, System.Drawing">
+    <value>900, 8</value>
+  </data>
+  <data name="btnBrowseSigLIPPath.Size" type="System.Drawing.Size, System.Drawing">
+    <value>34, 25</value>
+  </data>
+  <data name="btnBrowseSigLIPPath.TabIndex" type="System.Int32, mscorlib">
+    <value>160</value>
+  </data>
+  <data name=">>btnBrowseSigLIPPath.Name" xml:space="preserve">
+    <value>btnBrowseSigLIPPath</value>
+  </data>
+  <data name=">>btnBrowseSigLIPPath.Type" xml:space="preserve">
+    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
+  </data>
+  <data name=">>btnBrowseSigLIPPath.Parent" xml:space="preserve">
+    <value>rowSigLIP</value>
+  </data>
+  <data name=">>btnBrowseSigLIPPath.ZOrder" xml:space="preserve">
+    <value>6</value>
+  </data>  <data name="lblSvcWEAPON.Font" type="System.Drawing.Font, System.Drawing">
     <value>Segoe UI, 9pt, style=Bold</value>
   </data>
   <data name="lblSvcWEAPON.Location" type="System.Drawing.Point, System.Drawing">
@@ -5510,7 +5710,7 @@
     <value>0</value>
   </data>
   <data name="lblSvcWEAPON.Text" xml:space="preserve">
-    <value>Vũ khí, khói, cháy</value>
+    <value>Khói, cháy</value>
   </data>
   <data name="lblSvcWEAPON.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
     <value>MiddleLeft</value>
@@ -5690,7 +5890,7 @@
     <value>317</value>
   </data>
   <data name="groupBoxKhoiChayVuKhi.Text" xml:space="preserve">
-    <value>Service vũ khí, khói, cháy</value>
+    <value>Service khói, cháy</value>
   </data>
   <data name="&gt;&gt;groupBoxKhoiChayVuKhi.Name" xml:space="preserve">
     <value>groupBoxKhoiChayVuKhi</value>
@@ -5729,7 +5929,7 @@
     <value>1</value>
   </data>
   <data name="lblNoteFireSmoke.Location" type="System.Drawing.Point, System.Drawing">
-    <value>8, 84</value>
+    <value>8, 132</value>
   </data>
   <data name="lblNoteFireSmoke.Size" type="System.Drawing.Size, System.Drawing">
     <value>930, 34</value>
@@ -5816,7 +6016,7 @@
     <value>0</value>
   </data>
   <data name="lblWeaponService.Text" xml:space="preserve">
-    <value>Vũ khí, khói, cháy</value>
+    <value>Khói, cháy</value>
   </data>
   <data name="lblWeaponService.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
     <value>MiddleLeft</value>

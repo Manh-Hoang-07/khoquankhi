@@ -1,4 +1,4 @@
-﻿using STM_AnNinh.Controls.Common;
+using STM_AnNinh.Controls.Common;
 
 
 namespace STM_AnNinh.Forms.Main
@@ -49,7 +49,6 @@ namespace STM_AnNinh.Forms.Main
             this.databaseWorker = new System.ComponentModel.BackgroundWorker();
             this.TuDongXoaDuLieuWorker = new System.ComponentModel.BackgroundWorker();
             this.labelNhanVien = new System.Windows.Forms.Label();
-            this.timerAdam = new System.Windows.Forms.Timer(this.components);
             this.timerLiveImage = new System.Windows.Forms.Timer(this.components);
             this.icbHeThong = new FontAwesome.Sharp.IconButton();
             this.icbTrangChu = new FontAwesome.Sharp.IconButton();
@@ -58,7 +57,6 @@ namespace STM_AnNinh.Forms.Main
             this.icbHT_Backup = new FontAwesome.Sharp.IconButton();
             this.icbHT_KetNoiCSDL = new FontAwesome.Sharp.IconButton();
             this.icbHT_MayXuLy = new FontAwesome.Sharp.IconButton();
-            this.icbHT_BoIO = new FontAwesome.Sharp.IconButton();
             this.icbCamSetting = new FontAwesome.Sharp.IconButton();
             this.icbHT_TuyChon = new FontAwesome.Sharp.IconButton();
             this.icbHT_DoiMatKhau = new FontAwesome.Sharp.IconButton();
@@ -294,12 +292,6 @@ namespace STM_AnNinh.Forms.Main
             this.labelNhanVien.ForeColor = System.Drawing.Color.White;
             this.labelNhanVien.Name = "labelNhanVien";
             // 
-            // timerAdam
-            // 
-            this.timerAdam.Enabled = true;
-            this.timerAdam.Interval = 10000;
-            this.timerAdam.Tick += new System.EventHandler(this.timerAdam_Tick);
-            // 
             // timerLiveImage
             // 
             this.timerLiveImage.Interval = 200;
@@ -342,7 +334,6 @@ namespace STM_AnNinh.Forms.Main
             this.panelSubMenuHeThong.Controls.Add(this.icbHT_Backup);
             this.panelSubMenuHeThong.Controls.Add(this.icbHT_KetNoiCSDL);
             this.panelSubMenuHeThong.Controls.Add(this.icbHT_MayXuLy);
-            this.panelSubMenuHeThong.Controls.Add(this.icbHT_BoIO);
             this.panelSubMenuHeThong.Controls.Add(this.icbCamSetting);
             this.panelSubMenuHeThong.Controls.Add(this.icbHT_TuyChon);
             this.panelSubMenuHeThong.Controls.Add(this.icbHT_DoiMatKhau);
@@ -410,21 +401,6 @@ namespace STM_AnNinh.Forms.Main
             this.icbHT_MayXuLy.Tag = "Máy xử lý";
             this.icbHT_MayXuLy.UseVisualStyleBackColor = false;
             this.icbHT_MayXuLy.Click += new System.EventHandler(this.icbHT_MayXuLy_Click);
-            // 
-            // icbHT_BoIO
-            // 
-            this.icbHT_BoIO.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
-            resources.ApplyResources(this.icbHT_BoIO, "icbHT_BoIO");
-            this.icbHT_BoIO.FlatAppearance.BorderSize = 0;
-            this.icbHT_BoIO.ForeColor = System.Drawing.Color.White;
-            this.icbHT_BoIO.IconChar = FontAwesome.Sharp.IconChar.Plug;
-            this.icbHT_BoIO.IconColor = System.Drawing.Color.White;
-            this.icbHT_BoIO.IconFont = FontAwesome.Sharp.IconFont.Auto;
-            this.icbHT_BoIO.IconSize = 20;
-            this.icbHT_BoIO.Name = "icbHT_BoIO";
-            this.icbHT_BoIO.Tag = "Bộ IO";
-            this.icbHT_BoIO.UseVisualStyleBackColor = false;
-            this.icbHT_BoIO.Click += new System.EventHandler(this.icbHT_BoIO_Click);
             // 
             // icbCamSetting
             // 
@@ -1387,7 +1363,6 @@ namespace STM_AnNinh.Forms.Main
         private System.Windows.Forms.ToolStripStatusLabel tsCountFileChoXoa;
         private System.ComponentModel.BackgroundWorker TuDongXoaDuLieuWorker;
         private System.Windows.Forms.Label labelNhanVien;
-        private System.Windows.Forms.Timer timerAdam;
         private System.Windows.Forms.ToolStripStatusLabel tsFaceServer;
         private System.Windows.Forms.ToolStripStatusLabel tsANPRServer;
         private System.Windows.Forms.ToolStripStatusLabel tsHeadServer;
@@ -1398,7 +1373,6 @@ namespace STM_AnNinh.Forms.Main
         private FontAwesome.Sharp.IconButton icbCamSetting;
         private FontAwesome.Sharp.IconButton icbHT_TuyChon;
         private FontAwesome.Sharp.IconButton icbHT_MayXuLy;
-        private FontAwesome.Sharp.IconButton icbHT_BoIO;
         private FontAwesome.Sharp.IconButton icbHT_KetNoiCSDL;
         private FontAwesome.Sharp.IconButton icbHT_Backup;
         private System.Windows.Forms.ToolStripStatusLabel tsBackupWarning;
@@ -1410,8 +1384,8 @@ namespace STM_AnNinh.Forms.Main
         private FontAwesome.Sharp.IconButton icbBaoCao;
         private System.Windows.Forms.Panel panelSubMenuDuLieu;
         private FontAwesome.Sharp.IconButton icbDL_DSBienSoCB;
-        private FontAwesome.Sharp.IconButton icbDL_NguoiNhanCB;
         private FontAwesome.Sharp.IconButton icbDL_DSKhuonMatCB;
+        private FontAwesome.Sharp.IconButton icbDL_NguoiNhanCB;
         private FontAwesome.Sharp.IconButton icbDL_DSDiemGS;
         private FontAwesome.Sharp.IconButton icbDL_DuLieuHeThong;
         private FontAwesome.Sharp.IconButton icbTroGiup;

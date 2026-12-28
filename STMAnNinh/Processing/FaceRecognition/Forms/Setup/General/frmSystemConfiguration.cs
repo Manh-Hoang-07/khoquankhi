@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -8,7 +8,6 @@ using System.Text;
 using System.Windows.Forms;
 using AForge.Video.DirectShow;
 using SilverSea.Video.Tools;
-using SilverSea.IODevice;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 using Newtonsoft.Json.Linq;
@@ -58,7 +57,7 @@ namespace STM_AnNinh.Forms.Setup.General
             base.OnFormClosing(e);
         }
 
-        /// <summary>Gọi trước mọi thao tác làm thay đổi cấu hình hoặc cần chiếm camera / thiết bị IO.
+        /// <summary>Gọi trước mọi thao tác làm thay đổi cấu hình hoặc cần chiếm camera.
         /// Bên mở form tự bảo đảm chỉ ngắt một lần.</summary>
         public Action YeuCauDungCamera;
 
@@ -613,7 +612,6 @@ namespace STM_AnNinh.Forms.Setup.General
         {
             try
             {
-                tabControl1.TabPages.RemoveAt(1);
                 // enable/disable [Save] button
                 btnSaveLane.Enabled = AccessManager.currentUser.Has("camera.manage");
                 btnAddCamera.Enabled = AccessManager.currentUser.Has("camera.manage");
@@ -622,16 +620,6 @@ namespace STM_AnNinh.Forms.Setup.General
 
                 HienThiDanhSachCamera();
 
-                txtIODevice1.Text = GetIODeviceInfo(AppState.configs.ioDevices[0]);
-                txtIODevice2.Text = GetIODeviceInfo(AppState.configs.ioDevices[1]);
-                txtIODevice3.Text = GetIODeviceInfo(AppState.configs.ioDevices[2]);
-                txtIODevice4.Text = GetIODeviceInfo(AppState.configs.ioDevices[3]);
-                txtIODevice5.Text = GetIODeviceInfo(AppState.configs.ioDevices[4]);
-                txtIODevice6.Text = GetIODeviceInfo(AppState.configs.ioDevices[5]);
-                txtIODevice7.Text = GetIODeviceInfo(AppState.configs.ioDevices[6]);
-                txtIODevice8.Text = GetIODeviceInfo(AppState.configs.ioDevices[7]);
-                txtIODevice9.Text = GetIODeviceInfo(AppState.configs.ioDevices[8]);
-                txtIODevice10.Text = GetIODeviceInfo(AppState.configs.ioDevices[9]);
             }
             catch (Exception ex)
             {
@@ -666,20 +654,6 @@ namespace STM_AnNinh.Forms.Setup.General
                 }
 
                 videoSource += " - [ " + camera.CameraType.ToString() + " ]";
-            }
-
-            return videoSource;
-        }
-        #endregion
-
-        #region get IODevice info
-        private string GetIODeviceInfo(IODeviceSource ioDevice)
-        {
-            string videoSource = "";
-
-            if (ioDevice != null)
-            {
-                videoSource = ioDevice.DeviceModel + "-" + ioDevice.ComPort + ":" + ioDevice.BaudRate;
             }
 
             return videoSource;
@@ -721,16 +695,6 @@ namespace STM_AnNinh.Forms.Setup.General
             // phải ngắt trước khi đổi Enable: StopCamera dựa vào Enable để biết camera nào đang chạy
             DungCameraTruocKhiSua();
 
-            AppState.configs.ioDevices[0].Enable = chkIODevice1.Checked;
-            AppState.configs.ioDevices[1].Enable = chkIODevice2.Checked;
-            AppState.configs.ioDevices[2].Enable = chkIODevice3.Checked;
-            AppState.configs.ioDevices[3].Enable = chkIODevice4.Checked;
-            AppState.configs.ioDevices[4].Enable = chkIODevice5.Checked;
-            AppState.configs.ioDevices[5].Enable = chkIODevice6.Checked;
-            AppState.configs.ioDevices[6].Enable = chkIODevice7.Checked;
-            AppState.configs.ioDevices[7].Enable = chkIODevice8.Checked;
-            AppState.configs.ioDevices[8].Enable = chkIODevice9.Checked;
-            AppState.configs.ioDevices[9].Enable = chkIODevice10.Checked;
 
             for (int i = 0; i < cameraRows.Count; i++)
                 AppState.configs.cameras[i].Enable = cameraRows[i].Check.Checked;
@@ -809,222 +773,5 @@ namespace STM_AnNinh.Forms.Setup.General
             }
         }
         #endregion
-       
-        private void btnIODevice1_ThietLap_Click(object sender, EventArgs e)
-        {
-            thietLapIODevice(0);
-        }
-
-        private void thietLapIODevice(int index)
-        {
-            try
-            {
-                frmIODevice frm = new frmIODevice();
-                frm.IODeviceName = AppState.configs.ioDevices[index].Name;
-                frm.DeviceID = AppState.configs.ioDevices[index].DeviceID;
-                frm.IODeviceType = AppState.configs.ioDevices[index].DeviceType;
-                frm.IODeviceModel = AppState.configs.ioDevices[index].DeviceModel;
-                frm.CommType = (SilverSea.AccessControl.CommunicationType)AppState.configs.ioDevices[index].CommType;
-                frm.ComPort = AppState.configs.ioDevices[index].ComPort;
-                frm.BaudRate = AppState.configs.ioDevices[index].BaudRate;
-                frm.IONormalState = AppState.configs.ioDevices[index].NormalState;
-                frm.Description = AppState.configs.ioDevices[index].Description;
-
-                if (frm.ShowDialog() == DialogResult.OK)
-                {
-                    DungCameraTruocKhiSua();
-                    AppState.configs.ioDevices[index].Name = frm.IODeviceName;
-                    AppState.configs.ioDevices[index].DeviceID = frm.DeviceID;
-                    AppState.configs.ioDevices[index].DeviceType = frm.IODeviceType;
-                    AppState.configs.ioDevices[index].DeviceModel = frm.IODeviceModel;
-                    AppState.configs.ioDevices[index].CommType = (int)frm.CommType;
-                    AppState.configs.ioDevices[index].ComPort = frm.ComPort;
-                    AppState.configs.ioDevices[index].BaudRate = frm.BaudRate;
-                    AppState.configs.ioDevices[index].NormalState = frm.IONormalState;
-                    AppState.configs.ioDevices[index].Description = frm.Description;
-
-                    CameraSetupService.SaveCameraConfigFile();
-
-                    switch (index)
-                    {
-                        case 0:
-                            txtIODevice1.Text = GetIODeviceInfo(AppState.configs.ioDevices[index]);
-                            break;
-                        case 1:
-                            txtIODevice2.Text = GetIODeviceInfo(AppState.configs.ioDevices[index]);
-                            break;
-                        case 2:
-                            txtIODevice3.Text = GetIODeviceInfo(AppState.configs.ioDevices[index]);
-                            break;
-                        case 3:
-                            txtIODevice4.Text = GetIODeviceInfo(AppState.configs.ioDevices[index]);
-                            break;
-                        case 4:
-                            txtIODevice5.Text = GetIODeviceInfo(AppState.configs.ioDevices[index]);
-                            break;
-                        case 5:
-                            txtIODevice6.Text = GetIODeviceInfo(AppState.configs.ioDevices[index]);
-                            break;
-                        case 6:
-                            txtIODevice7.Text = GetIODeviceInfo(AppState.configs.ioDevices[index]);
-                            break;
-                        case 7:
-                            txtIODevice8.Text = GetIODeviceInfo(AppState.configs.ioDevices[index]);
-                            break;
-                        case 8:
-                            txtIODevice9.Text = GetIODeviceInfo(AppState.configs.ioDevices[index]);
-                            break;
-                        case 9:
-                            txtIODevice10.Text = GetIODeviceInfo(AppState.configs.ioDevices[index]);
-                            break;
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong thietLapIODevice", ex);
-            }
-        }
-
-        private void btnIODevice2_ThietLap_Click(object sender, EventArgs e)
-        {
-            thietLapIODevice(1);
-        }
-
-        private void btnIODevice3_ThietLap_Click(object sender, EventArgs e)
-        {
-            thietLapIODevice(2);
-        }
-
-        private void btnIODevice4_ThietLap_Click(object sender, EventArgs e)
-        {
-            thietLapIODevice(3);
-        }
-
-        private void btnIODevice5_ThietLap_Click(object sender, EventArgs e)
-        {
-            thietLapIODevice(4);
-        }
-
-        private void btnIODevice6_ThietLap_Click(object sender, EventArgs e)
-        {
-            thietLapIODevice(5);
-        }
-
-        private void btnIODevice7_ThietLap_Click(object sender, EventArgs e)
-        {
-            thietLapIODevice(6);
-        }
-
-        private void btnIODevice8_ThietLap_Click(object sender, EventArgs e)
-        {
-            thietLapIODevice(7);
-        }
-
-        private void btnIODevice1_Setting_Click(object sender, EventArgs e)
-        {
-            ioDevice_Setting(0);
-        }
-
-        private void ioDevice_Setting(int index)
-        {
-            try
-            {
-                DungCameraTruocKhiSua();
-
-                if (AppState.configs.ioDevices[index].DeviceType == 2)
-                {
-                    int comPortID = 1;
-                    if (int.TryParse(AppState.configs.ioDevices[index].ComPort.Substring(3), out comPortID))
-                    {
-                        frmTestAdam40XX frm = new frmTestAdam40XX();
-                        frm.DeviceModel = AppState.configs.ioDevices[index].DeviceModel;
-                        frm.DeviceID = AppState.configs.ioDevices[index].DeviceID;
-                        frm.ComPort = comPortID;
-                        frm.ShowDialog();
-                    }
-                    else
-                        MessageBox.Show(StaticPool.language != "en-US" ? "Vui lòng chọn cổng COM!" : "Please select COM PORT!", StaticPool.Information);
-                }
-                else if (AppState.configs.ioDevices[index].DeviceType == 0)
-                {
-                    if (AppState.configs.ioDevices[index].DeviceModel == "Adam6024")
-                    {
-                        frmTestAdam6024 frm = new frmTestAdam6024();
-                        frm.IPAddress = AppState.configs.ioDevices[index].ComPort;
-                        frm.Port = AppState.configs.ioDevices[index].BaudRate;
-                        frm.DeviceModel = AppState.configs.ioDevices[index].DeviceModel;
-                        frm.ShowDialog();
-                    }
-                    else
-                    {
-                        frmTestAdam60xx frm = new frmTestAdam60xx();
-                        frm.IPAddress = AppState.configs.ioDevices[index].ComPort;
-                        frm.Port = AppState.configs.ioDevices[index].BaudRate;
-                        frm.DeviceModel = AppState.configs.ioDevices[index].DeviceModel;
-                        frm.ShowDialog();
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong ioDevice_Setting", ex);
-            }
-        }
-
-        private void btnIODevice2_Setting_Click(object sender, EventArgs e)
-        {
-            ioDevice_Setting(1);
-        }
-
-        private void btnIODevice3_Setting_Click(object sender, EventArgs e)
-        {
-            ioDevice_Setting(2);
-        }
-
-        private void btnIODevice4_Setting_Click(object sender, EventArgs e)
-        {
-            ioDevice_Setting(3);
-        }
-
-        private void btnIODevice5_Setting_Click(object sender, EventArgs e)
-        {
-            ioDevice_Setting(4);
-        }
-
-        private void btnIODevice6_Setting_Click(object sender, EventArgs e)
-        {
-            ioDevice_Setting(5);
-        }
-
-        private void btnIODevice7_Setting_Click(object sender, EventArgs e)
-        {
-            ioDevice_Setting(6);
-        }
-
-        private void btnIODevice8_Setting_Click(object sender, EventArgs e)
-        {
-            ioDevice_Setting(7);
-        }
-
-        private void btnIODevice9_ThietLap_Click(object sender, EventArgs e)
-        {
-            thietLapIODevice(8);
-        }
-
-        private void btnIODevice10_ThietLap_Click(object sender, EventArgs e)
-        {
-            thietLapIODevice(9);
-        }
-
-        private void btnIODevice9_Setting_Click(object sender, EventArgs e)
-        {
-            ioDevice_Setting(8);
-        }
-
-        private void btnIODevice10_Setting_Click(object sender, EventArgs e)
-        {
-            ioDevice_Setting(9);
-        }
     }
 }

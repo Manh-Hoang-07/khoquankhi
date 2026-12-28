@@ -1,4 +1,4 @@
-﻿#region Using 
+#region Using 
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -15,7 +15,6 @@ using System.Linq;
 using System.Drawing.Imaging;
 using System.Threading;
 using SilverSea.Video.Tools;
-using SilverSea.IODevice;
 using RestSharp;
 using ClipperLib;
 using System.Timers;
@@ -314,7 +313,6 @@ namespace STM_AnNinh.Forms.Main
                 ShowIf(icbCamSetting, cam);
                 ShowIf(icbHT_TuyChon, so);
                 ShowIf(icbHT_MayXuLy, mm);
-                // Bộ IO đang ẩn (nút đặt Visible = False); khi dùng thì bỏ chú thích: ShowIf(icbHT_BoIO, user.Has("device.manage"));
                 ShowIf(icbHT_KetNoiCSDL, sc);
                 ShowIf(icbHT_Backup, user.Has("system.backup"));
                 bool lg = user.Has("system_log.view");   // nhật ký hoạt động
@@ -360,7 +358,6 @@ namespace STM_AnNinh.Forms.Main
                 icbHT_DoiMatKhau.Enabled = false;
                 icbHT_TuyChon.Enabled = false;
                 icbHT_MayXuLy.Enabled = false;
-                icbHT_BoIO.Enabled = false;
                 icbHT_KetNoiCSDL.Enabled = false;
                 icbHT_Backup.Enabled = false;
                 icbHT_NhatKy.Enabled = false;
@@ -575,14 +572,6 @@ namespace STM_AnNinh.Forms.Main
             }
         }
 
-        // Danh sách bộ IO dùng chung (tbl_io_modules), giống menu Khai báo > Bộ IO của CMS-AIS_TT_ThietBi
-        private void icbHT_BoIO_Click(object sender, EventArgs e)
-        {
-            ActivateSubMenuButton(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);
-
-            using (var frm = new STM_AnNinh.Forms.Setup.Devices.frmBoIO())
-                frm.ShowDialog(this);
-        }
 
         private void icbHT_TuyChon_Click(object sender, EventArgs e)
         {

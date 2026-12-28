@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using Pg.Crud;
 
 namespace STM_AnNinh.Data.Repository
@@ -147,7 +147,6 @@ namespace STM_AnNinh.Data.Repository
         public string PointIp { get; set; }
         public string VmsIp { get; set; }
         public string ProcessingIp { get; set; }
-        public string ImageFolder { get; set; }
         public int Status { get; set; }
     }
 }

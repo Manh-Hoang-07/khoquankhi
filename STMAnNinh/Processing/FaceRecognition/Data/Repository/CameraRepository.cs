@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Data;
@@ -15,7 +15,6 @@ using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using STM.Shared.Security;
 using SilverSea.AccessControl;
-using SilverSea.IODevice;
 using SilverSea.Video.Tools;
 using STM_AnNinh.Core;
 using STM_AnNinh.Core.Logging;
@@ -83,13 +82,12 @@ namespace STM_AnNinh.Data.Repository
     }
 
     /// <summary>
-    /// Đọc/ghi cấu hình camera và thiết bị IO vào PostgreSQL (tbl_cameras, tbl_io_devices),
+    /// Đọc/ghi cấu hình camera vào PostgreSQL (tbl_cameras),
     /// theo từng máy (machine_id = idMayTinh). idMayTinh lưu cục bộ trong configFile\machine.config
     /// (vì phải biết trước khi truy vấn DB).
     /// </summary>
     public static class CameraRepository
     {
-        private const int IODeviceCount = 10;
 
         // camera trong bộ nhớ được nạp lúc chưa có key: mật khẩu đang rỗng, lưu lại sẽ xóa mật khẩu trong CSDL
 
@@ -135,15 +133,8 @@ namespace STM_AnNinh.Data.Repository
             new[] {"videoPath", "VideoPath"}, new[] {"videoPath2", "VideoPath2"}
         };
 
-        private static readonly string[][] IOMap = new string[][]
-        {
-            new[] {"enable", "Enable"}, new[] {"id", "ID"}, new[] {"name", "Name"}, new[] {"deviceID", "DeviceID"},
-            new[] {"deviceType", "DeviceType"}, new[] {"deviceModel", "DeviceModel"}, new[] {"commType", "CommType"},
-            new[] {"comPort", "ComPort"}, new[] {"baudRate", "BaudRate"}, new[] {"ioNormalState", "NormalState"},
-            new[] {"description", "Description"}
-        };
 
-        // Bảng tbl_cameras / tbl_io_devices do Database\V001__initial_schema.sql tạo.
+        // Bảng tbl_cameras do Database\V001__initial_schema.sql tạo.
 
         #region machine id (lưu cục bộ)
         private static string MachineFile(string configDir)
@@ -248,32 +239,13 @@ namespace STM_AnNinh.Data.Repository
                 return false;
             }
         }
-
-        public static bool LoadIODevices(Db db, int machineId, IODeviceSource[] devices)
-        {
-            DataTable dt = TryGetTable(db, "select * from tbl_io_devices where machine_id = @m order by device_no", new { m = machineId });
-            if (dt == null)
-                return false;
-
-            foreach (DataRow row in dt.Rows)
-            {
-                int no = Convert.ToInt32(row["device_no"]);
-                if (no < 1 || no > devices.Length)
-                    continue;
-                Dictionary<string, string> values = ParseJson(row["settings_json"]);
-                values["enable"] = Convert.ToBoolean(row["enable"]).ToString();
-                ApplyValues(devices[no - 1], IOMap, values);
-            }
-            return true;
-        }
-        #endregion
-
-        #region ghi
+#endregion
+#region ghi
         /// <summary>
-        /// Ghi camera + thiết bị IO của máy này trong một transaction. Camera được cập nhật theo id (Camera.ID) nên id giữ nguyên
+        /// Ghi camera của máy này trong một transaction. Camera được cập nhật theo id (Camera.ID) nên id giữ nguyên
         /// khi lưu lại; camera mới (ID = 0) được DB cấp id và gán lại vào Camera.ID; camera không còn trong danh sách bị xóa.
         /// </summary>
-        public static bool SaveAll(Db db, int machineId, CameraList cameras, IODeviceSource[] devices)
+        public static bool SaveAll(Db db, int machineId, CameraList cameras)
         {
             List<Camera> list = cameras.ToList();
             List<int> giu = list.Where(c => c.ID > 0).Select(c => c.ID).ToList();
@@ -331,14 +303,6 @@ namespace STM_AnNinh.Data.Repository
                             idMoi[i] = tx.Scalar<int>("insert into tbl_cameras (machine_id, camera_no, enable, name, video_source, camera_type, lane_id, gate_id, settings_json, updated_at) " +
                                                       "values (@m, @no, @enable, @name, @src, @ctype, @lane, @gate, @json, now()) returning id", p);
                         }
-                    }
-
-                    tx.Execute("delete from tbl_io_devices where machine_id = @m", new { m = machineId });
-                    for (int i = 0; i < devices.Length; i++)
-                    {
-                        var values = ReadValues(devices[i], IOMap);
-                        tx.Execute("insert into tbl_io_devices (machine_id, device_no, enable, settings_json, updated_at) values (@m, @no, @enable, @json, now())",
-                            new { m = machineId, no = i + 1, enable = devices[i].Enable, json = JsonConvert.SerializeObject(values) });
                     }
                 });
             }

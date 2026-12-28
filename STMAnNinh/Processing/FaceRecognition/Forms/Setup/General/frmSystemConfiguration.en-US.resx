@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -1029,36 +1029,6 @@
         gIeHKDHWwXWCTFQODnDxYUE84XfXB2CN0mL+sUixk64HZCET2XBQLnfc/wHT+cZK7FzB5QAAAABJRU5E
         rkJggg==
 </value>
-  </data>
-  <data name="btnIODevice10_ThietLap.Text" xml:space="preserve">
-    <value>Config</value>
-  </data>
-  <data name="btnIODevice9_ThietLap.Text" xml:space="preserve">
-    <value>Config</value>
-  </data>
-  <data name="btnIODevice1_ThietLap.Text" xml:space="preserve">
-    <value>Config</value>
-  </data>
-  <data name="btnIODevice8_ThietLap.Text" xml:space="preserve">
-    <value>Config</value>
-  </data>
-  <data name="btnIODevice7_ThietLap.Text" xml:space="preserve">
-    <value>Config</value>
-  </data>
-  <data name="btnIODevice6_ThietLap.Text" xml:space="preserve">
-    <value>Config</value>
-  </data>
-  <data name="btnIODevice2_ThietLap.Text" xml:space="preserve">
-    <value>Config</value>
-  </data>
-  <data name="btnIODevice5_ThietLap.Text" xml:space="preserve">
-    <value>Config</value>
-  </data>
-  <data name="btnIODevice3_ThietLap.Text" xml:space="preserve">
-    <value>Config</value>
-  </data>
-  <data name="btnIODevice4_ThietLap.Text" xml:space="preserve">
-    <value>Config</value>
   </data>
   <data name="$this.Icon" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using Pg.Crud;
@@ -103,7 +103,7 @@ namespace STM.Data.Tests
             fx.RequireDb();
             var img = new byte[] { 1, 2, 3, 250 };
             var rec = RepoMap.Point(0, 11, "tên 1", "mô tả 1", 12, "hướng 1", "đv ql 1", "ghi chú 1", "tỉnh 1", "huyện 1", "xã 1", "đường 1", img, 13,
-                "gg 1", "gps 1", "105,8", "21,03", "đv kt 1", "10.0.0.1", "10.0.0.2", "10.0.0.3", @"D:\a'1", 14);
+                "gg 1", "gps 1", "105,8", "21,03", "đv kt 1", "10.0.0.1", "10.0.0.2", "10.0.0.3", 14);
             var repo = new MonitoringPointRepository(fx.Strict);
             var p = repo.Get(repo.Insert(rec));
 
@@ -113,7 +113,7 @@ namespace STM.Data.Tests
             Assert.Equal(img, p.MapImage); Assert.Equal(13, p.HasGpsText); Assert.Equal("gg 1", p.GoogleGpsAddress); Assert.Equal("gps 1", p.GpsCoordinates);
             Assert.Equal("105,8", p.Longitude); Assert.Equal("21,03", p.Latitude); // chuỗi giữ nguyên như app ghi (theo văn hóa máy)
             Assert.Equal("đv kt 1", p.OperatingUnit); Assert.Equal("10.0.0.1", p.PointIp); Assert.Equal("10.0.0.2", p.VmsIp);
-            Assert.Equal("10.0.0.3", p.ProcessingIp); Assert.Equal(@"D:\a'1", p.ImageFolder); Assert.Equal(14, p.Status);
+            Assert.Equal("10.0.0.3", p.ProcessingIp); Assert.Equal(14, p.Status);
         }
     }
 }

@@ -349,7 +349,7 @@
     <value>Path</value>
   </data>
   <data name="groupBoxKhoiChayVuKhi.Text" xml:space="preserve">
-    <value>Weapons, smoke, fire Service</value>
+    <value>Smoke, fire Service</value>
   </data>
   
   
@@ -2797,5 +2797,8 @@
   </data>
   <data name="lblStorageHint.Text" xml:space="preserve">
     <value>Pick the folder of each camera in Camera setup, Storage tab. Changes here take effect after you click Save.</value>
+  </data>
+  <data name="lblSvcSigLIP.Text" xml:space="preserve">
+    <value>SigLIP re-verify server</value>
   </data>
 </root>

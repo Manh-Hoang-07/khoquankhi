@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using Newtonsoft.Json;
 using Pg;
 using STM_KhaiThac_AnNinh.Models.Domain;
@@ -101,7 +101,7 @@ namespace STM_KhaiThac_AnNinh.Data.Repository
             int maSoDiemGS, string tenDiemGS, string moTaDiemGS, int maSoHuongGS, string moTaHuongGS, string donViQuanLy, string ghiChu,
             string tenTinhThanh, string tenQuanHuyen, string tenPhuongXa, string tenTuyenDuong, byte[] anhBanDo, int coChuGPS,
             string diaChiGPSGoogle, string toaDoGPS, string kinhDo, string viDo, string donViKhaiThac, string ipDiemGiamSat,
-            string ipMayVMS, string ipMayXuLy, string thuMucLuuAnh, int trangThaiSuDung)
+            string ipMayVMS, string ipMayXuLy, int trangThaiSuDung)
         {
             return new MonitoringPointRecord
             {
@@ -111,7 +111,7 @@ namespace STM_KhaiThac_AnNinh.Data.Repository
                 DistrictName = S(tenQuanHuyen), WardName = S(tenPhuongXa), StreetName = S(tenTuyenDuong), MapImage = anhBanDo,
                 HasGpsText = coChuGPS, GoogleGpsAddress = S(diaChiGPSGoogle), GpsCoordinates = S(toaDoGPS), Longitude = S(kinhDo),
                 Latitude = S(viDo), OperatingUnit = S(donViKhaiThac), PointIp = S(ipDiemGiamSat), VmsIp = S(ipMayVMS),
-                ProcessingIp = S(ipMayXuLy), ImageFolder = S(thuMucLuuAnh), Status = trangThaiSuDung
+                ProcessingIp = S(ipMayXuLy), Status = trangThaiSuDung
             };
         }
 

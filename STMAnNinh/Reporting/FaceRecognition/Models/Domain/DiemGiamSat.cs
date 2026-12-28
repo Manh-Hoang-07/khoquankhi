@@ -115,13 +115,6 @@ namespace STM_KhaiThac_AnNinh.Models.Domain
             set { IPDiemgiamsat = value; }
         }
 
-        // Thu muc luu anh may xu ly
-        private string Thumucluuanh = "";
-        public string ThuMucLuuAnh
-        {
-            get { return Thumucluuanh; }
-            set { Thumucluuanh = value; }
-        }
         private string toaDoGPS = "";
         public string ToaDoGPS
         {

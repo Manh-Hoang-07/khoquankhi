@@ -28,6 +28,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Sites
             AppTheme.SetActionIcon(colEdit, IconChar.PenToSquare, AppTheme.EditIcon, T("Sửa điểm giám sát", "Edit location"));
             AppTheme.SetActionIcon(colDelete, IconChar.TrashCan, AppTheme.DeleteIcon, T("Xóa điểm giám sát", "Delete location"));
             AppTheme.EnableActionColumns(dataGridView1);
+            // Danh sách chỉ hiện STT, Mã, Tên, Trạng thái và các nút thao tác (ID/cột khác vẫn giữ trong lưới để tra cứu).
+            foreach (DataGridViewColumn c in new[] { MoTaDiemGS, MoTaHuongGS, DonViQuanLy, GhiChu, KinhDo, ViDo, DonViKhaiThac, IPDIemGS, IPMayVMS, IPMayXuLy }) c.Visible = false;
 
             if (En)
             {
@@ -47,7 +49,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Sites
                 IPDIemGS.HeaderText = "Location IP";
                 IPMayVMS.HeaderText = "VMS IP";
                 IPMayXuLy.HeaderText = "Processor IP";
-                ThuMucLuuAnh.HeaderText = "Image folder";
                 TrangThaiSuDung.HeaderText = "Status";
             }
         }
@@ -92,12 +93,22 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Sites
                     d.IPDiemGiamSat,
                     d.IPMayVMS,
                     d.IPMayXuLy,
-                    d.ThuMucLuuAnh,
-                    d.TrangThaiSuDung.ToString());
+                    TrangThaiText(d.TrangThaiSuDung));
             }
             dataGridView1.ResumeLayout();
             if (dataGridView1.RowCount > 0) dataGridView1.ClearSelection();
             lblCount.Text = En ? "Total: " + i + " location(s)" : "Tổng số: " + i + " điểm giám sát";
+        }
+
+        // 0 chưa xác định, 1 sử dụng (đang hoạt động), 2 không sử dụng
+        static string TrangThaiText(int trangThai)
+        {
+            switch (trangThai)
+            {
+                case 1: return T("Hoạt động", "Active");
+                case 2: return T("Không hoạt động", "Inactive");
+                default: return T("Chưa xác định", "Undefined");
+            }
         }
 
         private void txtSearch_TextChanged(object sender, EventArgs e) { DisplayDiemGiamSat(false); }

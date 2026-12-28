@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Text;
 using STM_CanhBao.Core.Common;
@@ -101,12 +101,5 @@ namespace STM_CanhBao.Models.Domain
             set { IPDiemgiamsat = value; }
         }
 
-        // Thu muc luu anh may xu ly
-        private string Thumucluuanh = "";
-        public string ThuMucLuuAnh
-        {
-            get { return Thumucluuanh; }
-            set { Thumucluuanh = value; }
-        }
     }
 }

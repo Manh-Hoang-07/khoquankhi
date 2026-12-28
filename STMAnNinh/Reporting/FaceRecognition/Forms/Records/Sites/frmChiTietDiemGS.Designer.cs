@@ -63,10 +63,6 @@
             this.txtKinhDo = new System.Windows.Forms.TextBox();
             this.label18 = new System.Windows.Forms.Label();
             this.txtViDo = new System.Windows.Forms.TextBox();
-            this.label19 = new System.Windows.Forms.Label();
-            this.txtThuMucDuLieuAnh = new System.Windows.Forms.TextBox();
-            this.btnChonThuMucDuLieuAnh = new System.Windows.Forms.Button();
-            this.folderBrowserDialog = new System.Windows.Forms.FolderBrowserDialog();
             this.panelFooter = new System.Windows.Forms.Panel();
             this.label2Star = new System.Windows.Forms.Label();
             this.lineFooter = new System.Windows.Forms.Panel();
@@ -474,37 +470,6 @@
             this.txtViDo.Size = new System.Drawing.Size(248, 25);
             this.txtViDo.TabIndex = 19;
             // 
-            // label19
-            // 
-            this.label19.AutoSize = true;
-            this.label19.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
-            this.label19.Location = new System.Drawing.Point(796, 351);
-            this.label19.Name = "label19";
-            this.label19.Size = new System.Drawing.Size(0, 15);
-            this.label19.Text = "Thư mục ảnh";
-            // 
-            // txtThuMucDuLieuAnh
-            // 
-            this.txtThuMucDuLieuAnh.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.txtThuMucDuLieuAnh.Location = new System.Drawing.Point(896, 346);
-            this.txtThuMucDuLieuAnh.Name = "txtThuMucDuLieuAnh";
-            this.txtThuMucDuLieuAnh.AutoSize = false;
-            this.txtThuMucDuLieuAnh.Size = new System.Drawing.Size(212, 25);
-            this.txtThuMucDuLieuAnh.TabIndex = 20;
-            // 
-            // btnChonThuMucDuLieuAnh
-            // 
-            this.btnChonThuMucDuLieuAnh.Location = new System.Drawing.Point(1114, 346);
-            this.btnChonThuMucDuLieuAnh.Size = new System.Drawing.Size(30, 25);
-            this.btnChonThuMucDuLieuAnh.TabIndex = 21;
-            this.btnChonThuMucDuLieuAnh.Text = "...";
-            this.btnChonThuMucDuLieuAnh.UseVisualStyleBackColor = true;
-            this.btnChonThuMucDuLieuAnh.Click += new System.EventHandler(this.btnChonThuMucDuLieuAnh_Click);
-            this.btnChonThuMucDuLieuAnh.Name = "btnChonThuMucDuLieuAnh";
-            // 
-            // folderBrowserDialog
-            // 
-            // 
             // label2Star
             // 
             this.label2Star.AutoSize = true;
@@ -609,9 +574,6 @@
             this.panelBody.Controls.Add(this.txtKinhDo);
             this.panelBody.Controls.Add(this.label18);
             this.panelBody.Controls.Add(this.txtViDo);
-            this.panelBody.Controls.Add(this.label19);
-            this.panelBody.Controls.Add(this.txtThuMucDuLieuAnh);
-            this.panelBody.Controls.Add(this.btnChonThuMucDuLieuAnh);
             this.panelBody.Controls.Add(this.label2Star);
             this.panelBody.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelBody.Location = new System.Drawing.Point(0, 0);
@@ -694,10 +656,6 @@
         private System.Windows.Forms.TextBox txtKinhDo;
         private System.Windows.Forms.Label label18;
         private System.Windows.Forms.TextBox txtViDo;
-        private System.Windows.Forms.Label label19;
-        private System.Windows.Forms.TextBox txtThuMucDuLieuAnh;
-        private System.Windows.Forms.Button btnChonThuMucDuLieuAnh;
-        private System.Windows.Forms.FolderBrowserDialog folderBrowserDialog;
         private System.Windows.Forms.Panel panelFooter;
         private System.Windows.Forms.Label label2Star;
         private System.Windows.Forms.Panel lineFooter;
