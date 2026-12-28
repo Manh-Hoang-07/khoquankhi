@@ -1,0 +1,14 @@
+{
+  "face": false,
+  "plate": true,
+  "fireSmoke": true,
+  "crowd": false,
+  "restrictedArea": false,
+  "restrictedAreaFace": false,
+  "fight": false,
+  "weapon": false,
+  "fall": false,
+  "cameraTamper": false,
+  "personLeftPosition": false,
+  "personDetection": false
+}

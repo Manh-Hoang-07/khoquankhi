@@ -1,0 +1,5 @@
+{
+  "appDays": 30,
+  "errorDays": 90,
+  "maxFileMB": 50
+}
