@@ -1079,7 +1079,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
             this.btnBatZoom.IconColor = System.Drawing.Color.FromArgb(95, 104, 116);
             this.btnBatZoom.IconFont = FontAwesome.Sharp.IconFont.Auto;
             this.btnBatZoom.IconSize = 16;
-            this.btnBatZoom.Margin = new System.Windows.Forms.Padding(0, 0, 4, 0);
+            this.btnBatZoom.Margin = new System.Windows.Forms.Padding(4, 0, 0, 6);
             this.btnBatZoom.Name = "btnBatZoom";
             this.btnBatZoom.Size = new System.Drawing.Size(200, 32);
             this.btnBatZoom.TabIndex = 26;
@@ -1102,7 +1102,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
             this.btnVmsVideo.IconColor = System.Drawing.Color.White;
             this.btnVmsVideo.IconFont = FontAwesome.Sharp.IconFont.Auto;
             this.btnVmsVideo.IconSize = 16;
-            this.btnVmsVideo.Margin = new System.Windows.Forms.Padding(0, 0, 4, 6);
+            this.btnVmsVideo.Margin = new System.Windows.Forms.Padding(0, 0, 0, 6);
             this.btnVmsVideo.Name = "btnVmsVideo";
             this.btnVmsVideo.Size = new System.Drawing.Size(200, 32);
             this.btnVmsVideo.TabIndex = 24;
@@ -1259,16 +1259,19 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
             this.tblActions.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.tblActions.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.tblActions.Controls.Add(this.btnVmsVideo, 0, 0);
-            this.tblActions.Controls.Add(this.btnSaveImage, 1, 0);
-            this.tblActions.Controls.Add(this.btnBatZoom, 0, 1);
-            this.tblActions.Controls.Add(this.btnDetail, 1, 1);
+            this.tblActions.SetColumnSpan(this.btnVmsVideo, 2);
+            this.tblActions.Controls.Add(this.btnSaveImage, 0, 1);
+            this.tblActions.Controls.Add(this.btnBatZoom, 1, 1);
+            this.tblActions.Controls.Add(this.btnDetail, 0, 2);
+            this.tblActions.SetColumnSpan(this.btnDetail, 2);
             this.tblActions.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tblActions.Margin = new System.Windows.Forms.Padding(0, 8, 0, 0);
             this.tblActions.Name = "tblActions";
-            this.tblActions.RowCount = 2;
+            this.tblActions.RowCount = 3;
+            this.tblActions.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 38F));
             this.tblActions.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 38F));
             this.tblActions.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 32F));
-            this.tblActions.Size = new System.Drawing.Size(442, 70);
+            this.tblActions.Size = new System.Drawing.Size(442, 108);
             // 
             // btnSaveImage
             // 
@@ -1284,7 +1287,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
             this.btnSaveImage.IconColor = System.Drawing.Color.FromArgb(95, 104, 116);
             this.btnSaveImage.IconFont = FontAwesome.Sharp.IconFont.Auto;
             this.btnSaveImage.IconSize = 16;
-            this.btnSaveImage.Margin = new System.Windows.Forms.Padding(4, 0, 0, 6);
+            this.btnSaveImage.Margin = new System.Windows.Forms.Padding(0, 0, 4, 6);
             this.btnSaveImage.Name = "btnSaveImage";
             this.btnSaveImage.Size = new System.Drawing.Size(200, 32);
             this.btnSaveImage.TabIndex = 25;
@@ -1309,7 +1312,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
             this.btnDetail.IconColor = System.Drawing.Color.FromArgb(95, 104, 116);
             this.btnDetail.IconFont = FontAwesome.Sharp.IconFont.Auto;
             this.btnDetail.IconSize = 16;
-            this.btnDetail.Margin = new System.Windows.Forms.Padding(4, 0, 0, 0);
+            this.btnDetail.Margin = new System.Windows.Forms.Padding(0, 0, 0, 0);
             this.btnDetail.Name = "btnDetail";
             this.btnDetail.Size = new System.Drawing.Size(200, 32);
             this.btnDetail.TabIndex = 27;
