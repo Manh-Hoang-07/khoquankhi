@@ -272,7 +272,7 @@ labelGender.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(118)))), ((
             this.labelGender.Name = "labelGender";
             this.labelGender.Size = new System.Drawing.Size(56, 17);
             this.labelGender.TabIndex = 0;
-            this.labelGender.Text = "Giá»›i tÃ­nh";
+            this.labelGender.Text = "Giới tính";
             // 
             // cbxGender
             // 
@@ -308,7 +308,7 @@ labelTop.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(118)))), ((int
             this.labelTop.Name = "labelTop";
             this.labelTop.Size = new System.Drawing.Size(51, 17);
             this.labelTop.TabIndex = 0;
-            this.labelTop.Text = "Ão trÃªn";
+            this.labelTop.Text = "Áo trên";
             // 
             // cbxTop
             // 
@@ -344,7 +344,7 @@ labelBottom.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(118)))), ((
             this.labelBottom.Name = "labelBottom";
             this.labelBottom.Size = new System.Drawing.Size(71, 17);
             this.labelBottom.TabIndex = 0;
-            this.labelBottom.Text = "Quáº§n/dÆ°á»›i";
+            this.labelBottom.Text = "Quần/dưới";
             // 
             // cbxBottom
             // 
@@ -380,7 +380,7 @@ labelHat.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(118)))), ((int
             this.labelHat.Name = "labelHat";
             this.labelHat.Size = new System.Drawing.Size(27, 17);
             this.labelHat.TabIndex = 0;
-            this.labelHat.Text = "MÅ©";
+            this.labelHat.Text = "Mũ";
             // 
             // cbxHat
             // 
@@ -453,7 +453,7 @@ labelSapXep.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(118)))), ((
             this.labelSapXep.Name = "labelSapXep";
             this.labelSapXep.Size = new System.Drawing.Size(55, 17);
             this.labelSapXep.TabIndex = 0;
-            this.labelSapXep.Text = "Sáº¯p xáº¿p";
+            this.labelSapXep.Text = "Sắp xếp";
             // 
             // cbxSapXep
             // 
@@ -485,7 +485,7 @@ cbxSapXep.Location = new System.Drawing.Point(0, 20);
             this.btnFind.Padding = new System.Windows.Forms.Padding(6, 0, 4, 0);
             this.btnFind.Size = new System.Drawing.Size(112, 27);
             this.btnFind.TabIndex = 20;
-            this.btnFind.Text = "TÃ¬m kiáº¿m";
+            this.btnFind.Text = "Tìm kiếm";
             this.btnFind.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
             this.btnFind.UseVisualStyleBackColor = false;
             this.btnFind.Click += new System.EventHandler(this.btnFind_Click);
@@ -510,7 +510,7 @@ cbxSapXep.Location = new System.Drawing.Point(0, 20);
             this.btnSort.Padding = new System.Windows.Forms.Padding(8, 0, 22, 0);
             this.btnSort.Size = new System.Drawing.Size(124, 27);
             this.btnSort.TabIndex = 21;
-            this.btnSort.Text = "Má»›i nháº¥t";
+            this.btnSort.Text = "Mới nhất";
             this.btnSort.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnSort.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
             this.btnSort.UseVisualStyleBackColor = false;
@@ -535,7 +535,7 @@ cbxSapXep.Location = new System.Drawing.Point(0, 20);
             this.btnExport.Padding = new System.Windows.Forms.Padding(8, 0, 22, 0);
             this.btnExport.Size = new System.Drawing.Size(124, 27);
             this.btnExport.TabIndex = 22;
-            this.btnExport.Text = "Xuáº¥t file";
+            this.btnExport.Text = "Xuất file";
             this.btnExport.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnExport.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
             this.btnExport.UseVisualStyleBackColor = false;
@@ -682,7 +682,7 @@ cbxSapXep.Location = new System.Drawing.Point(0, 20);
             // 
             // TimeColumn
             // 
-            this.TimeColumn.HeaderText = "Thá»i gian";
+            this.TimeColumn.HeaderText = "Thời gian";
             this.TimeColumn.DisplayIndex = 1;
             this.TimeColumn.FillWeight = 150;
             this.TimeColumn.Name = "TimeColumn";
@@ -700,7 +700,7 @@ cbxSapXep.Location = new System.Drawing.Point(0, 20);
             // 
             // GenderColumn
             // 
-            this.GenderColumn.HeaderText = "Giá»›i tÃ­nh";
+            this.GenderColumn.HeaderText = "Giới tính";
             this.GenderColumn.DisplayIndex = 3;
             this.GenderColumn.FillWeight = 100;
             this.GenderColumn.Name = "GenderColumn";
@@ -709,7 +709,7 @@ cbxSapXep.Location = new System.Drawing.Point(0, 20);
             // 
             // TopColumn
             // 
-            this.TopColumn.HeaderText = "Ão trÃªn";
+            this.TopColumn.HeaderText = "Áo trên";
             this.TopColumn.DisplayIndex = 4;
             this.TopColumn.FillWeight = 130;
             this.TopColumn.Name = "TopColumn";
@@ -718,7 +718,7 @@ cbxSapXep.Location = new System.Drawing.Point(0, 20);
             // 
             // BottomColumn
             // 
-            this.BottomColumn.HeaderText = "Quáº§n/dÆ°á»›i";
+            this.BottomColumn.HeaderText = "Quần/dưới";
             this.BottomColumn.DisplayIndex = 5;
             this.BottomColumn.FillWeight = 130;
             this.BottomColumn.Name = "BottomColumn";
@@ -727,7 +727,7 @@ cbxSapXep.Location = new System.Drawing.Point(0, 20);
             // 
             // HatColumn
             // 
-            this.HatColumn.HeaderText = "MÅ©";
+            this.HatColumn.HeaderText = "Mũ";
             this.HatColumn.DisplayIndex = 6;
             this.HatColumn.FillWeight = 70;
             this.HatColumn.Name = "HatColumn";
@@ -745,7 +745,7 @@ cbxSapXep.Location = new System.Drawing.Point(0, 20);
             // 
             // ConfidenceColumn
             // 
-            this.ConfidenceColumn.HeaderText = "Äá»™ tin cáº­y";
+            this.ConfidenceColumn.HeaderText = "Độ tin cậy";
             this.ConfidenceColumn.DisplayIndex = 8;
             this.ConfidenceColumn.FillWeight = 90;
             this.ConfidenceColumn.Name = "ConfidenceColumn";
@@ -866,7 +866,7 @@ cbxSapXep.Location = new System.Drawing.Point(0, 20);
             this.lblTieuDe.Name = "lblTieuDe";
             this.lblTieuDe.Size = new System.Drawing.Size(30, 25);
             this.lblTieuDe.TabIndex = 0;
-            this.lblTieuDe.Text = "â€”";
+            this.lblTieuDe.Text = "—";
             this.lblTieuDe.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // lblNgayGio
@@ -880,7 +880,7 @@ cbxSapXep.Location = new System.Drawing.Point(0, 20);
             this.lblNgayGio.Name = "lblNgayGio";
             this.lblNgayGio.Size = new System.Drawing.Size(19, 15);
             this.lblNgayGio.TabIndex = 1;
-            this.lblNgayGio.Text = "â€”";
+            this.lblNgayGio.Text = "—";
             this.lblNgayGio.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // tblInfo
@@ -947,7 +947,7 @@ cbxSapXep.Location = new System.Drawing.Point(0, 20);
             this.lblCameraVal.Name = "lblCameraVal";
             this.lblCameraVal.Size = new System.Drawing.Size(19, 15);
             this.lblCameraVal.TabIndex = 1;
-            this.lblCameraVal.Text = "â€”";
+            this.lblCameraVal.Text = "—";
             this.lblCameraVal.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // lblGenderKey
@@ -961,7 +961,7 @@ cbxSapXep.Location = new System.Drawing.Point(0, 20);
             this.lblGenderKey.Name = "lblGenderKey";
             this.lblGenderKey.Size = new System.Drawing.Size(52, 15);
             this.lblGenderKey.TabIndex = 2;
-            this.lblGenderKey.Text = "Giá»›i tÃ­nh";
+            this.lblGenderKey.Text = "Giới tính";
             this.lblGenderKey.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // lblGenderVal
@@ -976,7 +976,7 @@ cbxSapXep.Location = new System.Drawing.Point(0, 20);
             this.lblGenderVal.Name = "lblGenderVal";
             this.lblGenderVal.Size = new System.Drawing.Size(19, 15);
             this.lblGenderVal.TabIndex = 3;
-            this.lblGenderVal.Text = "â€”";
+            this.lblGenderVal.Text = "—";
             this.lblGenderVal.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // lblTopKey
@@ -990,7 +990,7 @@ cbxSapXep.Location = new System.Drawing.Point(0, 20);
             this.lblTopKey.Name = "lblTopKey";
             this.lblTopKey.Size = new System.Drawing.Size(46, 15);
             this.lblTopKey.TabIndex = 4;
-            this.lblTopKey.Text = "Ão trÃªn";
+            this.lblTopKey.Text = "Áo trên";
             this.lblTopKey.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // lblTopVal
@@ -1005,7 +1005,7 @@ cbxSapXep.Location = new System.Drawing.Point(0, 20);
             this.lblTopVal.Name = "lblTopVal";
             this.lblTopVal.Size = new System.Drawing.Size(19, 15);
             this.lblTopVal.TabIndex = 5;
-            this.lblTopVal.Text = "â€”";
+            this.lblTopVal.Text = "—";
             this.lblTopVal.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // lblBottomKey
@@ -1019,7 +1019,7 @@ cbxSapXep.Location = new System.Drawing.Point(0, 20);
             this.lblBottomKey.Name = "lblBottomKey";
             this.lblBottomKey.Size = new System.Drawing.Size(65, 15);
             this.lblBottomKey.TabIndex = 6;
-            this.lblBottomKey.Text = "Quáº§n/dÆ°á»›i";
+            this.lblBottomKey.Text = "Quần/dưới";
             this.lblBottomKey.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // lblBottomVal
@@ -1034,7 +1034,7 @@ cbxSapXep.Location = new System.Drawing.Point(0, 20);
             this.lblBottomVal.Name = "lblBottomVal";
             this.lblBottomVal.Size = new System.Drawing.Size(19, 15);
             this.lblBottomVal.TabIndex = 7;
-            this.lblBottomVal.Text = "â€”";
+            this.lblBottomVal.Text = "—";
             this.lblBottomVal.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // lblHatKey
@@ -1048,7 +1048,7 @@ cbxSapXep.Location = new System.Drawing.Point(0, 20);
             this.lblHatKey.Name = "lblHatKey";
             this.lblHatKey.Size = new System.Drawing.Size(25, 15);
             this.lblHatKey.TabIndex = 8;
-            this.lblHatKey.Text = "MÅ©";
+            this.lblHatKey.Text = "Mũ";
             this.lblHatKey.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // lblHatVal
@@ -1063,7 +1063,7 @@ cbxSapXep.Location = new System.Drawing.Point(0, 20);
             this.lblHatVal.Name = "lblHatVal";
             this.lblHatVal.Size = new System.Drawing.Size(19, 15);
             this.lblHatVal.TabIndex = 9;
-            this.lblHatVal.Text = "â€”";
+            this.lblHatVal.Text = "—";
             this.lblHatVal.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // lblBagKey
@@ -1092,7 +1092,7 @@ cbxSapXep.Location = new System.Drawing.Point(0, 20);
             this.lblBagVal.Name = "lblBagVal";
             this.lblBagVal.Size = new System.Drawing.Size(19, 15);
             this.lblBagVal.TabIndex = 11;
-            this.lblBagVal.Text = "â€”";
+            this.lblBagVal.Text = "—";
             this.lblBagVal.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // lblScoreKey
@@ -1106,7 +1106,7 @@ cbxSapXep.Location = new System.Drawing.Point(0, 20);
             this.lblScoreKey.Name = "lblScoreKey";
             this.lblScoreKey.Size = new System.Drawing.Size(60, 15);
             this.lblScoreKey.TabIndex = 12;
-            this.lblScoreKey.Text = "Äá»™ tin cáº­y";
+            this.lblScoreKey.Text = "Độ tin cậy";
             this.lblScoreKey.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // lblScoreVal
@@ -1121,7 +1121,7 @@ cbxSapXep.Location = new System.Drawing.Point(0, 20);
             this.lblScoreVal.Name = "lblScoreVal";
             this.lblScoreVal.Size = new System.Drawing.Size(19, 15);
             this.lblScoreVal.TabIndex = 13;
-            this.lblScoreVal.Text = "â€”";
+            this.lblScoreVal.Text = "—";
             this.lblScoreVal.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // tblActions
@@ -1162,7 +1162,7 @@ cbxSapXep.Location = new System.Drawing.Point(0, 20);
             this.btnBatZoom.Name = "btnBatZoom";
             this.btnBatZoom.Size = new System.Drawing.Size(432, 32);
             this.btnBatZoom.TabIndex = 26;
-            this.btnBatZoom.Text = "Xem áº£nh lá»›n";
+            this.btnBatZoom.Text = "Xem ảnh lớn";
             this.btnBatZoom.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
             this.btnBatZoom.UseVisualStyleBackColor = false;
             this.btnBatZoom.Click += new System.EventHandler(this.btnBatZoom_Click);
@@ -1218,7 +1218,7 @@ cbxSapXep.Location = new System.Drawing.Point(0, 20);
             this.lblTotal.Name = "lblTotal";
             this.lblTotal.Size = new System.Drawing.Size(118, 17);
             this.lblTotal.TabIndex = 31;
-            this.lblTotal.Text = "Tá»•ng sá»‘: 0 báº£n ghi";
+            this.lblTotal.Text = "Tổng số: 0 bản ghi";
             // 
             // frmBCNguoi
             // 
@@ -1234,7 +1234,7 @@ cbxSapXep.Location = new System.Drawing.Point(0, 20);
             this.Name = "frmBCNguoi";
             this.ShowIcon = false;
             this.ShowInTaskbar = false;
-            this.Text = "BÃ¡o cÃ¡o sá»± kiá»‡n ngÆ°á»i";
+            this.Text = "Báo cáo sự kiện người";
             this.Load += new System.EventHandler(this.frmBCNguoi_Load);
             this.panelFilter.ResumeLayout(false);
             this.panelFilter.PerformLayout();

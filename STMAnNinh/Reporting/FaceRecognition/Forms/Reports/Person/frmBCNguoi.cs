@@ -20,26 +20,26 @@ using STM_Shared.Reports;
 namespace STM_KhaiThac_AnNinh.Forms.Reports.Person
 {
     /// <summary>
-    /// Báo cáo sự kiện người (PAR) trên Elasticsearch (index tblpar_yyyy_MM).
-    /// Lọc theo thời gian, camera (CameraID), giới tính, áo trên, quần/dưới, mũ, balo; phân trang phía server.
-    /// Mọi control và style tĩnh (bộ lọc flowRoot/tblRow/flowTools, nhãn/ô lọc, lưới, tblInfo) dựng trong
-    /// frmBCNguoi.designer.cs; constructor chỉ còn phần designer không biểu diễn được:
-    /// BindSortButton (đổi nhãn/icon nút Sắp xếp theo combo ẩn), LayoutFilter (giãn tblRow theo chiều ngang).
+    /// B�o c�o s? ki?n ngu?i (PAR) tr�n Elasticsearch (index tblpar_yyyy_MM).
+    /// L?c theo th?i gian, camera (CameraID), gi?i t�nh, �o tr�n, qu?n/du?i, mu, balo; ph�n trang ph�a server.
+    /// M?i control v� style tinh (b? l?c flowRoot/tblRow/flowTools, nh�n/� l?c, lu?i, tblInfo) d?ng trong
+    /// frmBCNguoi.designer.cs; constructor ch? c�n ph?n designer kh�ng bi?u di?n du?c:
+    /// BindSortButton (d?i nh�n/icon n�t S?p x?p theo combo ?n), LayoutFilter (gi�n tblRow theo chi?u ngang).
     /// </summary>
     public partial class frmBCNguoi : Form
     {
-        // khoảng thời gian và điều kiện của lần tìm gần nhất (dùng lại khi lật trang / xuất file)
+        // kho?ng th?i gian v� di?u ki?n c?a l?n t�m g?n nh?t (d�ng l?i khi l?t trang / xu?t file)
         DateTime rangeFrom = DateTime.Now;
         DateTime rangeTo = DateTime.Now;
-        string cameraFilter = "";   // tên camera của lần tìm, in ở đầu file xuất
+        string cameraFilter = "";   // t�n camera c?a l?n t�m, in ? d?u file xu?t
 
-        // trạng thái phân trang
+        // tr?ng th�i ph�n trang
         ParEventSearch timKiem;
         int pageRows = 1000;
         int currentPage = 1;
-        int phienTimKiem = 0;   // tăng mỗi lần tìm: bỏ kết quả của lần tìm cũ
-        List<IHit<ParLuuES>> trangHienTai = new List<IHit<ParLuuES>>();   // trang đang hiển thị, dùng cho panel xem trước
-        ParLuuES chonHienTai;   // sự kiện đang chọn trong panel xem trước
+        int phienTimKiem = 0;   // tang m?i l?n t�m: b? k?t qu? c?a l?n t�m cu
+        List<IHit<ParLuuES>> trangHienTai = new List<IHit<ParLuuES>>();   // trang dang hi?n th?, d�ng cho panel xem tru?c
+        ParLuuES chonHienTai;   // s? ki?n dang ch?n trong panel xem tru?c
 
         public frmBCNguoi()
         {
@@ -51,8 +51,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Person
             lblTotal.SizeChanged += (s, e) => lblTongSo.Left = lblTotal.Right + 12;
         }
 
-        // y ReportFilterBar.LayoutRow của Processing: chỉ set Size cho tblRow; chiều cao panelFilter do
-        // AutoSize của chính nó tính theo flowRoot (designer), không tự set Height trong code.
+        // y ReportFilterBar.LayoutRow c?a Processing: ch? set Size cho tblRow; chi?u cao panelFilter do
+        // AutoSize c?a ch�nh n� t�nh theo flowRoot (designer), kh�ng t? set Height trong code.
         void LayoutFilter()
         {
             void LayoutRow()
@@ -86,14 +86,14 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Person
         void dataGridView_SelectionChanged(object sender, EventArgs e) { HienChiTiet(); }
         void FillFilterLists()
         {
-            cbxCamera.Items.Add(ReportText.T("Táº¥t cáº£", "All"));
-            // má»¥c Ä‘áº§u rá»—ng = táº¥t cáº£; cÃ¡c má»¥c sau giá»¯ nhÃ£n tiáº¿ng Viá»‡t/Anh, giÃ¡ trá»‹ query lÃ  mÃ£ enum (xem GenderValue...)
-            cbxGender.Items.AddRange(new object[] { "", ReportText.T("Nam", "Male"), ReportText.T("Ná»¯", "Female"), ReportText.T("KhÃ´ng rÃµ", "Unknown") });
-            cbxTop.Items.AddRange(new object[] { "", ReportText.T("Ão tay ngáº¯n", "Short sleeve"), ReportText.T("Ão tay dÃ i", "Long sleeve"), ReportText.T("Ão khoÃ¡c", "Jacket"), ReportText.T("KhÃ´ng rÃµ", "Unknown") });
-            cbxBottom.Items.AddRange(new object[] { "", ReportText.T("Quáº§n ngáº¯n", "Shorts"), ReportText.T("Quáº§n dÃ i", "Pants"), ReportText.T("VÃ¡y", "Skirt"), ReportText.T("KhÃ´ng rÃµ", "Unknown") });
-            cbxHat.Items.AddRange(new object[] { "", ReportText.T("CÃ³", "Yes"), ReportText.T("KhÃ´ng", "No") });
-            cbxBag.Items.AddRange(new object[] { "", ReportText.T("CÃ³", "Yes"), ReportText.T("KhÃ´ng", "No") });
-            cbxSapXep.Items.AddRange(new object[] { ReportText.T("Má»›i nháº¥t", "Newest first"), ReportText.T("CÅ© nháº¥t", "Oldest first") });
+            cbxCamera.Items.Add(ReportText.T("Tất cả", "All"));
+            // mục đầu rỗng = tất cả; các mục sau giữ nhãn tiếng Việt/Anh, giá trị query là mã enum (xem GenderValue...)
+            cbxGender.Items.AddRange(new object[] { "", ReportText.T("Nam", "Male"), ReportText.T("Nữ", "Female"), ReportText.T("Không rõ", "Unknown") });
+            cbxTop.Items.AddRange(new object[] { "", ReportText.T("Áo tay ngắn", "Short sleeve"), ReportText.T("Áo tay dài", "Long sleeve"), ReportText.T("Áo khoác", "Jacket"), ReportText.T("Không rõ", "Unknown") });
+            cbxBottom.Items.AddRange(new object[] { "", ReportText.T("Quần ngắn", "Shorts"), ReportText.T("Quần dài", "Pants"), ReportText.T("Váy", "Skirt"), ReportText.T("Không rõ", "Unknown") });
+            cbxHat.Items.AddRange(new object[] { "", ReportText.T("Có", "Yes"), ReportText.T("Không", "No") });
+            cbxBag.Items.AddRange(new object[] { "", ReportText.T("Có", "Yes"), ReportText.T("Không", "No") });
+            cbxSapXep.Items.AddRange(new object[] { ReportText.T("Mới nhất", "Newest first"), ReportText.T("Cũ nhất", "Oldest first") });
             cbxGender.SelectedIndex = 0;
             cbxTop.SelectedIndex = 0;
             cbxBottom.SelectedIndex = 0;
@@ -106,7 +106,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Person
         {
             try
             {
-                // sá»‘ dÃ²ng má»—i trang theo cáº¥u hÃ¬nh; >= 10.000.000 thÃ¬ áº©n pager, láº¥y tá»‘i Ä‘a 10.000
+                // số dòng mỗi trang theo cấu hình; >= 10.000.000 thì ẩn pager, lấy tối đa 10.000
                 pageRows = AppState.configs.soBanGhiPhanTrang;
                 if (pageRows >= 10000000)
                 {
@@ -114,26 +114,26 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Person
                     pageRows = 10000;
                 }
                 pager.PageSize = pageRows;
-                lblTotal.Text = ReportText.T("Tá»•ng sá»‘: 0 báº£n ghi", "Total: 0 records");
+                lblTotal.Text = ReportText.T("Tổng số: 0 bản ghi", "Total: 0 records");
                 lblTongSo.Text = "";
-                PermissionGuard.ApplyTo(this);   // áº©n nÃºt xuáº¥t dá»¯ liá»‡u náº¿u khÃ´ng cÃ³ quyá»n
+                PermissionGuard.ApplyTo(this);   // ẩn nút xuất dữ liệu nếu không có quyền
 
                 // camera theo id (No = id trong tbl_cameras)
                 cbxCamera.Items.Clear();
-                cbxCamera.Items.Add(ReportText.T("Táº¥t cáº£", "All"));
+                cbxCamera.Items.Add(ReportText.T("Tất cả", "All"));
                 foreach (CameraItem cam in MonitorPointService.LoadCameraItems())
                     cbxCamera.Items.Add(cam);
                 cbxCamera.SelectedIndex = 0;
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.UI, "Lá»—i trong frmBCNguoi_Load", ex);
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong frmBCNguoi_Load", ex);
                 MessageBox.Show(this, UserError.Text(ex));
             }
         }
 
-        // TÃªn camera theo cáº¥u hÃ¬nh tbl_cameras (giá»‘ng frmBCBienSo.TenCameraTheoCauHinh): Æ°u tiÃªn tÃªn Ä‘Ã£ khai bÃ¡o,
-        // khÃ´ng cÃ³ thÃ¬ "Camera {id}", id <= 0 thÃ¬ dÃ¹ng camera_name gá»‘c.
+        // Tên camera theo cấu hình tbl_cameras (giống frmBCBienSo.TenCameraTheoCauHinh): ưu tiên tên đã khai báo,
+        // không có thì "Camera {id}", id <= 0 thì dùng camera_name gốc.
         static string TenCameraTheoCauHinh(int camId, string tenGoc)
         {
             try
@@ -167,8 +167,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Person
             switch (code)
             {
                 case "male": return ReportText.T("Nam", "Male");
-                case "female": return ReportText.T("Ná»¯", "Female");
-                case "unknown": return ReportText.T("KhÃ´ng rÃµ", "Unknown");
+                case "female": return ReportText.T("Nữ", "Female");
+                case "unknown": return ReportText.T("Không rõ", "Unknown");
                 default: return code ?? "";
             }
         }
@@ -177,10 +177,10 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Person
         {
             switch (code)
             {
-                case "short_sleeve": return ReportText.T("Ão tay ngáº¯n", "Short sleeve");
-                case "long_sleeve": return ReportText.T("Ão tay dÃ i", "Long sleeve");
-                case "jacket": return ReportText.T("Ão khoÃ¡c", "Jacket");
-                case "unknown": return ReportText.T("KhÃ´ng rÃµ", "Unknown");
+                case "short_sleeve": return ReportText.T("Áo tay ngắn", "Short sleeve");
+                case "long_sleeve": return ReportText.T("Áo tay dài", "Long sleeve");
+                case "jacket": return ReportText.T("Áo khoác", "Jacket");
+                case "unknown": return ReportText.T("Không rõ", "Unknown");
                 default: return code ?? "";
             }
         }
@@ -189,17 +189,17 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Person
         {
             switch (code)
             {
-                case "shorts": return ReportText.T("Quáº§n ngáº¯n", "Shorts");
-                case "pants": return ReportText.T("Quáº§n dÃ i", "Pants");
-                case "skirt": return ReportText.T("VÃ¡y", "Skirt");
-                case "unknown": return ReportText.T("KhÃ´ng rÃµ", "Unknown");
+                case "shorts": return ReportText.T("Quần ngắn", "Shorts");
+                case "pants": return ReportText.T("Quần dài", "Pants");
+                case "skirt": return ReportText.T("Váy", "Skirt");
+                case "unknown": return ReportText.T("Không rõ", "Unknown");
                 default: return code ?? "";
             }
         }
 
-        static string NhapCoKhong(bool v) { return v ? ReportText.T("CÃ³", "Yes") : ReportText.T("KhÃ´ng", "No"); }
+        static string NhapCoKhong(bool v) { return v ? ReportText.T("Có", "Yes") : ReportText.T("Không", "No"); }
 
-        /// <summary>Camera Ä‘Ã£ chá»n (index > 0); tráº£ -1 náº¿u chá»n "Táº¥t cáº£".</summary>
+        /// <summary>Camera đã chọn (index > 0); trả -1 nếu chọn "Tất cả".</summary>
         int CameraIdChon()
         {
             if (cbxCamera.SelectedIndex <= 0) return -1;
@@ -207,7 +207,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Person
             return cam != null ? cam.No : -1;
         }
 
-        /// <summary>CÃ¢u truy váº¥n theo Ä‘iá»u kiá»‡n Ä‘ang chá»n (chá»¥p giÃ¡ trá»‹ lÃºc gá»i, dÃ¹ng láº¡i cho má»i trang vÃ  xuáº¥t file).</summary>
+        /// <summary>Câu truy vấn theo điều kiện đang chọn (chụp giá trị lúc gọi, dùng lại cho mọi trang và xuất file).</summary>
         Func<QueryContainerDescriptor<ParLuuES>, QueryContainer> TaoTruyVan()
         {
             DateTime tu = rangeFrom, den = rangeTo;
@@ -233,7 +233,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Person
         {
             if (!time.IsValid)
             {
-                MessageBox.Show(this, ReportText.T("Thá»i gian báº¯t Ä‘áº§u pháº£i trÆ°á»›c thá»i gian káº¿t thÃºc.", "Start time must be before end time."), ReportText.T("BÃ¡o cÃ¡o", "Report"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(this, ReportText.T("Thời gian bắt đầu phải trước thời gian kết thúc.", "Start time must be before end time."), ReportText.T("Báo cáo", "Report"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
             try
@@ -269,7 +269,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Person
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.UI, "Lá»—i trong btnFind_Click", ex);
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong btnFind_Click", ex);
                 MessageBox.Show(this, UserError.Text(ex));
             }
         }
@@ -291,7 +291,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Person
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.UI, "Lá»—i trong pager_PageRequested", ex);
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong pager_PageRequested", ex);
                 MessageBox.Show(this, UserError.Text(ex));
             }
             finally
@@ -330,13 +330,13 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Person
             pager.PageSize = pageRows;
             long total = timKiem != null ? timKiem.Total : 0;
             pager.Set(total, currentPage);
-            lblTotal.Text = ReportText.T("Tá»•ng sá»‘: ", "Total: ") + total.ToString("#,##0", ReportText.Vi) + ReportText.T(" báº£n ghi", " records");
+            lblTotal.Text = ReportText.T("Tổng số: ", "Total: ") + total.ToString("#,##0", ReportText.Vi) + ReportText.T(" bản ghi", " records");
             lblTongSo.Text = total > 0
-                ? ReportText.T("TÃ¬m tháº¥y ", "Found ") + total.ToString("#,##0", ReportText.Vi) + ReportText.T(" sá»± kiá»‡n ngÆ°á»i", " person events")
+                ? ReportText.T("Tìm thấy ", "Found ") + total.ToString("#,##0", ReportText.Vi) + ReportText.T(" sự kiện người", " person events")
                 : "";
         }
 
-        /// <summary>Panel xem trÆ°á»›c bÃªn pháº£i (chuáº©n frmBCBienSo.hienThongTin): áº£nh crop/toÃ n cáº£nh + cÃ¡c thuá»™c tÃ­nh PAR cá»§a dÃ²ng Ä‘ang chá»n.</summary>
+        /// <summary>Panel xem trước bên phải (chuẩn frmBCBienSo.hienThongTin): ảnh crop/toàn cảnh + các thuộc tính PAR của dòng đang chọn.</summary>
         void HienChiTiet()
         {
             try
@@ -344,8 +344,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Person
                 chonHienTai = null;
                 picAnh.Image = null;
                 picCrop.Image = null;
-                lblTieuDe.Text = lblNgayGio.Text = "â€”";
-                lblCameraVal.Text = lblGenderVal.Text = lblTopVal.Text = lblBottomVal.Text = lblHatVal.Text = lblBagVal.Text = lblScoreVal.Text = "â€”";
+                lblTieuDe.Text = lblNgayGio.Text = "—";
+                lblCameraVal.Text = lblGenderVal.Text = lblTopVal.Text = lblBottomVal.Text = lblHatVal.Text = lblBagVal.Text = lblScoreVal.Text = "—";
                 if (dataGridView.CurrentRow == null) return;
                 int idx = dataGridView.CurrentRow.Index;
                 if (idx < 0 || idx >= trangHienTai.Count) return;
@@ -353,7 +353,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Person
                 chonHienTai = s;
                 lblTieuDe.Text = TenCameraTheoCauHinh(s.CameraID, s.camera_name);
                 lblNgayGio.Text = s.ngaygio.ToString("dd/MM/yyyy  HH:mm:ss");
-                lblCameraVal.Text = string.IsNullOrWhiteSpace(lblTieuDe.Text) ? "â€”" : lblTieuDe.Text;
+                lblCameraVal.Text = string.IsNullOrWhiteSpace(lblTieuDe.Text) ? "—" : lblTieuDe.Text;
                 lblGenderVal.Text = NhapGender(s.gender);
                 lblTopVal.Text = NhapTop(s.top);
                 lblBottomVal.Text = NhapBottom(s.bottom);
@@ -371,7 +371,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Person
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.UI, "Lá»—i trong HienChiTiet", ex);
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong HienChiTiet", ex);
             }
         }
 
@@ -385,15 +385,15 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Person
                 dlg.ShowDialog(this);
         }
 
-        // Diá»…n giáº£i ná»™i dung sá»± kiá»‡n cho cá»™t Content khi xuáº¥t file (giá»›i tÃ­nh / Ã¡o trÃªn / quáº§n dÆ°á»›i / mÅ© / balo).
+        // Diễn giải nội dung sự kiện cho cột Content khi xuất file (giới tính / áo trên / quần dưới / mũ / balo).
         static string MoTaSuKien(ParLuuES s)
         {
             return string.Join(" / ", new[]
             {
-                ReportText.T("Giá»›i tÃ­nh: ", "Gender: ") + NhapGender(s.gender),
-                ReportText.T("Ão trÃªn: ", "Top: ") + NhapTop(s.top),
-                ReportText.T("Quáº§n dÆ°á»›i: ", "Bottom: ") + NhapBottom(s.bottom),
-                ReportText.T("MÅ©: ", "Hat: ") + NhapCoKhong(s.hat),
+                ReportText.T("Giới tính: ", "Gender: ") + NhapGender(s.gender),
+                ReportText.T("Áo trên: ", "Top: ") + NhapTop(s.top),
+                ReportText.T("Quần dưới: ", "Bottom: ") + NhapBottom(s.bottom),
+                ReportText.T("Mũ: ", "Hat: ") + NhapCoKhong(s.hat),
                 ReportText.T("Balo: ", "Bag: ") + NhapCoKhong(s.bag),
             });
         }
@@ -414,7 +414,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Person
                     await Task.Run(() =>
                     {
                         source = new ParEventSearch(AppState.configs.clientES, from, to, truyVan, descending);
-                        source.GetPage(0, 1);   // Ä‘á»ƒ láº¥y tá»•ng sá»‘ khá»›p
+                        source.GetPage(0, 1);   // để lấy tổng số khớp
                         total = source.Total;
                     });
                 }
@@ -423,7 +423,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Person
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.UI, "Lá»—i trong ExportList", ex);
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong ExportList", ex);
                 MessageBox.Show(this, UserError.Text(ex));
             }
             finally
@@ -434,10 +434,10 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Person
 
         ReportTable BuildExportTable(ParEventSearch search, int? limit)
         {
-            // Xuáº¥t theo chunk 1000: ParEventSearch khÃ´ng cÃ³ ReadAll, láº·p GetPage tá»›i háº¿t Total (hoáº·c giá»›i háº¡n).
+            // Xuất theo chunk 1000: ParEventSearch không có ReadAll, lặp GetPage tới hết Total (hoặc giới hạn).
             var rows = new List<ReportRow>();
-            if (search == null) return ReportTemplate.Build(ReportTemplate.Title(false, ReportText.T("NgÆ°á»i", "Person")), ReportText.T("NgÆ°á»i", "Person"),
-                ReportTemplate.Conditions(rangeFrom, rangeTo, ReportText.T("NgÆ°á»i", "Person"), cameraFilter),
+            if (search == null) return ReportTemplate.Build(ReportTemplate.Title(false, ReportText.T("Người", "Person")), ReportText.T("Người", "Person"),
+                ReportTemplate.Conditions(rangeFrom, rangeTo, ReportText.T("Người", "Person"), cameraFilter),
                 new[] { ReportField.Time, ReportField.Camera, ReportField.Confidence, ReportField.Content, ReportField.Image }, rows);
             int max = limit ?? int.MaxValue;
             int chunk = 1000;
@@ -462,7 +462,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Person
                     if (rows.Count >= max) break;
                 }
             }
-            string type = ReportText.T("NgÆ°á»i", "Person");
+            string type = ReportText.T("Người", "Person");
             return ReportTemplate.Build(ReportTemplate.Title(false, type), type,
                 ReportTemplate.Conditions(rangeFrom, rangeTo, type, cameraFilter),
                 new[] { ReportField.Time, ReportField.Camera, ReportField.Confidence, ReportField.Content, ReportField.Image }, rows);
