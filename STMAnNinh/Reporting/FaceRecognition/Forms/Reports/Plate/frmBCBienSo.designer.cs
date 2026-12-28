@@ -1,4 +1,4 @@
-﻿namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
+namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
 {
     partial class frmBCBienSo
     {
@@ -116,7 +116,8 @@
             this.panelViewAnh = new System.Windows.Forms.Panel();
             this.picAnh = new STM_KhaiThac_AnNinh.Controls.Reports.ZoomPictureBox();
             this.panelXemAnh = new System.Windows.Forms.Panel();
-            this.panelPlate = new System.Windows.Forms.Panel();
+            this.panelPlate = new System.Windows.Forms.TableLayoutPanel();
+            this.panelPlateTop = new System.Windows.Forms.Panel();
             this.picBienSo = new System.Windows.Forms.PictureBox();
             this.lblChiTietBS = new System.Windows.Forms.Label();
             this.lblNgayGio = new System.Windows.Forms.Label();
@@ -187,6 +188,7 @@
             this.panelViewAnh.SuspendLayout();
             this.panelXemAnh.SuspendLayout();
             this.panelPlate.SuspendLayout();
+            this.panelPlateTop.SuspendLayout();
             this.panelFooter.SuspendLayout();
             this.contextMenuStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picLoading)).BeginInit();
@@ -1041,7 +1043,7 @@
             this.tablePreview.RowCount = 4;
             this.tablePreview.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 30F));
             this.tablePreview.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tablePreview.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 294F));
+            this.tablePreview.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.tablePreview.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.tablePreview.Size = new System.Drawing.Size(442, 476);
             this.tablePreview.TabIndex = 20;
@@ -1089,14 +1091,28 @@
             // 
             // panelPlate
             // 
+            this.panelPlate.AutoSize = true;
+            this.panelPlate.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.panelPlate.ColumnCount = 1;
+            this.panelPlate.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.panelPlate.Controls.Add(this.panelPlateTop, 0, 0);
+            this.panelPlate.Controls.Add(this.tblInfo, 0, 1);
             this.panelPlate.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panelPlate.Location = new System.Drawing.Point(0, 330);
             this.panelPlate.Margin = new System.Windows.Forms.Padding(0, 0, 0, 0);
-            this.panelPlate.Size = new System.Drawing.Size(442, 116);
-            this.panelPlate.Controls.Add(this.picBienSo);
-            this.panelPlate.Controls.Add(this.lblChiTietBS);
-            this.panelPlate.Controls.Add(this.lblNgayGio);
-            this.panelPlate.Controls.Add(this.tblInfo);
+            this.panelPlate.RowCount = 2;
+            this.panelPlate.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 116F));
+            this.panelPlate.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            this.panelPlate.Size = new System.Drawing.Size(442, 306);
+            //
+            // panelPlateTop
+            //
+            this.panelPlateTop.Controls.Add(this.picBienSo);
+            this.panelPlateTop.Controls.Add(this.lblChiTietBS);
+            this.panelPlateTop.Controls.Add(this.lblNgayGio);
+            this.panelPlateTop.Location = new System.Drawing.Point(0, 0);
+            this.panelPlateTop.Margin = new System.Windows.Forms.Padding(0);
+            this.panelPlateTop.Name = "panelPlateTop";
+            this.panelPlateTop.Size = new System.Drawing.Size(442, 116);
             this.panelPlate.Name = "panelPlate";
             // 
             // picBienSo
@@ -1811,7 +1827,7 @@
             this.tblInfo.Controls.Add(this.lblGpsBS, 1, 5);
             this.tblInfo.Controls.Add(this.lblNoteKey, 0, 6);
             this.tblInfo.Controls.Add(this.lblNoteBS, 1, 6);
-            this.tblInfo.Location = new System.Drawing.Point(0, 106);
+            this.tblInfo.Margin = new System.Windows.Forms.Padding(0, 6, 0, 0);
             this.tblInfo.Name = "tblInfo";
             this.tblInfo.Padding = new System.Windows.Forms.Padding(12, 6, 12, 6);
             this.tblInfo.RowCount = 7;
@@ -1851,6 +1867,8 @@
             this.panelFooter.PerformLayout();
             this.panelPlate.ResumeLayout(false);
             this.panelPlate.PerformLayout();
+            this.panelPlateTop.ResumeLayout(false);
+            this.panelPlateTop.PerformLayout();
             this.panelXemAnh.ResumeLayout(false);
             this.panelXemAnh.PerformLayout();
             this.panelViewAnh.ResumeLayout(false);
@@ -1960,7 +1978,8 @@
         private System.Windows.Forms.Panel panelViewAnh;
         private STM_KhaiThac_AnNinh.Controls.Reports.ZoomPictureBox picAnh;
         private System.Windows.Forms.Panel panelXemAnh;
-        private System.Windows.Forms.Panel panelPlate;
+        private System.Windows.Forms.TableLayoutPanel panelPlate;
+        private System.Windows.Forms.Panel panelPlateTop;
         private System.Windows.Forms.PictureBox picBienSo;
         private System.Windows.Forms.Label lblChiTietBS;
         private System.Windows.Forms.Label lblNgayGio;

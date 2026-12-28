@@ -121,7 +121,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
             this.panelBody = new System.Windows.Forms.Panel();
             this.panelPreview = new System.Windows.Forms.Panel();
             this.tablePreview = new System.Windows.Forms.TableLayoutPanel();
-            this.panelFace = new System.Windows.Forms.Panel();
+            this.panelFace = new System.Windows.Forms.TableLayoutPanel();
+            this.panelFaceTop = new System.Windows.Forms.Panel();
             this.panelFooter = new System.Windows.Forms.Panel();
             this.pager = new STM_KhaiThac_AnNinh.Controls.Reports.ReportPager();
             this.cellCamera = new System.Windows.Forms.TableLayoutPanel();
@@ -155,6 +156,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
             this.panelPreview.SuspendLayout();
             this.tablePreview.SuspendLayout();
             this.panelFace.SuspendLayout();
+            this.panelFaceTop.SuspendLayout();
             this.panelFooter.SuspendLayout();
             this.SuspendLayout();
             //
@@ -824,7 +826,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
             this.tblInfo.Controls.Add(this.lblTrangThaiKM, 1, 3);
             this.tblInfo.Controls.Add(this.lblKeyGhiChu, 0, 4);
             this.tblInfo.Controls.Add(this.lblGhiChuKM, 1, 4);
-            this.tblInfo.Location = new System.Drawing.Point(0, 150);
+            this.tblInfo.Margin = new System.Windows.Forms.Padding(0, 6, 0, 0);
             this.tblInfo.Name = "tblInfo";
             this.tblInfo.Padding = new System.Windows.Forms.Padding(12, 6, 12, 6);
             this.tblInfo.RowCount = 5;
@@ -1209,7 +1211,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
             this.tablePreview.RowCount = 4;
             this.tablePreview.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 30F));
             this.tablePreview.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tablePreview.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 290F));
+            this.tablePreview.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.tablePreview.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.tablePreview.Size = new System.Drawing.Size(442, 516);
             this.tablePreview.TabIndex = 20;
@@ -1217,24 +1219,38 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
             //
             // panelFace
             //
+            this.panelFace.AutoSize = true;
+            this.panelFace.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.panelFace.ColumnCount = 1;
+            this.panelFace.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.panelFace.Controls.Add(this.panelFaceTop, 0, 0);
+            this.panelFace.Controls.Add(this.tblInfo, 0, 1);
             this.panelFace.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panelFace.Location = new System.Drawing.Point(0, 330);
             this.panelFace.Margin = new System.Windows.Forms.Padding(0, 0, 0, 0);
-            this.panelFace.Size = new System.Drawing.Size(442, 290);
-            this.panelFace.Controls.Add(this.picKhuonMat);
-            this.panelFace.Controls.Add(this.lblDetectedFace);
-            this.panelFace.Controls.Add(this.picKhuonMatDK);
-            this.panelFace.Controls.Add(this.lblRegisteredFace);
-            this.panelFace.Controls.Add(this.lblThongTinDoiTuong);
-            this.panelFace.Controls.Add(this.label14);
-            this.panelFace.Controls.Add(this.txtTenNhanVien);
-            this.panelFace.Controls.Add(this.label10);
-            this.panelFace.Controls.Add(this.txtBietDanh);
-            this.panelFace.Controls.Add(this.label12);
-            this.panelFace.Controls.Add(this.txtVuViec);
-            this.panelFace.Controls.Add(this.label1);
-            this.panelFace.Controls.Add(this.txtDonViCanCanhBao);
-            this.panelFace.Controls.Add(this.tblInfo);
+            this.panelFace.RowCount = 2;
+            this.panelFace.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 138F));
+            this.panelFace.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            this.panelFace.Size = new System.Drawing.Size(442, 276);
+            //
+            // panelFaceTop
+            //
+            this.panelFaceTop.Controls.Add(this.picKhuonMat);
+            this.panelFaceTop.Controls.Add(this.lblDetectedFace);
+            this.panelFaceTop.Controls.Add(this.picKhuonMatDK);
+            this.panelFaceTop.Controls.Add(this.lblRegisteredFace);
+            this.panelFaceTop.Controls.Add(this.lblThongTinDoiTuong);
+            this.panelFaceTop.Controls.Add(this.label14);
+            this.panelFaceTop.Controls.Add(this.txtTenNhanVien);
+            this.panelFaceTop.Controls.Add(this.label10);
+            this.panelFaceTop.Controls.Add(this.txtBietDanh);
+            this.panelFaceTop.Controls.Add(this.label12);
+            this.panelFaceTop.Controls.Add(this.txtVuViec);
+            this.panelFaceTop.Controls.Add(this.label1);
+            this.panelFaceTop.Controls.Add(this.txtDonViCanCanhBao);
+            this.panelFaceTop.Location = new System.Drawing.Point(0, 0);
+            this.panelFaceTop.Margin = new System.Windows.Forms.Padding(0);
+            this.panelFaceTop.Name = "panelFaceTop";
+            this.panelFaceTop.Size = new System.Drawing.Size(442, 138);
             this.panelFace.Name = "panelFace";
             // 
             // tblActions
@@ -1536,6 +1552,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
             this.panelFooter.PerformLayout();
             this.panelFace.ResumeLayout(false);
             this.panelFace.PerformLayout();
+            this.panelFaceTop.ResumeLayout(false);
+            this.panelFaceTop.PerformLayout();
             this.tablePreview.ResumeLayout(false);
             this.tablePreview.PerformLayout();
             this.panelPreview.ResumeLayout(false);
@@ -1637,7 +1655,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
         private System.Windows.Forms.Panel panelBody;
         private System.Windows.Forms.Panel panelPreview;
         private System.Windows.Forms.TableLayoutPanel tablePreview;
-        private System.Windows.Forms.Panel panelFace;
+        private System.Windows.Forms.TableLayoutPanel panelFace;
+        private System.Windows.Forms.Panel panelFaceTop;
         private System.Windows.Forms.Panel panelFooter;
         private STM_KhaiThac_AnNinh.Controls.Reports.ReportPager pager;
         private System.Windows.Forms.TableLayoutPanel cellCamera;

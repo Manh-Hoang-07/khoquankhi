@@ -1,4 +1,4 @@
-﻿namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
+namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
 {
     partial class frmBCAnNinh
     {
@@ -130,7 +130,9 @@
             this.pager = new STM_KhaiThac_AnNinh.Controls.Reports.ReportPager();
             this.panelPreview = new System.Windows.Forms.Panel();
             this.tablePreview = new System.Windows.Forms.TableLayoutPanel();
-            this.panelPlate = new System.Windows.Forms.Panel();
+            this.panelPlate = new System.Windows.Forms.TableLayoutPanel();
+            this.panelPlateTop = new System.Windows.Forms.Panel();
+            this.panelPlateTop.SuspendLayout();
             this.SuspendLayout();
             // kiểu ô của lưới (giống các báo cáo khác)
             rptHeaderStyle.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
@@ -686,7 +688,7 @@
             this.tblInfo.Controls.Add(this.lblGhiChuAN, 1, 5);
             this.tblInfo.Controls.Add(this.lblKeyNoiDung, 0, 6);
             this.tblInfo.Controls.Add(this.lblNoiDungAN, 1, 6);
-            this.tblInfo.Location = new System.Drawing.Point(0, 112);
+            this.tblInfo.Margin = new System.Windows.Forms.Padding(0, 6, 0, 0);
             this.tblInfo.Name = "tblInfo";
             this.tblInfo.Padding = new System.Windows.Forms.Padding(12, 6, 12, 6);
             this.tblInfo.RowCount = 7;
@@ -999,7 +1001,7 @@
             this.tablePreview.RowCount = 4;
             this.tablePreview.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 30F));
             this.tablePreview.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tablePreview.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 300F));
+            this.tablePreview.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.tablePreview.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.tablePreview.Size = new System.Drawing.Size(442, 476);
             this.tablePreview.TabIndex = 20;
@@ -1007,14 +1009,28 @@
             // 
             // panelPlate
             // 
+            this.panelPlate.AutoSize = true;
+            this.panelPlate.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.panelPlate.ColumnCount = 1;
+            this.panelPlate.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.panelPlate.Controls.Add(this.panelPlateTop, 0, 0);
+            this.panelPlate.Controls.Add(this.tblInfo, 0, 1);
             this.panelPlate.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panelPlate.Location = new System.Drawing.Point(0, 330);
             this.panelPlate.Margin = new System.Windows.Forms.Padding(0, 0, 0, 0);
-            this.panelPlate.Size = new System.Drawing.Size(442, 116);
-            this.panelPlate.Controls.Add(this.picObject);
-            this.panelPlate.Controls.Add(this.lblNgayGio);
-            this.panelPlate.Controls.Add(this.lblLoaiAN);
-            this.panelPlate.Controls.Add(this.tblInfo);
+            this.panelPlate.RowCount = 2;
+            this.panelPlate.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 116F));
+            this.panelPlate.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            this.panelPlate.Size = new System.Drawing.Size(442, 306);
+            //
+            // panelPlateTop
+            //
+            this.panelPlateTop.Controls.Add(this.picObject);
+            this.panelPlateTop.Controls.Add(this.lblNgayGio);
+            this.panelPlateTop.Controls.Add(this.lblLoaiAN);
+            this.panelPlateTop.Location = new System.Drawing.Point(0, 0);
+            this.panelPlateTop.Margin = new System.Windows.Forms.Padding(0);
+            this.panelPlateTop.Name = "panelPlateTop";
+            this.panelPlateTop.Size = new System.Drawing.Size(442, 116);
             this.panelPlate.Name = "panelPlate";
             // 
             // tblActions
@@ -1262,6 +1278,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.picAnh)).EndInit();
             this.panelXemAnh.ResumeLayout(false);
             this.panelViewAnh.ResumeLayout(false);
+            this.panelPlateTop.ResumeLayout(false);
+            this.panelPlateTop.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -1326,7 +1344,8 @@
         private STM_KhaiThac_AnNinh.Controls.Reports.ReportPager pager;
         private System.Windows.Forms.Panel panelPreview;
         private System.Windows.Forms.TableLayoutPanel tablePreview;
-        private System.Windows.Forms.Panel panelPlate;
+        private System.Windows.Forms.TableLayoutPanel panelPlate;
+        private System.Windows.Forms.Panel panelPlateTop;
         private System.Windows.Forms.TableLayoutPanel cellLoaiBaoCao;
         private System.Windows.Forms.TableLayoutPanel cellCamera;
         private System.Windows.Forms.TableLayoutPanel cellKiemDuyet;
