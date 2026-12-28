@@ -104,17 +104,17 @@ namespace STM_KhaiThac_AnNinh.Controls.Reports
             };
             flowTools.Controls.Add(btnSort);
             flowTools.Controls.Add(btnExport);
-            // nút công cụ cao bằng ô lọc (Processing: 25px) và sát đáy hàng.
-            // y designer frmBCBienSo: Padding (8,0,22,0), ImageAlign/TextAlign MiddleLeft,
-            // ImageBeforeText; thiếu Padding phải thì chữ đè lên icon (screenshot: "Mới nhất" bị che).
-            btnSort.Size = new Size(btnSort.Width, 25);
-            btnSort.Margin = new Padding(0);
+            // y designer frmBCBienSo (btnSort/btnExport): Size 124x27, Padding (8,0,22,0),
+            // Margin (0,20,0,4) / (6,20,8,4), ImageAlign/TextAlign MiddleLeft, ImageBeforeText.
+            // BuildFilterRow từng set Size 25 + Margin 0 nên hai nút này thấp hơn các ô lọc.
+            btnSort.Size = new Size(btnSort.Width, 27);
+            btnSort.Margin = new Padding(0, 20, 0, 4);
             btnSort.Padding = new Padding(8, 0, 22, 0);
             btnSort.ImageAlign = ContentAlignment.MiddleLeft;
             btnSort.TextAlign = ContentAlignment.MiddleLeft;
             btnSort.TextImageRelation = TextImageRelation.ImageBeforeText;
-            btnExport.Size = new Size(btnExport.Width, 25);
-            btnExport.Margin = new Padding(6, 0, 0, 0);
+            btnExport.Size = new Size(btnExport.Width, 27);
+            btnExport.Margin = new Padding(6, 20, 8, 4);
             btnExport.Padding = new Padding(8, 0, 22, 0);
             btnExport.ImageAlign = ContentAlignment.MiddleLeft;
             btnExport.TextAlign = ContentAlignment.MiddleLeft;
@@ -135,27 +135,30 @@ namespace STM_KhaiThac_AnNinh.Controls.Reports
             panelFilter.Controls.Add(flowRoot);
 
             // nút Tìm kiếm / checkbox / nút tracking thẳng hàng với các ô (bỏ qua chiều cao nhãn phía trên ô)
-            // y Processing: btnSearch Margin (4, 18, 0, 4) Size 104x25, chkDeleted Margin (0, 22, 12, 4).
+            // y designer frmBCBienSo (btnFind): Margin (0, 20, 8, 4) Size 112x27; BuildFilterRow
+            // từng ghi đè Margin (4,18,0,4) Size 104x25 nên nút Tìm kiếm bị dịch lên khỏi đáy hàng
+            // (screenshot: nút Tìm kiếm cao hơn các ô lọc, lệch trục).
             IconButton btnFind = null;
             foreach (Control c in flowFilter.Controls)
                 if (c.Name == "btnFind") btnFind = c as IconButton;
             if (btnFind != null)
             {
-                btnFind.Size = new Size(104, 25);
-                btnFind.Margin = new Padding(4, 18, 0, 4);
+                btnFind.Size = new Size(112, 27);
+                btnFind.Margin = new Padding(0, 20, 8, 4);
             }
             foreach (Control c in flowFilter.Controls)
             {
                 if (c is CheckBox)
                 {
-                    c.Height = 25;
+                    // y designer frmBCBienSoAnh (chkXoaTam): Height 27, Margin (0, 22, 12, 4)
+                    c.Height = 27;
                     c.Margin = new Padding(c.Margin.Left, 22, Math.Max(8, c.Margin.Right), 4);
                 }
                 else if (c is IconButton && !ReferenceEquals(c, btnFind))
                 {
                     // nút tracking (Chọn tracking / Tracking / Khôi phục): cùng đáy hàng, không chiếm 2 hàng
-                    c.Height = 25;
-                    c.Margin = new Padding(8, 18, 8, 4);
+                    c.Height = 27;
+                    c.Margin = new Padding(8, 20, 8, 4);
                 }
             }
             void LayoutRow()
