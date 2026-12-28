@@ -114,7 +114,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
             dataGridView.Columns["ConfidenceColumn"].HeaderText = ReportText.T("Loại cảnh báo", "Alert type");
             dataGridView.Columns["GhiChuXuLyColumn"].HeaderText = ReportText.T("Ghi chú", "Note");
             dataGridView.Columns["TrangThaiColumn"].HeaderText = ReportText.T("Trạng thái", "Status");
-            foreach (string c in new[] { "TenNhanVienColumn", "IDEventColumn", "BangEventColumn", "DonViCanCanhBaoColumn", "MaKhongMoCuaColumn", "NguoiXuLyColumn" })
+            // VuViecColumn cũng ẩn: designer đặt Visible = true và không có trong StyleEventGrid
+            // nên cột "Tọa độ (vĩ độ, kinh độ)" hiện ra ở mép phải lưới (thừa so với các cột yêu cầu).
+            foreach (string c in new[] { "TenNhanVienColumn", "IDEventColumn", "BangEventColumn", "VuViecColumn", "DonViCanCanhBaoColumn", "MaKhongMoCuaColumn", "NguoiXuLyColumn" })
                 dataGridView.Columns[c].Visible = false;
 
             // Lưới y Processing: STT, Thời gian, Camera, Loại cảnh báo, Nội dung, Ghi chú, Trạng thái
