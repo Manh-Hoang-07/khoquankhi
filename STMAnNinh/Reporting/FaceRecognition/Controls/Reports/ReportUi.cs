@@ -128,12 +128,15 @@ namespace STM_KhaiThac_AnNinh.Controls.Reports
             g.RowTemplate.Height = 26;
             g.DefaultCellStyle.WrapMode = DataGridViewTriState.False;
             g.ColumnHeadersDefaultCellStyle.WrapMode = DataGridViewTriState.False;
-            // đẩy hết cột hiển thị ra ngoài vùng chỉ số cũ trước, rồi đặt lại theo thứ tự yêu cầu:
-            // tránh va chạm DisplayIndex với cột ẩn / cột chưa đặt làm xô lệch thứ tự.
+            // Đẩy hết cột hiển thị về cuối danh sách (DisplayIndex hợp lệ < Columns.Count) rồi
+            // đặt lại theo thứ tự yêu cầu. Không dùng chỉ số lớn (vd 1000) vì DataGridView
+            // ném ArgumentOutOfRangeException khi DisplayIndex >= số cột -> constructor form chết,
+            // MainForm vẫn mở một vùng đen chưa vẽ.
+            int n = g.Columns.Count;
             for (int i = 0; i < visibleNames.Length; i++)
             {
                 var c = g.Columns[visibleNames[i]];
-                c.DisplayIndex = 1000 + i;
+                c.DisplayIndex = n - 1 - i;
                 c.FillWeight = fillWeights[i] * 100;
             }
             for (int i = 0; i < visibleNames.Length; i++)
