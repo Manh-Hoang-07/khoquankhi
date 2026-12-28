@@ -385,6 +385,18 @@
     <Compile Include="Forms\Reports\Plate\frmBCBienSoAnh.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Forms\Reports\Person\frmBCNguoi.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Reports\Person\frmBCNguoi.designer.cs">
+      <DependentUpon>frmBCNguoi.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\Reports\Person\frmBCNguoiAnh.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Reports\Person\frmBCNguoiAnh.designer.cs">
+      <DependentUpon>frmBCNguoiAnh.cs</DependentUpon>
+    </Compile>
     <Compile Include="Forms\Reports\Plate\frmBCBienSoAnh.Designer.cs">
       <DependentUpon>frmBCBienSoAnh.cs</DependentUpon>
     </Compile>
@@ -996,6 +1008,9 @@
       <DependentUpon>frmChiaSeDuLieu.cs</DependentUpon>
     </Compile>
     <Compile Include="Data\Repository\PlateEventSearch.cs" />
+    <Compile Include="Data\Repository\ParEventSearch.cs" />
+    <Compile Include="Data\Repository\ParReportRepository.cs" />
+    <Compile Include="Models\Results\ParLuuES.cs" />
     <Compile Include="Data\Repository\ReportRepository.cs" />
     <Compile Include="Data\Repository\LegacyColumns.cs" />
     <Compile Include="Core\Maps\MapServer.cs" />
