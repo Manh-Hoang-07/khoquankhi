@@ -9,7 +9,7 @@
 #   - CSDL cũ thiếu version   -> chạy các version còn thiếu.
 #   - CSDL cũ có checksum lệch (script đã được gộp/sửa) -> cập nhật lại checksum trong lịch sử.
 #   - CSDL cũ còn bảng relay tên cũ (tbl_speaker_relays), channel 'speaker' trong hàng đợi / cấu hình,
-#     hoặc dòng lịch sử V003+ không còn script tương ứng (đã gộp vào V001/V002)
+#     hoặc dòng lịch sử không còn script tương ứng
 #     -> migrate trong cùng giao dịch: rename bảng, đổi channel, sửa mô tả quyền, dọn lịch sử.
 # Mọi thay đổi chạy trong MỘT giao dịch: lỗi thì không có gì được áp dụng.
 #

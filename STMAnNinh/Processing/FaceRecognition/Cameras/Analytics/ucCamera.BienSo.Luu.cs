@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
@@ -18,7 +18,7 @@ using System.Windows.Forms;
 using System.Windows.Input;
 using AForge.Vision.Motion;
 using CefSharp.DevTools.SystemInfo;
-using ClipperLib;
+using VexTile.ClipperLib;
 using Microsoft.VisualBasic.Devices;
 using Nest;
 using Newtonsoft.Json;
@@ -340,7 +340,10 @@ namespace STM_AnNinh.Cameras
                         string idElasticBienSo = "";
                         LuuBienSoVaoElasticSearch(bsLuuES, ref idElasticBienSo, ngayGio);
 
-                        TaoEventRaMainForm(objectLuuES.chiTietJsonBienSoAI, bsLuuES, idElasticBienSo, ngayGio);
+                        if (string.IsNullOrWhiteSpace(idElasticBienSo))
+                            AppLog.Add(LogType.Error, LogModule.AI, "Chưa có ID ES cho sự kiện biển số", data: new { cameraId = currentCamera.ID });
+                        else
+                            TaoEventRaMainForm(objectLuuES.chiTietJsonBienSoAI, bsLuuES, idElasticBienSo, ngayGio);
                         XepThongBaoBienSo(bsLuuES, ngayGio);
                     }
                 }
@@ -561,15 +564,22 @@ namespace STM_AnNinh.Cameras
                 string tenBangHangThang = "tbleventbs_" + ngayGio.ToString("yyyy_MM");
                 if (!DaKiemTraIndexES(tenBangHangThang))
                 {
-                    AppState.configs.clientES.Indices.Create(tenBangHangThang, c => c
-                         .Map<BienSoLuuES2>(m => m.AutoMap())
-                     );
+                    var created = AppState.configs.clientES.Indices.Create(tenBangHangThang, c => c
+                         .Map<BienSoLuuES2>(m => m.AutoMap()));
+                    if (!created.IsValid && !DaKiemTraIndexES(tenBangHangThang))
+                        throw new InvalidOperationException("Không tạo được index biển số: " + created.DebugInformation);
+                    indexESDaKiemTra[tenBangHangThang] = DateTime.UtcNow;
                 }
 
                 //// Or, in an async-context
 
-                var response = AppState.configs.clientES.IndexAsync(biensoluu, idx => idx.Index(tenBangHangThang));
-                idElasticBienSo = response.Result.Id;
+                var response = AppState.configs.clientES.Index(biensoluu, idx => idx.Index(tenBangHangThang));
+                if (!response.IsValid || string.IsNullOrWhiteSpace(response.Id))
+                {
+                    indexESDaKiemTra.TryRemove(tenBangHangThang, out _);
+                    throw new InvalidOperationException("Không lưu được biển số vào ES: " + response.DebugInformation);
+                }
+                idElasticBienSo = response.Id;
                 #endregion
             }
             catch (Exception ex)

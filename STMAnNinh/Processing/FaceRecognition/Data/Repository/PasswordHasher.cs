@@ -48,8 +48,7 @@ namespace STM_AnNinh.Data.Repository
 
         static byte[] Derive(string password, byte[] salt, int iterations, int length)
         {
-            using (var kdf = new Rfc2898DeriveBytes(password, salt, iterations, HashAlgorithmName.SHA256))
-                return kdf.GetBytes(length);
+            return Rfc2898DeriveBytes.Pbkdf2(password, salt, iterations, HashAlgorithmName.SHA256, length);
         }
 
         static bool FixedTimeEquals(byte[] a, byte[] b)

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
@@ -18,7 +18,7 @@ using System.Windows.Forms;
 using System.Windows.Input;
 using AForge.Vision.Motion;
 using CefSharp.DevTools.SystemInfo;
-using ClipperLib;
+using VexTile.ClipperLib;
 using Microsoft.VisualBasic.Devices;
 using Nest;
 using Newtonsoft.Json;
@@ -38,7 +38,7 @@ namespace STM_AnNinh.Cameras
     {
         #region Task nhan dang AI nguoi
         private int numOfHeadTask = 0;
-        private void NhanDangAINguoi(bool isCoChupAnhVungCam, bool isCoChupAnhDD, bool isCoChupAnhRoiDi, string anhChupYeuCauNDNguoi, DateTime ngayGio, Rectangle recGioiHan, bool canDeleteFrame)
+        private async Task NhanDangAINguoi(bool isCoChupAnhVungCam, bool isCoChupAnhDD, bool isCoChupAnhRoiDi, string anhChupYeuCauNDNguoi, DateTime ngayGio, Rectangle recGioiHan, bool canDeleteFrame)
         {
             try
             {
@@ -51,14 +51,7 @@ namespace STM_AnNinh.Cameras
 
                 #region send request to AI SERVER
                 string diaChiAPI = "http://" + AppState.configs.apiHeadIP + ":" + AppState.configs.apiHeadPort.ToString();
-                var client = new RestSharp.RestClient(diaChiAPI);
-                client.Timeout = 5000;
 
-                var request = new RestSharp.RestRequest
-                {
-                    Resource = "/NhanDangNguoiXeAI",
-                    Method = RestSharp.Method.POST
-                };
 
                 ThongTinRequestVuKhiChay ttRequet = new ThongTinRequestVuKhiChay();
                 ttRequet.fileanh = STM_AnNinh.Integration.Api.AiImage.ForServer(AppState.configs.apiHeadIP, anhChupYeuCauNDNguoi);
@@ -75,8 +68,8 @@ namespace STM_AnNinh.Cameras
                 ttRequet.modexuly = 0; /*Sử dụng mô hình người của YOLO để nhận dạng*/
                 ttRequet.key = AppState.configs.apiHeadKey;
 
-                request.AddJsonBody(ttRequet);
-                var response = client.Execute(request);
+
+                var response = await STM_AnNinh.Integration.Api.AiHttp.PostJsonAsync(diaChiAPI, "/NhanDangNguoiXeAI", ttRequet, 5000).ConfigureAwait(false);
                 #endregion
 
                 stopwatch.Stop();
@@ -105,14 +98,14 @@ namespace STM_AnNinh.Cameras
                                 {
                                     listFileCoDuLieu_DamDongs.TryAdd(anhChupYeuCauNDNguoi, anhChupYeuCauNDNguoi);
 
-                                    Task.Run(() => XuLyDamDong(anhChupYeuCauNDNguoi, listNguois, recGioiHan, ngayGio));
+                                    _ = Task.Run(() => XuLyDamDong(anhChupYeuCauNDNguoi, listNguois, recGioiHan, ngayGio));
                                 }
                             }
                             if (isCoChupAnhVungCam)
                             {
                                 if (listNguois != null && listNguois.Count > 0)
                                 {
-                                    Task.Run(() => XuLyVungCam(anhChupYeuCauNDNguoi, listNguois, traLoiFull_AI_NguoiXe, recGioiHan, ngayGio));
+                                    _ = Task.Run(() => XuLyVungCam(anhChupYeuCauNDNguoi, listNguois, traLoiFull_AI_NguoiXe, recGioiHan, ngayGio));
                                 }
                                 else
                                 {
@@ -124,7 +117,7 @@ namespace STM_AnNinh.Cameras
 
                             if (isCoChupAnhRoiDi)
                             {
-                                Task.Run(() => XuLyRoiDi(anhChupYeuCauNDNguoi, listNguois, traLoiFull_AI_NguoiXe, recGioiHan, ngayGio));
+                                _ = Task.Run(() => XuLyRoiDi(anhChupYeuCauNDNguoi, listNguois, traLoiFull_AI_NguoiXe, recGioiHan, ngayGio));
                             }
                         }
                         else

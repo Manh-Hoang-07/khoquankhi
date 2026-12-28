@@ -86,11 +86,8 @@ namespace STM_AnNinh.Core.Video
         {
             try
             {
-                var req = (HttpWebRequest)WebRequest.Create(url);
-                req.Method = "HEAD";
-                req.Timeout = 5000;
-                using (var resp = (HttpWebResponse)req.GetResponse())
-                    return resp.StatusCode == HttpStatusCode.OK;
+                using var resp = HttpGet.Send(url, 5000, head: true);
+                return resp.StatusCode == HttpStatusCode.OK;
             }
             catch (Exception) { return false; }
         }

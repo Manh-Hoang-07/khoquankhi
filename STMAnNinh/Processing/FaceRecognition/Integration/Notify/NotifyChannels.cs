@@ -69,7 +69,6 @@ namespace STM_AnNinh.Integration.Notify
             if (string.IsNullOrWhiteSpace(from)) throw new NotifyPermanentException("Chưa cấu hình địa chỉ gửi (from).");
             if (string.IsNullOrWhiteSpace(item.ToAddress)) throw new NotifyPermanentException("Người nhận không có email.");
 
-            ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12;
             using (var msg = new MailMessage())
             {
                 msg.From = new MailAddress(from, (string)c["from_name"] ?? "", Encoding.UTF8);
@@ -124,7 +123,6 @@ namespace STM_AnNinh.Integration.Notify
         {
             JObject c = EmailChannel.ParseConfig(configJson, "zalo");
             if (string.IsNullOrWhiteSpace(item.ToAddress)) throw new NotifyPermanentException("Người nhận không có Zalo user id.");
-            ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12;
 
             string token = GetAccessToken(false);
             string text = string.IsNullOrEmpty(item.Subject) ? item.Body : item.Subject + "\n" + item.Body;

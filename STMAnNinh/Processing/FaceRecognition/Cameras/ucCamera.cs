@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
@@ -18,7 +18,7 @@ using System.Windows.Forms;
 using System.Windows.Input;
 using AForge.Vision.Motion;
 using CefSharp.DevTools.SystemInfo;
-using ClipperLib;
+using VexTile.ClipperLib;
 using Microsoft.VisualBasic.Devices;
 using Nest;
 using Newtonsoft.Json;
@@ -697,7 +697,7 @@ namespace STM_AnNinh.Cameras
             RangeTimesVungCam.Clear();
             if (hieuUngAIs != null)
             {
-                if (hieuUngAIs.BatDauVungCam != null && hieuUngAIs.KetThucVungCam != null && hieuUngAIs.BatDauVungCam != hieuUngAIs.KetThucVungCam)
+                if (hieuUngAIs.BatDauVungCam != hieuUngAIs.KetThucVungCam)
                 {
                     if (hieuUngAIs.BatDauVungCam > hieuUngAIs.KetThucVungCam) //Từ đêm tới sáng
                     {
@@ -1127,7 +1127,7 @@ namespace STM_AnNinh.Cameras
                                         anhChupYeuCauNDKM.CamID = currentCamera.ID;
                                         anhChupYeuCauNDKM.CameraidTruyenveView100 = currentCamera.GateID;
 
-                                        await NhanDangKhuonMat(anhChupYeuCauNDKM);
+                                        await RunAiIfIdleAsync("face", () => NhanDangKhuonMat(anhChupYeuCauNDKM));
                                     }
                                     #endregion
 
@@ -1193,7 +1193,7 @@ namespace STM_AnNinh.Cameras
                                         bool plateOnly = !(isCoChupAnhKM || isCoChupAnhKC || isCoChupAnhVK || isCoChupAnhVungCam || isCoChupAnhDD
                                             || isCoChupAnhRoiDi || isCoChupAnhNga || isCoChupAnhDanhNhau || isCoChupAnhPar || isCoChupAnhCamChe);
 #pragma warning disable CS4014 // AI chạy nền có chủ đích: chụp tiếp lượt sau, không chờ kết quả
-                                        Task.Run(() => NhanDangBienSo(anhChupYeuCauNDBS, recGioiHan, plateOnly));
+                                        _ = RunAiIfIdleAsync("plate", () => NhanDangBienSo(anhChupYeuCauNDBS, recGioiHan, plateOnly));
 #pragma warning restore CS4014
                                     }
                                     #endregion
@@ -1215,7 +1215,7 @@ namespace STM_AnNinh.Cameras
                                         bool personOnly = !(isCoChupAnhKM || isCoChupAnhBS || isCoChupAnhKC || isCoChupAnhVK
                                             || isCoChupAnhNga || isCoChupAnhDanhNhau || isCoChupAnhPar || isCoChupAnhCamChe);
 #pragma warning disable CS4014 // AI chạy nền có chủ đích: chụp tiếp lượt sau, không chờ kết quả
-                                        Task.Run(() => NhanDangAINguoi(isCoChupAnhVungCam, isCoChupAnhDD, isCoChupAnhRoiDi, anhGoc, ngayGio, recGioiHan, personOnly));
+                                        _ = RunAiIfIdleAsync("person", () => NhanDangAINguoi(isCoChupAnhVungCam, isCoChupAnhDD, isCoChupAnhRoiDi, anhGoc, ngayGio, recGioiHan, personOnly));
 #pragma warning restore CS4014
                                     }
                                     #endregion
@@ -1238,7 +1238,7 @@ namespace STM_AnNinh.Cameras
                                             || isCoChupAnhVungCam || isCoChupAnhDD || isCoChupAnhRoiDi
                                             || isCoChupAnhNga || isCoChupAnhDanhNhau || isCoChupAnhCamChe);
 #pragma warning disable CS4014 // AI chạy nền có chủ đích: chụp tiếp lượt sau, không chờ kết quả
-                                        Task.Run(() => NhanDangPar(anhGoc, ngayGio, recGioiHanPar, parOnly));
+                                        _ = RunAiIfIdleAsync("par", () => NhanDangPar(anhGoc, ngayGio, recGioiHanPar, parOnly));
 #pragma warning restore CS4014
                                     }
                                     #endregion
@@ -1256,11 +1256,11 @@ namespace STM_AnNinh.Cameras
 
                                         if (hieuUngAIs.thuatToanNga == 0)
 #pragma warning disable CS4014 // AI chạy nền có chủ đích: chụp tiếp lượt sau, không chờ kết quả
-                                            Task.Run(() => nhanDangNga(anhGoc, ngayGio, recGioiHan));
+                                            _ = RunAiIfIdleAsync("fall", () => nhanDangNga(anhGoc, ngayGio, recGioiHan));
 #pragma warning restore CS4014
                                         else if (hieuUngAIs.thuatToanNga == 1)
 #pragma warning disable CS4014 // AI chạy nền có chủ đích: chụp tiếp lượt sau, không chờ kết quả
-                                            Task.Run(() => nhanDangNga_Nguoi_Only(anhGoc, ngayGio, recGioiHan));
+                                            _ = RunAiIfIdleAsync("fall", () => nhanDangNga_Nguoi_Only(anhGoc, ngayGio, recGioiHan));
 #pragma warning restore CS4014
                                     }
                                     #endregion

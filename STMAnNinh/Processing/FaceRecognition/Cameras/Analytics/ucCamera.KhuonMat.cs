@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
@@ -18,7 +18,7 @@ using System.Windows.Forms;
 using System.Windows.Input;
 using AForge.Vision.Motion;
 using CefSharp.DevTools.SystemInfo;
-using ClipperLib;
+using VexTile.ClipperLib;
 using Microsoft.VisualBasic.Devices;
 using Nest;
 using Newtonsoft.Json;
@@ -47,11 +47,10 @@ namespace STM_AnNinh.Cameras
         {
             try
             {
-                Action myaction = () =>
+                Func<Task> myaction = async () =>
                 {
                     if (!StaticPool.prepareToRestartOrShutdown && File.Exists(anhChupYeuCauNDKM.pathAnhChup))
                     {
-                        Interlocked.Increment(ref numOfFaceTask);
 
                         List<KetQuaObjectAI> listKQKhuonMats = new List<KetQuaObjectAI>();
 
@@ -60,14 +59,7 @@ namespace STM_AnNinh.Cameras
                         if(hieuUngAIs.isChayAiKM2)
                             diaChiAPI = "http://" + AppState.configs.apiFaceIP + ":" + (AppState.configs.apiFacePort + 1).ToString();
 
-                        var client = new RestSharp.RestClient(diaChiAPI);
-                        client.Timeout = 5000;
 
-                        var request = new RestSharp.RestRequest
-                        {
-                            Resource = "/NhanDangKhuonMatAI" + apiIndex.ToString(),
-                            Method = RestSharp.Method.POST
-                        };
                         string fileAnh = anhChupYeuCauNDKM.pathAnhChup;
                         string tencam = tenCameras;
                         string diaDiem = currentCamera.LaneLocation;
@@ -95,11 +87,11 @@ namespace STM_AnNinh.Cameras
                         ttRequet.faceAI_mode = 1;
                         ttRequet.save_database = 1; // Luu du lieu nhan dang vao luon Elastis Search
 
-                        request.AddJsonBody(ttRequet);
+
                         if (File.Exists(fileAnh))
                         {
                             // Gửi Request tới server nhận dạng khuôn mặt
-                            var response = client.Execute(request);
+                            var response = await STM_AnNinh.Integration.Api.AiHttp.PostJsonAsync(diaChiAPI, "/NhanDangKhuonMatAI" + apiIndex.ToString(), ttRequet, 5000).ConfigureAwait(false);
 
                             #endregion
 
@@ -274,7 +266,7 @@ namespace STM_AnNinh.Cameras
                                                 {
                                                     isMoCua = true;
                                                     //ghi hình
-                                                    Task.Run(() => GhiVideoCanhBao(anhChupYeuCauNDKM.pathAnhChup + ".mp4", anhChupYeuCauNDKM.ngayGio));
+                                                    _ = Task.Run(() => GhiVideoCanhBao(anhChupYeuCauNDKM.pathAnhChup + ".mp4", anhChupYeuCauNDKM.ngayGio));
 
                                                     //kiểm tra đối tượng không có trong danh sách cảnh báo theo nhóm
                                                     if (hieuUngAIs.tenNhom != "" && hieuUngAIs.tenNhom != "TẤT CẢ")
@@ -425,7 +417,7 @@ namespace STM_AnNinh.Cameras
 
                                                     if (modeXuLy >= 0)
                                                     {
-                                                        Task.Run(() => NhanDangEmotionKT_Kinh(tenBangEvent, idEvent, modeXuLy, fileAnhKM, kqKhuonMat));
+                                                        _ = Task.Run(() => NhanDangEmotionKT_Kinh(tenBangEvent, idEvent, modeXuLy, fileAnhKM, kqKhuonMat));
                                                     }
                                                     #endregion
                                                 }
@@ -445,13 +437,11 @@ namespace STM_AnNinh.Cameras
                             #endregion
                         }
 
-                        Interlocked.Decrement(ref numOfFaceTask);
                     }
                 };
-                Task task = new Task(myaction);
-                task.Start();
-
-                await task;
+                Interlocked.Increment(ref numOfFaceTask);
+                try { await myaction().ConfigureAwait(false); }
+                finally { Interlocked.Decrement(ref numOfFaceTask); }
 
                 //// Làm gì đó sau khi chạy Task ở đây
 
@@ -501,7 +491,7 @@ namespace STM_AnNinh.Cameras
             }
         }
 
-        private void NhanDangEmotionKT_Kinh(string tenBang, Int64 idEvent, int modeXuLy, string fileAnhKM, KetQuaObjectAI kqKhuonMat)
+        private async Task NhanDangEmotionKT_Kinh(string tenBang, Int64 idEvent, int modeXuLy, string fileAnhKM, KetQuaObjectAI kqKhuonMat)
         {
             try
             {
@@ -513,21 +503,12 @@ namespace STM_AnNinh.Cameras
                 if (File.Exists(fileAnhKM))
                 {
                     string diaChiAPI = "http://" + AppState.configs.apiFaceEmotionIP + ":" + AppState.configs.apiFaceEmotionPort.ToString();
-                    var client = new RestSharp.RestClient(diaChiAPI);
-                    client.Timeout = 5000;
 
-                    var request = new RestSharp.RestRequest
-                    {
-                        Resource = "/FaceEmotionAI" + apiIndex.ToString(),
-                        Method = RestSharp.Method.POST
-                    };
 
                     ThongTinRequestFaceEmotion ttRequet = new ThongTinRequestFaceEmotion();
                     ttRequet.fileanh = STM_AnNinh.Integration.Api.AiImage.ForServer(AppState.configs.apiFaceEmotionIP, fileAnhKM);
                     ttRequet.modexuly = modeXuLy;
-                    request.AddJsonBody(ttRequet);
-
-                    var responseEmotion = client.Execute(request);
+                    var responseEmotion = await STM_AnNinh.Integration.Api.AiHttp.PostJsonAsync(diaChiAPI, "/FaceEmotionAI" + apiIndex.ToString(), ttRequet, 5000).ConfigureAwait(false);
 
                     if (responseEmotion.StatusCode == System.Net.HttpStatusCode.OK)
                     {

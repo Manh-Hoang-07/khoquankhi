@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
@@ -18,7 +18,7 @@ using System.Windows.Forms;
 using System.Windows.Input;
 using AForge.Vision.Motion;
 using CefSharp.DevTools.SystemInfo;
-using ClipperLib;
+using VexTile.ClipperLib;
 using Microsoft.VisualBasic.Devices;
 using Nest;
 using Newtonsoft.Json;
@@ -58,14 +58,7 @@ namespace STM_AnNinh.Cameras
 
                 string diaChiAPI = "http://" + AppState.configs.apiPoseIP + ":" + AppState.configs.apiPosePort.ToString();
 
-                var client = new RestSharp.RestClient(diaChiAPI);
 
-                client.Timeout = 60000;
-                var request = new RestSharp.RestRequest
-                {
-                    Resource = "/NhanDangPoseAI" + index.ToString(),
-                    Method = RestSharp.Method.POST
-                };
 
                 ThongTinRequestPose ttRequet = new ThongTinRequestPose();
                 ttRequet.fileanh = STM_AnNinh.Integration.Api.AiImage.ForServer(AppState.configs.apiPoseIP, fileAnh);
@@ -74,8 +67,8 @@ namespace STM_AnNinh.Cameras
                 ttRequet.modexuly = 1;
                 ttRequet.key = AppState.configs.apiPoseKey;
 
-                request.AddJsonBody(ttRequet);
-                var response = client.Execute(request);
+
+                var response = await STM_AnNinh.Integration.Api.AiHttp.PostJsonAsync(diaChiAPI, "/NhanDangPoseAI" + index.ToString(), ttRequet, 60000).ConfigureAwait(false);
                 stopwatch.Stop();
 
                 if (response.StatusCode == System.Net.HttpStatusCode.OK)
@@ -152,14 +145,7 @@ namespace STM_AnNinh.Cameras
 
                 string diaChiAPI = "http://" + AppState.configs.apiHeadIP + ":" + AppState.configs.apiHeadPort.ToString();
 
-                var client = new RestSharp.RestClient(diaChiAPI);
 
-                client.Timeout = 60000;
-                var request = new RestSharp.RestRequest
-                {
-                    Resource = "/NhanDangHeadNguoiColorAI" + index.ToString(),
-                    Method = RestSharp.Method.POST
-                };
 
                 ThongTinRequestVuKhiChay ttRequet = new ThongTinRequestVuKhiChay();
                 ttRequet.fileanh = STM_AnNinh.Integration.Api.AiImage.ForServer(AppState.configs.apiHeadIP, fileAnh);
@@ -172,8 +158,8 @@ namespace STM_AnNinh.Cameras
                 ttRequet.modexuly = 2;
                 ttRequet.key = AppState.configs.apiHeadKey;
 
-                request.AddJsonBody(ttRequet);
-                var response = client.Execute(request);
+
+                var response = await STM_AnNinh.Integration.Api.AiHttp.PostJsonAsync(diaChiAPI, "/NhanDangHeadNguoiColorAI" + index.ToString(), ttRequet, 60000).ConfigureAwait(false);
                 stopwatch.Stop();
 
                 if (response.StatusCode == System.Net.HttpStatusCode.OK)
@@ -185,7 +171,7 @@ namespace STM_AnNinh.Cameras
                         List<VuKhiChayAI> listNguois = traLoiFull_AI_AnNinh.listNguois;
                         if (listNguois != null && listNguois.Count > 0)
                         {
-                            Bitmap anhGoc = ImageService.NapAnhBanSao(fileAnh);
+                            using Bitmap anhGoc = ImageService.NapAnhBanSao(fileAnh);
                             int countanhluu = 1;
                             //loai bỏ các trường hợp người đứng tỷ lệ height > 2*width
                             for (int j = 0; j < listNguois.Count; j++)
@@ -204,6 +190,7 @@ namespace STM_AnNinh.Cameras
                                     {
                                         //đưa vào nhận dạng ngã
                                         Bitmap anhNguoiOnly = ImageService.CropImage(anhGoc, rec);
+                                        using Bitmap cropOwner = ReferenceEquals(anhNguoiOnly, anhGoc) ? null : anhNguoiOnly;
 
                                         if (anhNguoiOnly != null)
                                         {
@@ -211,14 +198,7 @@ namespace STM_AnNinh.Cameras
                                             //kiem tra nguoi giao nhau
                                             string diaChiAPI_KT = "http://" + AppState.configs.apiPoseIP + ":" + AppState.configs.apiPosePort.ToString();
 
-                                            var client_KT = new RestSharp.RestClient(diaChiAPI_KT);
 
-                                            client_KT.Timeout = 60000;
-                                            var request_KT = new RestSharp.RestRequest
-                                            {
-                                                Resource = "/NhanDangPoseAI" + index.ToString(),
-                                                Method = RestSharp.Method.POST
-                                            };
 
                                             ThongTinRequestPose ttRequet_KT = new ThongTinRequestPose();
                                             ttRequet_KT.fileanhluu = fileAnh + "Nga" + countanhluu.ToString() + ".jpg.jpg";
@@ -228,8 +208,8 @@ namespace STM_AnNinh.Cameras
                                             ttRequet_KT.modexuly = 2;
                                             ttRequet_KT.key = AppState.configs.apiPoseKey;
 
-                                            request_KT.AddJsonBody(ttRequet_KT);
-                                            var response_KT = client_KT.Execute(request_KT);
+
+                                            var response_KT = await STM_AnNinh.Integration.Api.AiHttp.PostJsonAsync(diaChiAPI_KT, "/NhanDangPoseAI" + index.ToString(), ttRequet_KT, 60000).ConfigureAwait(false);
 
                                             if (response_KT.StatusCode == System.Net.HttpStatusCode.OK)
                                             {

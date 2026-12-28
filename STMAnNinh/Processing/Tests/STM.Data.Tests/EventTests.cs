@@ -113,6 +113,18 @@ namespace STM.Data.Tests
                 string dictName = call.Dict;
                 var decl = System.Text.RegularExpressions.Regex.Matches(src.Substring(0, call.Index),
                     "var " + dictName + @" = new Dictionary<string, object>\s*\{(.*?)\};", System.Text.RegularExpressions.RegexOptions.Singleline);
+                if (decl.Count == 0)
+                {
+                    var copies = System.Text.RegularExpressions.Regex.Matches(src.Substring(0, call.Index),
+                        "var " + dictName + @" = new Dictionary<string, object>\((\w+)\);");
+                    if (copies.Count > 0)
+                    {
+                        var copy = copies[copies.Count - 1];
+                        string original = copy.Groups[1].Value;
+                        decl = System.Text.RegularExpressions.Regex.Matches(src.Substring(0, copy.Index),
+                            "var " + original + @" = new Dictionary<string, object>\s*\{(.*?)\};", System.Text.RegularExpressions.RegexOptions.Singleline);
+                    }
+                }
                 Assert.True(decl.Count > 0, "Không thấy khai báo " + dictName);
                 string body = decl[decl.Count - 1].Groups[1].Value;
                 var cols = new Dictionary<string, object>();

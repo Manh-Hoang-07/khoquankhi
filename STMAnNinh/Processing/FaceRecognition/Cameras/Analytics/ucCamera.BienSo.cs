@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
@@ -18,7 +18,7 @@ using System.Windows.Forms;
 using System.Windows.Input;
 using AForge.Vision.Motion;
 using CefSharp.DevTools.SystemInfo;
-using ClipperLib;
+using VexTile.ClipperLib;
 using Microsoft.VisualBasic.Devices;
 using Nest;
 using Newtonsoft.Json;
@@ -54,7 +54,7 @@ namespace STM_AnNinh.Cameras
                 // đánh dấu ngay từ đầu để worker dọn file (xóa ảnh sau 10s) không xóa mất ảnh khi AI phản hồi chậm
                 platePendingFrames.TryAdd(anhChupYeuCauNDBS.pathAnhChup, anhChupYeuCauNDBS.pathAnhChup);
 
-                Action myaction = () =>
+                Func<Task> myaction = async () =>
                 {
                     Stopwatch stopwatch = new Stopwatch();
                     stopwatch.Start();
@@ -73,14 +73,7 @@ namespace STM_AnNinh.Cameras
                     if (hieuUngAIs.isChayAiBS2)
                         diaChiAPI = "http://" + AppState.configs.apiBienSoIP + ":" + (AppState.configs.apiBienSoPort + 1).ToString();
 
-                    var client = new RestSharp.RestClient(diaChiAPI);
-                    client.Timeout = 60000;
 
-                    var request = new RestSharp.RestRequest
-                    {
-                        Resource = "/NhanDangBienSoAI" + apiIndex.ToString(),
-                        Method = RestSharp.Method.POST
-                    };
 
                     ThongTinRequestBS ttRequet = new ThongTinRequestBS();
 
@@ -96,10 +89,10 @@ namespace STM_AnNinh.Cameras
                     ttRequet.modexuly = 0;//AI_BienSo_Chien 0 - bienso + phanloai, 1 - Bien so only, 2 - OCR only, 3 - bienso + phanloai + mauxe, 4 - mauxe only (mau xe co dau xe, duoi xe)
                     ttRequet.key = AppState.configs.apiBienSoKey;
 
-                    request.AddJsonBody(ttRequet);
+
 
                     // Gửi Request tới server nhận dạng Biển số
-                    var response = client.Execute(request);
+                    var response = await STM_AnNinh.Integration.Api.AiHttp.PostJsonAsync(diaChiAPI, "/NhanDangBienSoAI" + apiIndex.ToString(), ttRequet, 60000).ConfigureAwait(false);
                     #endregion
 
                     stopwatch.Stop();
@@ -207,7 +200,7 @@ namespace STM_AnNinh.Cameras
                                     AppLog.Add(LogType.Debug, LogModule.AI, "NDBS bỏ qua, ảnh gốc đã bị xóa trước khi xử lý kết quả", data: new { cameraId = currentCamera.ID, cameraName = currentCamera.Name, pathAnhGoc = pathAnhGoc });
                                     return;
                                 }
-                                Bitmap bmpAnhGoc = ImageService.NapAnhBanSao(pathAnhGoc);
+                                using Bitmap bmpAnhGoc = ImageService.NapAnhBanSao(pathAnhGoc);
                                 int max_width = bmpAnhGoc.Width;
                                 int max_height = bmpAnhGoc.Height;
 
@@ -321,7 +314,6 @@ namespace STM_AnNinh.Cameras
                                     }
                                 }
                                 #endregion
-                                bmpAnhGoc.Dispose();
                             }
                             else
                             {
@@ -344,10 +336,7 @@ namespace STM_AnNinh.Cameras
 
                     AppLog.Add(LogType.Debug, LogModule.AI, "end NDBS", data: new { cameraId = currentCamera.ID, cameraName = currentCamera.Name, ngayGio = anhChupYeuCauNDBS.ngayGio.ToString("dd/MM/yyyy HH:mm:ss.fff") });
                 };
-                Task task = new Task(myaction);
-                task.Start();
-
-                await task;
+                await myaction().ConfigureAwait(false);
 
                 //// Làm gì đó sau khi chạy Task ở đây
 
@@ -383,7 +372,7 @@ namespace STM_AnNinh.Cameras
         {
             try
             {
-                if (rectBienSo != null && rectBienSo != Rectangle.Empty)
+                if (rectBienSo != Rectangle.Empty)
                 {
                     Bitmap bmpBienSo = ImageService.CropImage(bmpAnhGoc, rectBienSo);
                     if (bmpBienSo != null)

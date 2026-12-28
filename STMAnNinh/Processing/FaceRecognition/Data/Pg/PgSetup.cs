@@ -37,7 +37,8 @@ namespace Pg
 
             public override DateTime Parse(object value)
             {
-                return (DateTime)value;
+                // Npgsql 10 trả PostgreSQL date dưới dạng DateOnly khi đọc object.
+                return value is DateOnly date ? date.ToDateTime(TimeOnly.MinValue) : (DateTime)value;
             }
         }
     }

@@ -1,5 +1,4 @@
 using System;
-using System.Threading;
 using System.Collections.Generic;
 using System.Data;
 using System.Diagnostics;
@@ -128,15 +127,7 @@ namespace STM_AnNinh.Core.Imaging
         {
             try
             {
-                HttpWebRequest request = (HttpWebRequest)WebRequest.Create(server_path);
-                request.AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate;
-                request.Timeout = 3000;
-                using (HttpWebResponse response = (HttpWebResponse)request.GetResponse())
-                using (Stream stream = response.GetResponseStream())
-                using (StreamReader reader = new StreamReader(stream))
-                {
-                    return reader.ReadToEnd();
-                }
+                return STM_AnNinh.Core.Common.HttpGet.Text(server_path, 3000);
             }
             catch (Exception ex)
             {
@@ -168,19 +159,6 @@ namespace STM_AnNinh.Core.Imaging
         }
         #endregion
         #endregion
-
-        // GC.Collect() dừng mọi luồng của phần mềm (6-20ms mỗi lần). Trước đây gọi sau MỖI lần cắt ảnh, hơn 10 lần/giây.
-        // Vẫn giữ vì còn chỗ nạp ảnh lớn mà không giải phóng, nhưng chỉ chạy tối đa 2 giây một lần
-        private static long lanDonBoNhoCuoi;
-        internal static void DonBoNho()
-        {
-            long bayGio = DateTime.UtcNow.Ticks;
-            long lanCuoi = Interlocked.Read(ref lanDonBoNhoCuoi);
-            if (bayGio - lanCuoi < 2 * TimeSpan.TicksPerSecond
-                || Interlocked.CompareExchange(ref lanDonBoNhoCuoi, bayGio, lanCuoi) != lanCuoi)
-                return;
-            GC.Collect();
-        }
 
         // new Bitmap(Image.FromFile(file)) để lại ảnh đọc từ file chưa giải phóng (tốn bộ nhớ, giữ khóa file)
         public static Bitmap NapAnhBanSao(string file)
@@ -244,7 +222,6 @@ namespace STM_AnNinh.Core.Imaging
                         bmpCrop = SaoChepVung(img, cropArea);
                 }
 
-                DonBoNho();
                 return bmpCrop;
             }
             catch (Exception ex)
@@ -298,15 +275,8 @@ namespace STM_AnNinh.Core.Imaging
 
                         path2 = "http://" + ipMayXuLy + ":" + Configuration.imageServerPort + "/" + path2;
 
-                        WebRequest req = WebRequest.Create(path2);
-                        req.Credentials = new System.Net.NetworkCredential("", "");
-                        WebResponse response = req.GetResponse();
-                        Stream stream = response.GetResponseStream();
-
-                        using (FileStream outputFileStream = new FileStream(path, FileMode.Create))
-                        {
-                            stream.CopyTo(outputFileStream);
-                        }
+                        byte[] data = STM_AnNinh.Core.Common.HttpGet.Bytes(path2, new NetworkCredential("", ""));
+                        File.WriteAllBytes(path, data);
                     }
                 }
                 catch (Exception ex)
@@ -358,11 +328,10 @@ namespace STM_AnNinh.Core.Imaging
         {
             try
             {
-                WebRequest req = WebRequest.Create(url);
-                req.Credentials = new System.Net.NetworkCredential(dangNhap, matKhau);
-                WebResponse response = req.GetResponse();
-                Stream stream = response.GetResponseStream();
-                return new Bitmap(stream);
+                byte[] data = STM_AnNinh.Core.Common.HttpGet.Bytes(url, new NetworkCredential(dangNhap, matKhau));
+                using var stream = new MemoryStream(data);
+                using var image = new Bitmap(stream);
+                return new Bitmap(image);
             }
             catch (Exception ex)
             {
@@ -374,10 +343,9 @@ namespace STM_AnNinh.Core.Imaging
         {
             try
             {
-                WebRequest req = WebRequest.Create(url);
-                req.Credentials = new System.Net.NetworkCredential(dangNhap, matKhau);
-                WebResponse response = req.GetResponse();
-                Bitmap bmp = new Bitmap(response.GetResponseStream());
+                byte[] data = STM_AnNinh.Core.Common.HttpGet.Bytes(url, new NetworkCredential(dangNhap, matKhau));
+                using var stream = new MemoryStream(data);
+                using var bmp = new Bitmap(stream);
                 bmp.RotateFlip(RotateFlipType.Rotate90FlipXY);
                 return new Bitmap(bmp);
             }

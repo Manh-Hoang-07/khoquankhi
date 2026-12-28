@@ -7,6 +7,9 @@ namespace STM_AnNinh.Models.Settings
     /// </summary>
     public class AppSettings
     {
+        /// <summary>Số request HTTP AI tối đa đồng thời cho mỗi địa chỉ host và port.</summary>
+        public int AiMaxRequestsPerServer { get; set; } = 32;
+
         /// <summary>Chu kỳ nhận dạng khuôn mặt (timerNDKM cũ); 0 = dùng 500.</summary>
         public int FaceRecognitionTimer { get; set; } = 500;
         public bool MultiFaceRecognition { get; set; } = true;

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
@@ -18,7 +18,7 @@ using System.Windows.Forms;
 using System.Windows.Input;
 using AForge.Vision.Motion;
 using CefSharp.DevTools.SystemInfo;
-using ClipperLib;
+using VexTile.ClipperLib;
 using Microsoft.VisualBasic.Devices;
 using Nest;
 using Newtonsoft.Json;
@@ -416,15 +416,15 @@ namespace STM_AnNinh.Cameras
                 List<List<IntPoint>> solution = new List<List<IntPoint>>();
 
                 Clipper c = new Clipper();
-                c.AddPaths(subj, PolyType.ptSubject, true);
-                c.AddPaths(clip, PolyType.ptClip, true);
+                c.AddPolygons(subj, PolyType.ptSubject);
+                c.AddPolygons(clip, PolyType.ptClip);
                 c.Execute(ClipType.ctIntersection, solution, PolyFillType.pftNonZero, PolyFillType.pftNonZero);
                 if (solution.Count != 0)
                 {
                     isCoGiaoNhau = true;
                     Clipper c2 = new Clipper();
-                    c2.AddPaths(subj, PolyType.ptSubject, true);
-                    c2.AddPaths(clip, PolyType.ptClip, true);
+                    c2.AddPolygons(subj, PolyType.ptSubject);
+                    c2.AddPolygons(clip, PolyType.ptClip);
                     c2.Execute(ClipType.ctUnion, solutionUnion, PolyFillType.pftNonZero, PolyFillType.pftNonZero);
                 }
             }
@@ -460,8 +460,8 @@ namespace STM_AnNinh.Cameras
                 //DrawPolygons(subj, Color.FromArgb(0x16, 0, 0, 0xFF),
 
                 Clipper c2 = new Clipper();
-                c2.AddPaths(subj, PolyType.ptSubject, true);
-                c2.AddPaths(clip, PolyType.ptClip, true);
+                c2.AddPolygons(subj, PolyType.ptSubject);
+                c2.AddPolygons(clip, PolyType.ptClip);
                 c2.Execute(ClipType.ctUnion, solutionUnion, PolyFillType.pftNonZero, PolyFillType.pftNonZero);
             }
             catch (Exception ex)

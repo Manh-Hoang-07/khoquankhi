@@ -90,7 +90,30 @@ function Update-AboutBuildMetadata([string]$AboutPath, [string]$ExePath) {
     Set-Content -LiteralPath $AboutPath -Value $lines -Encoding UTF8
 }
 
+function Invoke-ProcessingUpdateBuild($Definition, [string]$RepositoryRoot, [string]$Dist) {
+    $appDir = Resolve-AppDirectory $RepositoryRoot $Definition.Directory
+    $run = [Guid]::NewGuid().ToString('N')
+    $publish = Join-Path $appDir "FaceRecognition\bin\update-net10\$run"
+    & (Join-Path $appDir 'Installer\Publish-Net10.ps1') -Edition $Definition.Edition -OutputDirectory $publish
+    $protected = Join-Path $appDir "Installer\ProtectedUpdate_$run\CMS-AIS.dll"
+    & (Join-Path $appDir 'Installer\Protect-Exe.ps1') -Source (Join-Path $publish 'CMS-AIS.dll') -Target $protected
+    Copy-Item -LiteralPath $protected -Destination (Join-Path $publish 'CMS-AIS.dll') -Force
+    $target = Join-Path $Dist $Definition.UpdateFolder
+    New-Item -ItemType Directory -Force $target | Out-Null
+    foreach ($file in Get-ChildItem -LiteralPath $publish -File -Recurse) {
+        if ($file.Name -like 'SilverSea*') { continue }
+        $relative = $file.FullName.Substring($publish.Length).TrimStart('\')
+        $destination = Join-Path $target $relative
+        New-Item -ItemType Directory -Force (Split-Path -Parent $destination) | Out-Null
+        Copy-Item -LiteralPath $file.FullName -Destination $destination -Force
+    }
+    return $target
+}
+
 function Invoke-AppUpdateBuild($Definition, [string]$RepositoryRoot, [string]$MSBuild, [string]$Dist) {
+    if ($Definition.Kind -eq 'Avigilon' -and $Definition.Directory -eq 'Processing') {
+        return Invoke-ProcessingUpdateBuild $Definition $RepositoryRoot $Dist
+    }
     if (-not (Test-Path -LiteralPath $MSBuild)) { throw "Không tìm thấy MSBuild: $MSBuild" }
     $appDir = Resolve-AppDirectory $RepositoryRoot $Definition.Directory
     $installerDir = Join-Path $appDir 'Installer'

@@ -108,8 +108,10 @@ namespace STM_AnNinh.Cameras
                 if (indexParESDaTao.ContainsKey(tenIndex)) return;
                 if (!AppState.configs.clientES.Indices.Exists(tenIndex).Exists)
                 {
-                    AppState.configs.clientES.Indices.Create(tenIndex, c => c
+                    var created = AppState.configs.clientES.Indices.Create(tenIndex, c => c
                          .Map<ParLuuES>(m => m.AutoMap()));
+                    if (!created.IsValid && !AppState.configs.clientES.Indices.Exists(tenIndex).Exists)
+                        throw new InvalidOperationException("Không tạo được index PAR: " + created.DebugInformation);
                 }
                 indexParESDaTao[tenIndex] = 1;
             }
@@ -122,8 +124,12 @@ namespace STM_AnNinh.Cameras
                 string tenBangHangThang = "tblpar_" + ngayGio.ToString("yyyy_MM");
                 TaoIndexParNeuChuaCo(tenBangHangThang);
 
-                var response = AppState.configs.clientES.IndexAsync(parLuuES, idx => idx.Index(tenBangHangThang));
-                response.Wait();
+                var response = AppState.configs.clientES.Index(parLuuES, idx => idx.Index(tenBangHangThang));
+                if (!response.IsValid || string.IsNullOrWhiteSpace(response.Id))
+                {
+                    indexParESDaTao.TryRemove(tenBangHangThang, out _);
+                    throw new InvalidOperationException("Không lưu được PAR vào ES: " + response.DebugInformation);
+                }
             }
             catch (Exception ex)
             {

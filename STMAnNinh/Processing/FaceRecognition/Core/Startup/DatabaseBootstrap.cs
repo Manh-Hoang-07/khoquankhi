@@ -219,8 +219,7 @@ namespace STM_AnNinh.Core.Startup
             report(cur < LatestVersion
                 ? "Nâng cấp cấu trúc CSDL từ phiên bản " + cur + " lên " + LatestVersion + "..."
                 : "Cấu trúc CSDL đã mới nhất (phiên bản " + cur + "), kiểm tra lại...");
-            // lịch sử trước khi gộp V003: V001, V002 khác checksum nhưng tương đương, chỉ chạy các script sau đó
-            MigrationResult r = Migrator.Run(db, Module, HasPreMergeHistory(db) ? Scripts.Where(s => s.Version > PreMergeHistory.Length) : Scripts);
+            MigrationResult r = Migrator.Run(db, Module, Scripts);
             if (r.Applied.Count > 0)
                 AppLog.Add(LogType.Info, LogModule.Db, "Migrate CSDL: đã áp dụng", data: new { database = cfg.Database, v = string.Join(", ", r.Applied.Select(v => "V" + v.ToString("000"))) });
 
@@ -229,27 +228,6 @@ namespace STM_AnNinh.Core.Startup
 
             report("Hoàn tất: CSDL ở phiên bản " + r.CurrentVersion + ".");
             return r;
-        }
-
-        /// <summary>
-        /// Lịch sử của CSDL dựng trước khi các V003 được gộp vào V001, V002: V001, V002 bản cũ + V003__digital_map_permission.
-        /// Cấu trúc tương đương V002 hiện tại (riêng tbl_encryption_info và quyền sao lưu / phục hồi được thêm bằng tay).
-        /// Không ghi lại lịch sử; các script sau đó chạy tiếp từ số còn trống. Số V003-V005 đã được gộp vào V001/V002 từ trước.
-        /// </summary>
-        static readonly string[] PreMergeHistory =
-        {
-            "1:3ff670b0b47372b04766d6fd8c15cdfc4513cdffdca8c022c3563e9c90fcaeca",
-            "2:2d5a71b96d87d3b1b3077952ed146656fe65700ec80cd946f4585990a93d8a87",
-            "3:5570b184490126dd5c327d75983d2be99e099f7dddb4583fd66e41a0db637226",
-        };
-
-        static bool HasPreMergeHistory(Db db)
-        {
-            if (!db.Scalar<bool>("select to_regclass('tbl_schema_versions') is not null"))
-                return false;
-            List<string> rows = db.Query<string>("select version || ':' || checksum from tbl_schema_versions where module = @m and version <= @last order by version",
-                new { m = Module, last = PreMergeHistory.Length });
-            return rows.SequenceEqual(PreMergeHistory);
         }
 
         /// <summary>Phiên bản cấu trúc hiện tại của module (0 nếu chưa có).</summary>

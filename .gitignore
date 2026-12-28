@@ -127,3 +127,14 @@ database.config
 
 # bản sao dự án dùng riêng trên máy, không đưa lên git
 STMAnNinh/QuetAnNinh/
+
+# Processing .NET 10 packaging sources. Keep keys, prerequisites and generated installers local.
+!STMAnNinh/Processing/Installer/build_all.ps1
+!STMAnNinh/Processing/Installer/Publish-Net10.ps1
+!STMAnNinh/Processing/Installer/Protect-Exe.ps1
+!STMAnNinh/Processing/Installer/CMS-AIS.iss
+!STMAnNinh/Processing/Installer/ProtectedExe.iss
+!STMAnNinh/Processing/Installer/LockInstallDir.iss
+!STMAnNinh/Processing/Installer/Vietnamese.isl
+# Local .NET SDK junction for Processing
+/STMAnNinh/Processing/.dotnet/

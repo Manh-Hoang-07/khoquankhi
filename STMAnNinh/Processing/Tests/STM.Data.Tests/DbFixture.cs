@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Linq;
 using Pg;
 using Npgsql;
 using Xunit;
@@ -51,8 +52,8 @@ namespace STM.Data.Tests
             using (var c = new NpgsqlConnection(ConnectionString))
             {
                 c.Open();
-                foreach (string f in new[] { "V001__initial_schema.sql", "V002__initial_data.sql" })
-                    Exec(c, File.ReadAllText(Path.Combine(SolutionRoot, "Database", f)));
+                foreach (string f in Directory.GetFiles(Path.Combine(SolutionRoot, "Database"), "V*.sql").OrderBy(Path.GetFileName, StringComparer.Ordinal))
+                    Exec(c, File.ReadAllText(f));
                 Exec(c, "select fn_create_all_event_partitions(12)");
             }
 

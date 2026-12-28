@@ -107,7 +107,7 @@ namespace STM_AnNinh.Forms.Setup.AI
                     MotionRegionsForm form = new MotionRegionsForm();
                     form.VideoFrame = currentVideoFrame;
                     List<Rectangle> rectangles = new List<Rectangle>();
-                    if (recVungKiemTraCamChe != null)
+                    if (!recVungKiemTraCamChe.IsEmpty)
                     {
                         rectangles.Add(recVungKiemTraCamChe);
                         form.MotionRectangles = rectangles.ToArray();

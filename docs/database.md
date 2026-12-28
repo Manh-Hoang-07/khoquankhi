@@ -10,7 +10,7 @@ Một CSDL dùng chung cho mọi phần mềm. Định nghĩa bảng, cột, ind
 | `V002__initial_data.sql` | Quyền, vai trò, tài khoản, danh mục, cấu hình |
 
 - CMS-AIS nhúng các file này và tự chạy; `tao_db.ps1` chạy cùng file khi dựng tay. Lịch sử ở `tbl_schema_versions` (module `anninh_xuly`).
-- **Không sửa file đã phát hành** (kiểm tra checksum). Thay đổi mới đặt ở file `Vxxx__*.sql` tiếp theo và khai `<EmbeddedResource>` trong `STM_AnNinh.csproj`.
+- Bảng sức khoẻ máy/camera (`tbl_machine_health`, `tbl_camera_status`) đã nằm trong V001. Chỉ hỗ trợ CSDL ở V001/V002; CSDL có version cao hơn bị chặn (`SchemaTooNewException`). CSDL cũ ở version cao hơn được nâng thủ công bằng cách xóa lịch sử migrate của module `anninh_xuly` rồi để app tự chạy lại V001/V002 (xem `STMAnNinh/Processing/Database/HUONG_DAN_GIU_DU_LIEU_NANG_CAP_V002.md`). Các thay đổi tiếp theo đặt ở file `Vxxx__*.sql` mới và khai `<EmbeddedResource>` trong `STM_AnNinh.csproj`.
 - Phần mềm khác không tạo, không sửa bảng.
 
 ## Quy ước

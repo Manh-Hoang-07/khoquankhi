@@ -593,16 +593,12 @@ namespace STM_AnNinh.Forms.Setup.General
         {
             try
             {
-                var request = (HttpWebRequest)WebRequest.Create("http://" + host + ":" + port + "/");
-                request.Timeout = 5000;
-                using (request.GetResponse()) { }
-                return null;
+                using var response = HttpGet.Send("http://" + host + ":" + port + "/", 5000);
+                return null; // Mọi mã HTTP đều cho biết máy chủ đã trả lời.
             }
-            catch (WebException ex)
+            catch (Exception ex)
             {
-                if (ex.Response == null) return UserError.Text(ex);
-                ex.Response.Dispose();
-                return null;
+                return UserError.Text(ex);
             }
         }
 

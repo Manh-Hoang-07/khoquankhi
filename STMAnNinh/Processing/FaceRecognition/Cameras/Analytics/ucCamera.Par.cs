@@ -58,14 +58,7 @@ namespace STM_AnNinh.Cameras
 
                 #region Gửi request tới AI Người
                 string diaChiAPI = "http://" + AppState.configs.apiParIP + ":" + AppState.configs.apiParPort.ToString();
-                var client = new RestClient(diaChiAPI);
-                client.Timeout = 120000;
 
-                var request = new RestRequest
-                {
-                    Resource = "/NhanDangPARAI000000",
-                    Method = RestSharp.Method.POST
-                };
 
                 ParRequest ttRequet = new ParRequest();
                 ttRequet.input_img_path = AiImage.ForServer(AppState.configs.apiParIP, pathAnhGoc);
@@ -81,8 +74,8 @@ namespace STM_AnNinh.Cameras
                 ttRequet.cam_location = tenCameras ?? "";
                 ttRequet.key = AppState.configs.apiParKey;
 
-                request.AddJsonBody(ttRequet);
-                var response = client.Execute(request);
+
+                var response = await STM_AnNinh.Integration.Api.AiHttp.PostJsonAsync(diaChiAPI, "/NhanDangPARAI000000", ttRequet, 120000).ConfigureAwait(false);
                 #endregion
 
                 stopwatch.Stop();

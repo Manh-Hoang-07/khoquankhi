@@ -54,7 +54,7 @@ namespace STM_AnNinh.Core.Stores
         /// Ghi lúc đang chạy: chỉ những gì không lưu trong CSDL. boKhoaCsdl = CSDL đã giữ đủ cấu hình máy, bỏ các khóa
         /// trùng còn trong file; chưa chắc thì giữ nguyên chúng để còn chép lên CSDL.
         /// </summary>
-        public static void SaveLocal(string path, RememberLoginSettings remember, bool boKhoaCsdl)
+        public static void SaveLocal(string path, RememberLoginSettings remember, bool boKhoaCsdl, int aiMaxRequestsPerServer)
         {
             JObject root = new JObject();
             if (File.Exists(path))
@@ -69,6 +69,7 @@ namespace STM_AnNinh.Core.Stores
                 if (machine != null) root[MachineSection] = machine;
             }
             root["rememberLogin"] = JObject.FromObject(remember, JsonSerializer.Create(json));
+            root["aiMaxRequestsPerServer"] = aiMaxRequestsPerServer;
 
             Directory.CreateDirectory(Path.GetDirectoryName(path));
             string tmp = path + ".tmp";

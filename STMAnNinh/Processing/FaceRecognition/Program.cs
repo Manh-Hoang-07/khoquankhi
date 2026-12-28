@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Threading;
 using System.Windows.Forms;
 using SilverSea.Registration;
@@ -48,10 +48,6 @@ namespace STM_AnNinh
         static void Main()
         {
             AppLog.Init();
-            // .NET mặc định chỉ mở 2 kết nối cùng lúc tới một máy chủ ở máy khác (địa chỉ + cổng). AI khuôn mặt, người,
-            // khói cháy, biển số thường chung một cổng: lệnh phải đợi kết nối vẫn bị tính vào timeout. Đặt trước lệnh HTTP đầu tiên.
-            // Giá trị này áp cả cho máy chủ cùng máy (vốn không giới hạn), nên đặt đủ rộng.
-            System.Net.ServicePointManager.DefaultConnectionLimit = 100;
             STM.Shared.Security.DbSecrets.LogError = (message, ex) => AppLog.Add(LogType.Error, LogModule.Db, message, ex);
             ErrorReporter.Show = message => MessageBox.Show(message, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             AppLog.Add(LogType.Info, LogModule.App, "Khởi động chương trình", data: new { version = Application.ProductVersion, machine = Environment.MachineName });
@@ -62,14 +58,16 @@ namespace STM_AnNinh
             try
             {
                 string lang = Properties.Settings.Default.AppLanguage;
-                if (!string.IsNullOrEmpty(lang)) StaticPool.language = lang;
-                else StaticPool.language = "vi";
+                StaticPool.language = lang == "en-US" ? "en-US" : "vi";
                 var uiCulture = new System.Globalization.CultureInfo(StaticPool.language);
                 System.Globalization.CultureInfo.DefaultThreadCurrentUICulture = uiCulture;
                 Thread.CurrentThread.CurrentUICulture = uiCulture;
             }
             catch (Exception ex)
             {
+                StaticPool.language = "vi";
+                System.Globalization.CultureInfo.DefaultThreadCurrentUICulture = new System.Globalization.CultureInfo("vi");
+                Thread.CurrentThread.CurrentUICulture = System.Globalization.CultureInfo.DefaultThreadCurrentUICulture;
                 AppLog.Add(LogType.Warning, LogModule.App, "Không nạp được ngôn ngữ", ex);
             }
 

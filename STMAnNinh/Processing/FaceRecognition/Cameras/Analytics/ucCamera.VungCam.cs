@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
@@ -18,7 +18,7 @@ using System.Windows.Forms;
 using System.Windows.Input;
 using AForge.Vision.Motion;
 using CefSharp.DevTools.SystemInfo;
-using ClipperLib;
+using VexTile.ClipperLib;
 using Microsoft.VisualBasic.Devices;
 using Nest;
 using Newtonsoft.Json;
@@ -213,10 +213,11 @@ namespace STM_AnNinh.Cameras
                     // Lấy vùng hình chữ nhật bao quanh các điểm
                     Rectangle recCanhBao = GetBoundingRectangle(hieuUngAIs.polyRoiDi);
 
-                    Bitmap bmpNew = ImageService.NapAnhBanSao(fileAnhGoc);
+                    using Bitmap bmpNew = ImageService.NapAnhBanSao(fileAnhGoc);
                     if (!File.Exists(fileAnhViPham + ".jpg"))
                     {
                         Bitmap bmpCropBienSo = ImageService.CropImage(bmpNew, recCanhBao);
+                        using Bitmap cropOwner = ReferenceEquals(bmpCropBienSo, bmpNew) ? null : bmpCropBienSo;
                         if (bmpCropBienSo != null)
                             ImageService.SaveImage(bmpCropBienSo, fileAnhViPham + ".jpg");
                     }
@@ -340,8 +341,8 @@ namespace STM_AnNinh.Cameras
                 List<List<IntPoint>> solution = new List<List<IntPoint>>();
 
                 Clipper c = new Clipper();
-                c.AddPaths(subj, PolyType.ptSubject, true);
-                c.AddPaths(clip, PolyType.ptClip, true);
+                c.AddPolygons(subj, PolyType.ptSubject);
+                c.AddPolygons(clip, PolyType.ptClip);
                 c.Execute(ClipType.ctIntersection, solution, PolyFillType.pftNonZero, PolyFillType.pftNonZero);
                 if (solution.Count != 0)
                 {
@@ -466,27 +467,32 @@ namespace STM_AnNinh.Cameras
                     listDSCanhBaoVungCams.Add(tainanKoBienSo);
                 }
 
-                Bitmap bmpNew = ImageService.NapAnhBanSao(fileAnhGoc);
-                if (!File.Exists(fileAnhViPham + ".jpg"))
+                using (Bitmap bmpNew = ImageService.NapAnhBanSao(fileAnhGoc))
                 {
-                    Bitmap bmpCropBienSo = ImageService.CropImage(bmpNew, recCanhBao);
-                    Rectangle recKM = new Rectangle(recCanhBao.X,  recCanhBao.Y, recCanhBao.Width, (int)(recCanhBao.Height * 0.2));
-                    Bitmap bmpCropKM = ImageService.CropImage(bmpNew, recKM);
-                    if (bmpCropBienSo != null)
-                        ImageService.SaveImage(bmpCropBienSo, fileAnhViPham + ".jpg");
-                        ImageService.SaveImage(bmpCropKM, fileAnhViPham + "KM.jpg");
-                }
+                    if (!File.Exists(fileAnhViPham + ".jpg"))
+                    {
+                        Bitmap bmpCropBienSo = ImageService.CropImage(bmpNew, recCanhBao);
+                        using Bitmap cropOwner = ReferenceEquals(bmpCropBienSo, bmpNew) ? null : bmpCropBienSo;
+                        Rectangle recKM = new Rectangle(recCanhBao.X,  recCanhBao.Y, recCanhBao.Width, (int)(recCanhBao.Height * 0.2));
+                        Bitmap bmpCropKM = ImageService.CropImage(bmpNew, recKM);
+                        using Bitmap faceOwner = ReferenceEquals(bmpCropKM, bmpNew) || ReferenceEquals(bmpCropKM, bmpCropBienSo) ? null : bmpCropKM;
+                        if (bmpCropBienSo != null)
+                            ImageService.SaveImage(bmpCropBienSo, fileAnhViPham + ".jpg");
+                        if (bmpCropKM != null)
+                            ImageService.SaveImage(bmpCropKM, fileAnhViPham + "KM.jpg");
+                    }
 
-                //luu ảnh
-                using (var canvas = Graphics.FromImage(bmpNew))
-                {
-                    canvas.DrawPolygon(penYellow, hieuUngAIs.polyVungCam.ToArray());
-                    canvas.DrawRectangle(penRed, recCanhBao);
-                    canvas.Flush();
-                }
+                    //luu ảnh
+                    using (var canvas = Graphics.FromImage(bmpNew))
+                    {
+                        canvas.DrawPolygon(penYellow, hieuUngAIs.polyVungCam.ToArray());
+                        canvas.DrawRectangle(penRed, recCanhBao);
+                        canvas.Flush();
+                    }
 
-                //save file
-                ImageService.SaveImage(bmpNew, fileAnhViPham);
+                    //save file
+                    ImageService.SaveImage(bmpNew, fileAnhViPham);
+                }
 
                 ViPhamAnNinh viPham = new ViPhamAnNinh();
                 viPham.EventDateTime = eventDateTime;

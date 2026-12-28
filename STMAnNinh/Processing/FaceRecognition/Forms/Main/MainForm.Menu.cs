@@ -16,7 +16,7 @@ using System.Drawing.Imaging;
 using System.Threading;
 using SilverSea.Video.Tools;
 using RestSharp;
-using ClipperLib;
+using VexTile.ClipperLib;
 using System.Timers;
 using Serilog.Core;
 using System.ServiceProcess;
@@ -270,25 +270,24 @@ namespace STM_AnNinh.Forms.Main
 
         #region login
         // Hiện/ẩn chức năng theo quyền (đã đăng nhập thì cho bấm được, không có quyền thì ẩn hẳn)
-        static void ShowIf(Control c, bool visible) { c.Enabled = true; c.Visible = visible; }
-        static void ShowIf(ToolStripItem c, bool visible) { c.Enabled = true; c.Visible = visible; }
+        readonly System.Collections.Generic.HashSet<Control> hiddenMenuItems = new();
 
-        static readonly System.Reflection.MethodInfo getControlState = typeof(Control).GetMethod("GetState",
-            System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance, null, new[] { typeof(int) }, null);
-
-        // Control.Visible của nút con trả về false khi panel cha đang ẩn, nên đọc cờ hiển thị của riêng nút (STATE_VISIBLE = 2)
-        static bool OwnVisible(Control c)
+        void SetMenuItemVisible(Control c, bool visible)
         {
-            try { return (bool)getControlState.Invoke(c, new object[] { 2 }); }
-            catch { return c.Visible; }
+            if (visible) hiddenMenuItems.Remove(c);
+            else hiddenMenuItems.Add(c);
+            c.Visible = visible;
         }
 
-        // Panel menu con có chiều cao cố định: co lại theo số mục đang hiển thị để không chừa khoảng trống
-        static void FitSubMenu(Panel panel)
+        void ShowIf(Control c, bool visible) { c.Enabled = true; SetMenuItemVisible(c, visible); }
+        static void ShowIf(ToolStripItem c, bool visible) { c.Enabled = true; c.Visible = visible; }
+
+        // Visible phụ thuộc vào panel cha. Dùng trạng thái từng mục khi panel đang ẩn.
+        void FitSubMenu(Panel panel)
         {
             int h = 0;
             foreach (Control c in panel.Controls)
-                if (OwnVisible(c)) h += c.Height;
+                if (!hiddenMenuItems.Contains(c)) h += c.Height;
             panel.Height = h;
         }
         private void Login(User user)
@@ -715,9 +714,20 @@ namespace STM_AnNinh.Forms.Main
                 }
                 frm.Message = "Software will be restarted!";
             }
+            try
+            {
+                Properties.Settings.Default.AppLanguage = selectedLanguage;
+                Properties.Settings.Default.Save();
+            }
+            catch (Exception ex)
+            {
+                AppLog.Add(LogType.Error, LogModule.UI, "Không lưu được ngôn ngữ", ex);
+                MessageBox.Show(StaticPool.language == "en-US"
+                    ? "Could not save the language setting."
+                    : "Không lưu được thiết lập ngôn ngữ.", "CMS-AIS", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
             StaticPool.language = selectedLanguage;
-            Properties.Settings.Default.AppLanguage = selectedLanguage;
-            Properties.Settings.Default.Save();
 
             ChangeLanguage(selectedLanguage);
 

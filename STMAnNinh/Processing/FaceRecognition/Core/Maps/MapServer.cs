@@ -45,17 +45,10 @@ namespace STM_AnNinh.Core.Maps
                 if (template == "") return "Địa chỉ không hợp lệ.";
                 try
                 {
-                    var request = (HttpWebRequest)WebRequest.Create(TileUrl(template, 6, 50, 28));
-                    request.Proxy = null;   // máy chủ trong mạng LAN
-                    request.Timeout = request.ReadWriteTimeout = TimeoutMs;
-                    using (var response = request.GetResponse())
-                    using (var stream = response.GetResponseStream())
-                    using (var buffer = new MemoryStream())
-                    {
-                        stream.CopyTo(buffer);
-                        buffer.Position = 0;
-                        using (Image.FromStream(buffer)) return null;
-                    }
+                    using var response = HttpGet.Send(TileUrl(template, 6, 50, 28), TimeoutMs, useProxy: false);
+                    response.EnsureSuccessStatusCode();
+                    using var buffer = response.Content.ReadAsStream();
+                    using (Image.FromStream(buffer)) return null;
                 }
                 catch (ArgumentException)
                 {

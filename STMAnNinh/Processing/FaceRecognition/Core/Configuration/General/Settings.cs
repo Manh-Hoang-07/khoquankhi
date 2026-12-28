@@ -68,6 +68,9 @@ namespace STM_AnNinh.Core
 
         void ApplyAppSettings(AppSettings s)
         {
+            aiMaxRequestsPerServer = s.AiMaxRequestsPerServer > 0 ? s.AiMaxRequestsPerServer : STM_AnNinh.Integration.Api.AiHttp.DefaultMaxRequestsPerServer;
+            if (!STM_AnNinh.Integration.Api.AiHttp.ConfigureMaxRequests(aiMaxRequestsPerServer))
+                AppLog.Add(LogType.Warning, LogModule.App, "Thay đổi giới hạn HTTP AI có hiệu lực sau khi khởi động lại");
             timerNDKM = s.FaceRecognitionTimer > 0 ? s.FaceRecognitionTimer : 500;
             isNhanDangNhieuKM = s.MultiFaceRecognition;
             hienThiPopup = s.ShowPopup;
@@ -125,6 +128,7 @@ namespace STM_AnNinh.Core
         {
             return new AppSettings
             {
+                AiMaxRequestsPerServer = aiMaxRequestsPerServer,
                 FaceRecognitionTimer = timerNDKM,
                 MultiFaceRecognition = isNhanDangNhieuKM,
                 ShowPopup = hienThiPopup,
@@ -175,7 +179,7 @@ namespace STM_AnNinh.Core
         {
             try
             {
-                AppSettingsFile.SaveLocal(appSettingsFile, ToAppSettings().RememberLogin, daNapCauHinhMay);
+                AppSettingsFile.SaveLocal(appSettingsFile, ToAppSettings().RememberLogin, daNapCauHinhMay, aiMaxRequestsPerServer);
             }
             catch (Exception ex)
             {

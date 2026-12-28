@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Diagnostics;
 using System.Drawing;
 using System.IO;
@@ -13,7 +13,7 @@ namespace STM_AnNinh.Core.Common
         #region Fields
 
         // ngôn ngữ giao diện
-        public static string language = "en-US";
+        public static string language = "vi";
 
         // thông tin đăng ký / bản quyền
         public static string userCode = "";

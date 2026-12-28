@@ -1,29 +1,7 @@
 using System;
-using System.Threading;
-using System.Collections.Generic;
-using System.Data;
-using System.Diagnostics;
-using System.Drawing;
-using System.Drawing.Imaging;
 using System.IO;
-using System.Linq;
-using System.Net;
-using System.Reflection;
 using System.Security.Cryptography;
-using System.ServiceProcess;
 using System.Text;
-using System.Text.RegularExpressions;
-using System.Threading.Tasks;
-using System.Windows.Forms;
-using System.Xml;
-using AForge.Vision.Motion;
-using Nest;
-using Newtonsoft.Json;
-using Pg;
-using Serilog;
-using SilverSea.Registration;
-using SilverSea.Untilities;
-using SilverSea.Video.Tools;
 
 namespace STM_AnNinh.Core.Security
 {
@@ -42,14 +20,17 @@ namespace STM_AnNinh.Core.Security
 
 
 
-                using (var rijndaelManaged = new RijndaelManaged { Key = key, IV = iv, Mode = CipherMode.CBC })
+                using (var aes = Aes.Create())
                 {
-                    rijndaelManaged.BlockSize = 128;
-                    rijndaelManaged.KeySize = 256;
+                    aes.BlockSize = 128;
+                    aes.KeySize = 256;
+                    aes.Key = key;
+                    aes.IV = iv;
+                    aes.Mode = CipherMode.CBC;
 
 
-                    var encryptor = rijndaelManaged.CreateEncryptor(key, iv);
-                    var msEncrypt = new MemoryStream();
+                    using var encryptor = aes.CreateEncryptor(key, iv);
+                    using var msEncrypt = new MemoryStream();
                     using (var csEncrypt = new CryptoStream(msEncrypt, encryptor, CryptoStreamMode.Write))
                     using (var swEncrypt = new StreamWriter(csEncrypt))
                     {

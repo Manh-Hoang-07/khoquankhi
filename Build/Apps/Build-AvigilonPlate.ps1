@@ -10,7 +10,7 @@ $repositoryRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $definition = @{
     Name = 'AvigilonPlate'
     Kind = 'Avigilon'
-    Directory = 'STM_AnNinh_Chay_KM_Avigilon'
+    Directory = 'Processing'
     Project = 'FaceRecognition\STM_AnNinh.csproj'
     Platform = 'x64'
     Edition = 'Plate'
@@ -22,16 +22,12 @@ $definition = @{
 }
 $appDir = Resolve-AppDirectory $repositoryRoot $definition.Directory
 if ($Task -eq 'PrepareEditions') {
-    if (-not (Test-Path -LiteralPath $MSBuild)) { throw "Không tìm thấy MSBuild: $MSBuild" }
-    $project = Join-Path $appDir $definition.Project
+    $run = [Guid]::NewGuid().ToString('N')
     foreach ($edition in @('Plate', 'FireSmoke')) {
-        Write-Host "=== Build $edition ==="
-        & $MSBuild $project -restore:false -nologo -v:q -clp:ErrorsOnly `
-            -p:Configuration=Release -p:Platform=x64 "-p:Edition=$edition" `
-            "-p:OutputPath=bin\x64\Release_$edition\"
-        if ($LASTEXITCODE -ne 0) { throw "Build $edition lỗi." }
+        $output = Join-Path $appDir "FaceRecognition\bin\package-net10\$run\$edition"
+        & (Join-Path $appDir 'Installer\Publish-Net10.ps1') -Edition $edition -OutputDirectory $output
+        Write-Host "Đã publish $edition tại $output"
     }
-    Write-Host "Xong. Output trong FaceRecognition\bin\x64\Release_Plate và Release_FireSmoke."
 }
 elseif ($Task -eq 'Installer') {
     Invoke-AppInstallerBuild $definition $repositoryRoot $MSBuild $Dist -NoProtect:$NoProtect

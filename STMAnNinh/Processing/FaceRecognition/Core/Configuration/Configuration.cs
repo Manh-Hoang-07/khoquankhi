@@ -106,6 +106,7 @@ namespace STM_AnNinh.Core
         public bool isKhoiDongLaiPMLuc0Gio = true;
 
         public int timerNDKM = 0;
+        public int aiMaxRequestsPerServer = STM_AnNinh.Integration.Api.AiHttp.DefaultMaxRequestsPerServer;
 
         public int CheDoXoaDuLieu = 0;//0 la khong xoa, 1 la xoa theo thoi gian, 2 la xoa tran dung luong
         public int soNgayTuDongXoaDuLieu = 10;

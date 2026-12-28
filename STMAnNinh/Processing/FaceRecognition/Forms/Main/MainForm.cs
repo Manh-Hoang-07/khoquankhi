@@ -16,7 +16,7 @@ using System.Drawing.Imaging;
 using System.Threading;
 using SilverSea.Video.Tools;
 using RestSharp;
-using ClipperLib;
+using VexTile.ClipperLib;
 using System.Timers;
 using Serilog.Core;
 using System.ServiceProcess;
@@ -579,7 +579,7 @@ namespace STM_AnNinh.Forms.Main
 
             if (!StaticPool.showAbout)
             {
-                icbTG_GioiThieu.Visible = false;
+                SetMenuItemVisible(icbTG_GioiThieu, false);
             }
 
             if (StaticPool.isCoKhuonMat)
