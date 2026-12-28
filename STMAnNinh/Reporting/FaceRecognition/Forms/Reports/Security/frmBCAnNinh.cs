@@ -678,6 +678,21 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
             }
         }
 
+        // y Processing (grid_SelectionChanged -> ShowPreview): lưới tự chọn dòng đầu khi đổ dữ liệu,
+        // CellClick không nổ nên preview vẫn kẹt ở trạng thái "Chưa chọn sự kiện" cho tới khi click tay.
+        private void dataGridView_SelectionChanged(object sender, EventArgs e)
+        {
+            try
+            {
+                if (dataGridView.RowCount > 0 && dataGridView.CurrentRow != null)
+                    hienThongTin(dataGridView.CurrentRow);
+            }
+            catch (Exception ex)
+            {
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong dataGridView_SelectionChanged", ex);
+            }
+        }
+
         private void dataGridView1_KeyDown(object sender, KeyEventArgs e)
         {
             dataGridView1_CellClick(null, null);
