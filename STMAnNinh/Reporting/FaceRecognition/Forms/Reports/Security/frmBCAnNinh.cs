@@ -503,7 +503,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
                 if (show) shown++;
             }
             tblInfo.Height = tblInfo.Padding.Vertical + 24 * shown;
-            tablePreview.RowStyles[2].Height = tblInfo.Top + tblInfo.Height + 6;
+            // panelPlate là TableLayoutPanel: hàng tblInfo tự co theo RowStyles đã đặt ở trên,
+            // không còn gán tablePreview.RowStyles[2] như khi tblInfo còn nằm trực tiếp trong panelPlate.
         }
 
         DateTime EventDateTime_current = DateTime.Now;
