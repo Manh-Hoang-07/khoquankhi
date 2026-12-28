@@ -233,7 +233,11 @@ namespace STM_AnNinh.Forms.Reports.Common
             grid.ResumeLayout();
             pager.PageSize = pageSize;
             pager.Set(query.Total, page);
+            // Không tin vào SelectionChanged tự nổ sau Rows.Clear(): lưới hay giữ lựa chọn cũ
+            // hoặc không chọn dòng nào, preview kẹt ở trạng thái lần trước cho tới khi click tay.
+            // Gọi thẳng ShowPreview cho dòng đang chọn (thường là dòng đầu) như Reporting đã làm.
             if (items.Count == 0) ShowPreview(null);
+            else if (grid.CurrentRow != null) ShowPreview(Selected);
         }
 
         void FillRow(DataGridViewRow row, EventItem e)
