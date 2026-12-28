@@ -1,4 +1,4 @@
-namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
+﻿namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
 {
     partial class frmBCBienSo
     {
@@ -116,6 +116,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             this.panelViewAnh = new System.Windows.Forms.Panel();
             this.picAnh = new STM_KhaiThac_AnNinh.Controls.Reports.ZoomPictureBox();
             this.panelXemAnh = new System.Windows.Forms.Panel();
+            this.tblHeader = new System.Windows.Forms.TableLayoutPanel();
+            this.flowTitle = new System.Windows.Forms.FlowLayoutPanel();
             this.panelPlate = new System.Windows.Forms.TableLayoutPanel();
             this.panelPlateTop = new System.Windows.Forms.Panel();
             this.picBienSo = new System.Windows.Forms.PictureBox();
@@ -187,6 +189,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             this.tablePreview.SuspendLayout();
             this.panelViewAnh.SuspendLayout();
             this.panelXemAnh.SuspendLayout();
+            this.tblHeader.SuspendLayout();
+            this.flowTitle.SuspendLayout();
             this.panelPlate.SuspendLayout();
             this.panelPlateTop.SuspendLayout();
             this.panelFooter.SuspendLayout();
@@ -1024,7 +1028,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             this.panelPreview.BackColor = System.Drawing.Color.White;
             this.panelPreview.Dock = System.Windows.Forms.DockStyle.Right;
             this.panelPreview.Location = new System.Drawing.Point(808, 0);
-            this.panelPreview.Padding = new System.Windows.Forms.Padding(14, 0, 0, 0);
             this.panelPreview.Size = new System.Drawing.Size(456, 476);
             this.panelPreview.TabIndex = 19;
             this.panelPreview.Controls.Add(this.tablePreview);
@@ -1034,15 +1037,17 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             // 
             this.tablePreview.ColumnCount = 1;
             this.tablePreview.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tablePreview.Controls.Add(this.lblTieuDe, 0, 0);
-            this.tablePreview.Controls.Add(this.panelViewAnh, 0, 1);
-            this.tablePreview.Controls.Add(this.panelPlate, 0, 2);
+            this.tablePreview.BackColor = System.Drawing.Color.White;
+            this.tablePreview.Controls.Add(this.picAnh, 0, 0);
+            this.tablePreview.Controls.Add(this.tblHeader, 0, 1);
+            this.tablePreview.Controls.Add(this.tblInfo, 0, 2);
             this.tablePreview.Controls.Add(this.tblActions, 0, 3);
             this.tablePreview.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tablePreview.Location = new System.Drawing.Point(14, 0);
+            this.tablePreview.Padding = new System.Windows.Forms.Padding(10, 8, 10, 10);
             this.tablePreview.RowCount = 4;
-            this.tablePreview.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 30F));
             this.tablePreview.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.tablePreview.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.tablePreview.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.tablePreview.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.tablePreview.Size = new System.Drawing.Size(442, 476);
@@ -1077,6 +1082,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             this.picAnh.Dock = System.Windows.Forms.DockStyle.Fill;
             this.picAnh.Location = new System.Drawing.Point(0, 0);
             this.picAnh.Size = new System.Drawing.Size(442, 300);
+            this.picAnh.Margin = new System.Windows.Forms.Padding(0, 0, 0, 10);
             this.picAnh.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.picAnh.TabStop = false;
             this.picAnh.Name = "picAnh";
@@ -1096,7 +1102,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             this.panelPlate.ColumnCount = 1;
             this.panelPlate.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.panelPlate.Controls.Add(this.panelPlateTop, 0, 0);
-            this.panelPlate.Controls.Add(this.tblInfo, 0, 1);
             this.panelPlate.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelPlate.Margin = new System.Windows.Forms.Padding(0, 0, 0, 0);
             this.panelPlate.RowCount = 2;
@@ -1117,24 +1122,54 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             // 
             // picBienSo
             // 
-            this.picBienSo.BackColor = System.Drawing.Color.FromArgb(246, 247, 249);
+            this.picBienSo.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            this.picBienSo.BackColor = System.Drawing.Color.FromArgb(245, 247, 250);
             this.picBienSo.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.picBienSo.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.picBienSo.Location = new System.Drawing.Point(0, 10);
-            this.picBienSo.Size = new System.Drawing.Size(180, 96);
+            this.picBienSo.Margin = new System.Windows.Forms.Padding(0, 0, 10, 0);
+            this.picBienSo.Size = new System.Drawing.Size(120, 48);
             this.picBienSo.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.picBienSo.TabStop = false;
             this.picBienSo.Click += new System.EventHandler(this.picBienSo_Click);
             this.picBienSo.Name = "picBienSo";
             // 
+            // tblHeader
+            // 
+            this.tblHeader.AutoSize = true;
+            this.tblHeader.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.tblHeader.ColumnCount = 2;
+            this.tblHeader.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
+            this.tblHeader.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.tblHeader.Controls.Add(this.picBienSo, 0, 0);
+            this.tblHeader.Controls.Add(this.flowTitle, 1, 0);
+            this.tblHeader.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tblHeader.Margin = new System.Windows.Forms.Padding(0, 0, 0, 8);
+            this.tblHeader.Name = "tblHeader";
+            this.tblHeader.RowCount = 1;
+            this.tblHeader.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            this.tblHeader.TabIndex = 1;
+            // 
+            // flowTitle
+            // 
+            this.flowTitle.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            this.flowTitle.AutoSize = true;
+            this.flowTitle.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.flowTitle.Controls.Add(this.lblChiTietBS);
+            this.flowTitle.Controls.Add(this.lblNgayGio);
+            this.flowTitle.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
+            this.flowTitle.Margin = new System.Windows.Forms.Padding(0, 0, 0, 0);
+            this.flowTitle.Name = "flowTitle";
+            this.flowTitle.TabIndex = 1;
+            this.flowTitle.WrapContents = false;
+            // 
             // lblChiTietBS
             // 
+            this.lblChiTietBS.AutoSize = true;
             this.lblChiTietBS.BackColor = System.Drawing.Color.Transparent;
-            this.lblChiTietBS.Font = new System.Drawing.Font("Segoe UI", 15F, System.Drawing.FontStyle.Bold);
+            this.lblChiTietBS.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
             this.lblChiTietBS.ForeColor = System.Drawing.Color.FromArgb(30, 36, 44);
-            this.lblChiTietBS.Location = new System.Drawing.Point(192, 16);
+            this.lblChiTietBS.Margin = new System.Windows.Forms.Padding(0, 0, 0, 0);
             this.lblChiTietBS.Name = "lblChiTietBS";
-            this.lblChiTietBS.Size = new System.Drawing.Size(240, 34);
             this.lblChiTietBS.Text = "—";
             this.lblChiTietBS.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.lblChiTietBS.Cursor = System.Windows.Forms.Cursors.Hand;
@@ -1142,22 +1177,21 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             // 
             // lblNgayGio
             // 
+            this.lblNgayGio.AutoSize = true;
             this.lblNgayGio.BackColor = System.Drawing.Color.Transparent;
-            this.lblNgayGio.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.lblNgayGio.ForeColor = System.Drawing.Color.FromArgb(118, 128, 142);
-            this.lblNgayGio.Location = new System.Drawing.Point(192, 52);
+            this.lblNgayGio.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblNgayGio.ForeColor = System.Drawing.Color.FromArgb(95, 104, 116);
+            this.lblNgayGio.Margin = new System.Windows.Forms.Padding(1, 1, 0, 0);
             this.lblNgayGio.Name = "lblNgayGio";
-            this.lblNgayGio.Size = new System.Drawing.Size(240, 22);
             this.lblNgayGio.Text = "—";
             this.lblNgayGio.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // lblChiTietLoaiXe
             // 
             this.lblChiTietLoaiXe.AutoEllipsis = true;
-            this.lblChiTietLoaiXe.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.lblChiTietLoaiXe.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.lblChiTietLoaiXe.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.lblChiTietLoaiXe.ForeColor = System.Drawing.Color.FromArgb(30, 36, 44);
-            this.lblChiTietLoaiXe.Margin = new System.Windows.Forms.Padding(0);
+            this.lblChiTietLoaiXe.Margin = new System.Windows.Forms.Padding(0, 3, 0, 3);
             this.lblChiTietLoaiXe.Name = "lblChiTietLoaiXe";
             this.lblChiTietLoaiXe.Text = "—";
             this.lblChiTietLoaiXe.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -1165,10 +1199,11 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             // lblChiTietMauBien
             // 
             this.lblChiTietMauBien.AutoEllipsis = true;
-            this.lblChiTietMauBien.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.lblChiTietMauBien.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.lblChiTietLoaiXe.AutoSize = true;
+            this.lblChiTietLoaiXe.MaximumSize = new System.Drawing.Size(290, 0);
+            this.lblChiTietMauBien.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.lblChiTietMauBien.ForeColor = System.Drawing.Color.FromArgb(30, 36, 44);
-            this.lblChiTietMauBien.Margin = new System.Windows.Forms.Padding(0);
+            this.lblChiTietMauBien.Margin = new System.Windows.Forms.Padding(0, 3, 0, 3);
             this.lblChiTietMauBien.Name = "lblChiTietMauBien";
             this.lblChiTietMauBien.Text = "—";
             this.lblChiTietMauBien.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -1176,10 +1211,11 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             // lblChiTietMauXe
             // 
             this.lblChiTietMauXe.AutoEllipsis = true;
-            this.lblChiTietMauXe.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.lblChiTietMauXe.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.lblChiTietMauBien.AutoSize = true;
+            this.lblChiTietMauBien.MaximumSize = new System.Drawing.Size(290, 0);
+            this.lblChiTietMauXe.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.lblChiTietMauXe.ForeColor = System.Drawing.Color.FromArgb(30, 36, 44);
-            this.lblChiTietMauXe.Margin = new System.Windows.Forms.Padding(0);
+            this.lblChiTietMauXe.Margin = new System.Windows.Forms.Padding(0, 3, 0, 3);
             this.lblChiTietMauXe.Name = "lblChiTietMauXe";
             this.lblChiTietMauXe.Text = "—";
             this.lblChiTietMauXe.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -1199,13 +1235,13 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             this.tblActions.Controls.Add(this.btnRegPlate, 0, 3);
             this.tblActions.SetColumnSpan(this.btnRegPlate, 2);
             this.tblActions.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.tblActions.Margin = new System.Windows.Forms.Padding(0, 8, 0, 0);
+            this.tblActions.Margin = new System.Windows.Forms.Padding(0, 0, 0, 0);
             this.tblActions.Name = "tblActions";
             this.tblActions.RowCount = 4;
-            this.tblActions.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 38F));
-            this.tblActions.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 38F));
-            this.tblActions.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 32F));
-            this.tblActions.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 32F));
+            this.tblActions.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            this.tblActions.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            this.tblActions.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            this.tblActions.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.tblActions.Size = new System.Drawing.Size(442, 140);
             // 
             // btnSaveImage
@@ -1265,9 +1301,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             this.btnRegPlate.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(240, 245, 251);
             this.btnRegPlate.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnRegPlate.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.btnRegPlate.ForeColor = System.Drawing.Color.FromArgb(45, 52, 62);
-            this.btnRegPlate.IconChar = FontAwesome.Sharp.IconChar.Ban;
-            this.btnRegPlate.IconColor = System.Drawing.Color.FromArgb(95, 104, 116);
+            this.btnRegPlate.ForeColor = System.Drawing.Color.FromArgb(180, 35, 24);
+            this.btnRegPlate.IconChar = FontAwesome.Sharp.IconChar.TriangleExclamation;
+            this.btnRegPlate.IconColor = System.Drawing.Color.FromArgb(180, 35, 24);
             this.btnRegPlate.IconFont = FontAwesome.Sharp.IconFont.Auto;
             this.btnRegPlate.IconSize = 16;
             this.btnRegPlate.Margin = new System.Windows.Forms.Padding(0, 0, 0, 0);
@@ -1690,21 +1726,24 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             // lblCameraBS
             // 
             this.lblCameraBS.AutoEllipsis = true;
-            this.lblCameraBS.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.lblCameraBS.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.lblChiTietMauXe.AutoSize = true;
+            this.lblChiTietMauXe.MaximumSize = new System.Drawing.Size(290, 0);
+            this.lblCameraBS.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.lblCameraBS.ForeColor = System.Drawing.Color.FromArgb(30, 36, 44);
-            this.lblCameraBS.Margin = new System.Windows.Forms.Padding(0);
+            this.lblCameraBS.Margin = new System.Windows.Forms.Padding(0, 3, 0, 3);
             this.lblCameraBS.Name = "lblCameraBS";
             this.lblCameraBS.Text = "—";
             this.lblCameraBS.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // lblDoiTuongBS
             // 
-            this.lblDoiTuongBS.AutoEllipsis = true;
-            this.lblDoiTuongBS.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.lblDoiTuongBS.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.lblDoiTuongBS.AutoSize = true;
+            this.lblDoiTuongBS.MaximumSize = new System.Drawing.Size(290, 0);
+            this.lblCameraBS.AutoSize = true;
+            this.lblCameraBS.MaximumSize = new System.Drawing.Size(290, 0);
+            this.lblDoiTuongBS.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.lblDoiTuongBS.ForeColor = System.Drawing.Color.FromArgb(30, 36, 44);
-            this.lblDoiTuongBS.Margin = new System.Windows.Forms.Padding(0);
+            this.lblDoiTuongBS.Margin = new System.Windows.Forms.Padding(0, 3, 0, 3);
             this.lblDoiTuongBS.Name = "lblDoiTuongBS";
             this.lblDoiTuongBS.Text = "—";
             this.lblDoiTuongBS.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -1712,10 +1751,10 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             // lblCameraKey
             // 
             this.lblCameraKey.AutoEllipsis = true;
-            this.lblCameraKey.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.lblCameraKey.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.lblCameraKey.ForeColor = System.Drawing.Color.FromArgb(118, 128, 142);
-            this.lblCameraKey.Margin = new System.Windows.Forms.Padding(0);
+            this.lblCameraKey.AutoSize = true;
+            this.lblCameraKey.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblCameraKey.ForeColor = System.Drawing.Color.FromArgb(95, 104, 116);
+            this.lblCameraKey.Margin = new System.Windows.Forms.Padding(0, 3, 0, 3);
             this.lblCameraKey.Name = "lblCameraKey";
             this.lblCameraKey.Text = "Camera";
             this.lblCameraKey.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -1723,10 +1762,10 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             // lblLoaiXeKey
             // 
             this.lblLoaiXeKey.AutoEllipsis = true;
-            this.lblLoaiXeKey.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.lblLoaiXeKey.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.lblLoaiXeKey.ForeColor = System.Drawing.Color.FromArgb(118, 128, 142);
-            this.lblLoaiXeKey.Margin = new System.Windows.Forms.Padding(0);
+            this.lblLoaiXeKey.AutoSize = true;
+            this.lblLoaiXeKey.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblLoaiXeKey.ForeColor = System.Drawing.Color.FromArgb(95, 104, 116);
+            this.lblLoaiXeKey.Margin = new System.Windows.Forms.Padding(0, 3, 0, 3);
             this.lblLoaiXeKey.Name = "lblLoaiXeKey";
             this.lblLoaiXeKey.Text = "Loại xe";
             this.lblLoaiXeKey.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -1734,10 +1773,10 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             // lblMauXeKey
             // 
             this.lblMauXeKey.AutoEllipsis = true;
-            this.lblMauXeKey.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.lblMauXeKey.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.lblMauXeKey.ForeColor = System.Drawing.Color.FromArgb(118, 128, 142);
-            this.lblMauXeKey.Margin = new System.Windows.Forms.Padding(0);
+            this.lblMauXeKey.AutoSize = true;
+            this.lblMauXeKey.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblMauXeKey.ForeColor = System.Drawing.Color.FromArgb(95, 104, 116);
+            this.lblMauXeKey.Margin = new System.Windows.Forms.Padding(0, 3, 0, 3);
             this.lblMauXeKey.Name = "lblMauXeKey";
             this.lblMauXeKey.Text = "Màu xe";
             this.lblMauXeKey.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -1745,10 +1784,10 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             // lblMauBienKey
             // 
             this.lblMauBienKey.AutoEllipsis = true;
-            this.lblMauBienKey.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.lblMauBienKey.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.lblMauBienKey.ForeColor = System.Drawing.Color.FromArgb(118, 128, 142);
-            this.lblMauBienKey.Margin = new System.Windows.Forms.Padding(0);
+            this.lblMauBienKey.AutoSize = true;
+            this.lblMauBienKey.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblMauBienKey.ForeColor = System.Drawing.Color.FromArgb(95, 104, 116);
+            this.lblMauBienKey.Margin = new System.Windows.Forms.Padding(0, 3, 0, 3);
             this.lblMauBienKey.Name = "lblMauBienKey";
             this.lblMauBienKey.Text = "Màu biển";
             this.lblMauBienKey.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -1756,10 +1795,10 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             // lblDoiTuongKey
             // 
             this.lblDoiTuongKey.AutoEllipsis = true;
-            this.lblDoiTuongKey.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.lblDoiTuongKey.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.lblDoiTuongKey.ForeColor = System.Drawing.Color.FromArgb(118, 128, 142);
-            this.lblDoiTuongKey.Margin = new System.Windows.Forms.Padding(0);
+            this.lblDoiTuongKey.AutoSize = true;
+            this.lblDoiTuongKey.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblDoiTuongKey.ForeColor = System.Drawing.Color.FromArgb(95, 104, 116);
+            this.lblDoiTuongKey.Margin = new System.Windows.Forms.Padding(0, 3, 0, 3);
             this.lblDoiTuongKey.Name = "lblDoiTuongKey";
             this.lblDoiTuongKey.Text = "Đối tượng";
             this.lblDoiTuongKey.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -1767,21 +1806,21 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             // lblGpsKey
             // 
             this.lblGpsKey.AutoEllipsis = true;
-            this.lblGpsKey.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.lblGpsKey.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.lblGpsKey.ForeColor = System.Drawing.Color.FromArgb(118, 128, 142);
-            this.lblGpsKey.Margin = new System.Windows.Forms.Padding(0);
+            this.lblGpsKey.AutoSize = true;
+            this.lblGpsKey.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblGpsKey.ForeColor = System.Drawing.Color.FromArgb(95, 104, 116);
+            this.lblGpsKey.Margin = new System.Windows.Forms.Padding(0, 3, 0, 3);
             this.lblGpsKey.Name = "lblGpsKey";
             this.lblGpsKey.Text = "Tọa độ GPS";
             this.lblGpsKey.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // lblGpsBS
             // 
-            this.lblGpsBS.AutoEllipsis = true;
-            this.lblGpsBS.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.lblGpsBS.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.lblGpsBS.AutoSize = true;
+            this.lblGpsBS.MaximumSize = new System.Drawing.Size(290, 0);
+            this.lblGpsBS.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.lblGpsBS.ForeColor = System.Drawing.Color.FromArgb(30, 36, 44);
-            this.lblGpsBS.Margin = new System.Windows.Forms.Padding(0);
+            this.lblGpsBS.Margin = new System.Windows.Forms.Padding(0, 3, 0, 3);
             this.lblGpsBS.Name = "lblGpsBS";
             this.lblGpsBS.Text = "—";
             this.lblGpsBS.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -1789,31 +1828,32 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             // lblNoteKey
             // 
             this.lblNoteKey.AutoEllipsis = true;
-            this.lblNoteKey.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.lblNoteKey.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.lblNoteKey.ForeColor = System.Drawing.Color.FromArgb(118, 128, 142);
-            this.lblNoteKey.Margin = new System.Windows.Forms.Padding(0);
+            this.lblNoteKey.AutoSize = true;
+            this.lblNoteKey.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblNoteKey.ForeColor = System.Drawing.Color.FromArgb(95, 104, 116);
+            this.lblNoteKey.Margin = new System.Windows.Forms.Padding(0, 3, 0, 3);
             this.lblNoteKey.Name = "lblNoteKey";
             this.lblNoteKey.Text = "Ghi chú";
             this.lblNoteKey.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // lblNoteBS
             // 
-            this.lblNoteBS.AutoEllipsis = true;
-            this.lblNoteBS.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.lblNoteBS.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.lblNoteBS.AutoSize = true;
+            this.lblNoteBS.MaximumSize = new System.Drawing.Size(290, 0);
+            this.lblNoteBS.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.lblNoteBS.ForeColor = System.Drawing.Color.FromArgb(30, 36, 44);
-            this.lblNoteBS.Margin = new System.Windows.Forms.Padding(0);
+            this.lblNoteBS.Margin = new System.Windows.Forms.Padding(0, 3, 0, 3);
             this.lblNoteBS.Name = "lblNoteBS";
             this.lblNoteBS.Text = "—";
             this.lblNoteBS.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // tblInfo
             // 
-            this.tblInfo.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
+            this.tblInfo.AutoSize = true;
+            this.tblInfo.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.tblInfo.BackColor = System.Drawing.Color.FromArgb(248, 249, 251);
             this.tblInfo.ColumnCount = 2;
-            this.tblInfo.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 100F));
+            this.tblInfo.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
             this.tblInfo.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.tblInfo.Controls.Add(this.lblCameraKey, 0, 0);
             this.tblInfo.Controls.Add(this.lblCameraBS, 1, 0);
@@ -1829,17 +1869,18 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             this.tblInfo.Controls.Add(this.lblGpsBS, 1, 5);
             this.tblInfo.Controls.Add(this.lblNoteKey, 0, 6);
             this.tblInfo.Controls.Add(this.lblNoteBS, 1, 6);
-            this.tblInfo.Margin = new System.Windows.Forms.Padding(0, 6, 0, 0);
+            this.tblInfo.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tblInfo.Margin = new System.Windows.Forms.Padding(0, 0, 0, 10);
             this.tblInfo.Name = "tblInfo";
-            this.tblInfo.Padding = new System.Windows.Forms.Padding(12, 6, 12, 6);
+            this.tblInfo.Padding = new System.Windows.Forms.Padding(10, 8, 10, 8);
             this.tblInfo.RowCount = 7;
-            this.tblInfo.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 24F));
-            this.tblInfo.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 24F));
-            this.tblInfo.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 24F));
-            this.tblInfo.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 24F));
-            this.tblInfo.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 24F));
-            this.tblInfo.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 24F));
-            this.tblInfo.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 24F));
+            this.tblInfo.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            this.tblInfo.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            this.tblInfo.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            this.tblInfo.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            this.tblInfo.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            this.tblInfo.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            this.tblInfo.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.tblInfo.Size = new System.Drawing.Size(442, 180);
             //
             // frmBCBienSo
@@ -1871,6 +1912,14 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             this.panelPlate.PerformLayout();
             this.panelPlateTop.ResumeLayout(false);
             this.panelPlateTop.PerformLayout();
+            this.flowTitle.ResumeLayout(false);
+            this.flowTitle.PerformLayout();
+            this.tblHeader.ResumeLayout(false);
+            this.tblHeader.PerformLayout();
+            this.tblInfo.ResumeLayout(false);
+            this.tblInfo.PerformLayout();
+            this.tblActions.ResumeLayout(false);
+            this.tblActions.PerformLayout();
             this.panelXemAnh.ResumeLayout(false);
             this.panelXemAnh.PerformLayout();
             this.panelViewAnh.ResumeLayout(false);
@@ -2032,6 +2081,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
         private System.Windows.Forms.Label lblNoteKey;
         private System.Windows.Forms.Label lblNoteBS;
         private System.Windows.Forms.TableLayoutPanel tblInfo;
+        private System.Windows.Forms.TableLayoutPanel tblHeader;
+        private System.Windows.Forms.FlowLayoutPanel flowTitle;
         private System.Windows.Forms.TableLayoutPanel tblActions;
         private FontAwesome.Sharp.IconButton btnDetail;
         private FontAwesome.Sharp.IconButton btnRegPlate;

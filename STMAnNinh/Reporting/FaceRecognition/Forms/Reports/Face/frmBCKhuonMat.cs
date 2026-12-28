@@ -585,6 +585,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
                 UiHelper.SetControlPropertyValue(txtBietDanh, "Text", "");
                 UiHelper.SetControlPropertyValue(txtDonViCanCanhBao, "Text", "");
                 lblCameraKM.Text = lblThoiGianKM.Text = lblGpsKM.Text = lblTrangThaiKM.Text = lblGhiChuKM.Text = "—";
+                lblTitleFace.Text = "—";
+                lblSubtitleFace.Text = "—"; lblBadgeFace.Visible = false;
 
                 UiHelper.SetImagePictureBox(picKhuonMatDK, null);
                 UiHelper.SetImagePictureBox(picKhuonMat, null);
@@ -635,12 +637,16 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
                 UiHelper.SetControlPropertyValue(txtBietDanh, "Text", dataGridView.CurrentRow.Cells["BietDanhColumn"].Value.ToString());
 
                 lblCameraKM.Text = lblThoiGianKM.Text = lblGpsKM.Text = lblTrangThaiKM.Text = lblGhiChuKM.Text = "—";
+                lblTitleFace.Text = "—";
+                lblSubtitleFace.Text = "—"; lblBadgeFace.Visible = false;
                 string camKM = Convert.ToString(dataGridView.CurrentRow.Cells["TenCameraColumn"].Value).Trim();
                 if (camKM != "") lblCameraKM.Text = camKM;
                 string thoiGianKM = Convert.ToString(dataGridView.CurrentRow.Cells["TimeColumn"].Value).Trim();
                 if (thoiGianKM != "") lblThoiGianKM.Text = thoiGianKM;
+                lblTitleFace.Text = tenNhanVien != "" ? tenNhanVien : "—"; lblSubtitleFace.Text = thoiGianKM;
                 string trangThaiKM = Convert.ToString(dataGridView.CurrentRow.Cells["TrangThaiColumn"].Value).Trim();
                 if (trangThaiKM != "") lblTrangThaiKM.Text = trangThaiKM;
+                if (trangThaiKM != "") { lblBadgeFace.Text = trangThaiKM; lblBadgeFace.Visible = true; }
                 string ghiChuKM = Convert.ToString(dataGridView.CurrentRow.Cells["GhiChuXuLyColumn"].Value).Trim();
                 if (ghiChuKM != "") lblGhiChuKM.Text = ghiChuKM;
 
@@ -932,6 +938,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
             UiHelper.SetControlPropertyValue(txtBietDanh, "Text", "");
             UiHelper.SetControlPropertyValue(txtDonViCanCanhBao, "Text", "");
             lblCameraKM.Text = lblThoiGianKM.Text = lblGpsKM.Text = lblTrangThaiKM.Text = lblGhiChuKM.Text = "—";
+                lblTitleFace.Text = "—";
+                lblSubtitleFace.Text = "—"; lblBadgeFace.Visible = false;
             UiHelper.SetImagePictureBox(picKhuonMatDK, null);
             UiHelper.SetImagePictureBox(picKhuonMat, null);
             UiHelper.SetImagePictureBox(picAnh, null);

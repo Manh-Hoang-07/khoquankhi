@@ -188,10 +188,10 @@ namespace STM_KhaiThac_AnNinh.Controls.Reports
                 r.Key.ForeColor = Color.FromArgb(95, 104, 116);
                 r.Key.Margin = new Padding(0, 3, 16, 3);
                 r.Key.AutoSize = true;
-                // giá trị chi tiết của biển số đang Dock=Fill (cắt chữ khi dài): chỉ đổi font/màu/margin, giữ nguyên Dock/AutoSize
+                // y Processing: giá trị AutoSize (không Dock=Fill), font 9 bold, tối đa 290px; không ghi đè AutoSize/Margin đã đặt ở designer
                 r.Value.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
                 r.Value.ForeColor = Color.FromArgb(30, 36, 44);
-                r.Value.Margin = new Padding(0, 3, 0, 3);
+                if (r.Value.MaximumSize.Width == 0) r.Value.MaximumSize = new Size(290, 0);
             }
         }
 
