@@ -120,6 +120,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
                 dataGridView.RowsDefaultCellStyle.WrapMode = DataGridViewTriState.True;
                 dataGridView.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders;
                 dataGridView.EnableDoubleBuffer();   // bớt nháy khi cuộn và nạp trang
+                panelXemAnh.Visible = false;   // panel trống đè lên picAnh: mặc định phải tắt, nếu không vùng ảnh bị che và màn hình báo cáo đen khi vừa mở
             }
             catch (Exception ex)
             {
