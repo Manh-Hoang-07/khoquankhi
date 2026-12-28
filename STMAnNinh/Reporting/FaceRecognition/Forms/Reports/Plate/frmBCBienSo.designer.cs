@@ -1074,7 +1074,6 @@
             this.panelViewAnh.Margin = new System.Windows.Forms.Padding(0, 0, 0, 0);
             this.panelViewAnh.Size = new System.Drawing.Size(442, 300);
             this.panelViewAnh.Controls.Add(this.panelXemAnh);
-            this.panelViewAnh.Controls.Add(this.picAnh);
             this.panelViewAnh.Name = "panelViewAnh";
             // 
             // picAnh
