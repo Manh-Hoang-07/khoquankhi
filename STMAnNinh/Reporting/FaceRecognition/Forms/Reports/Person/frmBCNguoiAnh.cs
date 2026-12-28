@@ -20,38 +20,57 @@ using STM_Shared.Reports;
 namespace STM_KhaiThac_AnNinh.Forms.Reports.Person
 {
     /// <summary>
-    /// BÃ¡o cÃ¡o áº£nh ngÆ°á»i (PAR) trÃªn Elasticsearch (index tblpar_yyyy_MM).
-    /// CÃ¹ng cÃ¡c lá»c vá»›i frmBCNguoi nhÆ°ng hiá»ƒn thá»‹ thÃ nh áº£nh (tile) thay cho lÆ°á»›i; báº¥m tile xem áº£nh lá»›n.
-    /// Má»i control dá»±ng trong frmBCNguoiAnh.designer.cs; constructor chá»‰ gá»i InitializeComponent()
-    /// rá»“i má»›i style bá»™ lá»c y cÃ¡c bÃ¡o cÃ¡o áº£nh khÃ¡c.
+    /// Báo cáo ảnh người (PAR) trên Elasticsearch (index tblpar_yyyy_MM).
+    /// Cùng các lọc với frmBCNguoi nhưng hiển thị thành ảnh (tile) thay cho lưới; bấm tile xem ảnh lớn.
+    /// Mọi control và style tĩnh (bộ lọc flowRoot/tblRow/flowTools, nhãn/ô lọc) dựng trong
+    /// frmBCNguoiAnh.designer.cs; constructor chỉ còn phần designer không biểu diễn được:
+    /// BindSortButton (đổi nhãn/icon nút Sắp xếp theo combo ẩn), LayoutFilter (giãn tblRow theo chiều ngang).
     /// </summary>
     public partial class frmBCNguoiAnh : Form
     {
-        // khoáº£ng thá»i gian vÃ  Ä‘iá»u kiá»‡n cá»§a láº§n tÃ¬m gáº§n nháº¥t (dÃ¹ng láº¡i khi láº­t trang / xuáº¥t file)
+        // khoảng thời gian và điều kiện của lần tìm gần nhất (dùng lại khi lật trang / xuất file)
         DateTime rangeFrom = DateTime.Now;
         DateTime rangeTo = DateTime.Now;
-        string cameraFilter = "";   // tÃªn camera cá»§a láº§n tÃ¬m, in á»Ÿ Ä‘áº§u file xuáº¥t
+        string cameraFilter = "";   // tên camera của lần tìm, in ở đầu file xuất
 
-        // tráº¡ng thÃ¡i phÃ¢n trang
+        // trạng thái phân trang
         ParEventSearch timKiem;
         int pageRows = 1000;
         int currentPage = 1;
-        int phienTimKiem = 0;   // tÄƒng má»—i láº§n tÃ¬m: bá» káº¿t quáº£ cá»§a láº§n tÃ¬m cÅ©
+        int phienTimKiem = 0;   // tăng mỗi lần tìm: bỏ kết quả của lần tìm cũ
 
         public frmBCNguoiAnh()
         {
             InitializeComponent();
             KeyPreview = true;
-            // bá»™ lá»c y cÃ¡c bÃ¡o cÃ¡o áº£nh khÃ¡c: time á»Ÿ trÃªn, cÃ¡c Ã´ lá»c + nÃºt TÃ¬m kiáº¿m á»Ÿ hÃ ng dÆ°á»›i,
-            // nÃºt Sáº¯p xáº¿p / Xuáº¥t file ghim sÃ¡t mÃ©p pháº£i
-            ReportUi.BuildFilterRow(panelFilter, time, flowFilter, btnSort, btnExport);
             ReportUi.BindSortButton(btnSort, menuSort, cbxSapXep);
-            foreach (Label l in new[] { label7, labelGender, labelTop, labelBottom, labelHat, labelBag, labelSapXep })
-                ReportUi.StyleFieldLabel(l);
-            foreach (Control c in new Control[] { cbxCamera, cbxGender, cbxTop, cbxBottom, cbxHat, cbxBag, cbxSapXep })
-                ReportUi.StyleFieldInput(c);
+            LayoutFilter();
             FillFilterLists();
             lblTotal.SizeChanged += (s, e) => lblTongSo.Left = lblTotal.Right + 12;
+        }
+
+        // y ReportFilterBar.LayoutRow của Processing: chỉ set Size cho tblRow; chiều cao panelFilter do
+        // AutoSize của chính nó tính theo flowRoot (designer), không tự set Height trong code.
+        void LayoutFilter()
+        {
+            void LayoutRow()
+            {
+                int w = panelFilter.ClientSize.Width - panelFilter.Padding.Horizontal;
+                if (w < 400) w = 400;
+                int fieldsMax = Math.Max(200, w - flowTools.Width - flowTools.Margin.Horizontal);
+                flowFilter.MaximumSize = new Size(fieldsMax, 0);
+                int h = Math.Max(flowFilter.GetPreferredSize(new Size(fieldsMax, 0)).Height, flowTools.Height + flowTools.Margin.Vertical);
+                var size = new Size(w, h);
+                if (tblRow.Size == size) return;
+                tblRow.Size = size;
+                if (panelFilter.IsHandleCreated) panelFilter.BeginInvoke(new Action(() =>
+                {
+                    flowRoot.PerformLayout();
+                    panelFilter.PerformLayout();
+                }));
+            }
+            panelFilter.SizeChanged += (s, e) => LayoutRow();
+            LayoutRow();
         }
 
         void btnExport_Click(object sender, EventArgs e) { menuExport.Show(btnExport, 0, btnExport.Height); }
@@ -61,8 +80,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Person
         void miExportPdf_Click(object sender, EventArgs e) { ExportImages(ExportFormat.Pdf); }
 
         void miExportCsv_Click(object sender, EventArgs e) { ExportImages(ExportFormat.Csv); }
-
-        /// <summary>Danh sÃ¡ch lá»±a chá»n cá»§a cÃ¡c Ã´ lá»c; camera tháº­t náº¡p á»Ÿ frmBCNguoiAnh_Load.</summary>
         void FillFilterLists()
         {
             cbxCamera.Items.Add(ReportText.T("Táº¥t cáº£", "All"));
