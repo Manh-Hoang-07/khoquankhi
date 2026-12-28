@@ -1,4 +1,4 @@
-﻿namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
+namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
 {
     partial class frmBCBienSo
     {
@@ -150,16 +150,16 @@
             this.saveFileDialog2 = new System.Windows.Forms.SaveFileDialog();
             this.saveFileDialog3 = new System.Windows.Forms.SaveFileDialog();
             this.timkiemWorker = new System.ComponentModel.BackgroundWorker();
-            this.cellCamera = new System.Windows.Forms.TableLayoutPanel();
-            this.cellBienSo = new System.Windows.Forms.TableLayoutPanel();
-            this.cellLoaiXe = new System.Windows.Forms.TableLayoutPanel();
-            this.cellMauBien = new System.Windows.Forms.TableLayoutPanel();
-            this.cellMauXe = new System.Windows.Forms.TableLayoutPanel();
-            this.cellHienThi_BS = new System.Windows.Forms.TableLayoutPanel();
-            this.cellPlateFormat = new System.Windows.Forms.TableLayoutPanel();
+            this.cellCamera = new System.Windows.Forms.FlowLayoutPanel();
+            this.cellBienSo = new System.Windows.Forms.FlowLayoutPanel();
+            this.cellLoaiXe = new System.Windows.Forms.FlowLayoutPanel();
+            this.cellMauBien = new System.Windows.Forms.FlowLayoutPanel();
+            this.cellMauXe = new System.Windows.Forms.FlowLayoutPanel();
+            this.cellHienThi_BS = new System.Windows.Forms.FlowLayoutPanel();
+            this.cellPlateFormat = new System.Windows.Forms.FlowLayoutPanel();
             this.lblPlateFormat = new System.Windows.Forms.Label();
             this.cbxPlateFormat = new System.Windows.Forms.ComboBox();
-            this.cellSapXep_BS = new System.Windows.Forms.TableLayoutPanel();
+            this.cellSapXep_BS = new System.Windows.Forms.FlowLayoutPanel();
             this.miExportCsv = new System.Windows.Forms.ToolStripMenuItem();
             this.menuExport = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.btnExport = new FontAwesome.Sharp.IconButton();
@@ -1531,85 +1531,67 @@
             // 
             this.cellCamera.AutoSize = true;
             this.cellCamera.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.cellCamera.ColumnCount = 1;
-            this.cellCamera.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
-            this.cellCamera.Controls.Add(this.label7, 0, 0);
-            this.cellCamera.Controls.Add(this.cbxCamera, 0, 1);
-            this.cellCamera.Margin = new System.Windows.Forms.Padding(0, 0, 14, 6);
+            this.cellCamera.Controls.Add(this.label7);
+            this.cellCamera.Controls.Add(this.cbxCamera);
+            this.cellCamera.Margin = new System.Windows.Forms.Padding(0, 0, 12, 4);
+            this.cellCamera.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
+            this.cellCamera.WrapContents = false;
             this.cellCamera.Name = "cellCamera";
-            this.cellCamera.RowCount = 2;
-            this.cellCamera.RowStyles.Add(new System.Windows.Forms.RowStyle());
-            this.cellCamera.RowStyles.Add(new System.Windows.Forms.RowStyle());
             // 
             // cellBienSo
             // 
             this.cellBienSo.AutoSize = true;
             this.cellBienSo.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.cellBienSo.ColumnCount = 1;
-            this.cellBienSo.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
-            this.cellBienSo.Controls.Add(this.label6, 0, 0);
-            this.cellBienSo.Controls.Add(this.txtBienSo, 0, 1);
-            this.cellBienSo.Margin = new System.Windows.Forms.Padding(0, 0, 14, 6);
+            this.cellBienSo.Controls.Add(this.label6);
+            this.cellBienSo.Controls.Add(this.txtBienSo);
+            this.cellBienSo.Margin = new System.Windows.Forms.Padding(0, 0, 12, 4);
+            this.cellBienSo.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
+            this.cellBienSo.WrapContents = false;
             this.cellBienSo.Name = "cellBienSo";
-            this.cellBienSo.RowCount = 2;
-            this.cellBienSo.RowStyles.Add(new System.Windows.Forms.RowStyle());
-            this.cellBienSo.RowStyles.Add(new System.Windows.Forms.RowStyle());
             // 
             // cellLoaiXe
             // 
             this.cellLoaiXe.AutoSize = true;
             this.cellLoaiXe.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.cellLoaiXe.ColumnCount = 1;
-            this.cellLoaiXe.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
-            this.cellLoaiXe.Controls.Add(this.label10, 0, 0);
-            this.cellLoaiXe.Controls.Add(this.cbxLoaiXe, 0, 1);
-            this.cellLoaiXe.Margin = new System.Windows.Forms.Padding(0, 0, 14, 6);
+            this.cellLoaiXe.Controls.Add(this.label10);
+            this.cellLoaiXe.Controls.Add(this.cbxLoaiXe);
+            this.cellLoaiXe.Margin = new System.Windows.Forms.Padding(0, 0, 12, 4);
+            this.cellLoaiXe.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
+            this.cellLoaiXe.WrapContents = false;
             this.cellLoaiXe.Name = "cellLoaiXe";
-            this.cellLoaiXe.RowCount = 2;
-            this.cellLoaiXe.RowStyles.Add(new System.Windows.Forms.RowStyle());
-            this.cellLoaiXe.RowStyles.Add(new System.Windows.Forms.RowStyle());
             // 
             // cellMauBien
             // 
             this.cellMauBien.AutoSize = true;
             this.cellMauBien.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.cellMauBien.ColumnCount = 1;
-            this.cellMauBien.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
-            this.cellMauBien.Controls.Add(this.label1, 0, 0);
-            this.cellMauBien.Controls.Add(this.cbxMauBien, 0, 1);
-            this.cellMauBien.Margin = new System.Windows.Forms.Padding(0, 0, 14, 6);
+            this.cellMauBien.Controls.Add(this.label1);
+            this.cellMauBien.Controls.Add(this.cbxMauBien);
+            this.cellMauBien.Margin = new System.Windows.Forms.Padding(0, 0, 12, 4);
+            this.cellMauBien.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
+            this.cellMauBien.WrapContents = false;
             this.cellMauBien.Name = "cellMauBien";
-            this.cellMauBien.RowCount = 2;
-            this.cellMauBien.RowStyles.Add(new System.Windows.Forms.RowStyle());
-            this.cellMauBien.RowStyles.Add(new System.Windows.Forms.RowStyle());
             // 
             // cellMauXe
             // 
             this.cellMauXe.AutoSize = true;
             this.cellMauXe.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.cellMauXe.ColumnCount = 1;
-            this.cellMauXe.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
-            this.cellMauXe.Controls.Add(this.label2, 0, 0);
-            this.cellMauXe.Controls.Add(this.cbxMauXe, 0, 1);
-            this.cellMauXe.Margin = new System.Windows.Forms.Padding(0, 0, 14, 6);
+            this.cellMauXe.Controls.Add(this.label2);
+            this.cellMauXe.Controls.Add(this.cbxMauXe);
+            this.cellMauXe.Margin = new System.Windows.Forms.Padding(0, 0, 12, 4);
+            this.cellMauXe.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
+            this.cellMauXe.WrapContents = false;
             this.cellMauXe.Name = "cellMauXe";
-            this.cellMauXe.RowCount = 2;
-            this.cellMauXe.RowStyles.Add(new System.Windows.Forms.RowStyle());
-            this.cellMauXe.RowStyles.Add(new System.Windows.Forms.RowStyle());
             // 
             // cellHienThi_BS
             // 
             this.cellHienThi_BS.AutoSize = true;
             this.cellHienThi_BS.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.cellHienThi_BS.ColumnCount = 1;
-            this.cellHienThi_BS.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
-            this.cellHienThi_BS.Controls.Add(this.label11, 0, 0);
-            this.cellHienThi_BS.Controls.Add(this.cbxHienThi_BS, 0, 1);
-            this.cellHienThi_BS.Margin = new System.Windows.Forms.Padding(0, 0, 14, 6);
+            this.cellHienThi_BS.Controls.Add(this.label11);
+            this.cellHienThi_BS.Controls.Add(this.cbxHienThi_BS);
+            this.cellHienThi_BS.Margin = new System.Windows.Forms.Padding(0, 0, 12, 4);
+            this.cellHienThi_BS.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
+            this.cellHienThi_BS.WrapContents = false;
             this.cellHienThi_BS.Name = "cellHienThi_BS";
-            this.cellHienThi_BS.RowCount = 2;
-            this.cellHienThi_BS.RowStyles.Add(new System.Windows.Forms.RowStyle());
-            this.cellHienThi_BS.RowStyles.Add(new System.Windows.Forms.RowStyle());
             // 
             // lblPlateFormat
             // 
@@ -1632,15 +1614,12 @@
             // 
             this.cellPlateFormat.AutoSize = true;
             this.cellPlateFormat.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.cellPlateFormat.ColumnCount = 1;
-            this.cellPlateFormat.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
-            this.cellPlateFormat.Controls.Add(this.lblPlateFormat, 0, 0);
-            this.cellPlateFormat.Controls.Add(this.cbxPlateFormat, 0, 1);
-            this.cellPlateFormat.Margin = new System.Windows.Forms.Padding(0, 0, 14, 6);
+            this.cellPlateFormat.Controls.Add(this.lblPlateFormat);
+            this.cellPlateFormat.Controls.Add(this.cbxPlateFormat);
+            this.cellPlateFormat.Margin = new System.Windows.Forms.Padding(0, 0, 12, 4);
+            this.cellPlateFormat.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
+            this.cellPlateFormat.WrapContents = false;
             this.cellPlateFormat.Name = "cellPlateFormat";
-            this.cellPlateFormat.RowCount = 2;
-            this.cellPlateFormat.RowStyles.Add(new System.Windows.Forms.RowStyle());
-            this.cellPlateFormat.RowStyles.Add(new System.Windows.Forms.RowStyle());
             // 
             // btnSort
             // 
@@ -1674,16 +1653,13 @@
             // 
             this.cellSapXep_BS.AutoSize = true;
             this.cellSapXep_BS.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.cellSapXep_BS.ColumnCount = 1;
-            this.cellSapXep_BS.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
-            this.cellSapXep_BS.Controls.Add(this.label4, 0, 0);
-            this.cellSapXep_BS.Controls.Add(this.cbxSapXep_BS, 0, 1);
-            this.cellSapXep_BS.Margin = new System.Windows.Forms.Padding(0, 0, 14, 6);
+            this.cellSapXep_BS.Controls.Add(this.label4);
+            this.cellSapXep_BS.Controls.Add(this.cbxSapXep_BS);
+            this.cellSapXep_BS.Margin = new System.Windows.Forms.Padding(0, 0, 12, 4);
+            this.cellSapXep_BS.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
+            this.cellSapXep_BS.WrapContents = false;
             this.cellSapXep_BS.Name = "cellSapXep_BS";
             this.cellSapXep_BS.Visible = false;
-            this.cellSapXep_BS.RowCount = 2;
-            this.cellSapXep_BS.RowStyles.Add(new System.Windows.Forms.RowStyle());
-            this.cellSapXep_BS.RowStyles.Add(new System.Windows.Forms.RowStyle());
             // 
             // miExportCsv
             // 
@@ -2059,16 +2035,16 @@
         private System.Windows.Forms.SaveFileDialog saveFileDialog2;
         private System.Windows.Forms.SaveFileDialog saveFileDialog3;
         private System.ComponentModel.BackgroundWorker timkiemWorker;
-        private System.Windows.Forms.TableLayoutPanel cellCamera;
-        private System.Windows.Forms.TableLayoutPanel cellBienSo;
-        private System.Windows.Forms.TableLayoutPanel cellLoaiXe;
-        private System.Windows.Forms.TableLayoutPanel cellMauBien;
-        private System.Windows.Forms.TableLayoutPanel cellMauXe;
-        private System.Windows.Forms.TableLayoutPanel cellHienThi_BS;
-        private System.Windows.Forms.TableLayoutPanel cellPlateFormat;
+        private System.Windows.Forms.FlowLayoutPanel cellCamera;
+        private System.Windows.Forms.FlowLayoutPanel cellBienSo;
+        private System.Windows.Forms.FlowLayoutPanel cellLoaiXe;
+        private System.Windows.Forms.FlowLayoutPanel cellMauBien;
+        private System.Windows.Forms.FlowLayoutPanel cellMauXe;
+        private System.Windows.Forms.FlowLayoutPanel cellHienThi_BS;
+        private System.Windows.Forms.FlowLayoutPanel cellPlateFormat;
         private System.Windows.Forms.Label lblPlateFormat;
         private System.Windows.Forms.ComboBox cbxPlateFormat;
-        private System.Windows.Forms.TableLayoutPanel cellSapXep_BS;
+        private System.Windows.Forms.FlowLayoutPanel cellSapXep_BS;
         private System.Windows.Forms.Label lblCameraBS;
         private System.Windows.Forms.Label lblDoiTuongBS;
         private System.Windows.Forms.Label lblCameraKey;

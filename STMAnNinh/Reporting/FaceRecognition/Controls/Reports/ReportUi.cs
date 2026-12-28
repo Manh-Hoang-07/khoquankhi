@@ -82,9 +82,14 @@ namespace STM_KhaiThac_AnNinh.Controls.Reports
             tblRow.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
             tblRow.RowStyles.Add(new RowStyle(SizeType.AutoSize));
 
+            // y Processing (flowFields): tự co, Margin/Padding 0, không Dock; các cell* là FlowLayoutPanel
+            // TopDown (nhãn trên, ô dưới) nên hàng thẳng hàng thay vì TableLayoutPanel 2 hàng lệch trục.
             flowFilter.Margin = new Padding(0);
             flowFilter.Padding = new Padding(0);
             flowFilter.Dock = DockStyle.None;
+            flowFilter.AutoSize = true;
+            flowFilter.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            flowFilter.FlowDirection = FlowDirection.LeftToRight;
             tblRow.Controls.Add(flowFilter, 0, 0);
 
             var flowTools = new FlowLayoutPanel
@@ -119,17 +124,29 @@ namespace STM_KhaiThac_AnNinh.Controls.Reports
             panelFilter.AutoSizeMode = AutoSizeMode.GrowAndShrink;
             panelFilter.Controls.Add(flowRoot);
 
-            // nút Tìm kiếm thẳng hàng với các ô (bỏ qua chiều cao nhãn phía trên ô)
+            // nút Tìm kiếm / checkbox / nút tracking thẳng hàng với các ô (bỏ qua chiều cao nhãn phía trên ô)
+            // y Processing: btnSearch Margin (4, 18, 0, 4) Size 104x25, chkDeleted Margin (0, 22, 12, 4).
             IconButton btnFind = null;
             foreach (Control c in flowFilter.Controls)
                 if (c.Name == "btnFind") btnFind = c as IconButton;
             if (btnFind != null)
             {
-                int labelH = 0;
-                foreach (Control cell in flowFilter.Controls)
-                    foreach (Control c in cell.Controls)
-                        if (c is Label) labelH = Math.Max(labelH, c.GetPreferredSize(new Size(0, 0)).Height + c.Margin.Vertical);
-                if (labelH > 0) btnFind.Margin = new Padding(btnFind.Margin.Left, labelH, btnFind.Margin.Right, btnFind.Margin.Bottom);
+                btnFind.Size = new Size(104, 25);
+                btnFind.Margin = new Padding(4, 18, 0, 4);
+            }
+            foreach (Control c in flowFilter.Controls)
+            {
+                if (c is CheckBox)
+                {
+                    c.Height = 25;
+                    c.Margin = new Padding(c.Margin.Left, 22, Math.Max(8, c.Margin.Right), 4);
+                }
+                else if (c is IconButton && !ReferenceEquals(c, btnFind))
+                {
+                    // nút tracking (Chọn tracking / Tracking / Khôi phục): cùng đáy hàng, không chiếm 2 hàng
+                    c.Height = 25;
+                    c.Margin = new Padding(8, 18, 8, 4);
+                }
             }
             void LayoutRow()
             {
