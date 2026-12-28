@@ -230,14 +230,13 @@ namespace STM_AnNinh.Core.Reports
             }
         }
 
-        internal static string ReviewStatusName(object v, string reviewer)
+        internal static string ReviewStatusName(object v, string reviewer = null)
         {
             if (v == null || v == DBNull.Value) return ReportText.T("Chưa xử lý", "Pending");
             int s = Convert.ToInt32(v);
             if (s == 0) return ReportText.T("Chưa xử lý", "Pending");
-            // SetReview: 1 = đã xử lý, 2 = bỏ qua
-            string text = s == 1 ? ReportText.T("Đã xử lý", "Handled") : s == 2 ? ReportText.T("Bỏ qua", "Skipped") : s.ToString();
-            return string.IsNullOrEmpty(reviewer) ? text : text + " - " + reviewer;
+            // SetReview: 1 = đã xử lý, 2 = bỏ qua. Người xử lý vẫn lưu trong CSDL nhưng không hiển thị ở cột Trạng thái.
+            return s == 1 ? ReportText.T("Đã xử lý", "Handled") : s == 2 ? ReportText.T("Bỏ qua", "Skipped") : s.ToString();
         }
 
         static string Str(object v) { return v == null || v == DBNull.Value ? "" : v.ToString(); }
