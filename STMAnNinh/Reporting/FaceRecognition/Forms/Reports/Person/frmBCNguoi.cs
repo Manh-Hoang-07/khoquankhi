@@ -113,11 +113,10 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Person
             time = new TimeRangePicker();
             flowFilter = new FlowLayoutPanel
             {
-                WrapContents = true,
+                WrapContents = false,
                 AutoSize = true,
                 AutoSizeMode = AutoSizeMode.GrowAndShrink,
                 Margin = new Padding(0),
-                Padding = new Padding(0, 6, 0, 0),
                 Dock = DockStyle.Top,
             };
             panelFilter.Controls.Add(flowFilter);

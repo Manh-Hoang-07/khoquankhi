@@ -129,9 +129,10 @@ namespace STM_KhaiThac_AnNinh.Controls.Reports
                 if (!ReferenceEquals(old, time) && !ReferenceEquals(old, flowFilter))
                     panelFilter.Controls.RemoveAt(i);
             }
+            // Không AutoSize cho panelFilter: nó Dock=Top với Size cố định từ designer,
+            // AutoSize bị dời sang 2 phía của control khác khiến chiều cao không ổn định.
+            // panelFilter.Height được set tường minh trong LayoutRow.
             panelFilter.Padding = new Padding(12, 8, 12, 10);
-            panelFilter.AutoSize = true;
-            panelFilter.AutoSizeMode = AutoSizeMode.GrowAndShrink;
             panelFilter.Controls.Add(flowRoot);
 
             // nút Tìm kiếm / checkbox / nút tracking thẳng hàng với các ô (bỏ qua chiều cao nhãn phía trên ô)
@@ -161,6 +162,11 @@ namespace STM_KhaiThac_AnNinh.Controls.Reports
                     c.Margin = new Padding(8, 20, 8, 4);
                 }
             }
+            // panelFilter đã Dock=Top (Size cố định từ designer, không AutoSize) nên
+            // panelFilter.Height không được tính lại: chỉ có tblRow được set Size, phần dưới
+            // hàng lọc bị cắt (screenshot frmBCNguoi: ComboBox chỉ hiện nửa dưới). Phải set
+            // panelFilter.Height = PreferredHeight(flowRoot) + Padding.Vertical, và gọi lại khi
+            // layout xong (GetPreferredSize lúc ctor vẫn ra 0 vì control chưa có handle).
             void LayoutRow()
             {
                 int w = width > 0 ? width : panelFilter.ClientSize.Width - panelFilter.Padding.Horizontal;
@@ -169,12 +175,18 @@ namespace STM_KhaiThac_AnNinh.Controls.Reports
                 flowFilter.MaximumSize = new Size(fieldsMax, 0);
                 int h = Math.Max(flowFilter.GetPreferredSize(new Size(fieldsMax, 0)).Height, flowTools.Height + flowTools.Margin.Vertical);
                 var size = new Size(w, h);
-                if (tblRow.Size == size) return;
-                tblRow.Size = size;
+                if (tblRow.Size != size)
+                {
+                    tblRow.Size = size;
+                    panelFilter.Height = flowRoot.GetPreferredSize(new Size(w, 0)).Height + panelFilter.Padding.Vertical;
+                }
+                // GetPreferredSize có thể chưa đúng khi handle chưa tạo: dời việc set Height
+                // sang sau khi control đã layout xong.
                 if (panelFilter.IsHandleCreated) panelFilter.BeginInvoke(new Action(() =>
                 {
                     flowRoot.PerformLayout();
                     panelFilter.PerformLayout();
+                    panelFilter.Height = flowRoot.GetPreferredSize(new Size(w, 0)).Height + panelFilter.Padding.Vertical;
                 }));
             }
             panelFilter.SizeChanged += (s, e) => LayoutRow();
