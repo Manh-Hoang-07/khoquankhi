@@ -851,6 +851,7 @@ namespace STM_AnNinh.Forms.Main
             }
             catch (Exception ex)
             {
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi khi đóng ứng dụng", ex);
             }
         }
         #endregion

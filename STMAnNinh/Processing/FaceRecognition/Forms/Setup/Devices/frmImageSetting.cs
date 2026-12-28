@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -51,6 +51,10 @@ namespace STM_AnNinh.Forms.Setup.Devices
                 linkLabel1.Visible = value;
             }
         }
+
+        // Người (PAR): hàng + tab đã khai trong Designer (frmImageSetting.Designer.cs/.resx),
+        // chỉ giữ trạng thái vùng vẽ tạm ở logic.
+        private List<Point_xy> parRegionPoints = new List<Point_xy>();
 
         public frmImageSetting()
         {
@@ -139,11 +143,14 @@ namespace STM_AnNinh.Forms.Setup.Devices
             cboStorageFolder.SelectedIndex = index;
         }
         HieuUngAI hieuUngAI_current = new HieuUngAI();
-        /// <summary>Hiện tab "Ghi video" khi camera có ít nhất một chức năng cảnh báo AI được bật, ẩn khi không.</summary>
+        /// <summary>Hiện tab "Ghi video" khi camera có ít nhất một chức năng cảnh báo AI được bật, ẩn khi không.
+        /// Ngoại lệ: camera qua web (Panasonic/PanasonicPro/IPRO, cổng khác 554) thì luôn hiện tab này,
+        /// vì checkbox ghi video nằm trong groupBox8 của tab, không phụ thuộc chức năng cảnh báo.</summary>
         void CapNhatTabGhiVideo()
         {
             bool coAI = chkVungCam.Checked || chkDamDong.Checked || chkVuKhi.Checked || chkDanhNhau.Checked
-                     || chkRoiViTri.Checked || chkNga.Checked || chkChay.Checked || chkCameraBiChe.Checked;
+                     || chkRoiViTri.Checked || chkNga.Checked || chkChay.Checked || chkCameraBiChe.Checked
+                     || KhoiDongCamera.CoTheQuaWeb(currentCamera);
             bool dangHien = tabControl1.TabPages.Contains(tabPage3);
             if (coAI && !dangHien) tabControl1.TabPages.Add(tabPage3);
             else if (!coAI && dangHien) tabControl1.TabPages.Remove(tabPage3);
@@ -198,27 +205,55 @@ namespace STM_AnNinh.Forms.Setup.Devices
             return System.Text.RegularExpressions.Regex.Replace(link, @"^(\w+://[^:/@]*:)[^@/]*@", "$1****@");
         }
 
+        private bool daNapQuaWeb = false;
+
+        // Tích/bỏ tích "lấy luồng qua web" phải thấy ngay trên preview: ngắt phiên chuyển tiếp trước,
+        // rồi khởi động lại bằng đúng giá trị vừa tích (chưa bấm Lưu nên không đọc lại GPS).
+        // Chỉ có tác dụng khi form tự khởi động camera (StopCameraOnClosing = true); khi mở từ ô camera
+        // (StopCameraOnClosing = false) luồng đang chạy ở lưới, đổi ở lần khởi động camera tiếp theo.
+        private void KhoiDongLaiPreviewQuaWeb()
+        {
+            if (!daNapQuaWeb || !stopcameraOnClosing || currentCamera == null || currentCamera.videoSourcePlayer == null)
+                return;
+            try
+            {
+                KhoiDongCamera.ChuanBiNgat(currentCamera);
+                currentCamera.SignalToStop();
+                currentCamera.Stop();
+                KhoiDongCamera.Chay(currentCamera, chkQuaWeb.Enabled && chkQuaWeb.Checked);
+            }
+            catch (Exception ex)
+            {
+                AppLog.Add(LogType.Error, LogModule.UI, "Cài đặt ảnh - khởi động lại preview khi đổi qua web lỗi", ex);
+            }
+        }
+
+        private static string PARBoundingBoxTuPolygon(List<Point_xy> pts)
+        {
+            if (pts == null || pts.Count == 0) return "";
+            int x = pts.Min(q => q.x), y = pts.Min(q => q.y);
+            int w = pts.Max(q => q.x) - x, h = pts.Max(q => q.y) - y;
+            return x + ";" + y + ";" + w + ";" + h;
+        }
+
         private void frmImageSetting_Load(object sender, EventArgs e)
         {
             string loiCamera = null;
             try
             {
-                // Tab 3 trước đây bị xóa cả tab nên không nhập được "Link ghi hình". Giữ tab, chỉ hiện phần ghi video
-                // (các ô ID View100, cổng, mã điểm/hướng GS, đầu ra điều khiển IO vẫn ẩn như trước).
+                // Tab 3 (ghi video): vị trí / ẩn-hiện của groupBox8 và các ô ID
+                // View100 đã đưa về Designer/resx nên Designer hiển thị đúng bố cục lúc chạy.
+                // Ở đây chỉ đổi tiêu đề theo ngôn ngữ.
+                // Camera bị che: bật ô theo cờ phần mềm (resx không khóa nữa, nhưng bản cũ vẫn khóa)
+                chkCameraBiChe.Enabled = StaticPool.isCoCamChe;
+
                 bool en = StaticPool.language == "en-US";
-                tabPage3.Text = en ? "Video recording" : "Ghi video";
-                groupBox9.Visible = false;
-                foreach (Control c in new Control[] { label10, numGateID, label23, numIDDiemXuLy, label26, numHuongGiamSat })
-                    c.Visible = false;
-                groupBox8.Text = en ? "Alert video clip" : "Video đoạn cảnh báo";
-                groupBox8.Location = new Point(10, 10);
-                groupBox8.Size = new Size(560, 135);
+                tabPage3.Text = en ? "Other parameters" : "Thông số khác";
+                hdr_groupBox8.Text = en ? "Alert video clip" : "Video đoạn cảnh báo";
+                chkGhiVideo.Text = en ? "Record video when an event is detected" : "Ghi video khi phát hiện sự kiện";
                 lblRecordSeconds.Text = en ? "Clip length (s)" : "Ghi video (giây)";
-                lblRecordSeconds.Location = new Point(40, 30);
-                numRecordSeconds.Location = new Point(167, 28);
-                label44.Location = new Point(84, 66);
-                txtLinkGhiHinh.Location = new Point(167, 63);
-                txtLinkGhiHinh.Width = 298;
+                lblRecordSeconds.AutoSize = true;
+                label44.AutoSize = true;
                 STM_AnNinh.Controls.Common.AppTheme.SetPlaceholder(txtLinkGhiHinh, "rtsp://user:matkhau@ip:554/...");
                 new ToolTip { AutoPopDelay = 20000 }.SetToolTip(txtLinkGhiHinh,
                     "Luồng video dùng để cắt đoạn cảnh báo (ffmpeg đọc được). Mẫu theo hãng:\r\n" +
@@ -238,7 +273,11 @@ namespace STM_AnNinh.Forms.Setup.Devices
                 foreach (CheckBox cb in new[] { chkVungCam, chkDamDong, chkVuKhi, chkDanhNhau, chkRoiViTri, chkNga, chkChay, chkCameraBiChe })
                     cb.CheckedChanged += (s, a) => CapNhatTabGhiVideo();
                 CapNhatTabGhiVideo();
-
+                // ô lấy luồng qua web nằm cuối khối "Tùy chọn hiển thị hình ảnh" (tab 2): chỉ khóa khi hãng/cổng không
+                // thuộc nhóm đã kiểm chứng (Panasonic/PanasonicPro/IPRO, host:cổng khác 554), không ẩn tab
+                chkQuaWeb.CheckedChanged += (s, a) => KhoiDongLaiPreviewQuaWeb();
+                chkQuaWeb.Text = en ? "Fetch stream over web (web port, e.g. 82) instead of direct RTSP"
+                                    : "Lấy luồng qua web (cổng web, vd 82) thay vì RTSP trực tiếp";
                 if (currentCamera != null)
                 {
                     cbxLuongVideo.SelectedIndex = 0;
@@ -304,7 +343,7 @@ namespace STM_AnNinh.Forms.Setup.Devices
                     numCamID.Maximum = int.MaxValue;
                     numCamID.Enabled = false;
                     StaticPool.SetValue(numCamID, currentCamera.ID);
-                    StaticPool.SetValue(numGateID, currentCamera.GateID);
+                    // GateID đã gỡ khỏi UI (vốn ẩn); giữ nguyên giá trị, không còn sửa từ form này
 
                     StaticPool.SetValue(numMinBSCao, currentCamera.MinPlateHeight);
                     StaticPool.SetValue(numMaxBSCao, currentCamera.MaxPlateHeight);
@@ -372,13 +411,25 @@ namespace STM_AnNinh.Forms.Setup.Devices
 
                         chkNDKhuonMat.Checked = hieuUngAI_current.isNDKhuonMat;
                         chkNDBienSo.Checked = hieuUngAI_current.isNDBienSo;
+                        chkNDNguoiPar.Checked = panelParConfig.Visible = hieuUngAI_current.isDacTrungNguoi;
+                        numParTimer.Value = Math.Max(numParTimer.Minimum, Math.Min(numParTimer.Maximum, hieuUngAI_current.timerDacTrungNguoi));
+                        numParMinWidth.Value = Math.Max(numParMinWidth.Minimum, Math.Min(numParMinWidth.Maximum, hieuUngAI_current.minPARRong));
+                        numParMaxWidth.Value = Math.Max(numParMaxWidth.Minimum, Math.Min(numParMaxWidth.Maximum, hieuUngAI_current.maxPARRong));
+                        numParMinHeight.Value = Math.Max(numParMinHeight.Minimum, Math.Min(numParMinHeight.Maximum, hieuUngAI_current.minPARCao));
+                        numParMaxHeight.Value = Math.Max(numParMaxHeight.Minimum, Math.Min(numParMaxHeight.Maximum, hieuUngAI_current.maxPARCao));
+                        // Một vùng duy nhất: lấy vùng đầu tiên (cũ) làm vùng hiện tại.
+                        parRegionPoints = new List<Point_xy>();
+                        var vDau = (hieuUngAI_current.PARRegions ?? new List<ObjectPolygon>()).FirstOrDefault();
+                        if (vDau != null && vDau.regions != null)
+                            parRegionPoints.AddRange(vDau.regions);
+                        CapNhatParVungInfo();
+                        chkParShowRegion.Checked = currentCamera != null && currentCamera.DisplayMotionPolygon;
                         StaticPool.SetValue(numTGBS, hieuUngAI_current.timerBienSo);
 
                         StaticPool.SetValue(numIndexCamToanCanh, hieuUngAI_current.indexCamToanCanh);
 
 
-                        StaticPool.SetValue(numIDDiemXuLy, currentCamera.Chanel);
-                        StaticPool.SetValue(numHuongGiamSat, 1);
+                        // maSoDiemGS / maSoHuongGS đã gỡ khỏi UI (vốn ẩn); giữ nguyên giá trị đã nạp từ hieuUngAI_current
 
                         chkHienLogo.Checked = hieuUngAI_current.isHienLogo;
 
@@ -394,10 +445,15 @@ namespace STM_AnNinh.Forms.Setup.Devices
 
                         txtLinkGhiHinh.Text = hieuUngAI_current.linkGhiHinh;
                         numRecordSeconds.Value = Math.Max(numRecordSeconds.Minimum, Math.Min(numRecordSeconds.Maximum, hieuUngAI_current.recordSeconds));
+                        chkGhiVideo.Checked = hieuUngAI_current.isGhiVideo;
+                        bool coTheQuaWeb = KhoiDongCamera.CoTheQuaWeb(currentCamera);
+                        chkQuaWeb.Enabled = coTheQuaWeb;
+                        chkQuaWeb.Checked = coTheQuaWeb && hieuUngAI_current.isQuaWeb;
+                        if (!coTheQuaWeb)
+                            new ToolTip { AutoPopDelay = 20000 }.SetToolTip(chkQuaWeb,
+                                "Cơ chế qua web chỉ áp dụng cho Panasonic/PanasonicPro/i-PRO với địa chỉ dạng host:cổng khác 554.");
                         chkChayAi2.Checked = hieuUngAI_current.isChayAiKM2;
 
-                        cbxChonIO1.SelectedIndex = currentCamera.IODevice + 1;
-                        cbxIODauRaDieuKhien1.SelectedIndex = currentCamera.Output + 1;
                     }
                     else
                     {
@@ -419,12 +475,16 @@ namespace STM_AnNinh.Forms.Setup.Devices
                         fastRenderingCu = currentCamera.FastRendering;
                         currentCamera.FastRendering = false;
                         if (stopcameraOnClosing)
-                            currentCamera.Start();
+                            // preview trong form cũng đi đúng đường đã chọn: không tick thì Start() trực tiếp như cũ
+                            KhoiDongCamera.Chay(currentCamera, hieuUngAI_current != null && hieuUngAI_current.isQuaWeb);
                         if (currentCamera.videoSourcePlayer != null)
                         {
                             ((Control)currentCamera.videoSourcePlayer).Dock = DockStyle.Fill;
                             panel1.Controls.Add((Control)currentCamera.videoSourcePlayer);
                         }
+                        // nạp xong thì mới cho tích ô qua web khởi động lại preview, nếu không
+                        // việc gán chkQuaWeb.Checked ở trên sẽ kích nhầm và ngắt luồng vừa mở
+                        daNapQuaWeb = true;
                     }
                     catch (Exception ex)
                     {
@@ -443,6 +503,7 @@ namespace STM_AnNinh.Forms.Setup.Devices
                 if (!StaticPool.isCoCamChe) chkCameraBiChe.Checked = false;
                 if (!StaticPool.isCoDanhNhau) chkDanhNhau.Checked = false;
                 if (!StaticPool.isCoNguoiRoiViTri) chkRoiViTri.Checked = false;
+                if (!StaticPool.isCoNguoiPar) chkNDNguoiPar.Checked = false;
 
                 if (StaticPool.allowCamToanCanh)
                 {
@@ -454,7 +515,10 @@ namespace STM_AnNinh.Forms.Setup.Devices
                     StaticPool.SetValue(numIndexCamToanCanh, -1);
                 }
 
+                // Hàng + tab PAR đã khai trong Designer; LayoutFeatureList() dồn lại và
+                // ẩn hàng/tab khi tính năng chưa bật (bản tách: PersonDetectionSupported = false).
                 LayoutFeatureList();
+                SyncFeatureTabs();
             }
             catch (Exception ex)
             {
@@ -468,19 +532,24 @@ namespace STM_AnNinh.Forms.Setup.Devices
         }
 
         /// <summary>Mỗi chức năng AI: ô bật/tắt, dòng chọn bên trái, tab bên phải, khung cài đặt (chỉ hiện khi đã tích), cờ của phần mềm.</summary>
-        private (CheckBox chk, Button row, TabPage detail, Control config, bool available)[] FeatureItems() => new (CheckBox, Button, TabPage, Control, bool)[]
+        private (CheckBox chk, Button row, TabPage detail, Control config, bool available)[] FeatureItems()
         {
-            (chkNDKhuonMat, btnSelectFace, tabFace, panelFaceConfig, StaticPool.isCoKhuonMat),
-            (chkNDBienSo, btnSelectPlate, tabPlate, panelPlateConfig, StaticPool.isCoBienSo),
-            (chkDamDong, btnSelectCrowd, tabCrowd, panelCrowdConfig, StaticPool.isCoDamDong),
-            (chkVungCam, btnSelectArea, tabArea, panelAreaConfig, StaticPool.isCoVungCam),
-            (chkVuKhi, btnSelectWeapon, tabWeapon, panelWeaponConfig, StaticPool.isCoVuKhi),
-            (chkNga, btnSelectFall, tabFall, panelFallConfig, StaticPool.isCoNga),
-            (chkChay, btnSelectFire, tabFire, panelFireConfig, StaticPool.isCoKhoiChay),
-            (chkCameraBiChe, btnSelectCovered, tabCovered, panelCoveredConfig, StaticPool.isCoCamChe),
-            (chkDanhNhau, btnSelectFight, tabFight, panelFightConfig, StaticPool.isCoDanhNhau),
-            (chkRoiViTri, btnSelectLeave, tabLeave, panelLeaveConfig, StaticPool.isCoNguoiRoiViTri),
-        };
+            var items = new List<(CheckBox chk, Button row, TabPage detail, Control config, bool available)>
+            {
+                (chkNDKhuonMat, btnSelectFace, tabFace, panelFaceConfig, StaticPool.isCoKhuonMat),
+                (chkNDBienSo, btnSelectPlate, tabPlate, panelPlateConfig, StaticPool.isCoBienSo),
+                (chkDamDong, btnSelectCrowd, tabCrowd, panelCrowdConfig, StaticPool.isCoDamDong),
+                (chkVungCam, btnSelectArea, tabArea, panelAreaConfig, StaticPool.isCoVungCam),
+                (chkVuKhi, btnSelectWeapon, tabWeapon, panelWeaponConfig, StaticPool.isCoVuKhi),
+                (chkNga, btnSelectFall, tabFall, panelFallConfig, StaticPool.isCoNga),
+                (chkChay, btnSelectFire, tabFire, panelFireConfig, StaticPool.isCoKhoiChay),
+                (chkCameraBiChe, btnSelectCovered, tabCovered, panelCoveredConfig, StaticPool.isCoCamChe),
+                (chkDanhNhau, btnSelectFight, tabFight, panelFightConfig, StaticPool.isCoDanhNhau),
+                (chkRoiViTri, btnSelectLeave, tabLeave, panelLeaveConfig, StaticPool.isCoNguoiRoiViTri),
+                (chkNDNguoiPar, btnSelectPar, tabPar, panelParConfig, STM_AnNinh.Core.Stores.FeatureConfig.PersonDetectionSupported && StaticPool.isCoNguoiPar),
+            };
+            return items.ToArray();
+        }
 
         /// <summary>Ẩn chức năng phần mềm không bật, dồn danh sách lên sát nhau rồi chọn sẵn một chức năng.</summary>
         private void LayoutFeatureList()
@@ -496,13 +565,31 @@ namespace STM_AnNinh.Forms.Setup.Devices
             int step = items[1].row.Top - items[0].row.Top;
             int rowTop = items[0].row.Top;
             int checkOffset = items[0].chk.Top - items[0].row.Top;
+            int rowLeft = items[0].row.Left, rowWidth = items[0].row.Width, rowHeight = items[0].row.Height;
+            int chkLeft = items[0].chk.Left, chkWidth = items[0].chk.Width, chkHeight = items[0].chk.Height;
+            int lastVisibleTop = -1, lastVisibleHeight = 0;
             foreach (var item in items)
             {
+                // Khóa Left/Width/Height theo hàng đầu tiên (Designer) cho mọi hàng.
+                item.row.Left = rowLeft; item.row.Width = rowWidth; item.row.Height = rowHeight;
+                item.row.Top = rowTop;
+                item.chk.Left = chkLeft; item.chk.Width = chkWidth; item.chk.Height = chkHeight;
+                item.chk.Top = rowTop + checkOffset;
                 item.chk.Visible = item.row.Visible = item.available;
                 if (!item.available) continue;
-                item.row.Top = rowTop;
-                item.chk.Top = rowTop + checkOffset;
+                lastVisibleTop = item.row.Top;
+                lastVisibleHeight = item.row.Height;
                 rowTop += step;
+            }
+            if (lastVisibleTop >= 0)
+                groupBox4.Height = Math.Max(groupBox4.Height, lastVisibleTop + lastVisibleHeight + 6);
+            // panelDetail/tabDetail cao cố định trong Designer; với 11 hàng thì khung phải cao hơn
+            // để hàng cuối không bị đè lên panelCAMTC/panelDetail.
+            int needExtra = lastVisibleTop >= 0 ? lastVisibleTop + lastVisibleHeight - 340 : 0;
+            if (needExtra > 0)
+            {
+                panelDetail.Height += needExtra;
+                tabDetail.Height = Math.Min(tabDetail.Height + needExtra, panelDetail.Height - tabDetail.Top - 2);
             }
             panelCAMTC.Visible = StaticPool.allowCamToanCanh;
 
@@ -511,6 +598,13 @@ namespace STM_AnNinh.Forms.Setup.Devices
             if (selected.row == null) selected = items.FirstOrDefault(i => i.available);
             panelDetail.Visible = selected.row != null;
             if (selected.row != null) SelectFeature(selected.row);
+        }
+
+        // Hiện/ẩn tab bên phải theo cờ tính năng; LayoutFeatureList chỉ dồn vị trí, không ẩn tab.
+        private void SyncFeatureTabs()
+        {
+            foreach (var item in FeatureItems())
+                item.detail.Visible = item.available;
         }
 
         private void SelectFeature(Button row)
@@ -559,6 +653,8 @@ namespace STM_AnNinh.Forms.Setup.Devices
 
                     if (stopcameraOnClosing)
                     {
+                        // đóng phiên chuyển tiếp trước khi ngắt luồng, không thì trình phát treo chờ dữ liệu từ camera
+                        KhoiDongCamera.ChuanBiNgat(currentCamera);
                         currentCamera.SignalToStop();
                         currentCamera.Stop();
                     }
@@ -584,7 +680,6 @@ namespace STM_AnNinh.Forms.Setup.Devices
                     currentCamera.TextOverlayColor = Color.FromName(cbxFontColor.Text);
                     currentCamera.TextOverlayLocation = (TextOverlayLocation)cbxTextOverlayLocation.SelectedIndex;
                     currentCamera.TextOverlaySize = (int)numOverlayFontSize.Value;
-                    currentCamera.GateID = (int)numGateID.Value;
                     currentCamera.LaneLocation = cbxDiaDiem.Text;
 
                     currentCamera.DisplayRate = cbxDisplayRate.SelectedIndex;
@@ -618,12 +713,19 @@ namespace STM_AnNinh.Forms.Setup.Devices
 
                     hieuUngAI.isNDKhuonMat = chkNDKhuonMat.Checked;
                     hieuUngAI.isNDBienSo = chkNDBienSo.Checked;
+                    hieuUngAI.isDacTrungNguoi = chkNDNguoiPar.Checked;
+                    hieuUngAI.timerDacTrungNguoi = (int)numParTimer.Value;
+                    hieuUngAI.minPARRong = (int)numParMinWidth.Value;
+                    hieuUngAI.maxPARRong = (int)numParMaxWidth.Value;
+                    hieuUngAI.minPARCao = (int)numParMinHeight.Value;
+                    hieuUngAI.maxPARCao = (int)numParMaxHeight.Value;
+                    hieuUngAI.PARRegions = parRegionPoints.Count == 0
+                        ? new List<ObjectPolygon>()
+                        : new List<ObjectPolygon> { new ObjectPolygon { tenPolygon = "Vùng PAR", regions = new List<Point_xy>(parRegionPoints) } };
                    
                     hieuUngAI.indexCamToanCanh = (int)numIndexCamToanCanh.Value;
                     hieuUngAI.timerKhuonMat = (int)numTGKM.Value;
                     hieuUngAI.timerBienSo = (int)numTGBS.Value;
-                    hieuUngAI.maSoDiemGS = (int)numIDDiemXuLy.Value;
-                    hieuUngAI.maSoHuongGS = (int)numHuongGiamSat.Value;
                     hieuUngAI.viTriCamera = txtTextOverlay.Text;
                     hieuUngAI.isHienLogo = chkHienLogo.Checked;
                     
@@ -645,6 +747,10 @@ namespace STM_AnNinh.Forms.Setup.Devices
                     }
                     hieuUngAI.linkGhiHinh = txtLinkGhiHinh.Text;
                     hieuUngAI.recordSeconds = (int)numRecordSeconds.Value;
+                    hieuUngAI.isGhiVideo = chkGhiVideo.Checked;
+                    // chỉ ghi khi ô được phép chọn; ô bị khóa (hãng/cổng không đủ điều kiện) thì giữ giá trị cũ
+                    if (chkQuaWeb.Enabled)
+                        hieuUngAI.isQuaWeb = chkQuaWeb.Checked;
                     if (cboStorageFolder.SelectedIndex >= 0)
                         hieuUngAI.storageFolder = storageChoices[cboStorageFolder.SelectedIndex];
 
@@ -654,8 +760,6 @@ namespace STM_AnNinh.Forms.Setup.Devices
                
                     currentCamera.DisplayMotionRegion = chkDisplayMotionRegions.Checked;
 
-                    currentCamera.IODevice = cbxChonIO1.SelectedIndex - 1;
-                    currentCamera.Output = cbxIODauRaDieuKhien1.SelectedIndex - 1;
 
                     currentCamera.CaptureMode = cbxCaptureMode.SelectedIndex;
 
@@ -1018,8 +1122,17 @@ namespace STM_AnNinh.Forms.Setup.Devices
         {
             bool show = ((CheckBox)sender).Checked;
             chkAreaShowRegion.Checked = chkLeaveShowRegion.Checked = show;
+            chkParShowRegion.Checked = show;
             if (currentCamera != null)
                 currentCamera.DisplayMotionPolygon = show;
+        }
+
+        // PAR dùng chung cờ DisplayMotionPolygon; chỉ đổi khi bấm, không đổi lúc nạp form.
+        private void chkParShowRegion_Click(object sender, EventArgs e)
+        {
+            if (currentCamera != null)
+                currentCamera.DisplayMotionPolygon = chkParShowRegion.Checked;
+            chkAreaShowRegion.Checked = chkLeaveShowRegion.Checked = chkParShowRegion.Checked;
         }
 
         private void chkFireLimitRegion_CheckedChanged(object sender, EventArgs e)
@@ -1048,6 +1161,39 @@ namespace STM_AnNinh.Forms.Setup.Devices
 
         private void btnLeaveDraw_Click(object sender, EventArgs e) =>
             DrawRegion(hieuUngAI_current.polyRoiDi, poly => hieuUngAI_current.polyRoiDi = poly);
+
+        // Một vùng duy nhất như các AI khác: mở cửa sổ vẽ vùng trên hình camera;
+        // vùng đang có được nạp sẵn để sửa/xóa (xóa = vẽ lại rồi bấm Đồng ý với vùng rỗng).
+        private void btnParDraw_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (currentCamera == null) return;
+                var current = new List<Point>();
+                foreach (var p in parRegionPoints) current.Add(new Point { X = p.x, Y = p.y });
+                using (var form = new frmVungHienThiGiamSat())
+                {
+                    form.CurrentCamera = currentCamera;
+                    form.polyGioiHan = current;
+                    if (form.ShowDialog(this) != DialogResult.OK) return;
+                    parRegionPoints = new List<Point_xy>();
+                    foreach (var p in form.polyGioiHan ?? new List<Point>())
+                        parRegionPoints.Add(new Point_xy { x = p.X, y = p.Y });
+                    CapNhatParVungInfo();
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(UserError.Text(ex));
+            }
+        }
+
+        private void CapNhatParVungInfo()
+        {
+            lblParVungInfo.Text = parRegionPoints.Count == 0
+                ? "Chưa có vùng: bấm Vẽ vùng để vẽ trên hình camera."
+                : string.Format("Đã có vùng ({0} điểm): {1}", parRegionPoints.Count, PARBoundingBoxTuPolygon(parRegionPoints));
+        }
 
         /// <summary>Mở cửa sổ vẽ vùng trên hình camera; bấm Đồng ý thì nhận vùng mới.</summary>
         private void DrawRegion(List<Point> current, Action<List<Point>> apply)

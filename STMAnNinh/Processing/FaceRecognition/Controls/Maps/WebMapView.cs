@@ -112,7 +112,7 @@ namespace STM_AnNinh.Controls.Maps
             }
         }
 
-        async void Move()
+        async new void Move()
         {
             try
             {

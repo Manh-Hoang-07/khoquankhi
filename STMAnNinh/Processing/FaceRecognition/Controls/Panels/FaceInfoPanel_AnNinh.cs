@@ -134,7 +134,6 @@ namespace STM_AnNinh.Controls.Panels
                 UiHelper.SetControlPropertyValue(labelThongTin, "BackColor", Color.Red);
         }
 
-        private int count = 0;
         public List<ObjectChiTietJson> listChiTietJsons = new List<ObjectChiTietJson>();
         public void setColor(Color color)
         {

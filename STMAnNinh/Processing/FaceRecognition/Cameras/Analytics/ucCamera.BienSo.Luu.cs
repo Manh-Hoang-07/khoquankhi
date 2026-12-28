@@ -391,12 +391,9 @@ namespace STM_AnNinh.Cameras
 
                             if (listLoaiXe != null && listLoaiXe.Count > 0)
                             {
-                                for (int j = 0; j < listLoaiXe.Count; j++)
-                                {
-                                    MauXe = listLoaiXe[j].mauxe;
-                                    DauXeDuoiXe = listLoaiXe[j].dauduoi;
-                                    break;
-                                }
+                                // chỉ dùng phần tử đầu tiên
+                                MauXe = listLoaiXe[0].mauxe;
+                                DauXeDuoiXe = listLoaiXe[0].dauduoi;
                             }
                         }
                     }

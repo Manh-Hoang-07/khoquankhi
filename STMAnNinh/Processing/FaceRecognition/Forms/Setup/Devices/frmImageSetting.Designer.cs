@@ -1,4 +1,4 @@
-﻿namespace STM_AnNinh.Forms.Setup.Devices
+namespace STM_AnNinh.Forms.Setup.Devices
 {
     partial class frmImageSetting
     {
@@ -140,6 +140,21 @@
             this.lblLeaveLockUnit = new System.Windows.Forms.Label();
             this.chkLeaveShowRegion = new System.Windows.Forms.CheckBox();
             this.btnLeaveDraw = new System.Windows.Forms.Button();
+            this.panelParConfig = new System.Windows.Forms.Panel();
+            this.lblParTimer = new System.Windows.Forms.Label();
+            this.numParTimer = new System.Windows.Forms.NumericUpDown();
+            this.lblParTimerUnit = new System.Windows.Forms.Label();
+            this.lblParMinWidth = new System.Windows.Forms.Label();
+            this.numParMinWidth = new System.Windows.Forms.NumericUpDown();
+            this.lblParMaxWidth = new System.Windows.Forms.Label();
+            this.numParMaxWidth = new System.Windows.Forms.NumericUpDown();
+            this.lblParMinHeight = new System.Windows.Forms.Label();
+            this.numParMinHeight = new System.Windows.Forms.NumericUpDown();
+            this.lblParMaxHeight = new System.Windows.Forms.Label();
+            this.numParMaxHeight = new System.Windows.Forms.NumericUpDown();
+            this.chkParShowRegion = new System.Windows.Forms.CheckBox();
+            this.btnParDraw = new System.Windows.Forms.Button();
+            this.lblParVungInfo = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.numCrowdMinPeople)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numCrowdInterval)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numCrowdLock)).BeginInit();
@@ -164,6 +179,11 @@
             ((System.ComponentModel.ISupportInitialize)(this.numFightHeight)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numLeaveInterval)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numLeaveLock)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numParTimer)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numParMinWidth)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numParMaxWidth)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numParMinHeight)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numParMaxHeight)).BeginInit();
             this.btnSelectFace = new System.Windows.Forms.Button();
             this.btnSelectPlate = new System.Windows.Forms.Button();
             this.btnSelectCrowd = new System.Windows.Forms.Button();
@@ -306,6 +326,9 @@
             this.tabCovered = new System.Windows.Forms.TabPage();
             this.tabFight = new System.Windows.Forms.TabPage();
             this.tabLeave = new System.Windows.Forms.TabPage();
+            this.tabPar = new System.Windows.Forms.TabPage();
+            this.chkNDNguoiPar = new System.Windows.Forms.CheckBox();
+            this.btnSelectPar = new System.Windows.Forms.Button();
             this.chkRoiViTri = new System.Windows.Forms.CheckBox();
             this.tabPage2 = new System.Windows.Forms.TabPage();
             this.groupBox6 = new System.Windows.Forms.Panel();
@@ -316,13 +339,6 @@
             this.cboStorageFolder = new System.Windows.Forms.ComboBox();
             this.lblStorageFolderHint = new System.Windows.Forms.Label();
             this.tabPage3 = new System.Windows.Forms.TabPage();
-            this.groupBox9 = new System.Windows.Forms.Panel();
-            this.hdr_groupBox9 = new System.Windows.Forms.Label();
-            this.line_groupBox9 = new System.Windows.Forms.Panel();
-            this.label32 = new System.Windows.Forms.Label();
-            this.cbxIODauRaDieuKhien1 = new System.Windows.Forms.ComboBox();
-            this.cbxChonIO1 = new System.Windows.Forms.ComboBox();
-            this.label31 = new System.Windows.Forms.Label();
             this.groupBox8 = new System.Windows.Forms.Panel();
             this.hdr_groupBox8 = new System.Windows.Forms.Label();
             this.line_groupBox8 = new System.Windows.Forms.Panel();
@@ -331,13 +347,9 @@
             this.lblGoiYLinkGhiHinh = new System.Windows.Forms.Label();
             this.lblRecordSeconds = new System.Windows.Forms.Label();
             this.numRecordSeconds = new System.Windows.Forms.NumericUpDown();
+            this.chkGhiVideo = new System.Windows.Forms.CheckBox();
+            this.chkQuaWeb = new System.Windows.Forms.CheckBox();
             this.label44 = new System.Windows.Forms.Label();
-            this.numGateID = new System.Windows.Forms.NumericUpDown();
-            this.numHuongGiamSat = new System.Windows.Forms.NumericUpDown();
-            this.label23 = new System.Windows.Forms.Label();
-            this.label26 = new System.Windows.Forms.Label();
-            this.numIDDiemXuLy = new System.Windows.Forms.NumericUpDown();
-            this.label10 = new System.Windows.Forms.Label();
             this.groupBox7 = new System.Windows.Forms.Panel();
             this.hdr_groupBox7 = new System.Windows.Forms.Label();
             this.line_groupBox7 = new System.Windows.Forms.Panel();
@@ -380,15 +392,12 @@
             this.tabCovered.SuspendLayout();
             this.tabFight.SuspendLayout();
             this.tabLeave.SuspendLayout();
+            this.tabPar.SuspendLayout();
             this.tabPage2.SuspendLayout();
             this.groupBox6.SuspendLayout();
             this.tabPage3.SuspendLayout();
-            this.groupBox9.SuspendLayout();
             this.groupBox8.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numGateID)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numHuongGiamSat)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numRecordSeconds)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numIDDiemXuLy)).BeginInit();
             this.groupBox7.SuspendLayout();
             this.panelFooter = new System.Windows.Forms.Panel();
             this.lineFooter = new System.Windows.Forms.Panel();
@@ -397,6 +406,7 @@
             // grbCameraInfo
             // 
             resources.ApplyResources(this.grbCameraInfo, "grbCameraInfo");
+            this.grbCameraInfo.Height = 256;
             this.grbCameraInfo.Controls.Add(this.cbxLuongHienThi);
             this.grbCameraInfo.Controls.Add(this.label3);
             this.grbCameraInfo.Controls.Add(this.label2);
@@ -411,6 +421,7 @@
             this.grbCameraInfo.Controls.Add(this.cbxFontColor);
             this.grbCameraInfo.Controls.Add(this.txtTextOverlay);
             this.grbCameraInfo.Controls.Add(this.label7);
+            this.grbCameraInfo.Controls.Add(this.chkQuaWeb);
             this.grbCameraInfo.Controls.Add(this.chkFlipX);
             this.grbCameraInfo.Controls.Add(this.chkFlipY);
             this.grbCameraInfo.Controls.Add(this.chkRotate);
@@ -814,16 +825,6 @@
             0,
             0});
             // 
-            // 
-            // 
-            // 
-            // 
-            // 
-            // 
-            // 
-            // 
-            // 
-            // 
             // numMaxKMRong
             // 
             resources.ApplyResources(this.numMaxKMRong, "numMaxKMRong");
@@ -1095,20 +1096,6 @@
             this.label42.Name = "label42";
             this.label42.Font = new System.Drawing.Font("Segoe UI", 9F);
             // 
-            // 
-            // 
-            // 
-            // 
-            // 
-            // 
-            // 
-            // 
-            // 
-            // 
-            // 
-            // 
-            // 
-            // 
             // label24
             // 
             resources.ApplyResources(this.label24, "label24");
@@ -1286,8 +1273,6 @@
             this.groupBox5.Controls.Add(this.line_groupBox5);
             this.groupBox5.TabStop = false;
             // 
-            // 
-            // 
             // groupBox2
             // 
             resources.ApplyResources(this.groupBox2, "groupBox2");
@@ -1384,6 +1369,9 @@
             resources.ApplyResources(this.groupBox4, "groupBox4");
             this.groupBox4.Name = "groupBox4";
             this.groupBox4.Font = new System.Drawing.Font("Segoe UI", 9F);
+            // Hàng PAR (thứ 11) nằm dưới hàng cuối Designer: nếu giữ chiều cao cũ
+            // thì hàng bị cắt ngoài panel và không nhìn thấy trong Designer.
+            this.groupBox4.Height = 372;
             this.groupBox4.Controls.Add(this.hdr_groupBox4);
             this.groupBox4.Controls.Add(this.line_groupBox4);
             this.groupBox4.TabStop = false;
@@ -1529,6 +1517,30 @@
             resources.ApplyResources(this.tabLeave, "tabLeave");
             this.tabLeave.Name = "tabLeave";
             // 
+            // tabPar
+            // 
+            resources.ApplyResources(this.tabPar, "tabPar");
+            this.tabPar.Name = "tabPar";
+            // 
+            // chkNDNguoiPar
+            // 
+            resources.ApplyResources(this.chkNDNguoiPar, "chkNDNguoiPar");
+            this.chkNDNguoiPar.Name = "chkNDNguoiPar";
+            this.chkNDNguoiPar.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.chkNDNguoiPar.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
+            this.chkNDNguoiPar.UseVisualStyleBackColor = true;
+            this.chkNDNguoiPar.Click += new System.EventHandler(this.chkFeature_Click);
+            // 
+            // btnSelectPar
+            // 
+            resources.ApplyResources(this.btnSelectPar, "btnSelectPar");
+            this.btnSelectPar.Name = "btnSelectPar";
+            this.btnSelectPar.BackColor = System.Drawing.Color.White;
+            this.btnSelectPar.FlatAppearance.BorderSize = 0;
+            this.btnSelectPar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnSelectPar.UseVisualStyleBackColor = false;
+            this.btnSelectPar.Click += new System.EventHandler(this.btnSelectFeature_Click);
+            // 
             // chkRoiViTri
             // 
             resources.ApplyResources(this.chkRoiViTri, "chkRoiViTri");
@@ -1537,8 +1549,6 @@
             this.chkRoiViTri.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
             this.chkRoiViTri.UseVisualStyleBackColor = true;
             this.chkRoiViTri.CheckedChanged += new System.EventHandler(this.checkBox1_CheckedChanged);
-            // 
-            // 
             // 
             // tabPage2
             // 
@@ -1551,6 +1561,7 @@
             // groupBox6
             // 
             resources.ApplyResources(this.groupBox6, "groupBox6");
+            this.groupBox6.Location = new System.Drawing.Point(3, 266);
             this.groupBox6.Controls.Add(this.label4);
             this.groupBox6.Controls.Add(this.picDownload);
             this.groupBox6.Controls.Add(this.lblThongTin);
@@ -1597,69 +1608,8 @@
             // 
             resources.ApplyResources(this.tabPage3, "tabPage3");
             this.tabPage3.BackColor = System.Drawing.Color.White;
-            this.tabPage3.Controls.Add(this.groupBox9);
             this.tabPage3.Controls.Add(this.groupBox8);
             this.tabPage3.Name = "tabPage3";
-            // 
-            // groupBox9
-            // 
-            resources.ApplyResources(this.groupBox9, "groupBox9");
-            this.groupBox9.Controls.Add(this.label32);
-            this.groupBox9.Controls.Add(this.cbxIODauRaDieuKhien1);
-            this.groupBox9.Controls.Add(this.cbxChonIO1);
-            this.groupBox9.Controls.Add(this.label31);
-            this.groupBox9.Name = "groupBox9";
-            this.groupBox9.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.groupBox9.Controls.Add(this.hdr_groupBox9);
-            this.groupBox9.Controls.Add(this.line_groupBox9);
-            this.groupBox9.TabStop = false;
-            // 
-            // label32
-            // 
-            resources.ApplyResources(this.label32, "label32");
-            this.label32.Name = "label32";
-            this.label32.Font = new System.Drawing.Font("Segoe UI", 9F);
-            // 
-            // cbxIODauRaDieuKhien1
-            // 
-            resources.ApplyResources(this.cbxIODauRaDieuKhien1, "cbxIODauRaDieuKhien1");
-            this.cbxIODauRaDieuKhien1.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cbxIODauRaDieuKhien1.FormattingEnabled = true;
-            this.cbxIODauRaDieuKhien1.Items.AddRange(new object[] {
-            resources.GetString("cbxIODauRaDieuKhien1.Items"),
-            resources.GetString("cbxIODauRaDieuKhien1.Items1"),
-            resources.GetString("cbxIODauRaDieuKhien1.Items2"),
-            resources.GetString("cbxIODauRaDieuKhien1.Items3"),
-            resources.GetString("cbxIODauRaDieuKhien1.Items4")});
-            this.cbxIODauRaDieuKhien1.Name = "cbxIODauRaDieuKhien1";
-            this.cbxIODauRaDieuKhien1.Font = new System.Drawing.Font("Segoe UI", 9F);
-            // 
-            // cbxChonIO1
-            // 
-            resources.ApplyResources(this.cbxChonIO1, "cbxChonIO1");
-            this.cbxChonIO1.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cbxChonIO1.FormattingEnabled = true;
-            this.cbxChonIO1.Items.AddRange(new object[] {
-            resources.GetString("cbxChonIO1.Items"),
-            resources.GetString("cbxChonIO1.Items1"),
-            resources.GetString("cbxChonIO1.Items2"),
-            resources.GetString("cbxChonIO1.Items3"),
-            resources.GetString("cbxChonIO1.Items4"),
-            resources.GetString("cbxChonIO1.Items5"),
-            resources.GetString("cbxChonIO1.Items6"),
-            resources.GetString("cbxChonIO1.Items7"),
-            resources.GetString("cbxChonIO1.Items8"),
-            resources.GetString("cbxChonIO1.Items9"),
-            resources.GetString("cbxChonIO1.Items10")});
-            this.cbxChonIO1.Name = "cbxChonIO1";
-            this.cbxChonIO1.Font = new System.Drawing.Font("Segoe UI", 9F);
-            // 
-            // label31
-            // 
-            resources.ApplyResources(this.label31, "label31");
-            this.label31.ForeColor = System.Drawing.Color.Crimson;
-            this.label31.Name = "label31";
-            this.label31.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             // 
             // groupBox8
             // 
@@ -1667,15 +1617,10 @@
             this.groupBox8.Controls.Add(this.txtLinkGhiHinh);
             this.groupBox8.Controls.Add(this.btnGoiYLinkGhiHinh);
             this.groupBox8.Controls.Add(this.lblGoiYLinkGhiHinh);
+            this.groupBox8.Controls.Add(this.chkGhiVideo);
             this.groupBox8.Controls.Add(this.lblRecordSeconds);
             this.groupBox8.Controls.Add(this.numRecordSeconds);
             this.groupBox8.Controls.Add(this.label44);
-            this.groupBox8.Controls.Add(this.numGateID);
-            this.groupBox8.Controls.Add(this.numHuongGiamSat);
-            this.groupBox8.Controls.Add(this.label23);
-            this.groupBox8.Controls.Add(this.label26);
-            this.groupBox8.Controls.Add(this.numIDDiemXuLy);
-            this.groupBox8.Controls.Add(this.label10);
             this.groupBox8.Name = "groupBox8";
             this.groupBox8.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.groupBox8.Controls.Add(this.hdr_groupBox8);
@@ -1692,23 +1637,19 @@
             //
             // btnGoiYLinkGhiHinh
             //
+            resources.ApplyResources(this.btnGoiYLinkGhiHinh, "btnGoiYLinkGhiHinh");
             this.btnGoiYLinkGhiHinh.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.btnGoiYLinkGhiHinh.Location = new System.Drawing.Point(472, 62);
             this.btnGoiYLinkGhiHinh.Name = "btnGoiYLinkGhiHinh";
-            this.btnGoiYLinkGhiHinh.Size = new System.Drawing.Size(75, 25);
-            this.btnGoiYLinkGhiHinh.Text = "Gợi ý";
             this.btnGoiYLinkGhiHinh.UseVisualStyleBackColor = true;
             this.btnGoiYLinkGhiHinh.Click += new System.EventHandler(this.btnGoiYLinkGhiHinh_Click);
             //
             // lblGoiYLinkGhiHinh
             //
+            resources.ApplyResources(this.lblGoiYLinkGhiHinh, "lblGoiYLinkGhiHinh");
             this.lblGoiYLinkGhiHinh.AutoSize = false;
             this.lblGoiYLinkGhiHinh.Font = new System.Drawing.Font("Segoe UI", 8.25F);
             this.lblGoiYLinkGhiHinh.ForeColor = System.Drawing.Color.DimGray;
-            this.lblGoiYLinkGhiHinh.Location = new System.Drawing.Point(167, 90);
             this.lblGoiYLinkGhiHinh.Name = "lblGoiYLinkGhiHinh";
-            this.lblGoiYLinkGhiHinh.Size = new System.Drawing.Size(380, 34);
-            this.lblGoiYLinkGhiHinh.Text = "Để trống: tự lấy theo nguồn camera (luồng đang xem, hoặc file video).\r\nMuốn ghi luồng khác thì nhập, vd: rtsp://admin:matkhau@192.168.1.64:554/Streaming/Channels/101";
             //
             // lblRecordSeconds
             //
@@ -1739,88 +1680,24 @@
             0,
             0});
             //
+            // chkGhiVideo
+            //
+            resources.ApplyResources(this.chkGhiVideo, "chkGhiVideo");
+            this.chkGhiVideo.Checked = true;
+            this.chkGhiVideo.Name = "chkGhiVideo";
+            this.chkGhiVideo.Font = new System.Drawing.Font("Segoe UI", 9F);
+            //
+            // chkQuaWeb
+            //
+            resources.ApplyResources(this.chkQuaWeb, "chkQuaWeb");
+            this.chkQuaWeb.Name = "chkQuaWeb";
+            this.chkQuaWeb.Font = new System.Drawing.Font("Segoe UI", 9F);
+            //
             // label44
             // 
             resources.ApplyResources(this.label44, "label44");
             this.label44.Name = "label44";
             this.label44.Font = new System.Drawing.Font("Segoe UI", 9F);
-            // 
-            // numGateID
-            // 
-            resources.ApplyResources(this.numGateID, "numGateID");
-            this.numGateID.Maximum = new decimal(new int[] {
-            100000000,
-            0,
-            0,
-            0});
-            this.numGateID.Minimum = new decimal(new int[] {
-            1,
-            0,
-            0,
-            -2147483648});
-            this.numGateID.Name = "numGateID";
-            this.numGateID.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.numGateID.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
-            this.numGateID.Value = new decimal(new int[] {
-            5,
-            0,
-            0,
-            0});
-            // 
-            // numHuongGiamSat
-            // 
-            resources.ApplyResources(this.numHuongGiamSat, "numHuongGiamSat");
-            this.numHuongGiamSat.Maximum = new decimal(new int[] {
-            10,
-            0,
-            0,
-            0});
-            this.numHuongGiamSat.Name = "numHuongGiamSat";
-            this.numHuongGiamSat.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.numHuongGiamSat.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
-            this.numHuongGiamSat.Value = new decimal(new int[] {
-            1,
-            0,
-            0,
-            0});
-            // 
-            // label23
-            // 
-            resources.ApplyResources(this.label23, "label23");
-            this.label23.ForeColor = System.Drawing.Color.Black;
-            this.label23.Name = "label23";
-            this.label23.Font = new System.Drawing.Font("Segoe UI", 9F);
-            // 
-            // label26
-            // 
-            resources.ApplyResources(this.label26, "label26");
-            this.label26.ForeColor = System.Drawing.Color.Black;
-            this.label26.Name = "label26";
-            this.label26.Font = new System.Drawing.Font("Segoe UI", 9F);
-            // 
-            // numIDDiemXuLy
-            // 
-            resources.ApplyResources(this.numIDDiemXuLy, "numIDDiemXuLy");
-            this.numIDDiemXuLy.Maximum = new decimal(new int[] {
-            10000000,
-            0,
-            0,
-            0});
-            this.numIDDiemXuLy.Name = "numIDDiemXuLy";
-            this.numIDDiemXuLy.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.numIDDiemXuLy.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
-            this.numIDDiemXuLy.Value = new decimal(new int[] {
-            1,
-            0,
-            0,
-            0});
-            // 
-            // label10
-            // 
-            resources.ApplyResources(this.label10, "label10");
-            this.label10.Name = "label10";
-            this.label10.Font = new System.Drawing.Font("Segoe UI", 9F);
-            // 
             // groupBox7
             // 
             resources.ApplyResources(this.groupBox7, "groupBox7");
@@ -1985,19 +1862,9 @@
             resources.ApplyResources(this.line_groupBox6, "line_groupBox6");
             this.line_groupBox6.Name = "line_groupBox6";
             //
-            // hdr_groupBox9
             //
-            this.hdr_groupBox9.AutoSize = true;
-            this.hdr_groupBox9.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.hdr_groupBox9.ForeColor = System.Drawing.Color.FromArgb(0, 79, 159);
-            resources.ApplyResources(this.hdr_groupBox9, "hdr_groupBox9");
-            this.hdr_groupBox9.Name = "hdr_groupBox9";
             //
-            // line_groupBox9
             //
-            this.line_groupBox9.BackColor = System.Drawing.Color.FromArgb(213, 216, 222);
-            resources.ApplyResources(this.line_groupBox9, "line_groupBox9");
-            this.line_groupBox9.Name = "line_groupBox9";
             //
             // hdr_groupBox8
             //
@@ -2203,6 +2070,8 @@
             this.groupBox4.Controls.Add(this.btnSelectFight);
             this.groupBox4.Controls.Add(this.chkRoiViTri);
             this.groupBox4.Controls.Add(this.btnSelectLeave);
+            this.groupBox4.Controls.Add(this.chkNDNguoiPar);
+            this.groupBox4.Controls.Add(this.btnSelectPar);
             // 
             // tabDetail
             // 
@@ -2216,6 +2085,7 @@
             this.tabDetail.Controls.Add(this.tabCovered);
             this.tabDetail.Controls.Add(this.tabFight);
             this.tabDetail.Controls.Add(this.tabLeave);
+            this.tabDetail.Controls.Add(this.tabPar);
             resources.ApplyResources(this.tabDetail, "tabDetail");
             this.tabDetail.Multiline = true;
             this.tabDetail.Name = "tabDetail";
@@ -2231,6 +2101,7 @@
             this.tabCovered.BackColor = System.Drawing.Color.White;
             this.tabFight.BackColor = System.Drawing.Color.White;
             this.tabLeave.BackColor = System.Drawing.Color.White;
+            this.tabPar.BackColor = System.Drawing.Color.White;
             this.panelDetail.Controls.Add(this.tabDetail);
             // 
             // panelFaceConfig
@@ -3098,6 +2969,136 @@
             this.btnLeaveDraw.UseVisualStyleBackColor = true;
             this.btnLeaveDraw.Click += new System.EventHandler(this.btnLeaveDraw_Click);
             // 
+            // panelParConfig
+            // 
+            resources.ApplyResources(this.panelParConfig, "panelParConfig");
+            this.panelParConfig.Name = "panelParConfig";
+            // 
+            // lblParTimer
+            // 
+            resources.ApplyResources(this.lblParTimer, "lblParTimer");
+            this.lblParTimer.Name = "lblParTimer";
+            // 
+            // numParTimer
+            // 
+            resources.ApplyResources(this.numParTimer, "numParTimer");
+            this.numParTimer.Name = "numParTimer";
+            this.numParTimer.Maximum = new decimal(new int[] {
+            60000,
+            0,
+            0,
+            0});
+            this.numParTimer.Value = new decimal(new int[] {
+            500,
+            0,
+            0,
+            0});
+            // 
+            // lblParTimerUnit
+            // 
+            resources.ApplyResources(this.lblParTimerUnit, "lblParTimerUnit");
+            this.lblParTimerUnit.Name = "lblParTimerUnit";
+            // 
+            // lblParMinWidth
+            // 
+            resources.ApplyResources(this.lblParMinWidth, "lblParMinWidth");
+            this.lblParMinWidth.Name = "lblParMinWidth";
+            // 
+            // numParMinWidth
+            // 
+            resources.ApplyResources(this.numParMinWidth, "numParMinWidth");
+            this.numParMinWidth.Name = "numParMinWidth";
+            this.numParMinWidth.Maximum = new decimal(new int[] {
+            10000,
+            0,
+            0,
+            0});
+            this.numParMinWidth.Value = new decimal(new int[] {
+            10,
+            0,
+            0,
+            0});
+            // 
+            // lblParMaxWidth
+            // 
+            resources.ApplyResources(this.lblParMaxWidth, "lblParMaxWidth");
+            this.lblParMaxWidth.Name = "lblParMaxWidth";
+            // 
+            // numParMaxWidth
+            // 
+            resources.ApplyResources(this.numParMaxWidth, "numParMaxWidth");
+            this.numParMaxWidth.Name = "numParMaxWidth";
+            this.numParMaxWidth.Maximum = new decimal(new int[] {
+            10000,
+            0,
+            0,
+            0});
+            this.numParMaxWidth.Value = new decimal(new int[] {
+            10000,
+            0,
+            0,
+            0});
+            // 
+            // lblParMinHeight
+            // 
+            resources.ApplyResources(this.lblParMinHeight, "lblParMinHeight");
+            this.lblParMinHeight.Name = "lblParMinHeight";
+            // 
+            // numParMinHeight
+            // 
+            resources.ApplyResources(this.numParMinHeight, "numParMinHeight");
+            this.numParMinHeight.Name = "numParMinHeight";
+            this.numParMinHeight.Maximum = new decimal(new int[] {
+            10000,
+            0,
+            0,
+            0});
+            this.numParMinHeight.Value = new decimal(new int[] {
+            10,
+            0,
+            0,
+            0});
+            // 
+            // lblParMaxHeight
+            // 
+            resources.ApplyResources(this.lblParMaxHeight, "lblParMaxHeight");
+            this.lblParMaxHeight.Name = "lblParMaxHeight";
+            // 
+            // numParMaxHeight
+            // 
+            resources.ApplyResources(this.numParMaxHeight, "numParMaxHeight");
+            this.numParMaxHeight.Name = "numParMaxHeight";
+            this.numParMaxHeight.Maximum = new decimal(new int[] {
+            10000,
+            0,
+            0,
+            0});
+            this.numParMaxHeight.Value = new decimal(new int[] {
+            10000,
+            0,
+            0,
+            0});
+            // 
+            // chkParShowRegion
+            // 
+            resources.ApplyResources(this.chkParShowRegion, "chkParShowRegion");
+            this.chkParShowRegion.Name = "chkParShowRegion";
+            this.chkParShowRegion.UseVisualStyleBackColor = true;
+            this.chkParShowRegion.Click += new System.EventHandler(this.chkParShowRegion_Click);
+            // 
+            // btnParDraw
+            // 
+            resources.ApplyResources(this.btnParDraw, "btnParDraw");
+            this.btnParDraw.Name = "btnParDraw";
+            this.btnParDraw.UseVisualStyleBackColor = true;
+            this.btnParDraw.Click += new System.EventHandler(this.btnParDraw_Click);
+            // 
+            // lblParVungInfo
+            // 
+            resources.ApplyResources(this.lblParVungInfo, "lblParVungInfo");
+            this.lblParVungInfo.Name = "lblParVungInfo";
+            this.lblParVungInfo.ForeColor = System.Drawing.Color.DimGray;
+            // 
             // o cau hinh canh bao tren tung tab
             // 
             this.tabCrowd.Controls.Add(this.panelCrowdConfig);
@@ -3209,6 +3210,21 @@
             this.panelLeaveConfig.Controls.Add(this.lblLeaveLockUnit);
             this.panelLeaveConfig.Controls.Add(this.chkLeaveShowRegion);
             this.panelLeaveConfig.Controls.Add(this.btnLeaveDraw);
+            this.tabPar.Controls.Add(this.panelParConfig);
+            this.panelParConfig.Controls.Add(this.lblParTimer);
+            this.panelParConfig.Controls.Add(this.numParTimer);
+            this.panelParConfig.Controls.Add(this.lblParTimerUnit);
+            this.panelParConfig.Controls.Add(this.lblParMinWidth);
+            this.panelParConfig.Controls.Add(this.numParMinWidth);
+            this.panelParConfig.Controls.Add(this.lblParMaxWidth);
+            this.panelParConfig.Controls.Add(this.numParMaxWidth);
+            this.panelParConfig.Controls.Add(this.lblParMinHeight);
+            this.panelParConfig.Controls.Add(this.numParMinHeight);
+            this.panelParConfig.Controls.Add(this.lblParMaxHeight);
+            this.panelParConfig.Controls.Add(this.numParMaxHeight);
+            this.panelParConfig.Controls.Add(this.chkParShowRegion);
+            this.panelParConfig.Controls.Add(this.btnParDraw);
+            this.panelParConfig.Controls.Add(this.lblParVungInfo);
             ((System.ComponentModel.ISupportInitialize)(this.numCrowdMinPeople)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numCrowdInterval)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numCrowdLock)).EndInit();
@@ -3233,6 +3249,11 @@
             ((System.ComponentModel.ISupportInitialize)(this.numFightHeight)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numLeaveInterval)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numLeaveLock)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numParTimer)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numParMinWidth)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numParMaxWidth)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numParMinHeight)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numParMaxHeight)).EndInit();
             // 
             // frmImageSetting
             // 
@@ -3310,18 +3331,15 @@
             this.tabFight.PerformLayout();
             this.tabLeave.ResumeLayout(false);
             this.tabLeave.PerformLayout();
+            this.tabPar.ResumeLayout(false);
+            this.tabPar.PerformLayout();
             this.tabPage2.ResumeLayout(false);
             this.groupBox6.ResumeLayout(false);
             this.groupBox6.PerformLayout();
             this.tabPage3.ResumeLayout(false);
-            this.groupBox9.ResumeLayout(false);
-            this.groupBox9.PerformLayout();
             this.groupBox8.ResumeLayout(false);
             this.groupBox8.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numGateID)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numHuongGiamSat)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numRecordSeconds)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numIDDiemXuLy)).EndInit();
             this.groupBox7.ResumeLayout(false);
             this.groupBox7.PerformLayout();
             this.ResumeLayout(false);
@@ -3334,8 +3352,6 @@
         private System.Windows.Forms.Panel line_groupBox7;
         private System.Windows.Forms.Label hdr_groupBox8;
         private System.Windows.Forms.Panel line_groupBox8;
-        private System.Windows.Forms.Label hdr_groupBox9;
-        private System.Windows.Forms.Panel line_groupBox9;
         private System.Windows.Forms.Label hdr_groupBox6;
         private System.Windows.Forms.Panel line_groupBox6;
         private System.Windows.Forms.Label hdr_groupBox4;
@@ -3568,6 +3584,21 @@
         private System.Windows.Forms.Label lblLeaveLockUnit;
         private System.Windows.Forms.CheckBox chkLeaveShowRegion;
         private System.Windows.Forms.Button btnLeaveDraw;
+        private System.Windows.Forms.Panel panelParConfig;
+        private System.Windows.Forms.Label lblParTimer;
+        private System.Windows.Forms.NumericUpDown numParTimer;
+        private System.Windows.Forms.Label lblParTimerUnit;
+        private System.Windows.Forms.Label lblParMinWidth;
+        private System.Windows.Forms.NumericUpDown numParMinWidth;
+        private System.Windows.Forms.Label lblParMaxWidth;
+        private System.Windows.Forms.NumericUpDown numParMaxWidth;
+        private System.Windows.Forms.Label lblParMinHeight;
+        private System.Windows.Forms.NumericUpDown numParMinHeight;
+        private System.Windows.Forms.Label lblParMaxHeight;
+        private System.Windows.Forms.NumericUpDown numParMaxHeight;
+        private System.Windows.Forms.CheckBox chkParShowRegion;
+        private System.Windows.Forms.Button btnParDraw;
+        private System.Windows.Forms.Label lblParVungInfo;
         private System.Windows.Forms.TabControl tabDetail;
         private System.Windows.Forms.Label lblDetailTitle;
         private System.Windows.Forms.Panel lineDetail;
@@ -3585,25 +3616,16 @@
         private System.Windows.Forms.CheckBox chkDisplayRecognitionRegion;
         private System.Windows.Forms.Panel groupBox10;
         private System.Windows.Forms.Label lblScoreQuydoi;
-        private System.Windows.Forms.Panel groupBox9;
-        private System.Windows.Forms.Label label32;
-        private System.Windows.Forms.ComboBox cbxIODauRaDieuKhien1;
-        private System.Windows.Forms.ComboBox cbxChonIO1;
-        private System.Windows.Forms.Label label31;
         private System.Windows.Forms.Panel groupBox8;
         private System.Windows.Forms.TextBox txtLinkGhiHinh;
         private System.Windows.Forms.Button btnGoiYLinkGhiHinh;
         private System.Windows.Forms.Label lblGoiYLinkGhiHinh;
         private System.Windows.Forms.Label label44;
-        private System.Windows.Forms.NumericUpDown numGateID;
-        private System.Windows.Forms.NumericUpDown numHuongGiamSat;
         private System.Windows.Forms.Label lblRecordSeconds;
         private System.Windows.Forms.NumericUpDown numRecordSeconds;
-        private System.Windows.Forms.Label label23;
-        private System.Windows.Forms.Label label26;
-        private System.Windows.Forms.NumericUpDown numIDDiemXuLy;
-        private System.Windows.Forms.Label label10;
         private System.Windows.Forms.CheckBox chkChayAi2;
+        private System.Windows.Forms.CheckBox chkGhiVideo;
+        private System.Windows.Forms.CheckBox chkQuaWeb;
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.NumericUpDown numCamID;
         private System.Windows.Forms.CheckBox chkRoiViTri;
@@ -3612,6 +3634,9 @@
         private System.Windows.Forms.TabPage tabFire;
         private System.Windows.Forms.TabPage tabCovered;
         private System.Windows.Forms.TabPage tabLeave;
+        private System.Windows.Forms.TabPage tabPar;
+        private System.Windows.Forms.CheckBox chkNDNguoiPar;
+        private System.Windows.Forms.Button btnSelectPar;
         private System.Windows.Forms.TabPage tabFight;
         private System.Windows.Forms.TabPage tabPlate;
         private System.Windows.Forms.TabPage tabArea;

@@ -118,16 +118,16 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <metadata name="folderBrowserDialog1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
-    <value>16, 20</value>
+    <value>146, 17</value>
   </metadata>
   <metadata name="openFileDialog1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
-    <value>185, 20</value>
+    <value>313, 17</value>
   </metadata>
   <data name="openFileDialog1.Filter" xml:space="preserve">
     <value>Alarm sound file|*.wav</value>
   </data>
   <metadata name="openFileDialog.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
-    <value>353, 19</value>
+    <value>452, 17</value>
   </metadata>
   <data name="openFileDialog.Filter" xml:space="preserve">
     <value>JPEG files|*.jpg|Bitmap files|*.bmp|GIF|*.gif|PNG|*.png|Icon file|*.ico</value>
@@ -250,7 +250,7 @@
     <value>163, 91</value>
   </data>
   <data name="txtTel.Size" type="System.Drawing.Size, System.Drawing">
-    <value>778, 20</value>
+    <value>778, 23</value>
   </data>
   <data name="txtTel.TabIndex" type="System.Int32, mscorlib">
     <value>23</value>
@@ -307,7 +307,7 @@
     <value>163, 64</value>
   </data>
   <data name="txtCompanyAddressReport.Size" type="System.Drawing.Size, System.Drawing">
-    <value>778, 20</value>
+    <value>778, 23</value>
   </data>
   <data name="txtCompanyAddressReport.TabIndex" type="System.Int32, mscorlib">
     <value>16</value>
@@ -331,7 +331,7 @@
     <value>163, 33</value>
   </data>
   <data name="txtCompanyNameReport.Size" type="System.Drawing.Size, System.Drawing">
-    <value>778, 20</value>
+    <value>778, 23</value>
   </data>
   <data name="txtCompanyNameReport.TabIndex" type="System.Int32, mscorlib">
     <value>15</value>
@@ -499,7 +499,7 @@
     <value>163, 122</value>
   </data>
   <data name="txtWebsite.Size" type="System.Drawing.Size, System.Drawing">
-    <value>778, 20</value>
+    <value>778, 23</value>
   </data>
   <data name="txtWebsite.TabIndex" type="System.Int32, mscorlib">
     <value>18</value>
@@ -589,7 +589,7 @@
     <value>163, 29</value>
   </data>
   <data name="txtCompanyName.Size" type="System.Drawing.Size, System.Drawing">
-    <value>778, 20</value>
+    <value>778, 23</value>
   </data>
   <data name="txtCompanyName.TabIndex" type="System.Int32, mscorlib">
     <value>3</value>
@@ -613,7 +613,7 @@
     <value>163, 60</value>
   </data>
   <data name="txtCompanyAddress.Size" type="System.Drawing.Size, System.Drawing">
-    <value>778, 20</value>
+    <value>778, 23</value>
   </data>
   <data name="txtCompanyAddress.TabIndex" type="System.Int32, mscorlib">
     <value>4</value>
@@ -799,13 +799,13 @@
     <value>0</value>
   </data>
   <data name="tabPageCompany.Location" type="System.Drawing.Point, System.Drawing">
-    <value>4, 24</value>
+    <value>4, 22</value>
   </data>
   <data name="tabPageCompany.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>3, 3, 3, 3</value>
   </data>
   <data name="tabPageCompany.Size" type="System.Drawing.Size, System.Drawing">
-    <value>989, 590</value>
+    <value>192, 74</value>
   </data>
   <data name="tabPageCompany.TabIndex" type="System.Int32, mscorlib">
     <value>3</value>
@@ -823,7 +823,7 @@
     <value>tabElasticSearch</value>
   </data>
   <data name="&gt;&gt;tabPageCompany.ZOrder" xml:space="preserve">
-    <value>4</value>
+    <value>5</value>
   </data>
   <data name="btnTestSound.Location" type="System.Drawing.Point, System.Drawing">
     <value>200, 99</value>
@@ -893,6 +893,90 @@
   </data>
   <data name="&gt;&gt;btnChonAmThanh.ZOrder" xml:space="preserve">
     <value>9</value>
+  </data>
+  <data name="lblDuongDanVlc.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="lblDuongDanVlc.Location" type="System.Drawing.Point, System.Drawing">
+    <value>19, 29</value>
+  </data>
+  <data name="lblDuongDanVlc.Size" type="System.Drawing.Size, System.Drawing">
+    <value>93, 15</value>
+  </data>
+  <data name="lblDuongDanVlc.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="lblDuongDanVlc.Text" xml:space="preserve">
+    <value>Đường dẫn VLC:</value>
+  </data>
+  <data name="&gt;&gt;lblDuongDanVlc.Name" xml:space="preserve">
+    <value>lblDuongDanVlc</value>
+  </data>
+  <data name="&gt;&gt;lblDuongDanVlc.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lblDuongDanVlc.Parent" xml:space="preserve">
+    <value>groupBox2</value>
+  </data>
+  <data name="&gt;&gt;lblDuongDanVlc.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="txtDuongDanVlc.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left, Right</value>
+  </data>
+  <data name="txtDuongDanVlc.Location" type="System.Drawing.Point, System.Drawing">
+    <value>118, 26</value>
+  </data>
+  <data name="txtDuongDanVlc.Size" type="System.Drawing.Size, System.Drawing">
+    <value>1527, 23</value>
+  </data>
+  <data name="txtDuongDanVlc.TabIndex" type="System.Int32, mscorlib">
+    <value>1</value>
+  </data>
+  <metadata name="toolTipOption.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>17, 17</value>
+  </metadata>
+  <data name="txtDuongDanVlc.ToolTip" xml:space="preserve">
+    <value>Để trống thì tự tìm vlc.exe trong Program Files.</value>
+  </data>
+  <data name="&gt;&gt;txtDuongDanVlc.Name" xml:space="preserve">
+    <value>txtDuongDanVlc</value>
+  </data>
+  <data name="&gt;&gt;txtDuongDanVlc.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;txtDuongDanVlc.Parent" xml:space="preserve">
+    <value>groupBox2</value>
+  </data>
+  <data name="&gt;&gt;txtDuongDanVlc.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="btnChonVlc.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Right</value>
+  </data>
+  <data name="btnChonVlc.Location" type="System.Drawing.Point, System.Drawing">
+    <value>1651, 25</value>
+  </data>
+  <data name="btnChonVlc.Size" type="System.Drawing.Size, System.Drawing">
+    <value>85, 25</value>
+  </data>
+  <data name="btnChonVlc.TabIndex" type="System.Int32, mscorlib">
+    <value>2</value>
+  </data>
+  <data name="btnChonVlc.Text" xml:space="preserve">
+    <value>Chọn...</value>
+  </data>
+  <data name="&gt;&gt;btnChonVlc.Name" xml:space="preserve">
+    <value>btnChonVlc</value>
+  </data>
+  <data name="&gt;&gt;btnChonVlc.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;btnChonVlc.Parent" xml:space="preserve">
+    <value>groupBox2</value>
+  </data>
+  <data name="&gt;&gt;btnChonVlc.ZOrder" xml:space="preserve">
+    <value>2</value>
   </data>
   <data name="label32.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -1248,11 +1332,14 @@
   <data name="&gt;&gt;hdr_groupBox13.ZOrder" xml:space="preserve">
     <value>11</value>
   </data>
+  <data name="line_groupBox13.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left, Right</value>
+  </data>
   <data name="line_groupBox13.Location" type="System.Drawing.Point, System.Drawing">
     <value>6, 17</value>
   </data>
   <data name="line_groupBox13.Size" type="System.Drawing.Size, System.Drawing">
-    <value>408, 1</value>
+    <value>414, 1</value>
   </data>
   <data name="line_groupBox13.TabIndex" type="System.Int32, mscorlib">
     <value>306</value>
@@ -1296,6 +1383,9 @@
   <data name="&gt;&gt;groupBox13.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
+  <data name="groupBox2.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left, Right</value>
+  </data>
   <data name="chkAutoStartWithWindows.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
@@ -1306,7 +1396,7 @@
     <value>NoControl</value>
   </data>
   <data name="chkAutoStartWithWindows.Location" type="System.Drawing.Point, System.Drawing">
-    <value>17, 36</value>
+    <value>17, 58</value>
   </data>
   <data name="chkAutoStartWithWindows.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>4, 4, 4, 4</value>
@@ -1330,7 +1420,7 @@
     <value>groupBox2</value>
   </data>
   <data name="&gt;&gt;chkAutoStartWithWindows.ZOrder" xml:space="preserve">
-    <value>0</value>
+    <value>3</value>
   </data>
   <data name="hdr_groupBox2.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -1360,13 +1450,16 @@
     <value>groupBox2</value>
   </data>
   <data name="&gt;&gt;hdr_groupBox2.ZOrder" xml:space="preserve">
-    <value>1</value>
+    <value>4</value>
+  </data>
+  <data name="line_groupBox2.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left, Right</value>
   </data>
   <data name="line_groupBox2.Location" type="System.Drawing.Point, System.Drawing">
     <value>6, 17</value>
   </data>
   <data name="line_groupBox2.Size" type="System.Drawing.Size, System.Drawing">
-    <value>949, 1</value>
+    <value>1752, 1</value>
   </data>
   <data name="line_groupBox2.TabIndex" type="System.Int32, mscorlib">
     <value>77</value>
@@ -1381,16 +1474,16 @@
     <value>groupBox2</value>
   </data>
   <data name="&gt;&gt;line_groupBox2.ZOrder" xml:space="preserve">
-    <value>2</value>
+    <value>5</value>
   </data>
   <data name="groupBox2.Font" type="System.Drawing.Font, System.Drawing">
     <value>Segoe UI, 9pt</value>
   </data>
   <data name="groupBox2.Location" type="System.Drawing.Point, System.Drawing">
-    <value>14, 304</value>
+    <value>14, 332</value>
   </data>
   <data name="groupBox2.Size" type="System.Drawing.Size, System.Drawing">
-    <value>961, 72</value>
+    <value>1758, 108</value>
   </data>
   <data name="groupBox2.TabIndex" type="System.Int32, mscorlib">
     <value>62</value>
@@ -1474,7 +1567,7 @@
     <value>Segoe UI, 9pt</value>
   </data>
   <data name="btnIoModule.Location" type="System.Drawing.Point, System.Drawing">
-    <value>230, 101</value>
+    <value>230, 135</value>
   </data>
   <data name="btnIoModule.Size" type="System.Drawing.Size, System.Drawing">
     <value>100, 27</value>
@@ -1500,6 +1593,66 @@
   <data name="&gt;&gt;btnIoModule.ZOrder" xml:space="preserve">
     <value>2</value>
   </data>
+  <data name="btnSMS.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Segoe UI, 9pt</value>
+  </data>
+  <data name="btnSMS.Location" type="System.Drawing.Point, System.Drawing">
+    <value>230, 101</value>
+  </data>
+  <data name="btnSMS.Size" type="System.Drawing.Size, System.Drawing">
+    <value>100, 27</value>
+  </data>
+  <data name="btnSMS.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="btnSMS.Text" xml:space="preserve">
+    <value>Thiết lập</value>
+  </data>
+  <data name="btnSMS.Visible" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="&gt;&gt;btnSMS.Name" xml:space="preserve">
+    <value>btnSMS</value>
+  </data>
+  <data name="&gt;&gt;btnSMS.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;btnSMS.Parent" xml:space="preserve">
+    <value>grpNotify</value>
+  </data>
+  <data name="&gt;&gt;btnSMS.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <data name="chkSMS.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="chkSMS.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Segoe UI, 9pt</value>
+  </data>
+  <data name="chkSMS.Location" type="System.Drawing.Point, System.Drawing">
+    <value>17, 104</value>
+  </data>
+  <data name="chkSMS.Size" type="System.Drawing.Size, System.Drawing">
+    <value>145, 19</value>
+  </data>
+  <data name="chkSMS.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="chkSMS.Text" xml:space="preserve">
+    <value>Gửi cảnh báo qua SMS</value>
+  </data>
+  <data name="&gt;&gt;chkSMS.Name" xml:space="preserve">
+    <value>chkSMS</value>
+  </data>
+  <data name="&gt;&gt;chkSMS.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;chkSMS.Parent" xml:space="preserve">
+    <value>grpNotify</value>
+  </data>
+  <data name="&gt;&gt;chkSMS.ZOrder" xml:space="preserve">
+    <value>4</value>
+  </data>
   <data name="chkIoModule.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
@@ -1507,10 +1660,10 @@
     <value>Segoe UI, 9pt</value>
   </data>
   <data name="chkIoModule.Location" type="System.Drawing.Point, System.Drawing">
-    <value>17, 104</value>
+    <value>17, 138</value>
   </data>
   <data name="chkIoModule.Size" type="System.Drawing.Size, System.Drawing">
-    <value>195, 19</value>
+    <value>151, 19</value>
   </data>
   <data name="chkIoModule.TabIndex" type="System.Int32, mscorlib">
     <value>3</value>
@@ -1528,7 +1681,7 @@
     <value>grpNotify</value>
   </data>
   <data name="&gt;&gt;chkIoModule.ZOrder" xml:space="preserve">
-    <value>3</value>
+    <value>5</value>
   </data>
   <data name="chkZalo.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -1558,7 +1711,7 @@
     <value>grpNotify</value>
   </data>
   <data name="&gt;&gt;chkZalo.ZOrder" xml:space="preserve">
-    <value>4</value>
+    <value>6</value>
   </data>
   <data name="chkEmail.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -1588,7 +1741,7 @@
     <value>grpNotify</value>
   </data>
   <data name="&gt;&gt;chkEmail.ZOrder" xml:space="preserve">
-    <value>5</value>
+    <value>7</value>
   </data>
   <data name="chkDaySuKienLenMQTT.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -1600,7 +1753,7 @@
     <value>NoControl</value>
   </data>
   <data name="chkDaySuKienLenMQTT.Location" type="System.Drawing.Point, System.Drawing">
-    <value>17, 138</value>
+    <value>17, 172</value>
   </data>
   <data name="chkDaySuKienLenMQTT.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>4, 4, 4, 4</value>
@@ -1624,7 +1777,7 @@
     <value>grpNotify</value>
   </data>
   <data name="&gt;&gt;chkDaySuKienLenMQTT.ZOrder" xml:space="preserve">
-    <value>6</value>
+    <value>8</value>
   </data>
   <data name="hdr_grpNotify.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -1654,7 +1807,10 @@
     <value>grpNotify</value>
   </data>
   <data name="&gt;&gt;hdr_grpNotify.ZOrder" xml:space="preserve">
-    <value>7</value>
+    <value>9</value>
+  </data>
+  <data name="line_grpNotify.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left, Right</value>
   </data>
   <data name="line_grpNotify.Location" type="System.Drawing.Point, System.Drawing">
     <value>6, 17</value>
@@ -1675,7 +1831,7 @@
     <value>grpNotify</value>
   </data>
   <data name="&gt;&gt;line_grpNotify.ZOrder" xml:space="preserve">
-    <value>8</value>
+    <value>10</value>
   </data>
   <data name="grpNotify.Font" type="System.Drawing.Font, System.Drawing">
     <value>Segoe UI, 9pt</value>
@@ -1684,7 +1840,7 @@
     <value>460, 12</value>
   </data>
   <data name="grpNotify.Size" type="System.Drawing.Size, System.Drawing">
-    <value>515, 170</value>
+    <value>515, 204</value>
   </data>
   <data name="grpNotify.TabIndex" type="System.Int32, mscorlib">
     <value>300</value>
@@ -1703,6 +1859,9 @@
   </data>
   <data name="&gt;&gt;grpNotify.ZOrder" xml:space="preserve">
     <value>2</value>
+  </data>
+  <data name="grpMap.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left, Right</value>
   </data>
   <data name="radMapOffline.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -1908,11 +2067,14 @@
   <data name="&gt;&gt;hdr_grpMap.ZOrder" xml:space="preserve">
     <value>7</value>
   </data>
+  <data name="line_grpMap.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left, Right</value>
+  </data>
   <data name="line_grpMap.Location" type="System.Drawing.Point, System.Drawing">
     <value>6, 17</value>
   </data>
   <data name="line_grpMap.Size" type="System.Drawing.Size, System.Drawing">
-    <value>949, 1</value>
+    <value>1752, 1</value>
   </data>
   <data name="line_grpMap.TabIndex" type="System.Int32, mscorlib">
     <value>8</value>
@@ -1933,10 +2095,10 @@
     <value>Segoe UI, 9pt</value>
   </data>
   <data name="grpMap.Location" type="System.Drawing.Point, System.Drawing">
-    <value>14, 196</value>
+    <value>14, 224</value>
   </data>
   <data name="grpMap.Size" type="System.Drawing.Size, System.Drawing">
-    <value>961, 96</value>
+    <value>1758, 96</value>
   </data>
   <data name="grpMap.TabIndex" type="System.Int32, mscorlib">
     <value>301</value>
@@ -2500,13 +2662,13 @@
     <value>1</value>
   </data>
   <data name="tabStorage.Location" type="System.Drawing.Point, System.Drawing">
-    <value>4, 24</value>
+    <value>4, 22</value>
   </data>
   <data name="tabStorage.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>3, 3, 3, 3</value>
   </data>
   <data name="tabStorage.Size" type="System.Drawing.Size, System.Drawing">
-    <value>989, 590</value>
+    <value>192, 74</value>
   </data>
   <data name="tabStorage.TabIndex" type="System.Int32, mscorlib">
     <value>2</value>
@@ -3823,57 +3985,6 @@
   <data name="&gt;&gt;chkGomNhomDoiChieuGiong.ZOrder" xml:space="preserve">
     <value>5</value>
   </data>
-  <data name="chkSMS.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="chkSMS.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Segoe UI, 9pt</value>
-  </data>
-  <data name="chkSMS.Location" type="System.Drawing.Point, System.Drawing">
-    <value>14, 33</value>
-  </data>
-  <data name="chkSMS.Size" type="System.Drawing.Size, System.Drawing">
-    <value>104, 24</value>
-  </data>
-  <data name="chkSMS.TabIndex" type="System.Int32, mscorlib">
-    <value>0</value>
-  </data>
-  <data name="chkSMS.Text" xml:space="preserve">
-    <value>Gửi cảnh báo qua SMS</value>
-  </data>
-  <data name="chkSMS.Visible" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="&gt;&gt;chkSMS.Name" xml:space="preserve">
-    <value>chkSMS</value>
-  </data>
-  <data name="&gt;&gt;chkSMS.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="btnSMS.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Segoe UI, 9pt</value>
-  </data>
-  <data name="btnSMS.Location" type="System.Drawing.Point, System.Drawing">
-    <value>240, 30</value>
-  </data>
-  <data name="btnSMS.Size" type="System.Drawing.Size, System.Drawing">
-    <value>80, 25</value>
-  </data>
-  <data name="btnSMS.TabIndex" type="System.Int32, mscorlib">
-    <value>0</value>
-  </data>
-  <data name="btnSMS.Text" xml:space="preserve">
-    <value>Thiết lập</value>
-  </data>
-  <data name="btnSMS.Visible" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
-  <data name="&gt;&gt;btnSMS.Name" xml:space="preserve">
-    <value>btnSMS</value>
-  </data>
-  <data name="&gt;&gt;btnSMS.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
   <data name="hdr_grpAlertDisplay.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
@@ -3950,10 +4061,10 @@
     <value>0</value>
   </data>
   <data name="tabDisplay.Location" type="System.Drawing.Point, System.Drawing">
-    <value>4, 24</value>
+    <value>4, 22</value>
   </data>
   <data name="tabDisplay.Size" type="System.Drawing.Size, System.Drawing">
-    <value>989, 590</value>
+    <value>192, 74</value>
   </data>
   <data name="tabDisplay.TabIndex" type="System.Int32, mscorlib">
     <value>1</value>
@@ -4043,7 +4154,7 @@
     <value>4, 4, 4, 4</value>
   </data>
   <data name="txtAPIFaceIP.Size" type="System.Drawing.Size, System.Drawing">
-    <value>140, 25</value>
+    <value>140, 23</value>
   </data>
   <data name="txtAPIFaceIP.TabIndex" type="System.Int32, mscorlib">
     <value>153</value>
@@ -4094,7 +4205,7 @@
     <value>430, 8</value>
   </data>
   <data name="txtAPIFaceKey.Size" type="System.Drawing.Size, System.Drawing">
-    <value>150, 25</value>
+    <value>150, 23</value>
   </data>
   <data name="txtAPIFaceKey.TabIndex" type="System.Int32, mscorlib">
     <value>148</value>
@@ -4142,7 +4253,7 @@
     <value>626, 8</value>
   </data>
   <data name="txtFacePath.Size" type="System.Drawing.Size, System.Drawing">
-    <value>270, 25</value>
+    <value>270, 23</value>
   </data>
   <data name="txtFacePath.TabIndex" type="System.Int32, mscorlib">
     <value>156</value>
@@ -4250,7 +4361,7 @@
     <value>4, 4, 4, 4</value>
   </data>
   <data name="txtAPIFaceEmotionIP.Size" type="System.Drawing.Size, System.Drawing">
-    <value>140, 25</value>
+    <value>140, 23</value>
   </data>
   <data name="txtAPIFaceEmotionIP.TabIndex" type="System.Int32, mscorlib">
     <value>153</value>
@@ -4301,7 +4412,7 @@
     <value>430, 8</value>
   </data>
   <data name="txtAPIFaceEmotionKey.Size" type="System.Drawing.Size, System.Drawing">
-    <value>150, 25</value>
+    <value>150, 23</value>
   </data>
   <data name="txtAPIFaceEmotionKey.TabIndex" type="System.Int32, mscorlib">
     <value>148</value>
@@ -4349,7 +4460,7 @@
     <value>626, 8</value>
   </data>
   <data name="txtFaceEmotionPath.Size" type="System.Drawing.Size, System.Drawing">
-    <value>270, 25</value>
+    <value>270, 23</value>
   </data>
   <data name="txtFaceEmotionPath.TabIndex" type="System.Int32, mscorlib">
     <value>159</value>
@@ -4433,7 +4544,7 @@
     <value>serviceHeaderFace</value>
   </data>
   <data name="&gt;&gt;serviceHeaderFace.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.Panels.ucServiceHeader, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>STM_AnNinh.Controls.Panels.ucServiceHeader, CMS-AIS, Version=12.5.0.0, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="&gt;&gt;serviceHeaderFace.Parent" xml:space="preserve">
     <value>tabFace</value>
@@ -5096,7 +5207,7 @@
     <value>4, 4, 4, 4</value>
   </data>
   <data name="txtAPIBienSoIP.Size" type="System.Drawing.Size, System.Drawing">
-    <value>140, 25</value>
+    <value>140, 23</value>
   </data>
   <data name="txtAPIBienSoIP.TabIndex" type="System.Int32, mscorlib">
     <value>153</value>
@@ -5147,7 +5258,7 @@
     <value>430, 8</value>
   </data>
   <data name="txtAPIBienSoKey.Size" type="System.Drawing.Size, System.Drawing">
-    <value>150, 25</value>
+    <value>150, 23</value>
   </data>
   <data name="txtAPIBienSoKey.TabIndex" type="System.Int32, mscorlib">
     <value>148</value>
@@ -5195,7 +5306,7 @@
     <value>626, 8</value>
   </data>
   <data name="txtBienSoPath.Size" type="System.Drawing.Size, System.Drawing">
-    <value>270, 25</value>
+    <value>270, 23</value>
   </data>
   <data name="txtBienSoPath.TabIndex" type="System.Int32, mscorlib">
     <value>159</value>
@@ -5279,7 +5390,7 @@
     <value>serviceHeaderPlate</value>
   </data>
   <data name="&gt;&gt;serviceHeaderPlate.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.Panels.ucServiceHeader, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>STM_AnNinh.Controls.Panels.ucServiceHeader, CMS-AIS, Version=12.5.0.0, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="&gt;&gt;serviceHeaderPlate.Parent" xml:space="preserve">
     <value>tabPlate</value>
@@ -5426,7 +5537,7 @@
     <value>4, 4, 4, 4</value>
   </data>
   <data name="txtAPIVuKhiIP.Size" type="System.Drawing.Size, System.Drawing">
-    <value>140, 25</value>
+    <value>140, 23</value>
   </data>
   <data name="txtAPIVuKhiIP.TabIndex" type="System.Int32, mscorlib">
     <value>153</value>
@@ -5477,7 +5588,7 @@
     <value>430, 8</value>
   </data>
   <data name="txtAPIVuKhiKey.Size" type="System.Drawing.Size, System.Drawing">
-    <value>150, 25</value>
+    <value>150, 23</value>
   </data>
   <data name="txtAPIVuKhiKey.TabIndex" type="System.Int32, mscorlib">
     <value>148</value>
@@ -5525,7 +5636,7 @@
     <value>626, 8</value>
   </data>
   <data name="txtVuKhiPath.Size" type="System.Drawing.Size, System.Drawing">
-    <value>270, 25</value>
+    <value>270, 23</value>
   </data>
   <data name="txtVuKhiPath.TabIndex" type="System.Int32, mscorlib">
     <value>159</value>
@@ -5609,7 +5720,7 @@
     <value>serviceHeaderFireSmoke</value>
   </data>
   <data name="&gt;&gt;serviceHeaderFireSmoke.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.Panels.ucServiceHeader, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>STM_AnNinh.Controls.Panels.ucServiceHeader, CMS-AIS, Version=12.5.0.0, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="&gt;&gt;serviceHeaderFireSmoke.Parent" xml:space="preserve">
     <value>tabFireSmoke</value>
@@ -5684,7 +5795,7 @@
     <value>serviceHeaderWeapon</value>
   </data>
   <data name="&gt;&gt;serviceHeaderWeapon.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.Panels.ucServiceHeader, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>STM_AnNinh.Controls.Panels.ucServiceHeader, CMS-AIS, Version=12.5.0.0, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="&gt;&gt;serviceHeaderWeapon.Parent" xml:space="preserve">
     <value>tabWeapon</value>
@@ -5726,7 +5837,7 @@
     <value>196, 8</value>
   </data>
   <data name="txtWeaponIP.Size" type="System.Drawing.Size, System.Drawing">
-    <value>140, 25</value>
+    <value>140, 23</value>
   </data>
   <data name="txtWeaponIP.TabIndex" type="System.Int32, mscorlib">
     <value>1</value>
@@ -5771,7 +5882,7 @@
     <value>430, 8</value>
   </data>
   <data name="txtWeaponKey.Size" type="System.Drawing.Size, System.Drawing">
-    <value>150, 25</value>
+    <value>150, 23</value>
   </data>
   <data name="txtWeaponKey.TabIndex" type="System.Int32, mscorlib">
     <value>3</value>
@@ -5813,7 +5924,7 @@
     <value>626, 8</value>
   </data>
   <data name="txtWeaponPath.Size" type="System.Drawing.Size, System.Drawing">
-    <value>270, 25</value>
+    <value>270, 23</value>
   </data>
   <data name="txtWeaponPath.TabIndex" type="System.Int32, mscorlib">
     <value>5</value>
@@ -5963,7 +6074,7 @@
     <value>4, 4, 4, 4</value>
   </data>
   <data name="txtAPIHeadIP.Size" type="System.Drawing.Size, System.Drawing">
-    <value>140, 25</value>
+    <value>140, 23</value>
   </data>
   <data name="txtAPIHeadIP.TabIndex" type="System.Int32, mscorlib">
     <value>153</value>
@@ -6014,7 +6125,7 @@
     <value>430, 8</value>
   </data>
   <data name="txtAPIHeadKey.Size" type="System.Drawing.Size, System.Drawing">
-    <value>150, 25</value>
+    <value>150, 23</value>
   </data>
   <data name="txtAPIHeadKey.TabIndex" type="System.Int32, mscorlib">
     <value>148</value>
@@ -6062,7 +6173,7 @@
     <value>626, 8</value>
   </data>
   <data name="txtHeadPath.Size" type="System.Drawing.Size, System.Drawing">
-    <value>270, 25</value>
+    <value>270, 23</value>
   </data>
   <data name="txtHeadPath.TabIndex" type="System.Int32, mscorlib">
     <value>159</value>
@@ -6146,7 +6257,7 @@
     <value>serviceHeaderCrowd</value>
   </data>
   <data name="&gt;&gt;serviceHeaderCrowd.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.Panels.ucServiceHeader, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>STM_AnNinh.Controls.Panels.ucServiceHeader, CMS-AIS, Version=12.5.0.0, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="&gt;&gt;serviceHeaderCrowd.Parent" xml:space="preserve">
     <value>tabCrowd</value>
@@ -6221,7 +6332,7 @@
     <value>serviceHeaderRestrictedArea</value>
   </data>
   <data name="&gt;&gt;serviceHeaderRestrictedArea.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.Panels.ucServiceHeader, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>STM_AnNinh.Controls.Panels.ucServiceHeader, CMS-AIS, Version=12.5.0.0, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="&gt;&gt;serviceHeaderRestrictedArea.Parent" xml:space="preserve">
     <value>tabRestrictedArea</value>
@@ -6263,7 +6374,7 @@
     <value>196, 8</value>
   </data>
   <data name="txtPersonIPRestrictedArea.Size" type="System.Drawing.Size, System.Drawing">
-    <value>140, 25</value>
+    <value>140, 23</value>
   </data>
   <data name="txtPersonIPRestrictedArea.TabIndex" type="System.Int32, mscorlib">
     <value>1</value>
@@ -6308,7 +6419,7 @@
     <value>430, 8</value>
   </data>
   <data name="txtPersonKeyRestrictedArea.Size" type="System.Drawing.Size, System.Drawing">
-    <value>150, 25</value>
+    <value>150, 23</value>
   </data>
   <data name="txtPersonKeyRestrictedArea.TabIndex" type="System.Int32, mscorlib">
     <value>3</value>
@@ -6350,7 +6461,7 @@
     <value>626, 8</value>
   </data>
   <data name="txtPersonPathRestrictedArea.Size" type="System.Drawing.Size, System.Drawing">
-    <value>270, 25</value>
+    <value>270, 23</value>
   </data>
   <data name="txtPersonPathRestrictedArea.TabIndex" type="System.Int32, mscorlib">
     <value>5</value>
@@ -6500,7 +6611,7 @@
     <value>4, 4, 4, 4</value>
   </data>
   <data name="txtAPIPoseIP.Size" type="System.Drawing.Size, System.Drawing">
-    <value>140, 25</value>
+    <value>140, 23</value>
   </data>
   <data name="txtAPIPoseIP.TabIndex" type="System.Int32, mscorlib">
     <value>153</value>
@@ -6551,7 +6662,7 @@
     <value>430, 8</value>
   </data>
   <data name="txtAPIPoseKey.Size" type="System.Drawing.Size, System.Drawing">
-    <value>150, 25</value>
+    <value>150, 23</value>
   </data>
   <data name="txtAPIPoseKey.TabIndex" type="System.Int32, mscorlib">
     <value>148</value>
@@ -6599,7 +6710,7 @@
     <value>626, 8</value>
   </data>
   <data name="txtPosePath.Size" type="System.Drawing.Size, System.Drawing">
-    <value>270, 25</value>
+    <value>270, 23</value>
   </data>
   <data name="txtPosePath.TabIndex" type="System.Int32, mscorlib">
     <value>159</value>
@@ -6683,7 +6794,7 @@
     <value>serviceHeaderFall</value>
   </data>
   <data name="&gt;&gt;serviceHeaderFall.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.Panels.ucServiceHeader, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>STM_AnNinh.Controls.Panels.ucServiceHeader, CMS-AIS, Version=12.5.0.0, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="&gt;&gt;serviceHeaderFall.Parent" xml:space="preserve">
     <value>tabFall</value>
@@ -6725,7 +6836,7 @@
     <value>196, 8</value>
   </data>
   <data name="txtPersonIPFall.Size" type="System.Drawing.Size, System.Drawing">
-    <value>140, 25</value>
+    <value>140, 23</value>
   </data>
   <data name="txtPersonIPFall.TabIndex" type="System.Int32, mscorlib">
     <value>1</value>
@@ -6770,7 +6881,7 @@
     <value>430, 8</value>
   </data>
   <data name="txtPersonKeyFall.Size" type="System.Drawing.Size, System.Drawing">
-    <value>150, 25</value>
+    <value>150, 23</value>
   </data>
   <data name="txtPersonKeyFall.TabIndex" type="System.Int32, mscorlib">
     <value>3</value>
@@ -6812,7 +6923,7 @@
     <value>626, 8</value>
   </data>
   <data name="txtPersonPathFall.Size" type="System.Drawing.Size, System.Drawing">
-    <value>270, 25</value>
+    <value>270, 23</value>
   </data>
   <data name="txtPersonPathFall.TabIndex" type="System.Int32, mscorlib">
     <value>5</value>
@@ -6962,7 +7073,7 @@
     <value>4, 4, 4, 4</value>
   </data>
   <data name="txtAPIDanhNhauIP.Size" type="System.Drawing.Size, System.Drawing">
-    <value>140, 25</value>
+    <value>140, 23</value>
   </data>
   <data name="txtAPIDanhNhauIP.TabIndex" type="System.Int32, mscorlib">
     <value>153</value>
@@ -7013,7 +7124,7 @@
     <value>430, 8</value>
   </data>
   <data name="txtAPIDanhNhauKey.Size" type="System.Drawing.Size, System.Drawing">
-    <value>150, 25</value>
+    <value>150, 23</value>
   </data>
   <data name="txtAPIDanhNhauKey.TabIndex" type="System.Int32, mscorlib">
     <value>148</value>
@@ -7061,7 +7172,7 @@
     <value>626, 8</value>
   </data>
   <data name="txtDanhNhauPath.Size" type="System.Drawing.Size, System.Drawing">
-    <value>270, 25</value>
+    <value>270, 23</value>
   </data>
   <data name="txtDanhNhauPath.TabIndex" type="System.Int32, mscorlib">
     <value>159</value>
@@ -7145,7 +7256,7 @@
     <value>serviceHeaderFight</value>
   </data>
   <data name="&gt;&gt;serviceHeaderFight.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.Panels.ucServiceHeader, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>STM_AnNinh.Controls.Panels.ucServiceHeader, CMS-AIS, Version=12.5.0.0, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="&gt;&gt;serviceHeaderFight.Parent" xml:space="preserve">
     <value>tabFight</value>
@@ -7220,7 +7331,7 @@
     <value>serviceHeaderLeftPosition</value>
   </data>
   <data name="&gt;&gt;serviceHeaderLeftPosition.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.Panels.ucServiceHeader, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>STM_AnNinh.Controls.Panels.ucServiceHeader, CMS-AIS, Version=12.5.0.0, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="&gt;&gt;serviceHeaderLeftPosition.Parent" xml:space="preserve">
     <value>tabLeftPosition</value>
@@ -7262,7 +7373,7 @@
     <value>196, 8</value>
   </data>
   <data name="txtPersonIPLeftPosition.Size" type="System.Drawing.Size, System.Drawing">
-    <value>140, 25</value>
+    <value>140, 23</value>
   </data>
   <data name="txtPersonIPLeftPosition.TabIndex" type="System.Int32, mscorlib">
     <value>1</value>
@@ -7307,7 +7418,7 @@
     <value>430, 8</value>
   </data>
   <data name="txtPersonKeyLeftPosition.Size" type="System.Drawing.Size, System.Drawing">
-    <value>150, 25</value>
+    <value>150, 23</value>
   </data>
   <data name="txtPersonKeyLeftPosition.TabIndex" type="System.Int32, mscorlib">
     <value>3</value>
@@ -7349,7 +7460,7 @@
     <value>626, 8</value>
   </data>
   <data name="txtPersonPathLeftPosition.Size" type="System.Drawing.Size, System.Drawing">
-    <value>270, 25</value>
+    <value>270, 23</value>
   </data>
   <data name="txtPersonPathLeftPosition.TabIndex" type="System.Int32, mscorlib">
     <value>5</value>
@@ -7510,6 +7621,282 @@
   <data name="&gt;&gt;tabCameraTamper.ZOrder" xml:space="preserve">
     <value>9</value>
   </data>
+  <data name="lblSvcPAR.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Segoe UI, 9pt, style=Bold</value>
+  </data>
+  <data name="lblSvcPAR.Location" type="System.Drawing.Point, System.Drawing">
+    <value>8, 0</value>
+  </data>
+  <data name="lblSvcPAR.Size" type="System.Drawing.Size, System.Drawing">
+    <value>180, 46</value>
+  </data>
+  <data name="lblSvcPAR.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="lblSvcPAR.Text" xml:space="preserve">
+    <value>Người toàn thân (PAR)</value>
+  </data>
+  <data name="lblSvcPAR.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="&gt;&gt;lblSvcPAR.Name" xml:space="preserve">
+    <value>lblSvcPAR</value>
+  </data>
+  <data name="&gt;&gt;lblSvcPAR.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lblSvcPAR.Parent" xml:space="preserve">
+    <value>groupBoxPar</value>
+  </data>
+  <data name="&gt;&gt;lblSvcPAR.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="txtParIP.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Segoe UI, 9pt</value>
+  </data>
+  <data name="txtParIP.Location" type="System.Drawing.Point, System.Drawing">
+    <value>196, 8</value>
+  </data>
+  <data name="txtParIP.Size" type="System.Drawing.Size, System.Drawing">
+    <value>140, 23</value>
+  </data>
+  <data name="txtParIP.TabIndex" type="System.Int32, mscorlib">
+    <value>161</value>
+  </data>
+  <data name="txtParIP.Text" xml:space="preserve">
+    <value>127.0.0.1</value>
+  </data>
+  <data name="&gt;&gt;txtParIP.Name" xml:space="preserve">
+    <value>txtParIP</value>
+  </data>
+  <data name="&gt;&gt;txtParIP.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;txtParIP.Parent" xml:space="preserve">
+    <value>groupBoxPar</value>
+  </data>
+  <data name="&gt;&gt;txtParIP.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="numParPort.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Segoe UI, 9pt</value>
+  </data>
+  <data name="numParPort.Location" type="System.Drawing.Point, System.Drawing">
+    <value>344, 8</value>
+  </data>
+  <data name="numParPort.Size" type="System.Drawing.Size, System.Drawing">
+    <value>78, 23</value>
+  </data>
+  <data name="numParPort.TabIndex" type="System.Int32, mscorlib">
+    <value>162</value>
+  </data>
+  <data name="&gt;&gt;numParPort.Name" xml:space="preserve">
+    <value>numParPort</value>
+  </data>
+  <data name="&gt;&gt;numParPort.Type" xml:space="preserve">
+    <value>System.Windows.Forms.NumericUpDown, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;numParPort.Parent" xml:space="preserve">
+    <value>groupBoxPar</value>
+  </data>
+  <data name="&gt;&gt;numParPort.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="txtParKey.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Segoe UI, 9pt</value>
+  </data>
+  <data name="txtParKey.Location" type="System.Drawing.Point, System.Drawing">
+    <value>430, 8</value>
+  </data>
+  <data name="txtParKey.Size" type="System.Drawing.Size, System.Drawing">
+    <value>150, 23</value>
+  </data>
+  <data name="txtParKey.TabIndex" type="System.Int32, mscorlib">
+    <value>163</value>
+  </data>
+  <data name="&gt;&gt;txtParKey.Name" xml:space="preserve">
+    <value>txtParKey</value>
+  </data>
+  <data name="&gt;&gt;txtParKey.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;txtParKey.Parent" xml:space="preserve">
+    <value>groupBoxPar</value>
+  </data>
+  <data name="&gt;&gt;txtParKey.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <data name="btnParKey.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="btnParKey.Location" type="System.Drawing.Point, System.Drawing">
+    <value>584, 8</value>
+  </data>
+  <data name="btnParKey.Size" type="System.Drawing.Size, System.Drawing">
+    <value>34, 25</value>
+  </data>
+  <data name="btnParKey.TabIndex" type="System.Int32, mscorlib">
+    <value>164</value>
+  </data>
+  <data name="&gt;&gt;btnParKey.Name" xml:space="preserve">
+    <value>btnParKey</value>
+  </data>
+  <data name="&gt;&gt;btnParKey.Type" xml:space="preserve">
+    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
+  </data>
+  <data name="&gt;&gt;btnParKey.Parent" xml:space="preserve">
+    <value>groupBoxPar</value>
+  </data>
+  <data name="&gt;&gt;btnParKey.ZOrder" xml:space="preserve">
+    <value>4</value>
+  </data>
+  <data name="txtParPath.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Segoe UI, 9pt</value>
+  </data>
+  <data name="txtParPath.Location" type="System.Drawing.Point, System.Drawing">
+    <value>626, 8</value>
+  </data>
+  <data name="txtParPath.Size" type="System.Drawing.Size, System.Drawing">
+    <value>270, 23</value>
+  </data>
+  <data name="txtParPath.TabIndex" type="System.Int32, mscorlib">
+    <value>165</value>
+  </data>
+  <data name="&gt;&gt;txtParPath.Name" xml:space="preserve">
+    <value>txtParPath</value>
+  </data>
+  <data name="&gt;&gt;txtParPath.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;txtParPath.Parent" xml:space="preserve">
+    <value>groupBoxPar</value>
+  </data>
+  <data name="&gt;&gt;txtParPath.ZOrder" xml:space="preserve">
+    <value>5</value>
+  </data>
+  <data name="btnBrowseParPath.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="btnBrowseParPath.Location" type="System.Drawing.Point, System.Drawing">
+    <value>900, 8</value>
+  </data>
+  <data name="btnBrowseParPath.Size" type="System.Drawing.Size, System.Drawing">
+    <value>34, 25</value>
+  </data>
+  <data name="btnBrowseParPath.TabIndex" type="System.Int32, mscorlib">
+    <value>166</value>
+  </data>
+  <data name="&gt;&gt;btnBrowseParPath.Name" xml:space="preserve">
+    <value>btnBrowseParPath</value>
+  </data>
+  <data name="&gt;&gt;btnBrowseParPath.Type" xml:space="preserve">
+    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
+  </data>
+  <data name="&gt;&gt;btnBrowseParPath.Parent" xml:space="preserve">
+    <value>groupBoxPar</value>
+  </data>
+  <data name="&gt;&gt;btnBrowseParPath.ZOrder" xml:space="preserve">
+    <value>6</value>
+  </data>
+  <data name="groupBoxPar.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 30</value>
+  </data>
+  <data name="groupBoxPar.Size" type="System.Drawing.Size, System.Drawing">
+    <value>940, 46</value>
+  </data>
+  <data name="groupBoxPar.TabIndex" type="System.Int32, mscorlib">
+    <value>330</value>
+  </data>
+  <data name="groupBoxPar.Text" xml:space="preserve">
+    <value>Service PAR</value>
+  </data>
+  <data name="&gt;&gt;groupBoxPar.Name" xml:space="preserve">
+    <value>groupBoxPar</value>
+  </data>
+  <data name="&gt;&gt;groupBoxPar.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;groupBoxPar.Parent" xml:space="preserve">
+    <value>tabPar</value>
+  </data>
+  <data name="&gt;&gt;groupBoxPar.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="serviceHeaderPar.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Segoe UI, 9pt</value>
+  </data>
+  <data name="serviceHeaderPar.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
+  </data>
+  <data name="serviceHeaderPar.Size" type="System.Drawing.Size, System.Drawing">
+    <value>949, 30</value>
+  </data>
+  <data name="serviceHeaderPar.TabIndex" type="System.Int32, mscorlib">
+    <value>331</value>
+  </data>
+  <data name="&gt;&gt;serviceHeaderPar.Name" xml:space="preserve">
+    <value>serviceHeaderPar</value>
+  </data>
+  <data name="&gt;&gt;serviceHeaderPar.Type" xml:space="preserve">
+    <value>STM_AnNinh.Controls.Panels.ucServiceHeader, CMS-AIS, Version=12.5.0.0, Culture=neutral, PublicKeyToken=null</value>
+  </data>
+  <data name="&gt;&gt;serviceHeaderPar.Parent" xml:space="preserve">
+    <value>tabPar</value>
+  </data>
+  <data name="&gt;&gt;serviceHeaderPar.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="lblNotePar.Location" type="System.Drawing.Point, System.Drawing">
+    <value>8, 84</value>
+  </data>
+  <data name="lblNotePar.Size" type="System.Drawing.Size, System.Drawing">
+    <value>930, 34</value>
+  </data>
+  <data name="lblNotePar.TabIndex" type="System.Int32, mscorlib">
+    <value>332</value>
+  </data>
+  <data name="lblNotePar.Text" xml:space="preserve">
+    <value>Thông số cảnh báo (vùng giám sát, khoảng cách giữa hai cảnh báo...) cài riêng cho từng camera ở Thiết lập camera.</value>
+  </data>
+  <data name="lblNotePar.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="&gt;&gt;lblNotePar.Name" xml:space="preserve">
+    <value>lblNotePar</value>
+  </data>
+  <data name="&gt;&gt;lblNotePar.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lblNotePar.Parent" xml:space="preserve">
+    <value>tabPar</value>
+  </data>
+  <data name="&gt;&gt;lblNotePar.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="tabPar.Location" type="System.Drawing.Point, System.Drawing">
+    <value>4, 22</value>
+  </data>
+  <data name="tabPar.Size" type="System.Drawing.Size, System.Drawing">
+    <value>949, 518</value>
+  </data>
+  <data name="tabPar.TabIndex" type="System.Int32, mscorlib">
+    <value>10</value>
+  </data>
+  <data name="tabPar.Text" xml:space="preserve">
+    <value>AI người (PAR)</value>
+  </data>
+  <data name="&gt;&gt;tabPar.Name" xml:space="preserve">
+    <value>tabPar</value>
+  </data>
+  <data name="&gt;&gt;tabPar.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TabPage, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;tabPar.Parent" xml:space="preserve">
+    <value>tabFeatures</value>
+  </data>
+  <data name="&gt;&gt;tabPar.ZOrder" xml:space="preserve">
+    <value>10</value>
+  </data>
   <data name="tabFeatures.Location" type="System.Drawing.Point, System.Drawing">
     <value>16, 38</value>
   </data>
@@ -7532,13 +7919,13 @@
     <value>1</value>
   </data>
   <data name="tabPage3.Location" type="System.Drawing.Point, System.Drawing">
-    <value>4, 24</value>
+    <value>4, 22</value>
   </data>
   <data name="tabPage3.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>3, 3, 3, 3</value>
   </data>
   <data name="tabPage3.Size" type="System.Drawing.Size, System.Drawing">
-    <value>989, 590</value>
+    <value>192, 74</value>
   </data>
   <data name="tabPage3.TabIndex" type="System.Int32, mscorlib">
     <value>6</value>
@@ -7573,6 +7960,18 @@
   <data name="ucVmsShare.TabIndex" type="System.Int32, mscorlib">
     <value>0</value>
   </data>
+  <data name="&gt;&gt;ucVmsShare.Name" xml:space="preserve">
+    <value>ucVmsShare</value>
+  </data>
+  <data name="&gt;&gt;ucVmsShare.Type" xml:space="preserve">
+    <value>STM_AnNinh.Controls.Vms.ucVmsShare, CMS-AIS, Version=12.5.0.0, Culture=neutral, PublicKeyToken=null</value>
+  </data>
+  <data name="&gt;&gt;ucVmsShare.Parent" xml:space="preserve">
+    <value>tabVmsShare</value>
+  </data>
+  <data name="&gt;&gt;ucVmsShare.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
   <data name="tabVmsShare.Location" type="System.Drawing.Point, System.Drawing">
     <value>4, 24</value>
   </data>
@@ -7584,6 +7983,18 @@
   </data>
   <data name="tabVmsShare.Text" xml:space="preserve">
     <value>Chia sẻ dữ liệu VMS</value>
+  </data>
+  <data name="&gt;&gt;tabVmsShare.Name" xml:space="preserve">
+    <value>tabVmsShare</value>
+  </data>
+  <data name="&gt;&gt;tabVmsShare.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TabPage, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;tabVmsShare.Parent" xml:space="preserve">
+    <value>tabElasticSearch</value>
+  </data>
+  <data name="&gt;&gt;tabVmsShare.ZOrder" xml:space="preserve">
+    <value>4</value>
   </data>
   <data name="tabElasticSearch.Font" type="System.Drawing.Font, System.Drawing">
     <value>Segoe UI, 9pt</value>
@@ -8807,7 +9218,7 @@
     <value>108, 12</value>
   </data>
   <data name="txtIPMayTinh.Size" type="System.Drawing.Size, System.Drawing">
-    <value>202, 20</value>
+    <value>202, 23</value>
   </data>
   <data name="txtIPMayTinh.TabIndex" type="System.Int32, mscorlib">
     <value>314</value>
@@ -11194,6 +11605,12 @@
   </data>
   <data name="&gt;&gt;openFileDialog.Type" xml:space="preserve">
     <value>System.Windows.Forms.OpenFileDialog, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;toolTipOption.Name" xml:space="preserve">
+    <value>toolTipOption</value>
+  </data>
+  <data name="&gt;&gt;toolTipOption.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ToolTip, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;colStorageFolder.Name" xml:space="preserve">
     <value>colStorageFolder</value>

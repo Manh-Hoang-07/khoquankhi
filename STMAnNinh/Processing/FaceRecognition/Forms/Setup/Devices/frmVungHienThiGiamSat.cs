@@ -165,11 +165,24 @@ namespace STM_AnNinh.Forms.Setup.Devices
 
         private void btnOK_Click(object sender, EventArgs e)
         {
-            ReadSelectedData();
-
-            if (m_aPolygon_anhLon != null && m_aPolygon_anhLon.Count() >= 3)
+            // Vẽ đủ >= 3 điểm mới: ReadSelectedData chuyển điểm click sang mảng ảnh lớn.
+            // Nếu không đủ điểm, ReadSelectedData chỉ hiện cảnh báo và giữ nguyên trạng
+            // thái đã vẽ (m_aPolygon_anhLon) — không ghi vùng mới, nhưng cũng không làm
+            // mất vùng vừa "Xóa" rồi.
+            if (m_alSelectedPts.Count >= 3)
             {
-                polyGioiHan = m_aPolygon_anhLon.ToList();
+                ReadSelectedData();
+                if (m_aPolygon_anhLon != null && m_aPolygon_anhLon.Count() >= 3)
+                    polyGioiHan = m_aPolygon_anhLon.ToList();
+            }
+            else if (m_alSelectedPts.Count == 0 && m_aPolygon != null && m_aPolygon.Length == 0)
+            {
+                // Đã bấm "Xóa" (btnClean) rồi Lưu: xóa thật, không giữ vùng cũ.
+                polyGioiHan = new List<Point>();
+            }
+            else
+            {
+                ReadSelectedData();
             }
 
             STM_AnNinh.Core.Logging.ActivityLog.Record("camera", "camera.layout", "Lưu vùng hiển thị giám sát", permission: "camera.manage");

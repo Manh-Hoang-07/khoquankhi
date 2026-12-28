@@ -7,6 +7,7 @@ const CHUC_NANG = {
     bienSo:    ['event_report.view'],                      // báo cáo biển số
     khuonMat:  ['event_report.view'],                      // báo cáo khuôn mặt
     anNinh:    ['event_report.view'],                      // báo cáo an ninh
+    nguoi:     ['event_report.view'],                      // báo cáo người (PAR) — ES tblpar_yyyy_MM
     doiChieu:  ['match_report.view'],                      // thông tin đối tượng trùng khớp, danh sách đối tượng, tìm theo ảnh
     suaBienSo: ['event_report.update'],                    // sửa biển số
     statistics: ['statistics_report.view', 'event_report.view']  // trang thống kê (CSDL cũ chưa có quyền statistics_report.view)
@@ -18,6 +19,7 @@ const BAT = {
     suaBienSo: features.enabled('LicensePlate'),
     khuonMat:  features.enabled('FaceRecognition'),
     anNinh:    ENABLED_AI_TYPES.length > 0,
+    nguoi:     features.enabled('PersonDetection'),
     // không có loại nào bật thì thống kê không có gì để xem (như phần mềm: ReportSource.AnyEnabled)
     statistics: features.enabled('LicensePlate') || features.enabled('FaceRecognition') || ENABLED_AI_TYPES.length > 0
 };

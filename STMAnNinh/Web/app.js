@@ -23,6 +23,7 @@ var express     = require("express"),
 var indexRoutes = require("./routes/index"),
     biensoRoutes = require("./routes/bienso"),
     anninhRoutes = require("./routes/anninh"),
+    nguoiRoutes = require("./routes/nguoi"),
     khuonmatRoutes = require("./routes/khuonmat"),
     statisticsRoutes = require("./routes/statistics")
 
@@ -149,6 +150,7 @@ app.use(require("./middleware/reportQuery"));
 app.use("/", indexRoutes);
 app.use("/", biensoRoutes);
 app.use("/", anninhRoutes);
+app.use("/", nguoiRoutes);
 app.use("/", khuonmatRoutes);
 app.use("/", statisticsRoutes);
 app.use(require("./routes/apidocs"));

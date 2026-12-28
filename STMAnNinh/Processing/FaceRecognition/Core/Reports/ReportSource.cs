@@ -7,7 +7,7 @@ using STM_AnNinh.Core.Common;
 namespace STM_AnNinh.Core.Reports
 {
     /// <summary>Nơi chứa dữ liệu: biển số ở Elasticsearch, cảnh báo AI ở tbl_events, khuôn mặt ở tbl_face_events.</summary>
-    public enum SourceKind { Plate, Ai, Face }
+    public enum SourceKind { Plate, Ai, Face, Person }
 
     /// <summary>Một loại sự kiện chọn được trên báo cáo.</summary>
     public sealed class ReportSource
@@ -36,6 +36,7 @@ namespace STM_AnNinh.Core.Reports
         public static readonly ReportSource Weapon = new ReportSource("weapon", SourceKind.Ai, EventTypes.Weapon, "Vũ khí", "Weapon");
         public static readonly ReportSource CameraTamper = new ReportSource("camera_tamper", SourceKind.Ai, EventTypes.CameraTamper, "Camera bị che", "Camera tamper");
         public static readonly ReportSource Face = new ReportSource("face", SourceKind.Face, 0, "Khuôn mặt", "Face");
+        public static readonly ReportSource Person = new ReportSource("person", SourceKind.Person, 0, "Người (PAR)", "Person (PAR)");
 
         /// <summary>Các loại cảnh báo AI riêng lẻ, theo thứ tự mã.</summary>
         public static readonly ReportSource[] AiTypes = { FireSmoke, Crowd, RestrictedArea, Fight, Fall, Weapon, CameraTamper };
@@ -56,6 +57,7 @@ namespace STM_AnNinh.Core.Reports
                 {
                     case SourceKind.Plate: return StaticPool.isCoBienSo;
                     case SourceKind.Face: return StaticPool.isCoKhuonMat;
+                    case SourceKind.Person: return StaticPool.isCoNguoiPar;
                 }
                 if (AiType == EventTypes.FireSmoke) return StaticPool.isCoKhoiChay;
                 if (AiType == EventTypes.Crowd) return StaticPool.isCoDamDong;
@@ -77,7 +79,7 @@ namespace STM_AnNinh.Core.Reports
         /// <summary>Có ít nhất một loại sự kiện đang bật (không thì báo cáo sự kiện / ảnh / thống kê không có gì để chọn).</summary>
         public static bool AnyEnabled()
         {
-            return StaticPool.isCoBienSo || StaticPool.isCoKhuonMat || EnabledAiTypes().Count > 0;
+            return StaticPool.isCoBienSo || StaticPool.isCoKhuonMat || StaticPool.isCoNguoiPar || EnabledAiTypes().Count > 0;
         }
 
         /// <summary>Danh sách để chọn trên báo cáo sự kiện / ảnh: ẩn biển số, khuôn mặt nếu tính năng đó đang tắt.</summary>
@@ -89,6 +91,7 @@ namespace STM_AnNinh.Core.Reports
             if (ai.Count > 1) list.Add(AllAi);
             list.AddRange(ai);
             if (StaticPool.isCoKhuonMat) list.Add(Face);
+            if (StaticPool.isCoNguoiPar) list.Add(Person);
             return list;
         }
 
@@ -99,6 +102,7 @@ namespace STM_AnNinh.Core.Reports
             if (StaticPool.isCoBienSo) list.Add(Plate);
             list.AddRange(EnabledAiTypes());
             if (StaticPool.isCoKhuonMat) list.Add(Face);
+            if (StaticPool.isCoNguoiPar) list.Add(Person);
             return list;
         }
     }

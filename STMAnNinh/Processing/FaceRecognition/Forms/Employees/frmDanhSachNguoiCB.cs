@@ -402,7 +402,6 @@ namespace STM_AnNinh.Forms.Employees
         #endregion
 
         private int tongsoBanGhi = 0;
-        private bool isStopTaiDuLieu = false;
         private EmployeeFilter currentFilter = null;
         private DataTable currentDataTable = new DataTable();
         private void btnFind_Click(object sender, EventArgs e)
@@ -433,7 +432,6 @@ namespace STM_AnNinh.Forms.Employees
 
                     currentFilter = filter;
 
-                    isStopTaiDuLieu = true;
                     tongsoBanGhi = 0;
                     toolStripPaging.Enabled = false;
                     currentDataTable = new DataTable();
@@ -444,7 +442,6 @@ namespace STM_AnNinh.Forms.Employees
                     {
                         toolStripPaging.Enabled = true;
                         pagesCount = Convert.ToInt32(Math.Ceiling(tongsoBanGhi * 1.0 / pageRows));
-                        isStopTaiDuLieu = false;
 
                         currentDataTable = AppState.Database.Try(() => AppState.configs.Repo.Employees.Search(currentFilter), (DataTable)null);
                         if (currentDataTable == null)

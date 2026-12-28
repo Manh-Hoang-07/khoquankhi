@@ -8,6 +8,7 @@ using STM_AnNinh.Core;
 using STM_AnNinh.Core.Reports;
 using STM_AnNinh.Models.Users;
 using STM_AnNinh.Forms.Reports.Common;
+using STM_AnNinh.Forms.Records;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Logging;
 
@@ -48,6 +49,22 @@ namespace STM_AnNinh.Forms.Main
         private void miBC_ThongKe_Click(object sender, EventArgs e) => ShowReport(null, () => new StatisticsReportForm());
         private void icbHT_NhatKy_Click(object sender, EventArgs e) => ShowReport(sender, () => new ActivityLogReportForm());
         private void miHT_NhatKy_Click(object sender, EventArgs e) => ShowReport(null, () => new ActivityLogReportForm());
+
+        ToolStripMenuItem miBC_NguoiPar;
+
+        /// <summary>Thêm mục "Tra cứu người (PAR)" vào menu Báo cáo khi PersonDetection bật.
+        /// Tạo qua code để không sửa Designer/resource có sẵn.</summary>
+        void EnsureParMenuItem()
+        {
+            if (miBC_NguoiPar != null) return;
+            miBC_NguoiPar = new ToolStripMenuItem(ReportText.T("Tra cứu người (PAR)", "Person (PAR) search"));
+            miBC_NguoiPar.Click += (s, e) => ShowReport(null, () => new frmTraCuuNguoi());
+            int idx = msReport.DropDownItems.IndexOf(miBC_ThongKe);
+            if (idx >= 0) msReport.DropDownItems.Insert(idx + 1, miBC_NguoiPar);
+            else msReport.DropDownItems.Add(miBC_NguoiPar);
+        }
+
+        private void miBC_NguoiPar_Click(object sender, EventArgs e) => ShowReport(null, () => new frmTraCuuNguoi());
 
         void ToggleReportMenu(object sender)
         {
@@ -141,6 +158,12 @@ namespace STM_AnNinh.Forms.Main
 
             msReport.Enabled = ev || img || st;
             ShowIf(icbBaoCao, msReport.Enabled);
+
+            // Tra cứu người (PAR): chỉ khi bật PersonDetection + quyền xem báo cáo sự kiện.
+            bool par = StaticPool.isCoNguoiPar && evPerm;
+            if (par) EnsureParMenuItem();
+            if (miBC_NguoiPar != null) miBC_NguoiPar.Visible = par;
+            if (par) msReport.Enabled = true;
         }
     }
 }

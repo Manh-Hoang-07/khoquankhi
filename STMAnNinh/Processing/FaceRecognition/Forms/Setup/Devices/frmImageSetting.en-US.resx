@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -407,13 +407,7 @@
   <data name="tabPage3.Text" xml:space="preserve">
     <value>Other</value>
   </data>
-  <data name="groupBox9.Text" xml:space="preserve">
-    <value>IO Device</value>
-  </data>
   
-  <data name="label32.Text" xml:space="preserve">
-    <value>Output</value>
-  </data>
   <data name="groupBox8.Text" xml:space="preserve">
     <value>Transmit data to ViewPro server</value>
   </data>
@@ -424,9 +418,6 @@
   </data>
   
   
-  <data name="label23.Text" xml:space="preserve">
-    <value>Location code</value>
-  </data>
   
   
   <data name="lblRecordSeconds.Text" xml:space="preserve">
@@ -434,14 +425,8 @@
   </data>
   
   
-  <data name="label26.Text" xml:space="preserve">
-    <value>Direction code</value>
-  </data>
   
   
-  <data name="label10.Text" xml:space="preserve">
-    <value>ID View100</value>
-  </data>
   <data name="groupBox7.Text" xml:space="preserve">
     <value>Location</value>
   </data>
@@ -544,9 +529,6 @@
   </data>
   <data name="hdr_groupBox5.Text" xml:space="preserve">
     <value>Accuracy</value>
-  </data>
-  <data name="hdr_groupBox9.Text" xml:space="preserve">
-    <value>IO Device</value>
   </data>
   <data name="hdr_groupBox8.Text" xml:space="preserve">
     <value>Transmit data to ViewPro server</value>

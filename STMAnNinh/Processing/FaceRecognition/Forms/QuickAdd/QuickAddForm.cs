@@ -63,7 +63,7 @@ namespace STM_AnNinh.Forms.QuickAdd
             Capture();
         }
 
-        private void Capture()
+        private new void Capture()
         {
             try
             {

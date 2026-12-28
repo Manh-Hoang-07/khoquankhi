@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using STM_AnNinh.Core.Maps;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -19,6 +19,7 @@ using STM_AnNinh.Forms.Main;
 using STM_AnNinh.Forms.Setup.Notifications;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Logging;
+using STM_AnNinh.Core.Stores;
 using STM_AnNinh.Core.Ui;
 using STM_AnNinh.Core.Security;
 using STM_AnNinh.Core.Storage;
@@ -44,16 +45,18 @@ namespace STM_AnNinh.Forms.Setup.General
             lblSvcFIGHT.Text = en ? "Fighting" : "Đánh nhau";
             lblSvcPOSE.Text = en ? "Skeleton (pose)" : "Khung xương";
             lblSvcPLATE.Text = en ? "License plate" : "Biển số";
+            lblSvcPAR.Text = en ? "Person (PAR, whole body)" : "Người toàn thân (PAR)";
+            tabPar.Text = en ? "AI person (PAR)" : "AI người (PAR)";
             TaoDongSigLIP(en);
             var tip = new ToolTip();
-            foreach (var b in new[] { btnFaceKey, btnFaceEmotionKey, btnHeadKey, btnVuKhiKey, btnDanhNhauKey, btnPoseKey, btnBienSoKey,
+            foreach (var b in new FontAwesome.Sharp.IconButton[] { btnFaceKey, btnFaceEmotionKey, btnHeadKey, btnVuKhiKey, btnDanhNhauKey, btnPoseKey, btnBienSoKey, btnParKey,
                 btnPersonKeyRestrictedArea, btnPersonKeyFall, btnPersonKeyLeftPosition, btnWeaponKey })
                 tip.SetToolTip(b, en ? "Get key from the service" : "Lấy khóa từ service");
-            foreach (var b in new[] { btnBrowseFacePath, btnBrowseEmotionPath, btnBrowseHeadPath, btnBrowseVuKhiPath, btnBrowsDanhNhauPath, btnBrowsePosePath, btnBrowseBienSoPath,
+            foreach (var b in new FontAwesome.Sharp.IconButton[] { btnBrowseFacePath, btnBrowseEmotionPath, btnBrowseHeadPath, btnBrowseVuKhiPath, btnBrowsDanhNhauPath, btnBrowsePosePath, btnBrowseBienSoPath, btnBrowseParPath,
                 btnPersonBrowseRestrictedArea, btnPersonBrowseFall, btnPersonBrowseLeftPosition, btnWeaponBrowse })
                 tip.SetToolTip(b, en ? "Browse..." : "Chọn đường dẫn...");
-            foreach (var row in new Control[] { groupBoxKM, groupBoxRauKinh, groupBoxNguoi, groupBoxKhoiChayVuKhi, groupBoxDanhNhau, groupBoxKhungXuong, groupBoxBienSo, 
-                rowPersonRestrictedArea, rowPersonFall, rowPersonLeftPosition, rowWeapon })
+            foreach (var row in new Control[] { groupBoxKM, groupBoxRauKinh, groupBoxNguoi, groupBoxKhoiChayVuKhi, groupBoxDanhNhau, groupBoxKhungXuong, groupBoxBienSo,
+                rowPersonRestrictedArea, rowPersonFall, rowPersonLeftPosition, rowWeapon, groupBoxPar })
                 row.Paint += (s2, e2) =>
                 {
                     var c = (Control)s2;
@@ -151,21 +154,22 @@ namespace STM_AnNinh.Forms.Setup.General
         /// <summary>Mỗi chức năng đang bật có một tab con; chức năng tắt thì bỏ tab.</summary>
         void ShowEnabledFeatureTabs()
         {
-            var features = new[]
+            var features = new List<(TabPage page, bool enabled)>
             {
-                (page: tabFace, enabled: StaticPool.isCoKhuonMat),
-                (page: tabPlate, enabled: StaticPool.isCoBienSo),
-                (page: tabFireSmoke, enabled: StaticPool.isCoKhoiChay),
-                (page: tabWeapon, enabled: StaticPool.isCoVuKhi),
-                (page: tabCrowd, enabled: StaticPool.isCoDamDong),
-                (page: tabRestrictedArea, enabled: StaticPool.isCoVungCam),
-                (page: tabFall, enabled: StaticPool.isCoNga),
-                (page: tabLeftPosition, enabled: StaticPool.isCoNguoiRoiViTri),
-                (page: tabFight, enabled: StaticPool.isCoDanhNhau),
-                (page: tabCameraTamper, enabled: StaticPool.isCoCamChe),
+                (tabFace, StaticPool.isCoKhuonMat),
+                (tabPlate, StaticPool.isCoBienSo),
+                (tabFireSmoke, StaticPool.isCoKhoiChay),
+                (tabWeapon, StaticPool.isCoVuKhi),
+                (tabCrowd, StaticPool.isCoDamDong),
+                (tabRestrictedArea, StaticPool.isCoVungCam),
+                (tabFall, StaticPool.isCoNga),
+                (tabLeftPosition, StaticPool.isCoNguoiRoiViTri),
+                (tabFight, StaticPool.isCoDanhNhau),
+                (tabCameraTamper, StaticPool.isCoCamChe),
             };
+            features.Add((tabPar, FeatureConfig.PersonDetectionSupported && StaticPool.isCoNguoiPar));
             foreach (var f in features)
-                if (!f.enabled) tabFeatures.TabPages.Remove(f.page);
+                if (!f.enabled && f.page != null) tabFeatures.TabPages.Remove(f.page);
 
             lblServiceSection.Visible = tabFeatures.Visible = tabFeatures.TabPages.Count > 0;
         }
@@ -410,6 +414,12 @@ namespace STM_AnNinh.Forms.Setup.General
                 txtAPIBienSoKey.Text = AppState.configs.apiBienSoKey;
                 if (!string.IsNullOrEmpty(AppState.configs.apiBienSoPath))
                     txtBienSoPath.Text = AppState.configs.apiBienSoPath;
+
+                txtParIP.Text = AppState.configs.apiParIP;
+                StaticPool.SetValue(numParPort, AppState.configs.apiParPort);
+                txtParKey.Text = AppState.configs.apiParKey;
+                if (!string.IsNullOrEmpty(AppState.configs.apiParPath))
+                    txtParPath.Text = AppState.configs.apiParPath;
                 #endregion
 
                 #region đường dẫn VLC (xem video từ máy ghi hình)
@@ -663,6 +673,11 @@ namespace STM_AnNinh.Forms.Setup.General
             AppState.configs.apiBienSoPort = (int)numAPIBienSoPort.Value;
             AppState.configs.apiBienSoKey = txtAPIBienSoKey.Text;
             AppState.configs.apiBienSoPath = txtBienSoPath.Text;
+
+            AppState.configs.apiParIP = txtParIP.Text;
+            AppState.configs.apiParPort = (int)numParPort.Value;
+            AppState.configs.apiParKey = txtParKey.Text;
+            AppState.configs.apiParPath = txtParPath.Text;
 
             AppState.configs.ipMayTinh = txtIPMayTinh.Text;
             AppState.configs.rongPanelCamera = (double)numValCamera.Value;
@@ -1121,6 +1136,34 @@ namespace STM_AnNinh.Forms.Setup.General
             {
                 MessageBox.Show(UserError.Text(ex));
             }
+        }
+
+        private void btnParKey_Click(object sender, EventArgs e)
+        {
+            // Giống mọi btn*Key_Click khác: gọi /getMacActive, mã hóa "ToiYeuBienBac=" + MAC.
+            try
+            {
+                string server_path = "http://" + txtParIP.Text + ":" + numParPort.Value.ToString() + "/getMacActive";
+                string retStr = ImageService.sendGet(server_path);
+                if (retStr != "")
+                {
+                    string key = "ToiYeuBienBac=" + retStr.ToUpper();
+                    AppState.configs.apiParKey = TextCrypto.Encrypt(key);
+                    txtParKey.Text = AppState.configs.apiParKey;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(UserError.Text(ex));
+            }
+        }
+
+        private void btnBrowseParPath_Click(object sender, EventArgs e)
+        {
+            OpenFileDialog ofd = new OpenFileDialog();
+            ofd.Filter = "EXE file|*.exe";
+            if (ofd.ShowDialog() == DialogResult.OK)
+                txtParPath.Text = ofd.FileName;
         }
 
         private void btnBienSoKey_Click(object sender, EventArgs e)

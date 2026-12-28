@@ -37,9 +37,10 @@ namespace STM_AnNinh.Core.Common
         public static bool isCoVuKhi = false;
         public static bool isCoNga = false;
         public static bool isCoKhoiChay = Edition.HasFireSmoke;
-        public static bool isCoCamChe = false;
+        public static bool isCoCamChe = true;
         public static bool isCoDanhNhau = false;
         public static bool isCoNguoiRoiViTri = false;
+        public static bool isCoNguoiPar = false; // Người (PAR) — phát hiện toàn thân, AI riêng apiPar*
 
         /// <summary>Có ít nhất một chức năng an ninh (đám đông, vùng cấm, vũ khí, khói cháy, ngã, che camera, đánh nhau, người rời vị trí). Tắt hết thì ẩn cột/ô "An ninh".</summary>
         public static bool isCoAnNinh

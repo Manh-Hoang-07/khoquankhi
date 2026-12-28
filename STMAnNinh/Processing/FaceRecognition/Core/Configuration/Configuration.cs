@@ -158,6 +158,13 @@ namespace STM_AnNinh.Core
         public string apiBienSoKey = "";
         public string apiBienSoPath = "";
 
+        // AI Người (PAR) — nhận diện toàn thân + đặc trưng, riêng với khuôn mặt và biển số.
+        // AI chỉ trả kết quả JSON về app; app tự ghi Elasticsearch tblpar_yyyy_MM.
+        public string apiParIP = "127.0.0.1";
+        public int apiParPort = 88;
+        public string apiParKey = "";
+        public string apiParPath = "";
+
         public string ipMayTinh = "127.0.0.1";//mục đích dùng cho 1 số dự án lưu ảnh ở các máy xử lý và chia sẻ hình ảnh qua http
         public bool isSuDungTimerChinhXac = false;
         public bool isTestKhongXoaAnh = false;

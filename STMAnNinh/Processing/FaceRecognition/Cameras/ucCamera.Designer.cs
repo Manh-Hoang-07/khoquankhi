@@ -39,6 +39,7 @@
             this.pnlButtonGap = new System.Windows.Forms.Panel();
             this.tipInfo = new System.Windows.Forms.ToolTip();
             this.SaveBSDatabaseWorker = new System.ComponentModel.BackgroundWorker();
+            this.SaveParDatabaseWorker = new System.ComponentModel.BackgroundWorker();
             this.backgroundWorkerMotion1 = new System.ComponentModel.BackgroundWorker();
             this.panelInfo.SuspendLayout();
             this.pnlInfoText.SuspendLayout();
@@ -149,7 +150,13 @@
             this.SaveBSDatabaseWorker.WorkerSupportsCancellation = true;
             this.SaveBSDatabaseWorker.DoWork += new System.ComponentModel.DoWorkEventHandler(this.SaveBSDatabaseWorker_DoWork);
             this.SaveBSDatabaseWorker.RunWorkerCompleted += new System.ComponentModel.RunWorkerCompletedEventHandler(this.SaveBSDatabaseWorker_RunWorkerCompleted);
-            // 
+            //
+            // SaveParDatabaseWorker
+            //
+            this.SaveParDatabaseWorker.WorkerSupportsCancellation = true;
+            this.SaveParDatabaseWorker.DoWork += new System.ComponentModel.DoWorkEventHandler(this.SaveParDatabaseWorker_DoWork);
+            this.SaveParDatabaseWorker.RunWorkerCompleted += new System.ComponentModel.RunWorkerCompletedEventHandler(this.SaveParDatabaseWorker_RunWorkerCompleted);
+            //
             // backgroundWorkerMotion1
             // 
             this.backgroundWorkerMotion1.WorkerSupportsCancellation = true;
@@ -182,6 +189,7 @@
         private System.Windows.Forms.Panel pnlButtonGap;
         private System.Windows.Forms.ToolTip tipInfo;
         private System.ComponentModel.BackgroundWorker SaveBSDatabaseWorker;
+        private System.ComponentModel.BackgroundWorker SaveParDatabaseWorker;
         private System.ComponentModel.BackgroundWorker backgroundWorkerMotion1;
         private System.Windows.Forms.Label lblMotionLevel1;
         private System.Windows.Forms.Label labelDetectionTime1;

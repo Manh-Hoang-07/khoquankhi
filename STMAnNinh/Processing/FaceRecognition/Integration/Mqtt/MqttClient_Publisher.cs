@@ -246,7 +246,7 @@ namespace STM_AnNinh.Integration.Mqtt
 
                     if (this.managedMqttClientPublisher != null)
                     {
-                        this.managedMqttClientPublisher.PublishAsync(message);
+                        await this.managedMqttClientPublisher.PublishAsync(message);
                     }
                 }
             }

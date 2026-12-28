@@ -188,7 +188,6 @@ namespace STM_AnNinh.Cameras
                                                 string gioitinh = objResponseAIFace[i].sex;
                                                 int tuoi = objResponseAIFace[i].age;
                                                 bool isMatTrucDien = false;
-                                                bool isTiepTuc = true;
 
                                                 //lưu vào SQL 
                                                 bool isDoiChieuThanhCong = false;
@@ -206,8 +205,6 @@ namespace STM_AnNinh.Cameras
                                                 bool isSuKienLienKet = false;
                                                 bool isNhanVienBiKhoa = false;
                                                 bool isMoCua = false;
-                                                string maKhongMoCua = "";
-                                                bool isGiaMao = false;
 
                                                 string namSinh = "";
                                                 string bietDanh = "";
@@ -285,7 +282,6 @@ namespace STM_AnNinh.Cameras
                                                         if (tenNhom_NhanVien != hieuUngAIs.tenNhom)
                                                         {
                                                             isMoCua = false;
-                                                            maKhongMoCua = "101";
                                                         }
                                                     }
                                                 }

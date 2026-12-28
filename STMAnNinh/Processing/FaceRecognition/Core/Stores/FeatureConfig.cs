@@ -25,6 +25,13 @@ namespace STM_AnNinh.Core.Stores
         public bool CameraTamper { get; set; }
         public bool Fight { get; set; }
         public bool PersonLeftPosition { get; set; }
+        public bool PersonDetection { get; set; }
+
+        /// <summary>Có PAR không — chỉ bản gộp (không tách theo Edition) mới có; bản Plate / FireSmoke thì không.</summary>
+        public static bool PersonDetectionSupported
+        {
+            get { return !Edition.IsSplit; }
+        }
 
         /// <summary>Cấu hình theo các cờ hiện có trong StaticPool.</summary>
         public static FeatureConfig FromStaticPool()
@@ -41,6 +48,7 @@ namespace STM_AnNinh.Core.Stores
                 CameraTamper = StaticPool.isCoCamChe,
                 Fight = StaticPool.isCoDanhNhau,
                 PersonLeftPosition = StaticPool.isCoNguoiRoiViTri,
+                PersonDetection = StaticPool.isCoNguoiPar,
             };
         }
 
@@ -57,6 +65,7 @@ namespace STM_AnNinh.Core.Stores
             StaticPool.isCoCamChe = CameraTamper;
             StaticPool.isCoDanhNhau = Fight;
             StaticPool.isCoNguoiRoiViTri = PersonLeftPosition;
+            StaticPool.isCoNguoiPar = PersonDetection;
         }
     }
 

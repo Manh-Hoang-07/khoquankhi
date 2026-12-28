@@ -229,6 +229,7 @@ namespace STM_AnNinh.Forms.Records.Details
             }
             catch (Exception ex)
             {
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi khi sao chép ảnh biển số", ex);
             }
         }
         #region Dem nguoc Popup

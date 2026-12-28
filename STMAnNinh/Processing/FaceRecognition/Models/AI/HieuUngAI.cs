@@ -25,6 +25,8 @@ namespace STM_AnNinh.Models.AI
             nguongChonTrackbarDoiChieu = -1;
             linkGhiHinh = "";
             recordSeconds = 25;
+            isGhiVideo = true;
+            isQuaWeb = false;
             isHienLogo = false;
 
             isVungCam = false;
@@ -71,8 +73,8 @@ namespace STM_AnNinh.Models.AI
             gioiHan = false;
             polyVungChay = new List<Point>();
 
-            isCameraBiChe = false;
-            timerCameraBiChe = 0;
+            isCameraBiChe = true;
+            timerCameraBiChe = 300;
             dtpCamCheTimeFrom = DateTime.Now;
             dtpCamCheTimeTo = DateTime.Now;
             nguongCamCheDongMau = 80;//phantram
@@ -103,6 +105,14 @@ namespace STM_AnNinh.Models.AI
             isChayAiKM2 = false;
             indexCamToanCanh = -1;
 
+            isDacTrungNguoi = false;
+            timerDacTrungNguoi = 500;
+            PARRegions = new List<ObjectPolygon>();
+            minPARRong = 10;
+            maxPARRong = 10000;
+            minPARCao = 10;
+            maxPARCao = 10000;
+
             BatDauVungCam = DateTime.Now.Date.TimeOfDay;
             KetThucVungCam = DateTime.Now.Date.TimeOfDay;
         }
@@ -119,10 +129,14 @@ namespace STM_AnNinh.Models.AI
         public int maSoHuongGS { get; set; }
         public string viTriCamera { get; set; }
         public string linkGhiHinh { get; set; }
+        /// <summary>Chỉ khi true thì luồng đi qua RtspQuaHttpRelay (cổng web, vd 82); mặc định false chạy trực tiếp. Cấu hình cũ không có trường này tự thành false.</summary>
+        public bool isQuaWeb { get; set; }
         /// <summary>Thư mục lưu ảnh, video của camera; rỗng là theo thư mục mặc định của máy.</summary>
         public string storageFolder { get; set; }
         /// <summary>Độ dài đoạn video ghi khi có cảnh báo (giây). Cấu hình cũ chưa có thì lấy 25.</summary>
         public int recordSeconds { get; set; }
+        /// <summary>Chỉ ghi video khi có sự kiện cảnh báo khi true. Mặc định true để cấu hình cũ (không có trường này) vẫn ghi như trước.</summary>
+        public bool isGhiVideo { get; set; } = true;
         public bool isHienLogo { get; set; }
 
         public bool isVungCam { get; set; }
@@ -210,6 +224,30 @@ namespace STM_AnNinh.Models.AI
         public DateTime currentTimeAvi { get; set; }
         public bool isChayAiBS2 { get; set; }
         public bool isChayAiKM2 { get; set; }
+
+        // Người (PAR) — phát hiện toàn thân + đặc trưng, AI riêng (apiPar*).
+        // Riêng với khuôn mặt (isNDKhuonMat) và biển số (isNDBienSo).
+        public bool isDacTrungNguoi { get; set; }
+        public int timerDacTrungNguoi { get; set; }
+        public List<ObjectPolygon> PARRegions { get; set; }
+        public int minPARRong { get; set; }
+        public int maxPARRong { get; set; }
+        public int minPARCao { get; set; }
+        public int maxPARCao { get; set; }
+    }
+
+    // Polygon vùng giới hạn PAR (đơn vị pixel ảnh). Tương tự ObjectPolygon
+    // của app khai thác; để vẽ vùng trên frmCauHinhDacTrungNguoi.
+    public class ObjectPolygon
+    {
+        public string tenPolygon { get; set; } = "";
+        public List<Point_xy> regions { get; set; } = new List<Point_xy>();
+    }
+
+    public class Point_xy
+    {
+        public int x { get; set; } = 0;
+        public int y { get; set; } = 0;
     }
 
     public class RangeTime

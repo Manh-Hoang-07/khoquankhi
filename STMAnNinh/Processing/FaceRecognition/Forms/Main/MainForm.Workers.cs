@@ -49,7 +49,6 @@ namespace STM_AnNinh.Forms.Main
         // timer show app status
         int countUpdate = 0;
         int countDongCanhBao = 0;
-        bool isKhoiDongLaiMayLuc0Gio = false;
 
         bool isHienThiAnh = false;
 
@@ -242,7 +241,9 @@ namespace STM_AnNinh.Forms.Main
                         }
                         else if (dt.Hour == 12 && dt.Minute == 0 && dt.Second <= 3)
                         {
+#pragma warning disable CS4014 // bảo trì chạy nền có chủ đích, timer không chờ kết quả
                             Task.Run(() => DataMaintenance.Run());
+#pragma warning restore CS4014
                         }
                     }
                     #endregion

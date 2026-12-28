@@ -124,7 +124,7 @@ namespace STM_AnNinh.Cameras
                                 countViPham++;
                                 Rectangle recNga = new Rectangle(listNgas[i].recx, listNgas[i].recy, listNgas[i].recw, listNgas[i].rech);
                                 //luu tam vao du lieu
-                                XuLyNga(index, countViPham, ngayGio, recNga, recGioiHan, listRecNgas, traLoiFull_AI_AnNinh, fileAnh, listNgas[i]);
+                                await XuLyNga(index, countViPham, ngayGio, recNga, recGioiHan, listRecNgas, traLoiFull_AI_AnNinh, fileAnh, listNgas[i]);
                             }
                         }
                     }
@@ -269,7 +269,7 @@ namespace STM_AnNinh.Cameras
                                                         listRecNgas.Add(rec);
                                                         Rectangle recNga = rec;
                                                         //luu tam vao du lieu
-                                                        XuLyNga(index, countanhluu, ngayGio, recNga, recGioiHan, listRecNgas, traLoiFull_AI_AnNinh_KT, fileAnh, listNgas[0]);
+                                                        await XuLyNga(index, countanhluu, ngayGio, recNga, recGioiHan, listRecNgas, traLoiFull_AI_AnNinh_KT, fileAnh, listNgas[0]);
 
                                                         countanhluu = countanhluu + 1;
                                                     }
@@ -475,8 +475,10 @@ namespace STM_AnNinh.Cameras
 
                     AppState.Database.Try(() => { AppState.configs.Repo.Events.InsertTemp(EventTypes.Fall, cols_commandTemp); return true; });
 
-                    //ghi hình
+                    //ghi hình: chạy nền có chủ đích, không chặn việc đẩy sự kiện
+#pragma warning disable CS4014 // Task.Run chạy nền có chủ đích, không chờ kết quả
                     Task.Run(() => GhiVideoCanhBao(viPham.FileAnh + ".mp4", eventDateTime));
+#pragma warning restore CS4014
 
                     if (idEvent > 0 && !isXoaTam)
                     {
@@ -517,6 +519,7 @@ namespace STM_AnNinh.Cameras
             }
             catch (Exception ex)
             {
+                AppLog.Add(LogType.Error, LogModule.AI, "Lỗi trong XuLyNga", ex);
             }
         }
 

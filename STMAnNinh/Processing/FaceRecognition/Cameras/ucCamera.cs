@@ -50,7 +50,7 @@ namespace STM_AnNinh.Cameras
     public delegate void NhanDangKMCompleteEventHandler(object sender, List<KetQuaObjectAI> listKQKhuonMats);
     public delegate void NhanDangDamDongCompleteEventHandler(object sender, KetQuaObjectAI kqDamDong);
     public delegate void NhanDangVungCamCompleteEventHandler(object sender, KetQuaObjectAI kqVungCam);
-    public delegate void NhanDangDanhNhauCompleteEventHandler(object sender, KetQuaObjectAI kqDanhNhau);
+    // Event NhanDangDanhNhauCompleteEvent đã bỏ: không ai subscribe, không ai raise (kiểu dáng nhau chưa có kênh đẩy về MainForm).
     public delegate void NhanDangKhoiChayCompleteEventHandler(object sender, KetQuaObjectAI kqKhoiChay);
     public delegate void NhanDangKhauTrangKinhRamCompleteEventHandler(object sender, KetQuaObjectAI kqAnNinh);
     public delegate void NhanDangNgaCompleteEventHandler(object sender, KetQuaObjectAI kqNga);
@@ -102,6 +102,7 @@ namespace STM_AnNinh.Cameras
         public ConcurrentDictionary<string, string> listFileCoDuLieu_DanhNhaus = new ConcurrentDictionary<string, string>();
         public ConcurrentDictionary<string, string> listFileCoDuLieu_Ngas = new ConcurrentDictionary<string, string>();
         public ConcurrentDictionary<string, string> listFileCoDuLieu_RoiDis = new ConcurrentDictionary<string, string>();
+        public ConcurrentDictionary<string, string> listFileCoDuLieu_CamChe = new ConcurrentDictionary<string, string>();
         // ảnh gốc đã lưu sự kiện khói cháy / vũ khí (original_image_file trỏ tới)
         private readonly ConcurrentDictionary<string, string> fireWeaponEventFrames = new ConcurrentDictionary<string, string>();
 
@@ -126,7 +127,6 @@ namespace STM_AnNinh.Cameras
         public event NhanDangDamDongCompleteEventHandler NhanDangDamDongCompleteEvent;
         public event NhanDangKhoiChayCompleteEventHandler NhanDangKhoiChayCompleteEvent;
         public event NhanDangVungCamCompleteEventHandler NhanDangVungCamCompleteEvent;
-        public event NhanDangDanhNhauCompleteEventHandler NhanDangDanhNhauCompleteEvent;
         public event NhanDangNgaCompleteEventHandler NhanDangNgaCompleteEvent;
         public event NhanDangRoiDiCompleteEventHandler NhanDangRoiDiCompleteEvent;
 
@@ -140,6 +140,18 @@ namespace STM_AnNinh.Cameras
             InitializeComponent();
             // camera chạy lại sau khi đã đăng nhập, hoặc không mở được, vẫn phải hiện đúng nút
             UpdateTileButtons(AccessManager.currentUser != null);
+        }
+
+        // Vùng PAR là polygon (List<Point_xy>); MotionPolygonPoints cần List<Point>.
+        // Không có vùng hoặc chưa đủ 2 điểm thì trả null để VeNhanhOCamera không vẽ.
+        private static List<Point> ParPolygonPoints(HieuUngAI hieuUngAI)
+        {
+            var dau = (hieuUngAI?.PARRegions ?? new List<ObjectPolygon>()).FirstOrDefault();
+            if (dau?.regions == null || dau.regions.Count < 2) return null;
+            var points = new List<Point>(dau.regions.Count);
+            foreach (var p in dau.regions)
+                points.Add(new Point(p.x, p.y));
+            return points;
         }
 
         #region start/stop camera
@@ -190,6 +202,9 @@ namespace STM_AnNinh.Cameras
 
         private void GhiVideoCanhBao(string output, DateTime eventTime)
         {
+            // Tắt ghi video thì dừng ngay, không gọi ffmpeg / không chờ chép file
+            if (hieuUngAIs == null || !hieuUngAIs.isGhiVideo)
+                return;
             // Một khung hình có nhiều đối tượng thì ra nhiều sự kiện cùng mốc thời gian: ghi video một lần rồi chép cho các sự kiện còn lại,
             // thay vì ghi lại nhiều lần ra các file giống hệt nhau (mỗi lần với luồng thật là một kết nối ffmpeg riêng)
             string nguon = null;
@@ -346,6 +361,12 @@ namespace STM_AnNinh.Cameras
                         ///AppState.configs.isCoDD = true;
                         currentCamera.MotionPolygonPoints = hieuUngAIs.polyRoiDi;
                     }
+                    else if (hieuUngAIs.isDacTrungNguoi && StaticPool.isCoNguoiPar)
+                    {
+                        // Vùng PAR (người toàn thân): ưu tiên thấp nhất, chỉ vẽ khi
+                        // không có vùng cấm / lửa / rời vị trí và đã vẽ vùng PAR.
+                        currentCamera.MotionPolygonPoints = ParPolygonPoints(hieuUngAIs);
+                    }
                     else
                     {
                         currentCamera.MotionPolygonPoints = null;
@@ -365,7 +386,8 @@ namespace STM_AnNinh.Cameras
                     DongBoMaDiemGS();
 
                     {
-                        currentCamera.Start();
+                        // chỉ khi checkbox qua web được tích thì đi qua relay; không tích thì Start() trực tiếp như cũ
+                        KhoiDongCamera.Chay(currentCamera, hieuUngAIs != null && hieuUngAIs.isQuaWeb);
                         thoiDiemBatDauPhat = DateTime.Now;
                         if (currentCamera.videoSourcePlayer != null)
                         {
@@ -468,6 +490,8 @@ namespace STM_AnNinh.Cameras
             {
                 if (currentCamera != null)
                 {
+                    // đóng phiên chuyển tiếp trước, để trình phát không treo chờ dữ liệu từ camera
+                    KhoiDongCamera.ChuanBiNgat(currentCamera);
                     currentCamera.SignalToStop();
                 }
             }
@@ -493,6 +517,8 @@ namespace STM_AnNinh.Cameras
                         ((Control)currentCamera.videoSourcePlayer).DoubleClick -= new EventHandler(videoSourcePlayer_DoubleClick);
                         this.panelCamera.Controls.Remove((Control)currentCamera.videoSourcePlayer);
                     }
+                    // đóng phiên chuyển tiếp trước khi ngắt luồng
+                    KhoiDongCamera.ChuanBiNgat(currentCamera);
                     currentCamera.SignalToStop();
                     currentCamera.Stop();
                     currentCamera.CameraError -= new CameraErrorEventHandler(camera_CameraError);
@@ -552,14 +578,16 @@ namespace STM_AnNinh.Cameras
             ConcurrentDictionary<string, string>[] cacDanhSachCoDuLieu =
             {
                 listFileCoDuLieu_KMs, listFileCoDuLieu_BSs, listFileCoDuLieu_DamDongs, listFileCoDuLieu_VungCams,
-                listFileCoDuLieu_DanhNhaus, listFileCoDuLieu_Ngas, listFileCoDuLieu_RoiDis, fireWeaponEventFrames
+                listFileCoDuLieu_DanhNhaus, listFileCoDuLieu_Ngas, listFileCoDuLieu_RoiDis, fireWeaponEventFrames,
+                listFileCoDuLieu_CamChe
             };
 
             foreach (FileChoXoa fileChoXoa in listFileChoXoas.Keys)
             {
                 // khói cháy / biển số / ngã còn chờ AI thì chưa xét, để lượt dọn sau
                 if (fileChoXoa.ngaygio > gioiHan || fileChoXoa.fileanh == pendingFireFrame
-                    || platePendingFrames.ContainsKey(fileChoXoa.fileanh) || fallPendingFrames.ContainsKey(fileChoXoa.fileanh))
+                    || platePendingFrames.ContainsKey(fileChoXoa.fileanh) || fallPendingFrames.ContainsKey(fileChoXoa.fileanh)
+                    || parPendingFrames.ContainsKey(fileChoXoa.fileanh))
                     continue;
 
                 DateTime outDT;
@@ -871,6 +899,8 @@ namespace STM_AnNinh.Cameras
         private DateTime lastTimeCanhBaoKhauTrangKinhRam = DateTime.UtcNow.AddDays(-1);
         private DateTime lastTimeXuLyNga = DateTime.UtcNow;
         private DateTime lastTimeXuLyRoiDi = DateTime.UtcNow;
+        private DateTime lastTimeXuLyPar = DateTime.UtcNow;
+        private DateTime lastTimeXuLyCamChe = DateTime.UtcNow;
 
         /// <summary>Số lượt chụp + nhận dạng tối đa đang chạy cùng lúc của một camera (giống SoTaskAIToiDa bản tham khảo).</summary>
         private const int SoLuotChupToiDa = 4;
@@ -922,6 +952,8 @@ namespace STM_AnNinh.Cameras
                             bool isCoChupAnhDanhNhau = false;
                             bool isCoChupAnhNga = false;
                             bool isCoChupAnhRoiDi = false;
+                            bool isCoChupAnhPar = false;
+                            bool isCoChupAnhCamChe = false;
 
                             if (hieuUngAIs.isNDKhuonMat)
                             {
@@ -938,6 +970,17 @@ namespace STM_AnNinh.Cameras
                                 {
                                     lastTimeXuLyBienSo = DateTime.UtcNow;
                                     isCoChupAnhBS = true;
+                                }
+                            }
+
+                            // PAR (người toàn thân): AI riêng, riêng với khuôn mặt và biển số.
+                            // PersonDetection=false trong features.json thì tắt cả máy.
+                            if (hieuUngAIs.isDacTrungNguoi && StaticPool.isCoNguoiPar)
+                            {
+                                if (hieuUngAIs.timerDacTrungNguoi == 0 || DateTime.UtcNow.Subtract(lastTimeXuLyPar).TotalMilliseconds >= hieuUngAIs.timerDacTrungNguoi)
+                                {
+                                    lastTimeXuLyPar = DateTime.UtcNow;
+                                    isCoChupAnhPar = true;
                                 }
                             }
 
@@ -1024,10 +1067,20 @@ namespace STM_AnNinh.Cameras
                                     isCoChupAnhRoiDi = true;
                                 }
                             }
+                            // Camera bị che: kiểm tra cục bộ trên khung ảnh, không qua AI; cần đủ
+                            // soFrameHinhLienTiepXacNhanBiChe khung liên tiếp mới báo.
+                            if (hieuUngAIs.isCameraBiChe && StaticPool.isCoCamChe)
+                            {
+                                if (hieuUngAIs.timerCameraBiChe == 0 || DateTime.UtcNow.Subtract(lastTimeXuLyCamChe).TotalMilliseconds >= hieuUngAIs.timerCameraBiChe)
+                                {
+                                    lastTimeXuLyCamChe = DateTime.UtcNow;
+                                    isCoChupAnhCamChe = true;
+                                }
+                            }
                             #endregion
 
                             // Nếu thỏa mãn điều kiện check có sử dụng AI và thời gian chụp sẽ thực hiện chụp ảnh để đưa vào xử lý AI
-                            if (isCoChupAnhKM || isCoChupAnhDD || isCoChupAnhKC || isCoChupAnhBS || isCoChupAnhVungCam || isCoChupAnhDanhNhau || isCoChupAnhNga || isCoChupAnhRoiDi || isCoChupAnhVK)
+                            if (isCoChupAnhKM || isCoChupAnhDD || isCoChupAnhKC || isCoChupAnhBS || isCoChupAnhVungCam || isCoChupAnhDanhNhau || isCoChupAnhNga || isCoChupAnhRoiDi || isCoChupAnhVK || isCoChupAnhPar || isCoChupAnhCamChe)
                             {
                                 // create image folder
                                 string imageFolder = ImageService.CreateImageFolder("Cam" + currentCamera.ID, hieuUngAIs.storageFolder);
@@ -1110,7 +1163,7 @@ namespace STM_AnNinh.Cameras
                                         }
                                         // ảnh gốc dùng chung với AI khác thì không xóa sớm (AI kia còn đọc), để worker dọn file xử lý sau
                                         bool chiCoKhoiChay = !(isCoChupAnhKM || isCoChupAnhBS || isCoChupAnhVungCam || isCoChupAnhDD
-                                            || isCoChupAnhRoiDi || isCoChupAnhNga || isCoChupAnhDanhNhau);
+                                            || isCoChupAnhRoiDi || isCoChupAnhNga || isCoChupAnhDanhNhau || isCoChupAnhPar || isCoChupAnhCamChe);
                                         GuiNhanDangKhoiChay(anhGoc, ngayGio, cacVung, isCoChupAnhKC && hieuUngAIs.reCheck, hieuUngAIs.gioiHan, chiCoKhoiChay, isCoChupAnhKC, isCoChupAnhVK);
                                     }
                                     #endregion
@@ -1138,8 +1191,10 @@ namespace STM_AnNinh.Cameras
 
                                         // như khói cháy: ảnh dùng chung với AI khác thì không xóa sớm, để worker dọn file (chừa ảnh có sự kiện)
                                         bool plateOnly = !(isCoChupAnhKM || isCoChupAnhKC || isCoChupAnhVK || isCoChupAnhVungCam || isCoChupAnhDD
-                                            || isCoChupAnhRoiDi || isCoChupAnhNga || isCoChupAnhDanhNhau);
+                                            || isCoChupAnhRoiDi || isCoChupAnhNga || isCoChupAnhDanhNhau || isCoChupAnhPar || isCoChupAnhCamChe);
+#pragma warning disable CS4014 // AI chạy nền có chủ đích: chụp tiếp lượt sau, không chờ kết quả
                                         Task.Run(() => NhanDangBienSo(anhChupYeuCauNDBS, recGioiHan, plateOnly));
+#pragma warning restore CS4014
                                     }
                                     #endregion
 
@@ -1158,9 +1213,39 @@ namespace STM_AnNinh.Cameras
                                         }
 
                                         bool personOnly = !(isCoChupAnhKM || isCoChupAnhBS || isCoChupAnhKC || isCoChupAnhVK
-                                            || isCoChupAnhNga || isCoChupAnhDanhNhau);
+                                            || isCoChupAnhNga || isCoChupAnhDanhNhau || isCoChupAnhPar || isCoChupAnhCamChe);
+#pragma warning disable CS4014 // AI chạy nền có chủ đích: chụp tiếp lượt sau, không chờ kết quả
                                         Task.Run(() => NhanDangAINguoi(isCoChupAnhVungCam, isCoChupAnhDD, isCoChupAnhRoiDi, anhGoc, ngayGio, recGioiHan, personOnly));
+#pragma warning restore CS4014
                                     }
+                                    #endregion
+
+                                    #region nhận dạng người (PAR)
+                                    if (isCoChupAnhPar)
+                                    {
+                                        Rectangle recGioiHanPar = new Rectangle(0, 0, 0, 0);
+                                        if (hieuUngAIs.PARRegions != null && hieuUngAIs.PARRegions.Count > 0
+                                            && hieuUngAIs.PARRegions[0].regions != null && hieuUngAIs.PARRegions[0].regions.Count > 0)
+                                        {
+                                            // Vùng PAR là polygon: lấy bounding box của vùng đầu tiên làm rec_gh
+                                            // để AI giới hạn vùng quét (giống recGioiHan của biển số).
+                                            var pts = hieuUngAIs.PARRegions[0].regions;
+                                            int minX = pts.Min(p => p.x), minY = pts.Min(p => p.y);
+                                            recGioiHanPar = new Rectangle(minX, minY,
+                                                pts.Max(p => p.x) - minX, pts.Max(p => p.y) - minY);
+                                        }
+                                        bool parOnly = !(isCoChupAnhKM || isCoChupAnhBS || isCoChupAnhKC || isCoChupAnhVK
+                                            || isCoChupAnhVungCam || isCoChupAnhDD || isCoChupAnhRoiDi
+                                            || isCoChupAnhNga || isCoChupAnhDanhNhau || isCoChupAnhCamChe);
+#pragma warning disable CS4014 // AI chạy nền có chủ đích: chụp tiếp lượt sau, không chờ kết quả
+                                        Task.Run(() => NhanDangPar(anhGoc, ngayGio, recGioiHanPar, parOnly));
+#pragma warning restore CS4014
+                                    }
+                                    #endregion
+
+                                    #region cảnh báo camera bị che (kiểm tra cục bộ)
+                                    if (isCoChupAnhCamChe)
+                                        await KiemTraCamChe(anhGoc, ngayGio);
                                     #endregion
 
                                     #region nhận dạng ngã
@@ -1170,9 +1255,13 @@ namespace STM_AnNinh.Cameras
                                         Rectangle recGioiHan = new Rectangle(0, 0, 0, 0);
 
                                         if (hieuUngAIs.thuatToanNga == 0)
+#pragma warning disable CS4014 // AI chạy nền có chủ đích: chụp tiếp lượt sau, không chờ kết quả
                                             Task.Run(() => nhanDangNga(anhGoc, ngayGio, recGioiHan));
+#pragma warning restore CS4014
                                         else if (hieuUngAIs.thuatToanNga == 1)
+#pragma warning disable CS4014 // AI chạy nền có chủ đích: chụp tiếp lượt sau, không chờ kết quả
                                             Task.Run(() => nhanDangNga_Nguoi_Only(anhGoc, ngayGio, recGioiHan));
+#pragma warning restore CS4014
                                     }
                                     #endregion
 
@@ -1281,6 +1370,22 @@ namespace STM_AnNinh.Cameras
 
                         // lấy các setting AI của camera
                         hieuUngAIs = DocHieuUngAI(currentCamera.GPS);
+                        // tích/bỏ tích "lấy luồng qua web" chỉ có tác dụng khi khởi động lại luồng,
+                        // nên khởi động lại ngay thay vì chờ lần bật camera tiếp theo.
+                        // Dựa vào Enable chứ không phải IsRunning: camera lỗi/mất kết nối thì IsRunning
+                        // có thể đang false, nếu kiểm tra như vậy thì Lưu xong vẫn không lên video.
+                        if (currentCamera.Enable)
+                        {
+                            try
+                            {
+                                Stop();
+                                Start();
+                            }
+                            catch (Exception ex)
+                            {
+                                AppLog.Add(LogType.Error, LogModule.Camera, "Khởi động lại camera sau khi đổi cấu hình lỗi", ex, new { cameraId = currentCamera.ID });
+                            }
+                        }
                         UpdateTileButtons(AccessManager.currentUser != null);
                         DongBoMaDiemGS();
                         selected_ai = get_selected_ai_description(hieuUngAIs);
@@ -1295,6 +1400,10 @@ namespace STM_AnNinh.Cameras
                         {
                             ///AppState.configs.isCoDD = true;
                             currentCamera.MotionPolygonPoints = hieuUngAIs.polyVungChay;
+                        }
+                        else if (hieuUngAIs.isDacTrungNguoi && StaticPool.isCoNguoiPar)
+                        {
+                            currentCamera.MotionPolygonPoints = ParPolygonPoints(hieuUngAIs);
                         }
                         else
                         {

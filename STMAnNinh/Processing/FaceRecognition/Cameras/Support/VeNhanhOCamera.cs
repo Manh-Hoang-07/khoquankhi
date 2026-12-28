@@ -25,7 +25,7 @@ namespace STM_AnNinh.Cameras.Support
     public sealed class VeNhanhOCamera
     {
         /// <summary>Công tắc vẽ nhanh. Đặt false (rồi build lại) để quay về cách vẽ gốc của thư viện.</summary>
-        public const bool BatVeNhanh = true;
+        public static readonly bool BatVeNhanh = true;
 
         private const BindingFlags RiengTu = BindingFlags.Instance | BindingFlags.NonPublic;
         private static readonly FieldInfo truongThongBao = typeof(VideoSourcePlayer).GetField("lastMessage", RiengTu);

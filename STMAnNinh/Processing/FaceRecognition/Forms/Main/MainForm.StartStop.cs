@@ -118,6 +118,15 @@ namespace STM_AnNinh.Forms.Main
             }
         }
 
+        private void MainForm_NhanDangCamCheCompleteEvent(object sender, KetQuaObjectAI kqCamChe)
+        {
+            if (!StaticPool.prepareToRestartOrShutdown)
+            {
+                ChiaSeVms(kqCamChe);
+                QueueRealtimeUi("HienThiCanhBaoLenGiaoDien", () => HienThiCanhBaoLenGiaoDien(kqCamChe, "redalert.wav"));
+            }
+        }
+
         private void MainForm_NhanDangKhauTrangKinhCompleteEvent(object sender, KetQuaObjectAI kqAnNinh)
         {
             if (!StaticPool.prepareToRestartOrShutdown)
@@ -167,6 +176,7 @@ namespace STM_AnNinh.Forms.Main
             ucCameras[i].NhanDangKhauTrangKinhCompleteEvent += MainForm_NhanDangKhauTrangKinhCompleteEvent;
             ucCameras[i].NhanDangNgaCompleteEvent += MainForm_NhanDangNgaCompleteEvent;
             ucCameras[i].NhanDangRoiDiCompleteEvent += MainForm_NhanDangRoiDiCompleteEvent;
+            ucCameras[i].NhanDangCamCheCompleteEvent += MainForm_NhanDangCamCheCompleteEvent;
             ucCameras[i].indexCamera = i;
             ucCameras[i].CurrentCamera = AppState.configs.cameras[i];
             ucCameras[i].Start();
@@ -183,6 +193,7 @@ namespace STM_AnNinh.Forms.Main
             uc.NhanDangKhauTrangKinhCompleteEvent -= MainForm_NhanDangKhauTrangKinhCompleteEvent;
             uc.NhanDangNgaCompleteEvent -= MainForm_NhanDangNgaCompleteEvent;
             uc.NhanDangRoiDiCompleteEvent -= MainForm_NhanDangRoiDiCompleteEvent;
+            uc.NhanDangCamCheCompleteEvent -= MainForm_NhanDangCamCheCompleteEvent;
         }
 
         // Chỉ ngắt camera i, chạy thao tác áp dụng cấu hình rồi chạy lại camera đó; các camera khác không bị gián đoạn.

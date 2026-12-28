@@ -132,6 +132,11 @@ namespace STM_AnNinh.Core
             S("apiBienSoKey", c => c.apiBienSoKey, (c, v) => c.apiBienSoKey = v),
             S("apiBienSoPath", c => c.apiBienSoPath, (c, v) => c.apiBienSoPath = v),
 
+            S("apiParIP", c => c.apiParIP, (c, v) => c.apiParIP = v),
+            I("apiParPort", c => c.apiParPort, (c, v) => c.apiParPort = v),
+            S("apiParKey", c => c.apiParKey, (c, v) => c.apiParKey = v),
+            S("apiParPath", c => c.apiParPath, (c, v) => c.apiParPath = v),
+
             S("ipMayTinh", c => c.ipMayTinh, (c, v) => c.ipMayTinh = v),
             S("mapServerUrl", c => c.mapServerUrl, (c, v) => c.mapServerUrl = v),
             S("mapProvider", c => c.mapProvider, (c, v) => c.mapProvider = v),

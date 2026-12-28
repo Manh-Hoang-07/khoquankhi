@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(tblOption));
             this.folderBrowserDialog1 = new System.Windows.Forms.FolderBrowserDialog();
             this.openFileDialog1 = new System.Windows.Forms.OpenFileDialog();
@@ -59,11 +60,10 @@
             this.btnTestSound = new System.Windows.Forms.Button();
             this.txtAmThanhCanhBao = new System.Windows.Forms.TextBox();
             this.btnChonAmThanh = new System.Windows.Forms.Button();
-            // (grpVideo đã bỏ: đường dẫn VLC chuyển vào groupBox2 "Tùy chọn hệ thống")
             this.lblDuongDanVlc = new System.Windows.Forms.Label();
             this.txtDuongDanVlc = new System.Windows.Forms.TextBox();
             this.btnChonVlc = new System.Windows.Forms.Button();
-            this.toolTipOption = new System.Windows.Forms.ToolTip();
+            this.toolTipOption = new System.Windows.Forms.ToolTip(this.components);
             this.tabPageSetting1 = new System.Windows.Forms.TabPage();
             this.groupBox13 = new System.Windows.Forms.Panel();
             this.label32 = new System.Windows.Forms.Label();
@@ -87,6 +87,8 @@
             this.btnZalo = new System.Windows.Forms.Button();
             this.btnEmail = new System.Windows.Forms.Button();
             this.btnIoModule = new System.Windows.Forms.Button();
+            this.btnSMS = new System.Windows.Forms.Button();
+            this.chkSMS = new System.Windows.Forms.CheckBox();
             this.chkIoModule = new System.Windows.Forms.CheckBox();
             this.chkZalo = new System.Windows.Forms.CheckBox();
             this.chkEmail = new System.Windows.Forms.CheckBox();
@@ -171,11 +173,7 @@
             this.chkGomNhomDoiChieuKhac = new System.Windows.Forms.CheckBox();
             this.chkCanhBaoFormat = new System.Windows.Forms.CheckBox();
             this.chkGomNhomDoiChieuGiong = new System.Windows.Forms.CheckBox();
-            this.chkSMS = new System.Windows.Forms.CheckBox();
-            this.btnSMS = new System.Windows.Forms.Button();
             this.tabElasticSearch = new System.Windows.Forms.TabControl();
-            this.tabVmsShare = new System.Windows.Forms.TabPage();
-            this.ucVmsShare = new STM_AnNinh.Controls.Vms.ucVmsShare();
             this.tabDisplay = new System.Windows.Forms.TabPage();
             this.grpAlertDisplay = new System.Windows.Forms.Panel();
             this.hdr_grpAlertDisplay = new System.Windows.Forms.Label();
@@ -321,6 +319,19 @@
             this.lblNoteLeftPosition = new System.Windows.Forms.Label();
             this.tabCameraTamper = new System.Windows.Forms.TabPage();
             this.lblNoteCameraTamper = new System.Windows.Forms.Label();
+            this.tabPar = new System.Windows.Forms.TabPage();
+            this.groupBoxPar = new System.Windows.Forms.Panel();
+            this.lblSvcPAR = new System.Windows.Forms.Label();
+            this.txtParIP = new System.Windows.Forms.TextBox();
+            this.numParPort = new System.Windows.Forms.NumericUpDown();
+            this.txtParKey = new System.Windows.Forms.TextBox();
+            this.btnParKey = new FontAwesome.Sharp.IconButton();
+            this.txtParPath = new System.Windows.Forms.TextBox();
+            this.btnBrowseParPath = new FontAwesome.Sharp.IconButton();
+            this.serviceHeaderPar = new STM_AnNinh.Controls.Panels.ucServiceHeader();
+            this.lblNotePar = new System.Windows.Forms.Label();
+            this.tabVmsShare = new System.Windows.Forms.TabPage();
+            this.ucVmsShare = new STM_AnNinh.Controls.Vms.ucVmsShare();
             this.label21 = new System.Windows.Forms.Label();
             this.label56 = new System.Windows.Forms.Label();
             this.label76 = new System.Windows.Forms.Label();
@@ -373,7 +384,6 @@
             this.groupBox16.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picCompanyLogo)).BeginInit();
             this.tabPageSetting1.SuspendLayout();
-            // (grpVideo đã bỏ: đường dẫn VLC chuyển vào groupBox2 "Tùy chọn hệ thống")
             this.groupBox13.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numGioiHanTongThoiGianAi)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numNDTDKhuonMat)).BeginInit();
@@ -407,7 +417,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.numGHSoHangDoiGuiDenAi)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numTGDemNguocCanhBao)).BeginInit();
             this.tabElasticSearch.SuspendLayout();
-            this.tabVmsShare.SuspendLayout();
             this.tabDisplay.SuspendLayout();
             this.grpAlertDisplay.SuspendLayout();
             this.tabPage3.SuspendLayout();
@@ -452,6 +461,10 @@
             this.rowPersonLeftPosition.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numPersonPortLeftPosition)).BeginInit();
             this.tabCameraTamper.SuspendLayout();
+            this.tabPar.SuspendLayout();
+            this.groupBoxPar.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.numParPort)).BeginInit();
+            this.tabVmsShare.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numSoThangLuuDuLieuFaceSearch)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numGHKetQuaTrongElasticSearch)).BeginInit();
             this.panel2.SuspendLayout();
@@ -646,6 +659,25 @@
             this.btnChonAmThanh.UseVisualStyleBackColor = true;
             this.btnChonAmThanh.Click += new System.EventHandler(this.btnChonAmThanh_Click);
             // 
+            // lblDuongDanVlc
+            // 
+            resources.ApplyResources(this.lblDuongDanVlc, "lblDuongDanVlc");
+            this.lblDuongDanVlc.ForeColor = System.Drawing.Color.Black;
+            this.lblDuongDanVlc.Name = "lblDuongDanVlc";
+            // 
+            // txtDuongDanVlc
+            // 
+            resources.ApplyResources(this.txtDuongDanVlc, "txtDuongDanVlc");
+            this.txtDuongDanVlc.Name = "txtDuongDanVlc";
+            this.toolTipOption.SetToolTip(this.txtDuongDanVlc, resources.GetString("txtDuongDanVlc.ToolTip"));
+            // 
+            // btnChonVlc
+            // 
+            resources.ApplyResources(this.btnChonVlc, "btnChonVlc");
+            this.btnChonVlc.Name = "btnChonVlc";
+            this.btnChonVlc.UseVisualStyleBackColor = true;
+            this.btnChonVlc.Click += new System.EventHandler(this.btnChonVlc_Click);
+            // 
             // tabPageSetting1
             // 
             this.tabPageSetting1.BackColor = System.Drawing.Color.White;
@@ -655,37 +687,7 @@
             this.tabPageSetting1.Controls.Add(this.grpMap);
             resources.ApplyResources(this.tabPageSetting1, "tabPageSetting1");
             this.tabPageSetting1.Name = "tabPageSetting1";
-            //
-            // lblDuongDanVlc
-            // nằm trong groupBox2 "Tùy chọn hệ thống", ngay dưới checkbox tự động bật
-            //
-            // Y=29: hàng VLC nằm TRÊN checkbox "Tự động bật phần mềm" (checkbox hạ xuống Y=58)
-            this.lblDuongDanVlc.AutoSize = true;
-            this.lblDuongDanVlc.Location = new System.Drawing.Point(19, 29);
-            this.lblDuongDanVlc.Name = "lblDuongDanVlc";
-            this.lblDuongDanVlc.Size = new System.Drawing.Size(96, 15);
-            this.lblDuongDanVlc.Text = "Đường dẫn VLC:";
-            this.lblDuongDanVlc.ForeColor = System.Drawing.Color.Black;
-            //
-            // txtDuongDanVlc
-            //
-            this.txtDuongDanVlc.Location = new System.Drawing.Point(118, 26);
-            this.txtDuongDanVlc.Name = "txtDuongDanVlc";
-            this.txtDuongDanVlc.Size = new System.Drawing.Size(730, 23);
-            this.txtDuongDanVlc.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
-                        | System.Windows.Forms.AnchorStyles.Right)));
-            this.toolTipOption.SetToolTip(this.txtDuongDanVlc, "Để trống thì tự tìm vlc.exe trong Program Files.");
-            //
-            // btnChonVlc
-            //
-            this.btnChonVlc.Location = new System.Drawing.Point(854, 25);
-            this.btnChonVlc.Name = "btnChonVlc";
-            this.btnChonVlc.Size = new System.Drawing.Size(85, 25);
-            this.btnChonVlc.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnChonVlc.Text = "Chọn...";
-            this.btnChonVlc.UseVisualStyleBackColor = true;
-            this.btnChonVlc.Click += new System.EventHandler(this.btnChonVlc_Click);
-            //
+            // 
             // groupBox13
             // 
             this.groupBox13.Controls.Add(this.label32);
@@ -817,41 +819,25 @@
             // 
             // line_groupBox13
             // 
-            this.line_groupBox13.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(213)))), ((int)(((byte)(216)))), ((int)(((byte)(222)))));
             resources.ApplyResources(this.line_groupBox13, "line_groupBox13");
+            this.line_groupBox13.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(213)))), ((int)(((byte)(216)))), ((int)(((byte)(222)))));
             this.line_groupBox13.Name = "line_groupBox13";
-            this.line_groupBox13.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
-                        | System.Windows.Forms.AnchorStyles.Right)));
-            // groupBox13 chỉ rộng 420 (nửa trái tab): thanh chạy hết panel cha của nó, không phải 955 như các khung rộng
-            this.line_groupBox13.Width = 414;
             // 
             // groupBox2
             // 
+            resources.ApplyResources(this.groupBox2, "groupBox2");
             this.groupBox2.Controls.Add(this.lblDuongDanVlc);
             this.groupBox2.Controls.Add(this.txtDuongDanVlc);
             this.groupBox2.Controls.Add(this.btnChonVlc);
             this.groupBox2.Controls.Add(this.chkAutoStartWithWindows);
             this.groupBox2.Controls.Add(this.hdr_groupBox2);
             this.groupBox2.Controls.Add(this.line_groupBox2);
-            resources.ApplyResources(this.groupBox2, "groupBox2");
             this.groupBox2.ForeColor = System.Drawing.Color.Green;
             this.groupBox2.Name = "groupBox2";
-            // kéo dài ngang theo tab để thanh phân cách và khung chạy hết bề rộng, không hẹp lại ở giữa.
-            // Giá trị 961 = grpNotify.Left(460) + grpNotify.Width(515) - groupBox2.Left(14) tại thiết kế;
-            // không được tính bằng grpNotify trong InitializeComponent vì groupBox2 chạy TRƯỚC grpNotify và sẽ đọc nhầm 0.
-            this.groupBox2.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
-                        | System.Windows.Forms.AnchorStyles.Right)));
-            this.groupBox2.Width = 961;
-            // panel "Gửi cảnh báo" giờ cao 204 (thêm hàng SMS), đáy 216: dịch khung này xuống cho hết chồng lên "Bản đồ"
-            // cao thêm (72 -> 108): hàng VLC ở trên (Y=26..49), checkbox tự động bật ở dưới (Y=58..77)
-            this.groupBox2.Location = new System.Drawing.Point(14, 332);
-            this.groupBox2.Height = 108;
             // 
             // chkAutoStartWithWindows
             // 
-            // hạ checkbox xuống dưới hàng VLC: Y=58 (trước đây 36 từ resx)
             resources.ApplyResources(this.chkAutoStartWithWindows, "chkAutoStartWithWindows");
-            this.chkAutoStartWithWindows.Location = new System.Drawing.Point(17, 58);
             this.chkAutoStartWithWindows.ForeColor = System.Drawing.Color.Black;
             this.chkAutoStartWithWindows.Name = "chkAutoStartWithWindows";
             this.chkAutoStartWithWindows.UseVisualStyleBackColor = true;
@@ -864,13 +850,9 @@
             // 
             // line_groupBox2
             // 
-            this.line_groupBox2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(213)))), ((int)(((byte)(216)))), ((int)(((byte)(222)))));
             resources.ApplyResources(this.line_groupBox2, "line_groupBox2");
+            this.line_groupBox2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(213)))), ((int)(((byte)(216)))), ((int)(((byte)(222)))));
             this.line_groupBox2.Name = "line_groupBox2";
-            // resx ghi 949 trong khi panel cha rộng 961: neo ngang cho thanh chạy hết bề rộng panel
-            this.line_groupBox2.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
-                        | System.Windows.Forms.AnchorStyles.Right)));
-            this.line_groupBox2.Width = 955;
             // 
             // grpNotify
             // 
@@ -887,8 +869,6 @@
             this.grpNotify.Controls.Add(this.line_grpNotify);
             resources.ApplyResources(this.grpNotify, "grpNotify");
             this.grpNotify.Name = "grpNotify";
-            // thêm hàng SMS nên panel cao thêm 34px; phải đặt SAU ApplyResources vì resx ghi 170 và sẽ đè lại
-            this.grpNotify.Size = new System.Drawing.Size(515, 204);
             // 
             // btnZalo
             // 
@@ -908,16 +888,29 @@
             // 
             resources.ApplyResources(this.btnIoModule, "btnIoModule");
             this.btnIoModule.Name = "btnIoModule";
-            this.btnIoModule.Location = new System.Drawing.Point(230, 135); // cùng hàng với chkIoModule đã dịch xuống
             this.btnIoModule.UseVisualStyleBackColor = true;
             this.btnIoModule.Click += new System.EventHandler(this.btnIoModule_Click);
+            // 
+            // btnSMS
+            // 
+            resources.ApplyResources(this.btnSMS, "btnSMS");
+            this.btnSMS.Name = "btnSMS";
+            this.btnSMS.UseVisualStyleBackColor = true;
+            this.btnSMS.Click += new System.EventHandler(this.btnSMS_Click);
+            // 
+            // chkSMS
+            // 
+            resources.ApplyResources(this.chkSMS, "chkSMS");
+            this.chkSMS.ForeColor = System.Drawing.Color.Black;
+            this.chkSMS.Name = "chkSMS";
+            this.chkSMS.UseVisualStyleBackColor = true;
+            this.chkSMS.CheckedChanged += new System.EventHandler(this.chkSMS_CheckedChanged);
             // 
             // chkIoModule
             // 
             resources.ApplyResources(this.chkIoModule, "chkIoModule");
             this.chkIoModule.ForeColor = System.Drawing.Color.Black;
             this.chkIoModule.Name = "chkIoModule";
-            this.chkIoModule.Location = new System.Drawing.Point(17, 138); // chèn hàng SMS phía trên nên IO dịch xuống
             this.chkIoModule.UseVisualStyleBackColor = true;
             this.chkIoModule.CheckedChanged += new System.EventHandler(this.chkIoModule_CheckedChanged);
             // 
@@ -942,7 +935,6 @@
             resources.ApplyResources(this.chkDaySuKienLenMQTT, "chkDaySuKienLenMQTT");
             this.chkDaySuKienLenMQTT.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(43)))), ((int)(((byte)(60)))));
             this.chkDaySuKienLenMQTT.Name = "chkDaySuKienLenMQTT";
-            this.chkDaySuKienLenMQTT.Location = new System.Drawing.Point(17, 172); // chèn hàng SMS phía trên nên MQTT dịch xuống
             this.chkDaySuKienLenMQTT.UseVisualStyleBackColor = true;
             // 
             // hdr_grpNotify
@@ -953,15 +945,13 @@
             // 
             // line_grpNotify
             // 
-            this.line_grpNotify.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(213)))), ((int)(((byte)(216)))), ((int)(((byte)(222)))));
             resources.ApplyResources(this.line_grpNotify, "line_grpNotify");
+            this.line_grpNotify.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(213)))), ((int)(((byte)(216)))), ((int)(((byte)(222)))));
             this.line_grpNotify.Name = "line_grpNotify";
-            this.line_grpNotify.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
-                        | System.Windows.Forms.AnchorStyles.Right)));
-            // neo ngang là đủ: lúc InitializeComponent grpNotify.Width còn là mặc định 200, gán cứng sẽ ra 194
             // 
             // grpMap
             // 
+            resources.ApplyResources(this.grpMap, "grpMap");
             this.grpMap.Controls.Add(this.radMapOffline);
             this.grpMap.Controls.Add(this.radMapGoogle);
             this.grpMap.Controls.Add(this.lblGoogleApiKey);
@@ -971,14 +961,7 @@
             this.grpMap.Controls.Add(this.lblMapTestResult);
             this.grpMap.Controls.Add(this.hdr_grpMap);
             this.grpMap.Controls.Add(this.line_grpMap);
-            resources.ApplyResources(this.grpMap, "grpMap");
             this.grpMap.Name = "grpMap";
-            this.grpMap.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
-                        | System.Windows.Forms.AnchorStyles.Right)));
-            // 975 = grpNotify.Right(975) - grpMap.Left(14) + 14 tại thiết kế; grpMap chạy TRƯỚC grpNotify nên phải là hằng số
-            this.grpMap.Width = 961;
-            // thêm hàng SMS khiến grpNotify cao 204 (đáy 216) và đè lên đầu panel Bản đồ (cũ: y=196): hạ xuống cho hết chồng
-            this.grpMap.Location = new System.Drawing.Point(14, 224);
             // 
             // radMapOffline
             // 
@@ -1032,14 +1015,9 @@
             // 
             // line_grpMap
             // 
-            this.line_grpMap.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(213)))), ((int)(((byte)(216)))), ((int)(((byte)(222)))));
             resources.ApplyResources(this.line_grpMap, "line_grpMap");
+            this.line_grpMap.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(213)))), ((int)(((byte)(216)))), ((int)(((byte)(222)))));
             this.line_grpMap.Name = "line_grpMap";
-            // thanh phân cách chạy hết bề rộng panel; resx chỉ ghi 949 nên bản này hẹp hơn panel 961
-            this.line_grpMap.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
-                        | System.Windows.Forms.AnchorStyles.Right)));
-            // grpMap chạy TRƯỚC grpNotify nên lúc này Width của nó chưa tin được: dùng hằng 955 = 961 - lề 6
-            this.line_grpMap.Width = 955;
             // 
             // tabStorage
             // 
@@ -1650,25 +1628,6 @@
             this.chkGomNhomDoiChieuGiong.Name = "chkGomNhomDoiChieuGiong";
             this.chkGomNhomDoiChieuGiong.UseVisualStyleBackColor = true;
             // 
-            // chkSMS
-            // 
-            resources.ApplyResources(this.chkSMS, "chkSMS");
-            this.chkSMS.ForeColor = System.Drawing.Color.Black;
-            this.chkSMS.Name = "chkSMS";
-            this.chkSMS.Location = new System.Drawing.Point(17, 104); // hàng SMS dưới Zalo; IO đẩy xuống 138, MQTT xuống 172
-            this.chkSMS.UseVisualStyleBackColor = true;
-            this.chkSMS.CheckedChanged += new System.EventHandler(this.chkSMS_CheckedChanged);
-            // 
-            // btnSMS
-            // 
-            resources.ApplyResources(this.btnSMS, "btnSMS");
-            this.btnSMS.Name = "btnSMS";
-            this.btnSMS.Location = new System.Drawing.Point(230, 101); // cùng hàng với chkSMS
-            this.btnSMS.Size = new System.Drawing.Size(100, 27);
-            this.btnSMS.UseVisualStyleBackColor = true;
-            this.btnSMS.Visible = false; // chỉ hiện khi bật ô SMS (chkSMS_CheckedChanged)
-            this.btnSMS.Click += new System.EventHandler(this.btnSMS_Click);
-            // 
             // tabElasticSearch
             // 
             this.tabElasticSearch.Controls.Add(this.tabPageSetting1);
@@ -1681,19 +1640,6 @@
             this.tabElasticSearch.Name = "tabElasticSearch";
             this.tabElasticSearch.SelectedIndex = 0;
             this.tabElasticSearch.SelectedIndexChanged += new System.EventHandler(this.tabControl1_SelectedIndexChanged);
-            // 
-            // tabVmsShare
-            // 
-            this.tabVmsShare.BackColor = System.Drawing.Color.White;
-            this.tabVmsShare.Controls.Add(this.ucVmsShare);
-            resources.ApplyResources(this.tabVmsShare, "tabVmsShare");
-            this.tabVmsShare.Name = "tabVmsShare";
-            // 
-            // ucVmsShare
-            // 
-            this.ucVmsShare.BackColor = System.Drawing.Color.White;
-            resources.ApplyResources(this.ucVmsShare, "ucVmsShare");
-            this.ucVmsShare.Name = "ucVmsShare";
             // 
             // tabDisplay
             // 
@@ -1758,6 +1704,7 @@
             this.tabFeatures.Controls.Add(this.tabFight);
             this.tabFeatures.Controls.Add(this.tabLeftPosition);
             this.tabFeatures.Controls.Add(this.tabCameraTamper);
+            this.tabFeatures.Controls.Add(this.tabPar);
             resources.ApplyResources(this.tabFeatures, "tabFeatures");
             this.tabFeatures.Name = "tabFeatures";
             this.tabFeatures.SelectedIndex = 0;
@@ -2963,6 +2910,118 @@
             resources.ApplyResources(this.lblNoteCameraTamper, "lblNoteCameraTamper");
             this.lblNoteCameraTamper.Name = "lblNoteCameraTamper";
             // 
+            // tabPar
+            // 
+            this.tabPar.BackColor = System.Drawing.Color.White;
+            this.tabPar.Controls.Add(this.groupBoxPar);
+            this.tabPar.Controls.Add(this.serviceHeaderPar);
+            this.tabPar.Controls.Add(this.lblNotePar);
+            resources.ApplyResources(this.tabPar, "tabPar");
+            this.tabPar.Name = "tabPar";
+            // 
+            // groupBoxPar
+            // 
+            this.groupBoxPar.BackColor = System.Drawing.Color.White;
+            this.groupBoxPar.Controls.Add(this.lblSvcPAR);
+            this.groupBoxPar.Controls.Add(this.txtParIP);
+            this.groupBoxPar.Controls.Add(this.numParPort);
+            this.groupBoxPar.Controls.Add(this.txtParKey);
+            this.groupBoxPar.Controls.Add(this.btnParKey);
+            this.groupBoxPar.Controls.Add(this.txtParPath);
+            this.groupBoxPar.Controls.Add(this.btnBrowseParPath);
+            resources.ApplyResources(this.groupBoxPar, "groupBoxPar");
+            this.groupBoxPar.Name = "groupBoxPar";
+            // 
+            // lblSvcPAR
+            // 
+            this.lblSvcPAR.AutoEllipsis = true;
+            resources.ApplyResources(this.lblSvcPAR, "lblSvcPAR");
+            this.lblSvcPAR.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(43)))), ((int)(((byte)(60)))));
+            this.lblSvcPAR.Name = "lblSvcPAR";
+            // 
+            // txtParIP
+            // 
+            resources.ApplyResources(this.txtParIP, "txtParIP");
+            this.txtParIP.Name = "txtParIP";
+            // 
+            // numParPort
+            // 
+            resources.ApplyResources(this.numParPort, "numParPort");
+            this.numParPort.Maximum = new decimal(new int[] {
+            65535,
+            0,
+            0,
+            0});
+            this.numParPort.Minimum = new decimal(new int[] {
+            1,
+            0,
+            0,
+            0});
+            this.numParPort.Name = "numParPort";
+            this.numParPort.Value = new decimal(new int[] {
+            88,
+            0,
+            0,
+            0});
+            // 
+            // txtParKey
+            // 
+            resources.ApplyResources(this.txtParKey, "txtParKey");
+            this.txtParKey.Name = "txtParKey";
+            this.txtParKey.ReadOnly = true;
+            // 
+            // btnParKey
+            // 
+            this.btnParKey.IconChar = FontAwesome.Sharp.IconChar.Key;
+            this.btnParKey.IconColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(102)))), ((int)(((byte)(204)))));
+            this.btnParKey.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            this.btnParKey.IconSize = 16;
+            resources.ApplyResources(this.btnParKey, "btnParKey");
+            this.btnParKey.Name = "btnParKey";
+            this.btnParKey.UseVisualStyleBackColor = true;
+            this.btnParKey.Click += new System.EventHandler(this.btnParKey_Click);
+            // 
+            // txtParPath
+            // 
+            resources.ApplyResources(this.txtParPath, "txtParPath");
+            this.txtParPath.Name = "txtParPath";
+            // 
+            // btnBrowseParPath
+            // 
+            this.btnBrowseParPath.IconChar = FontAwesome.Sharp.IconChar.FolderOpen;
+            this.btnBrowseParPath.IconColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(102)))), ((int)(((byte)(204)))));
+            this.btnBrowseParPath.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            this.btnBrowseParPath.IconSize = 16;
+            resources.ApplyResources(this.btnBrowseParPath, "btnBrowseParPath");
+            this.btnBrowseParPath.Name = "btnBrowseParPath";
+            this.btnBrowseParPath.UseVisualStyleBackColor = true;
+            this.btnBrowseParPath.Click += new System.EventHandler(this.btnBrowseParPath_Click);
+            // 
+            // serviceHeaderPar
+            // 
+            this.serviceHeaderPar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(241)))), ((int)(((byte)(250)))));
+            resources.ApplyResources(this.serviceHeaderPar, "serviceHeaderPar");
+            this.serviceHeaderPar.Name = "serviceHeaderPar";
+            // 
+            // lblNotePar
+            // 
+            this.lblNotePar.ForeColor = System.Drawing.SystemColors.GrayText;
+            resources.ApplyResources(this.lblNotePar, "lblNotePar");
+            this.lblNotePar.Name = "lblNotePar";
+            // 
+            // tabVmsShare
+            // 
+            this.tabVmsShare.BackColor = System.Drawing.Color.White;
+            this.tabVmsShare.Controls.Add(this.ucVmsShare);
+            resources.ApplyResources(this.tabVmsShare, "tabVmsShare");
+            this.tabVmsShare.Name = "tabVmsShare";
+            // 
+            // ucVmsShare
+            // 
+            this.ucVmsShare.BackColor = System.Drawing.Color.White;
+            resources.ApplyResources(this.ucVmsShare, "ucVmsShare");
+            this.ucVmsShare.Name = "ucVmsShare";
+            // 
             // label21
             // 
             resources.ApplyResources(this.label21, "label21");
@@ -3323,7 +3382,6 @@
             this.groupBox16.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picCompanyLogo)).EndInit();
             this.tabPageSetting1.ResumeLayout(false);
-            // (grpVideo đã bỏ)
             this.groupBox13.ResumeLayout(false);
             this.groupBox13.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numGioiHanTongThoiGianAi)).EndInit();
@@ -3366,7 +3424,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.numGHSoHangDoiGuiDenAi)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numTGDemNguocCanhBao)).EndInit();
             this.tabElasticSearch.ResumeLayout(false);
-            this.tabVmsShare.ResumeLayout(false);
             this.tabDisplay.ResumeLayout(false);
             this.grpAlertDisplay.ResumeLayout(false);
             this.grpAlertDisplay.PerformLayout();
@@ -3375,8 +3432,10 @@
             this.tabFeatures.ResumeLayout(false);
             this.tabFace.ResumeLayout(false);
             this.groupBoxKM.ResumeLayout(false);
+            this.groupBoxKM.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numAPIFacePort)).EndInit();
             this.groupBoxRauKinh.ResumeLayout(false);
+            this.groupBoxRauKinh.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numAPIFaceEmotionPort)).EndInit();
             this.groupBox14.ResumeLayout(false);
             this.groupBox14.PerformLayout();
@@ -3390,33 +3449,47 @@
             ((System.ComponentModel.ISupportInitialize)(this.numNguongScoreCaoNhat)).EndInit();
             this.tabPlate.ResumeLayout(false);
             this.groupBoxBienSo.ResumeLayout(false);
+            this.groupBoxBienSo.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numAPIBienSoPort)).EndInit();
             this.grpPlateOptions.ResumeLayout(false);
             this.grpPlateOptions.PerformLayout();
             this.tabFireSmoke.ResumeLayout(false);
             this.groupBoxKhoiChayVuKhi.ResumeLayout(false);
+            this.groupBoxKhoiChayVuKhi.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numAPIVuKhiPort)).EndInit();
             this.tabWeapon.ResumeLayout(false);
             this.rowWeapon.ResumeLayout(false);
+            this.rowWeapon.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numWeaponPort)).EndInit();
             this.tabCrowd.ResumeLayout(false);
             this.groupBoxNguoi.ResumeLayout(false);
+            this.groupBoxNguoi.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numAPIHeadPort)).EndInit();
             this.tabRestrictedArea.ResumeLayout(false);
             this.rowPersonRestrictedArea.ResumeLayout(false);
+            this.rowPersonRestrictedArea.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numPersonPortRestrictedArea)).EndInit();
             this.tabFall.ResumeLayout(false);
             this.groupBoxKhungXuong.ResumeLayout(false);
+            this.groupBoxKhungXuong.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numAPIPosePort)).EndInit();
             this.rowPersonFall.ResumeLayout(false);
+            this.rowPersonFall.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numPersonPortFall)).EndInit();
             this.tabFight.ResumeLayout(false);
             this.groupBoxDanhNhau.ResumeLayout(false);
+            this.groupBoxDanhNhau.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numAPIDanhNhauPort)).EndInit();
             this.tabLeftPosition.ResumeLayout(false);
             this.rowPersonLeftPosition.ResumeLayout(false);
+            this.rowPersonLeftPosition.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numPersonPortLeftPosition)).EndInit();
             this.tabCameraTamper.ResumeLayout(false);
+            this.tabPar.ResumeLayout(false);
+            this.groupBoxPar.ResumeLayout(false);
+            this.groupBoxPar.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.numParPort)).EndInit();
+            this.tabVmsShare.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.numSoThangLuuDuLieuFaceSearch)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numGHKetQuaTrongElasticSearch)).EndInit();
             this.panel2.ResumeLayout(false);
@@ -3461,6 +3534,17 @@
         private System.Windows.Forms.TabControl tabFeatures;
         private System.Windows.Forms.TabPage tabFace;
         private System.Windows.Forms.TabPage tabPlate;
+        private System.Windows.Forms.TabPage tabPar;
+        private System.Windows.Forms.Panel groupBoxPar;
+        private System.Windows.Forms.Label lblSvcPAR;
+        private System.Windows.Forms.TextBox txtParIP;
+        private System.Windows.Forms.NumericUpDown numParPort;
+        private System.Windows.Forms.TextBox txtParKey;
+        private FontAwesome.Sharp.IconButton btnParKey;
+        private System.Windows.Forms.TextBox txtParPath;
+        private FontAwesome.Sharp.IconButton btnBrowseParPath;
+        private STM_AnNinh.Controls.Panels.ucServiceHeader serviceHeaderPar;
+        private System.Windows.Forms.Label lblNotePar;
         private System.Windows.Forms.TabPage tabFireSmoke;
         private System.Windows.Forms.TabPage tabCrowd;
         private System.Windows.Forms.TabPage tabRestrictedArea;

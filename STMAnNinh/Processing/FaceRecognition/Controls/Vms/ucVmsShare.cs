@@ -288,7 +288,7 @@ namespace STM_AnNinh.Controls.Vms
         #endregion
 
         #region lưu
-        static string Text(DataGridViewRow row, DataGridViewColumn column)
+        static new string Text(DataGridViewRow row, DataGridViewColumn column)
         {
             return Convert.ToString(row.Cells[column.Index].Value).Trim();
         }

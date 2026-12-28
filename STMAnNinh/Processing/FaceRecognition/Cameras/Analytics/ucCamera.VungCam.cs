@@ -130,7 +130,6 @@ namespace STM_AnNinh.Cameras
             }
         }
 
-        bool isDaCBRoiDi = false;
         bool StateIn = false;
         DateTime lastTimeNoPeople = DateTime.MinValue;
         Rectangle LastPeopleInPolygon = Rectangle.Empty;
@@ -154,12 +153,10 @@ namespace STM_AnNinh.Cameras
                         int rec_h_crop = listNguois[i].rec_h - listNguois[i].rec_h * 2 / 5;
 
                         Rectangle recNguoi_crop = new Rectangle(rec_x_crop, rec_y_crop, rec_w_crop, rec_h_crop);
-                        bool isLuuTam = true;
 
                         if (check2Polygon(hieuUngAIs.polyRoiDi, recNguoi_crop))
                         {
                             isInPolygon = true;
-                            isDaCBRoiDi = false;
                             StateIn = true;
                             LastPeopleInPolygon = recNguoi_crop;
                             lastImageHasPeople = fileAnh;
@@ -185,7 +182,6 @@ namespace STM_AnNinh.Cameras
                             if (DateTime.UtcNow.Subtract(lastTimeCBRoiDi).TotalSeconds > hieuUngAIs.tgKhoaGiua2CBRoiDiLienTiep)
                             {
                                 listFileCoDuLieu_RoiDis.TryAdd(fileAnh, fileAnh);
-                                isDaCBRoiDi = true;
                                 lastTimeCBRoiDi = DateTime.UtcNow;
                                 XuLyRoiDi2(fileAnhViPham, lastTimeHasPeople, recGioiHan, lastRespone, fileAnh);
                             }

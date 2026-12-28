@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -1897,7 +1897,7 @@
     <value>True</value>
   </data>
   <data name="chkCameraBiChe.Enabled" type="System.Boolean, mscorlib">
-    <value>False</value>
+    <value>True</value>
   </data>
   <data name="chkCameraBiChe.Font" type="System.Drawing.Font, System.Drawing">
     <value>Segoe UI, 9.75pt</value>
@@ -3424,7 +3424,7 @@
     <value>3, 110</value>
   </data>
   <data name="groupBox4.Size" type="System.Drawing.Size, System.Drawing">
-    <value>232, 340</value>
+    <value>232, 372</value>
   </data>
   <data name="groupBox4.TabIndex" type="System.Int32, mscorlib">
     <value>469</value>
@@ -3525,200 +3525,17 @@
   <data name="&gt;&gt;tabPage2.ZOrder" xml:space="preserve">
     <value>1</value>
   </data>
-  <data name="label32.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="label32.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Segoe UI, 9.75pt</value>
-  </data>
-  <data name="label32.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="label32.Location" type="System.Drawing.Point, System.Drawing">
-    <value>11, 61</value>
-  </data>
-  <data name="label32.Size" type="System.Drawing.Size, System.Drawing">
-    <value>65, 17</value>
-  </data>
-  <data name="label32.TabIndex" type="System.Int32, mscorlib">
-    <value>94</value>
-  </data>
-  <data name="label32.Text" xml:space="preserve">
-    <value>Đầu ra số</value>
-  </data>
-  <data name="&gt;&gt;label32.Name" xml:space="preserve">
-    <value>label32</value>
-  </data>
-  <data name="&gt;&gt;label32.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;label32.Parent" xml:space="preserve">
-    <value>groupBox9</value>
-  </data>
-  <data name="&gt;&gt;label32.ZOrder" xml:space="preserve">
-    <value>0</value>
-  </data>
-  <data name="cbxIODauRaDieuKhien1.Items" xml:space="preserve">
-    <value>Không</value>
-  </data>
-  <data name="cbxIODauRaDieuKhien1.Items1" xml:space="preserve">
-    <value>OUT 0</value>
-  </data>
-  <data name="cbxIODauRaDieuKhien1.Items2" xml:space="preserve">
-    <value>OUT 1</value>
-  </data>
-  <data name="cbxIODauRaDieuKhien1.Items3" xml:space="preserve">
-    <value>OUT 2</value>
-  </data>
-  <data name="cbxIODauRaDieuKhien1.Items4" xml:space="preserve">
-    <value>OUT 3</value>
-  </data>
-  <data name="cbxIODauRaDieuKhien1.Location" type="System.Drawing.Point, System.Drawing">
-    <value>82, 60</value>
-  </data>
-  <data name="cbxIODauRaDieuKhien1.Size" type="System.Drawing.Size, System.Drawing">
-    <value>78, 25</value>
-  </data>
-  <data name="cbxIODauRaDieuKhien1.TabIndex" type="System.Int32, mscorlib">
-    <value>93</value>
-  </data>
-  <data name="&gt;&gt;cbxIODauRaDieuKhien1.Name" xml:space="preserve">
-    <value>cbxIODauRaDieuKhien1</value>
-  </data>
-  <data name="&gt;&gt;cbxIODauRaDieuKhien1.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ComboBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;cbxIODauRaDieuKhien1.Parent" xml:space="preserve">
-    <value>groupBox9</value>
-  </data>
-  <data name="&gt;&gt;cbxIODauRaDieuKhien1.ZOrder" xml:space="preserve">
-    <value>1</value>
-  </data>
-  <data name="cbxChonIO1.Items" xml:space="preserve">
-    <value>Không</value>
-  </data>
-  <data name="cbxChonIO1.Items1" xml:space="preserve">
-    <value>IO1</value>
-  </data>
-  <data name="cbxChonIO1.Items2" xml:space="preserve">
-    <value>IO2</value>
-  </data>
-  <data name="cbxChonIO1.Items3" xml:space="preserve">
-    <value>IO3</value>
-  </data>
-  <data name="cbxChonIO1.Items4" xml:space="preserve">
-    <value>IO4</value>
-  </data>
-  <data name="cbxChonIO1.Items5" xml:space="preserve">
-    <value>IO5</value>
-  </data>
-  <data name="cbxChonIO1.Items6" xml:space="preserve">
-    <value>IO6</value>
-  </data>
-  <data name="cbxChonIO1.Items7" xml:space="preserve">
-    <value>IO7</value>
-  </data>
-  <data name="cbxChonIO1.Items8" xml:space="preserve">
-    <value>IO8</value>
-  </data>
-  <data name="cbxChonIO1.Items9" xml:space="preserve">
-    <value>IO9</value>
-  </data>
-  <data name="cbxChonIO1.Items10" xml:space="preserve">
-    <value>IO10</value>
-  </data>
-  <data name="cbxChonIO1.Location" type="System.Drawing.Point, System.Drawing">
-    <value>82, 29</value>
-  </data>
-  <data name="cbxChonIO1.Size" type="System.Drawing.Size, System.Drawing">
-    <value>147, 25</value>
-  </data>
-  <data name="cbxChonIO1.TabIndex" type="System.Int32, mscorlib">
-    <value>92</value>
-  </data>
-  <data name="&gt;&gt;cbxChonIO1.Name" xml:space="preserve">
-    <value>cbxChonIO1</value>
-  </data>
-  <data name="&gt;&gt;cbxChonIO1.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ComboBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;cbxChonIO1.Parent" xml:space="preserve">
-    <value>groupBox9</value>
-  </data>
-  <data name="&gt;&gt;cbxChonIO1.ZOrder" xml:space="preserve">
-    <value>2</value>
-  </data>
-  <data name="label31.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="label31.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Segoe UI, 9.75pt, style=Bold</value>
-  </data>
-  <data name="label31.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="label31.Location" type="System.Drawing.Point, System.Drawing">
-    <value>11, 30</value>
-  </data>
-  <data name="label31.Size" type="System.Drawing.Size, System.Drawing">
-    <value>67, 17</value>
-  </data>
-  <data name="label31.TabIndex" type="System.Int32, mscorlib">
-    <value>91</value>
-  </data>
-  <data name="label31.Text" xml:space="preserve">
-    <value>IO Device</value>
-  </data>
-  <data name="&gt;&gt;label31.Name" xml:space="preserve">
-    <value>label31</value>
-  </data>
-  <data name="&gt;&gt;label31.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;label31.Parent" xml:space="preserve">
-    <value>groupBox9</value>
-  </data>
-  <data name="&gt;&gt;label31.ZOrder" xml:space="preserve">
-    <value>3</value>
-  </data>
-  <data name="groupBox9.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Segoe UI, 9.75pt, style=Bold</value>
-  </data>
-  <data name="groupBox9.Location" type="System.Drawing.Point, System.Drawing">
-    <value>9, 454</value>
-  </data>
-  <data name="groupBox9.Size" type="System.Drawing.Size, System.Drawing">
-    <value>247, 124</value>
-  </data>
-  <data name="groupBox9.TabIndex" type="System.Int32, mscorlib">
-    <value>459</value>
-  </data>
-  <data name="groupBox9.Text" xml:space="preserve">
-    <value>Điều khiển IO Device</value>
-  </data>
-  <data name="&gt;&gt;groupBox9.Name" xml:space="preserve">
-    <value>groupBox9</value>
-  </data>
-  <data name="&gt;&gt;groupBox9.Type" xml:space="preserve">
-    <value>System.Windows.Forms.GroupBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;groupBox9.Parent" xml:space="preserve">
-    <value>tabPage3</value>
-  </data>
-  <data name="&gt;&gt;groupBox9.ZOrder" xml:space="preserve">
-    <value>0</value>
-  </data>
   <data name="txtLinkGhiHinh.Font" type="System.Drawing.Font, System.Drawing">
     <value>Segoe UI, 9.75pt</value>
   </data>
   <data name="txtLinkGhiHinh.Location" type="System.Drawing.Point, System.Drawing">
-    <value>167, 89</value>
+    <value>112, 90</value>
   </data>
   <data name="txtLinkGhiHinh.MaxLength" type="System.Int32, mscorlib">
     <value>255</value>
   </data>
   <data name="txtLinkGhiHinh.Size" type="System.Drawing.Size, System.Drawing">
-    <value>249, 25</value>
+    <value>298, 25</value>
   </data>
   <data name="txtLinkGhiHinh.TabIndex" type="System.Int32, mscorlib">
     <value>451</value>
@@ -3745,7 +3562,7 @@
     <value>NoControl</value>
   </data>
   <data name="label44.Location" type="System.Drawing.Point, System.Drawing">
-    <value>70, 90</value>
+    <value>11, 92</value>
   </data>
   <data name="label44.Size" type="System.Drawing.Size, System.Drawing">
     <value>80, 17</value>
@@ -3768,93 +3585,6 @@
   <data name="&gt;&gt;label44.ZOrder" xml:space="preserve">
     <value>1</value>
   </data>
-  <data name="numGateID.Enabled" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
-  <data name="numGateID.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Segoe UI, 9.75pt</value>
-  </data>
-  <data name="numGateID.Location" type="System.Drawing.Point, System.Drawing">
-    <value>167, 29</value>
-  </data>
-  <data name="numGateID.Size" type="System.Drawing.Size, System.Drawing">
-    <value>69, 24</value>
-  </data>
-  <data name="numGateID.TabIndex" type="System.Int32, mscorlib">
-    <value>306</value>
-  </data>
-  <data name="&gt;&gt;numGateID.Name" xml:space="preserve">
-    <value>numGateID</value>
-  </data>
-  <data name="&gt;&gt;numGateID.Type" xml:space="preserve">
-    <value>System.Windows.Forms.NumericUpDown, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;numGateID.Parent" xml:space="preserve">
-    <value>groupBox8</value>
-  </data>
-  <data name="&gt;&gt;numGateID.ZOrder" xml:space="preserve">
-    <value>2</value>
-  </data>
-  <data name="numHuongGiamSat.Enabled" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
-  <data name="numHuongGiamSat.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Segoe UI, 9.75pt</value>
-  </data>
-  <data name="numHuongGiamSat.Location" type="System.Drawing.Point, System.Drawing">
-    <value>347, 58</value>
-  </data>
-  <data name="numHuongGiamSat.Size" type="System.Drawing.Size, System.Drawing">
-    <value>69, 24</value>
-  </data>
-  <data name="numHuongGiamSat.TabIndex" type="System.Int32, mscorlib">
-    <value>359</value>
-  </data>
-  <data name="&gt;&gt;numHuongGiamSat.Name" xml:space="preserve">
-    <value>numHuongGiamSat</value>
-  </data>
-  <data name="&gt;&gt;numHuongGiamSat.Type" xml:space="preserve">
-    <value>System.Windows.Forms.NumericUpDown, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;numHuongGiamSat.Parent" xml:space="preserve">
-    <value>groupBox8</value>
-  </data>
-  <data name="&gt;&gt;numHuongGiamSat.ZOrder" xml:space="preserve">
-    <value>3</value>
-  </data>
-  <data name="label23.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="label23.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Segoe UI, 9.75pt</value>
-  </data>
-  <data name="label23.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="label23.Location" type="System.Drawing.Point, System.Drawing">
-    <value>71, 59</value>
-  </data>
-  <data name="label23.Size" type="System.Drawing.Size, System.Drawing">
-    <value>154, 17</value>
-  </data>
-  <data name="label23.TabIndex" type="System.Int32, mscorlib">
-    <value>356</value>
-  </data>
-  <data name="label23.Text" xml:space="preserve">
-    <value>Mã số địa điểm giám sát</value>
-  </data>
-  <data name="&gt;&gt;label23.Name" xml:space="preserve">
-    <value>label23</value>
-  </data>
-  <data name="&gt;&gt;label23.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;label23.Parent" xml:space="preserve">
-    <value>groupBox8</value>
-  </data>
-  <data name="&gt;&gt;label23.ZOrder" xml:space="preserve">
-    <value>4</value>
-  </data>
   <data name="lblRecordSeconds.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
@@ -3862,7 +3592,7 @@
     <value>Segoe UI, 9.75pt</value>
   </data>
   <data name="lblRecordSeconds.Location" type="System.Drawing.Point, System.Drawing">
-    <value>251, 30</value>
+    <value>11, 61</value>
   </data>
   <data name="lblRecordSeconds.Size" type="System.Drawing.Size, System.Drawing">
     <value>104, 17</value>
@@ -3877,7 +3607,7 @@
     <value>Segoe UI, 9.75pt</value>
   </data>
   <data name="numRecordSeconds.Location" type="System.Drawing.Point, System.Drawing">
-    <value>347, 29</value>
+    <value>112, 60</value>
   </data>
   <data name="numRecordSeconds.Size" type="System.Drawing.Size, System.Drawing">
     <value>69, 24</value>
@@ -3885,107 +3615,14 @@
   <data name="numRecordSeconds.TabIndex" type="System.Int32, mscorlib">
     <value>363</value>
   </data>
-  <data name="label26.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="label26.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Segoe UI, 9.75pt</value>
-  </data>
-  <data name="label26.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="label26.Location" type="System.Drawing.Point, System.Drawing">
-    <value>248, 59</value>
-  </data>
-  <data name="label26.Size" type="System.Drawing.Size, System.Drawing">
-    <value>107, 17</value>
-  </data>
-  <data name="label26.TabIndex" type="System.Int32, mscorlib">
-    <value>358</value>
-  </data>
-  <data name="label26.Text" xml:space="preserve">
-    <value>Mã số hướng GS</value>
-  </data>
-  <data name="&gt;&gt;label26.Name" xml:space="preserve">
-    <value>label26</value>
-  </data>
-  <data name="&gt;&gt;label26.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;label26.Parent" xml:space="preserve">
-    <value>groupBox8</value>
-  </data>
-  <data name="&gt;&gt;label26.ZOrder" xml:space="preserve">
-    <value>5</value>
-  </data>
-  <data name="numIDDiemXuLy.Enabled" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
-  <data name="numIDDiemXuLy.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Segoe UI, 9.75pt</value>
-  </data>
-  <data name="numIDDiemXuLy.Location" type="System.Drawing.Point, System.Drawing">
-    <value>167, 58</value>
-  </data>
-  <data name="numIDDiemXuLy.Size" type="System.Drawing.Size, System.Drawing">
-    <value>69, 24</value>
-  </data>
-  <data name="numIDDiemXuLy.TabIndex" type="System.Int32, mscorlib">
-    <value>357</value>
-  </data>
-  <data name="&gt;&gt;numIDDiemXuLy.Name" xml:space="preserve">
-    <value>numIDDiemXuLy</value>
-  </data>
-  <data name="&gt;&gt;numIDDiemXuLy.Type" xml:space="preserve">
-    <value>System.Windows.Forms.NumericUpDown, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;numIDDiemXuLy.Parent" xml:space="preserve">
-    <value>groupBox8</value>
-  </data>
-  <data name="&gt;&gt;numIDDiemXuLy.ZOrder" xml:space="preserve">
-    <value>6</value>
-  </data>
-  <data name="label10.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="label10.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Segoe UI, 9.75pt</value>
-  </data>
-  <data name="label10.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="label10.Location" type="System.Drawing.Point, System.Drawing">
-    <value>89, 30</value>
-  </data>
-  <data name="label10.Size" type="System.Drawing.Size, System.Drawing">
-    <value>166, 17</value>
-  </data>
-  <data name="label10.TabIndex" type="System.Int32, mscorlib">
-    <value>305</value>
-  </data>
-  <data name="label10.Text" xml:space="preserve">
-    <value>Cổng ID/ID đẩy về View100</value>
-  </data>
-  <data name="&gt;&gt;label10.Name" xml:space="preserve">
-    <value>label10</value>
-  </data>
-  <data name="&gt;&gt;label10.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;label10.Parent" xml:space="preserve">
-    <value>groupBox8</value>
-  </data>
-  <data name="&gt;&gt;label10.ZOrder" xml:space="preserve">
-    <value>7</value>
-  </data>
   <data name="groupBox8.Font" type="System.Drawing.Font, System.Drawing">
     <value>Segoe UI, 9.75pt, style=Bold</value>
   </data>
   <data name="groupBox8.Location" type="System.Drawing.Point, System.Drawing">
-    <value>262, 454</value>
+    <value>3, 10</value>
   </data>
   <data name="groupBox8.Size" type="System.Drawing.Size, System.Drawing">
-    <value>419, 126</value>
+    <value>675, 155</value>
   </data>
   <data name="groupBox8.TabIndex" type="System.Int32, mscorlib">
     <value>458</value>
@@ -4018,7 +3655,7 @@
     <value>2</value>
   </data>
   <data name="tabPage3.Text" xml:space="preserve">
-    <value>Avigilon và thông số khác</value>
+    <value>Thông số khác</value>
   </data>
   <data name="&gt;&gt;tabPage3.Name" xml:space="preserve">
     <value>tabPage3</value>
@@ -4312,18 +3949,6 @@
   </data>
   <data name="line_groupBox6.Size" type="System.Drawing.Size, System.Drawing">
     <value>663, 1</value>
-  </data>
-  <data name="hdr_groupBox9.Location" type="System.Drawing.Point, System.Drawing">
-    <value>3, 0</value>
-  </data>
-  <data name="hdr_groupBox9.Text" xml:space="preserve">
-    <value>Điều khiển IO Device</value>
-  </data>
-  <data name="line_groupBox9.Location" type="System.Drawing.Point, System.Drawing">
-    <value>6, 17</value>
-  </data>
-  <data name="line_groupBox9.Size" type="System.Drawing.Size, System.Drawing">
-    <value>235, 1</value>
   </data>
   <data name="hdr_groupBox8.Location" type="System.Drawing.Point, System.Drawing">
     <value>3, 0</value>
@@ -7198,5 +6823,96 @@
   </data>
   <data name="lblStorageFolderHint.Text" xml:space="preserve">
     <value>Ảnh và video cảnh báo của camera này sẽ lưu vào thư mục đã chọn. Thêm thư mục ở Tùy chọn, tab Lưu trữ.</value>
+  </data>
+<data name="chkNDNguoiPar.AutoSize" type="System.Boolean, mscorlib"><value>True</value></data><data name="chkNDNguoiPar.Font" type="System.Drawing.Font, System.Drawing"><value>Segoe UI, 9.75pt</value></data><data name="chkNDNguoiPar.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms"><value>NoControl</value></data><data name="chkNDNguoiPar.Location" type="System.Drawing.Point, System.Drawing"><value>8, 335</value></data><data name="chkNDNguoiPar.Size" type="System.Drawing.Size, System.Drawing"><value>15, 14</value></data><data name="chkNDNguoiPar.TabIndex" type="System.Int32, mscorlib"><value>473</value></data><data name="chkNDNguoiPar.Text" xml:space="preserve"><value></value></data><data name="&gt;&gt;chkNDNguoiPar.Name" xml:space="preserve"><value>chkNDNguoiPar</value></data><data name="&gt;&gt;chkNDNguoiPar.Type" xml:space="preserve"><value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></data><data name="&gt;&gt;chkNDNguoiPar.Parent" xml:space="preserve"><value>groupBox4</value></data><data name="&gt;&gt;chkNDNguoiPar.ZOrder" xml:space="preserve"><value>20</value></data><data name="btnSelectPar.Text" xml:space="preserve"><value>Nhận diện người (PAR)</value></data><data name="btnSelectPar.Location" type="System.Drawing.Point, System.Drawing"><value>28, 328</value></data><data name="btnSelectPar.Size" type="System.Drawing.Size, System.Drawing"><value>200, 28</value></data><data name="btnSelectPar.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing"><value>MiddleLeft</value></data><data name="&gt;&gt;btnSelectPar.Name" xml:space="preserve"><value>btnSelectPar</value></data><data name="&gt;&gt;btnSelectPar.Type" xml:space="preserve"><value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></data><data name="&gt;&gt;btnSelectPar.Parent" xml:space="preserve"><value>groupBox4</value></data><data name="&gt;&gt;btnSelectPar.ZOrder" xml:space="preserve"><value>21</value></data><data name="tabPar.Text" xml:space="preserve"><value>Nhận diện người (PAR)</value></data><data name="&gt;&gt;tabPar.Name" xml:space="preserve"><value>tabPar</value></data><data name="&gt;&gt;tabPar.Type" xml:space="preserve"><value>System.Windows.Forms.TabPage, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></data><data name="&gt;&gt;tabPar.Parent" xml:space="preserve"><value>tabDetail</value></data><data name="&gt;&gt;tabPar.ZOrder" xml:space="preserve"><value>11</value></data><data name="panelParConfig.Location" type="System.Drawing.Point, System.Drawing"><value>0, 0</value></data><data name="panelParConfig.Size" type="System.Drawing.Size, System.Drawing"><value>434, 310</value></data><data name="&gt;&gt;panelParConfig.Name" xml:space="preserve"><value>panelParConfig</value></data><data name="&gt;&gt;panelParConfig.Type" xml:space="preserve"><value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></data><data name="&gt;&gt;panelParConfig.Parent" xml:space="preserve"><value>tabPar</value></data><data name="&gt;&gt;panelParConfig.ZOrder" xml:space="preserve"><value>0</value></data><data name="lblParTimer.Location" type="System.Drawing.Point, System.Drawing"><value>6, 12</value></data><data name="lblParTimer.Size" type="System.Drawing.Size, System.Drawing"><value>270, 18</value></data><data name="lblParTimer.Text" xml:space="preserve"><value>Chu kỳ gọi AI</value></data><data name="&gt;&gt;lblParTimer.Name" xml:space="preserve"><value>lblParTimer</value></data><data name="&gt;&gt;lblParTimer.Type" xml:space="preserve"><value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></data><data name="&gt;&gt;lblParTimer.Parent" xml:space="preserve"><value>panelParConfig</value></data><data name="&gt;&gt;lblParTimer.ZOrder" xml:space="preserve"><value>0</value></data><data name="numParTimer.Location" type="System.Drawing.Point, System.Drawing"><value>282, 9</value></data><data name="numParTimer.Size" type="System.Drawing.Size, System.Drawing"><value>76, 23</value></data><data name="numParTimer.TabIndex" type="System.Int32, mscorlib"><value>42</value></data><data name="&gt;&gt;numParTimer.Name" xml:space="preserve"><value>numParTimer</value></data><data name="&gt;&gt;numParTimer.Type" xml:space="preserve"><value>System.Windows.Forms.NumericUpDown, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></data><data name="&gt;&gt;numParTimer.Parent" xml:space="preserve"><value>panelParConfig</value></data><data name="&gt;&gt;numParTimer.ZOrder" xml:space="preserve"><value>1</value></data><data name="lblParTimerUnit.Location" type="System.Drawing.Point, System.Drawing"><value>364, 12</value></data><data name="lblParTimerUnit.Size" type="System.Drawing.Size, System.Drawing"><value>40, 18</value></data><data name="lblParTimerUnit.Text" xml:space="preserve"><value>ms</value></data><data name="&gt;&gt;lblParTimerUnit.Name" xml:space="preserve"><value>lblParTimerUnit</value></data><data name="&gt;&gt;lblParTimerUnit.Type" xml:space="preserve"><value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></data><data name="&gt;&gt;lblParTimerUnit.Parent" xml:space="preserve"><value>panelParConfig</value></data><data name="&gt;&gt;lblParTimerUnit.ZOrder" xml:space="preserve"><value>2</value></data><data name="lblParMinWidth.Location" type="System.Drawing.Point, System.Drawing"><value>6, 44</value></data><data name="lblParMinWidth.Size" type="System.Drawing.Size, System.Drawing"><value>90, 18</value></data><data name="lblParMinWidth.Text" xml:space="preserve"><value>Rộng min:</value></data><data name="&gt;&gt;lblParMinWidth.Name" xml:space="preserve"><value>lblParMinWidth</value></data><data name="&gt;&gt;lblParMinWidth.Type" xml:space="preserve"><value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></data><data name="&gt;&gt;lblParMinWidth.Parent" xml:space="preserve"><value>panelParConfig</value></data><data name="&gt;&gt;lblParMinWidth.ZOrder" xml:space="preserve"><value>3</value></data><data name="numParMinWidth.Location" type="System.Drawing.Point, System.Drawing"><value>102, 41</value></data><data name="numParMinWidth.Size" type="System.Drawing.Size, System.Drawing"><value>76, 23</value></data><data name="numParMinWidth.TabIndex" type="System.Int32, mscorlib"><value>43</value></data><data name="&gt;&gt;numParMinWidth.Name" xml:space="preserve"><value>numParMinWidth</value></data><data name="&gt;&gt;numParMinWidth.Type" xml:space="preserve"><value>System.Windows.Forms.NumericUpDown, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></data><data name="&gt;&gt;numParMinWidth.Parent" xml:space="preserve"><value>panelParConfig</value></data><data name="&gt;&gt;numParMinWidth.ZOrder" xml:space="preserve"><value>4</value></data><data name="lblParMaxWidth.Location" type="System.Drawing.Point, System.Drawing"><value>186, 44</value></data><data name="lblParMaxWidth.Size" type="System.Drawing.Size, System.Drawing"><value>90, 18</value></data><data name="lblParMaxWidth.Text" xml:space="preserve"><value>Rộng max:</value></data><data name="&gt;&gt;lblParMaxWidth.Name" xml:space="preserve"><value>lblParMaxWidth</value></data><data name="&gt;&gt;lblParMaxWidth.Type" xml:space="preserve"><value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></data><data name="&gt;&gt;lblParMaxWidth.Parent" xml:space="preserve"><value>panelParConfig</value></data><data name="&gt;&gt;lblParMaxWidth.ZOrder" xml:space="preserve"><value>5</value></data><data name="numParMaxWidth.Location" type="System.Drawing.Point, System.Drawing"><value>282, 41</value></data><data name="numParMaxWidth.Size" type="System.Drawing.Size, System.Drawing"><value>76, 23</value></data><data name="numParMaxWidth.TabIndex" type="System.Int32, mscorlib"><value>44</value></data><data name="&gt;&gt;numParMaxWidth.Name" xml:space="preserve"><value>numParMaxWidth</value></data><data name="&gt;&gt;numParMaxWidth.Type" xml:space="preserve"><value>System.Windows.Forms.NumericUpDown, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></data><data name="&gt;&gt;numParMaxWidth.Parent" xml:space="preserve"><value>panelParConfig</value></data><data name="&gt;&gt;numParMaxWidth.ZOrder" xml:space="preserve"><value>6</value></data><data name="lblParMinHeight.Location" type="System.Drawing.Point, System.Drawing"><value>6, 76</value></data><data name="lblParMinHeight.Size" type="System.Drawing.Size, System.Drawing"><value>90, 18</value></data><data name="lblParMinHeight.Text" xml:space="preserve"><value>Cao min:</value></data><data name="&gt;&gt;lblParMinHeight.Name" xml:space="preserve"><value>lblParMinHeight</value></data><data name="&gt;&gt;lblParMinHeight.Type" xml:space="preserve"><value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></data><data name="&gt;&gt;lblParMinHeight.Parent" xml:space="preserve"><value>panelParConfig</value></data><data name="&gt;&gt;lblParMinHeight.ZOrder" xml:space="preserve"><value>7</value></data><data name="numParMinHeight.Location" type="System.Drawing.Point, System.Drawing"><value>102, 73</value></data><data name="numParMinHeight.Size" type="System.Drawing.Size, System.Drawing"><value>76, 23</value></data><data name="numParMinHeight.TabIndex" type="System.Int32, mscorlib"><value>45</value></data><data name="&gt;&gt;numParMinHeight.Name" xml:space="preserve"><value>numParMinHeight</value></data><data name="&gt;&gt;numParMinHeight.Type" xml:space="preserve"><value>System.Windows.Forms.NumericUpDown, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></data><data name="&gt;&gt;numParMinHeight.Parent" xml:space="preserve"><value>panelParConfig</value></data><data name="&gt;&gt;numParMinHeight.ZOrder" xml:space="preserve"><value>8</value></data><data name="lblParMaxHeight.Location" type="System.Drawing.Point, System.Drawing"><value>186, 76</value></data><data name="lblParMaxHeight.Size" type="System.Drawing.Size, System.Drawing"><value>90, 18</value></data><data name="lblParMaxHeight.Text" xml:space="preserve"><value>Cao max:</value></data><data name="&gt;&gt;lblParMaxHeight.Name" xml:space="preserve"><value>lblParMaxHeight</value></data><data name="&gt;&gt;lblParMaxHeight.Type" xml:space="preserve"><value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></data><data name="&gt;&gt;lblParMaxHeight.Parent" xml:space="preserve"><value>panelParConfig</value></data><data name="&gt;&gt;lblParMaxHeight.ZOrder" xml:space="preserve"><value>9</value></data><data name="numParMaxHeight.Location" type="System.Drawing.Point, System.Drawing"><value>282, 73</value></data><data name="numParMaxHeight.Size" type="System.Drawing.Size, System.Drawing"><value>76, 23</value></data><data name="numParMaxHeight.TabIndex" type="System.Int32, mscorlib"><value>46</value></data><data name="&gt;&gt;numParMaxHeight.Name" xml:space="preserve"><value>numParMaxHeight</value></data><data name="&gt;&gt;numParMaxHeight.Type" xml:space="preserve"><value>System.Windows.Forms.NumericUpDown, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></data><data name="&gt;&gt;numParMaxHeight.Parent" xml:space="preserve"><value>panelParConfig</value></data><data name="&gt;&gt;numParMaxHeight.ZOrder" xml:space="preserve"><value>10</value></data><data name="chkParShowRegion.Location" type="System.Drawing.Point, System.Drawing"><value>6, 108</value></data><data name="chkParShowRegion.Size" type="System.Drawing.Size, System.Drawing"><value>270, 19</value></data><data name="chkParShowRegion.Text" xml:space="preserve"><value>Hiện thị vùng PAR trên camera</value></data><data name="chkParShowRegion.TabIndex" type="System.Int32, mscorlib"><value>47</value></data><data name="&gt;&gt;chkParShowRegion.Name" xml:space="preserve"><value>chkParShowRegion</value></data><data name="&gt;&gt;chkParShowRegion.Type" xml:space="preserve"><value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></data><data name="&gt;&gt;chkParShowRegion.Parent" xml:space="preserve"><value>panelParConfig</value></data><data name="&gt;&gt;chkParShowRegion.ZOrder" xml:space="preserve"><value>11</value></data><data name="btnParDraw.Location" type="System.Drawing.Point, System.Drawing"><value>282, 104</value></data><data name="btnParDraw.Size" type="System.Drawing.Size, System.Drawing"><value>140, 28</value></data><data name="btnParDraw.Text" xml:space="preserve"><value>Vẽ vùng</value></data><data name="btnParDraw.TabIndex" type="System.Int32, mscorlib"><value>48</value></data><data name="&gt;&gt;btnParDraw.Name" xml:space="preserve"><value>btnParDraw</value></data><data name="&gt;&gt;btnParDraw.Type" xml:space="preserve"><value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></data><data name="&gt;&gt;btnParDraw.Parent" xml:space="preserve"><value>panelParConfig</value></data><data name="&gt;&gt;btnParDraw.ZOrder" xml:space="preserve"><value>12</value></data><data name="lblParVungInfo.Location" type="System.Drawing.Point, System.Drawing"><value>6, 134</value></data><data name="lblParVungInfo.Size" type="System.Drawing.Size, System.Drawing"><value>422, 18</value></data><data name="lblParVungInfo.Text" xml:space="preserve"><value></value></data><data name="&gt;&gt;lblParVungInfo.Name" xml:space="preserve"><value>lblParVungInfo</value></data><data name="&gt;&gt;lblParVungInfo.Type" xml:space="preserve"><value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></data><data name="&gt;&gt;lblParVungInfo.Parent" xml:space="preserve"><value>panelParConfig</value></data><data name="&gt;&gt;lblParVungInfo.ZOrder" xml:space="preserve"><value>13</value></data>  <data name="chkGhiVideo.Location" type="System.Drawing.Point, System.Drawing">
+    <value>11, 30</value>
+  </data>
+  <data name="chkGhiVideo.Size" type="System.Drawing.Size, System.Drawing">
+    <value>250, 20</value>
+  </data>
+  <data name="chkGhiVideo.Text" xml:space="preserve">
+    <value>Ghi video khi phát hiện sự kiện</value>
+  </data>
+  <data name="chkGhiVideo.TabIndex" type="System.Int32, mscorlib">
+    <value>30</value>
+  </data>
+  <data name="chkQuaWeb.Location" type="System.Drawing.Point, System.Drawing">
+    <value>8, 226</value>
+  </data>
+  <data name="chkQuaWeb.Size" type="System.Drawing.Size, System.Drawing">
+    <value>470, 20</value>
+  </data>
+  <data name="chkQuaWeb.Text" xml:space="preserve">
+    <value>Lấy luồng qua web (cổng web, vd 82) thay vì RTSP trực tiếp</value>
+  </data>
+  <data name="chkQuaWeb.TabIndex" type="System.Int32, mscorlib">
+    <value>31</value>
+  </data>
+  <data name="btnGoiYLinkGhiHinh.Location" type="System.Drawing.Point, System.Drawing">
+    <value>418, 88</value>
+  </data>
+  <data name="btnGoiYLinkGhiHinh.Size" type="System.Drawing.Size, System.Drawing">
+    <value>75, 25</value>
+  </data>
+  <data name="btnGoiYLinkGhiHinh.Text" xml:space="preserve">
+    <value>Gợi ý</value>
+  </data>
+  <data name="lblGoiYLinkGhiHinh.Location" type="System.Drawing.Point, System.Drawing">
+    <value>112, 118</value>
+  </data>
+  <data name="lblGoiYLinkGhiHinh.Size" type="System.Drawing.Size, System.Drawing">
+    <value>380, 34</value>
+  </data>
+  <data name="lblGoiYLinkGhiHinh.Text" xml:space="preserve">
+    <value>Để trống: tự lấy theo nguồn camera (luồng đang xem, hoặc file video).
+Muốn ghi luồng khác thì nhập, vd: rtsp://admin:matkhau@192.168.1.64:554/Streaming/Channels/101</value>
+  </data>
+  <data name="&gt;&gt;chkGhiVideo.Name" xml:space="preserve">
+    <value>chkGhiVideo</value>
+  </data>
+  <data name="&gt;&gt;chkGhiVideo.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;chkGhiVideo.Parent" xml:space="preserve">
+    <value>groupBox8</value>
+  </data>
+  <data name="&gt;&gt;chkGhiVideo.ZOrder" xml:space="preserve">
+    <value>8</value>
+  </data>
+  <data name="&gt;&gt;chkQuaWeb.Name" xml:space="preserve">
+    <value>chkQuaWeb</value>
+  </data>
+  <data name="&gt;&gt;chkQuaWeb.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;chkQuaWeb.Parent" xml:space="preserve">
+    <value>grbCameraInfo</value>
+  </data>
+  <data name="&gt;&gt;chkQuaWeb.ZOrder" xml:space="preserve">
+    <value>19</value>
+  </data>
+  <data name="&gt;&gt;btnGoiYLinkGhiHinh.Name" xml:space="preserve">
+    <value>btnGoiYLinkGhiHinh</value>
+  </data>
+  <data name="&gt;&gt;btnGoiYLinkGhiHinh.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;btnGoiYLinkGhiHinh.Parent" xml:space="preserve">
+    <value>groupBox8</value>
+  </data>
+  <data name="&gt;&gt;btnGoiYLinkGhiHinh.ZOrder" xml:space="preserve">
+    <value>8</value>
+  </data>
+  <data name="&gt;&gt;lblGoiYLinkGhiHinh.Name" xml:space="preserve">
+    <value>lblGoiYLinkGhiHinh</value>
+  </data>
+  <data name="&gt;&gt;lblGoiYLinkGhiHinh.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lblGoiYLinkGhiHinh.Parent" xml:space="preserve">
+    <value>groupBox8</value>
+  </data>
+  <data name="&gt;&gt;lblGoiYLinkGhiHinh.ZOrder" xml:space="preserve">
+    <value>7</value>
   </data>
 </root>
