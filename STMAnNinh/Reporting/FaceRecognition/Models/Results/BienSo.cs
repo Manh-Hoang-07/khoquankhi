@@ -144,6 +144,7 @@ namespace STM_KhaiThac_AnNinh.Models.Results
         public string TenTable { get; set; }
 
         public int CamID { get; set; }
+        public string CameraName { get; set; }   // tên camera theo cấu hình tbl_cameras (y Processing); rỗng = dùng ViTri
         public DateTime EventDateTime { get; set; }
         public string PlateNumber { get; set; }
 

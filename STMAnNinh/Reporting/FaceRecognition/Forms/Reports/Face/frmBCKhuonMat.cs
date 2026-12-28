@@ -44,6 +44,18 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
         string cameraFilter = "";   // tên camera của lần tìm, in ở đầu file xuất
         // khoảng thời gian đang tìm kiếm
         DateTime rangeFrom = DateTime.Now, rangeTo = DateTime.Now;
+
+        // Tên camera theo cấu hình tbl_cameras (y Processing): ưu tiên tên đã khai báo, không có thì "Camera {id}", cuối cùng mới dùng tên gốc.
+        static string TenCameraTheoCauHinh(int camId, string tenGoc)
+        {
+            try
+            {
+                foreach (CameraItem cam in MonitorPointService.LoadCameraItems())
+                    if (cam.No == camId && !string.IsNullOrWhiteSpace(cam.Name)) return cam.Name;
+            }
+            catch { }
+            return camId > 0 ? "Camera " + camId : (string.IsNullOrWhiteSpace(tenGoc) ? "" : tenGoc);
+        }
         public frmBCKhuonMat()
         {
             InitializeComponent();
@@ -54,8 +66,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
             ApplyLanguage();
             // Chỉ hiển thị: STT, Thời gian, Camera, Loại cảnh báo, Nội dung, Ghi chú, Trạng thái
             // (các cột khác vẫn giữ trong designer để các handler lấy IDEvent/BangEvent/tên đối tượng theo tên cột).
-            dataGridView.Columns["DateColumn"].HeaderText = ReportText.T("Thời gian", "Time");
-            dataGridView.Columns["TimeColumn"].HeaderText = "";
+            dataGridView.Columns["TimeColumn"].HeaderText = ReportText.T("Thời gian", "Time");
+            dataGridView.Columns["DateColumn"].Visible = false;   // ngày tách riêng chỉ phục vụ tracking
+            dataGridView.Columns["TimeColumn"].Visible = true;    // một cột Thời gian dd/MM/yyyy HH:mm:ss (y Processing)
             dataGridView.Columns["TenNhanVienColumn"].HeaderText = ReportText.T("Loại cảnh báo", "Alert type");
             dataGridView.Columns["BietDanhColumn"].HeaderText = ReportText.T("Nội dung", "Content");
             dataGridView.Columns["GhiChuXuLyColumn"].HeaderText = ReportText.T("Ghi chú", "Note");
@@ -65,8 +78,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
 
             // Lưới y Processing: STT, Thời gian, Camera, Loại cảnh báo, Nội dung, Ghi chú, Trạng thái
             STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.StyleEventGrid(dataGridView,
-                new[] { "IDColumn", "ChonColumn", "DateColumn", "TimeColumn", "TenCameraColumn", "TenNhanVienColumn", "BietDanhColumn", "GhiChuXuLyColumn", "TrangThaiColumn" },
-                new float[] { 0.4f, 0.35f, 0.95f, 0.55f, 1.6f, 1.3f, 1f, 2f, 1.3f });
+                new[] { "IDColumn", "ChonColumn", "TimeColumn", "TenCameraColumn", "TenNhanVienColumn", "BietDanhColumn", "GhiChuXuLyColumn", "TrangThaiColumn", "DateColumn" },
+                new float[] { 0.4f, 0.35f, 1.5f, 1.6f, 1.3f, 1f, 2f, 1.3f, 0.55f });   // DateColumn ẩn ở cuối, giữ ngày tách riêng cho tracking
 
             PermissionGuard.ApplyTo(this);   // ẩn nút xuất dữ liệu / xem video nếu không có quyền
         }
@@ -294,7 +307,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
 
         // Phân trang phía server: lúc tìm chỉ đếm tổng số và tải trang đầu; lật trang thì tải đúng trang đó.
         // Điều kiện của lần tìm gần nhất được giữ lại cho lật trang và xuất Excel.
-        static readonly string[] cotBaoCaoKhuonMat = { "ID", "EventDateTime", "TenNhanVien", "PhongBan", "MaSoNhanVien", "ChucVu", "MaKhongMoCua", "TenCam", "NamSinh", "BietDanh", "VuViec", "DonViCanCanhBao", "IsMoCua", "TrangThaiKiemDuyet", "GhiChuKiemDuyet", "NguoiKiemDuyet", "FileAnhGoc", "FileAnh", "IPMayXuLy" };
+        static readonly string[] cotBaoCaoKhuonMat = { "ID", "EventDateTime", "TenNhanVien", "PhongBan", "MaSoNhanVien", "ChucVu", "MaKhongMoCua", "TenCam", "indexCamera", "NamSinh", "BietDanh", "VuViec", "DonViCanCanhBao", "IsMoCua", "TrangThaiKiemDuyet", "GhiChuKiemDuyet", "NguoiKiemDuyet", "FileAnhGoc", "FileAnh", "IPMayXuLy" };
         List<EventCond> dieuKienTimKiem = null;   // null = chưa tìm hoặc khoảng thời gian không hợp lệ
         DateTime tuNgayTimKiem, denNgayTimKiem;
         bool sapXepGiamDan = true;
@@ -355,7 +368,10 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
                 hienThiDTGrid.masoNhanVien = dtr["MaSoNhanVien"].ToString();
                 hienThiDTGrid.chucVu = dtr["ChucVu"].ToString();
                 hienThiDTGrid.maKhongMoCua = dtr["MaKhongMoCua"].ToString();
-                hienThiDTGrid.tenCam = dtr["TenCam"].ToString();
+                int camId = 0;
+                if (dtr.Table.Columns.Contains("indexCamera")) int.TryParse(dtr["indexCamera"].ToString(), out camId);
+                hienThiDTGrid.cameraId = camId;
+                hienThiDTGrid.tenCam = TenCameraTheoCauHinh(camId, dtr["TenCam"].ToString());
 
                 hienThiDTGrid.namSinh = dtr["NamSinh"].ToString();
                 hienThiDTGrid.bietDanh = dtr["BietDanh"].ToString();
@@ -437,8 +453,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
 
                     string stt = (viTriDauTrang + i + 1).ToString("n0");
                     DateTime evDateTime = dtr.eventDateTime;
-                    string ngay = evDateTime.ToString("dd/MM/yyyy");
-                    string gio = evDateTime.ToString("HH:mm:ss");
+                    string ngay = evDateTime.ToString("dd/MM/yyyy");   // ngày tách riêng, chỉ cho cột ẩn DateColumn
+                    string thoiGian = evDateTime.ToString("dd/MM/yyyy HH:mm:ss");   // một cột Thời gian, y Processing
                     string tenDoiTuong = dtr.tenNhanVien;
                     if (dtr.namSinh != "")
                         tenDoiTuong = tenDoiTuong + " - " + dtr.namSinh;
@@ -455,7 +471,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
                         kiemduyet = StaticPool.language != "en-US" ? "Bỏ qua" : "Ignored";
                     }
 
-                    dataGridView.Rows.Add(stt, false, ngay, gio, dtr.tenCam, dtr.tenNhanVien, dtr.maKhongMoCua, dtr.idEvent, dtr.bangEvent, dtr.bietDanh, dtr.vuViec, dtr.donViCanCanhBao, kiemduyet, ghiChuKiemDuyet, dtr.nguoiKiemDuyet, dtr.fileAnhKhuonMat, dtr.fileAnhToanCanh, dtr.ipMayXuLy);
+                    dataGridView.Rows.Add(stt, false, ngay, thoiGian, dtr.tenCam, dtr.tenNhanVien, dtr.maKhongMoCua, dtr.idEvent, dtr.bangEvent, dtr.bietDanh, dtr.vuViec, dtr.donViCanCanhBao, kiemduyet, ghiChuKiemDuyet, dtr.nguoiKiemDuyet, dtr.fileAnhKhuonMat, dtr.fileAnhToanCanh, dtr.ipMayXuLy);
 
                 }
             }
@@ -603,11 +619,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
                 lblCameraKM.Text = lblThoiGianKM.Text = lblGpsKM.Text = lblTrangThaiKM.Text = lblGhiChuKM.Text = "—";
                 string camKM = Convert.ToString(dataGridView.CurrentRow.Cells["TenCameraColumn"].Value).Trim();
                 if (camKM != "") lblCameraKM.Text = camKM;
-                string ngayKM = Convert.ToString(dataGridView.CurrentRow.Cells["DateColumn"].Value).Trim();
-                string gioKM = Convert.ToString(dataGridView.CurrentRow.Cells["TimeColumn"].Value).Trim();
-                if (ngayKM != "" && gioKM != "") lblThoiGianKM.Text = ngayKM + "  " + gioKM;
-                else if (ngayKM != "") lblThoiGianKM.Text = ngayKM;
-                else if (gioKM != "") lblThoiGianKM.Text = gioKM;
+                string thoiGianKM = Convert.ToString(dataGridView.CurrentRow.Cells["TimeColumn"].Value).Trim();
+                if (thoiGianKM != "") lblThoiGianKM.Text = thoiGianKM;
                 string trangThaiKM = Convert.ToString(dataGridView.CurrentRow.Cells["TrangThaiColumn"].Value).Trim();
                 if (trangThaiKM != "") lblTrangThaiKM.Text = trangThaiKM;
                 string ghiChuKM = Convert.ToString(dataGridView.CurrentRow.Cells["GhiChuXuLyColumn"].Value).Trim();
@@ -707,8 +720,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
                     currentDateTime = Convert.ToDateTime(dtr["EventDateTime"].ToString());
 
                     EventDateTime_current = DateTime.Parse(dtr["EventDateTime"].ToString());
-                    TenCam_current = dtr["TenCam"].ToString();
                     int.TryParse(dtr["indexCamera"].ToString(), out cameraId_current);
+                    TenCam_current = TenCameraTheoCauHinh(cameraId_current, dtr["TenCam"].ToString());
                     string kdKM = dtr.Table.Columns.Contains("KinhDo") ? dtr["KinhDo"].ToString().Trim() : "";
                     string vdKM = dtr.Table.Columns.Contains("ViDo") ? dtr["ViDo"].ToString().Trim() : "";
                     if (kdKM != "" && vdKM != "") lblGpsKM.Text = vdKM + ", " + kdKM;
@@ -760,6 +773,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
             public string chucVu { get; set; }
             public string maKhongMoCua { get; set; }
             public string tenCam { get; set; }
+            public int cameraId { get; set; }
             public string namSinh { get; set; }
             public string bietDanh { get; set; }
             public string vuViec { get; set; }
@@ -1464,9 +1478,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
                             DoiTuongChonTracking doiTuongChonTracking = new DoiTuongChonTracking();
                             doiTuongChonTracking.loaiBaoCao = 0;
 
-                            string ngayString = dataGridView.Rows[i].Cells["DateColumn"].Value.ToString();
-                            string gioString = dataGridView.Rows[i].Cells["TimeColumn"].Value.ToString();
-                            doiTuongChonTracking.ngaygio = DateTime.ParseExact(ngayString + " " + gioString, "dd/MM/yyyy HH:mm:ss", CultureInfo.InvariantCulture);
+                            string thoiGianString = dataGridView.Rows[i].Cells["TimeColumn"].Value.ToString();
+                            doiTuongChonTracking.ngaygio = DateTime.ParseExact(thoiGianString, "dd/MM/yyyy HH:mm:ss", CultureInfo.InvariantCulture);
                             Int64 idEvent = Convert.ToInt64(dataGridView.Rows[i].Cells["IDEventColumn"].Value.ToString());
                             string bangEvent = dataGridView.Rows[i].Cells["BangEventColumn"].Value.ToString();
 

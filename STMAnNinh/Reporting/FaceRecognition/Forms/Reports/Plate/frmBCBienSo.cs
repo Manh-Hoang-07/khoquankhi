@@ -100,8 +100,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
 
             // Chỉ hiển thị: STT, Thời gian, Camera, Biển số, Loại xe, Màu biển, Màu xe, Ghi chú, Trạng thái
             // (các cột khác vẫn giữ trong designer để các handler lấy IDEvent/BangEvent/ảnh/tọa độ theo tên cột).
-            dataGridView.Columns["DateColumn"].HeaderText = T("Thời gian", "Time");
-            dataGridView.Columns["TimeColumn"].HeaderText = "";
+            dataGridView.Columns["TimeColumn"].HeaderText = T("Thời gian", "Time");
+            dataGridView.Columns["DateColumn"].Visible = false;   // ngày tách riêng chỉ phục vụ tracking
+            dataGridView.Columns["TimeColumn"].Visible = true;    // một cột Thời gian dd/MM/yyyy HH:mm:ss (y Processing)
             dataGridView.Columns["VehicleTypeByAIColumn"].HeaderText = T("Loại xe", "Vehicle type");
             dataGridView.Columns["GhiChuXuLyColumn"].HeaderText = T("Ghi chú", "Note");
             dataGridView.Columns["TrangThaiColumn"].HeaderText = T("Trạng thái", "Status");
@@ -116,9 +117,10 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
                 dataGridView.Columns[c].Visible = false;
 
             // Lưới y Processing: STT, Thời gian, Camera, Biển số, Loại xe, Màu biển, Màu xe, Ghi chú, Trạng thái
+            // (DateColumn giữ ngày tách riêng cho tracking, đặt ở cuối và ẩn)
             STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.StyleEventGrid(dataGridView,
-                new[] { "IDColumn", "ChonColumn", "DateColumn", "TimeColumn", "CameraColumn", "PlateNumberColumn", "VehicleTypeByAIColumn", "MauBienColumn", "MauXeColumn", "GhiChuXuLyColumn", "TrangThaiColumn" },
-                new float[] { 0.4f, 0.35f, 0.95f, 0.55f, 1.6f, 1.1f, 1f, 0.8f, 0.8f, 2f, 1f });
+                new[] { "IDColumn", "ChonColumn", "TimeColumn", "CameraColumn", "PlateNumberColumn", "VehicleTypeByAIColumn", "MauBienColumn", "MauXeColumn", "GhiChuXuLyColumn", "TrangThaiColumn", "DateColumn" },
+                new float[] { 0.4f, 0.35f, 1.5f, 1.6f, 1.1f, 1f, 0.8f, 0.8f, 2f, 1f, 0.55f });
 
             // thanh phân trang phẳng, luôn nằm sát phải chân trang
             pager.PageRequested += pager_PageRequested;
@@ -127,6 +129,18 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
 
         static bool En { get { return ReportText.En; } }
         static string T(string vi, string en) { return En ? en : vi; }
+
+        // Tên camera theo cấu hình tbl_cameras (y Processing): ưu tiên tên đã khai báo, không có thì "Camera {id}", cuối cùng mới dùng tên gốc.
+        static string TenCameraTheoCauHinh(int camId, string tenGoc)
+        {
+            try
+            {
+                foreach (CameraItem cam in MonitorPointService.LoadCameraItems())
+                    if (cam.No == camId && !string.IsNullOrWhiteSpace(cam.Name)) return cam.Name;
+            }
+            catch { }
+            return camId > 0 ? "Camera " + camId : (string.IsNullOrWhiteSpace(tenGoc) ? "" : tenGoc);
+        }
 
         /// <summary>Danh sách lựa chọn của các ô lọc (thứ tự mục = giá trị mà btnFind_Click đọc qua SelectedIndex).</summary>
         void FillFilterLists()
@@ -770,6 +784,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
                     DateTime eventDateTime = source.EventDateTime;
                     string ngay = eventDateTime.ToString("dd/MM/yyyy");
                     string gio = eventDateTime.ToString("HH:mm:ss");
+                    string thoiGian = eventDateTime.ToString("dd/MM/yyyy HH:mm:ss");   // một cột Thời gian, y Processing
 
 
                     string plateNumber = source.PlateNumber;
@@ -956,7 +971,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
                     //Confidence, ConfidenceBsFormat, ConfidenceLoaiXe, ConfidenceMauXe, ConfidenceDauDuoi, RecognizeTime, ReCheckAIBB, 
                     //Base64StringImgBienSo, Base64StringImgPhuongTien
                 dataGridView.Rows.Add(
-                    stt, false, ngay, gio, plateNumber, viTri,
+                    stt, false, ngay, thoiGian, plateNumber, TenCameraTheoCauHinh(source.CamID, viTri),
                     vehicleTypeByAI, vehicleType, maubien, tenmauxe,
                     idEvent, bangEvent,
                     maSoDiemGS, maSoHuongGS, camID,
@@ -1045,14 +1060,14 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
                     {
                         EventDateTime_current = item.Source.EventDateTime;
                         MaSoDiemGS_current = item.Source.MaSoDiemGS;
-                        TenCam_current = item.Source.ViTri;
+                        TenCam_current = TenCameraTheoCauHinh(item.Source.CamID, item.Source.ViTri);
                         cameraId_current = item.Source.CamID;
 
 
                         DateTime dtTime = item.Source.EventDateTime;
                         string bienSo = item.Source.PlateNumber;
                         lblNgayGio.Text = dtTime.ToString("dd/MM/yyyy  HH:mm:ss");
-                        lblCameraBS.Text = string.IsNullOrWhiteSpace(item.Source.ViTri) ? "—" : item.Source.ViTri;
+                        lblCameraBS.Text = string.IsNullOrWhiteSpace(TenCam_current) ? "—" : TenCam_current;
 
 
                         //0-biển trắng 1-biển xanh 2-biển đỏ 3-biển vàng
@@ -1326,6 +1341,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
                         DateTime eventDateTime = source.EventDateTime;
                         string ngay = eventDateTime.ToString("dd/MM/yyyy");
                         string gio = eventDateTime.ToString("HH:mm:ss");
+                        string thoiGian = eventDateTime.ToString("dd/MM/yyyy HH:mm:ss");   // một cột Thời gian, y Processing
 
 
                         string plateNumber = source.PlateNumber;
@@ -1480,6 +1496,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
 
                         string ipMay = source.IPMay;
                         dtr.EventDateTime = eventDateTime;
+                        dtr.CamID = source.CamID;
+                        dtr.CameraName = TenCameraTheoCauHinh(source.CamID, viTri);
                         dtr.PlateNumber = plateNumber;
                         dtr.MauBienString = maubien;
                         dtr.VehicleTypeByAI = vehicleTypeByAI;
@@ -1815,9 +1833,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
                             DoiTuongChonTracking doiTuongChonTracking = new DoiTuongChonTracking();
                             doiTuongChonTracking.loaiBaoCao = 1;
 
-                            string ngayString = dataGridView.Rows[i].Cells["DateColumn"].Value.ToString();
-                            string gioString = dataGridView.Rows[i].Cells["TimeColumn"].Value.ToString();
-                            doiTuongChonTracking.ngaygio = DateTime.ParseExact(ngayString + " " + gioString, "dd/MM/yyyy HH:mm:ss", CultureInfo.InvariantCulture);
+                            string thoiGianString = dataGridView.Rows[i].Cells["TimeColumn"].Value.ToString();
+                            doiTuongChonTracking.ngaygio = DateTime.ParseExact(thoiGianString, "dd/MM/yyyy HH:mm:ss", CultureInfo.InvariantCulture);
                      
                             doiTuongChonTracking.tenbang = dataGridView.Rows[i].Cells["BangEventColumn"].Value.ToString();
                             doiTuongChonTracking.idElasticBienSo = dataGridView.Rows[i].Cells["IDEventColumn"].Value.ToString();
@@ -2090,7 +2107,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
 
             var rows = hienThiDTGrids.Take(limit ?? int.MaxValue).Select(r => new ReportRow
             {
-                [ReportField.Time] = r.EventDateTime, [ReportField.Camera] = r.ViTri, [ReportField.Plate] = r.PlateNumber,
+                [ReportField.Time] = r.EventDateTime, [ReportField.Camera] = string.IsNullOrWhiteSpace(r.CameraName) ? r.ViTri : r.CameraName, [ReportField.Plate] = r.PlateNumber,
                 [ReportField.VehicleType] = PlateCodes.VehicleTypeName(r.VehicleTypeRaw), [ReportField.PlateColor] = PlateCodes.PlateColorName(r.MauBienCode),
                 [ReportField.VehicleColor] = PlateCodes.VehicleColorName(r.VehicleColorRaw),
                 [ReportField.Note] = r.GhiChuXuLy, [ReportField.Status] = Security.frmBCAnNinh.ReviewStatusName(r.TrangThaiXuLy),

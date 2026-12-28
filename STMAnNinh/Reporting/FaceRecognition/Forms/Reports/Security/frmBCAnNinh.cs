@@ -42,6 +42,18 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
         // khoảng thời gian đang tìm kiếm
         DateTime rangeFrom = DateTime.Now, rangeTo = DateTime.Now;
 
+        // Tên camera theo cấu hình tbl_cameras (y Processing): ưu tiên tên đã khai báo, không có thì "Camera {id}", cuối cùng mới dùng tên gốc.
+        static string TenCameraTheoCauHinh(int camId, string tenGoc)
+        {
+            try
+            {
+                foreach (CameraItem cam in MonitorPointService.LoadCameraItems())
+                    if (cam.No == camId && !string.IsNullOrWhiteSpace(cam.Name)) return cam.Name;
+            }
+            catch { }
+            return camId > 0 ? "Camera " + camId : (string.IsNullOrWhiteSpace(tenGoc) ? "" : tenGoc);
+        }
+
         private LoaiCanhBaoAnNinh loaiBaoCaoAnNinh = LoaiCanhBaoAnNinh.DamDong;
 
 
@@ -80,8 +92,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
             if (ReportText.En) cmiGhiChu.Text = "Note...";
             // Chỉ hiển thị: STT, Thời gian, Camera, Loại cảnh báo, Nội dung, Ghi chú, Trạng thái
             // (các cột khác vẫn giữ trong designer để các handler lấy IDEvent/BangEvent/độ tin cậy theo tên cột).
-            dataGridView.Columns["DateColumn"].HeaderText = ReportText.T("Thời gian", "Time");
-            dataGridView.Columns["TimeColumn"].HeaderText = "";
+            dataGridView.Columns["TimeColumn"].HeaderText = ReportText.T("Thời gian", "Time");
+            dataGridView.Columns["DateColumn"].Visible = false;   // ngày tách riêng chỉ phục vụ tracking
+            dataGridView.Columns["TimeColumn"].Visible = true;    // một cột Thời gian dd/MM/yyyy HH:mm:ss (y Processing)
             dataGridView.Columns["ConfidenceColumn"].HeaderText = ReportText.T("Loại cảnh báo", "Alert type");
             dataGridView.Columns["GhiChuXuLyColumn"].HeaderText = ReportText.T("Ghi chú", "Note");
             dataGridView.Columns["TrangThaiColumn"].HeaderText = ReportText.T("Trạng thái", "Status");
@@ -90,8 +103,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
 
             // Lưới y Processing: STT, Thời gian, Camera, Loại cảnh báo, Nội dung, Ghi chú, Trạng thái
             STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.StyleEventGrid(dataGridView,
-                new[] { "IDColumn", "DateColumn", "TimeColumn", "TenCameraColumn", "ConfidenceColumn", "BietDanhColumn", "GhiChuXuLyColumn", "TrangThaiColumn" },
-                new float[] { 0.4f, 0.95f, 0.55f, 1.6f, 1.3f, 1f, 2f, 1.3f });
+                new[] { "IDColumn", "TimeColumn", "TenCameraColumn", "ConfidenceColumn", "BietDanhColumn", "GhiChuXuLyColumn", "TrangThaiColumn", "DateColumn" },
+                new float[] { 0.4f, 1.5f, 1.6f, 1.3f, 1f, 2f, 1.3f, 0.55f });   // DateColumn ẩn ở cuối, giữ ngày tách riêng cho tracking
 
             Text = ReportText.T("Báo cáo sự kiện an ninh", "Security event report");
             lblTieuDe.Text = ReportText.T("Hình ảnh sự kiện", "Event image");
@@ -274,6 +287,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
             public string chucVu { get; set; }
             public string maKhongMoCua { get; set; }
             public string tenCam { get; set; }
+            public int cameraId { get; set; }
             public double confidence { get; set; }
             public double confidence_yoloDanhNhau { get; set; }
 
@@ -289,7 +303,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
         List<HienThiDTGrid> hienThiDTGrids = new List<HienThiDTGrid>();
 
         // Phân trang phía server: lúc tìm chỉ đếm tổng số và tải trang đầu; lật trang thì tải đúng trang đó.
-        static readonly string[] cotBaoCaoAnNinh = { "ID", "EventDateTime", "ViTri", "TrangThaiKiemDuyet", "NguoiKiemDuyet", "GhiChuKiemDuyet", "Confidence", "NoiDungCanhBao", "KinhDo", "ViDo", "FileAnh", "IPMayXuLy" };
+        static readonly string[] cotBaoCaoAnNinh = { "ID", "EventDateTime", "ViTri", "indexCamera", "TrangThaiKiemDuyet", "NguoiKiemDuyet", "GhiChuKiemDuyet", "Confidence", "NoiDungCanhBao", "KinhDo", "ViDo", "FileAnh", "IPMayXuLy" };
         List<EventCond> dieuKienTimKiem = null;   // null = chưa tìm hoặc khoảng thời gian không hợp lệ
         string bangTimKiem = "";
         string tenCanhBaoTimKiem = "";
@@ -355,7 +369,10 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
                 hienThiDTGrid.idEvent = Convert.ToInt64(dtr["ID"]);
                 hienThiDTGrid.bangEvent = bangTimKiem;
 
-                hienThiDTGrid.tenCam = dtr["ViTri"].ToString();
+                int camId = 0;
+                if (dtr.Table.Columns.Contains("indexCamera")) int.TryParse(dtr["indexCamera"].ToString(), out camId);
+                hienThiDTGrid.cameraId = camId;
+                hienThiDTGrid.tenCam = TenCameraTheoCauHinh(camId, dtr["ViTri"].ToString());
                 hienThiDTGrid.trangThaiKiemDuyet = dtr["TrangThaiKiemDuyet"] == DBNull.Value ? 0 : Convert.ToInt32(dtr["TrangThaiKiemDuyet"]);
                 hienThiDTGrid.nguoiKiemDuyet = dtr["NguoiKiemDuyet"].ToString();
                 hienThiDTGrid.ghiChuKiemDuyet = dtr["GhiChuKiemDuyet"].ToString();
@@ -421,8 +438,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
 
                     string stt = (viTriDauTrang + i + 1).ToString("n0");                      
                     DateTime evDateTime = dtr.eventDateTime;
-                    string ngay = evDateTime.ToString("dd/MM/yyyy");
-                    string gio = evDateTime.ToString("HH:mm:ss");  
+                    string ngay = evDateTime.ToString("dd/MM/yyyy");   // ngày tách riêng, chỉ cho cột ẩn DateColumn
+                    string thoiGian = evDateTime.ToString("dd/MM/yyyy HH:mm:ss");   // một cột Thời gian, y Processing
                     string kiemduyet = StaticPool.language != "en-US" ? "Chưa xử lý" : "Not confirmed yet";
                     string ghiChuKiemDuyet = dtr.ghiChuKiemDuyet;
 
@@ -435,7 +452,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
                         kiemduyet = StaticPool.language != "en-US" ? "Bỏ qua" : "Ignored";
                     }
                     string doTinCay = dtr.confidence.ToString("0.##");
-                    dataGridView.Rows.Add(stt, ngay, gio, dtr.tenCam, doTinCay, dtr.tenNhanVien, dtr.idEvent, dtr.bangEvent, dtr.bietDanh, dtr.vuViec, dtr.donViCanCanhBao, dtr.maKhongMoCua, kiemduyet, ghiChuKiemDuyet, dtr.nguoiKiemDuyet);
+                    dataGridView.Rows.Add(stt, ngay, thoiGian, dtr.tenCam, doTinCay, dtr.tenNhanVien, dtr.idEvent, dtr.bangEvent, dtr.bietDanh, dtr.vuViec, dtr.donViCanCanhBao, dtr.maKhongMoCua, kiemduyet, ghiChuKiemDuyet, dtr.nguoiKiemDuyet);
 
                     
                 }
@@ -490,9 +507,11 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
 
             string kd = dtr.Table.Columns.Contains("KinhDo") ? dtr["KinhDo"].ToString().Trim() : "";
             string vd = dtr.Table.Columns.Contains("ViDo") ? dtr["ViDo"].ToString().Trim() : "";
+            int camId = 0;
+            if (dtr.Table.Columns.Contains("indexCamera")) int.TryParse(dtr["indexCamera"].ToString(), out camId);
             Label[] values = { lblCameraAN, lblGpsAN, lblDoTinAN, lblTrangThaiAN, lblNguoiXuLyAN, lblGhiChuAN, lblNoiDungAN };
             Label[] keys = { lblKeyCamera, lblKeyGps, lblKeyDoTin, lblKeyTrangThai, lblKeyNguoiXuLy, lblKeyGhiChu, lblKeyNoiDung };
-            string[] texts = { dtr["ViTri"].ToString(), kd == "" || vd == "" ? "" : vd + ", " + kd, Cell(row, "TenNhanVienColumn"),
+            string[] texts = { TenCameraTheoCauHinh(camId, dtr["ViTri"].ToString()), kd == "" || vd == "" ? "" : vd + ", " + kd, Cell(row, "TenNhanVienColumn"),
                                Cell(row, "TrangThaiColumn"), Cell(row, "NguoiXuLyColumn"), Cell(row, "GhiChuXuLyColumn"), Cell(row, "BietDanhColumn") };
             int shown = 0;
             for (int i = 0; i < values.Length; i++)
@@ -547,8 +566,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
                     DataRow dtr = dt.Rows[0];
                     EventDateTime_current = DateTime.Parse(dtr["EventDateTime"].ToString());
                     MaSoDiemGS_current = Convert.ToInt32(dtr["MaSoDiemGS"].ToString());
-                    TenCam_current = dtr["ViTri"].ToString();
                     int.TryParse(dtr["indexCamera"].ToString(), out cameraId_current);
+                    TenCam_current = TenCameraTheoCauHinh(cameraId_current, dtr["ViTri"].ToString());
 
                     string loiCanhBao = TenCanhBao(loaiBaoCaoAnNinh);
 
