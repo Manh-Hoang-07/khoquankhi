@@ -119,7 +119,6 @@ namespace STM_AnNinh.Core.Reports
             {
                 new EventColumn(ReportField.Time, 1.5f, e => e.Time),
                 new EventColumn(ReportField.Camera, 1.6f, e => e.CameraName),
-                new EventColumn(ReportField.Gps, 1.2f, e => e.Gps),
             };
             switch (kind)
             {
@@ -128,19 +127,14 @@ namespace STM_AnNinh.Core.Reports
                     cols.Add(new EventColumn(ReportField.VehicleType, 1f, e => e.VehicleType));
                     cols.Add(new EventColumn(ReportField.PlateColor, 0.8f, e => e.PlateColor));
                     cols.Add(new EventColumn(ReportField.VehicleColor, 0.8f, e => e.VehicleColor));
-                    cols.Add(new EventColumn(ReportField.Name, 1.4f, e => e.Content));
-                    cols.Add(new EventColumn(ReportField.Status, 1f, e => e.Status));
-                    break;
-                case SourceKind.Face:
-                    cols.Add(new EventColumn(ReportField.Name, 1.6f, e => e.Content));
-                    cols.Add(new EventColumn(ReportField.Status, 1f, e => e.Status));
                     cols.Add(new EventColumn(ReportField.Note, 2f, e => e.Note));
+                    cols.Add(new EventColumn(ReportField.Status, 1f, e => e.Status));
                     break;
                 default:
                     cols.Add(new EventColumn(ReportField.AlertType, 1.3f, e => e.TypeName));
                     cols.Add(new EventColumn(ReportField.Content, 1f, e => e.Content));
-                    cols.Add(new EventColumn(ReportField.Status, 1.3f, e => e.Status));
                     cols.Add(new EventColumn(ReportField.Note, 2f, e => e.Note));
+                    cols.Add(new EventColumn(ReportField.Status, 1.3f, e => e.Status));
                     break;
             }
             return cols;

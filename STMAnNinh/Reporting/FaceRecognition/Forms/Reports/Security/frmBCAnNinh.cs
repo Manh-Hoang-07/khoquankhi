@@ -78,8 +78,15 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
             STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.BindSortButton(btnSort, menuSort, cbxSapXep);
             Lang.Apply(this);
             if (ReportText.En) cmiGhiChu.Text = "Note...";
-            // thứ tự cột hiển thị
-            { string[] thuTu = { "IDColumn", "DateColumn", "TimeColumn", "TenCameraColumn", "ConfidenceColumn", "BietDanhColumn", "VuViecColumn", "TenNhanVienColumn", "TrangThaiColumn", "GhiChuXuLyColumn", "NguoiXuLyColumn" }; for (int i = 0; i < thuTu.Length; i++) dataGridView.Columns[thuTu[i]].DisplayIndex = i; }
+            // Chỉ hiển thị: STT, Thời gian, Camera, Loại cảnh báo, Nội dung, Ghi chú, Trạng thái
+            // (các cột khác vẫn giữ trong designer để các handler lấy IDEvent/BangEvent/độ tin cậy theo tên cột).
+            dataGridView.Columns["DateColumn"].HeaderText = ReportText.T("Thời gian", "Time");
+            dataGridView.Columns["TimeColumn"].HeaderText = "";
+            dataGridView.Columns["ConfidenceColumn"].HeaderText = ReportText.T("Loại cảnh báo", "Alert type");
+            dataGridView.Columns["GhiChuXuLyColumn"].HeaderText = ReportText.T("Ghi chú", "Note");
+            dataGridView.Columns["TrangThaiColumn"].HeaderText = ReportText.T("Trạng thái", "Status");
+            foreach (string c in new[] { "TenNhanVienColumn", "IDEventColumn", "BangEventColumn", "DonViCanCanhBaoColumn", "MaKhongMoCuaColumn", "NguoiXuLyColumn" })
+                dataGridView.Columns[c].Visible = false;
             Text = ReportText.T("Báo cáo sự kiện an ninh", "Security event report");
             lblTieuDe.Text = ReportText.T("Hình ảnh sự kiện", "Event image");
             PermissionGuard.ApplyTo(this);   // ẩn nút xuất dữ liệu / xem video nếu không có quyền
@@ -929,13 +936,12 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
         {
             return ReportTemplate.Build(ReportTemplate.Title(false, tenCanhBaoTimKiem), ReportText.T("An ninh", "Security"),
                 ReportTemplate.Conditions(tuNgayTimKiem, denNgayTimKiem, tenCanhBaoTimKiem, cameraFilter),
-                new[] { ReportField.Time, ReportField.Camera, ReportField.Gps, ReportField.AlertType, ReportField.Content, ReportField.Confidence, ReportField.Status, ReportField.Note, ReportField.Handler, ReportField.ProcessingPc, ReportField.Image },
+                new[] { ReportField.Time, ReportField.Camera, ReportField.AlertType, ReportField.Content, ReportField.Note, ReportField.Status },
                 rows.Select(r => new ReportRow
                 {
-                    [ReportField.Time] = r.eventDateTime, [ReportField.Camera] = r.tenCam, [ReportField.Gps] = r.vuViec,
-                    [ReportField.AlertType] = r.tenNhanVien, [ReportField.Content] = r.bietDanh, [ReportField.Confidence] = r.confidence.ToString("0.##"),
-                    [ReportField.Status] = ReviewStatusName(r.trangThaiKiemDuyet), [ReportField.Note] = r.ghiChuKiemDuyet,
-                    [ReportField.Handler] = r.nguoiKiemDuyet, [ReportField.ProcessingPc] = r.ipMayXuLy, [ReportField.Image] = r.fileAnh,
+                    [ReportField.Time] = r.eventDateTime, [ReportField.Camera] = r.tenCam,
+                    [ReportField.AlertType] = r.tenNhanVien, [ReportField.Content] = r.bietDanh,
+                    [ReportField.Note] = r.ghiChuKiemDuyet, [ReportField.Status] = ReviewStatusName(r.trangThaiKiemDuyet),
                 }));
         }
 

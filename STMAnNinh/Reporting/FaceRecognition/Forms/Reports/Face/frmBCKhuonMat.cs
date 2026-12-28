@@ -52,6 +52,16 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
             Lang.Apply(this);
             if (ReportText.En) { cmiGhiChu.Text = "Note..."; cmiKhoiPhuc.Text = "Restore"; chkXoaTam.Text = "Temporarily deleted"; }
             ApplyLanguage();
+            // Chỉ hiển thị: STT, Thời gian, Camera, Loại cảnh báo, Nội dung, Ghi chú, Trạng thái
+            // (các cột khác vẫn giữ trong designer để các handler lấy IDEvent/BangEvent/tên đối tượng theo tên cột).
+            dataGridView.Columns["DateColumn"].HeaderText = ReportText.T("Thời gian", "Time");
+            dataGridView.Columns["TimeColumn"].HeaderText = "";
+            dataGridView.Columns["TenNhanVienColumn"].HeaderText = ReportText.T("Loại cảnh báo", "Alert type");
+            dataGridView.Columns["BietDanhColumn"].HeaderText = ReportText.T("Nội dung", "Content");
+            dataGridView.Columns["GhiChuXuLyColumn"].HeaderText = ReportText.T("Ghi chú", "Note");
+            dataGridView.Columns["TrangThaiColumn"].HeaderText = ReportText.T("Trạng thái", "Status");
+            foreach (string c in new[] { "MaKhongMoCuaColumn", "IDEventColumn", "BangEventColumn", "VuViecColumn", "DonViCanCanhBaoColumn", "NguoiXuLyColumn", "Column1", "Column2", "Column3" })
+                dataGridView.Columns[c].Visible = false;
             PermissionGuard.ApplyTo(this);   // ẩn nút xuất dữ liệu / xem video nếu không có quyền
         }
 
@@ -1226,17 +1236,22 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
             return AppState.configs.localReport ? file : ImageService.ConvertPathImageToNetworkLink(file, ip);
         }
 
+        static string ReviewStatusName(int status)
+        {
+            return status == 1 ? ReportText.T("Đã xử lý", "Processed") : status == 2 ? ReportText.T("Bỏ qua", "Ignored") : ReportText.T("Chưa xử lý", "Not confirmed yet");
+        }
+
         ReportTable BuildExportTable(List<HienThiDTGrid> rows)
         {
             string type = ReportText.T("Khuôn mặt", "Face");
             return ReportTemplate.Build(ReportTemplate.Title(false, type), type,
                 ReportTemplate.Conditions(tuNgayTimKiem, denNgayTimKiem, type, cameraFilter),
-                new[] { ReportField.Time, ReportField.Camera, ReportField.Name, ReportField.Alias, ReportField.Group, ReportField.Case, ReportField.ProcessingPc, ReportField.Image, ReportField.PanoramaImage },
+                new[] { ReportField.Time, ReportField.Camera, ReportField.AlertType, ReportField.Content, ReportField.Note, ReportField.Status },
                 rows.Select(r => new ReportRow
                 {
-                    [ReportField.Time] = r.eventDateTime, [ReportField.Camera] = r.tenCam, [ReportField.Name] = r.tenNhanVien,
-                    [ReportField.Alias] = r.bietDanh, [ReportField.Group] = r.maKhongMoCua, [ReportField.Case] = r.vuViec,
-                    [ReportField.ProcessingPc] = r.ipMayXuLy, [ReportField.Image] = ImagePath(r.fileAnhKhuonMat, r.ipMayXuLy), [ReportField.PanoramaImage] = ImagePath(r.fileAnhToanCanh, r.ipMayXuLy),
+                    [ReportField.Time] = r.eventDateTime, [ReportField.Camera] = r.tenCam,
+                    [ReportField.AlertType] = ReportText.T("Khuôn mặt", "Face"), [ReportField.Content] = r.tenNhanVien,
+                    [ReportField.Note] = r.ghiChuKiemDuyet, [ReportField.Status] = ReviewStatusName(r.trangThaiKiemDuyet),
                 }));
         }
         #endregion

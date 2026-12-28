@@ -98,6 +98,23 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             FillFilterLists();
             PermissionGuard.ApplyTo(this);   // ẩn nút xuất dữ liệu / xem video nếu không có quyền
 
+            // Chỉ hiển thị: STT, Thời gian, Camera, Biển số, Loại xe, Màu biển, Màu xe, Ghi chú, Trạng thái
+            // (các cột khác vẫn giữ trong designer để các handler lấy IDEvent/BangEvent/ảnh/tọa độ theo tên cột).
+            dataGridView.Columns["DateColumn"].HeaderText = T("Thời gian", "Time");
+            dataGridView.Columns["TimeColumn"].HeaderText = "";
+            dataGridView.Columns["VehicleTypeByAIColumn"].HeaderText = T("Loại xe", "Vehicle type");
+            dataGridView.Columns["GhiChuXuLyColumn"].HeaderText = T("Ghi chú", "Note");
+            dataGridView.Columns["TrangThaiColumn"].HeaderText = T("Trạng thái", "Status");
+            foreach (string c in new[] { "VehicleTypeColumn", "IDEventColumn", "BangEventColumn", "MaSoDIemGSColumn", "MaSoHuongGSColumn", "CamIDColumn",
+                "DauDuoiColumn", "LogoColumn", "TocDoColumn", "PathImageBienSoColumn", "PathImagePhuongTienColumn", "PathImageToanCanhColumn",
+                "PathImageToanCanhVeHinhColum", "RecBienSoColumn", "RecPhuongTienColumn", "RecGioiHan", "DungDinhDangBSColumn", "XacNhanXoaColumn",
+                "LyDoBoBienSoColumn", "DoiChieuThanhCongColumn", "IdDoiTuongColumn", "HoTenDoiTuongColumn", "DiaChiDoiTuongColumn",
+                "GhiChuDoiTuongColumn", "CanBoLienHeColumn", "ChucVuColumn", "DonViColumn", "DienThoaiColumn", "NamSinhDoiTuongColumn",
+                "BietDanhDoiTuongColumn", "VuViecColumn", "KinhDoColumn", "ViDoColumn", "IpMayColumn", "ConfidenceColumn",
+                "ConfidenceBsFormatColumn", "ConfidenceLoaiXeColumn", "ConfidenceMauXeColumn", "ConfidenceDauDuoiColumn",
+                "RecognizeTimeColumn", "ReCheckAIBBColumn", "Base64StringImgBienSoColumn", "NguoiXuLyColumn" })
+                dataGridView.Columns[c].Visible = false;
+
             // thanh phân trang phẳng, luôn nằm sát phải chân trang
             pager.PageRequested += pager_PageRequested;
             lblTotal.SizeChanged += (s, e) => lblTongSo.Left = lblTotal.Right + 12;
@@ -1465,6 +1482,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
                         dtr.VehicleTypeRaw = source.VehicleTypeByAI;
                         dtr.VehicleColorRaw = source.MauXe;
                         dtr.PathImageToanCanhVeHinh = pathImageToanCanhVeHinh;
+                        dtr.TrangThaiXuLy = source.TocDoXe;
+                        dtr.GhiChuXuLy = EventReview.PlateNote(source.LyDoBoBienSo);
                     }                
                 }
                 catch (Exception ex)
@@ -2049,26 +2068,19 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
 
         ReportTable BuildExportTable(frmCheckbox chon, int? limit)
         {
-            var fields = new List<ReportField> { ReportField.Time };
-            Action<bool, ReportField> add = (on, field) => { if (on) fields.Add(field); };
-            add(chon.ViTri, ReportField.Camera);
-            add(chon.BienSo, ReportField.Plate);
-            add(chon.LoaiXe, ReportField.VehicleType);
-            add(chon.MauBien, ReportField.PlateColor);
-            add(chon.MauXe, ReportField.VehicleColor);
-            add(chon.HoTen, ReportField.Name);
-            add(chon.VuViec, ReportField.Case);
-            add(chon.IPMay, ReportField.ProcessingPc);
-            add(chon.PathTC, ReportField.Image);
-            add(chon.PathBS, ReportField.PlateImage);
+            // Xuất đúng các cột hiển thị trên lưới: Thời gian, Camera, Biển số, Loại xe, Màu biển, Màu xe, Ghi chú, Trạng thái
+            var fields = new List<ReportField>
+            {
+                ReportField.Time, ReportField.Camera, ReportField.Plate, ReportField.VehicleType,
+                ReportField.PlateColor, ReportField.VehicleColor, ReportField.Note, ReportField.Status
+            };
 
             var rows = hienThiDTGrids.Take(limit ?? int.MaxValue).Select(r => new ReportRow
             {
                 [ReportField.Time] = r.EventDateTime, [ReportField.Camera] = r.ViTri, [ReportField.Plate] = r.PlateNumber,
                 [ReportField.VehicleType] = PlateCodes.VehicleTypeName(r.VehicleTypeRaw), [ReportField.PlateColor] = PlateCodes.PlateColorName(r.MauBienCode),
-                [ReportField.VehicleColor] = PlateCodes.VehicleColorName(r.VehicleColorRaw), [ReportField.Name] = r.HoTenDoiTuong,
-                [ReportField.Case] = r.VuViec, [ReportField.ProcessingPc] = r.IPMay,
-                [ReportField.Image] = r.PathImagePhuongTien, [ReportField.PlateImage] = r.PathImageBienSo,
+                [ReportField.VehicleColor] = PlateCodes.VehicleColorName(r.VehicleColorRaw),
+                [ReportField.Note] = r.GhiChuXuLy, [ReportField.Status] = Security.frmBCAnNinh.ReviewStatusName(r.TrangThaiXuLy),
             });
             string type = ReportText.T("Biển số", "License plate");
             return ReportTemplate.Build(ReportTemplate.Title(false, type), type,

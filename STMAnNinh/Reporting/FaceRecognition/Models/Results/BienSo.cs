@@ -61,6 +61,10 @@ namespace STM_KhaiThac_AnNinh.Models.Results
 
     public class HienThiDTGrid_BS
     {
+        // trạng thái xử lý / ghi chú (đồng bộ với FillReview trên lưới)
+        public int TrangThaiXuLy { get; set; }
+        public string GhiChuXuLy { get; set; }
+
         // giá trị gốc, để file xuất dịch màu / loại xe giống nhau ở mọi báo cáo (PlateCodes)
         public int MauBienCode { get; set; }
         public string VehicleTypeRaw { get; set; }
