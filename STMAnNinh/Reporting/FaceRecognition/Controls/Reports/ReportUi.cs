@@ -118,6 +118,28 @@ namespace STM_KhaiThac_AnNinh.Controls.Reports
             g.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
         }
 
+        /// <summary>Lưới báo cáo sự kiện y Processing: các cột hiển thị giãn theo FillWeight (không còn giữ Width cố định
+        /// của designer), một dòng một hàng, tiêu đề không xuống dòng. Cột ẩn vẫn giữ trong designer để các handler lấy theo tên cột.
+        /// visibleNames / fillWeights song song: thứ tự cột hiển thị và trọng số giãn (Processing dùng Time 1.5, Camera 1.6, Ghi chú 2).</summary>
+        public static void StyleEventGrid(DataGridView g, string[] visibleNames, float[] fillWeights)
+        {
+            g.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            g.ColumnHeadersHeight = 32;
+            g.RowTemplate.Height = 26;
+            g.DefaultCellStyle.WrapMode = DataGridViewTriState.False;
+            g.ColumnHeadersDefaultCellStyle.WrapMode = DataGridViewTriState.False;
+            // đẩy hết cột hiển thị ra ngoài vùng chỉ số cũ trước, rồi đặt lại theo thứ tự yêu cầu:
+            // tránh va chạm DisplayIndex với cột ẩn / cột chưa đặt làm xô lệch thứ tự.
+            for (int i = 0; i < visibleNames.Length; i++)
+            {
+                var c = g.Columns[visibleNames[i]];
+                c.DisplayIndex = 1000 + i;
+                c.FillWeight = fillWeights[i] * 100;
+            }
+            for (int i = 0; i < visibleNames.Length; i++)
+                g.Columns[visibleNames[i]].DisplayIndex = i;
+        }
+
         public static Button Button(string text, int width = 0)
         {
             var b = new Button

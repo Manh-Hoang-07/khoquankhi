@@ -115,6 +115,11 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
                 "RecognizeTimeColumn", "ReCheckAIBBColumn", "Base64StringImgBienSoColumn", "NguoiXuLyColumn" })
                 dataGridView.Columns[c].Visible = false;
 
+            // Lưới y Processing: STT, Thời gian, Camera, Biển số, Loại xe, Màu biển, Màu xe, Ghi chú, Trạng thái
+            STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.StyleEventGrid(dataGridView,
+                new[] { "IDColumn", "ChonColumn", "DateColumn", "TimeColumn", "CameraColumn", "PlateNumberColumn", "VehicleTypeByAIColumn", "MauBienColumn", "MauXeColumn", "GhiChuXuLyColumn", "TrangThaiColumn" },
+                new float[] { 0.4f, 0.35f, 0.95f, 0.55f, 1.6f, 1.1f, 1f, 0.8f, 0.8f, 2f, 1f });
+
             // thanh phân trang phẳng, luôn nằm sát phải chân trang
             pager.PageRequested += pager_PageRequested;
             lblTotal.SizeChanged += (s, e) => lblTongSo.Left = lblTotal.Right + 12;

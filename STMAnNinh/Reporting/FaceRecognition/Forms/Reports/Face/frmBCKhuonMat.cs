@@ -62,6 +62,12 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
             dataGridView.Columns["TrangThaiColumn"].HeaderText = ReportText.T("Trạng thái", "Status");
             foreach (string c in new[] { "MaKhongMoCuaColumn", "IDEventColumn", "BangEventColumn", "VuViecColumn", "DonViCanCanhBaoColumn", "NguoiXuLyColumn", "Column1", "Column2", "Column3" })
                 dataGridView.Columns[c].Visible = false;
+
+            // Lưới y Processing: STT, Thời gian, Camera, Loại cảnh báo, Nội dung, Ghi chú, Trạng thái
+            STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.StyleEventGrid(dataGridView,
+                new[] { "IDColumn", "ChonColumn", "DateColumn", "TimeColumn", "TenCameraColumn", "TenNhanVienColumn", "BietDanhColumn", "GhiChuXuLyColumn", "TrangThaiColumn" },
+                new float[] { 0.4f, 0.35f, 0.95f, 0.55f, 1.6f, 1.3f, 1f, 2f, 1.3f });
+
             PermissionGuard.ApplyTo(this);   // ẩn nút xuất dữ liệu / xem video nếu không có quyền
         }
 

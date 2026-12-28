@@ -87,6 +87,12 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
             dataGridView.Columns["TrangThaiColumn"].HeaderText = ReportText.T("Trạng thái", "Status");
             foreach (string c in new[] { "TenNhanVienColumn", "IDEventColumn", "BangEventColumn", "DonViCanCanhBaoColumn", "MaKhongMoCuaColumn", "NguoiXuLyColumn" })
                 dataGridView.Columns[c].Visible = false;
+
+            // Lưới y Processing: STT, Thời gian, Camera, Loại cảnh báo, Nội dung, Ghi chú, Trạng thái
+            STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.StyleEventGrid(dataGridView,
+                new[] { "IDColumn", "DateColumn", "TimeColumn", "TenCameraColumn", "ConfidenceColumn", "BietDanhColumn", "GhiChuXuLyColumn", "TrangThaiColumn" },
+                new float[] { 0.4f, 0.95f, 0.55f, 1.6f, 1.3f, 1f, 2f, 1.3f });
+
             Text = ReportText.T("Báo cáo sự kiện an ninh", "Security event report");
             lblTieuDe.Text = ReportText.T("Hình ảnh sự kiện", "Event image");
             PermissionGuard.ApplyTo(this);   // ẩn nút xuất dữ liệu / xem video nếu không có quyền
