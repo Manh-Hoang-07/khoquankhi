@@ -24,10 +24,18 @@ namespace STM_KhaiThac_AnNinh.Data.Repository
         readonly Db db;
         public CameraNameRepository(Db db) { this.db = db; }
 
-        /// <summary>Camera theo id (tbl_cameras.id). Lọc báo cáo theo camera_index = No.</summary>
+        /// <summary>Camera theo id (tbl_cameras.id). Lọc báo cáo theo camera_index = No.
+        /// Y Processing (EventReportRepository.Cameras / StatisticsRepository.Cameras): tbl_cameras.name thường chỉ
+        /// là chữ "Camera"; tên người dùng đặt cho camera là địa điểm (điểm giám sát) trong settings_json.laneLocation,
+        /// nên hiển thị "Địa điểm - Camera {camera_no}"; không có địa điểm thì "Camera {camera_no}".</summary>
         public List<CameraItem> GetItems()
         {
-            return db.Query<CameraItem>("select id as No, name as Name, enable as Enable, video_source as Source from tbl_cameras where enable order by id");
+            return db.Query<CameraItem>(
+                "select id as No, " +
+                "case when coalesce(trim(coalesce(settings_json::json->>'laneLocation', '')), '') <> '' " +
+                "then coalesce(trim(coalesce(settings_json::json->>'laneLocation', '')), '') || ' - Camera ' || coalesce(camera_no::text, id::text) " +
+                "else 'Camera ' || coalesce(camera_no::text, id::text) end as Name, " +
+                "enable as Enable, video_source as Source from tbl_cameras where enable order by machine_id, camera_no, id");
         }
 
         /// <summary>Camera theo vị trí trong danh sách (No = camera_no, bắt đầu từ 1), dùng cho quyền mở cửa.</summary>
