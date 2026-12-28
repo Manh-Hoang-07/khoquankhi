@@ -1167,7 +1167,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
             // flowFilter
             //
             this.flowFilter.TabIndex = 2;
-            this.flowFilter.WrapContents = true;
+            // false: các ô lọc + nút Tìm kiếm + nút tracking phải nằm một hàng (y flowFields Processing);
+            // true thì hàng dưới (Chọn tracking) rớt xuống khi chiều rộng panel không đủ.
+            this.flowFilter.WrapContents = false;
             this.flowFilter.Name = "flowFilter";
             this.flowFilter.Controls.Add(this.cellCamera);
             this.flowFilter.Controls.Add(this.cellTenNhanVienTimKiem);
