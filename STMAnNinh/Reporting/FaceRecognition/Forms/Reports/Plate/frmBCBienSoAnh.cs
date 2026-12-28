@@ -35,6 +35,18 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
     public partial class frmBCBienSoAnh : Form
     {
         string cameraFilter = "";   // tên camera của lần tìm, in ở đầu file xuất
+
+        // Tên camera theo cấu hình tbl_cameras (y Processing): ưu tiên tên đã khai báo, không có thì "Camera {id}", cuối cùng mới dùng tên gốc.
+        static string TenCameraTheoCauHinh(int camId, string tenGoc)
+        {
+            try
+            {
+                foreach (CameraItem cam in MonitorPointService.LoadCameraItems())
+                    if (cam.No == camId && !string.IsNullOrWhiteSpace(cam.Name)) return cam.Name;
+            }
+            catch { }
+            return camId > 0 ? "Camera " + camId : (string.IsNullOrWhiteSpace(tenGoc) ? "" : tenGoc);
+        }
         // khoảng thời gian đang tìm kiếm
         DateTime rangeFrom = DateTime.Now, rangeTo = DateTime.Now;
         EventTileMenu tileMenu;   // chuột phải trên ảnh: Xử lý, Ghi chú
@@ -76,12 +88,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
 
             cbxCamera.Items.Clear();
             cbxCamera.Items.Add(StaticPool.language != "en-US" ? "Tất cả" : "All");
-            var collectionDiemGS = MonitorPointService.LoadCamera();
-
-            for (int i = 0; i < collectionDiemGS.Count; i++)
-            {
-                cbxCamera.Items.Add(collectionDiemGS[i]);
-            }
+            foreach (CameraItem cam in MonitorPointService.LoadCameraItems())
+                cbxCamera.Items.Add(cam);
             if (isTimDuLieuXuLyVideo)
             {
                 btnRunReport_Click(null, null);
@@ -105,12 +113,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             lblTieuDe.Text = StaticPool.language != "en-US" ? "Danh sách biển số" : "List License plate";
             cbxCamera.Items.Clear();
             cbxCamera.Items.Add(StaticPool.language != "en-US" ? "Tất cả" : "All");
-            DiemGiamSatCollection diemGS_GiaoThong = new DiemGiamSatCollection();
-            MonitorPointService.LoadDiemGiamSat_GiaoThong(ref diemGS_GiaoThong);
-            for (int i = 0; i < diemGS_GiaoThong.Count; i++)
-            {
-                cbxCamera.Items.Add(diemGS_GiaoThong[i].MoTaDiemGS);
-            }
+            foreach (CameraItem cam in MonitorPointService.LoadCameraItems())
+                cbxCamera.Items.Add(cam);
             cbxCamera.SelectedIndex = 0;
         }
 
@@ -594,7 +598,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
                         KetQuaObjectAI chiTietBienSo = new KetQuaObjectAI();
 
                         chiTietBienSo.IndexCam = item.Source.CamID;
-                        chiTietBienSo.TenCam = item.Source.ViTri;
+                        chiTietBienSo.TenCam = TenCameraTheoCauHinh(item.Source.CamID, item.Source.ViTri);
                         chiTietBienSo.KinhDo = item.Source.KinhDo.ToString();
                         chiTietBienSo.ViDo = item.Source.ViDo.ToString();
 
@@ -800,7 +804,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
                     string vehicleImage = local ? s.PathImagePhuongTien : ImageService.ConvertPathImageToNetworkLink(s.PathImagePhuongTien, s.IPMay);
                     rows.Add(new ReportRow
                     {
-                        [ReportField.Time] = s.EventDateTime, [ReportField.Camera] = s.ViTri, [ReportField.Plate] = s.PlateNumber,
+                        [ReportField.Time] = s.EventDateTime, [ReportField.Camera] = TenCameraTheoCauHinh(s.CamID, s.ViTri), [ReportField.Plate] = s.PlateNumber,
                         [ReportField.VehicleType] = PlateCodes.VehicleTypeName(s.VehicleTypeByAI), [ReportField.PlateColor] = PlateCodes.PlateColorName(s.MauBien),
                         [ReportField.VehicleColor] = PlateCodes.VehicleColorName(s.MauXe), [ReportField.Name] = s.HoTenDoiTuong,
                         [ReportField.Case] = s.VuViec, [ReportField.ProcessingPc] = s.IPMay,
