@@ -30,6 +30,9 @@
         {
             this.components = new System.ComponentModel.Container();
             this.panelFilter = new System.Windows.Forms.Panel();
+            this.flowRoot = new System.Windows.Forms.FlowLayoutPanel();
+            this.tblRow = new System.Windows.Forms.TableLayoutPanel();
+            this.flowTools = new System.Windows.Forms.FlowLayoutPanel();
             this.flowFilter = new System.Windows.Forms.FlowLayoutPanel();
             this.cellCamera = new System.Windows.Forms.FlowLayoutPanel();
             this.label7 = new System.Windows.Forms.Label();
@@ -709,7 +712,8 @@ cbxSapXep.Location = new System.Drawing.Point(0, 20);
         private System.Windows.Forms.Panel panelFilter;
         private System.Windows.Forms.FlowLayoutPanel flowRoot;
         private System.Windows.Forms.TableLayoutPanel tblRow;
-        private System.Windows.Forms.FlowLayoutPanel flowTools;        private STM_KhaiThac_AnNinh.Controls.Reports.TimeRangePicker time;
+        private System.Windows.Forms.FlowLayoutPanel flowTools;
+        private STM_KhaiThac_AnNinh.Controls.Reports.TimeRangePicker time;
         private System.Windows.Forms.FlowLayoutPanel flowFilter;
         private System.Windows.Forms.FlowLayoutPanel cellCamera;
         private System.Windows.Forms.Label label7;
