@@ -483,14 +483,14 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
 
             string kd = dtr.Table.Columns.Contains("KinhDo") ? dtr["KinhDo"].ToString().Trim() : "";
             string vd = dtr.Table.Columns.Contains("ViDo") ? dtr["ViDo"].ToString().Trim() : "";
-            Label[] values = { lblCameraAN, lblGpsAN, lblDoTinAN, lblTrangThaiAN, lblNguoiXuLyAN, lblGhiChuAN };
-            Label[] keys = { lblKeyCamera, lblKeyGps, lblKeyDoTin, lblKeyTrangThai, lblKeyNguoiXuLy, lblKeyGhiChu };
+            Label[] values = { lblCameraAN, lblGpsAN, lblDoTinAN, lblTrangThaiAN, lblNguoiXuLyAN, lblGhiChuAN, lblNoiDungAN };
+            Label[] keys = { lblKeyCamera, lblKeyGps, lblKeyDoTin, lblKeyTrangThai, lblKeyNguoiXuLy, lblKeyGhiChu, lblKeyNoiDung };
             string[] texts = { dtr["ViTri"].ToString(), kd == "" || vd == "" ? "" : vd + ", " + kd, Cell(row, "TenNhanVienColumn"),
-                               Cell(row, "TrangThaiColumn"), Cell(row, "NguoiXuLyColumn"), Cell(row, "GhiChuXuLyColumn") };
+                               Cell(row, "TrangThaiColumn"), Cell(row, "NguoiXuLyColumn"), Cell(row, "GhiChuXuLyColumn"), Cell(row, "BietDanhColumn") };
             int shown = 0;
             for (int i = 0; i < values.Length; i++)
             {
-                bool show = i < 4 || texts[i] != "";   // người xử lý, ghi chú chỉ hiện khi đã xử lý
+                bool show = i < 4 || i == 6 || texts[i] != "";   // người xử lý, ghi chú chỉ hiện khi đã xử lý; nội dung luôn hiện
                 values[i].Text = texts[i] == "" ? "—" : texts[i];
                 values[i].Visible = keys[i].Visible = show;
                 tblInfo.RowStyles[i].Height = show ? 24 : 0;

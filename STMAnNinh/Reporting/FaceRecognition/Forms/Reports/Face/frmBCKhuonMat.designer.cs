@@ -1,4 +1,4 @@
-﻿namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
+namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
 {
     partial class frmBCKhuonMat
     {
@@ -77,6 +77,17 @@
             this.label14 = new System.Windows.Forms.Label();
             this.lblDetectedFace = new System.Windows.Forms.Label();
             this.lblRegisteredFace = new System.Windows.Forms.Label();
+            this.tblInfo = new System.Windows.Forms.TableLayoutPanel();
+            this.lblKeyCamera = new System.Windows.Forms.Label();
+            this.lblCameraKM = new System.Windows.Forms.Label();
+            this.lblKeyThoiGian = new System.Windows.Forms.Label();
+            this.lblThoiGianKM = new System.Windows.Forms.Label();
+            this.lblKeyGps = new System.Windows.Forms.Label();
+            this.lblGpsKM = new System.Windows.Forms.Label();
+            this.lblKeyTrangThai = new System.Windows.Forms.Label();
+            this.lblTrangThaiKM = new System.Windows.Forms.Label();
+            this.lblKeyGhiChu = new System.Windows.Forms.Label();
+            this.lblGhiChuKM = new System.Windows.Forms.Label();
             this.btnCopyAnh = new System.Windows.Forms.ToolStripMenuItem();
             this.btnHienChonTracking = new System.Windows.Forms.Button();
             this.btnTracking = new System.Windows.Forms.Button();
@@ -796,6 +807,144 @@
             this.lblThongTinDoiTuong.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.lblThongTinDoiTuong.Text = "Thông tin đối tượng";
             //
+            // tblInfo
+            //
+            this.tblInfo.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
+            this.tblInfo.BackColor = System.Drawing.Color.FromArgb(248, 249, 251);
+            this.tblInfo.ColumnCount = 2;
+            this.tblInfo.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 100F));
+            this.tblInfo.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.tblInfo.Controls.Add(this.lblKeyCamera, 0, 0);
+            this.tblInfo.Controls.Add(this.lblCameraKM, 1, 0);
+            this.tblInfo.Controls.Add(this.lblKeyThoiGian, 0, 1);
+            this.tblInfo.Controls.Add(this.lblThoiGianKM, 1, 1);
+            this.tblInfo.Controls.Add(this.lblKeyGps, 0, 2);
+            this.tblInfo.Controls.Add(this.lblGpsKM, 1, 2);
+            this.tblInfo.Controls.Add(this.lblKeyTrangThai, 0, 3);
+            this.tblInfo.Controls.Add(this.lblTrangThaiKM, 1, 3);
+            this.tblInfo.Controls.Add(this.lblKeyGhiChu, 0, 4);
+            this.tblInfo.Controls.Add(this.lblGhiChuKM, 1, 4);
+            this.tblInfo.Location = new System.Drawing.Point(0, 150);
+            this.tblInfo.Name = "tblInfo";
+            this.tblInfo.Padding = new System.Windows.Forms.Padding(12, 6, 12, 6);
+            this.tblInfo.RowCount = 5;
+            this.tblInfo.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 24F));
+            this.tblInfo.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 24F));
+            this.tblInfo.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 24F));
+            this.tblInfo.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 24F));
+            this.tblInfo.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 24F));
+            this.tblInfo.Size = new System.Drawing.Size(442, 132);
+            //
+            // lblKeyCamera
+            //
+            this.lblKeyCamera.AutoEllipsis = true;
+            this.lblKeyCamera.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.lblKeyCamera.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.lblKeyCamera.ForeColor = System.Drawing.Color.FromArgb(118, 128, 142);
+            this.lblKeyCamera.Margin = new System.Windows.Forms.Padding(0);
+            this.lblKeyCamera.Name = "lblKeyCamera";
+            this.lblKeyCamera.Text = "Camera";
+            this.lblKeyCamera.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            //
+            // lblCameraKM
+            //
+            this.lblCameraKM.AutoEllipsis = true;
+            this.lblCameraKM.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.lblCameraKM.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.lblCameraKM.ForeColor = System.Drawing.Color.FromArgb(30, 36, 44);
+            this.lblCameraKM.Margin = new System.Windows.Forms.Padding(0);
+            this.lblCameraKM.Name = "lblCameraKM";
+            this.lblCameraKM.Text = "—";
+            this.lblCameraKM.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            //
+            // lblKeyThoiGian
+            //
+            this.lblKeyThoiGian.AutoEllipsis = true;
+            this.lblKeyThoiGian.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.lblKeyThoiGian.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.lblKeyThoiGian.ForeColor = System.Drawing.Color.FromArgb(118, 128, 142);
+            this.lblKeyThoiGian.Margin = new System.Windows.Forms.Padding(0);
+            this.lblKeyThoiGian.Name = "lblKeyThoiGian";
+            this.lblKeyThoiGian.Text = "Thời gian";
+            this.lblKeyThoiGian.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            //
+            // lblThoiGianKM
+            //
+            this.lblThoiGianKM.AutoEllipsis = true;
+            this.lblThoiGianKM.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.lblThoiGianKM.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.lblThoiGianKM.ForeColor = System.Drawing.Color.FromArgb(30, 36, 44);
+            this.lblThoiGianKM.Margin = new System.Windows.Forms.Padding(0);
+            this.lblThoiGianKM.Name = "lblThoiGianKM";
+            this.lblThoiGianKM.Text = "—";
+            this.lblThoiGianKM.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            //
+            // lblKeyGps
+            //
+            this.lblKeyGps.AutoEllipsis = true;
+            this.lblKeyGps.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.lblKeyGps.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.lblKeyGps.ForeColor = System.Drawing.Color.FromArgb(118, 128, 142);
+            this.lblKeyGps.Margin = new System.Windows.Forms.Padding(0);
+            this.lblKeyGps.Name = "lblKeyGps";
+            this.lblKeyGps.Text = "Tọa độ GPS";
+            this.lblKeyGps.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            //
+            // lblGpsKM
+            //
+            this.lblGpsKM.AutoEllipsis = true;
+            this.lblGpsKM.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.lblGpsKM.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.lblGpsKM.ForeColor = System.Drawing.Color.FromArgb(30, 36, 44);
+            this.lblGpsKM.Margin = new System.Windows.Forms.Padding(0);
+            this.lblGpsKM.Name = "lblGpsKM";
+            this.lblGpsKM.Text = "—";
+            this.lblGpsKM.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            //
+            // lblKeyTrangThai
+            //
+            this.lblKeyTrangThai.AutoEllipsis = true;
+            this.lblKeyTrangThai.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.lblKeyTrangThai.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.lblKeyTrangThai.ForeColor = System.Drawing.Color.FromArgb(118, 128, 142);
+            this.lblKeyTrangThai.Margin = new System.Windows.Forms.Padding(0);
+            this.lblKeyTrangThai.Name = "lblKeyTrangThai";
+            this.lblKeyTrangThai.Text = "Trạng thái";
+            this.lblKeyTrangThai.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            //
+            // lblTrangThaiKM
+            //
+            this.lblTrangThaiKM.AutoEllipsis = true;
+            this.lblTrangThaiKM.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.lblTrangThaiKM.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.lblTrangThaiKM.ForeColor = System.Drawing.Color.FromArgb(30, 36, 44);
+            this.lblTrangThaiKM.Margin = new System.Windows.Forms.Padding(0);
+            this.lblTrangThaiKM.Name = "lblTrangThaiKM";
+            this.lblTrangThaiKM.Text = "—";
+            this.lblTrangThaiKM.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            //
+            // lblKeyGhiChu
+            //
+            this.lblKeyGhiChu.AutoEllipsis = true;
+            this.lblKeyGhiChu.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.lblKeyGhiChu.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.lblKeyGhiChu.ForeColor = System.Drawing.Color.FromArgb(118, 128, 142);
+            this.lblKeyGhiChu.Margin = new System.Windows.Forms.Padding(0);
+            this.lblKeyGhiChu.Name = "lblKeyGhiChu";
+            this.lblKeyGhiChu.Text = "Ghi chú";
+            this.lblKeyGhiChu.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            //
+            // lblGhiChuKM
+            //
+            this.lblGhiChuKM.AutoEllipsis = true;
+            this.lblGhiChuKM.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.lblGhiChuKM.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.lblGhiChuKM.ForeColor = System.Drawing.Color.FromArgb(30, 36, 44);
+            this.lblGhiChuKM.Margin = new System.Windows.Forms.Padding(0);
+            this.lblGhiChuKM.Name = "lblGhiChuKM";
+            this.lblGhiChuKM.Text = "—";
+            this.lblGhiChuKM.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            //
             // label14
             //
             resources.ApplyResources(this.label14, "label14");
@@ -1060,7 +1209,7 @@
             this.tablePreview.RowCount = 4;
             this.tablePreview.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 30F));
             this.tablePreview.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tablePreview.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 142F));
+            this.tablePreview.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 290F));
             this.tablePreview.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.tablePreview.Size = new System.Drawing.Size(442, 516);
             this.tablePreview.TabIndex = 20;
@@ -1071,7 +1220,7 @@
             this.panelFace.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelFace.Location = new System.Drawing.Point(0, 330);
             this.panelFace.Margin = new System.Windows.Forms.Padding(0, 0, 0, 0);
-            this.panelFace.Size = new System.Drawing.Size(442, 142);
+            this.panelFace.Size = new System.Drawing.Size(442, 290);
             this.panelFace.Controls.Add(this.picKhuonMat);
             this.panelFace.Controls.Add(this.lblDetectedFace);
             this.panelFace.Controls.Add(this.picKhuonMatDK);
@@ -1085,6 +1234,7 @@
             this.panelFace.Controls.Add(this.txtVuViec);
             this.panelFace.Controls.Add(this.label1);
             this.panelFace.Controls.Add(this.txtDonViCanCanhBao);
+            this.panelFace.Controls.Add(this.tblInfo);
             this.panelFace.Name = "panelFace";
             // 
             // tblActions
@@ -1425,6 +1575,17 @@
         private System.Windows.Forms.Label label10;
         private System.Windows.Forms.Label label12;
         private System.Windows.Forms.TextBox txtVuViec;
+        private System.Windows.Forms.TableLayoutPanel tblInfo;
+        private System.Windows.Forms.Label lblKeyCamera;
+        private System.Windows.Forms.Label lblCameraKM;
+        private System.Windows.Forms.Label lblKeyThoiGian;
+        private System.Windows.Forms.Label lblThoiGianKM;
+        private System.Windows.Forms.Label lblKeyGps;
+        private System.Windows.Forms.Label lblGpsKM;
+        private System.Windows.Forms.Label lblKeyTrangThai;
+        private System.Windows.Forms.Label lblTrangThaiKM;
+        private System.Windows.Forms.Label lblKeyGhiChu;
+        private System.Windows.Forms.Label lblGhiChuKM;
         private System.Windows.Forms.Label lblThongTinDoiTuong;
         private System.Windows.Forms.PictureBox picKhuonMatDK;
         private System.Windows.Forms.Label label14;

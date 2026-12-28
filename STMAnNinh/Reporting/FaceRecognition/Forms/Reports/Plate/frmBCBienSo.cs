@@ -1024,6 +1024,13 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
                 string doiTuong = Convert.ToString(dataGridView.CurrentRow.Cells["HoTenDoiTuongColumn"].Value);
                 lblDoiTuongBS.Text = string.IsNullOrWhiteSpace(doiTuong) ? "—" : doiTuong;
                 lblNgayGio.Text = lblCameraBS.Text = lblChiTietLoaiXe.Text = lblChiTietMauXe.Text = lblChiTietMauBien.Text = "—";
+                lblGpsBS.Text = lblNoteBS.Text = "—";
+                string kd = Convert.ToString(dataGridView.CurrentRow.Cells["KinhDoColumn"].Value).Trim();
+                string vd = Convert.ToString(dataGridView.CurrentRow.Cells["ViDoColumn"].Value).Trim();
+                if (kd != "" && vd != "" && double.TryParse(kd, System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, out double kdv) && double.TryParse(vd, System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, out double vdv) && (kdv != 0 || vdv != 0))
+                    lblGpsBS.Text = vd + ", " + kd;
+                string ghiChuBS = Convert.ToString(dataGridView.CurrentRow.Cells["GhiChuXuLyColumn"].Value).Trim();
+                lblNoteBS.Text = ghiChuBS == "" ? "—" : ghiChuBS;
 
                 // bản ghi đã có trong trang đang hiển thị: không phải hỏi lại ES khi bấm dòng
                 IHit<BienSoLuuES> hitDangChon = TimTrongTrang(bangEvent, idEvent);
@@ -1259,6 +1266,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
 
                 lblChiTietBS.Text = "—";
                 lblCameraBS.Text = lblDoiTuongBS.Text = "—";
+                lblGpsBS.Text = lblNoteBS.Text = "—";
                 progressBar1.Value = 0;
                 printTitle1 = "";
                 printTitle2 = "";

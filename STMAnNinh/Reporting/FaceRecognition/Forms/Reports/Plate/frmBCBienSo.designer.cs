@@ -167,6 +167,10 @@
             this.lblMauXeKey = new System.Windows.Forms.Label();
             this.lblMauBienKey = new System.Windows.Forms.Label();
             this.lblDoiTuongKey = new System.Windows.Forms.Label();
+            this.lblGpsKey = new System.Windows.Forms.Label();
+            this.lblGpsBS = new System.Windows.Forms.Label();
+            this.lblNoteKey = new System.Windows.Forms.Label();
+            this.lblNoteBS = new System.Windows.Forms.Label();
             this.tblInfo = new System.Windows.Forms.TableLayoutPanel();
             this.tblActions = new System.Windows.Forms.TableLayoutPanel();
             this.btnDetail = new FontAwesome.Sharp.IconButton();
@@ -1037,7 +1041,7 @@
             this.tablePreview.RowCount = 4;
             this.tablePreview.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 30F));
             this.tablePreview.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tablePreview.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 246F));
+            this.tablePreview.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 294F));
             this.tablePreview.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.tablePreview.Size = new System.Drawing.Size(442, 476);
             this.tablePreview.TabIndex = 20;
@@ -1742,6 +1746,50 @@
             this.lblDoiTuongKey.Text = "Đối tượng";
             this.lblDoiTuongKey.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
+            // lblGpsKey
+            // 
+            this.lblGpsKey.AutoEllipsis = true;
+            this.lblGpsKey.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.lblGpsKey.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.lblGpsKey.ForeColor = System.Drawing.Color.FromArgb(118, 128, 142);
+            this.lblGpsKey.Margin = new System.Windows.Forms.Padding(0);
+            this.lblGpsKey.Name = "lblGpsKey";
+            this.lblGpsKey.Text = "Tọa độ GPS";
+            this.lblGpsKey.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // lblGpsBS
+            // 
+            this.lblGpsBS.AutoEllipsis = true;
+            this.lblGpsBS.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.lblGpsBS.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.lblGpsBS.ForeColor = System.Drawing.Color.FromArgb(30, 36, 44);
+            this.lblGpsBS.Margin = new System.Windows.Forms.Padding(0);
+            this.lblGpsBS.Name = "lblGpsBS";
+            this.lblGpsBS.Text = "—";
+            this.lblGpsBS.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // lblNoteKey
+            // 
+            this.lblNoteKey.AutoEllipsis = true;
+            this.lblNoteKey.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.lblNoteKey.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.lblNoteKey.ForeColor = System.Drawing.Color.FromArgb(118, 128, 142);
+            this.lblNoteKey.Margin = new System.Windows.Forms.Padding(0);
+            this.lblNoteKey.Name = "lblNoteKey";
+            this.lblNoteKey.Text = "Ghi chú";
+            this.lblNoteKey.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // lblNoteBS
+            // 
+            this.lblNoteBS.AutoEllipsis = true;
+            this.lblNoteBS.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.lblNoteBS.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.lblNoteBS.ForeColor = System.Drawing.Color.FromArgb(30, 36, 44);
+            this.lblNoteBS.Margin = new System.Windows.Forms.Padding(0);
+            this.lblNoteBS.Name = "lblNoteBS";
+            this.lblNoteBS.Text = "—";
+            this.lblNoteBS.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
             // tblInfo
             // 
             this.tblInfo.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
@@ -1759,16 +1807,22 @@
             this.tblInfo.Controls.Add(this.lblChiTietMauBien, 1, 3);
             this.tblInfo.Controls.Add(this.lblDoiTuongKey, 0, 4);
             this.tblInfo.Controls.Add(this.lblDoiTuongBS, 1, 4);
+            this.tblInfo.Controls.Add(this.lblGpsKey, 0, 5);
+            this.tblInfo.Controls.Add(this.lblGpsBS, 1, 5);
+            this.tblInfo.Controls.Add(this.lblNoteKey, 0, 6);
+            this.tblInfo.Controls.Add(this.lblNoteBS, 1, 6);
             this.tblInfo.Location = new System.Drawing.Point(0, 106);
             this.tblInfo.Name = "tblInfo";
             this.tblInfo.Padding = new System.Windows.Forms.Padding(12, 6, 12, 6);
-            this.tblInfo.RowCount = 5;
+            this.tblInfo.RowCount = 7;
             this.tblInfo.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 24F));
             this.tblInfo.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 24F));
             this.tblInfo.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 24F));
             this.tblInfo.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 24F));
             this.tblInfo.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 24F));
-            this.tblInfo.Size = new System.Drawing.Size(442, 132);
+            this.tblInfo.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 24F));
+            this.tblInfo.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 24F));
+            this.tblInfo.Size = new System.Drawing.Size(442, 180);
             //
             // frmBCBienSo
             //
@@ -1952,6 +2006,10 @@
         private System.Windows.Forms.Label lblMauXeKey;
         private System.Windows.Forms.Label lblMauBienKey;
         private System.Windows.Forms.Label lblDoiTuongKey;
+        private System.Windows.Forms.Label lblGpsKey;
+        private System.Windows.Forms.Label lblGpsBS;
+        private System.Windows.Forms.Label lblNoteKey;
+        private System.Windows.Forms.Label lblNoteBS;
         private System.Windows.Forms.TableLayoutPanel tblInfo;
         private System.Windows.Forms.TableLayoutPanel tblActions;
         private FontAwesome.Sharp.IconButton btnDetail;

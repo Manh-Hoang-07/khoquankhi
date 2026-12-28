@@ -112,6 +112,8 @@
             this.lblNguoiXuLyAN = new System.Windows.Forms.Label();
             this.lblKeyGhiChu = new System.Windows.Forms.Label();
             this.lblGhiChuAN = new System.Windows.Forms.Label();
+            this.lblKeyNoiDung = new System.Windows.Forms.Label();
+            this.lblNoiDungAN = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView)).BeginInit();
             this.contextMenuStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numDoTinCay)).BeginInit();
@@ -682,17 +684,20 @@
             this.tblInfo.Controls.Add(this.lblNguoiXuLyAN, 1, 4);
             this.tblInfo.Controls.Add(this.lblKeyGhiChu, 0, 5);
             this.tblInfo.Controls.Add(this.lblGhiChuAN, 1, 5);
+            this.tblInfo.Controls.Add(this.lblKeyNoiDung, 0, 6);
+            this.tblInfo.Controls.Add(this.lblNoiDungAN, 1, 6);
             this.tblInfo.Location = new System.Drawing.Point(0, 112);
             this.tblInfo.Name = "tblInfo";
             this.tblInfo.Padding = new System.Windows.Forms.Padding(12, 6, 12, 6);
-            this.tblInfo.RowCount = 6;
+            this.tblInfo.RowCount = 7;
             this.tblInfo.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 24F));
             this.tblInfo.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 24F));
             this.tblInfo.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 24F));
             this.tblInfo.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 24F));
             this.tblInfo.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 24F));
             this.tblInfo.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 24F));
-            this.tblInfo.Size = new System.Drawing.Size(442, 156);
+            this.tblInfo.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 24F));
+            this.tblInfo.Size = new System.Drawing.Size(442, 180);
             // 
             // lblKeyCamera
             // 
@@ -825,6 +830,28 @@
             this.lblGhiChuAN.Text = "—";
             this.lblGhiChuAN.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.lblGhiChuAN.Dock = System.Windows.Forms.DockStyle.Fill;
+            // 
+            // lblKeyNoiDung
+            // 
+            this.lblKeyNoiDung.AutoEllipsis = true;
+            this.lblKeyNoiDung.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.lblKeyNoiDung.ForeColor = System.Drawing.Color.FromArgb(118, 128, 142);
+            this.lblKeyNoiDung.Margin = new System.Windows.Forms.Padding(0);
+            this.lblKeyNoiDung.Name = "lblKeyNoiDung";
+            this.lblKeyNoiDung.Text = "Nội dung";
+            this.lblKeyNoiDung.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblKeyNoiDung.Dock = System.Windows.Forms.DockStyle.Fill;
+            // 
+            // lblNoiDungAN
+            // 
+            this.lblNoiDungAN.AutoEllipsis = true;
+            this.lblNoiDungAN.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.lblNoiDungAN.ForeColor = System.Drawing.Color.FromArgb(30, 36, 44);
+            this.lblNoiDungAN.Margin = new System.Windows.Forms.Padding(0);
+            this.lblNoiDungAN.Name = "lblNoiDungAN";
+            this.lblNoiDungAN.Text = "—";
+            this.lblNoiDungAN.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblNoiDungAN.Dock = System.Windows.Forms.DockStyle.Fill;
             // 
             // btnVmsVideo
             // 
@@ -972,7 +999,7 @@
             this.tablePreview.RowCount = 4;
             this.tablePreview.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 30F));
             this.tablePreview.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tablePreview.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 276F));
+            this.tablePreview.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 300F));
             this.tablePreview.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.tablePreview.Size = new System.Drawing.Size(442, 476);
             this.tablePreview.TabIndex = 20;
@@ -1329,5 +1356,7 @@
         private System.Windows.Forms.Label lblNguoiXuLyAN;
         private System.Windows.Forms.Label lblKeyGhiChu;
         private System.Windows.Forms.Label lblGhiChuAN;
+        private System.Windows.Forms.Label lblKeyNoiDung;
+        private System.Windows.Forms.Label lblNoiDungAN;
     }
 }

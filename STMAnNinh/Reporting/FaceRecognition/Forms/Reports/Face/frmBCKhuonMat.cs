@@ -543,6 +543,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
                 UiHelper.SetControlPropertyValue(txtVuViec, "Text", "");
                 UiHelper.SetControlPropertyValue(txtBietDanh, "Text", "");
                 UiHelper.SetControlPropertyValue(txtDonViCanCanhBao, "Text", "");
+                lblCameraKM.Text = lblThoiGianKM.Text = lblGpsKM.Text = lblTrangThaiKM.Text = lblGhiChuKM.Text = "—";
 
                 UiHelper.SetImagePictureBox(picKhuonMatDK, null);
                 UiHelper.SetImagePictureBox(picKhuonMat, null);
@@ -591,6 +592,19 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
                 UiHelper.SetControlPropertyValue(txtVuViec, "Text", dataGridView.CurrentRow.Cells["VuViecColumn"].Value.ToString());
                 UiHelper.SetControlPropertyValue(txtDonViCanCanhBao, "Text", dataGridView.CurrentRow.Cells["DonViCanCanhBaoColumn"].Value.ToString());
                 UiHelper.SetControlPropertyValue(txtBietDanh, "Text", dataGridView.CurrentRow.Cells["BietDanhColumn"].Value.ToString());
+
+                lblCameraKM.Text = lblThoiGianKM.Text = lblGpsKM.Text = lblTrangThaiKM.Text = lblGhiChuKM.Text = "—";
+                string camKM = Convert.ToString(dataGridView.CurrentRow.Cells["TenCameraColumn"].Value).Trim();
+                if (camKM != "") lblCameraKM.Text = camKM;
+                string ngayKM = Convert.ToString(dataGridView.CurrentRow.Cells["DateColumn"].Value).Trim();
+                string gioKM = Convert.ToString(dataGridView.CurrentRow.Cells["TimeColumn"].Value).Trim();
+                if (ngayKM != "" && gioKM != "") lblThoiGianKM.Text = ngayKM + "  " + gioKM;
+                else if (ngayKM != "") lblThoiGianKM.Text = ngayKM;
+                else if (gioKM != "") lblThoiGianKM.Text = gioKM;
+                string trangThaiKM = Convert.ToString(dataGridView.CurrentRow.Cells["TrangThaiColumn"].Value).Trim();
+                if (trangThaiKM != "") lblTrangThaiKM.Text = trangThaiKM;
+                string ghiChuKM = Convert.ToString(dataGridView.CurrentRow.Cells["GhiChuXuLyColumn"].Value).Trim();
+                if (ghiChuKM != "") lblGhiChuKM.Text = ghiChuKM;
 
                 DataTable dt = AppState.configs.Repo.Reports.Event(bangEvent, idEvent);
                 if (dt != null && dt.Rows.Count > 0)
@@ -688,6 +702,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
                     EventDateTime_current = DateTime.Parse(dtr["EventDateTime"].ToString());
                     TenCam_current = dtr["TenCam"].ToString();
                     int.TryParse(dtr["indexCamera"].ToString(), out cameraId_current);
+                    string kdKM = dtr.Table.Columns.Contains("KinhDo") ? dtr["KinhDo"].ToString().Trim() : "";
+                    string vdKM = dtr.Table.Columns.Contains("ViDo") ? dtr["ViDo"].ToString().Trim() : "";
+                    if (kdKM != "" && vdKM != "") lblGpsKM.Text = vdKM + ", " + kdKM;
                 }
 
             }
@@ -873,6 +890,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
             UiHelper.SetControlPropertyValue(txtVuViec, "Text", "");
             UiHelper.SetControlPropertyValue(txtBietDanh, "Text", "");
             UiHelper.SetControlPropertyValue(txtDonViCanCanhBao, "Text", "");
+            lblCameraKM.Text = lblThoiGianKM.Text = lblGpsKM.Text = lblTrangThaiKM.Text = lblGhiChuKM.Text = "—";
             UiHelper.SetImagePictureBox(picKhuonMatDK, null);
             UiHelper.SetImagePictureBox(picKhuonMat, null);
             UiHelper.SetImagePictureBox(picAnh, null);
