@@ -41,7 +41,10 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
         public frmBCKhuonMatAnh()
         {
             InitializeComponent();
-            STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.FitHeight(panelFilter, flowFilter);
+            // y các báo cáo sự kiện (frmBCKhuonMat / frmBCBienSo / frmBCAnNinh): BuildFilterRow xếp
+            // thời gian ở trên, các ô lọc + nút Tìm kiếm ở hàng dưới, Sắp xếp / Xuất file ghim mép phải.
+            // FitHeight cũ để flowFilter WrapContents=true nên Xuát file / Hiện lựa chọn rớt xuống hàng 2.
+            STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.BuildFilterRow(panelFilter, time, flowFilter, btnSort, btnExport);
             STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.BindSortButton(btnSort, menuSort, cbxSapXep);
             Lang.Apply(this);
             tileMenu = new EventTileMenu(this, menuReview, cmiXacNhanXuLy, cmiGhiChu, message => pager.Status = message);

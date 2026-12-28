@@ -132,6 +132,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
             this.pager = new STM_KhaiThac_AnNinh.Controls.Reports.ReportPager();
             this.cellCamera = new System.Windows.Forms.FlowLayoutPanel();
             this.cellTenNhanVienTimKiem = new System.Windows.Forms.FlowLayoutPanel();
+            this.panelTimKiem = new System.Windows.Forms.FlowLayoutPanel();
             this.cellNhom = new System.Windows.Forms.FlowLayoutPanel();
             this.cellKhauTrang = new System.Windows.Forms.FlowLayoutPanel();
             this.cellKinh = new System.Windows.Forms.FlowLayoutPanel();
@@ -1421,8 +1422,18 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
             this.cellTenNhanVienTimKiem.AutoSize = true;
             this.cellTenNhanVienTimKiem.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.cellTenNhanVienTimKiem.Controls.Add(this.label23);
-            this.cellTenNhanVienTimKiem.Controls.Add(this.txtTenNhanVienTimKiem);
-            this.cellTenNhanVienTimKiem.Controls.Add(this.btnDoiTuong);
+            // ô + nút "..." phải nằm CÙNG hàng trong một panel con (FlowLayoutPanel LeftToRight),
+            // không xếp TopDown trực tiếp: TopDown sẽ cho nút rơi xuống hàng 2, và WrapContents=false
+            // không cứu được vì FlowLayoutPanel TopDown tự mở hàng mới cho từng control.
+            this.cellTenNhanVienTimKiem.Controls.Add(this.panelTimKiem);
+            this.panelTimKiem.Controls.Add(this.txtTenNhanVienTimKiem);
+            this.panelTimKiem.Controls.Add(this.btnDoiTuong);
+            this.panelTimKiem.AutoSize = true;
+            this.panelTimKiem.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.panelTimKiem.FlowDirection = System.Windows.Forms.FlowDirection.LeftToRight;
+            this.panelTimKiem.Margin = new System.Windows.Forms.Padding(0);
+            this.panelTimKiem.Name = "panelTimKiem";
+            this.panelTimKiem.WrapContents = false;
             this.cellTenNhanVienTimKiem.Margin = new System.Windows.Forms.Padding(0, 0, 12, 4);
             this.cellTenNhanVienTimKiem.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
             this.cellTenNhanVienTimKiem.WrapContents = false;
@@ -1712,6 +1723,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
         private STM_KhaiThac_AnNinh.Controls.Reports.ReportPager pager;
         private System.Windows.Forms.FlowLayoutPanel cellCamera;
         private System.Windows.Forms.FlowLayoutPanel cellTenNhanVienTimKiem;
+        private System.Windows.Forms.FlowLayoutPanel panelTimKiem;
         private System.Windows.Forms.FlowLayoutPanel cellNhom;
         private System.Windows.Forms.FlowLayoutPanel cellKhauTrang;
         private System.Windows.Forms.FlowLayoutPanel cellKinh;
