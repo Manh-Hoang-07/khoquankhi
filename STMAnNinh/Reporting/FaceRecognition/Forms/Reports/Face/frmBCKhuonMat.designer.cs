@@ -131,7 +131,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
             this.panelFooter = new System.Windows.Forms.Panel();
             this.pager = new STM_KhaiThac_AnNinh.Controls.Reports.ReportPager();
             this.cellCamera = new System.Windows.Forms.FlowLayoutPanel();
-            this.cellTenNhanVienTimKiem = new System.Windows.Forms.TableLayoutPanel();
+            this.cellTenNhanVienTimKiem = new System.Windows.Forms.FlowLayoutPanel();
             this.cellNhom = new System.Windows.Forms.FlowLayoutPanel();
             this.cellKhauTrang = new System.Windows.Forms.FlowLayoutPanel();
             this.cellKinh = new System.Windows.Forms.FlowLayoutPanel();
@@ -1420,13 +1420,13 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
             // 
             this.cellTenNhanVienTimKiem.AutoSize = true;
             this.cellTenNhanVienTimKiem.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.cellTenNhanVienTimKiem.ColumnCount = 2;
-            this.cellTenNhanVienTimKiem.Controls.Add(this.label23, 0, 0);
-            this.cellTenNhanVienTimKiem.Controls.Add(this.txtTenNhanVienTimKiem, 0, 1);
-            this.cellTenNhanVienTimKiem.Controls.Add(this.btnDoiTuong, 1, 1);
-            this.cellTenNhanVienTimKiem.Margin = new System.Windows.Forms.Padding(0, 0, 14, 6);
+            this.cellTenNhanVienTimKiem.Controls.Add(this.label23);
+            this.cellTenNhanVienTimKiem.Controls.Add(this.txtTenNhanVienTimKiem);
+            this.cellTenNhanVienTimKiem.Controls.Add(this.btnDoiTuong);
+            this.cellTenNhanVienTimKiem.Margin = new System.Windows.Forms.Padding(0, 0, 12, 4);
+            this.cellTenNhanVienTimKiem.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
+            this.cellTenNhanVienTimKiem.WrapContents = false;
             this.cellTenNhanVienTimKiem.Name = "cellTenNhanVienTimKiem";
-            this.cellTenNhanVienTimKiem.RowCount = 2;
             // 
             // cellNhom
             // 
@@ -1711,7 +1711,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
         private System.Windows.Forms.Panel panelFooter;
         private STM_KhaiThac_AnNinh.Controls.Reports.ReportPager pager;
         private System.Windows.Forms.FlowLayoutPanel cellCamera;
-        private System.Windows.Forms.TableLayoutPanel cellTenNhanVienTimKiem;
+        private System.Windows.Forms.FlowLayoutPanel cellTenNhanVienTimKiem;
         private System.Windows.Forms.FlowLayoutPanel cellNhom;
         private System.Windows.Forms.FlowLayoutPanel cellKhauTrang;
         private System.Windows.Forms.FlowLayoutPanel cellKinh;

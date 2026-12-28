@@ -137,9 +137,12 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
                 if (AppState.configs.soBanGhiPhanTrang >= 10000000)
                     pager.Visible = false;
 
+                // Designer đã nạp mục "Tất cả" (resx): Clear() trước khi thêm để tránh trùng
+                // và để SelectedIndex = 0 luôn là "Tất cả" ở mọi lần nạp lại.
+                cbxCamera.Items.Clear();
+                cbxCamera.Items.Add(StaticPool.language != "en-US" ? "Tất cả" : "All");
                 foreach (CameraItem cam in MonitorPointService.LoadCameraItems())
                     cbxCamera.Items.Add(cam);
-
 
                 cbxCamera.SelectedIndex = 0;
 

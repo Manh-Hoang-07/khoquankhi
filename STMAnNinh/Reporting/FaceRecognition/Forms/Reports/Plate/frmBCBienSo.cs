@@ -218,12 +218,13 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
                 }
 
 
-                var collectionDiemGS = MonitorPointService.LoadCamera();
-
-                for (int i = 0; i < collectionDiemGS.Count; i++)
-                {
-                    cbxCamera.Items.Add(collectionDiemGS[i]);
-                }
+                // y frmBCKhuonMat / frmBCAnNinh: cùng nguồn LoadCameraItems (tbl_cameras, theo id).
+                // Trước đây dùng LoadCamera() -> GetNames() (group by name, mất id) nên lọc theo
+                // cbxCamera.Text không khớp với TenCameraTheoCauHinh và trùng tên camera.
+                cbxCamera.Items.Clear();
+                cbxCamera.Items.Add(T("Tất cả", "All"));
+                foreach (CameraItem cam in MonitorPointService.LoadCameraItems())
+                    cbxCamera.Items.Add(cam);
 
 
                 cbxCamera.SelectedIndex = 0;
@@ -412,6 +413,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
                 printTitle1 = T("Từ ", "From ") + dateFrom.ToString("dd/MM/yyyy HH:mm:ss") + T(" đến ", " to ") + dateTo.ToString("dd/MM/yyyy HH:mm:ss");
 
                 #region Chọn theo tên cam / điểm giám sát
+                // cbxCamera giờ chứa CameraItem (No = id trong tbl_cameras): lọc theo tên hiển thị
+                // "No - Name" như TenCameraTheoCauHinh, không còn dùng GetNames() chỉ theo tên.
                 cameraFilter = cbxCamera.SelectedIndex > 0 ? cbxCamera.Text : "";
                 if (cbxCamera.SelectedIndex > 0)
                 {
