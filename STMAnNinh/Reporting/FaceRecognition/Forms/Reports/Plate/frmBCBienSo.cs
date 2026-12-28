@@ -1626,10 +1626,11 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             if (!DangXemXoaTam) DoiTrangThaiXoaTam(true);
         }
 
-        // đang xem danh sách xóa tạm thì chỉ có Khôi phục, danh sách bình thường thì chỉ có Xóa
+        // Không hiện nút "Xóa thông tin": xóa tạm chỉ bằng phím tắt ẩn Ctrl+Delete (xem frmBCBienSo_FormKeyDown).
+        // Đang xem danh sách xóa tạm thì chỉ có Khôi phục.
         private void contextMenuStrip1_Opening(object sender, CancelEventArgs e)
         {
-            cmiXoaDuLieu.Visible = !DangXemXoaTam;
+            cmiXoaDuLieu.Visible = false;
             cmiKhoiPhuc.Visible = DangXemXoaTam;
         }
 
