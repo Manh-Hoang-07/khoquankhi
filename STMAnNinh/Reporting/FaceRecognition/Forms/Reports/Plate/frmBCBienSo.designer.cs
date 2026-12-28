@@ -289,7 +289,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             // 
             this.cbxCamera.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.cbxCamera.Margin = new System.Windows.Forms.Padding(0, 0, 0, 0);
-            this.cbxCamera.Size = new System.Drawing.Size(220, 25);
+            this.cbxCamera.Size = new System.Drawing.Size(200, 25);
             this.cbxCamera.TabIndex = 3;
             this.cbxCamera.SelectedIndexChanged += new System.EventHandler(this.cbxCamera_SelectedIndexChanged);
             this.cbxCamera.Name = "cbxCamera";
@@ -309,7 +309,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             this.txtBienSo.Margin = new System.Windows.Forms.Padding(0, 0, 0, 0);
             STM_KhaiThac_AnNinh.Controls.Common.AppTheme.SetPlaceholder(this.txtBienSo, "VD: 29A*123");
             this.txtBienSo.AutoSize = false;
-            this.txtBienSo.Size = new System.Drawing.Size(140, 25);
+            this.txtBienSo.Size = new System.Drawing.Size(120, 25);
             this.txtBienSo.TabIndex = 4;
             this.txtBienSo.TextChanged += new System.EventHandler(this.txtBienSo_TextChanged);
             this.txtBienSo.Name = "txtBienSo";
@@ -326,7 +326,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             // 
             this.cbxLoaiXe.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.cbxLoaiXe.Margin = new System.Windows.Forms.Padding(0, 0, 0, 0);
-            this.cbxLoaiXe.Size = new System.Drawing.Size(120, 25);
+            this.cbxLoaiXe.Size = new System.Drawing.Size(130, 25);
             this.cbxLoaiXe.TabIndex = 5;
             this.cbxLoaiXe.Name = "cbxLoaiXe";
             // 
@@ -342,7 +342,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             // 
             this.cbxMauBien.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.cbxMauBien.Margin = new System.Windows.Forms.Padding(0, 0, 0, 0);
-            this.cbxMauBien.Size = new System.Drawing.Size(120, 25);
+            this.cbxMauBien.Size = new System.Drawing.Size(100, 25);
             this.cbxMauBien.TabIndex = 6;
             this.cbxMauBien.Name = "cbxMauBien";
             // 
@@ -1590,7 +1590,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             this.cbxPlateFormat.FormattingEnabled = true;
             this.cbxPlateFormat.Margin = new System.Windows.Forms.Padding(0, 0, 0, 0);
             this.cbxPlateFormat.Name = "cbxPlateFormat";
-            this.cbxPlateFormat.Size = new System.Drawing.Size(160, 25);
+            this.cbxPlateFormat.Size = new System.Drawing.Size(140, 25);
             // 
             // cellPlateFormat
             // 

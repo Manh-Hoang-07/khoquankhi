@@ -59,8 +59,26 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
         public frmBCKhuonMat()
         {
             InitializeComponent();
-            STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.FitHeight(panelFilter, flowFilter);
+            STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.BuildFilterRow(panelFilter, time, flowFilter, btnSort, btnExport);
             STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.BindSortButton(btnSort, menuSort, cbxSapXep);
+            STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.StyleFieldLabel(label7);
+            STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.StyleFieldLabel(label23);
+            STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.StyleFieldLabel(label2);
+            STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.StyleFieldLabel(label3);
+            STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.StyleFieldLabel(label5);
+            STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.StyleFieldLabel(label11);
+            STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.StyleFieldInput(cbxCamera);
+            STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.StyleFieldInput(txtTenNhanVienTimKiem);
+            STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.StyleFieldInput(cboNhom);
+            STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.StyleFieldInput(cboKhauTrang);
+            STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.StyleFieldInput(cboKinh);
+            STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.StyleFieldInput(cbxHienThi);
+            STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.StyleInfoTable(tblInfo,
+                new KeyValuePair<Label, Label>(lblKeyCamera, lblCameraKM),
+                new KeyValuePair<Label, Label>(lblKeyThoiGian, lblThoiGianKM),
+                new KeyValuePair<Label, Label>(lblKeyGps, lblGpsKM),
+                new KeyValuePair<Label, Label>(lblKeyTrangThai, lblTrangThaiKM),
+                new KeyValuePair<Label, Label>(lblKeyGhiChu, lblGhiChuKM));
             Lang.Apply(this);
             if (ReportText.En) { cmiGhiChu.Text = "Note..."; cmiKhoiPhuc.Text = "Restore"; chkXoaTam.Text = "Temporarily deleted"; }
             ApplyLanguage();

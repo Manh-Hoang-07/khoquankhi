@@ -90,8 +90,30 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
         public frmBCBienSo()
         {
             InitializeComponent();
-            STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.FitHeight(panelFilter, flowFilter);
+            STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.BuildFilterRow(panelFilter, time, flowFilter, btnSort, btnExport);
             STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.BindSortButton(btnSort, menuSort, cbxSapXep_BS);
+            STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.StyleFieldLabel(label7);
+            STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.StyleFieldLabel(label6);
+            STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.StyleFieldLabel(label10);
+            STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.StyleFieldLabel(label1);
+            STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.StyleFieldLabel(label2);
+            STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.StyleFieldLabel(label11);
+            STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.StyleFieldLabel(lblPlateFormat);
+            STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.StyleFieldInput(cbxCamera);
+            STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.StyleFieldInput(txtBienSo);
+            STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.StyleFieldInput(cbxLoaiXe);
+            STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.StyleFieldInput(cbxMauBien);
+            STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.StyleFieldInput(cbxMauXe);
+            STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.StyleFieldInput(cbxHienThi_BS);
+            STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.StyleFieldInput(cbxPlateFormat);
+            STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.StyleInfoTable(tblInfo,
+                new KeyValuePair<Label, Label>(lblCameraKey, lblCameraBS),
+                new KeyValuePair<Label, Label>(lblLoaiXeKey, lblChiTietLoaiXe),
+                new KeyValuePair<Label, Label>(lblMauXeKey, lblChiTietMauXe),
+                new KeyValuePair<Label, Label>(lblMauBienKey, lblChiTietMauBien),
+                new KeyValuePair<Label, Label>(lblDoiTuongKey, lblDoiTuongBS),
+                new KeyValuePair<Label, Label>(lblGpsKey, lblGpsBS),
+                new KeyValuePair<Label, Label>(lblNoteKey, lblNoteBS));
             Lang.Apply(this);
             ApplyLanguage();
             if (ReportText.En) { cmiXacNhanXuLy.Text = "Confirm handling"; cmiGhiChu.Text = "Note..."; }

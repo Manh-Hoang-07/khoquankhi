@@ -1,5 +1,8 @@
+using System;
+using System.Collections.Generic;
 using System.Drawing;
 using System.Windows.Forms;
+using FontAwesome.Sharp;
 
 namespace STM_KhaiThac_AnNinh.Controls.Reports
 {
@@ -45,6 +48,151 @@ namespace STM_KhaiThac_AnNinh.Controls.Reports
             rows.SizeChanged += (s, e) => fit();
             rows.LocationChanged += (s, e) => fit();
             fit();
+        }
+
+        /// <summary>Xếp lại thanh lọc y Processing: thời gian ở trên, các ô lọc ở cột trái, nút Sắp xếp / Xuất file ghim sát mép phải.
+        /// flowFilter giữ nguyên các control con (cell*, checkbox, nút Tìm kiếm, nút tracking); chỉ tách btnSort/btnExport ra flowTools,
+        /// và đổi flowFilter thành hàng trong tblRow (cột 100% + cột AutoSize) nằm dưới time trong flowRoot.</summary>
+        public static void BuildFilterRow(Panel panelFilter, Control time, FlowLayoutPanel flowFilter,
+            IconButton btnSort, IconButton btnExport, int width = 0)
+        {
+            var flowRoot = new FlowLayoutPanel
+            {
+                AutoSize = true,
+                AutoSizeMode = AutoSizeMode.GrowAndShrink,
+                FlowDirection = FlowDirection.TopDown,
+                Location = new Point(12, 8),
+                Margin = new Padding(0),
+                Name = "flowRoot",
+                WrapContents = false,
+            };
+            time.Margin = new Padding(0, 0, 0, 6);
+            time.Dock = DockStyle.None;
+            flowRoot.Controls.Add(time);
+
+            var tblRow = new TableLayoutPanel
+            {
+                ColumnCount = 2,
+                Margin = new Padding(0),
+                Name = "tblRow",
+                RowCount = 1,
+                TabIndex = 1,
+            };
+            tblRow.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            tblRow.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+            tblRow.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+
+            flowFilter.Margin = new Padding(0);
+            flowFilter.Padding = new Padding(0);
+            flowFilter.Dock = DockStyle.None;
+            tblRow.Controls.Add(flowFilter, 0, 0);
+
+            var flowTools = new FlowLayoutPanel
+            {
+                AutoSize = true,
+                AutoSizeMode = AutoSizeMode.GrowAndShrink,
+                Anchor = AnchorStyles.Bottom | AnchorStyles.Right,
+                Margin = new Padding(16, 0, 0, 4),
+                Name = "flowTools",
+                TabIndex = 1,
+                WrapContents = false,
+            };
+            flowTools.Controls.Add(btnSort);
+            flowTools.Controls.Add(btnExport);
+            // nút công cụ cao bằng ô lọc (Processing: 25px) và sát đáy hàng
+            btnSort.Size = new Size(btnSort.Width, 25);
+            btnSort.Margin = new Padding(0);
+            btnExport.Size = new Size(btnExport.Width, 25);
+            btnExport.Margin = new Padding(6, 0, 0, 0);
+            tblRow.Controls.Add(flowTools, 1, 0);
+
+            flowRoot.Controls.Add(tblRow);
+            // flowFilter/time đã được chuyển vào flowRoot/tblRow ở trên: chỉ bỏ các control cũ còn sót (vd textBox1 ẩn)
+            for (int i = panelFilter.Controls.Count - 1; i >= 0; i--)
+            {
+                Control old = panelFilter.Controls[i];
+                if (!ReferenceEquals(old, time) && !ReferenceEquals(old, flowFilter))
+                    panelFilter.Controls.RemoveAt(i);
+            }
+            panelFilter.Padding = new Padding(12, 8, 12, 10);
+            panelFilter.AutoSize = true;
+            panelFilter.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            panelFilter.Controls.Add(flowRoot);
+
+            // nút Tìm kiếm thẳng hàng với các ô (bỏ qua chiều cao nhãn phía trên ô)
+            IconButton btnFind = null;
+            foreach (Control c in flowFilter.Controls)
+                if (c.Name == "btnFind") btnFind = c as IconButton;
+            if (btnFind != null)
+            {
+                int labelH = 0;
+                foreach (Control cell in flowFilter.Controls)
+                    foreach (Control c in cell.Controls)
+                        if (c is Label) labelH = Math.Max(labelH, c.GetPreferredSize(new Size(0, 0)).Height + c.Margin.Vertical);
+                if (labelH > 0) btnFind.Margin = new Padding(btnFind.Margin.Left, labelH, btnFind.Margin.Right, btnFind.Margin.Bottom);
+            }
+            void LayoutRow()
+            {
+                int w = width > 0 ? width : panelFilter.ClientSize.Width - panelFilter.Padding.Horizontal;
+                if (w < 400) w = 400;
+                int fieldsMax = Math.Max(200, w - flowTools.Width - flowTools.Margin.Horizontal);
+                flowFilter.MaximumSize = new Size(fieldsMax, 0);
+                int h = Math.Max(flowFilter.GetPreferredSize(new Size(fieldsMax, 0)).Height, flowTools.Height + flowTools.Margin.Vertical);
+                var size = new Size(w, h);
+                if (tblRow.Size == size) return;
+                tblRow.Size = size;
+                if (panelFilter.IsHandleCreated) panelFilter.BeginInvoke(new Action(() =>
+                {
+                    flowRoot.PerformLayout();
+                    panelFilter.PerformLayout();
+                }));
+            }
+            panelFilter.SizeChanged += (s, e) => LayoutRow();
+            LayoutRow();
+        }
+
+        /// <summary>Đồng bộ nhãn ô lọc y Processing: font Segoe UI 8.75, màu (95,104,116), margin (1,0,0,3).</summary>
+        public static void StyleFieldLabel(Label l)
+        {
+            l.Font = new Font("Segoe UI", 8.75F);
+            l.ForeColor = Color.FromArgb(95, 104, 116);
+            l.Margin = new Padding(1, 0, 0, 3);
+        }
+
+        /// <summary>Đồng bộ ô chọn/text ô lọc y Processing: font 9.5, margin 0, DropDownList.</summary>
+        public static void StyleFieldInput(Control c)
+        {
+            c.Font = new Font("Segoe UI", 9.5F);
+            c.Margin = new Padding(0);
+            var cb = c as ComboBox;
+            if (cb != null) cb.DropDownStyle = ComboBoxStyle.DropDownList;
+        }
+
+        /// <summary>Đồng bộ bảng nhãn/giá trị (tblInfo) y Processing: nền (248,249,251), padding 10,8,10,8,
+        /// cột nhãn tự co + cột giá trị 100%, margin (0,0,0,10); nhãn font 9 màu (95,104,116),
+        /// giá trị font 9 bold màu (30,36,44). Dùng cho cả 3 báo cáo sự kiện Reporting.</summary>
+        public static void StyleInfoTable(TableLayoutPanel tbl, params KeyValuePair<Label, Label>[] rows)
+        {
+            tbl.BackColor = Color.FromArgb(248, 249, 251);
+            tbl.Padding = new Padding(10, 8, 10, 8);
+            tbl.Margin = new Padding(0, 0, 0, 10);
+            if (tbl.ColumnCount >= 2)
+            {
+                tbl.ColumnStyles.Clear();
+                tbl.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+                tbl.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            }
+            foreach (var r in rows)
+            {
+                r.Key.Font = new Font("Segoe UI", 9F);
+                r.Key.ForeColor = Color.FromArgb(95, 104, 116);
+                r.Key.Margin = new Padding(0, 3, 16, 3);
+                r.Key.AutoSize = true;
+                // giá trị chi tiết của biển số đang Dock=Fill (cắt chữ khi dài): chỉ đổi font/màu/margin, giữ nguyên Dock/AutoSize
+                r.Value.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+                r.Value.ForeColor = Color.FromArgb(30, 36, 44);
+                r.Value.Margin = new Padding(0, 3, 0, 3);
+            }
         }
 
         /// <summary>Nút "Sắp xếp" giống app Avigilon: bấm xổ menu; lựa chọn vẫn lưu ở combo (ẩn) mà form đang đọc.</summary>

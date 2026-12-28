@@ -86,8 +86,24 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
         public frmBCAnNinh()
         {
             InitializeComponent();
-            STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.FitHeight(panelFilter, flowFilter);
+            STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.BuildFilterRow(panelFilter, time, flowFilter, btnSort, btnExport);
             STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.BindSortButton(btnSort, menuSort, cbxSapXep);
+            STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.StyleFieldLabel(label2);
+            STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.StyleFieldLabel(label7);
+            STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.StyleFieldLabel(label3);
+            STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.StyleFieldLabel(label1);
+            STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.StyleFieldInput(cbxLoaiBaoCao);
+            STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.StyleFieldInput(cbxCamera);
+            STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.StyleFieldInput(cbxKiemDuyet);
+            STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.StyleFieldInput(numDoTinCay);
+            STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.StyleInfoTable(tblInfo,
+                new KeyValuePair<Label, Label>(lblKeyCamera, lblCameraAN),
+                new KeyValuePair<Label, Label>(lblKeyGps, lblGpsAN),
+                new KeyValuePair<Label, Label>(lblKeyDoTin, lblDoTinAN),
+                new KeyValuePair<Label, Label>(lblKeyTrangThai, lblTrangThaiAN),
+                new KeyValuePair<Label, Label>(lblKeyNguoiXuLy, lblNguoiXuLyAN),
+                new KeyValuePair<Label, Label>(lblKeyGhiChu, lblGhiChuAN),
+                new KeyValuePair<Label, Label>(lblKeyNoiDung, lblNoiDungAN));
             Lang.Apply(this);
             if (ReportText.En) cmiGhiChu.Text = "Note...";
             // Chỉ hiển thị: STT, Thời gian, Camera, Loại cảnh báo, Nội dung, Ghi chú, Trạng thái

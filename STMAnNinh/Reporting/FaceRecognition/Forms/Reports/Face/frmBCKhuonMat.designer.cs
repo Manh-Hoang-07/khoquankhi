@@ -331,7 +331,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
             this.cboNhom.Name = "cboNhom";
             this.cboNhom.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.cboNhom.Margin = new System.Windows.Forms.Padding(0, 0, 0, 0);
-            this.cboNhom.Size = new System.Drawing.Size(130, 25);
+            this.cboNhom.Size = new System.Drawing.Size(160, 25);
             this.cboNhom.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left;
             //
             // label3
