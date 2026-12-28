@@ -52,7 +52,7 @@ namespace STM_AnNinh.Forms.Setup.Notifications
             this.panelFooter.Controls.Add(this.btnSave);
             this.panelFooter.Controls.Add(this.btnCancel);
             this.panelFooter.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.panelFooter.Location = new System.Drawing.Point(0, 570);
+            this.panelFooter.Location = new System.Drawing.Point(0, 604);
             this.panelFooter.Name = "panelFooter";
             this.panelFooter.Size = new System.Drawing.Size(600, 48);
             this.panelFooter.TabIndex = 2;
@@ -115,7 +115,7 @@ namespace STM_AnNinh.Forms.Setup.Notifications
             this.panelBody.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelBody.Location = new System.Drawing.Point(0, 0);
             this.panelBody.Name = "panelBody";
-            this.panelBody.Size = new System.Drawing.Size(600, 570);
+            this.panelBody.Size = new System.Drawing.Size(600, 604);
             this.panelBody.TabIndex = 1;
             //
             // lblSectionInfo
@@ -280,7 +280,6 @@ namespace STM_AnNinh.Forms.Setup.Notifications
             this.txtPhone.MaxLength = 30;
             this.txtPhone.Name = "txtPhone";
             this.txtPhone.Size = new System.Drawing.Size(424, 25);
-            this.txtPhone.Visible = false;
             this.txtPhone.TabIndex = 9;
             //
             // lblSectionTypes
@@ -288,7 +287,7 @@ namespace STM_AnNinh.Forms.Setup.Notifications
             this.lblSectionTypes.AutoSize = true;
             this.lblSectionTypes.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.lblSectionTypes.ForeColor = System.Drawing.Color.FromArgb(0, 79, 159);
-            this.lblSectionTypes.Location = new System.Drawing.Point(16, 300);
+            this.lblSectionTypes.Location = new System.Drawing.Point(16, 334);
             this.lblSectionTypes.Name = "lblSectionTypes";
             this.lblSectionTypes.Text = "Nhận cảnh báo loại nào";
             //
@@ -296,7 +295,7 @@ namespace STM_AnNinh.Forms.Setup.Notifications
             //
             this.lineSectionTypes.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
             this.lineSectionTypes.BackColor = System.Drawing.Color.FromArgb(213, 216, 222);
-            this.lineSectionTypes.Location = new System.Drawing.Point(170, 308);
+            this.lineSectionTypes.Location = new System.Drawing.Point(170, 342);
             this.lineSectionTypes.Name = "lineSectionTypes";
             this.lineSectionTypes.Size = new System.Drawing.Size(414, 1);
             //
@@ -305,7 +304,7 @@ namespace STM_AnNinh.Forms.Setup.Notifications
             this.chkAllTypes.AutoSize = true;
             this.chkAllTypes.Checked = true;
             this.chkAllTypes.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chkAllTypes.Location = new System.Drawing.Point(28, 328);
+            this.chkAllTypes.Location = new System.Drawing.Point(28, 362);
             this.chkAllTypes.Name = "chkAllTypes";
             this.chkAllTypes.TabIndex = 10;
             this.chkAllTypes.Text = "Tất cả các loại cảnh báo";
@@ -319,7 +318,7 @@ namespace STM_AnNinh.Forms.Setup.Notifications
             this.lstAlertTypes.CheckOnClick = true;
             this.lstAlertTypes.FormattingEnabled = true;
             this.lstAlertTypes.IntegralHeight = false;
-            this.lstAlertTypes.Location = new System.Drawing.Point(28, 358);
+            this.lstAlertTypes.Location = new System.Drawing.Point(28, 392);
             this.lstAlertTypes.Name = "lstAlertTypes";
             this.lstAlertTypes.Size = new System.Drawing.Size(556, 196);
             this.lstAlertTypes.TabIndex = 11;
@@ -330,7 +329,7 @@ namespace STM_AnNinh.Forms.Setup.Notifications
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.BackColor = System.Drawing.Color.White;
             this.CancelButton = this.btnCancel;
-            this.ClientSize = new System.Drawing.Size(600, 618);
+            this.ClientSize = new System.Drawing.Size(600, 652);
             this.Controls.Add(this.panelBody);
             this.Controls.Add(this.panelFooter);
             this.Font = new System.Drawing.Font("Segoe UI", 9F);

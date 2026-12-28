@@ -53,6 +53,7 @@ namespace STM_KhaiThac_AnNinh.Core.Common
         public static bool isCoKhuonMat = true;
         public static bool isCoBienSo = true;
         public static bool isCoAnNinh = true;
+        public static bool isCoNguoi = true;   // báo cáo người (PAR, ES tblpar_yyyy_MM) — khóa personDetection
 
         // Các loại cảnh báo an ninh được HIỂN THỊ ở combo "Loại báo cáo". null = hiện tất cả.
         public static LoaiCanhBaoAnNinh[] loaiAnNinhHienThi = null;
@@ -96,8 +97,10 @@ namespace STM_KhaiThac_AnNinh.Core.Common
         }
 
         /// <summary>
-        /// Đọc configFile\features.json, mỗi tính năng / loại cảnh báo một dòng true (hiện) / false (ẩn):
-        /// face, plate, fireSmoke, crowd, restrictedArea, restrictedAreaFace, fight. Thiếu khóa = hiện.
+        /// Đọc configFile\features.json, mỗi tính năng / loại cảnh báo một dòng true (hiện) / false (ẩn).
+        /// Schema dùng chung với Processing và Web, 12 khóa camelCase: face, plate, fireSmoke, crowd,
+        /// restrictedArea, restrictedAreaFace, fight, weapon, fall, cameraTamper, personLeftPosition,
+        /// personDetection. Reporting dùng face, plate, 5 khóa an ninh và personDetection; khóa còn lại bỏ qua. Thiếu khóa = hiện.
         /// Chưa có file thì tạo features.json chỉ bật plate và fireSmoke; file lỗi -> giữ mặc định (hiện hết).
         /// </summary>
         public static void LoadBaoCaoConfig()
@@ -107,7 +110,7 @@ namespace STM_KhaiThac_AnNinh.Core.Common
                 string path = Path.Combine(Application.StartupPath, "configFile", "features.json");
                 // máy mới: tạo features.json chỉ bật biển số và khói cháy (giống file trong bộ cài), rồi đọc như thường
                 if (!File.Exists(path))
-                    JsonConfigFile.Save(path, new { face = false, plate = true, fireSmoke = true, crowd = false, restrictedArea = false, restrictedAreaFace = false, fight = false });
+                    JsonConfigFile.Save(path, new { face = false, plate = true, fireSmoke = true, crowd = false, restrictedArea = false, restrictedAreaFace = false, fight = false, weapon = false, fall = false, cameraTamper = false, personLeftPosition = false, personDetection = false });
                 var cfg = Newtonsoft.Json.Linq.JObject.Parse(File.ReadAllText(path));
 
                 Action<string, Action<bool>> flag = (key, set) =>
@@ -117,6 +120,7 @@ namespace STM_KhaiThac_AnNinh.Core.Common
                 };
                 flag("face", b => isCoKhuonMat = b);
                 flag("plate", b => isCoBienSo = b);
+                flag("personDetection", b => isCoNguoi = b);
 
                 var map = new[]
                 {

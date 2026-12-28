@@ -8,13 +8,13 @@ const features = require('../features');
 
 // mã loại (cột event_type, khớp tbl_event_types); feature: khóa bật/tắt trong features.json
 const AI_TYPES = {
-    khoichay: { code: 1, name: 'Khói cháy',         feature: 'FireSmoke' },
-    damdong:  { code: 2, name: 'Đám đông',          feature: 'Crowd' },
-    vungcam:  { code: 3, name: 'Xâm nhập vùng cấm', feature: 'RestrictedArea' },
-    danhnhau: { code: 4, name: 'Đánh nhau',         feature: 'Fight' },
-    nga:      { code: 5, name: 'Ngã',               feature: 'Fall' },
-    vukhi:    { code: 6, name: 'Vũ khí',            feature: 'Weapon' },
-    camche:   { code: 7, name: 'Camera bị che',     feature: 'CameraTamper' }
+    khoichay: { code: 1, name: 'Khói cháy',         feature: 'fireSmoke' },
+    damdong:  { code: 2, name: 'Đám đông',          feature: 'crowd' },
+    vungcam:  { code: 3, name: 'Xâm nhập vùng cấm', feature: 'restrictedArea' },
+    danhnhau: { code: 4, name: 'Đánh nhau',         feature: 'fight' },
+    nga:      { code: 5, name: 'Ngã',               feature: 'fall' },
+    vukhi:    { code: 6, name: 'Vũ khí',            feature: 'weapon' },
+    camche:   { code: 7, name: 'Camera bị che',     feature: 'cameraTamper' }
 };
 
 // ô chọn "loại báo cáo" trên giao diện an ninh (slloaibaocao) -> mã loại

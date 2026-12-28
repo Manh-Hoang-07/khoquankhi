@@ -12,20 +12,26 @@ namespace STM_AnNinh.Core.Stores
     /// Bật/tắt các chức năng AI của máy này (true = hiện, false = ẩn). Lưu ở
     /// configFile\features.json (cùng chỗ với appsettings.json); sửa tay rồi mở lại chương trình.
     /// Giá trị mặc định lấy từ các cờ isCo* trong <see cref="StaticPool"/>.
+    ///
+    /// Schema dùng CHUNG với Reporting và Web, 12 khóa camelCase:
+    /// face, plate, fireSmoke, crowd, restrictedArea, restrictedAreaFace, fight,
+    /// weapon, fall, cameraTamper, personLeftPosition, personDetection.
+    /// Chỉ đọc đúng các khóa này; khóa khác (kể cả PascalCase của bản cũ) bị bỏ qua.
     /// </summary>
     public class FeatureConfig
     {
-        public bool FaceRecognition { get; set; }
-        public bool LicensePlate { get; set; }
-        public bool FireSmoke { get; set; }
-        public bool Crowd { get; set; }
-        public bool RestrictedArea { get; set; }
-        public bool Weapon { get; set; }
-        public bool Fall { get; set; }
-        public bool CameraTamper { get; set; }
-        public bool Fight { get; set; }
-        public bool PersonLeftPosition { get; set; }
-        public bool PersonDetection { get; set; }
+        [JsonProperty("face")] public bool FaceRecognition { get; set; }
+        [JsonProperty("plate")] public bool LicensePlate { get; set; }
+        [JsonProperty("fireSmoke")] public bool FireSmoke { get; set; }
+        [JsonProperty("crowd")] public bool Crowd { get; set; }
+        [JsonProperty("restrictedArea")] public bool RestrictedArea { get; set; }
+        [JsonProperty("restrictedAreaFace")] public bool RestrictedAreaFace { get; set; }
+        [JsonProperty("fight")] public bool Fight { get; set; }
+        [JsonProperty("weapon")] public bool Weapon { get; set; }
+        [JsonProperty("fall")] public bool Fall { get; set; }
+        [JsonProperty("cameraTamper")] public bool CameraTamper { get; set; }
+        [JsonProperty("personLeftPosition")] public bool PersonLeftPosition { get; set; }
+        [JsonProperty("personDetection")] public bool PersonDetection { get; set; }
 
         /// <summary>Có PAR không — chỉ bản gộp (không tách theo Edition) mới có; bản Plate / FireSmoke thì không.</summary>
         public static bool PersonDetectionSupported
@@ -42,7 +48,9 @@ namespace STM_AnNinh.Core.Stores
                 LicensePlate = StaticPool.isCoBienSo,
                 FireSmoke = StaticPool.isCoKhoiChay,
                 Crowd = StaticPool.isCoDamDong,
+                // Processing không tách vùng cấm thành bản khuôn mặt riêng: hai khóa cùng phản ánh isCoVungCam.
                 RestrictedArea = StaticPool.isCoVungCam,
+                RestrictedAreaFace = StaticPool.isCoVungCam,
                 Weapon = StaticPool.isCoVuKhi,
                 Fall = StaticPool.isCoNga,
                 CameraTamper = StaticPool.isCoCamChe,
@@ -59,7 +67,8 @@ namespace STM_AnNinh.Core.Stores
             StaticPool.isCoBienSo = LicensePlate;
             StaticPool.isCoKhoiChay = FireSmoke;
             StaticPool.isCoDamDong = Crowd;
-            StaticPool.isCoVungCam = RestrictedArea;
+            // Bật bất kỳ biến thể vùng cấm nào thì cờ dùng chung cũng bật.
+            StaticPool.isCoVungCam = RestrictedArea || RestrictedAreaFace;
             StaticPool.isCoVuKhi = Weapon;
             StaticPool.isCoNga = Fall;
             StaticPool.isCoCamChe = CameraTamper;
@@ -82,6 +91,7 @@ namespace STM_AnNinh.Core.Stores
         /// <summary>
         /// Nạp features.json vào StaticPool. Chưa có file thì tạo file mẫu từ giá trị mặc định; file hỏng thì giữ mặc định.
         /// Khóa thiếu trong file giữ giá trị mặc định của khóa đó. Không bao giờ ném lỗi.
+        /// Chỉ đọc đúng 12 khóa camelCase của schema chung; không sửa file khi đọc.
         /// </summary>
         public static void LoadAndApply()
         {

@@ -181,6 +181,12 @@
   <data name="icbBSSuKien.Text" xml:space="preserve">
     <value>    LPR event</value>
   </data>
+  <data name="icbNguoiAnh.Text" xml:space="preserve">
+    <value>    Person photos</value>
+  </data>
+  <data name="icbNguoiSuKien.Text" xml:space="preserve">
+    <value>    Person event</value>
+  </data>
   <data name="icbKMAnh.Text" xml:space="preserve">
     <value>    Report facial photos</value>
   </data>

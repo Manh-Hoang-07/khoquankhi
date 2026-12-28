@@ -178,7 +178,7 @@
     <value>NoControl</value>
   </data>
   <data name="icbTG_GioiThieu.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 80</value>
+    <value>0, 40</value>
   </data>
   <data name="icbTG_GioiThieu.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>15, 0, 0, 0</value>
@@ -256,22 +256,22 @@
     <value>panelSubMenuTroGiup</value>
   </data>
   <data name="&gt;&gt;icbTG_HDSD.ZOrder" xml:space="preserve">
-    <value>2</value>
+    <value>1</value>
   </data>
   <data name="panelSubMenuTroGiup.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Top</value>
   </data>
   <data name="panelSubMenuTroGiup.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 960</value>
-  </data>
-  <data name="panelSubMenuTroGiup.Visible" type="System.Boolean, mscorlib">
-    <value>False</value>
+    <value>0, 1280</value>
   </data>
   <data name="panelSubMenuTroGiup.Size" type="System.Drawing.Size, System.Drawing">
     <value>238, 80</value>
   </data>
   <data name="panelSubMenuTroGiup.TabIndex" type="System.Int32, mscorlib">
     <value>27</value>
+  </data>
+  <data name="panelSubMenuTroGiup.Visible" type="System.Boolean, mscorlib">
+    <value>False</value>
   </data>
   <data name="&gt;&gt;panelSubMenuTroGiup.Name" xml:space="preserve">
     <value>panelSubMenuTroGiup</value>
@@ -301,7 +301,7 @@
     <value>NoControl</value>
   </data>
   <data name="icbTroGiup.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 920</value>
+    <value>0, 1240</value>
   </data>
   <data name="icbTroGiup.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>10, 0, 0, 0</value>
@@ -352,7 +352,7 @@
     <value>MiddleLeft</value>
   </data>
   <data name="icbBCThongKe.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 320</value>
+    <value>0, 440</value>
   </data>
   <data name="icbBCThongKe.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>15, 0, 0, 0</value>
@@ -403,7 +403,7 @@
     <value>NoControl</value>
   </data>
   <data name="icbANAnh.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 280</value>
+    <value>0, 400</value>
   </data>
   <data name="icbANAnh.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>15, 0, 0, 0</value>
@@ -451,7 +451,7 @@
     <value>NoControl</value>
   </data>
   <data name="icbANSuKien.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 240</value>
+    <value>0, 360</value>
   </data>
   <data name="icbANSuKien.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>15, 0, 0, 0</value>
@@ -499,7 +499,7 @@
     <value>NoControl</value>
   </data>
   <data name="icbBSAnh.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 200</value>
+    <value>0, 320</value>
   </data>
   <data name="icbBSAnh.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>15, 0, 0, 0</value>
@@ -550,7 +550,7 @@
     <value>NoControl</value>
   </data>
   <data name="icbBSSuKien.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 160</value>
+    <value>0, 280</value>
   </data>
   <data name="icbBSSuKien.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>15, 0, 0, 0</value>
@@ -585,6 +585,108 @@
   <data name="&gt;&gt;icbBSSuKien.ZOrder" xml:space="preserve">
     <value>4</value>
   </data>
+  <data name="icbNguoiAnh.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="icbNguoiAnh.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
+  </data>
+  <data name="icbNguoiAnh.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Arial, 10pt, style=Bold</value>
+  </data>
+  <data name="icbNguoiAnh.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="icbNguoiAnh.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="icbNguoiAnh.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 240</value>
+  </data>
+  <data name="icbNguoiAnh.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>15, 0, 0, 0</value>
+  </data>
+  <data name="icbNguoiAnh.Size" type="System.Drawing.Size, System.Drawing">
+    <value>238, 40</value>
+  </data>
+  <data name="icbNguoiAnh.TabIndex" type="System.Int32, mscorlib">
+    <value>11</value>
+  </data>
+  <data name="icbNguoiAnh.Text" xml:space="preserve">
+    <value>    Báo cáo ảnh người</value>
+  </data>
+  <data name="icbNguoiAnh.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="icbNguoiAnh.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
+    <value>ImageBeforeText</value>
+  </data>
+  <data name="icbNguoiAnh.Visible" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="&gt;&gt;icbNguoiAnh.Name" xml:space="preserve">
+    <value>icbNguoiAnh</value>
+  </data>
+  <data name="&gt;&gt;icbNguoiAnh.Type" xml:space="preserve">
+    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
+  </data>
+  <data name="&gt;&gt;icbNguoiAnh.Parent" xml:space="preserve">
+    <value>panelSubMenuBaoCao</value>
+  </data>
+  <data name="&gt;&gt;icbNguoiAnh.ZOrder" xml:space="preserve">
+    <value>5</value>
+  </data>
+  <data name="icbNguoiSuKien.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="icbNguoiSuKien.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
+  </data>
+  <data name="icbNguoiSuKien.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Arial, 10pt, style=Bold</value>
+  </data>
+  <data name="icbNguoiSuKien.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="icbNguoiSuKien.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="icbNguoiSuKien.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 200</value>
+  </data>
+  <data name="icbNguoiSuKien.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>15, 0, 0, 0</value>
+  </data>
+  <data name="icbNguoiSuKien.Size" type="System.Drawing.Size, System.Drawing">
+    <value>238, 40</value>
+  </data>
+  <data name="icbNguoiSuKien.TabIndex" type="System.Int32, mscorlib">
+    <value>12</value>
+  </data>
+  <data name="icbNguoiSuKien.Text" xml:space="preserve">
+    <value>    Báo cáo sự kiện người</value>
+  </data>
+  <data name="icbNguoiSuKien.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="icbNguoiSuKien.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
+    <value>ImageBeforeText</value>
+  </data>
+  <data name="icbNguoiSuKien.Visible" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="&gt;&gt;icbNguoiSuKien.Name" xml:space="preserve">
+    <value>icbNguoiSuKien</value>
+  </data>
+  <data name="&gt;&gt;icbNguoiSuKien.Type" xml:space="preserve">
+    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
+  </data>
+  <data name="&gt;&gt;icbNguoiSuKien.Parent" xml:space="preserve">
+    <value>panelSubMenuBaoCao</value>
+  </data>
+  <data name="&gt;&gt;icbNguoiSuKien.ZOrder" xml:space="preserve">
+    <value>6</value>
+  </data>
   <data name="icbKMAnh.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Top</value>
   </data>
@@ -601,7 +703,7 @@
     <value>NoControl</value>
   </data>
   <data name="icbKMAnh.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 120</value>
+    <value>0, 160</value>
   </data>
   <data name="icbKMAnh.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>15, 0, 0, 0</value>
@@ -631,7 +733,7 @@
     <value>panelSubMenuBaoCao</value>
   </data>
   <data name="&gt;&gt;icbKMAnh.ZOrder" xml:space="preserve">
-    <value>5</value>
+    <value>7</value>
   </data>
   <data name="icbKMDoiChieu.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Top</value>
@@ -649,7 +751,7 @@
     <value>NoControl</value>
   </data>
   <data name="icbKMDoiChieu.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 80</value>
+    <value>0, 120</value>
   </data>
   <data name="icbKMDoiChieu.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>15, 0, 0, 0</value>
@@ -679,7 +781,7 @@
     <value>panelSubMenuBaoCao</value>
   </data>
   <data name="&gt;&gt;icbKMDoiChieu.ZOrder" xml:space="preserve">
-    <value>6</value>
+    <value>8</value>
   </data>
   <data name="icbKMSuKien.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Top</value>
@@ -697,7 +799,7 @@
     <value>NoControl</value>
   </data>
   <data name="icbKMSuKien.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 40</value>
+    <value>0, 80</value>
   </data>
   <data name="icbKMSuKien.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>15, 0, 0, 0</value>
@@ -727,54 +829,6 @@
     <value>panelSubMenuBaoCao</value>
   </data>
   <data name="&gt;&gt;icbKMSuKien.ZOrder" xml:space="preserve">
-    <value>7</value>
-  </data>
-  <data name="icbBCCapNhat.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Top</value>
-  </data>
-  <data name="icbBCCapNhat.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
-    <value>Flat</value>
-  </data>
-  <data name="icbBCCapNhat.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Arial, 10pt, style=Bold</value>
-  </data>
-  <data name="icbBCCapNhat.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleLeft</value>
-  </data>
-  <data name="icbBCCapNhat.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="icbBCCapNhat.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 0</value>
-  </data>
-  <data name="icbBCCapNhat.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>15, 0, 0, 0</value>
-  </data>
-  <data name="icbBCCapNhat.Size" type="System.Drawing.Size, System.Drawing">
-    <value>238, 40</value>
-  </data>
-  <data name="icbBCCapNhat.TabIndex" type="System.Int32, mscorlib">
-    <value>2</value>
-  </data>
-  <data name="icbBCCapNhat.Text" xml:space="preserve">
-    <value>    Báo cáo cập nhật</value>
-  </data>
-  <data name="icbBCCapNhat.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleLeft</value>
-  </data>
-  <data name="icbBCCapNhat.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
-    <value>ImageBeforeText</value>
-  </data>
-  <data name="&gt;&gt;icbBCCapNhat.Name" xml:space="preserve">
-    <value>icbBCCapNhat</value>
-  </data>
-  <data name="&gt;&gt;icbBCCapNhat.Type" xml:space="preserve">
-    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
-  </data>
-  <data name="&gt;&gt;icbBCCapNhat.Parent" xml:space="preserve">
-    <value>panelSubMenuBaoCao</value>
-  </data>
-  <data name="&gt;&gt;icbBCCapNhat.ZOrder" xml:space="preserve">
     <value>9</value>
   </data>
   <data name="icbBCBanDoSo.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
@@ -823,22 +877,70 @@
     <value>panelSubMenuBaoCao</value>
   </data>
   <data name="&gt;&gt;icbBCBanDoSo.ZOrder" xml:space="preserve">
-    <value>8</value>
+    <value>10</value>
+  </data>
+  <data name="icbBCCapNhat.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="icbBCCapNhat.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
+  </data>
+  <data name="icbBCCapNhat.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Arial, 10pt, style=Bold</value>
+  </data>
+  <data name="icbBCCapNhat.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="icbBCCapNhat.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="icbBCCapNhat.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
+  </data>
+  <data name="icbBCCapNhat.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>15, 0, 0, 0</value>
+  </data>
+  <data name="icbBCCapNhat.Size" type="System.Drawing.Size, System.Drawing">
+    <value>238, 40</value>
+  </data>
+  <data name="icbBCCapNhat.TabIndex" type="System.Int32, mscorlib">
+    <value>2</value>
+  </data>
+  <data name="icbBCCapNhat.Text" xml:space="preserve">
+    <value>    Báo cáo cập nhật</value>
+  </data>
+  <data name="icbBCCapNhat.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="icbBCCapNhat.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
+    <value>ImageBeforeText</value>
+  </data>
+  <data name="&gt;&gt;icbBCCapNhat.Name" xml:space="preserve">
+    <value>icbBCCapNhat</value>
+  </data>
+  <data name="&gt;&gt;icbBCCapNhat.Type" xml:space="preserve">
+    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
+  </data>
+  <data name="&gt;&gt;icbBCCapNhat.Parent" xml:space="preserve">
+    <value>panelSubMenuBaoCao</value>
+  </data>
+  <data name="&gt;&gt;icbBCCapNhat.ZOrder" xml:space="preserve">
+    <value>11</value>
   </data>
   <data name="panelSubMenuBaoCao.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Top</value>
   </data>
   <data name="panelSubMenuBaoCao.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 560</value>
-  </data>
-  <data name="panelSubMenuBaoCao.Visible" type="System.Boolean, mscorlib">
-    <value>False</value>
+    <value>0, 760</value>
   </data>
   <data name="panelSubMenuBaoCao.Size" type="System.Drawing.Size, System.Drawing">
-    <value>238, 360</value>
+    <value>238, 480</value>
   </data>
   <data name="panelSubMenuBaoCao.TabIndex" type="System.Int32, mscorlib">
     <value>3</value>
+  </data>
+  <data name="panelSubMenuBaoCao.Visible" type="System.Boolean, mscorlib">
+    <value>False</value>
   </data>
   <data name="&gt;&gt;panelSubMenuBaoCao.Name" xml:space="preserve">
     <value>panelSubMenuBaoCao</value>
@@ -868,7 +970,7 @@
     <value>NoControl</value>
   </data>
   <data name="icbNon.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 1080</value>
+    <value>0, 1360</value>
   </data>
   <data name="icbNon.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>10, 0, 0, 0</value>
@@ -884,6 +986,9 @@
   </data>
   <data name="icbNon.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
     <value>ImageBeforeText</value>
+  </data>
+  <data name="icbNon.Visible" type="System.Boolean, mscorlib">
+    <value>False</value>
   </data>
   <data name="&gt;&gt;icbNon.Name" xml:space="preserve">
     <value>icbNon</value>
@@ -913,7 +1018,7 @@
     <value>NoControl</value>
   </data>
   <data name="icbBaoCao.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 520</value>
+    <value>0, 720</value>
   </data>
   <data name="icbBaoCao.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>10, 0, 0, 0</value>
@@ -1192,16 +1297,16 @@
     <value>Top</value>
   </data>
   <data name="panelSubMenuDuLieu.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 320</value>
-  </data>
-  <data name="panelSubMenuDuLieu.Visible" type="System.Boolean, mscorlib">
-    <value>False</value>
+    <value>0, 520</value>
   </data>
   <data name="panelSubMenuDuLieu.Size" type="System.Drawing.Size, System.Drawing">
     <value>238, 200</value>
   </data>
   <data name="panelSubMenuDuLieu.TabIndex" type="System.Int32, mscorlib">
     <value>23</value>
+  </data>
+  <data name="panelSubMenuDuLieu.Visible" type="System.Boolean, mscorlib">
+    <value>False</value>
   </data>
   <data name="&gt;&gt;panelSubMenuDuLieu.Name" xml:space="preserve">
     <value>panelSubMenuDuLieu</value>
@@ -1231,7 +1336,7 @@
     <value>NoControl</value>
   </data>
   <data name="icbDuLieu.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 280</value>
+    <value>0, 480</value>
   </data>
   <data name="icbDuLieu.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>10, 0, 0, 0</value>
@@ -1269,282 +1374,6 @@
   <data name="panelSubMenuHeThong.AutoSizeMode" type="System.Windows.Forms.AutoSizeMode, System.Windows.Forms">
     <value>GrowAndShrink</value>
   </data>
-  <data name="icbBCLog.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Top</value>
-  </data>
-  <data name="icbBCLog.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
-    <value>Flat</value>
-  </data>
-  <data name="icbBCLog.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Arial, 10pt, style=Bold</value>
-  </data>
-  <data name="icbBCLog.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleLeft</value>
-  </data>
-  <data name="icbBCLog.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="icbBCLog.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 120</value>
-  </data>
-  <data name="icbBCLog.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>15, 0, 0, 0</value>
-  </data>
-  <data name="icbBCLog.Size" type="System.Drawing.Size, System.Drawing">
-    <value>238, 40</value>
-  </data>
-  <data name="icbBCLog.TabIndex" type="System.Int32, mscorlib">
-    <value>10</value>
-  </data>
-  <data name="icbBCLog.Text" xml:space="preserve">
-    <value>    Nhật ký hoạt động</value>
-  </data>
-  <data name="icbBCLog.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleLeft</value>
-  </data>
-  <data name="icbBCLog.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
-    <value>ImageBeforeText</value>
-  </data>
-  <data name="&gt;&gt;icbBCLog.Name" xml:space="preserve">
-    <value>icbBCLog</value>
-  </data>
-  <data name="&gt;&gt;icbBCLog.Type" xml:space="preserve">
-    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
-  </data>
-  <data name="&gt;&gt;icbBCLog.Parent" xml:space="preserve">
-    <value>panelSubMenuHeThong</value>
-  </data>
-  <data name="&gt;&gt;icbBCLog.ZOrder" xml:space="preserve">
-    <value>0</value>
-  </data>
-  <data name="icbHT_ConnectionSettings.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Top</value>
-  </data>
-  <data name="icbHT_ConnectionSettings.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
-    <value>Flat</value>
-  </data>
-  <data name="icbHT_ConnectionSettings.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Arial, 10pt, style=Bold</value>
-  </data>
-  <data name="icbHT_ConnectionSettings.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleLeft</value>
-  </data>
-  <data name="icbHT_ConnectionSettings.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="icbHT_ConnectionSettings.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 80</value>
-  </data>
-  <data name="icbHT_ConnectionSettings.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>15, 0, 0, 0</value>
-  </data>
-  <data name="icbHT_ConnectionSettings.Size" type="System.Drawing.Size, System.Drawing">
-    <value>238, 40</value>
-  </data>
-  <data name="icbHT_ConnectionSettings.TabIndex" type="System.Int32, mscorlib">
-    <value>3</value>
-  </data>
-  <data name="icbHT_ConnectionSettings.Text" xml:space="preserve">
-    <value>    Cấu hình CSDL</value>
-  </data>
-  <data name="icbHT_ConnectionSettings.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleLeft</value>
-  </data>
-  <data name="icbHT_ConnectionSettings.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
-    <value>ImageBeforeText</value>
-  </data>
-  <data name="&gt;&gt;icbHT_ConnectionSettings.Name" xml:space="preserve">
-    <value>icbHT_ConnectionSettings</value>
-  </data>
-  <data name="&gt;&gt;icbHT_ConnectionSettings.Type" xml:space="preserve">
-    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
-  </data>
-  <data name="&gt;&gt;icbHT_ConnectionSettings.Parent" xml:space="preserve">
-    <value>panelSubMenuHeThong</value>
-  </data>
-  <data name="&gt;&gt;icbHT_ConnectionSettings.ZOrder" xml:space="preserve">
-    <value>1</value>
-  </data>
-  <data name="icbHT_ChiaSeDuLieu.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Top</value>
-  </data>
-  <data name="icbHT_ChiaSeDuLieu.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
-    <value>Flat</value>
-  </data>
-  <data name="icbHT_ChiaSeDuLieu.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Arial, 10pt, style=Bold</value>
-  </data>
-  <data name="icbHT_ChiaSeDuLieu.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleLeft</value>
-  </data>
-  <data name="icbHT_ChiaSeDuLieu.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="icbHT_ChiaSeDuLieu.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 120</value>
-  </data>
-  <data name="icbHT_ChiaSeDuLieu.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>15, 0, 0, 0</value>
-  </data>
-  <data name="icbHT_ChiaSeDuLieu.Size" type="System.Drawing.Size, System.Drawing">
-    <value>238, 40</value>
-  </data>
-  <data name="icbHT_ChiaSeDuLieu.TabIndex" type="System.Int32, mscorlib">
-    <value>3</value>
-  </data>
-  <data name="icbHT_ChiaSeDuLieu.Text" xml:space="preserve">
-    <value>    Chia sẻ dữ liệu</value>
-  </data>
-  <data name="icbHT_ChiaSeDuLieu.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleLeft</value>
-  </data>
-  <data name="icbHT_ChiaSeDuLieu.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
-    <value>ImageBeforeText</value>
-  </data>
-  <data name="&gt;&gt;icbHT_ChiaSeDuLieu.Name" xml:space="preserve">
-    <value>icbHT_ChiaSeDuLieu</value>
-  </data>
-  <data name="&gt;&gt;icbHT_ChiaSeDuLieu.Type" xml:space="preserve">
-    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
-  </data>
-  <data name="&gt;&gt;icbHT_ChiaSeDuLieu.Parent" xml:space="preserve">
-    <value>panelSubMenuHeThong</value>
-  </data>
-  <data name="&gt;&gt;icbHT_ChiaSeDuLieu.ZOrder" xml:space="preserve">
-    <value>1</value>
-  </data>
-  <data name="icbHT_BoIO.Visible" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
-  <data name="icbHT_BoIO.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Top</value>
-  </data>
-  <data name="icbHT_BoIO.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
-    <value>Flat</value>
-  </data>
-  <data name="icbHT_BoIO.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Arial, 10pt, style=Bold</value>
-  </data>
-  <data name="icbHT_BoIO.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleLeft</value>
-  </data>
-  <data name="icbHT_BoIO.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="icbHT_BoIO.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 40</value>
-  </data>
-  <data name="icbHT_BoIO.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>15, 0, 0, 0</value>
-  </data>
-  <data name="icbHT_BoIO.Size" type="System.Drawing.Size, System.Drawing">
-    <value>238, 40</value>
-  </data>
-  <data name="icbHT_BoIO.TabIndex" type="System.Int32, mscorlib">
-    <value>12</value>
-  </data>
-  <data name="icbHT_BoIO.Text" xml:space="preserve">
-    <value>    Bộ IO</value>
-  </data>
-  <data name="icbHT_BoIO.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleLeft</value>
-  </data>
-  <data name="icbHT_BoIO.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
-    <value>ImageBeforeText</value>
-  </data>
-  <data name="icbHT_DoiMatKhau.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Top</value>
-  </data>
-  <data name="icbHT_DoiMatKhau.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
-    <value>Flat</value>
-  </data>
-  <data name="icbHT_DoiMatKhau.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Arial, 10pt, style=Bold</value>
-  </data>
-  <data name="icbHT_DoiMatKhau.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleLeft</value>
-  </data>
-  <data name="icbHT_DoiMatKhau.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 160</value>
-  </data>
-  <data name="icbHT_DoiMatKhau.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>15, 0, 0, 0</value>
-  </data>
-  <data name="icbHT_DoiMatKhau.Size" type="System.Drawing.Size, System.Drawing">
-    <value>238, 40</value>
-  </data>
-  <data name="icbHT_DoiMatKhau.TabIndex" type="System.Int32, mscorlib">
-    <value>13</value>
-  </data>
-  <data name="icbHT_DoiMatKhau.Text" xml:space="preserve">
-    <value>    Đổi mật khẩu</value>
-  </data>
-  <data name="icbHT_DoiMatKhau.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleLeft</value>
-  </data>
-  <data name="icbHT_DoiMatKhau.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
-    <value>ImageBeforeText</value>
-  </data>
-  <data name="&gt;&gt;icbHT_DoiMatKhau.Name" xml:space="preserve">
-    <value>icbHT_DoiMatKhau</value>
-  </data>
-  <data name="&gt;&gt;icbHT_DoiMatKhau.Type" xml:space="preserve">
-    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
-  </data>
-  <data name="&gt;&gt;icbHT_DoiMatKhau.Parent" xml:space="preserve">
-    <value>panelSubMenuHeThong</value>
-  </data>
-  <data name="&gt;&gt;icbHT_DoiMatKhau.ZOrder" xml:space="preserve">
-    <value>0</value>
-  </data>
-  <data name="icbHT_TuyChon.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Top</value>
-  </data>
-  <data name="icbHT_TuyChon.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
-    <value>Flat</value>
-  </data>
-  <data name="icbHT_TuyChon.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Arial, 10pt, style=Bold</value>
-  </data>
-  <data name="icbHT_TuyChon.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleLeft</value>
-  </data>
-  <data name="icbHT_TuyChon.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="icbHT_TuyChon.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 40</value>
-  </data>
-  <data name="icbHT_TuyChon.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>15, 0, 0, 0</value>
-  </data>
-  <data name="icbHT_TuyChon.Size" type="System.Drawing.Size, System.Drawing">
-    <value>238, 40</value>
-  </data>
-  <data name="icbHT_TuyChon.TabIndex" type="System.Int32, mscorlib">
-    <value>12</value>
-  </data>
-  <data name="icbHT_TuyChon.Text" xml:space="preserve">
-    <value>    Tùy chọn</value>
-  </data>
-  <data name="icbHT_TuyChon.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleLeft</value>
-  </data>
-  <data name="icbHT_TuyChon.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
-    <value>ImageBeforeText</value>
-  </data>
-  <data name="&gt;&gt;icbHT_TuyChon.Name" xml:space="preserve">
-    <value>icbHT_TuyChon</value>
-  </data>
-  <data name="&gt;&gt;icbHT_TuyChon.Type" xml:space="preserve">
-    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
-  </data>
-  <data name="&gt;&gt;icbHT_TuyChon.Parent" xml:space="preserve">
-    <value>panelSubMenuHeThong</value>
-  </data>
-  <data name="&gt;&gt;icbHT_TuyChon.ZOrder" xml:space="preserve">
-    <value>2</value>
-  </data>
   <data name="icbHT_ApiDocs.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Top</value>
   </data>
@@ -1561,7 +1390,7 @@
     <value>NoControl</value>
   </data>
   <data name="icbHT_ApiDocs.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 160</value>
+    <value>0, 280</value>
   </data>
   <data name="icbHT_ApiDocs.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>15, 0, 0, 0</value>
@@ -1592,6 +1421,294 @@
   </data>
   <data name="&gt;&gt;icbHT_ApiDocs.ZOrder" xml:space="preserve">
     <value>0</value>
+  </data>
+  <data name="icbBCLog.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="icbBCLog.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
+  </data>
+  <data name="icbBCLog.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Arial, 10pt, style=Bold</value>
+  </data>
+  <data name="icbBCLog.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="icbBCLog.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="icbBCLog.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 240</value>
+  </data>
+  <data name="icbBCLog.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>15, 0, 0, 0</value>
+  </data>
+  <data name="icbBCLog.Size" type="System.Drawing.Size, System.Drawing">
+    <value>238, 40</value>
+  </data>
+  <data name="icbBCLog.TabIndex" type="System.Int32, mscorlib">
+    <value>10</value>
+  </data>
+  <data name="icbBCLog.Text" xml:space="preserve">
+    <value>    Nhật ký hoạt động</value>
+  </data>
+  <data name="icbBCLog.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="icbBCLog.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
+    <value>ImageBeforeText</value>
+  </data>
+  <data name="&gt;&gt;icbBCLog.Name" xml:space="preserve">
+    <value>icbBCLog</value>
+  </data>
+  <data name="&gt;&gt;icbBCLog.Type" xml:space="preserve">
+    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
+  </data>
+  <data name="&gt;&gt;icbBCLog.Parent" xml:space="preserve">
+    <value>panelSubMenuHeThong</value>
+  </data>
+  <data name="&gt;&gt;icbBCLog.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="icbHT_ChiaSeDuLieu.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="icbHT_ChiaSeDuLieu.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
+  </data>
+  <data name="icbHT_ChiaSeDuLieu.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Arial, 10pt, style=Bold</value>
+  </data>
+  <data name="icbHT_ChiaSeDuLieu.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="icbHT_ChiaSeDuLieu.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="icbHT_ChiaSeDuLieu.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 200</value>
+  </data>
+  <data name="icbHT_ChiaSeDuLieu.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>15, 0, 0, 0</value>
+  </data>
+  <data name="icbHT_ChiaSeDuLieu.Size" type="System.Drawing.Size, System.Drawing">
+    <value>238, 40</value>
+  </data>
+  <data name="icbHT_ChiaSeDuLieu.TabIndex" type="System.Int32, mscorlib">
+    <value>3</value>
+  </data>
+  <data name="icbHT_ChiaSeDuLieu.Text" xml:space="preserve">
+    <value>    Chia sẻ dữ liệu</value>
+  </data>
+  <data name="icbHT_ChiaSeDuLieu.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="icbHT_ChiaSeDuLieu.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
+    <value>ImageBeforeText</value>
+  </data>
+  <data name="&gt;&gt;icbHT_ChiaSeDuLieu.Name" xml:space="preserve">
+    <value>icbHT_ChiaSeDuLieu</value>
+  </data>
+  <data name="&gt;&gt;icbHT_ChiaSeDuLieu.Type" xml:space="preserve">
+    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
+  </data>
+  <data name="&gt;&gt;icbHT_ChiaSeDuLieu.Parent" xml:space="preserve">
+    <value>panelSubMenuHeThong</value>
+  </data>
+  <data name="&gt;&gt;icbHT_ChiaSeDuLieu.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="icbHT_ConnectionSettings.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="icbHT_ConnectionSettings.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
+  </data>
+  <data name="icbHT_ConnectionSettings.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Arial, 10pt, style=Bold</value>
+  </data>
+  <data name="icbHT_ConnectionSettings.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="icbHT_ConnectionSettings.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="icbHT_ConnectionSettings.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 160</value>
+  </data>
+  <data name="icbHT_ConnectionSettings.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>15, 0, 0, 0</value>
+  </data>
+  <data name="icbHT_ConnectionSettings.Size" type="System.Drawing.Size, System.Drawing">
+    <value>238, 40</value>
+  </data>
+  <data name="icbHT_ConnectionSettings.TabIndex" type="System.Int32, mscorlib">
+    <value>3</value>
+  </data>
+  <data name="icbHT_ConnectionSettings.Text" xml:space="preserve">
+    <value>    Cấu hình CSDL</value>
+  </data>
+  <data name="icbHT_ConnectionSettings.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="icbHT_ConnectionSettings.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
+    <value>ImageBeforeText</value>
+  </data>
+  <data name="&gt;&gt;icbHT_ConnectionSettings.Name" xml:space="preserve">
+    <value>icbHT_ConnectionSettings</value>
+  </data>
+  <data name="&gt;&gt;icbHT_ConnectionSettings.Type" xml:space="preserve">
+    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
+  </data>
+  <data name="&gt;&gt;icbHT_ConnectionSettings.Parent" xml:space="preserve">
+    <value>panelSubMenuHeThong</value>
+  </data>
+  <data name="&gt;&gt;icbHT_ConnectionSettings.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <data name="icbHT_BoIO.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="icbHT_BoIO.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
+  </data>
+  <data name="icbHT_BoIO.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Arial, 10pt, style=Bold</value>
+  </data>
+  <data name="icbHT_BoIO.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="icbHT_BoIO.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="icbHT_BoIO.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 120</value>
+  </data>
+  <data name="icbHT_BoIO.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>15, 0, 0, 0</value>
+  </data>
+  <data name="icbHT_BoIO.Size" type="System.Drawing.Size, System.Drawing">
+    <value>238, 40</value>
+  </data>
+  <data name="icbHT_BoIO.TabIndex" type="System.Int32, mscorlib">
+    <value>12</value>
+  </data>
+  <data name="icbHT_BoIO.Text" xml:space="preserve">
+    <value>    Bộ IO</value>
+  </data>
+  <data name="icbHT_BoIO.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="icbHT_BoIO.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
+    <value>ImageBeforeText</value>
+  </data>
+  <data name="icbHT_BoIO.Visible" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="&gt;&gt;icbHT_BoIO.Name" xml:space="preserve">
+    <value>icbHT_BoIO</value>
+  </data>
+  <data name="&gt;&gt;icbHT_BoIO.Type" xml:space="preserve">
+    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
+  </data>
+  <data name="&gt;&gt;icbHT_BoIO.Parent" xml:space="preserve">
+    <value>panelSubMenuHeThong</value>
+  </data>
+  <data name="&gt;&gt;icbHT_BoIO.ZOrder" xml:space="preserve">
+    <value>4</value>
+  </data>
+  <data name="icbHT_TuyChon.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="icbHT_TuyChon.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
+  </data>
+  <data name="icbHT_TuyChon.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Arial, 10pt, style=Bold</value>
+  </data>
+  <data name="icbHT_TuyChon.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="icbHT_TuyChon.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="icbHT_TuyChon.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 80</value>
+  </data>
+  <data name="icbHT_TuyChon.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>15, 0, 0, 0</value>
+  </data>
+  <data name="icbHT_TuyChon.Size" type="System.Drawing.Size, System.Drawing">
+    <value>238, 40</value>
+  </data>
+  <data name="icbHT_TuyChon.TabIndex" type="System.Int32, mscorlib">
+    <value>12</value>
+  </data>
+  <data name="icbHT_TuyChon.Text" xml:space="preserve">
+    <value>    Tùy chọn</value>
+  </data>
+  <data name="icbHT_TuyChon.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="icbHT_TuyChon.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
+    <value>ImageBeforeText</value>
+  </data>
+  <data name="&gt;&gt;icbHT_TuyChon.Name" xml:space="preserve">
+    <value>icbHT_TuyChon</value>
+  </data>
+  <data name="&gt;&gt;icbHT_TuyChon.Type" xml:space="preserve">
+    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
+  </data>
+  <data name="&gt;&gt;icbHT_TuyChon.Parent" xml:space="preserve">
+    <value>panelSubMenuHeThong</value>
+  </data>
+  <data name="&gt;&gt;icbHT_TuyChon.ZOrder" xml:space="preserve">
+    <value>5</value>
+  </data>
+  <data name="icbHT_DoiMatKhau.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="icbHT_DoiMatKhau.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
+  </data>
+  <data name="icbHT_DoiMatKhau.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Arial, 10pt, style=Bold</value>
+  </data>
+  <data name="icbHT_DoiMatKhau.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="icbHT_DoiMatKhau.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 40</value>
+  </data>
+  <data name="icbHT_DoiMatKhau.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>15, 0, 0, 0</value>
+  </data>
+  <data name="icbHT_DoiMatKhau.Size" type="System.Drawing.Size, System.Drawing">
+    <value>238, 40</value>
+  </data>
+  <data name="icbHT_DoiMatKhau.TabIndex" type="System.Int32, mscorlib">
+    <value>13</value>
+  </data>
+  <data name="icbHT_DoiMatKhau.Text" xml:space="preserve">
+    <value>    Đổi mật khẩu</value>
+  </data>
+  <data name="icbHT_DoiMatKhau.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="icbHT_DoiMatKhau.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
+    <value>ImageBeforeText</value>
+  </data>
+  <data name="&gt;&gt;icbHT_DoiMatKhau.Name" xml:space="preserve">
+    <value>icbHT_DoiMatKhau</value>
+  </data>
+  <data name="&gt;&gt;icbHT_DoiMatKhau.Type" xml:space="preserve">
+    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
+  </data>
+  <data name="&gt;&gt;icbHT_DoiMatKhau.Parent" xml:space="preserve">
+    <value>panelSubMenuHeThong</value>
+  </data>
+  <data name="&gt;&gt;icbHT_DoiMatKhau.ZOrder" xml:space="preserve">
+    <value>6</value>
   </data>
   <data name="icbHT_QuantriNguoiDung.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Top</value>
@@ -1639,7 +1756,7 @@
     <value>panelSubMenuHeThong</value>
   </data>
   <data name="&gt;&gt;icbHT_QuantriNguoiDung.ZOrder" xml:space="preserve">
-    <value>3</value>
+    <value>7</value>
   </data>
   <data name="panelSubMenuHeThong.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Top</value>
@@ -1647,14 +1764,14 @@
   <data name="panelSubMenuHeThong.Location" type="System.Drawing.Point, System.Drawing">
     <value>0, 160</value>
   </data>
-  <data name="panelSubMenuHeThong.Visible" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
   <data name="panelSubMenuHeThong.Size" type="System.Drawing.Size, System.Drawing">
-    <value>238, 200</value>
+    <value>238, 320</value>
   </data>
   <data name="panelSubMenuHeThong.TabIndex" type="System.Int32, mscorlib">
     <value>14</value>
+  </data>
+  <data name="panelSubMenuHeThong.Visible" type="System.Boolean, mscorlib">
+    <value>False</value>
   </data>
   <data name="&gt;&gt;panelSubMenuHeThong.Name" xml:space="preserve">
     <value>panelSubMenuHeThong</value>
@@ -1764,33 +1881,6 @@
   <data name="&gt;&gt;icbTrangChu.ZOrder" xml:space="preserve">
     <value>10</value>
   </data>
-  <data name="pictureBox1.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Fill</value>
-  </data>
-  <data name="pictureBox1.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 0</value>
-  </data>
-  <data name="pictureBox1.Size" type="System.Drawing.Size, System.Drawing">
-    <value>238, 80</value>
-  </data>
-  <data name="pictureBox1.SizeMode" type="System.Windows.Forms.PictureBoxSizeMode, System.Windows.Forms">
-    <value>Zoom</value>
-  </data>
-  <data name="pictureBox1.TabIndex" type="System.Int32, mscorlib">
-    <value>104</value>
-  </data>
-  <data name="&gt;&gt;pictureBox1.Name" xml:space="preserve">
-    <value>pictureBox1</value>
-  </data>
-  <data name="&gt;&gt;pictureBox1.Type" xml:space="preserve">
-    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;pictureBox1.Parent" xml:space="preserve">
-    <value>panelLogo</value>
-  </data>
-  <data name="&gt;&gt;pictureBox1.ZOrder" xml:space="preserve">
-    <value>0</value>
-  </data>
   <data name="labelWelcome.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Fill</value>
   </data>
@@ -1822,7 +1912,7 @@
     <value>panelLogo</value>
   </data>
   <data name="&gt;&gt;labelWelcome.ZOrder" xml:space="preserve">
-    <value>1</value>
+    <value>0</value>
   </data>
   <data name="panelLogo.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Top</value>
@@ -1847,6 +1937,99 @@
   </data>
   <data name="&gt;&gt;panelLogo.ZOrder" xml:space="preserve">
     <value>11</value>
+  </data>
+  <data name="btnAccount.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Bottom</value>
+  </data>
+  <data name="btnAccount.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
+  </data>
+  <data name="btnAccount.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Arial, 10pt, style=Bold</value>
+  </data>
+  <data name="btnAccount.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="btnAccount.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 1375</value>
+  </data>
+  <data name="btnAccount.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>10, 0, 0, 0</value>
+  </data>
+  <data name="btnAccount.Size" type="System.Drawing.Size, System.Drawing">
+    <value>238, 40</value>
+  </data>
+  <data name="btnAccount.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="btnAccount.Text" xml:space="preserve">
+    <value>   ĐĂNG NHẬP</value>
+  </data>
+  <data name="btnAccount.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="btnAccount.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
+    <value>ImageBeforeText</value>
+  </data>
+  <data name="&gt;&gt;btnAccount.Name" xml:space="preserve">
+    <value>btnAccount</value>
+  </data>
+  <data name="&gt;&gt;btnAccount.Type" xml:space="preserve">
+    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
+  </data>
+  <data name="&gt;&gt;btnAccount.Parent" xml:space="preserve">
+    <value>panelMenu</value>
+  </data>
+  <data name="&gt;&gt;btnAccount.ZOrder" xml:space="preserve">
+    <value>12</value>
+  </data>
+  <data name="icbDangXuat.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Bottom</value>
+  </data>
+  <data name="icbDangXuat.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
+  </data>
+  <data name="icbDangXuat.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Arial, 10pt, style=Bold</value>
+  </data>
+  <data name="icbDangXuat.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="icbDangXuat.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 1415</value>
+  </data>
+  <data name="icbDangXuat.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>10, 0, 0, 0</value>
+  </data>
+  <data name="icbDangXuat.Size" type="System.Drawing.Size, System.Drawing">
+    <value>238, 40</value>
+  </data>
+  <data name="icbDangXuat.TabIndex" type="System.Int32, mscorlib">
+    <value>270</value>
+  </data>
+  <data name="icbDangXuat.Text" xml:space="preserve">
+    <value>   ĐĂNG XUẤT</value>
+  </data>
+  <data name="icbDangXuat.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="icbDangXuat.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
+    <value>ImageBeforeText</value>
+  </data>
+  <data name="icbDangXuat.Visible" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="&gt;&gt;icbDangXuat.Name" xml:space="preserve">
+    <value>icbDangXuat</value>
+  </data>
+  <data name="&gt;&gt;icbDangXuat.Type" xml:space="preserve">
+    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
+  </data>
+  <data name="&gt;&gt;icbDangXuat.Parent" xml:space="preserve">
+    <value>panelMenu</value>
+  </data>
+  <data name="&gt;&gt;icbDangXuat.ZOrder" xml:space="preserve">
+    <value>13</value>
   </data>
   <data name="panelMenu.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Left</value>
@@ -1897,7 +2080,7 @@
     <value>panelTilebar</value>
   </data>
   <data name="&gt;&gt;btnMenu.ZOrder" xml:space="preserve">
-    <value>3</value>
+    <value>2</value>
   </data>
   <data name="btnLanguage.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top, Right</value>
@@ -1906,7 +2089,7 @@
     <value>Flat</value>
   </data>
   <data name="btnLanguage.Location" type="System.Drawing.Point, System.Drawing">
-    <value>840, 0</value>
+    <value>815, 0</value>
   </data>
   <data name="btnLanguage.Size" type="System.Drawing.Size, System.Drawing">
     <value>46, 45</value>
@@ -1925,96 +2108,6 @@
   </data>
   <data name="&gt;&gt;btnLanguage.ZOrder" xml:space="preserve">
     <value>0</value>
-  </data>
-  <data name="btnAccount.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Bottom</value>
-  </data>
-  <data name="btnAccount.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
-    <value>Flat</value>
-  </data>
-  <data name="btnAccount.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Arial, 10pt, style=Bold</value>
-  </data>
-  <data name="btnAccount.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleLeft</value>
-  </data>
-  <data name="btnAccount.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 1040</value>
-  </data>
-  <data name="btnAccount.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>10, 0, 0, 0</value>
-  </data>
-  <data name="btnAccount.Size" type="System.Drawing.Size, System.Drawing">
-    <value>238, 40</value>
-  </data>
-  <data name="btnAccount.TabIndex" type="System.Int32, mscorlib">
-    <value>0</value>
-  </data>
-  <data name="btnAccount.Text" xml:space="preserve">
-    <value>   ĐĂNG NHẬP</value>
-  </data>
-  <data name="btnAccount.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleLeft</value>
-  </data>
-  <data name="btnAccount.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
-    <value>ImageBeforeText</value>
-  </data>
-  <data name="icbDangXuat.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Bottom</value>
-  </data>
-  <data name="icbDangXuat.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
-    <value>Flat</value>
-  </data>
-  <data name="icbDangXuat.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Arial, 10pt, style=Bold</value>
-  </data>
-  <data name="icbDangXuat.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleLeft</value>
-  </data>
-  <data name="icbDangXuat.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 1000</value>
-  </data>
-  <data name="icbDangXuat.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>10, 0, 0, 0</value>
-  </data>
-  <data name="icbDangXuat.Size" type="System.Drawing.Size, System.Drawing">
-    <value>238, 40</value>
-  </data>
-  <data name="icbDangXuat.TabIndex" type="System.Int32, mscorlib">
-    <value>270</value>
-  </data>
-  <data name="icbDangXuat.Text" xml:space="preserve">
-    <value>   ĐĂNG XUẤT</value>
-  </data>
-  <data name="icbDangXuat.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleLeft</value>
-  </data>
-  <data name="icbDangXuat.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
-    <value>ImageBeforeText</value>
-  </data>
-  <data name="&gt;&gt;icbDangXuat.Name" xml:space="preserve">
-    <value>icbDangXuat</value>
-  </data>
-  <data name="&gt;&gt;icbDangXuat.Type" xml:space="preserve">
-    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
-  </data>
-  <data name="&gt;&gt;icbDangXuat.Parent" xml:space="preserve">
-    <value>panelMenu</value>
-  </data>
-  <data name="&gt;&gt;icbDangXuat.ZOrder" xml:space="preserve">
-    <value>0</value>
-  </data>
-  <data name="&gt;&gt;btnAccount.Name" xml:space="preserve">
-    <value>btnAccount</value>
-  </data>
-  <data name="&gt;&gt;btnAccount.Type" xml:space="preserve">
-    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
-  </data>
-  <data name="&gt;&gt;btnAccount.Parent" xml:space="preserve">
-    <value>panelMenu</value>
-  </data>
-  <data name="&gt;&gt;btnAccount.ZOrder" xml:space="preserve">
-    <value>1</value>
   </data>
   <data name="label1.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -2047,7 +2140,7 @@
     <value>panelTilebar</value>
   </data>
   <data name="&gt;&gt;label1.ZOrder" xml:space="preserve">
-    <value>2</value>
+    <value>1</value>
   </data>
   <data name="labelTitleChildForm.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -2080,7 +2173,7 @@
     <value>panelTilebar</value>
   </data>
   <data name="&gt;&gt;labelTitleChildForm.ZOrder" xml:space="preserve">
-    <value>4</value>
+    <value>3</value>
   </data>
   <data name="iconCurrentChildForm.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
@@ -2104,7 +2197,7 @@
     <value>panelTilebar</value>
   </data>
   <data name="&gt;&gt;iconCurrentChildForm.ZOrder" xml:space="preserve">
-    <value>5</value>
+    <value>4</value>
   </data>
   <data name="btnMinimize.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top, Right</value>
@@ -2119,7 +2212,7 @@
     <value>NoControl</value>
   </data>
   <data name="btnMinimize.Location" type="System.Drawing.Point, System.Drawing">
-    <value>890, 0</value>
+    <value>865, 0</value>
   </data>
   <data name="btnMinimize.Size" type="System.Drawing.Size, System.Drawing">
     <value>46, 45</value>
@@ -2140,7 +2233,7 @@
     <value>panelTilebar</value>
   </data>
   <data name="&gt;&gt;btnMinimize.ZOrder" xml:space="preserve">
-    <value>6</value>
+    <value>5</value>
   </data>
   <data name="btnMaximize.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top, Right</value>
@@ -2155,7 +2248,7 @@
     <value>NoControl</value>
   </data>
   <data name="btnMaximize.Location" type="System.Drawing.Point, System.Drawing">
-    <value>936, 0</value>
+    <value>911, 0</value>
   </data>
   <data name="btnMaximize.Size" type="System.Drawing.Size, System.Drawing">
     <value>46, 45</value>
@@ -2176,7 +2269,7 @@
     <value>panelTilebar</value>
   </data>
   <data name="&gt;&gt;btnMaximize.ZOrder" xml:space="preserve">
-    <value>7</value>
+    <value>6</value>
   </data>
   <data name="btnClose.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top, Right</value>
@@ -2191,7 +2284,7 @@
     <value>NoControl</value>
   </data>
   <data name="btnClose.Location" type="System.Drawing.Point, System.Drawing">
-    <value>982, 0</value>
+    <value>957, 0</value>
   </data>
   <data name="btnClose.Size" type="System.Drawing.Size, System.Drawing">
     <value>46, 45</value>
@@ -2212,7 +2305,7 @@
     <value>panelTilebar</value>
   </data>
   <data name="&gt;&gt;btnClose.ZOrder" xml:space="preserve">
-    <value>8</value>
+    <value>7</value>
   </data>
   <data name="panelTilebar.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Top</value>
@@ -2224,7 +2317,7 @@
     <value>258, 3</value>
   </data>
   <data name="panelTilebar.Size" type="System.Drawing.Size, System.Drawing">
-    <value>1028, 45</value>
+    <value>1003, 45</value>
   </data>
   <data name="panelTilebar.TabIndex" type="System.Int32, mscorlib">
     <value>107</value>
@@ -2240,57 +2333,6 @@
   </data>
   <data name="&gt;&gt;panelTilebar.ZOrder" xml:space="preserve">
     <value>0</value>
-  </data>
-  <metadata name="cmsAccount.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
-    <value>17, 17</value>
-  </metadata>
-  <data name="cmsAccount.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Arial, 10pt</value>
-  </data>
-  <data name="lblAccountName.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Arial, 10pt, style=Bold</value>
-  </data>
-  <data name="lblAccountName.Size" type="System.Drawing.Size, System.Drawing">
-    <value>0, 0</value>
-  </data>
-  <data name="sepAccount.Size" type="System.Drawing.Size, System.Drawing">
-    <value>156, 6</value>
-  </data>
-  <metadata name="miAccountLogin.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
-    <value>138, 17</value>
-  </metadata>
-  <data name="miAccountLogin.Size" type="System.Drawing.Size, System.Drawing">
-    <value>159, 24</value>
-  </data>
-  <data name="miAccountLogin.Text" xml:space="preserve">
-    <value>Đăng nhập</value>
-  </data>
-  <metadata name="miAccountChangePassword.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
-    <value>281, 17</value>
-  </metadata>
-  <data name="miAccountChangePassword.Size" type="System.Drawing.Size, System.Drawing">
-    <value>159, 24</value>
-  </data>
-  <data name="miAccountChangePassword.Text" xml:space="preserve">
-    <value>Đổi mật khẩu</value>
-  </data>
-  <metadata name="miAccountLogout.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
-    <value>485, 17</value>
-  </metadata>
-  <data name="miAccountLogout.Size" type="System.Drawing.Size, System.Drawing">
-    <value>159, 24</value>
-  </data>
-  <data name="miAccountLogout.Text" xml:space="preserve">
-    <value>Đăng xuất</value>
-  </data>
-  <data name="cmsAccount.Size" type="System.Drawing.Size, System.Drawing">
-    <value>160, 124</value>
-  </data>
-  <data name="&gt;&gt;cmsAccount.Name" xml:space="preserve">
-    <value>cmsAccount</value>
-  </data>
-  <data name="&gt;&gt;cmsAccount.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ContextMenuStrip, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <metadata name="cmsLanguage.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
     <value>636, 17</value>
@@ -38939,36 +38981,6 @@
   </data>
   <data name="&gt;&gt;databaseWorker.Type" xml:space="preserve">
     <value>System.ComponentModel.BackgroundWorker, System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;lblAccountName.Name" xml:space="preserve">
-    <value>lblAccountName</value>
-  </data>
-  <data name="&gt;&gt;lblAccountName.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ToolStripLabel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;sepAccount.Name" xml:space="preserve">
-    <value>sepAccount</value>
-  </data>
-  <data name="&gt;&gt;sepAccount.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ToolStripSeparator, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;miAccountLogin.Name" xml:space="preserve">
-    <value>miAccountLogin</value>
-  </data>
-  <data name="&gt;&gt;miAccountLogin.Type" xml:space="preserve">
-    <value>FontAwesome.Sharp.IconMenuItem, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
-  </data>
-  <data name="&gt;&gt;miAccountChangePassword.Name" xml:space="preserve">
-    <value>miAccountChangePassword</value>
-  </data>
-  <data name="&gt;&gt;miAccountChangePassword.Type" xml:space="preserve">
-    <value>FontAwesome.Sharp.IconMenuItem, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
-  </data>
-  <data name="&gt;&gt;miAccountLogout.Name" xml:space="preserve">
-    <value>miAccountLogout</value>
-  </data>
-  <data name="&gt;&gt;miAccountLogout.Type" xml:space="preserve">
-    <value>FontAwesome.Sharp.IconMenuItem, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
   </data>
   <data name="&gt;&gt;miLanguageVietnamese.Name" xml:space="preserve">
     <value>miLanguageVietnamese</value>

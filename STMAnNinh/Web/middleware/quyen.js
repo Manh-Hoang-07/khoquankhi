@@ -15,13 +15,13 @@ const CHUC_NANG = {
 
 // Chức năng có đang bật trên hệ thống không (không phụ thuộc tài khoản). Không liệt kê = luôn bật.
 const BAT = {
-    bienSo:    features.enabled('LicensePlate'),
-    suaBienSo: features.enabled('LicensePlate'),
-    khuonMat:  features.enabled('FaceRecognition'),
+    bienSo:    features.enabled('plate'),
+    suaBienSo: features.enabled('plate'),
+    khuonMat:  features.enabled('face'),
     anNinh:    ENABLED_AI_TYPES.length > 0,
-    nguoi:     features.enabled('PersonDetection'),
+    nguoi:     features.enabled('personDetection'),
     // không có loại nào bật thì thống kê không có gì để xem (như phần mềm: ReportSource.AnyEnabled)
-    statistics: features.enabled('LicensePlate') || features.enabled('FaceRecognition') || ENABLED_AI_TYPES.length > 0
+    statistics: features.enabled('plate') || features.enabled('face') || ENABLED_AI_TYPES.length > 0
 };
 
 const THONG_BAO = 'Tài khoản của bạn không có quyền dùng chức năng này.';

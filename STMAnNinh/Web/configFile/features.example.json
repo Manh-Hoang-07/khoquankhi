@@ -1,12 +1,14 @@
 {
-  "FaceRecognition": false,
-  "LicensePlate": true,
-  "FireSmoke": true,
-  "Crowd": false,
-  "RestrictedArea": false,
-  "Weapon": false,
-  "Fall": false,
-  "CameraTamper": false,
-  "Fight": false,
-  "PersonLeftPosition": false
+  "face": false,
+  "plate": true,
+  "fireSmoke": true,
+  "crowd": false,
+  "restrictedArea": false,
+  "restrictedAreaFace": false,
+  "fight": false,
+  "weapon": false,
+  "fall": false,
+  "cameraTamper": false,
+  "personLeftPosition": false,
+  "personDetection": false
 }

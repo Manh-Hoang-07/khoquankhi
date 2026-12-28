@@ -45,11 +45,13 @@
             this.icbANSuKien = new FontAwesome.Sharp.IconButton();
             this.icbBSAnh = new FontAwesome.Sharp.IconButton();
             this.icbBSSuKien = new FontAwesome.Sharp.IconButton();
+            this.icbNguoiAnh = new FontAwesome.Sharp.IconButton();
+            this.icbNguoiSuKien = new FontAwesome.Sharp.IconButton();
             this.icbKMAnh = new FontAwesome.Sharp.IconButton();
             this.icbKMDoiChieu = new FontAwesome.Sharp.IconButton();
             this.icbKMSuKien = new FontAwesome.Sharp.IconButton();
-            this.icbBCCapNhat = new FontAwesome.Sharp.IconButton();
             this.icbBCBanDoSo = new FontAwesome.Sharp.IconButton();
+            this.icbBCCapNhat = new FontAwesome.Sharp.IconButton();
             this.icbNon = new FontAwesome.Sharp.IconButton();
             this.icbBaoCao = new FontAwesome.Sharp.IconButton();
             this.panelSubMenuDuLieu = new System.Windows.Forms.Panel();
@@ -60,30 +62,29 @@
             this.icbDL_DuLieuHeThong = new FontAwesome.Sharp.IconButton();
             this.icbDuLieu = new FontAwesome.Sharp.IconButton();
             this.panelSubMenuHeThong = new System.Windows.Forms.Panel();
-            this.icbBCLog = new FontAwesome.Sharp.IconButton();
-            this.icbHT_TuyChon = new FontAwesome.Sharp.IconButton();
             this.icbHT_ApiDocs = new FontAwesome.Sharp.IconButton();
-            this.icbHT_BoIO = new FontAwesome.Sharp.IconButton();
-            this.icbHT_ConnectionSettings = new FontAwesome.Sharp.IconButton();
+            this.icbBCLog = new FontAwesome.Sharp.IconButton();
             this.icbHT_ChiaSeDuLieu = new FontAwesome.Sharp.IconButton();
+            this.icbHT_ConnectionSettings = new FontAwesome.Sharp.IconButton();
+            this.icbHT_BoIO = new FontAwesome.Sharp.IconButton();
+            this.icbHT_TuyChon = new FontAwesome.Sharp.IconButton();
+            this.icbHT_DoiMatKhau = new FontAwesome.Sharp.IconButton();
             this.icbHT_QuantriNguoiDung = new FontAwesome.Sharp.IconButton();
             this.icbHeThong = new FontAwesome.Sharp.IconButton();
             this.icbTrangChu = new FontAwesome.Sharp.IconButton();
             this.panelLogo = new System.Windows.Forms.Panel();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.labelWelcome = new System.Windows.Forms.Label();
+            this.btnAccount = new FontAwesome.Sharp.IconButton();
+            this.icbDangXuat = new FontAwesome.Sharp.IconButton();
             this.btnMenu = new FontAwesome.Sharp.IconButton();
             this.panelTilebar = new System.Windows.Forms.Panel();
             this.btnLanguage = new FontAwesome.Sharp.IconButton();
-            this.btnAccount = new FontAwesome.Sharp.IconButton();
             this.label1 = new System.Windows.Forms.Label();
             this.labelTitleChildForm = new System.Windows.Forms.Label();
             this.iconCurrentChildForm = new FontAwesome.Sharp.IconPictureBox();
             this.btnMinimize = new System.Windows.Forms.Button();
             this.btnMaximize = new System.Windows.Forms.Button();
             this.btnClose = new System.Windows.Forms.Button();
-            this.icbDangXuat = new FontAwesome.Sharp.IconButton();
-            this.icbHT_DoiMatKhau = new FontAwesome.Sharp.IconButton();
             this.cmsLanguage = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.miLanguageVietnamese = new System.Windows.Forms.ToolStripMenuItem();
             this.miLanguageEnglish = new System.Windows.Forms.ToolStripMenuItem();
@@ -94,7 +95,6 @@
             this.panelSubMenuDuLieu.SuspendLayout();
             this.panelSubMenuHeThong.SuspendLayout();
             this.panelLogo.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.panelTilebar.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.iconCurrentChildForm)).BeginInit();
             this.cmsLanguage.SuspendLayout();
@@ -202,6 +202,8 @@
             this.panelSubMenuBaoCao.Controls.Add(this.icbANSuKien);
             this.panelSubMenuBaoCao.Controls.Add(this.icbBSAnh);
             this.panelSubMenuBaoCao.Controls.Add(this.icbBSSuKien);
+            this.panelSubMenuBaoCao.Controls.Add(this.icbNguoiAnh);
+            this.panelSubMenuBaoCao.Controls.Add(this.icbNguoiSuKien);
             this.panelSubMenuBaoCao.Controls.Add(this.icbKMAnh);
             this.panelSubMenuBaoCao.Controls.Add(this.icbKMDoiChieu);
             this.panelSubMenuBaoCao.Controls.Add(this.icbKMSuKien);
@@ -283,6 +285,36 @@
             this.icbBSSuKien.UseVisualStyleBackColor = false;
             this.icbBSSuKien.Click += new System.EventHandler(this.icbBSSuKien_Click);
             // 
+            // icbNguoiAnh
+            // 
+            this.icbNguoiAnh.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
+            resources.ApplyResources(this.icbNguoiAnh, "icbNguoiAnh");
+            this.icbNguoiAnh.FlatAppearance.BorderSize = 0;
+            this.icbNguoiAnh.ForeColor = System.Drawing.Color.White;
+            this.icbNguoiAnh.IconChar = FontAwesome.Sharp.IconChar.Images;
+            this.icbNguoiAnh.IconColor = System.Drawing.Color.White;
+            this.icbNguoiAnh.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            this.icbNguoiAnh.IconSize = 20;
+            this.icbNguoiAnh.Name = "icbNguoiAnh";
+            this.icbNguoiAnh.Tag = "Person photos";
+            this.icbNguoiAnh.UseVisualStyleBackColor = false;
+            this.icbNguoiAnh.Click += new System.EventHandler(this.icbNguoiAnh_Click);
+            // 
+            // icbNguoiSuKien
+            // 
+            this.icbNguoiSuKien.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
+            resources.ApplyResources(this.icbNguoiSuKien, "icbNguoiSuKien");
+            this.icbNguoiSuKien.FlatAppearance.BorderSize = 0;
+            this.icbNguoiSuKien.ForeColor = System.Drawing.Color.White;
+            this.icbNguoiSuKien.IconChar = FontAwesome.Sharp.IconChar.UserGroup;
+            this.icbNguoiSuKien.IconColor = System.Drawing.Color.White;
+            this.icbNguoiSuKien.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            this.icbNguoiSuKien.IconSize = 20;
+            this.icbNguoiSuKien.Name = "icbNguoiSuKien";
+            this.icbNguoiSuKien.Tag = "Person event";
+            this.icbNguoiSuKien.UseVisualStyleBackColor = false;
+            this.icbNguoiSuKien.Click += new System.EventHandler(this.icbNguoiSuKien_Click);
+            // 
             // icbKMAnh
             // 
             resources.ApplyResources(this.icbKMAnh, "icbKMAnh");
@@ -325,6 +357,21 @@
             this.icbKMSuKien.UseVisualStyleBackColor = true;
             this.icbKMSuKien.Click += new System.EventHandler(this.icbKMSuKien_Click);
             // 
+            // icbBCBanDoSo
+            // 
+            this.icbBCBanDoSo.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
+            resources.ApplyResources(this.icbBCBanDoSo, "icbBCBanDoSo");
+            this.icbBCBanDoSo.FlatAppearance.BorderSize = 0;
+            this.icbBCBanDoSo.ForeColor = System.Drawing.Color.White;
+            this.icbBCBanDoSo.IconChar = FontAwesome.Sharp.IconChar.MapMarkedAlt;
+            this.icbBCBanDoSo.IconColor = System.Drawing.Color.White;
+            this.icbBCBanDoSo.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            this.icbBCBanDoSo.IconSize = 20;
+            this.icbBCBanDoSo.Name = "icbBCBanDoSo";
+            this.icbBCBanDoSo.Tag = "Digital map";
+            this.icbBCBanDoSo.UseVisualStyleBackColor = false;
+            this.icbBCBanDoSo.Click += new System.EventHandler(this.icbBCBanDoSo_Click);
+            // 
             // icbBCCapNhat
             // 
             this.icbBCCapNhat.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
@@ -339,22 +386,7 @@
             this.icbBCCapNhat.Tag = "Realtime";
             this.icbBCCapNhat.UseVisualStyleBackColor = false;
             this.icbBCCapNhat.Click += new System.EventHandler(this.icbBCCapNhat_Click);
-            //
-            // icbBCBanDoSo
-            //
-            this.icbBCBanDoSo.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
-            resources.ApplyResources(this.icbBCBanDoSo, "icbBCBanDoSo");
-            this.icbBCBanDoSo.FlatAppearance.BorderSize = 0;
-            this.icbBCBanDoSo.ForeColor = System.Drawing.Color.White;
-            this.icbBCBanDoSo.IconChar = FontAwesome.Sharp.IconChar.MapLocationDot;
-            this.icbBCBanDoSo.IconColor = System.Drawing.Color.White;
-            this.icbBCBanDoSo.IconFont = FontAwesome.Sharp.IconFont.Auto;
-            this.icbBCBanDoSo.IconSize = 20;
-            this.icbBCBanDoSo.Name = "icbBCBanDoSo";
-            this.icbBCBanDoSo.Tag = "Digital map";
-            this.icbBCBanDoSo.UseVisualStyleBackColor = false;
-            this.icbBCBanDoSo.Click += new System.EventHandler(this.icbBCBanDoSo_Click);
-            //
+            // 
             // icbNon
             // 
             this.icbNon.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(79)))), ((int)(((byte)(159)))));
@@ -366,7 +398,6 @@
             this.icbNon.IconFont = FontAwesome.Sharp.IconFont.Auto;
             this.icbNon.IconSize = 30;
             this.icbNon.Name = "icbNon";
-            this.icbNon.Visible = false;
             this.icbNon.Tag = "";
             this.icbNon.UseVisualStyleBackColor = false;
             // 
@@ -500,6 +531,21 @@
             this.panelSubMenuHeThong.Controls.Add(this.icbHT_QuantriNguoiDung);
             this.panelSubMenuHeThong.Name = "panelSubMenuHeThong";
             // 
+            // icbHT_ApiDocs
+            // 
+            this.icbHT_ApiDocs.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
+            resources.ApplyResources(this.icbHT_ApiDocs, "icbHT_ApiDocs");
+            this.icbHT_ApiDocs.FlatAppearance.BorderSize = 0;
+            this.icbHT_ApiDocs.ForeColor = System.Drawing.Color.White;
+            this.icbHT_ApiDocs.IconChar = FontAwesome.Sharp.IconChar.Code;
+            this.icbHT_ApiDocs.IconColor = System.Drawing.Color.White;
+            this.icbHT_ApiDocs.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            this.icbHT_ApiDocs.IconSize = 20;
+            this.icbHT_ApiDocs.Name = "icbHT_ApiDocs";
+            this.icbHT_ApiDocs.Tag = "API documentation";
+            this.icbHT_ApiDocs.UseVisualStyleBackColor = false;
+            this.icbHT_ApiDocs.Click += new System.EventHandler(this.icbHT_ApiDocs_Click);
+            // 
             // icbBCLog
             // 
             this.icbBCLog.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
@@ -515,6 +561,21 @@
             this.icbBCLog.UseVisualStyleBackColor = false;
             this.icbBCLog.Click += new System.EventHandler(this.icbBCLog_Click);
             // 
+            // icbHT_ChiaSeDuLieu
+            // 
+            this.icbHT_ChiaSeDuLieu.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
+            resources.ApplyResources(this.icbHT_ChiaSeDuLieu, "icbHT_ChiaSeDuLieu");
+            this.icbHT_ChiaSeDuLieu.FlatAppearance.BorderSize = 0;
+            this.icbHT_ChiaSeDuLieu.ForeColor = System.Drawing.Color.White;
+            this.icbHT_ChiaSeDuLieu.IconChar = FontAwesome.Sharp.IconChar.ShareAlt;
+            this.icbHT_ChiaSeDuLieu.IconColor = System.Drawing.Color.White;
+            this.icbHT_ChiaSeDuLieu.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            this.icbHT_ChiaSeDuLieu.IconSize = 20;
+            this.icbHT_ChiaSeDuLieu.Name = "icbHT_ChiaSeDuLieu";
+            this.icbHT_ChiaSeDuLieu.Tag = "Chia sẻ dữ liệu";
+            this.icbHT_ChiaSeDuLieu.UseVisualStyleBackColor = false;
+            this.icbHT_ChiaSeDuLieu.Click += new System.EventHandler(this.icbHT_ChiaSeDuLieu_Click);
+            // 
             // icbHT_ConnectionSettings
             // 
             this.icbHT_ConnectionSettings.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
@@ -529,36 +590,6 @@
             this.icbHT_ConnectionSettings.Tag = "Database";
             this.icbHT_ConnectionSettings.UseVisualStyleBackColor = false;
             this.icbHT_ConnectionSettings.Click += new System.EventHandler(this.icbHT_ConnectionSettings_Click);
-            // 
-            // icbHT_ChiaSeDuLieu
-            // 
-            this.icbHT_ChiaSeDuLieu.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
-            resources.ApplyResources(this.icbHT_ChiaSeDuLieu, "icbHT_ChiaSeDuLieu");
-            this.icbHT_ChiaSeDuLieu.FlatAppearance.BorderSize = 0;
-            this.icbHT_ChiaSeDuLieu.ForeColor = System.Drawing.Color.White;
-            this.icbHT_ChiaSeDuLieu.IconChar = FontAwesome.Sharp.IconChar.ShareNodes;
-            this.icbHT_ChiaSeDuLieu.IconColor = System.Drawing.Color.White;
-            this.icbHT_ChiaSeDuLieu.IconFont = FontAwesome.Sharp.IconFont.Auto;
-            this.icbHT_ChiaSeDuLieu.IconSize = 20;
-            this.icbHT_ChiaSeDuLieu.Name = "icbHT_ChiaSeDuLieu";
-            this.icbHT_ChiaSeDuLieu.Tag = "Chia sẻ dữ liệu";
-            this.icbHT_ChiaSeDuLieu.UseVisualStyleBackColor = false;
-            this.icbHT_ChiaSeDuLieu.Click += new System.EventHandler(this.icbHT_ChiaSeDuLieu_Click);
-            // 
-            // icbHT_ApiDocs
-            // 
-            this.icbHT_ApiDocs.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
-            resources.ApplyResources(this.icbHT_ApiDocs, "icbHT_ApiDocs");
-            this.icbHT_ApiDocs.FlatAppearance.BorderSize = 0;
-            this.icbHT_ApiDocs.ForeColor = System.Drawing.Color.White;
-            this.icbHT_ApiDocs.IconChar = FontAwesome.Sharp.IconChar.Code;
-            this.icbHT_ApiDocs.IconColor = System.Drawing.Color.White;
-            this.icbHT_ApiDocs.IconFont = FontAwesome.Sharp.IconFont.Auto;
-            this.icbHT_ApiDocs.IconSize = 20;
-            this.icbHT_ApiDocs.Name = "icbHT_ApiDocs";
-            this.icbHT_ApiDocs.Tag = "API documentation";
-            this.icbHT_ApiDocs.UseVisualStyleBackColor = false;
-            this.icbHT_ApiDocs.Click += new System.EventHandler(this.icbHT_ApiDocs_Click);
             // 
             // icbHT_BoIO
             // 
@@ -652,18 +683,10 @@
             // 
             // panelLogo
             // 
-            this.panelLogo.Controls.Add(this.pictureBox1);
+            this.panelLogo.BackColor = System.Drawing.Color.White;
             this.panelLogo.Controls.Add(this.labelWelcome);
             resources.ApplyResources(this.panelLogo, "panelLogo");
             this.panelLogo.Name = "panelLogo";
-            // 
-            // pictureBox1
-            // 
-            this.pictureBox1.BackColor = System.Drawing.Color.White;
-            resources.ApplyResources(this.pictureBox1, "pictureBox1");
-            this.pictureBox1.Image = global::STM_KhaiThac_AnNinh.Properties.Resources.oemlogo1;
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.TabStop = false;
             // 
             // labelWelcome
             // 
@@ -672,6 +695,42 @@
             this.labelWelcome.ForeColor = System.Drawing.Color.Red;
             this.labelWelcome.Name = "labelWelcome";
             this.labelWelcome.DoubleClick += new System.EventHandler(this.labelWelcome_DoubleClick);
+            // 
+            // btnAccount
+            // 
+            this.btnAccount.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(79)))), ((int)(((byte)(159)))));
+            this.btnAccount.Cursor = System.Windows.Forms.Cursors.Hand;
+            resources.ApplyResources(this.btnAccount, "btnAccount");
+            this.btnAccount.FlatAppearance.BorderSize = 0;
+            this.btnAccount.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(110)))), ((int)(((byte)(180)))));
+            this.btnAccount.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(110)))), ((int)(((byte)(180)))));
+            this.btnAccount.ForeColor = System.Drawing.Color.White;
+            this.btnAccount.IconChar = FontAwesome.Sharp.IconChar.CircleUser;
+            this.btnAccount.IconColor = System.Drawing.Color.White;
+            this.btnAccount.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            this.btnAccount.IconSize = 30;
+            this.btnAccount.Name = "btnAccount";
+            this.btnAccount.TabStop = false;
+            this.btnAccount.UseVisualStyleBackColor = false;
+            this.btnAccount.Click += new System.EventHandler(this.btnAccount_Click);
+            // 
+            // icbDangXuat
+            // 
+            this.icbDangXuat.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(79)))), ((int)(((byte)(159)))));
+            this.icbDangXuat.Cursor = System.Windows.Forms.Cursors.Hand;
+            resources.ApplyResources(this.icbDangXuat, "icbDangXuat");
+            this.icbDangXuat.FlatAppearance.BorderSize = 0;
+            this.icbDangXuat.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(110)))), ((int)(((byte)(180)))));
+            this.icbDangXuat.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(110)))), ((int)(((byte)(180)))));
+            this.icbDangXuat.ForeColor = System.Drawing.Color.White;
+            this.icbDangXuat.IconChar = FontAwesome.Sharp.IconChar.SignOutAlt;
+            this.icbDangXuat.IconColor = System.Drawing.Color.White;
+            this.icbDangXuat.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            this.icbDangXuat.IconSize = 30;
+            this.icbDangXuat.Name = "icbDangXuat";
+            this.icbDangXuat.TabStop = false;
+            this.icbDangXuat.UseVisualStyleBackColor = false;
+            this.icbDangXuat.Click += new System.EventHandler(this.miAccountLogout_Click);
             // 
             // btnMenu
             // 
@@ -718,43 +777,6 @@
             this.btnLanguage.TabStop = false;
             this.btnLanguage.UseVisualStyleBackColor = false;
             this.btnLanguage.Click += new System.EventHandler(this.btnLanguage_Click);
-            // 
-            // btnAccount
-            // 
-            resources.ApplyResources(this.btnAccount, "btnAccount");
-            this.btnAccount.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(79)))), ((int)(((byte)(159)))));
-            this.btnAccount.ForeColor = System.Drawing.Color.White;
-            this.btnAccount.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnAccount.FlatAppearance.BorderSize = 0;
-            this.btnAccount.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(110)))), ((int)(((byte)(180)))));
-            this.btnAccount.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(110)))), ((int)(((byte)(180)))));
-            this.btnAccount.IconChar = FontAwesome.Sharp.IconChar.CircleUser;
-            this.btnAccount.IconColor = System.Drawing.Color.White;
-            this.btnAccount.IconFont = FontAwesome.Sharp.IconFont.Auto;
-            this.btnAccount.IconSize = 30;
-            this.btnAccount.Name = "btnAccount";
-            this.btnAccount.TabStop = false;
-            this.btnAccount.UseVisualStyleBackColor = false;
-            this.btnAccount.Click += new System.EventHandler(this.btnAccount_Click);
-            // 
-            // icbDangXuat
-            // 
-            resources.ApplyResources(this.icbDangXuat, "icbDangXuat");
-            this.icbDangXuat.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(79)))), ((int)(((byte)(159)))));
-            this.icbDangXuat.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.icbDangXuat.FlatAppearance.BorderSize = 0;
-            this.icbDangXuat.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(110)))), ((int)(((byte)(180)))));
-            this.icbDangXuat.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(110)))), ((int)(((byte)(180)))));
-            this.icbDangXuat.ForeColor = System.Drawing.Color.White;
-            this.icbDangXuat.IconChar = FontAwesome.Sharp.IconChar.RightFromBracket;
-            this.icbDangXuat.IconColor = System.Drawing.Color.White;
-            this.icbDangXuat.IconFont = FontAwesome.Sharp.IconFont.Auto;
-            this.icbDangXuat.IconSize = 30;
-            this.icbDangXuat.Name = "icbDangXuat";
-            this.icbDangXuat.TabStop = false;
-            this.icbDangXuat.UseVisualStyleBackColor = false;
-            this.icbDangXuat.Visible = false;
-            this.icbDangXuat.Click += new System.EventHandler(this.miAccountLogout_Click);
             // 
             // label1
             // 
@@ -872,7 +894,6 @@
             this.panelSubMenuDuLieu.ResumeLayout(false);
             this.panelSubMenuHeThong.ResumeLayout(false);
             this.panelLogo.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.panelTilebar.ResumeLayout(false);
             this.panelTilebar.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.iconCurrentChildForm)).EndInit();
@@ -943,6 +964,8 @@
         private FontAwesome.Sharp.IconButton icbANSuKien;
         private FontAwesome.Sharp.IconButton icbBSAnh;
         private FontAwesome.Sharp.IconButton icbBSSuKien;
+        private FontAwesome.Sharp.IconButton icbNguoiAnh;
+        private FontAwesome.Sharp.IconButton icbNguoiSuKien;
         private FontAwesome.Sharp.IconButton icbKMAnh;
         private FontAwesome.Sharp.IconButton icbKMDoiChieu;
         private System.Windows.Forms.Label labelWelcome;
@@ -950,7 +973,6 @@
         private FontAwesome.Sharp.IconButton icbBCLog;
         private FontAwesome.Sharp.IconButton icbBCCapNhat;
         private FontAwesome.Sharp.IconButton icbBCBanDoSo;
-        private System.Windows.Forms.PictureBox pictureBox1;
     }
 }
 

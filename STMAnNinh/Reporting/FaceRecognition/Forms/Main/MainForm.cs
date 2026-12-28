@@ -36,6 +36,7 @@ using STM_KhaiThac_AnNinh.Forms.Records.Sites;
 using STM_KhaiThac_AnNinh.Forms.Reports.Face;
 using STM_KhaiThac_AnNinh.Forms.Reports.Operations;
 using STM_KhaiThac_AnNinh.Forms.Reports.Plate;
+using STM_KhaiThac_AnNinh.Forms.Reports.Person;
 using STM_KhaiThac_AnNinh.Forms.Reports.Security;
 using STM_KhaiThac_AnNinh.Forms.Setup.General;
 using STM_KhaiThac_AnNinh.Forms.Setup.Notifications;
@@ -69,8 +70,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
         {
             InitializeComponent();
             Lang.Apply(this);
-            // giống app Avigilon: sidebar hiện tên phần mềm bằng chữ, bỏ ảnh logo
-            pictureBox1.Visible = false;
+            // giống app Avigilon: sidebar hiện tên phần mềm bằng chữ, không dùng ảnh logo
             labelWelcome.Text = StaticPool.SystemName;
             labelWelcome.ForeColor = System.Drawing.Color.Black;
             // màn báo cáo bị ẩn khi chuyển màn: tạm dừng timer của nó cho tới khi hiện lại (trừ màn đánh dấu IKeepRunningWhenHidden)
@@ -149,7 +149,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
             #region ket noi Elasticsearch Bien So
             // thiếu/sai file cấu hình: không dừng chương trình, chỉ báo (các màn biển số sẽ báo chưa kết nối khi tìm kiếm)
             string loiES;
-            if (!ElasticConnection.ConnectElasticsearch(out loiES) && (StaticPool.isCoBienSo || StaticPool.isCoKhuonMat))
+            if (!ElasticConnection.ConnectElasticsearch(out loiES) && (StaticPool.isCoBienSo || StaticPool.isCoKhuonMat || StaticPool.isCoNguoi))
             {
                 MessageBox.Show(loiES + Lang.T("\n\nCác chức năng biển số / đối chiếu khuôn mặt sẽ không dùng được cho tới khi sửa cấu hình (Hệ thống > Cấu hình CSDL)."),
                     Lang.T("Thông báo"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -185,6 +185,17 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                 icbBSSuKien.Visible = false;
                 icbBSAnh.Visible = false;
                 icbDL_DSBienSoCB.Visible = false;
+            }
+
+            if (StaticPool.isCoNguoi)
+            {
+                icbNguoiSuKien.Visible = true;
+                icbNguoiAnh.Visible = true;
+            }
+            else
+            {
+                icbNguoiSuKien.Visible = false;
+                icbNguoiAnh.Visible = false;
             }
 
             if (StaticPool.isCoAnNinh)
@@ -375,7 +386,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                 bool sd = user.Has(PermissionGuard.SystemDataManage);
                 bool al = user.Has(PermissionGuard.AlertView);   // nhận cảnh báo trực tiếp
                 bool map = user.Has(PermissionGuard.DigitalMapView);
-                bool km = StaticPool.isCoKhuonMat, bs = StaticPool.isCoBienSo, an = StaticPool.isCoAnNinh;
+                bool km = StaticPool.isCoKhuonMat, bs = StaticPool.isCoBienSo, an = StaticPool.isCoAnNinh, ng = StaticPool.isCoNguoi;
 
                 // Bao cao (nhóm Báo cáo hiện khi có ít nhất 1 quyền xem báo cáo hoặc nhận cảnh báo)
                 ShowIf(icbBaoCao, ev || th || ma || al || map);
@@ -383,9 +394,11 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                 ShowIf(icbBCBanDoSo, map);
                 ShowIf(icbKMSuKien, ev && km);
                 ShowIf(icbBSSuKien, ev && bs);
+                ShowIf(icbNguoiSuKien, ev && ng);
                 ShowIf(icbANSuKien, ev && an);
                 ShowIf(icbKMAnh, th && km);
                 ShowIf(icbBSAnh, th && bs);
+                ShowIf(icbNguoiAnh, th && ng);
                 ShowIf(icbANAnh, th && an);
                 ShowIf(icbKMDoiChieu, ma && km);
 
@@ -432,6 +445,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                 icbKMAnh.Enabled = false;
                 icbBSSuKien.Enabled = false;
                 icbBSAnh.Enabled = false;
+                icbNguoiSuKien.Enabled = false;
+                icbNguoiAnh.Enabled = false;
                 icbANSuKien.Enabled = false;
                 icbANAnh.Enabled = false;
                 icbBCThongKe.Enabled = false;
@@ -960,6 +975,58 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
             if (!exist)
             {
                 frmBCBienSoAnh f = new frmBCBienSoAnh();
+                f.TopLevel = false;
+                f.FormBorderStyle = FormBorderStyle.None;
+                f.Dock = DockStyle.Fill;
+                panelBaoCao.Controls.Add(f);
+                f.Show();
+            }
+        }
+
+        private void icbNguoiSuKien_Click(object sender, EventArgs e)
+        {
+            ActivateSubMenuButton(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);
+            AppState.configs.isDangChayBaoCaoBieuDo = false;
+
+            bool exist = false;
+            foreach (Form frm in panelBaoCao.Controls)
+            {
+                if (frm is frmBCNguoi)
+                {
+                    frm.Show();
+                    exist = true;
+                }
+                else frm.Hide();
+            }
+            if (!exist)
+            {
+                frmBCNguoi f = new frmBCNguoi();
+                f.TopLevel = false;
+                f.FormBorderStyle = FormBorderStyle.None;
+                f.Dock = DockStyle.Fill;
+                panelBaoCao.Controls.Add(f);
+                f.Show();
+            }
+        }
+
+        private void icbNguoiAnh_Click(object sender, EventArgs e)
+        {
+            ActivateSubMenuButton(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);
+            AppState.configs.isDangChayBaoCaoBieuDo = false;
+
+            bool exist = false;
+            foreach (Form frm in panelBaoCao.Controls)
+            {
+                if (frm is frmBCNguoiAnh)
+                {
+                    frm.Show();
+                    exist = true;
+                }
+                else frm.Hide();
+            }
+            if (!exist)
+            {
+                frmBCNguoiAnh f = new frmBCNguoiAnh();
                 f.TopLevel = false;
                 f.FormBorderStyle = FormBorderStyle.None;
                 f.Dock = DockStyle.Fill;

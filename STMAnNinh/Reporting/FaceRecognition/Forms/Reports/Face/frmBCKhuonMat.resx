@@ -117,34 +117,71 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="cboKhauTrang.Items1" xml:space="preserve">
+    <value>Có</value>
+  </data>
   <data name="cboKhauTrang.Items2" xml:space="preserve">
     <value>Không</value>
+  </data>
+  <data name="&gt;&gt;cellCamera.ZOrder" xml:space="preserve">
+    <value>0</value>
   </data>
   <data name="&gt;&gt;toolStripButton3.Type" xml:space="preserve">
     <value>System.Windows.Forms.ToolStripButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
+  <data name="&gt;&gt;flowFilter.Name" xml:space="preserve">
+    <value>flowFilter</value>
+  </data>
   <data name="&gt;&gt;btnBatZoom.Name" xml:space="preserve">
     <value>btnBatZoom</value>
   </data>
-  <assembly alias="mscorlib" name="mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+  <data name="btnVmsVideo.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
+  </data>
+  <data name="panel2.Location" type="System.Drawing.Point, System.Drawing">
+    <value>2, 2</value>
+  </data>
   <data name="&gt;&gt;btnForward.Name" xml:space="preserve">
     <value>btnForward</value>
   </data>
+  <data name="&gt;&gt;lblCameraKM.Name" xml:space="preserve">
+    <value>lblCameraKM</value>
+  </data>
+  <data name="&gt;&gt;tblHeader.Parent" xml:space="preserve">
+    <value>tablePreview</value>
+  </data>
+  <assembly alias="mscorlib" name="mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
   <data name="dataGridView.TabIndex" type="System.Int32, mscorlib">
     <value>270</value>
+  </data>
+  <data name="&gt;&gt;btnSaveImage.Type" xml:space="preserve">
+    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
   </data>
   <data name="&gt;&gt;toolStripButton4.Name" xml:space="preserve">
     <value>toolStripButton4</value>
   </data>
   <data name="&gt;&gt;label1.Parent" xml:space="preserve">
-    <value>panel3</value>
+    <value>panelFaceTop</value>
   </data>
+  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
   <data name="dataGridView.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top, Bottom, Left</value>
   </data>
+  <data name="&gt;&gt;cellSapXep.Type" xml:space="preserve">
+    <value>System.Windows.Forms.FlowLayoutPanel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
   <data name="DateColumn.HeaderText" xml:space="preserve">
     <value>Ngày</value>
+  </data>
+  <data name="&gt;&gt;menuSaveImage.Name" xml:space="preserve">
+    <value>menuSaveImage</value>
+  </data>
+  <data name="panelTimKiem.TabIndex" type="System.Int32, mscorlib">
+    <value>230</value>
+  </data>
+  <data name="&gt;&gt;flowTitle.Parent" xml:space="preserve">
+    <value>tblHeader</value>
   </data>
   <data name="btnXuatExcell.TabIndex" type="System.Int32, mscorlib">
     <value>232</value>
@@ -155,9 +192,14 @@
   <data name="$this.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>3, 4, 3, 4</value>
   </data>
-  <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+  <data name="cmiXoaDuLieu.Size" type="System.Drawing.Size, System.Drawing">
+    <value>160, 22</value>
+  </data>
   <data name="btnCopyAnhGoc.Font" type="System.Drawing.Font, System.Drawing">
     <value>Arial, 9pt</value>
+  </data>
+  <data name="&gt;&gt;tblInfo.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TableLayoutPanel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;lblDieuKienTimKiem.Parent" xml:space="preserve">
     <value>panel2</value>
@@ -168,11 +210,14 @@
   <data name="&gt;&gt;btnCopyAnhGoc.ZOrder" xml:space="preserve">
     <value>6</value>
   </data>
+  <data name="&gt;&gt;chkXoaTam.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
   <data name="cboKhauTrang.TabIndex" type="System.Int32, mscorlib">
     <value>242</value>
   </data>
   <data name="&gt;&gt;label14.Parent" xml:space="preserve">
-    <value>panel3</value>
+    <value>panelFaceTop</value>
   </data>
   <data name="label3.Text" xml:space="preserve">
     <value>Khẩu trang</value>
@@ -184,13 +229,28 @@
     <value>1</value>
   </data>
   <data name="&gt;&gt;dataGridView.Parent" xml:space="preserve">
-    <value>$this</value>
+    <value>panelBody</value>
   </data>
   <data name="toolStripButton4.Text" xml:space="preserve">
     <value>4</value>
   </data>
+  <data name="&gt;&gt;cellTenNhanVienTimKiem.Name" xml:space="preserve">
+    <value>cellTenNhanVienTimKiem</value>
+  </data>
   <data name="&gt;&gt;txtDonViCanCanhBao.Name" xml:space="preserve">
     <value>txtDonViCanCanhBao</value>
+  </data>
+  <data name="panelFaceTop.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
+  </data>
+  <data name="&gt;&gt;lblKeyCamera.Parent" xml:space="preserve">
+    <value>tblInfo</value>
+  </data>
+  <data name="dataGridView.Location" type="System.Drawing.Point, System.Drawing">
+    <value>3, 339</value>
+  </data>
+  <data name="&gt;&gt;txtTenNhanVien.Name" xml:space="preserve">
+    <value>txtTenNhanVien</value>
   </data>
   <data name="cboKinh.Font" type="System.Drawing.Font, System.Drawing">
     <value>Arial, 10pt</value>
@@ -200,6 +260,9 @@
   </data>
   <data name="TimeColumn.HeaderText" xml:space="preserve">
     <value>Giờ</value>
+  </data>
+  <data name="lblTrangThaiKM.TabIndex" type="System.Int32, mscorlib">
+    <value>7</value>
   </data>
   <data name="btnBatZoom.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
@@ -211,19 +274,22 @@
     <value>150</value>
   </data>
   <data name="&gt;&gt;cboKinh.ZOrder" xml:space="preserve">
-    <value>2</value>
+    <value>1</value>
+  </data>
+  <data name="panelBody.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 180</value>
   </data>
   <data name="&gt;&gt;label7.Parent" xml:space="preserve">
-    <value>panel2</value>
+    <value>cellCamera</value>
   </data>
-  <data name="chkGomNhom.Size" type="System.Drawing.Size, System.Drawing">
-    <value>92, 20</value>
+  <data name="label23.TabIndex" type="System.Int32, mscorlib">
+    <value>229</value>
   </data>
   <data name="btnLast.Text" xml:space="preserve">
     <value>Trang cuối &gt;&gt;</value>
   </data>
-  <data name="&gt;&gt;cboNhom.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ComboBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="&gt;&gt;cellKinh.ZOrder" xml:space="preserve">
+    <value>4</value>
   </data>
   <data name="lblDieuKienTimKiem.Font" type="System.Drawing.Font, System.Drawing">
     <value>Microsoft Sans Serif, 12pt, style=Bold</value>
@@ -231,11 +297,11 @@
   <data name="&gt;&gt;panelXemAnh.Name" xml:space="preserve">
     <value>panelXemAnh</value>
   </data>
-  <data name="label10.TabIndex" type="System.Int32, mscorlib">
-    <value>135</value>
-  </data>
   <data name="label14.Location" type="System.Drawing.Point, System.Drawing">
     <value>4, 184</value>
+  </data>
+  <data name="&gt;&gt;lblKeyTrangThai.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="btnTracking.TabIndex" type="System.Int32, mscorlib">
     <value>257</value>
@@ -243,11 +309,23 @@
   <data name="&gt;&gt;label2.Name" xml:space="preserve">
     <value>label2</value>
   </data>
+  <data name="&gt;&gt;lblKeyCamera.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;panelFooter.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="&gt;&gt;panelFilter.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
   <data name="picKhuonMat.SizeMode" type="System.Windows.Forms.PictureBoxSizeMode, System.Windows.Forms">
     <value>StretchImage</value>
   </data>
   <data name="&gt;&gt;btnDoiTuong.Type" xml:space="preserve">
     <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;cmiKhoiPhuc.Name" xml:space="preserve">
+    <value>cmiKhoiPhuc</value>
   </data>
   <data name="btnTracking.Location" type="System.Drawing.Point, System.Drawing">
     <value>192, 295</value>
@@ -257,6 +335,15 @@
   </data>
   <data name="lblDieuKienTimKiem.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
     <value>MiddleCenter</value>
+  </data>
+  <data name="&gt;&gt;lblTitleFace.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="label23.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="&gt;&gt;lblKeyGhiChu.Name" xml:space="preserve">
+    <value>lblKeyGhiChu</value>
   </data>
   <data name="saveFileDialog1.Title" xml:space="preserve">
     <value>Địa chỉ lưu</value>
@@ -270,11 +357,20 @@
   <data name="lblThongTinDoiTuong.Font" type="System.Drawing.Font, System.Drawing">
     <value>Microsoft Sans Serif, 12pt, style=Bold</value>
   </data>
+  <data name="panelFaceTop.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
   <data name="cmiCopyAnh.Text" xml:space="preserve">
     <value>Copy ảnh</value>
   </data>
   <data name="label2.Font" type="System.Drawing.Font, System.Drawing">
     <value>Arial, 10pt</value>
+  </data>
+  <data name="&gt;&gt;lblDetectedFace.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="&gt;&gt;panelFace.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TableLayoutPanel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="GhiChuXuLyColumn.HeaderText" xml:space="preserve">
     <value>Ghi chú xử lý</value>
@@ -282,8 +378,17 @@
   <data name="&gt;&gt;panelXemAnh.Parent" xml:space="preserve">
     <value>panelViewAnh</value>
   </data>
+  <data name="lblThongTinDoiTuong.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
+  </data>
+  <data name="&gt;&gt;panelFace.Parent" xml:space="preserve">
+    <value>tablePreview</value>
+  </data>
   <data name="txtBietDanh.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>2, 4, 2, 4</value>
+  </data>
+  <data name="&gt;&gt;flowFilter.ZOrder" xml:space="preserve">
+    <value>0</value>
   </data>
   <data name="label4.Location" type="System.Drawing.Point, System.Drawing">
     <value>31, 163</value>
@@ -292,10 +397,10 @@
     <value>43, 16</value>
   </data>
   <data name="&gt;&gt;cbxHienThi.Parent" xml:space="preserve">
-    <value>panel2</value>
+    <value>cellHienThi</value>
   </data>
   <data name="&gt;&gt;btnCopyAnh.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;toolStripButton5.Type" xml:space="preserve">
     <value>System.Windows.Forms.ToolStripButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
@@ -312,36 +417,39 @@
   <data name="btnBackward.Text" xml:space="preserve">
     <value>...</value>
   </data>
+  <data name="&gt;&gt;btnSaveImage.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
   <data name="btnFind.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
-        vAAADrwBlbxySQAABhRJREFUWEftVGdQlFcUVRaWonRMpKxKNJEoVmAwoqhEjQJJYBIdxaC7wu6Kjm3i
-        KFhBWaQtSFFgRZamLAFkKbIovVmwxShiScSKICEqghSVk/c2XzKOcRST8Cfjmbnzlfe+e86799xvwHv8
-        b8Dj8fT4fIERl8dTYV71P4TCFbO8fTZnxMZJWnPy8nvluUeQkJjUsctfdJwvEG7heXhymK3/LdzclqgJ
-        BIK4fEVRb2r1bYjL78G/7D6CqpsRXtOM/SeaIC29guCoA918oVc0z4Ovy3z67+Hi4qq1YoXXMXlJLXYc
-        u424K0+Q8nMHMm4+Rd6dThxr7EZ5Uw8qm3uQWf8YsYoL8N6yvYHrwZ/MpPjnWLBgoQ6Xt7wiM68IOysa
-        sbf+CRKutyPtxlPIb3fi6L0uVBDiky3PcLr1GWp/fYbqBz2ILW/AFl/RQ+5yvjWT6t2xaNFifYFQWLs/
-        IQnRZdcQXteGGHL6RCIgveGP0xff70YNITzT+hw/PnyOc789V4qhFYkougbvzVsfLHZb8u6+mDRp8sDv
-        3JeWSeKlkGUcxu7aB9jzioBcIqCIlJ+emJ78LCGnVaCCSomw/DtdEB2qxLJlXAWTtu8YP368tX9AIJJS
-        05BxWI7gCw8RfqkN+2gLrrXj0I0OZN/qhIK0oLSpG1WElBJTMWXkuZC8py0KI+b0DRD3zp07dzqTum+w
-        sbHZECuJR1p6Jg7Lc7Hn3H2ILz1G1OU2SK4+QTIxIa1CDiEpuNulNGIxCXqlz5ScrtN9PvvkmO/oKGVS
-        9w1WVlYhSSmHkJWdi/wjCkiqLyP44mOlD6gR40kVaHIZIcm69YchqRh6zSTTQU2aRNb3X23HhsQKuLu7
-        X7e0tOz7D4u0YEticiqOFBSiqLgU2cWVCPrpEUKJCOoFKoImlxI/0JE8+EuHsi30SoXRSYkjlYqub8O6
-        5GqsXr2mc+TIkVpM+rdj+PDhThGRUSguKUNVVQ2OHz+JmMo6IuKxUgStBG3HPmJKSkTF0KDtiSXvqMAI
-        sh5G2rYy5ij4AkE7yTmISf92GOrr6Xt4eLZkJCdCnnYQ8mw5SiuqID51SymCtiOUJKfGjCBiIgkZDXpP
-        K0T9EkL2BF54BL5fPJycnC4ZGxuzmPRvxxRjDaOZI3TPb7IzQuB8Uwid7BAgEkFRXI7QEw1KEX8GFUPJ
-        aND74JfWvDIv4/uNPrCwsAhkUr8Zs4xVBs4xZS3njh3UEv4lB3lelqjfPQ2V3lbYvXENZLJ0FBaVYM+x
-        Mwgio/mykFfDh/w5hZtD4ezsfMfAwODtP6O5pqxxrubsqq32QyBZYI6idRPRIJ6B1rg5qAuww1qHUShQ
-        FKKktFxpznhZNoILTiHwbPPfyNfn1MHLJxCOjo53CfkshuL1mGfG0nLiqAaumqzbE0LKneg2ClWbrHAv
-        0gEtMbNxdscUpPMssNbOTEleoDiK7Jw8pJM/ZMohGWIkB7An4SBCU7MRlCKHKC4Nfv67YW9vf15HR8eS
-        oXk9vjBlfbXEQvPmToehCHPmII07Gme22+IBIW6MdkCNjzWSlnwMn2lGmGFh1uTvL3oh+yGTkGcR8nRI
-        kw/iQGLKXxEvTYav365eMvNyXV3doQzN6zHTWDVg41RDhMwzReTXw5AtHItLoqnKkt8Mm4GS9ROxf+FH
-        WG2t92KEjqpskLraMH19fYGtre3ZlatWde30D0CIOBxhEVEIDg3Dtu2+vS6urs0mJiZ+hPzNMz9Ek6Xu
-        Nkb7YTg5dTwhyfIcg+sh9miVzMHVoOnIXzUO0S7DscxSu+dDLVbQYLWBmsynA9TV1TVJ2BgaGq4lsx1t
-        bm4u5XA4YkLqrqGhMYzZ9mboqrM0vxmt3ZKweCQUq8ejxttaabgLOz9DpuenEDuawXWUZpu+BmsFIe/7
-        /L4Lxhqys6TEcKe32eJu5CxcIydPXfoJ/Gcb43OOeqMOW2U+s7V/oKehZrt0gl77ic02aIxywK3wmaAj
-        aPMB++JgtsoEZlv/wkhLTcCdZNCRJRiDvd+a947WUy0crKZixiz3PzTVWAO12Kr2JtrsOCMtVT9ttooO
-        s/Qe79FPGDDgd4BMNmxp8UjhAAAAAElFTkSuQmCC
+        vAAADrwBlbxySQAABitJREFUWEftlHdQVFcUxoUFFlBYmomUdUVIJLpiAQZjQSVqpCSBSXQUgrLC7oqO
+        beIoxYYC0pGiVOk1gKyALNKrKLaggAhGVKQHkSZF5cu855gJL8GS0X8y/mbOvPfm3nu+75577psy5RP/
+        FzgcjhyXy1Oy5nBEqWMfDT5/+2p7B8fUkNCwnvNZ2eOCzAuIjI4ZOuHieonL4ztxbGyZ1DUfBAsLS3Ee
+        jxeaLcwfj694BJ+SVrgUt8OjohN+lZ0Ir+pAVFEDPAPPjnL5dkEcGy6DmuM/Y2ZmLr19u12eoLAaR/Me
+        IbRhAHH3hpD64BmyWoaR1zaKko4xlHWOIe1OH0KENbB3OtJsbcNdTM313mzYsFHWmrOtNC0rH8dL23D6
+        zgAimwaRdP8ZBI+GcbF1BKWdY7jc/RxXe56j+o/nqOgaQ0hJM5yOufZab+PqUnO+M5s2bZbn8fnV4ZEx
+        CCpuhF9dP4IbBhDdNIiU5le7L2gfRWXXGK71vMBvvS9w48kL0gxREf/8Rtg7HurabGH5/n2xaNFikZ+t
+        thSHRUQhOfUcTlZ34RTFQGbLMPLbRskdEzu//uQFWQXCUFH7KLJbRuCaWIatW62F1PxvRVtbW9fFzR0x
+        8UlIPSeAZ00v/Gr7cYY4gsZBJN4fQsbDYQhbR1DUMYryrjFSmDBT3DGK3NYR8oh8qzpwzM1nfN26dSuo
+        Gm9ET09vf0hYBJJS0nBOkIlTN9rhU9uHwPp+hN0dQOy9IbIK5x8NI+fxCNmIBW2j5JP4JsSJcWKewxkB
+        jIyNo6gab0RHR8crJi4R6RmZyL4gRFhFPTxv95F9QDRiROMgmTy5+RnSH75qSMIM8Ux78Ixs0ph7Qwi/
+        O4j90aWwsrJqYrPZ7/7D0tbWdoqOjceFnFzkFxQho6AMHreewvt2H9kLhAkieVTTIHklE34fIo+FeBLG
+        iJsSencAQXf6sTe2Art27R7W0NCQpupMCovFMvEPCERBYTHKyytx6dJlBJfVweNWH2mCqARxHGcaBkgh
+        wgwRxPGENAyQBv3r++Fb24cdwRfB5fEGWSzWVKrOpCjKy8nb2Nh2p8ZGQ5CUAEGGAEWl5fC58pA0QRyH
+        d20f2Zj+df0IqH8VxDtRIaJfvG73wb3mKbjOETAxMalVVlamUXUmZYmypNKqWYybB5cpwd1IFXyTZXBz
+        dYWwoATeVc2kiddBmCHEiCDePf82ZpdWj18OOEBLS8udqvGvrFYWFVmrSttmPW9qt993TGTZsXHn5HKU
+        2evg5IHdSE5OQW5+IU7lXYNHTe8EI9RwKG0D39EbpqamLQoKCm//Ga1Tpc03V5coP2QwHWEb1JG/dyGa
+        fVaiJ3Qt6tyWYY+hJnKEuSgsKiGbMyI5A545V+B+vfMf4vvO18HOwR3GxsaPFRQUVlO1JrBejSZtwhRz
+        37mYMeZlpIpoC02UH9RBa4AhuoPX4PrRJUjhaGHPMjVSPEd4ERnns5CSeg5xickIDjuLU5EJ8I7PgEec
+        AK6hSXB2OQkDA4ObsrKybKreBL5VpX1vqSX14LjhDPiaMpFkPQfXjuijK3gN2oIMUemgixjLL+CwXAkr
+        tdQ6XFxcXyb/moaU1HTEJaYgKjYBZ6Pj/oqIqFgccz4xzmazBQwGYwZVbwKrlMXcDixVhNd6VQT8MBMZ
+        /HmodV1KlvyB70oU7luI8I2zsUtX7uUsWbHkqXTxmfLy8jx9ff3rO3buHDnu4gYvHz/4+gfC09sXh48c
+        GzczN+9UUVFxZjAYb77z06VodIu5Mr1+pkxEbJyNdNu5aPIyQE/YWtz1WIHsnfMRZMbCVrbM2OfSNI9p
+        4iJSr9fS6XQpOp2up6iouIfFYgWpq6tHMZlMHwaDYSUpKTlzotIkMOg0qR/nyHRHbtaAcJc2Ku11yYar
+        Of410my/go+xGsw1pfrlJWnbp4mLvPv9fR/mKUqkR1lo4uphfTwOWI1GjxWI3/IlXNYo4xsmvU1WQtSI
+        uuaDIicprr9lgdxglaMe2gIN8dBvFYgrqPeZxO1pEqILqPM/CkrS4jzrRQpD6by5OP2T+vgcObHcaeKi
+        atR5Hw0pcZqItISYgYqMRKiStJizjISoLHXOJz7xofkTgEw2bEWG0eMAAAAASUVORK5CYII=
 </value>
   </data>
   <data name="toolStripPaging.Enabled" type="System.Boolean, mscorlib">
@@ -353,14 +461,26 @@
   <data name="btnHienChonTracking.TabIndex" type="System.Int32, mscorlib">
     <value>258</value>
   </data>
+  <data name="lblKeyTrangThai.TabIndex" type="System.Int32, mscorlib">
+    <value>6</value>
+  </data>
   <data name="label23.Text" xml:space="preserve">
     <value>Đối tượng</value>
   </data>
   <data name="&gt;&gt;lblTieuDe.Type" xml:space="preserve">
     <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
+  <data name="&gt;&gt;lblTitleFace.Parent" xml:space="preserve">
+    <value>flowTitle</value>
+  </data>
   <data name="lblTieuDe.TabIndex" type="System.Int32, mscorlib">
     <value>128</value>
+  </data>
+  <data name="&gt;&gt;btnSort.Type" xml:space="preserve">
+    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
+  </data>
+  <data name="&gt;&gt;toolStripButton5.Name" xml:space="preserve">
+    <value>toolStripButton5</value>
   </data>
   <data name="btnFind.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
@@ -374,20 +494,35 @@
   <data name="txtTenNhanVien.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>2, 4, 2, 4</value>
   </data>
+  <data name="toolStripButton4.ImageTransparentColor" type="System.Drawing.Color, System.Drawing">
+    <value>Magenta</value>
+  </data>
   <data name="txtTenNhanVienTimKiem.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>2, 3, 2, 3</value>
   </data>
   <data name="&gt;&gt;btnCopyAnh.ZOrder" xml:space="preserve">
     <value>9</value>
   </data>
+  <data name="&gt;&gt;tblInfo.Parent" xml:space="preserve">
+    <value>panelFace</value>
+  </data>
   <data name="btnXuatExcell.Text" xml:space="preserve">
     <value>Excel</value>
+  </data>
+  <data name="&gt;&gt;btnSaveImage.Name" xml:space="preserve">
+    <value>btnSaveImage</value>
   </data>
   <data name="label1.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>2, 0, 2, 0</value>
   </data>
-  <data name="label23.TabIndex" type="System.Int32, mscorlib">
-    <value>229</value>
+  <data name="picAnh.Size" type="System.Drawing.Size, System.Drawing">
+    <value>588, 648</value>
+  </data>
+  <data name="&gt;&gt;cellKinh.Name" xml:space="preserve">
+    <value>cellKinh</value>
+  </data>
+  <data name="&gt;&gt;pager.Name" xml:space="preserve">
+    <value>pager</value>
   </data>
   <data name="label1.TabIndex" type="System.Int32, mscorlib">
     <value>137</value>
@@ -395,8 +530,14 @@
   <data name="TimeColumn.Width" type="System.Int32, mscorlib">
     <value>80</value>
   </data>
+  <data name="&gt;&gt;lblKeyGps.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
   <data name="picAnh.TabIndex" type="System.Int32, mscorlib">
     <value>17</value>
+  </data>
+  <data name="btnDetail.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 76</value>
   </data>
   <data name="label10.Text" xml:space="preserve">
     <value>Biệt danh</value>
@@ -410,14 +551,26 @@
   <data name="&gt;&gt;lblDieuKienTimKiem.ZOrder" xml:space="preserve">
     <value>16</value>
   </data>
+  <data name="&gt;&gt;lblKeyGps.Parent" xml:space="preserve">
+    <value>tblInfo</value>
+  </data>
   <data name="BangEventColumn.HeaderText" xml:space="preserve">
     <value>Bảng event</value>
   </data>
   <data name="&gt;&gt;label5.Parent" xml:space="preserve">
-    <value>panel2</value>
+    <value>cellKinh</value>
+  </data>
+  <data name="&gt;&gt;chkXoaTam.Name" xml:space="preserve">
+    <value>chkXoaTam</value>
+  </data>
+  <data name="btnExport.Location" type="System.Drawing.Point, System.Drawing">
+    <value>1720, 26</value>
   </data>
   <data name="ChonColumn.Visible" type="System.Boolean, mscorlib">
     <value>False</value>
+  </data>
+  <data name="&gt;&gt;lblBadgeFace.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;cmiXacNhanXuLy.Name" xml:space="preserve">
     <value>cmiXacNhanXuLy</value>
@@ -425,20 +578,32 @@
   <data name="lblTieuDe.Size" type="System.Drawing.Size, System.Drawing">
     <value>588, 28</value>
   </data>
+  <data name="cellSapXep.TabIndex" type="System.Int32, mscorlib">
+    <value>241</value>
+  </data>
+  <data name="&gt;&gt;menuSort.Name" xml:space="preserve">
+    <value>menuSort</value>
+  </data>
   <data name="btnFirst.Text" xml:space="preserve">
     <value>&lt;&lt; Trang đầu</value>
   </data>
   <data name="&gt;&gt;picLoading.Name" xml:space="preserve">
     <value>picLoading</value>
   </data>
+  <data name="toolStripButton2.ImageTransparentColor" type="System.Drawing.Color, System.Drawing">
+    <value>Magenta</value>
+  </data>
+  <data name="&gt;&gt;btnVideo.Name" xml:space="preserve">
+    <value>btnVideo</value>
+  </data>
   <data name="saveFileDialog1.Filter" xml:space="preserve">
     <value>JPEG files (*.jpg)|*.jpg|All files (*.*)|*.*</value>
   </data>
+  <data name="&gt;&gt;lblKeyThoiGian.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
   <data name="&gt;&gt;txtTenNhanVienTimKiem.Name" xml:space="preserve">
     <value>txtTenNhanVienTimKiem</value>
-  </data>
-  <data name="&gt;&gt;label14.ZOrder" xml:space="preserve">
-    <value>10</value>
   </data>
   <data name="&gt;&gt;panel3.Parent" xml:space="preserve">
     <value>$this</value>
@@ -449,14 +614,23 @@
   <data name="label5.Size" type="System.Drawing.Size, System.Drawing">
     <value>36, 16</value>
   </data>
+  <data name="&gt;&gt;btnSort.ZOrder" xml:space="preserve">
+    <value>9</value>
+  </data>
   <data name="cboNhom.Font" type="System.Drawing.Font, System.Drawing">
     <value>Arial, 10pt</value>
   </data>
   <data name="label4.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
-  <data name="&gt;&gt;VuViecColumn.Name" xml:space="preserve">
-    <value>VuViecColumn</value>
+  <data name="&gt;&gt;panelBody.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;menuExport.Name" xml:space="preserve">
+    <value>menuExport</value>
+  </data>
+  <data name="&gt;&gt;lblGpsKM.Name" xml:space="preserve">
+    <value>lblGpsKM</value>
   </data>
   <data name="cbxCamera.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
@@ -465,10 +639,28 @@
     <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;label11.ZOrder" xml:space="preserve">
-    <value>11</value>
+    <value>0</value>
   </data>
   <data name="label10.Size" type="System.Drawing.Size, System.Drawing">
     <value>67, 16</value>
+  </data>
+  <data name="&gt;&gt;cmiGhiChu.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="tablePreview.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
+  </data>
+  <data name="&gt;&gt;panelFaceTop.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;lblGhiChuKM.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;panelTimKiem.Parent" xml:space="preserve">
+    <value>cellTenNhanVienTimKiem</value>
+  </data>
+  <data name="tablePreview.LayoutSettings" type="System.Windows.Forms.TableLayoutSettings, System.Windows.Forms">
+    <value>&lt;?xml version="1.0" encoding="utf-16"?&gt;&lt;TableLayoutSettings&gt;&lt;Controls&gt;&lt;Control Name="picAnh" Row="0" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="tblHeader" Row="1" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panelFace" Row="2" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="tblActions" Row="3" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;/Controls&gt;&lt;Columns Styles="Percent,100" /&gt;&lt;Rows Styles="Percent,100,AutoSize,0,AutoSize,0,AutoSize,0" /&gt;&lt;/TableLayoutSettings&gt;</value>
   </data>
   <data name="&gt;&gt;txtDonViCanCanhBao.Type" xml:space="preserve">
     <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
@@ -479,17 +671,32 @@
   <data name="picLoading.Size" type="System.Drawing.Size, System.Drawing">
     <value>154, 144</value>
   </data>
+  <data name="&gt;&gt;flowTitle.Name" xml:space="preserve">
+    <value>flowTitle</value>
+  </data>
   <data name="btnVideo.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
+  </data>
+  <data name="&gt;&gt;panelViewAnh.Parent" xml:space="preserve">
+    <value>$this</value>
   </data>
   <data name="&gt;&gt;toolStripPaging.ZOrder" xml:space="preserve">
     <value>10</value>
   </data>
   <data name="&gt;&gt;label12.ZOrder" xml:space="preserve">
-    <value>5</value>
+    <value>9</value>
+  </data>
+  <data name="pager.Location" type="System.Drawing.Point, System.Drawing">
+    <value>940, 0</value>
   </data>
   <data name="label3.Size" type="System.Drawing.Size, System.Drawing">
     <value>77, 16</value>
+  </data>
+  <data name="&gt;&gt;cmiGhiChu.Name" xml:space="preserve">
+    <value>cmiGhiChu</value>
+  </data>
+  <data name="lblTitleFace.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
   </data>
   <data name="&gt;&gt;btnDoiTuong.Name" xml:space="preserve">
     <value>btnDoiTuong</value>
@@ -497,11 +704,20 @@
   <data name="btnFind.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>3, 4, 3, 4</value>
   </data>
+  <data name="tblInfo.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
   <data name="&gt;&gt;label12.Parent" xml:space="preserve">
-    <value>panel3</value>
+    <value>panelFaceTop</value>
+  </data>
+  <data name="&gt;&gt;lblThoiGianKM.Parent" xml:space="preserve">
+    <value>tblInfo</value>
   </data>
   <data name="label11.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
+  </data>
+  <data name="tblActions.Location" type="System.Drawing.Point, System.Drawing">
+    <value>10, 410</value>
   </data>
   <data name="btnFind.Text" xml:space="preserve">
     <value>Tìm kiếm</value>
@@ -510,10 +726,13 @@
     <value>System.Windows.Forms.ToolStripButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;txtVuViec.ZOrder" xml:space="preserve">
-    <value>6</value>
+    <value>10</value>
   </data>
   <data name="&gt;&gt;lblDieuKienTimKiem.Type" xml:space="preserve">
     <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="tblInfo.LayoutSettings" type="System.Windows.Forms.TableLayoutSettings, System.Windows.Forms">
+    <value>&lt;?xml version="1.0" encoding="utf-16"?&gt;&lt;TableLayoutSettings&gt;&lt;Controls&gt;&lt;Control Name="lblKeyCamera" Row="0" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="lblCameraKM" Row="0" RowSpan="1" Column="1" ColumnSpan="1" /&gt;&lt;Control Name="lblKeyThoiGian" Row="1" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="lblThoiGianKM" Row="1" RowSpan="1" Column="1" ColumnSpan="1" /&gt;&lt;Control Name="lblKeyGps" Row="2" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="lblGpsKM" Row="2" RowSpan="1" Column="1" ColumnSpan="1" /&gt;&lt;Control Name="lblKeyTrangThai" Row="3" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="lblTrangThaiKM" Row="3" RowSpan="1" Column="1" ColumnSpan="1" /&gt;&lt;Control Name="lblKeyGhiChu" Row="4" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="lblGhiChuKM" Row="4" RowSpan="1" Column="1" ColumnSpan="1" /&gt;&lt;/Controls&gt;&lt;Columns Styles="AutoSize,0,Percent,100" /&gt;&lt;Rows Styles="AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0" /&gt;&lt;/TableLayoutSettings&gt;</value>
   </data>
   <data name="&gt;&gt;txtTenNhanVien.Type" xml:space="preserve">
     <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
@@ -524,8 +743,17 @@
   <data name="&gt;&gt;label14.Type" xml:space="preserve">
     <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="&gt;&gt;btnTien.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="label7.Location" type="System.Drawing.Point, System.Drawing">
+    <value>32, 82</value>
+  </data>
+  <data name="cellCamera.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;lblSubtitleFace.Name" xml:space="preserve">
+    <value>lblSubtitleFace</value>
+  </data>
+  <data name="&gt;&gt;lblKeyGps.ZOrder" xml:space="preserve">
+    <value>4</value>
   </data>
   <data name="toolStripButton2.Size" type="System.Drawing.Size, System.Drawing">
     <value>23, 22</value>
@@ -535,6 +763,12 @@
   </data>
   <data name="&gt;&gt;btnFind.Name" xml:space="preserve">
     <value>btnFind</value>
+  </data>
+  <data name="flowTitle.TabIndex" type="System.Int32, mscorlib">
+    <value>1</value>
+  </data>
+  <data name="&gt;&gt;miExportCsv.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;btnLui.Parent" xml:space="preserve">
     <value>$this</value>
@@ -548,6 +782,9 @@
   <data name="toolStripPaging.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Bottom, Left</value>
   </data>
+  <data name="cellNhom.TabIndex" type="System.Int32, mscorlib">
+    <value>2</value>
+  </data>
   <data name="&gt;&gt;timkiemWorker.Type" xml:space="preserve">
     <value>System.ComponentModel.BackgroundWorker, System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
@@ -560,6 +797,18 @@
   <data name="NguoiXuLyColumn.Visible" type="System.Boolean, mscorlib">
     <value>False</value>
   </data>
+  <data name="&gt;&gt;lblDetectedFace.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;pager.Parent" xml:space="preserve">
+    <value>panelFooter</value>
+  </data>
+  <data name="&gt;&gt;tblHeader.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="MaKhongMoCuaColumn.HeaderText" xml:space="preserve">
+    <value>Nhóm</value>
+  </data>
   <data name="&gt;&gt;chkGomNhom.Type" xml:space="preserve">
     <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
@@ -569,14 +818,20 @@
   <data name="&gt;&gt;saveFileDialog1.Name" xml:space="preserve">
     <value>saveFileDialog1</value>
   </data>
-  <data name="Column2.Width" type="System.Int32, mscorlib">
-    <value>300</value>
+  <data name="&gt;&gt;cellKinh.Parent" xml:space="preserve">
+    <value>flowFilter</value>
   </data>
   <data name="&gt;&gt;btnXuatExcell.Name" xml:space="preserve">
     <value>btnXuatExcell</value>
   </data>
-  <data name="&gt;&gt;picKhuonMatDK.Type" xml:space="preserve">
-    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="&gt;&gt;lblRegisteredFace.Parent" xml:space="preserve">
+    <value>panelFaceTop</value>
+  </data>
+  <data name="cellHienThi.Location" type="System.Drawing.Point, System.Drawing">
+    <value>896, 6</value>
+  </data>
+  <data name="btnExport.TabIndex" type="System.Int32, mscorlib">
+    <value>22</value>
   </data>
   <data name="chkGomNhom.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
@@ -584,14 +839,20 @@
   <data name="lblThongTinDoiTuong.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
     <value>MiddleCenter</value>
   </data>
+  <data name="lblCameraKM.Location" type="System.Drawing.Point, System.Drawing">
+    <value>78, 11</value>
+  </data>
   <data name="&gt;&gt;label10.Type" xml:space="preserve">
     <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="lblSubtitleFace.Location" type="System.Drawing.Point, System.Drawing">
+    <value>1, 26</value>
   </data>
   <data name="btnHienChonTracking.Size" type="System.Drawing.Size, System.Drawing">
     <value>85, 42</value>
   </data>
   <data name="&gt;&gt;cbxSapXep.ZOrder" xml:space="preserve">
-    <value>20</value>
+    <value>1</value>
   </data>
   <data name="&gt;&gt;label12.Name" xml:space="preserve">
     <value>label12</value>
@@ -599,14 +860,23 @@
   <data name="&gt;&gt;btnTracking.Type" xml:space="preserve">
     <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
+  <data name="&gt;&gt;cellSapXep.ZOrder" xml:space="preserve">
+    <value>10</value>
+  </data>
   <data name="label1.Text" xml:space="preserve">
     <value>Đơn vị cảnh báo</value>
   </data>
   <data name="&gt;&gt;cbxSapXep.Type" xml:space="preserve">
     <value>System.Windows.Forms.ComboBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
+  <data name="&gt;&gt;btnSort.Parent" xml:space="preserve">
+    <value>flowFilter</value>
+  </data>
   <data name="cboKhauTrang.Location" type="System.Drawing.Point, System.Drawing">
     <value>90, 217</value>
+  </data>
+  <data name="&gt;&gt;txtTenNhanVien.ZOrder" xml:space="preserve">
+    <value>6</value>
   </data>
   <data name="panelXemAnh.Visible" type="System.Boolean, mscorlib">
     <value>False</value>
@@ -620,14 +890,26 @@
   <data name="label14.Text" xml:space="preserve">
     <value>Họ tên</value>
   </data>
+  <data name="&gt;&gt;panelFilter.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="btnSaveImage.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 38</value>
+  </data>
   <data name="toolStripPaging.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>None</value>
   </data>
   <data name="&gt;&gt;Column3.Name" xml:space="preserve">
     <value>Column3</value>
   </data>
+  <data name="lblDetectedFace.TabIndex" type="System.Int32, mscorlib">
+    <value>19</value>
+  </data>
   <data name="&gt;&gt;txtDonViCanCanhBao.Parent" xml:space="preserve">
-    <value>panel3</value>
+    <value>panelFaceTop</value>
+  </data>
+  <data name="&gt;&gt;menuSort.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ContextMenuStrip, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="btnTien.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
@@ -638,14 +920,14 @@
   <data name="txtDonViCanCanhBao.TabIndex" type="System.Int32, mscorlib">
     <value>138</value>
   </data>
-  <data name="btnDoiTuong.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>2, 3, 2, 3</value>
-  </data>
   <data name="&gt;&gt;IDEventColumn.Name" xml:space="preserve">
     <value>IDEventColumn</value>
   </data>
-  <data name="&gt;&gt;contextMenuStrip1.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ContextMenuStrip, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="&gt;&gt;picKhuonMatDK.Type" xml:space="preserve">
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="time.Location" type="System.Drawing.Point, System.Drawing">
+    <value>16, 10</value>
   </data>
   <data name="btnCopyAnh.Text" xml:space="preserve">
     <value>Copy ảnh</value>
@@ -657,10 +939,13 @@
     <value>239</value>
   </data>
   <data name="&gt;&gt;btnBatZoom.Parent" xml:space="preserve">
-    <value>panelViewAnh</value>
+    <value>tblActions</value>
   </data>
-  <data name="cboKinh.TabIndex" type="System.Int32, mscorlib">
-    <value>242</value>
+  <data name="panelFace.Location" type="System.Drawing.Point, System.Drawing">
+    <value>10, 279</value>
+  </data>
+  <data name="btnSort.TabIndex" type="System.Int32, mscorlib">
+    <value>21</value>
   </data>
   <data name="cbxHienThi.Items1" xml:space="preserve">
     <value>Khuôn mặt đăng ký</value>
@@ -671,17 +956,44 @@
   <data name="txtTenNhanVien.TabIndex" type="System.Int32, mscorlib">
     <value>20</value>
   </data>
+  <data name="&gt;&gt;cellCamera.Parent" xml:space="preserve">
+    <value>flowFilter</value>
+  </data>
   <data name="lblTieuDe.Text" xml:space="preserve">
     <value>KHUÔN MẶT PHÁT HIỆN</value>
   </data>
   <data name="&gt;&gt;dataGridView.Type" xml:space="preserve">
     <value>System.Windows.Forms.DataGridView, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
+  <data name="&gt;&gt;lblSubtitleFace.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="&gt;&gt;cellNhom.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="&gt;&gt;label7.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
   <data name="label12.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
-  <data name="cmiXoaDuLieu.Size" type="System.Drawing.Size, System.Drawing">
-    <value>160, 22</value>
+  <data name="panelPreview.TabIndex" type="System.Int32, mscorlib">
+    <value>19</value>
+  </data>
+  <data name="&gt;&gt;lblKeyCamera.Name" xml:space="preserve">
+    <value>lblKeyCamera</value>
+  </data>
+  <data name="&gt;&gt;miExportCsv.Name" xml:space="preserve">
+    <value>miExportCsv</value>
+  </data>
+  <data name="btnLast.ImageTransparentColor" type="System.Drawing.Color, System.Drawing">
+    <value>Magenta</value>
+  </data>
+  <data name="&gt;&gt;TimeColumn.Name" xml:space="preserve">
+    <value>TimeColumn</value>
+  </data>
+  <data name="&gt;&gt;menuExport.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ContextMenuStrip, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;chkGomNhom.Name" xml:space="preserve">
     <value>chkGomNhom</value>
@@ -689,14 +1001,17 @@
   <data name="TenNhanVienColumn.HeaderText" xml:space="preserve">
     <value>Họ tên</value>
   </data>
-  <data name="cboKinh.Size" type="System.Drawing.Size, System.Drawing">
-    <value>124, 24</value>
+  <data name="Column1.HeaderText" xml:space="preserve">
+    <value>File ảnh khuôn mặt</value>
+  </data>
+  <data name="chkXoaTam.TabIndex" type="System.Int32, mscorlib">
+    <value>240</value>
   </data>
   <data name="&gt;&gt;label2.ZOrder" xml:space="preserve">
-    <value>4</value>
+    <value>0</value>
   </data>
   <data name="&gt;&gt;cboKhauTrang.Parent" xml:space="preserve">
-    <value>panel2</value>
+    <value>cellKhauTrang</value>
   </data>
   <data name="&gt;&gt;MaKhongMoCuaColumn.Name" xml:space="preserve">
     <value>MaKhongMoCuaColumn</value>
@@ -704,8 +1019,26 @@
   <data name="&gt;&gt;chkGomNhom.ZOrder" xml:space="preserve">
     <value>6</value>
   </data>
+  <data name="&gt;&gt;lblTrangThaiKM.ZOrder" xml:space="preserve">
+    <value>7</value>
+  </data>
+  <data name="&gt;&gt;cmiKhoiPhuc.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;chkXoaTam.ZOrder" xml:space="preserve">
+    <value>7</value>
+  </data>
   <data name="btnFind.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
     <value>MiddleLeft</value>
+  </data>
+  <data name="panelBody.TabIndex" type="System.Int32, mscorlib">
+    <value>17</value>
+  </data>
+  <data name="flowFilter.TabIndex" type="System.Int32, mscorlib">
+    <value>2</value>
+  </data>
+  <data name="lblTrangThaiKM.Location" type="System.Drawing.Point, System.Drawing">
+    <value>78, 74</value>
   </data>
   <data name="BangEventColumn.Visible" type="System.Boolean, mscorlib">
     <value>False</value>
@@ -716,8 +1049,11 @@
   <data name="$this.AutoScaleDimensions" type="System.Drawing.SizeF, System.Drawing">
     <value>7, 16</value>
   </data>
+  <data name="&gt;&gt;tblHeader.Name" xml:space="preserve">
+    <value>tblHeader</value>
+  </data>
   <data name="&gt;&gt;picKhuonMat.ZOrder" xml:space="preserve">
-    <value>9</value>
+    <value>0</value>
   </data>
   <data name="&gt;&gt;btnTien.Name" xml:space="preserve">
     <value>btnTien</value>
@@ -728,26 +1064,47 @@
   <data name="label1.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
+  <data name="&gt;&gt;cellHienThi.Type" xml:space="preserve">
+    <value>System.Windows.Forms.FlowLayoutPanel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
   <data name="&gt;&gt;panel2.Parent" xml:space="preserve">
     <value>$this</value>
   </data>
   <data name="&gt;&gt;panel2.ZOrder" xml:space="preserve">
     <value>14</value>
   </data>
+  <data name="&gt;&gt;cellNhom.Parent" xml:space="preserve">
+    <value>flowFilter</value>
+  </data>
+  <data name="&gt;&gt;lblRegisteredFace.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
   <data name="&gt;&gt;btnFind.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
+  </data>
+  <data name="btnSaveImage.TabIndex" type="System.Int32, mscorlib">
+    <value>25</value>
   </data>
   <data name="cbxSapXep.Items" xml:space="preserve">
     <value>Thời gian giảm dần</value>
+  </data>
+  <data name="&gt;&gt;chkXoaTam.Parent" xml:space="preserve">
+    <value>flowFilter</value>
+  </data>
+  <data name="lblThoiGianKM.Location" type="System.Drawing.Point, System.Drawing">
+    <value>78, 32</value>
   </data>
   <data name="ChonColumn.HeaderText" xml:space="preserve">
     <value>Chọn</value>
   </data>
   <data name="&gt;&gt;label10.ZOrder" xml:space="preserve">
-    <value>4</value>
+    <value>7</value>
   </data>
   <data name="panel3.Location" type="System.Drawing.Point, System.Drawing">
     <value>352, 2</value>
+  </data>
+  <data name="tablePreview.TabIndex" type="System.Int32, mscorlib">
+    <value>20</value>
   </data>
   <data name="lblTotal.Size" type="System.Drawing.Size, System.Drawing">
     <value>91, 16</value>
@@ -756,10 +1113,13 @@
     <value>cbxHienThi</value>
   </data>
   <data name="&gt;&gt;txtVuViec.Parent" xml:space="preserve">
-    <value>panel3</value>
+    <value>panelFaceTop</value>
   </data>
   <data name="btnCopyAnh.Location" type="System.Drawing.Point, System.Drawing">
     <value>1166, 3</value>
+  </data>
+  <data name="lblRegisteredFace.TabIndex" type="System.Int32, mscorlib">
+    <value>45</value>
   </data>
   <data name="toolStripPaging.Location" type="System.Drawing.Point, System.Drawing">
     <value>3, 654</value>
@@ -769,6 +1129,9 @@
   </data>
   <data name="panel3.TabIndex" type="System.Int32, mscorlib">
     <value>129</value>
+  </data>
+  <data name="&gt;&gt;btnExport.Name" xml:space="preserve">
+    <value>btnExport</value>
   </data>
   <data name="btnFind.Location" type="System.Drawing.Point, System.Drawing">
     <value>90, 254</value>
@@ -782,8 +1145,8 @@
   <data name="lblThongTinDoiTuong.TabIndex" type="System.Int32, mscorlib">
     <value>107</value>
   </data>
-  <data name="btnHienChonTracking.Enabled" type="System.Boolean, mscorlib">
-    <value>False</value>
+  <data name="cboKinh.TabIndex" type="System.Int32, mscorlib">
+    <value>242</value>
   </data>
   <data name="btnDoiTuong.Size" type="System.Drawing.Size, System.Drawing">
     <value>30, 23</value>
@@ -794,8 +1157,23 @@
   <data name="&gt;&gt;panelViewAnh.Name" xml:space="preserve">
     <value>panelViewAnh</value>
   </data>
+  <data name="&gt;&gt;lblGpsKM.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
   <data name="picKhuonMat.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>2, 4, 2, 4</value>
+  </data>
+  <data name="&gt;&gt;cboNhom.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ComboBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;cellKhauTrang.Name" xml:space="preserve">
+    <value>cellKhauTrang</value>
+  </data>
+  <data name="lblBadgeFace.Location" type="System.Drawing.Point, System.Drawing">
+    <value>1, 46</value>
+  </data>
+  <data name="&gt;&gt;tablePreview.ZOrder" xml:space="preserve">
+    <value>0</value>
   </data>
   <data name="btnFind.Size" type="System.Drawing.Size, System.Drawing">
     <value>191, 34</value>
@@ -803,17 +1181,29 @@
   <data name="btnCopyAnhGoc.Text" xml:space="preserve">
     <value>Copy ảnh gốc</value>
   </data>
-  <data name="&gt;&gt;label4.Name" xml:space="preserve">
-    <value>label4</value>
+  <data name="cellKinh.Location" type="System.Drawing.Point, System.Drawing">
+    <value>754, 6</value>
   </data>
   <data name="&gt;&gt;txtBietDanh.ZOrder" xml:space="preserve">
-    <value>0</value>
+    <value>8</value>
   </data>
   <data name="btnLui.Size" type="System.Drawing.Size, System.Drawing">
     <value>49, 42</value>
   </data>
+  <data name="tblHeader.Location" type="System.Drawing.Point, System.Drawing">
+    <value>10, 133</value>
+  </data>
+  <data name="&gt;&gt;panelFooter.Name" xml:space="preserve">
+    <value>panelFooter</value>
+  </data>
+  <data name="&gt;&gt;panelFace.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
   <data name="toolStripButton2.Text" xml:space="preserve">
     <value>2</value>
+  </data>
+  <data name="&gt;&gt;btnDetail.Parent" xml:space="preserve">
+    <value>tblActions</value>
   </data>
   <data name="DonViCanCanhBaoColumn.HeaderText" xml:space="preserve">
     <value>Điện thoại</value>
@@ -824,8 +1214,14 @@
   <data name="cboNhom.Size" type="System.Drawing.Size, System.Drawing">
     <value>190, 24</value>
   </data>
+  <data name="&gt;&gt;cellCamera.Name" xml:space="preserve">
+    <value>cellCamera</value>
+  </data>
   <data name="&gt;&gt;panelXemAnh.Type" xml:space="preserve">
     <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="picLoading.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>2, 3, 2, 3</value>
   </data>
   <data name="Column3.HeaderText" xml:space="preserve">
     <value>IP máy xử lý</value>
@@ -851,6 +1247,9 @@
   <data name="picKhuonMatDK.Location" type="System.Drawing.Point, System.Drawing">
     <value>35, 33</value>
   </data>
+  <data name="panelFilter.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
   <data name="&gt;&gt;label3.Name" xml:space="preserve">
     <value>label3</value>
   </data>
@@ -858,19 +1257,28 @@
     <value>105, 295</value>
   </data>
   <data name="&gt;&gt;picAnh.Parent" xml:space="preserve">
-    <value>panelViewAnh</value>
+    <value>tablePreview</value>
   </data>
   <data name="toolStripPaging.BackgroundImageLayout" type="System.Windows.Forms.ImageLayout, System.Windows.Forms">
     <value>None</value>
   </data>
-  <data name="&gt;&gt;btnForward.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ToolStripButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="btnBatZoom.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Arial, 9pt</value>
   </data>
   <data name="txtTenNhanVien.Size" type="System.Drawing.Size, System.Drawing">
     <value>234, 23</value>
   </data>
+  <data name="&gt;&gt;lblKeyTrangThai.ZOrder" xml:space="preserve">
+    <value>6</value>
+  </data>
   <data name="picAnh.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>2, 4, 2, 4</value>
+  </data>
+  <data name="panelFooter.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 716</value>
+  </data>
+  <data name="&gt;&gt;tblInfo.Name" xml:space="preserve">
+    <value>tblInfo</value>
   </data>
   <data name="btnCopyAnhGoc.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top, Right</value>
@@ -884,23 +1292,32 @@
   <data name="picKhuonMatDK.Size" type="System.Drawing.Size, System.Drawing">
     <value>125, 141</value>
   </data>
+  <data name="&gt;&gt;cellKhauTrang.Parent" xml:space="preserve">
+    <value>flowFilter</value>
+  </data>
   <data name="&gt;&gt;panel2.Name" xml:space="preserve">
     <value>panel2</value>
   </data>
-  <data name="&gt;&gt;toolStripButton5.Name" xml:space="preserve">
-    <value>toolStripButton5</value>
-  </data>
   <data name="label12.Size" type="System.Drawing.Size, System.Drawing">
     <value>53, 16</value>
+  </data>
+  <data name="lblKeyCamera.Location" type="System.Drawing.Point, System.Drawing">
+    <value>10, 11</value>
+  </data>
+  <data name="lblGpsKM.Location" type="System.Drawing.Point, System.Drawing">
+    <value>78, 53</value>
   </data>
   <data name="&gt;&gt;TrangThaiColumn.Type" xml:space="preserve">
     <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;cbxHienThi.ZOrder" xml:space="preserve">
-    <value>14</value>
+    <value>1</value>
   </data>
-  <data name="dataGridView.Location" type="System.Drawing.Point, System.Drawing">
-    <value>3, 339</value>
+  <data name="&gt;&gt;lblTrangThaiKM.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;btnCopyAnhGoc.Parent" xml:space="preserve">
+    <value>$this</value>
   </data>
   <data name="&gt;&gt;panel3.Type" xml:space="preserve">
     <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
@@ -908,8 +1325,11 @@
   <data name="label14.Size" type="System.Drawing.Size, System.Drawing">
     <value>48, 16</value>
   </data>
+  <data name="&gt;&gt;cellTenNhanVienTimKiem.Type" xml:space="preserve">
+    <value>System.Windows.Forms.FlowLayoutPanel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
   <data name="&gt;&gt;btnDoiTuong.ZOrder" xml:space="preserve">
-    <value>10</value>
+    <value>1</value>
   </data>
   <data name="VuViecColumn.HeaderText" xml:space="preserve">
     <value>Email</value>
@@ -923,14 +1343,20 @@
   <data name="lblThongTinDoiTuong.Text" xml:space="preserve">
     <value>THÔNG TIN ĐỐI TƯỢNG</value>
   </data>
-  <data name="picAnh.Size" type="System.Drawing.Size, System.Drawing">
-    <value>588, 648</value>
+  <data name="&gt;&gt;cellHienThi.Parent" xml:space="preserve">
+    <value>flowFilter</value>
   </data>
   <data name="&gt;&gt;txtBietDanh.Parent" xml:space="preserve">
-    <value>panel3</value>
+    <value>panelFaceTop</value>
   </data>
   <data name="label2.Text" xml:space="preserve">
     <value>Nhóm</value>
+  </data>
+  <data name="&gt;&gt;tblInfo.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;tablePreview.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TableLayoutPanel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="toolStripButton5.Text" xml:space="preserve">
     <value>5</value>
@@ -938,8 +1364,17 @@
   <data name="picLoading.Location" type="System.Drawing.Point, System.Drawing">
     <value>254, 431</value>
   </data>
-  <data name="&gt;&gt;txtTenNhanVien.Name" xml:space="preserve">
-    <value>txtTenNhanVien</value>
+  <data name="&gt;&gt;cellNhom.Name" xml:space="preserve">
+    <value>cellNhom</value>
+  </data>
+  <data name="&gt;&gt;lblRegisteredFace.Name" xml:space="preserve">
+    <value>lblRegisteredFace</value>
+  </data>
+  <data name="&gt;&gt;lblKeyTrangThai.Name" xml:space="preserve">
+    <value>lblKeyTrangThai</value>
+  </data>
+  <data name="flowFilter.Location" type="System.Drawing.Point, System.Drawing">
+    <value>16, 96</value>
   </data>
   <data name="picKhuonMat.Size" type="System.Drawing.Size, System.Drawing">
     <value>125, 141</value>
@@ -971,14 +1406,32 @@
   <data name="btnTien.Text" xml:space="preserve">
     <value> Tiến  &gt;&gt;</value>
   </data>
+  <data name="&gt;&gt;lblGpsKM.Parent" xml:space="preserve">
+    <value>tblInfo</value>
+  </data>
+  <data name="cellKhauTrang.TabIndex" type="System.Int32, mscorlib">
+    <value>3</value>
+  </data>
   <data name="label14.TabIndex" type="System.Int32, mscorlib">
     <value>19</value>
+  </data>
+  <data name="btnSort.Location" type="System.Drawing.Point, System.Drawing">
+    <value>1408, 26</value>
+  </data>
+  <data name="&gt;&gt;lblRegisteredFace.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="btnLui.Text" xml:space="preserve">
     <value> Lùi   &lt;&lt;</value>
   </data>
+  <data name="lblKeyGps.TabIndex" type="System.Int32, mscorlib">
+    <value>4</value>
+  </data>
   <data name="lblTieuDe.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
     <value>MiddleCenter</value>
+  </data>
+  <data name="panelTimKiem.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 20</value>
   </data>
   <data name="label7.Font" type="System.Drawing.Font, System.Drawing">
     <value>Arial, 10pt</value>
@@ -992,17 +1445,23 @@
   <data name="&gt;&gt;TenNhanVienColumn.Name" xml:space="preserve">
     <value>TenNhanVienColumn</value>
   </data>
+  <data name="tblInfo.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
+  </data>
   <data name="&gt;&gt;btnLast.Name" xml:space="preserve">
     <value>btnLast</value>
   </data>
   <data name="&gt;&gt;label10.Parent" xml:space="preserve">
-    <value>panel3</value>
+    <value>panelFaceTop</value>
   </data>
   <data name="&gt;&gt;NguoiXuLyColumn.Type" xml:space="preserve">
     <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;picLoading.Parent" xml:space="preserve">
     <value>$this</value>
+  </data>
+  <data name="&gt;&gt;lblKeyGps.Name" xml:space="preserve">
+    <value>lblKeyGps</value>
   </data>
   <data name="picAnh.SizeMode" type="System.Windows.Forms.PictureBoxSizeMode, System.Windows.Forms">
     <value>StretchImage</value>
@@ -1013,8 +1472,26 @@
   <data name="&gt;&gt;DateColumn.Name" xml:space="preserve">
     <value>DateColumn</value>
   </data>
+  <data name="tblActions.LayoutSettings" type="System.Windows.Forms.TableLayoutSettings, System.Windows.Forms">
+    <value>&lt;?xml version="1.0" encoding="utf-16"?&gt;&lt;TableLayoutSettings&gt;&lt;Controls&gt;&lt;Control Name="btnVmsVideo" Row="0" RowSpan="1" Column="0" ColumnSpan="2" /&gt;&lt;Control Name="btnSaveImage" Row="1" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="btnBatZoom" Row="1" RowSpan="1" Column="1" ColumnSpan="1" /&gt;&lt;Control Name="btnDetail" Row="2" RowSpan="1" Column="0" ColumnSpan="2" /&gt;&lt;/Controls&gt;&lt;Columns Styles="Percent,50,Percent,50" /&gt;&lt;Rows Styles="AutoSize,0,AutoSize,0,AutoSize,0" /&gt;&lt;/TableLayoutSettings&gt;</value>
+  </data>
+  <data name="&gt;&gt;cellKinh.Type" xml:space="preserve">
+    <value>System.Windows.Forms.FlowLayoutPanel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
   <data name="&gt;&gt;label7.ZOrder" xml:space="preserve">
-    <value>13</value>
+    <value>0</value>
+  </data>
+  <data name="tblHeader.TabIndex" type="System.Int32, mscorlib">
+    <value>1</value>
+  </data>
+  <data name="&gt;&gt;lblCameraKM.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="cellSapXep.Location" type="System.Drawing.Point, System.Drawing">
+    <value>1532, 6</value>
+  </data>
+  <data name="&gt;&gt;pager.ZOrder" xml:space="preserve">
+    <value>0</value>
   </data>
   <data name="&gt;&gt;cmiXacNhanXuLy.Type" xml:space="preserve">
     <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
@@ -1029,13 +1506,13 @@
     <value>200</value>
   </data>
   <data name="&gt;&gt;txtTenNhanVien.Parent" xml:space="preserve">
-    <value>panel3</value>
+    <value>panelFaceTop</value>
   </data>
   <data name="&gt;&gt;label10.Name" xml:space="preserve">
     <value>label10</value>
   </data>
-  <data name="txtVuViec.Location" type="System.Drawing.Point, System.Drawing">
-    <value>76, 234</value>
+  <data name="&gt;&gt;panelTimKiem.ZOrder" xml:space="preserve">
+    <value>1</value>
   </data>
   <data name="panel2.TabIndex" type="System.Int32, mscorlib">
     <value>107</value>
@@ -1046,8 +1523,11 @@
   <data name="&gt;&gt;NguoiXuLyColumn.Name" xml:space="preserve">
     <value>NguoiXuLyColumn</value>
   </data>
-  <data name="&gt;&gt;cbxSapXep.Name" xml:space="preserve">
-    <value>cbxSapXep</value>
+  <data name="&gt;&gt;panelFaceTop.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;btnTien.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;toolStripPaging.Type" xml:space="preserve">
     <value>System.Windows.Forms.ToolStrip, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
@@ -1055,11 +1535,14 @@
   <data name="&gt;&gt;cboKhauTrang.Type" xml:space="preserve">
     <value>System.Windows.Forms.ComboBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="&gt;&gt;panelViewAnh.Parent" xml:space="preserve">
-    <value>$this</value>
+  <data name="panelViewAnh.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Bottom, Left, Right</value>
   </data>
   <data name="&gt;&gt;Column2.Type" xml:space="preserve">
     <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="chkXoaTam.Location" type="System.Drawing.Point, System.Drawing">
+    <value>1198, 30</value>
   </data>
   <data name="&gt;&gt;btnVideo.Type" xml:space="preserve">
     <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
@@ -1073,6 +1556,9 @@
   <data name="label7.Size" type="System.Drawing.Size, System.Drawing">
     <value>57, 16</value>
   </data>
+  <data name="&gt;&gt;panelPreview.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
   <data name="&gt;&gt;Column1.Name" xml:space="preserve">
     <value>Column1</value>
   </data>
@@ -1082,11 +1568,23 @@
   <data name="btnVideo.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
     <value>MiddleLeft</value>
   </data>
+  <data name="&gt;&gt;lblKeyGhiChu.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lblGpsKM.ZOrder" xml:space="preserve">
+    <value>5</value>
+  </data>
   <data name="picKhuonMatDK.TabIndex" type="System.Int32, mscorlib">
     <value>44</value>
   </data>
+  <data name="panelFooter.TabIndex" type="System.Int32, mscorlib">
+    <value>27</value>
+  </data>
   <data name="cboKhauTrang.Size" type="System.Drawing.Size, System.Drawing">
     <value>72, 24</value>
+  </data>
+  <data name="&gt;&gt;tblActions.Name" xml:space="preserve">
+    <value>tblActions</value>
   </data>
   <data name="panelViewAnh.TabIndex" type="System.Int32, mscorlib">
     <value>271</value>
@@ -1101,10 +1599,13 @@
     <value>45</value>
   </data>
   <data name="&gt;&gt;btnBatZoom.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
+  </data>
+  <data name="&gt;&gt;miExportPdf.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;lblTotal.ZOrder" xml:space="preserve">
-    <value>15</value>
+    <value>1</value>
   </data>
   <data name="btnXuatExcell.Font" type="System.Drawing.Font, System.Drawing">
     <value>Arial, 10pt</value>
@@ -1113,10 +1614,10 @@
     <value>Hiện chọn Tracking</value>
   </data>
   <data name="&gt;&gt;label3.Parent" xml:space="preserve">
-    <value>panel2</value>
+    <value>cellKhauTrang</value>
   </data>
   <data name="&gt;&gt;cboKinh.Parent" xml:space="preserve">
-    <value>panel2</value>
+    <value>cellKinh</value>
   </data>
   <data name="&gt;&gt;picKhuonMat.Name" xml:space="preserve">
     <value>picKhuonMat</value>
@@ -1142,14 +1643,23 @@
   <data name="toolStripButton4.Size" type="System.Drawing.Size, System.Drawing">
     <value>23, 22</value>
   </data>
+  <data name="&gt;&gt;tblActions.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
   <data name="lblTieuDe.Location" type="System.Drawing.Point, System.Drawing">
     <value>673, 2</value>
   </data>
   <data name="&gt;&gt;cboNhom.Name" xml:space="preserve">
     <value>cboNhom</value>
   </data>
+  <data name="btnVmsVideo.TabIndex" type="System.Int32, mscorlib">
+    <value>24</value>
+  </data>
+  <data name="&gt;&gt;contextMenuStrip1.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ContextMenuStrip, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
   <data name="&gt;&gt;btnHienChonTracking.ZOrder" xml:space="preserve">
-    <value>7</value>
+    <value>12</value>
   </data>
   <data name="label5.Font" type="System.Drawing.Font, System.Drawing">
     <value>Arial, 10pt</value>
@@ -1158,16 +1668,16 @@
     <value>cbxCamera</value>
   </data>
   <data name="&gt;&gt;picAnh.Type" xml:space="preserve">
-    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>STM_KhaiThac_AnNinh.Controls.Reports.ZoomPictureBox, CMS-AIS_Client, Version=12.5.0.0, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="label5.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
-  <data name="label2.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
+  <data name="&gt;&gt;panelFooter.Parent" xml:space="preserve">
+    <value>$this</value>
   </data>
-  <data name="panel2.Location" type="System.Drawing.Point, System.Drawing">
-    <value>2, 2</value>
+  <data name="cboKinh.Size" type="System.Drawing.Size, System.Drawing">
+    <value>124, 24</value>
   </data>
   <data name="lblThongTinDoiTuong.Size" type="System.Drawing.Size, System.Drawing">
     <value>316, 28</value>
@@ -1178,20 +1688,35 @@
   <data name="toolStripButton1.Size" type="System.Drawing.Size, System.Drawing">
     <value>23, 22</value>
   </data>
+  <data name="&gt;&gt;lblSubtitleFace.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="panelFace.TabIndex" type="System.Int32, mscorlib">
+    <value>18</value>
+  </data>
   <data name="contextMenuStrip1.Size" type="System.Drawing.Size, System.Drawing">
     <value>161, 70</value>
   </data>
   <data name="picAnh.Location" type="System.Drawing.Point, System.Drawing">
     <value>0, 0</value>
   </data>
+  <data name="&gt;&gt;btnDetail.Type" xml:space="preserve">
+    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
+  </data>
   <data name="label5.Location" type="System.Drawing.Point, System.Drawing">
     <value>168, 220</value>
+  </data>
+  <data name="tblActions.TabIndex" type="System.Int32, mscorlib">
+    <value>19</value>
   </data>
   <data name="btnCopyAnh.TabIndex" type="System.Int32, mscorlib">
     <value>237</value>
   </data>
-  <data name="&gt;&gt;TimeColumn.Name" xml:space="preserve">
-    <value>TimeColumn</value>
+  <data name="cmiGhiChu.Text" xml:space="preserve">
+    <value>Ghi chú...</value>
+  </data>
+  <data name="&gt;&gt;lblKeyGhiChu.Parent" xml:space="preserve">
+    <value>tblInfo</value>
   </data>
   <data name="txtDonViCanCanhBao.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>2, 4, 2, 4</value>
@@ -1205,9 +1730,6 @@
   <data name="&gt;&gt;btnLast.Type" xml:space="preserve">
     <value>System.Windows.Forms.ToolStripButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="cboKhauTrang.Items1" xml:space="preserve">
-    <value>Có</value>
-  </data>
   <data name="&gt;&gt;lblTieuDe.ZOrder" xml:space="preserve">
     <value>12</value>
   </data>
@@ -1218,10 +1740,13 @@
     <value>11</value>
   </data>
   <data name="&gt;&gt;txtTenNhanVienTimKiem.ZOrder" xml:space="preserve">
-    <value>9</value>
+    <value>0</value>
   </data>
-  <data name="btnBatZoom.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Arial, 9pt</value>
+  <data name="&gt;&gt;btnDetail.Name" xml:space="preserve">
+    <value>btnDetail</value>
+  </data>
+  <data name="lblKeyCamera.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
   </data>
   <data name="btnLui.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
@@ -1232,8 +1757,11 @@
   <data name="btnCopyAnhGoc.Location" type="System.Drawing.Point, System.Drawing">
     <value>1072, 3</value>
   </data>
+  <data name="&gt;&gt;cellHienThi.ZOrder" xml:space="preserve">
+    <value>5</value>
+  </data>
   <data name="&gt;&gt;picKhuonMatDK.ZOrder" xml:space="preserve">
-    <value>1</value>
+    <value>2</value>
   </data>
   <data name="label7.TabIndex" type="System.Int32, mscorlib">
     <value>111</value>
@@ -1250,14 +1778,17 @@
   <data name="label12.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>2, 0, 2, 0</value>
   </data>
-  <data name="toolStripButton4.ImageTransparentColor" type="System.Drawing.Color, System.Drawing">
-    <value>Magenta</value>
+  <data name="btnLui.TabIndex" type="System.Int32, mscorlib">
+    <value>275</value>
+  </data>
+  <data name="&gt;&gt;time.ZOrder" xml:space="preserve">
+    <value>1</value>
   </data>
   <data name="&gt;&gt;cmiXoaDuLieu.Type" xml:space="preserve">
     <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;picAnh.ZOrder" xml:space="preserve">
-    <value>2</value>
+    <value>0</value>
   </data>
   <data name="&gt;&gt;VuViecColumn.Type" xml:space="preserve">
     <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
@@ -1268,6 +1799,9 @@
   <data name="label12.Location" type="System.Drawing.Point, System.Drawing">
     <value>4, 236</value>
   </data>
+  <data name="&gt;&gt;pager.Type" xml:space="preserve">
+    <value>STM_KhaiThac_AnNinh.Controls.Reports.ReportPager, CMS-AIS_Client, Version=12.5.0.0, Culture=neutral, PublicKeyToken=null</value>
+  </data>
   <data name="&gt;&gt;lblTotal.Name" xml:space="preserve">
     <value>lblTotal</value>
   </data>
@@ -1275,7 +1809,10 @@
     <value>344, 28</value>
   </data>
   <data name="&gt;&gt;txtTenNhanVienTimKiem.Parent" xml:space="preserve">
-    <value>panel2</value>
+    <value>panelTimKiem</value>
+  </data>
+  <data name="&gt;&gt;panelPreview.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="cboKinh.Items4" xml:space="preserve">
     <value>Không kính</value>
@@ -1295,14 +1832,23 @@
   <data name="label23.Location" type="System.Drawing.Point, System.Drawing">
     <value>19, 111</value>
   </data>
+  <data name="&gt;&gt;cellSapXep.Name" xml:space="preserve">
+    <value>cellSapXep</value>
+  </data>
   <data name="label1.Location" type="System.Drawing.Point, System.Drawing">
     <value>4, 263</value>
   </data>
   <data name="&gt;&gt;label1.Type" xml:space="preserve">
     <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
+  <data name="&gt;&gt;lblCameraKM.Parent" xml:space="preserve">
+    <value>tblInfo</value>
+  </data>
   <data name="label5.TabIndex" type="System.Int32, mscorlib">
     <value>243</value>
+  </data>
+  <data name="&gt;&gt;lblKeyTrangThai.Parent" xml:space="preserve">
+    <value>tblInfo</value>
   </data>
   <data name="txtVuViec.Size" type="System.Drawing.Size, System.Drawing">
     <value>234, 23</value>
@@ -1313,6 +1859,9 @@
   <data name="cmiXoaDuLieu.Text" xml:space="preserve">
     <value>Xóa thông tin</value>
   </data>
+  <data name="&gt;&gt;dataGridView.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
   <data name="IDEventColumn.Visible" type="System.Boolean, mscorlib">
     <value>False</value>
   </data>
@@ -1322,11 +1871,17 @@
   <data name="&gt;&gt;TimeColumn.Type" xml:space="preserve">
     <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
+  <data name="&gt;&gt;miExportPdf.Name" xml:space="preserve">
+    <value>miExportPdf</value>
+  </data>
   <data name="&gt;&gt;btnTien.Parent" xml:space="preserve">
     <value>$this</value>
   </data>
+  <data name="&gt;&gt;cellKhauTrang.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
   <data name="&gt;&gt;cboNhom.Parent" xml:space="preserve">
-    <value>panel2</value>
+    <value>cellNhom</value>
   </data>
   <data name="btnVideo.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>3, 4, 3, 4</value>
@@ -1338,10 +1893,13 @@
     <value>cmiXoaDuLieu</value>
   </data>
   <data name="&gt;&gt;btnCopyAnhGoc.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="label23.Font" type="System.Drawing.Font, System.Drawing">
     <value>Arial, 10pt</value>
+  </data>
+  <data name="&gt;&gt;panelFace.Name" xml:space="preserve">
+    <value>panelFace</value>
   </data>
   <data name="&gt;&gt;MaKhongMoCuaColumn.Type" xml:space="preserve">
     <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
@@ -1352,11 +1910,26 @@
   <data name="btnHienChonTracking.Font" type="System.Drawing.Font, System.Drawing">
     <value>Arial, 10pt</value>
   </data>
+  <data name="time.TabIndex" type="System.Int32, mscorlib">
+    <value>1</value>
+  </data>
+  <data name="&gt;&gt;panelBody.Name" xml:space="preserve">
+    <value>panelBody</value>
+  </data>
   <data name="&gt;&gt;toolStripButton1.Name" xml:space="preserve">
     <value>toolStripButton1</value>
   </data>
+  <data name="&gt;&gt;lblKeyThoiGian.Name" xml:space="preserve">
+    <value>lblKeyThoiGian</value>
+  </data>
+  <data name="&gt;&gt;time.Type" xml:space="preserve">
+    <value>STM_KhaiThac_AnNinh.Controls.Reports.TimeRangePicker, CMS-AIS_Client, Version=12.5.0.0, Culture=neutral, PublicKeyToken=null</value>
+  </data>
   <data name="cbxHienThi.Items" xml:space="preserve">
     <value>Tất cả khuôn mặt</value>
+  </data>
+  <data name="&gt;&gt;btnExport.Parent" xml:space="preserve">
+    <value>flowFilter</value>
   </data>
   <data name="&gt;&gt;DateColumn.Type" xml:space="preserve">
     <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
@@ -1368,7 +1941,7 @@
     <value>190, 24</value>
   </data>
   <data name="&gt;&gt;cbxCamera.Parent" xml:space="preserve">
-    <value>panel2</value>
+    <value>cellCamera</value>
   </data>
   <data name="TenCameraColumn.HeaderText" xml:space="preserve">
     <value>Tên camera</value>
@@ -1380,7 +1953,7 @@
     <value>23, 22</value>
   </data>
   <data name="&gt;&gt;label23.ZOrder" xml:space="preserve">
-    <value>8</value>
+    <value>0</value>
   </data>
   <data name="Column2.Visible" type="System.Boolean, mscorlib">
     <value>False</value>
@@ -1403,11 +1976,17 @@
   <data name="&gt;&gt;Column1.Type" xml:space="preserve">
     <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="&gt;&gt;picLoading.Type" xml:space="preserve">
-    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="btnTien.Location" type="System.Drawing.Point, System.Drawing">
+    <value>54, 295</value>
   </data>
   <data name="cbxCamera.TabIndex" type="System.Int32, mscorlib">
     <value>112</value>
+  </data>
+  <data name="miExportCsv.Size" type="System.Drawing.Size, System.Drawing">
+    <value>132, 22</value>
+  </data>
+  <data name="&gt;&gt;lblKeyGhiChu.ZOrder" xml:space="preserve">
+    <value>8</value>
   </data>
   <data name="&gt;&gt;btnBackward.Name" xml:space="preserve">
     <value>btnBackward</value>
@@ -1416,7 +1995,7 @@
     <value>21</value>
   </data>
   <data name="&gt;&gt;btnFind.ZOrder" xml:space="preserve">
-    <value>7</value>
+    <value>8</value>
   </data>
   <data name="btnTien.Size" type="System.Drawing.Size, System.Drawing">
     <value>49, 42</value>
@@ -1424,11 +2003,14 @@
   <data name="&gt;&gt;label2.Type" xml:space="preserve">
     <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="&gt;&gt;picAnh.Name" xml:space="preserve">
-    <value>picAnh</value>
+  <data name="&gt;&gt;picKhuonMat.Parent" xml:space="preserve">
+    <value>panelFaceTop</value>
   </data>
   <data name="&gt;&gt;lblThongTinDoiTuong.Parent" xml:space="preserve">
-    <value>panel3</value>
+    <value>panelFaceTop</value>
+  </data>
+  <data name="&gt;&gt;cellNhom.Type" xml:space="preserve">
+    <value>System.Windows.Forms.FlowLayoutPanel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="IDEventColumn.HeaderText" xml:space="preserve">
     <value>IDEvent</value>
@@ -1442,17 +2024,26 @@
   <data name="&gt;&gt;txtVuViec.Name" xml:space="preserve">
     <value>txtVuViec</value>
   </data>
-  <data name="lblThongTinDoiTuong.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 0</value>
+  <data name="&gt;&gt;lblDetectedFace.Parent" xml:space="preserve">
+    <value>panelFaceTop</value>
   </data>
   <data name="txtVuViec.TabIndex" type="System.Int32, mscorlib">
     <value>134</value>
+  </data>
+  <data name="&gt;&gt;btnHienChonTracking.Parent" xml:space="preserve">
+    <value>flowFilter</value>
   </data>
   <data name="IDColumn.HeaderText" xml:space="preserve">
     <value>STT</value>
   </data>
   <data name="label12.TabIndex" type="System.Int32, mscorlib">
     <value>133</value>
+  </data>
+  <data name="&gt;&gt;panelFooter.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="cellNhom.Location" type="System.Drawing.Point, System.Drawing">
+    <value>460, 6</value>
   </data>
   <data name="cboNhom.TabIndex" type="System.Int32, mscorlib">
     <value>240</value>
@@ -1464,13 +2055,19 @@
     <value>Magenta</value>
   </data>
   <data name="&gt;&gt;label2.Parent" xml:space="preserve">
-    <value>panel2</value>
+    <value>cellNhom</value>
+  </data>
+  <data name="&gt;&gt;flowTitle.Type" xml:space="preserve">
+    <value>System.Windows.Forms.FlowLayoutPanel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="btnHienChonTracking.Enabled" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="cmiKhoiPhuc.Size" type="System.Drawing.Size, System.Drawing">
+    <value>160, 22</value>
   </data>
   <data name="label11.Size" type="System.Drawing.Size, System.Drawing">
     <value>54, 16</value>
-  </data>
-  <data name="btnTien.Location" type="System.Drawing.Point, System.Drawing">
-    <value>54, 295</value>
   </data>
   <data name="txtBietDanh.TabIndex" type="System.Int32, mscorlib">
     <value>139</value>
@@ -1478,17 +2075,26 @@
   <data name="picKhuonMatDK.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>2, 4, 2, 4</value>
   </data>
+  <data name="&gt;&gt;cellSapXep.Parent" xml:space="preserve">
+    <value>flowFilter</value>
+  </data>
   <data name="&gt;&gt;btnTracking.ZOrder" xml:space="preserve">
-    <value>8</value>
+    <value>13</value>
   </data>
   <data name="cbxCamera.Items" xml:space="preserve">
     <value>Tất cả</value>
   </data>
-  <data name="btnLui.TabIndex" type="System.Int32, mscorlib">
-    <value>275</value>
+  <data name="&gt;&gt;txtTenNhanVienTimKiem.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="cellKinh.TabIndex" type="System.Int32, mscorlib">
+    <value>4</value>
   </data>
   <data name="btnCopyAnhGoc.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
+  </data>
+  <data name="lblKeyGhiChu.Location" type="System.Drawing.Point, System.Drawing">
+    <value>10, 95</value>
   </data>
   <data name="&gt;&gt;btnLui.ZOrder" xml:space="preserve">
     <value>2</value>
@@ -1505,8 +2111,11 @@
   <data name="&gt;&gt;IDColumn.Name" xml:space="preserve">
     <value>IDColumn</value>
   </data>
-  <data name="&gt;&gt;label7.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="label2.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="&gt;&gt;panelFaceTop.Name" xml:space="preserve">
+    <value>panelFaceTop</value>
   </data>
   <data name="btnBatZoom.Size" type="System.Drawing.Size, System.Drawing">
     <value>75, 31</value>
@@ -1517,17 +2126,23 @@
   <data name="&gt;&gt;toolStripPaging.Name" xml:space="preserve">
     <value>toolStripPaging</value>
   </data>
+  <data name="&gt;&gt;flowTitle.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
   <data name="btnFind.Font" type="System.Drawing.Font, System.Drawing">
     <value>Arial, 10pt, style=Bold</value>
   </data>
-  <data name="picLoading.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>2, 3, 2, 3</value>
+  <data name="&gt;&gt;btnVmsVideo.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="lblKeyTrangThai.Location" type="System.Drawing.Point, System.Drawing">
+    <value>10, 74</value>
   </data>
   <data name="&gt;&gt;DonViCanCanhBaoColumn.Name" xml:space="preserve">
     <value>DonViCanCanhBaoColumn</value>
   </data>
   <data name="&gt;&gt;label23.Parent" xml:space="preserve">
-    <value>panel2</value>
+    <value>cellTenNhanVienTimKiem</value>
   </data>
   <data name="&gt;&gt;lblTieuDe.Parent" xml:space="preserve">
     <value>$this</value>
@@ -1541,8 +2156,17 @@
   <data name="panel3.Size" type="System.Drawing.Size, System.Drawing">
     <value>318, 292</value>
   </data>
+  <data name="&gt;&gt;tblActions.Parent" xml:space="preserve">
+    <value>tablePreview</value>
+  </data>
   <data name="&gt;&gt;label23.Name" xml:space="preserve">
     <value>label23</value>
+  </data>
+  <data name="lblGpsKM.TabIndex" type="System.Int32, mscorlib">
+    <value>5</value>
+  </data>
+  <data name="tblHeader.LayoutSettings" type="System.Windows.Forms.TableLayoutSettings, System.Windows.Forms">
+    <value>&lt;?xml version="1.0" encoding="utf-16"?&gt;&lt;TableLayoutSettings&gt;&lt;Controls&gt;&lt;Control Name="panelFaceTop" Row="0" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="flowTitle" Row="0" RowSpan="1" Column="1" ColumnSpan="1" /&gt;&lt;/Controls&gt;&lt;Columns Styles="AutoSize,0,Percent,100" /&gt;&lt;Rows Styles="AutoSize,0" /&gt;&lt;/TableLayoutSettings&gt;</value>
   </data>
   <data name="&gt;&gt;label11.Type" xml:space="preserve">
     <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
@@ -1553,20 +2177,35 @@
   <data name="&gt;&gt;IDColumn.Type" xml:space="preserve">
     <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
+  <data name="&gt;&gt;lblBadgeFace.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
   <data name="cbxCamera.Font" type="System.Drawing.Font, System.Drawing">
     <value>Arial, 10pt</value>
   </data>
-  <data name="&gt;&gt;btnFind.Parent" xml:space="preserve">
-    <value>panel2</value>
+  <data name="panelPreview.Location" type="System.Drawing.Point, System.Drawing">
+    <value>808, 0</value>
   </data>
-  <data name="lblTotal.Location" type="System.Drawing.Point, System.Drawing">
-    <value>355, 299</value>
+  <data name="&gt;&gt;btnFind.Parent" xml:space="preserve">
+    <value>flowFilter</value>
+  </data>
+  <data name="&gt;&gt;VuViecColumn.Name" xml:space="preserve">
+    <value>VuViecColumn</value>
   </data>
   <data name="btnBatZoom.Text" xml:space="preserve">
     <value>Bật Zoom</value>
   </data>
+  <data name="&gt;&gt;lblBadgeFace.Name" xml:space="preserve">
+    <value>lblBadgeFace</value>
+  </data>
+  <data name="cellTenNhanVienTimKiem.Location" type="System.Drawing.Point, System.Drawing">
+    <value>212, 6</value>
+  </data>
   <data name="btnBatZoom.Location" type="System.Drawing.Point, System.Drawing">
     <value>3, 3</value>
+  </data>
+  <data name="&gt;&gt;time.Parent" xml:space="preserve">
+    <value>panelFilter</value>
   </data>
   <data name="btnBackward.Size" type="System.Drawing.Size, System.Drawing">
     <value>23, 22</value>
@@ -1577,14 +2216,23 @@
   <data name="&gt;&gt;lblDieuKienTimKiem.Name" xml:space="preserve">
     <value>lblDieuKienTimKiem</value>
   </data>
+  <data name="lblTotal.Location" type="System.Drawing.Point, System.Drawing">
+    <value>355, 299</value>
+  </data>
   <data name="btnForward.Text" xml:space="preserve">
     <value>...</value>
   </data>
   <data name="picLoading.Visible" type="System.Boolean, mscorlib">
     <value>False</value>
   </data>
+  <data name="miExportPdf.Size" type="System.Drawing.Size, System.Drawing">
+    <value>132, 22</value>
+  </data>
   <data name="label4.Size" type="System.Drawing.Size, System.Drawing">
     <value>58, 16</value>
+  </data>
+  <data name="&gt;&gt;picLoading.Type" xml:space="preserve">
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;label1.Name" xml:space="preserve">
     <value>label1</value>
@@ -1592,20 +2240,29 @@
   <data name="lblTieuDe.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top, Left, Right</value>
   </data>
+  <data name="&gt;&gt;lblTitleFace.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lblTitleFace.Name" xml:space="preserve">
+    <value>lblTitleFace</value>
+  </data>
   <data name="toolStripButton1.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
-        vAAADrwBlbxySQAAAgNJREFUOE+lkutLk2EYxvePhJaHShFBUTEPiCieQOmDiEZgrEbpYGiCQxkqA80I
-        RUkUEZ0YRMS+DDI70MkTmzJnDc8iU8QT2mAEItnle90wHwTDyBduXnie5/rd133Q4ZKfAJqHFs9E08A8
-        zD1emDpmYXjqRlnTFIrMk8iuGkNaxWekGEaQrHecBfw+/vPXODw6hj9whN2fh/Bt/8LSRgA3cxr/DeBZ
-        9kvmTNMoHGNbIrYN+3Aj23IxgJkpds0doP3VstgmsNexhutZ9QrAms8T0zYzU5xXM46kcjsmvfvoeL2i
-        AeoUgA07T8yaaZuZKab1rzN74jgys1YB2O2gmBZzH49LODXrrJlnzEzxe9cOLH1ziMioVgCOiuIFX0CE
-        Q+/WYf+yieiCFrRp9tkwxnP7Kt5MbKGm6wfC000KwDlTXNLgEvHMkh+Db32o7fYivtQm1l9+3IBOp5P7
-        yjYPwlKNCsAluWudxgvtknb5t9oWcL/VLU2Mvd2JFq3uqs7vAtE/ceNayiMF4KiYMSjmY2O7B4Ua+NaD
-        YQGEJumRbvyG1IcfBHI12aAAXM8R57aIWTNrLLY4tfNPiCvpR1SeVeu6WWzHFD6THSDwFMDdpmUG62NJ
-        PKM4Or9ZxBxb8H8l7g5CEu8pAOfM3WanSeeS8CFHxW4zM2umbWamOCShXAH+/wNOANABIDUxWnDPAAAA
-        AElFTkSuQmCC
+        vAAADrwBlbxySQAAAgVJREFUOE+lku1LU2EYxs8/EmaaVhKCoeIrMZTUQPGDiIpgrIbZYGiCoxglA60I
+        RVEUEZ1MEIl9GeRLhVppY1PmyrHUFTFFfEMdjEAku+S6wR4Fo8AH7nPgnOf63df9ouGcR+Ojyb50Khr7
+        v8Lc7Yep7TMML7wob5xFkdmF3NppZNVMIsMwhjS98zTg1+Hvv8b+wSHCkQNs7e0jtPETy6sRXL319P8A
+        vmBYMutMH+GcXhexbSSEK7mWfwOYmWJPYBetw0GxTWCP8wficx4rAGs+S0zbzExxfv0MUqsccPl30Pbq
+        G+JzHikAG3aWmDXTNjNTTOvv57fFcZyuQQHY7ZM15z2ckXAHdqVmfmNmit94NmHpDeDyzToF4KgoXgxF
+        RGgfX4Fjag0Jt5vRMhyUhjE6HN/x+tM66jsXEJttUgDOmeLSJx4Rzy+HMTAaQkOXHzfKbGJ96N0qNE2T
+        /w9afIjJNCoAl6TSOofB8RWxy7fVtoi7z73SxMTidjTbl1Db/kUg+mdeXMq4rwAcFTMei3nZ2OpDodmF
+        9HsjAriYqke28QMyq98KJDrNoABczzH3hohZM2sssbiRVTOBpNI+XMu3Ik5nFtvXC1/KDhD4B8DdpmUG
+        62NJ/EZxQkGTiDm24/eFpApEpdxRAM6Zu81Ok84l4UWOit1mZtZM28xMcVRylQKc5xwB0AEgNdcTWfMA
+        AAAASUVORK5CYII=
 </value>
+  </data>
+  <data name="pager.TabIndex" type="System.Int32, mscorlib">
+    <value>28</value>
   </data>
   <data name="lblDieuKienTimKiem.Text" xml:space="preserve">
     <value>ĐIỀU KIỆN TÌM KIẾM</value>
@@ -1613,17 +2270,35 @@
   <data name="&gt;&gt;btnTracking.Name" xml:space="preserve">
     <value>btnTracking</value>
   </data>
+  <data name="&gt;&gt;btnVmsVideo.Type" xml:space="preserve">
+    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
+  </data>
+  <data name="&gt;&gt;btnForward.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ToolStripButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;cellTenNhanVienTimKiem.Parent" xml:space="preserve">
+    <value>flowFilter</value>
+  </data>
+  <data name="lblKeyGhiChu.TabIndex" type="System.Int32, mscorlib">
+    <value>8</value>
+  </data>
   <data name="txtDonViCanCanhBao.Location" type="System.Drawing.Point, System.Drawing">
     <value>120, 260</value>
   </data>
+  <data name="lblGhiChuKM.Location" type="System.Drawing.Point, System.Drawing">
+    <value>78, 95</value>
+  </data>
   <data name="&gt;&gt;label1.ZOrder" xml:space="preserve">
-    <value>2</value>
+    <value>11</value>
   </data>
   <data name="&gt;&gt;btnXuatExcell.ZOrder" xml:space="preserve">
     <value>15</value>
   </data>
   <data name="&gt;&gt;lblThongTinDoiTuong.ZOrder" xml:space="preserve">
-    <value>7</value>
+    <value>4</value>
+  </data>
+  <data name="panelFace.LayoutSettings" type="System.Windows.Forms.TableLayoutSettings, System.Windows.Forms">
+    <value>&lt;?xml version="1.0" encoding="utf-16"?&gt;&lt;TableLayoutSettings&gt;&lt;Controls&gt;&lt;Control Name="tblInfo" Row="0" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;/Controls&gt;&lt;Columns Styles="Percent,100" /&gt;&lt;Rows Styles="AutoSize,0" /&gt;&lt;/TableLayoutSettings&gt;</value>
   </data>
   <data name="picAnh.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Fill</value>
@@ -1631,8 +2306,8 @@
   <data name="&gt;&gt;cbxHienThi.Type" xml:space="preserve">
     <value>System.Windows.Forms.ComboBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="label7.Location" type="System.Drawing.Point, System.Drawing">
-    <value>32, 82</value>
+  <data name="&gt;&gt;btnVmsVideo.Name" xml:space="preserve">
+    <value>btnVmsVideo</value>
   </data>
   <data name="toolStripButton3.ImageTransparentColor" type="System.Drawing.Color, System.Drawing">
     <value>Magenta</value>
@@ -1649,6 +2324,9 @@
   <data name="cbxSapXep.Size" type="System.Drawing.Size, System.Drawing">
     <value>190, 24</value>
   </data>
+  <data name="lblDetectedFace.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 120</value>
+  </data>
   <data name="&gt;&gt;ChonColumn.Name" xml:space="preserve">
     <value>ChonColumn</value>
   </data>
@@ -1656,22 +2334,34 @@
     <value>2, 3, 2, 3</value>
   </data>
   <data name="&gt;&gt;picKhuonMatDK.Parent" xml:space="preserve">
-    <value>panel3</value>
+    <value>panelFaceTop</value>
   </data>
   <data name="&gt;&gt;DonViCanCanhBaoColumn.Type" xml:space="preserve">
     <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lblBadgeFace.Parent" xml:space="preserve">
+    <value>flowTitle</value>
+  </data>
+  <data name="&gt;&gt;tablePreview.Parent" xml:space="preserve">
+    <value>panelPreview</value>
+  </data>
+  <data name="&gt;&gt;lblGhiChuKM.Name" xml:space="preserve">
+    <value>lblGhiChuKM</value>
   </data>
   <data name="label3.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
   <data name="&gt;&gt;cbxSapXep.Parent" xml:space="preserve">
-    <value>panel2</value>
+    <value>cellSapXep</value>
   </data>
   <data name="btnTracking.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
   </data>
   <data name="txtDonViCanCanhBao.Size" type="System.Drawing.Size, System.Drawing">
     <value>190, 23</value>
+  </data>
+  <data name="&gt;&gt;btnDetail.ZOrder" xml:space="preserve">
+    <value>3</value>
   </data>
   <data name="label14.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -1682,14 +2372,17 @@
   <data name="cbxHienThi.Size" type="System.Drawing.Size, System.Drawing">
     <value>190, 24</value>
   </data>
+  <data name="&gt;&gt;panelTimKiem.Type" xml:space="preserve">
+    <value>System.Windows.Forms.FlowLayoutPanel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
   <data name="btnCopyAnhGoc.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>3, 4, 3, 4</value>
   </data>
   <data name="btnDoiTuong.TabIndex" type="System.Int32, mscorlib">
     <value>230</value>
   </data>
-  <data name="panelViewAnh.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
-    <value>Top, Bottom, Left, Right</value>
+  <data name="&gt;&gt;btnSaveImage.Parent" xml:space="preserve">
+    <value>tblActions</value>
   </data>
   <data name="&gt;&gt;Column3.Type" xml:space="preserve">
     <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
@@ -1697,14 +2390,14 @@
   <data name="&gt;&gt;timkiemWorker.Name" xml:space="preserve">
     <value>timkiemWorker</value>
   </data>
+  <data name="cellTenNhanVienTimKiem.TabIndex" type="System.Int32, mscorlib">
+    <value>1</value>
+  </data>
   <data name="&gt;&gt;lblTotal.Type" xml:space="preserve">
     <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;chkGomNhom.Parent" xml:space="preserve">
-    <value>panel2</value>
-  </data>
-  <data name="btnLast.ImageTransparentColor" type="System.Drawing.Color, System.Drawing">
-    <value>Magenta</value>
+    <value>flowFilter</value>
   </data>
   <data name="&gt;&gt;saveFileDialog1.Type" xml:space="preserve">
     <value>System.Windows.Forms.SaveFileDialog, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
@@ -1715,17 +2408,26 @@
   <data name="&gt;&gt;label5.Type" xml:space="preserve">
     <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
+  <data name="lblRegisteredFace.Location" type="System.Drawing.Point, System.Drawing">
+    <value>104, 120</value>
+  </data>
   <data name="&gt;&gt;Column2.Name" xml:space="preserve">
     <value>Column2</value>
   </data>
   <data name="&gt;&gt;panelViewAnh.ZOrder" xml:space="preserve">
     <value>5</value>
   </data>
-  <data name="toolStripButton2.ImageTransparentColor" type="System.Drawing.Color, System.Drawing">
-    <value>Magenta</value>
+  <data name="lblGhiChuKM.TabIndex" type="System.Int32, mscorlib">
+    <value>9</value>
+  </data>
+  <data name="lblCameraKM.TabIndex" type="System.Int32, mscorlib">
+    <value>1</value>
   </data>
   <data name="&gt;&gt;btnTracking.Parent" xml:space="preserve">
-    <value>$this</value>
+    <value>flowFilter</value>
+  </data>
+  <data name="lblTitleFace.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
   </data>
   <data name="cbxSapXep.Items1" xml:space="preserve">
     <value>Thời gian tăng dần</value>
@@ -1736,20 +2438,35 @@
   <data name="btnLui.Location" type="System.Drawing.Point, System.Drawing">
     <value>3, 295</value>
   </data>
+  <data name="cellKhauTrang.Location" type="System.Drawing.Point, System.Drawing">
+    <value>632, 6</value>
+  </data>
   <data name="panelXemAnh.Location" type="System.Drawing.Point, System.Drawing">
     <value>0, 0</value>
   </data>
   <data name="cmiXacNhanXuLy.Size" type="System.Drawing.Size, System.Drawing">
     <value>160, 22</value>
   </data>
-  <data name="&gt;&gt;btnVideo.Name" xml:space="preserve">
-    <value>btnVideo</value>
+  <data name="lblTotal.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="&gt;&gt;cellHienThi.Name" xml:space="preserve">
+    <value>cellHienThi</value>
   </data>
   <data name="chkGomNhom.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
+  <data name="label10.TabIndex" type="System.Int32, mscorlib">
+    <value>135</value>
+  </data>
   <data name="btnVideo.Text" xml:space="preserve">
     <value>Video</value>
+  </data>
+  <data name="lblKeyThoiGian.Location" type="System.Drawing.Point, System.Drawing">
+    <value>10, 32</value>
+  </data>
+  <data name="cellHienThi.TabIndex" type="System.Int32, mscorlib">
+    <value>5</value>
   </data>
   <data name="label2.TabIndex" type="System.Int32, mscorlib">
     <value>241</value>
@@ -1772,11 +2489,14 @@
   <data name="&gt;&gt;panel3.Name" xml:space="preserve">
     <value>panel3</value>
   </data>
+  <data name="&gt;&gt;tblActions.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TableLayoutPanel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
   <data name="btnXuatExcell.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
   </data>
-  <data name="&gt;&gt;dataGridView.ZOrder" xml:space="preserve">
-    <value>16</value>
+  <data name="chkGomNhom.Size" type="System.Drawing.Size, System.Drawing">
+    <value>92, 20</value>
   </data>
   <data name="txtTenNhanVienTimKiem.Font" type="System.Drawing.Font, System.Drawing">
     <value>Arial, 10pt</value>
@@ -1799,11 +2519,17 @@
   <data name="&gt;&gt;panelViewAnh.Type" xml:space="preserve">
     <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
+  <data name="lblThoiGianKM.TabIndex" type="System.Int32, mscorlib">
+    <value>3</value>
+  </data>
   <data name="lblDieuKienTimKiem.TabIndex" type="System.Int32, mscorlib">
     <value>106</value>
   </data>
-  <data name="&gt;&gt;txtTenNhanVienTimKiem.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="&gt;&gt;menuSaveImage.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ContextMenuStrip, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;cellCamera.Type" xml:space="preserve">
+    <value>System.Windows.Forms.FlowLayoutPanel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;BietDanhColumn.Type" xml:space="preserve">
     <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
@@ -1811,8 +2537,20 @@
   <data name="btnCopyAnhGoc.Size" type="System.Drawing.Size, System.Drawing">
     <value>92, 24</value>
   </data>
+  <data name="flowTitle.Location" type="System.Drawing.Point, System.Drawing">
+    <value>452, 37</value>
+  </data>
+  <data name="&gt;&gt;lblTrangThaiKM.Parent" xml:space="preserve">
+    <value>tblInfo</value>
+  </data>
   <data name="&gt;&gt;contextMenuStrip1.Name" xml:space="preserve">
     <value>contextMenuStrip1</value>
+  </data>
+  <data name="&gt;&gt;panelTimKiem.Name" xml:space="preserve">
+    <value>panelTimKiem</value>
+  </data>
+  <data name="&gt;&gt;btnExport.ZOrder" xml:space="preserve">
+    <value>11</value>
   </data>
   <data name="&gt;&gt;label7.Name" xml:space="preserve">
     <value>label7</value>
@@ -1829,6 +2567,9 @@
   <data name="btnCopyAnhGoc.TabIndex" type="System.Int32, mscorlib">
     <value>263</value>
   </data>
+  <data name="&gt;&gt;cellTenNhanVienTimKiem.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
   <data name="txtTenNhanVienTimKiem.Location" type="System.Drawing.Point, System.Drawing">
     <value>91, 107</value>
   </data>
@@ -1841,8 +2582,17 @@
   <data name="&gt;&gt;btnCopyAnh.Parent" xml:space="preserve">
     <value>$this</value>
   </data>
+  <data name="&gt;&gt;lblKeyCamera.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lblTrangThaiKM.Name" xml:space="preserve">
+    <value>lblTrangThaiKM</value>
+  </data>
   <data name="cbxSapXep.Font" type="System.Drawing.Font, System.Drawing">
     <value>Arial, 10pt</value>
+  </data>
+  <data name="&gt;&gt;lblKeyThoiGian.Parent" xml:space="preserve">
+    <value>tblInfo</value>
   </data>
   <data name="label1.Size" type="System.Drawing.Size, System.Drawing">
     <value>111, 16</value>
@@ -1865,11 +2615,20 @@
   <data name="&gt;&gt;btnLui.Name" xml:space="preserve">
     <value>btnLui</value>
   </data>
-  <data name="Column1.HeaderText" xml:space="preserve">
-    <value>File ảnh khuôn mặt</value>
+  <data name="&gt;&gt;cellKhauTrang.Type" xml:space="preserve">
+    <value>System.Windows.Forms.FlowLayoutPanel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="btnDetail.TabIndex" type="System.Int32, mscorlib">
+    <value>27</value>
   </data>
   <data name="&gt;&gt;label23.Type" xml:space="preserve">
     <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="dataGridView.ColumnHeadersHeight" type="System.Int32, mscorlib">
+    <value>36</value>
+  </data>
+  <data name="panelFilter.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
   </data>
   <data name="&gt;&gt;cmiCopyAnh.Type" xml:space="preserve">
     <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
@@ -1877,59 +2636,104 @@
   <data name="cbxHienThi.Location" type="System.Drawing.Point, System.Drawing">
     <value>91, 133</value>
   </data>
+  <data name="&gt;&gt;time.Name" xml:space="preserve">
+    <value>time</value>
+  </data>
+  <data name="&gt;&gt;panelPreview.Name" xml:space="preserve">
+    <value>panelPreview</value>
+  </data>
+  <data name="txtVuViec.Location" type="System.Drawing.Point, System.Drawing">
+    <value>76, 234</value>
+  </data>
+  <data name="&gt;&gt;lblGhiChuKM.Parent" xml:space="preserve">
+    <value>tblInfo</value>
+  </data>
+  <data name="cellCamera.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 6</value>
+  </data>
   <data name="btnDoiTuong.Text" xml:space="preserve">
     <value>...</value>
   </data>
   <data name="cboKhauTrang.Items" xml:space="preserve">
     <value>---Tất cả---</value>
   </data>
+  <data name="&gt;&gt;label14.ZOrder" xml:space="preserve">
+    <value>5</value>
+  </data>
+  <data name="lblKeyThoiGian.TabIndex" type="System.Int32, mscorlib">
+    <value>2</value>
+  </data>
   <data name="&gt;&gt;label5.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
   <data name="&gt;&gt;cboNhom.ZOrder" xml:space="preserve">
-    <value>5</value>
+    <value>1</value>
   </data>
   <data name="picKhuonMatDK.SizeMode" type="System.Windows.Forms.PictureBoxSizeMode, System.Windows.Forms">
     <value>StretchImage</value>
   </data>
+  <data name="&gt;&gt;btnExport.Type" xml:space="preserve">
+    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
+  </data>
+  <data name="cmiGhiChu.Size" type="System.Drawing.Size, System.Drawing">
+    <value>160, 22</value>
+  </data>
+  <data name="&gt;&gt;lblThoiGianKM.Name" xml:space="preserve">
+    <value>lblThoiGianKM</value>
+  </data>
+  <data name="lblKeyGps.Location" type="System.Drawing.Point, System.Drawing">
+    <value>10, 53</value>
+  </data>
   <data name="Column3.Width" type="System.Int32, mscorlib">
     <value>120</value>
+  </data>
+  <data name="lblBadgeFace.TabIndex" type="System.Int32, mscorlib">
+    <value>2</value>
   </data>
   <data name="panelXemAnh.Size" type="System.Drawing.Size, System.Drawing">
     <value>588, 648</value>
   </data>
   <data name="&gt;&gt;btnXuatExcell.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="label10.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
+  <data name="&gt;&gt;panelBody.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
   <data name="&gt;&gt;cbxCamera.ZOrder" xml:space="preserve">
-    <value>12</value>
+    <value>1</value>
   </data>
   <data name="&gt;&gt;btnFirst.Type" xml:space="preserve">
     <value>System.Windows.Forms.ToolStripButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;cboKhauTrang.ZOrder" xml:space="preserve">
-    <value>3</value>
+    <value>1</value>
   </data>
   <data name="txtTenNhanVien.Location" type="System.Drawing.Point, System.Drawing">
     <value>76, 182</value>
   </data>
   <data name="&gt;&gt;lblTotal.Parent" xml:space="preserve">
-    <value>$this</value>
+    <value>panelFooter</value>
   </data>
   <data name="label11.Location" type="System.Drawing.Point, System.Drawing">
     <value>35, 135</value>
   </data>
   <data name="&gt;&gt;label4.ZOrder" xml:space="preserve">
-    <value>19</value>
+    <value>0</value>
   </data>
   <data name="&gt;&gt;label12.Type" xml:space="preserve">
     <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
+  <data name="&gt;&gt;flowFilter.Parent" xml:space="preserve">
+    <value>panelFilter</value>
+  </data>
   <data name="&gt;&gt;label11.Parent" xml:space="preserve">
-    <value>panel2</value>
+    <value>cellHienThi</value>
+  </data>
+  <data name="&gt;&gt;lblThoiGianKM.ZOrder" xml:space="preserve">
+    <value>3</value>
   </data>
   <data name="toolStripButton5.ImageTransparentColor" type="System.Drawing.Color, System.Drawing">
     <value>Magenta</value>
@@ -1938,7 +2742,7 @@
     <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;btnDoiTuong.Parent" xml:space="preserve">
-    <value>panel2</value>
+    <value>panelTimKiem</value>
   </data>
   <data name="label3.Font" type="System.Drawing.Font, System.Drawing">
     <value>Arial, 10pt</value>
@@ -1949,29 +2753,44 @@
   <data name="toolStripButton3.Text" xml:space="preserve">
     <value>3</value>
   </data>
+  <data name="&gt;&gt;lblDetectedFace.Name" xml:space="preserve">
+    <value>lblDetectedFace</value>
+  </data>
   <data name="btnTracking.Size" type="System.Drawing.Size, System.Drawing">
     <value>75, 42</value>
   </data>
-  <data name="&gt;&gt;btnHienChonTracking.Parent" xml:space="preserve">
-    <value>$this</value>
+  <data name="&gt;&gt;btnVmsVideo.Parent" xml:space="preserve">
+    <value>tblActions</value>
   </data>
   <data name="&gt;&gt;cboKinh.Type" xml:space="preserve">
     <value>System.Windows.Forms.ComboBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;txtDonViCanCanhBao.ZOrder" xml:space="preserve">
-    <value>3</value>
+    <value>12</value>
+  </data>
+  <data name="&gt;&gt;lblSubtitleFace.Parent" xml:space="preserve">
+    <value>flowTitle</value>
   </data>
   <data name="toolStripButton3.Size" type="System.Drawing.Size, System.Drawing">
     <value>23, 22</value>
   </data>
-  <data name="&gt;&gt;txtTenNhanVien.ZOrder" xml:space="preserve">
-    <value>8</value>
+  <data name="Column2.Width" type="System.Int32, mscorlib">
+    <value>300</value>
+  </data>
+  <data name="lblSubtitleFace.TabIndex" type="System.Int32, mscorlib">
+    <value>1</value>
+  </data>
+  <data name="&gt;&gt;panelPreview.Parent" xml:space="preserve">
+    <value>panelBody</value>
+  </data>
+  <data name="&gt;&gt;btnSort.Name" xml:space="preserve">
+    <value>btnSort</value>
   </data>
   <data name="btnVideo.Font" type="System.Drawing.Font, System.Drawing">
     <value>Arial, 9pt</value>
   </data>
   <data name="&gt;&gt;label3.ZOrder" xml:space="preserve">
-    <value>1</value>
+    <value>0</value>
   </data>
   <data name="btnTien.TabIndex" type="System.Int32, mscorlib">
     <value>276</value>
@@ -1986,10 +2805,16 @@
     <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;btnBatZoom.ZOrder" xml:space="preserve">
-    <value>0</value>
+    <value>2</value>
   </data>
-  <data name="MaKhongMoCuaColumn.HeaderText" xml:space="preserve">
-    <value>Nhóm</value>
+  <data name="&gt;&gt;tablePreview.Name" xml:space="preserve">
+    <value>tablePreview</value>
+  </data>
+  <data name="&gt;&gt;picAnh.Name" xml:space="preserve">
+    <value>picAnh</value>
+  </data>
+  <data name="&gt;&gt;tblHeader.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TableLayoutPanel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="lblTotal.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
     <value>MiddleRight</value>
@@ -2000,17 +2825,26 @@
   <data name="&gt;&gt;btnLui.Type" xml:space="preserve">
     <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="label23.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
+  <data name="&gt;&gt;cbxSapXep.Name" xml:space="preserve">
+    <value>cbxSapXep</value>
   </data>
   <data name="toolStripPaging.Size" type="System.Drawing.Size, System.Drawing">
     <value>334, 25</value>
+  </data>
+  <data name="&gt;&gt;lblThoiGianKM.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="cboKinh.Items" xml:space="preserve">
     <value>---Tất cả---</value>
   </data>
   <data name="&gt;&gt;TrangThaiColumn.Name" xml:space="preserve">
     <value>TrangThaiColumn</value>
+  </data>
+  <data name="&gt;&gt;panelBody.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lblGhiChuKM.ZOrder" xml:space="preserve">
+    <value>9</value>
   </data>
   <data name="&gt;&gt;TenCameraColumn.Name" xml:space="preserve">
     <value>TenCameraColumn</value>
@@ -2019,7 +2853,7 @@
     <value>Camera</value>
   </data>
   <data name="&gt;&gt;picLoading.ZOrder" xml:space="preserve">
-    <value>13</value>
+    <value>0</value>
   </data>
   <data name="&gt;&gt;btnVideo.ZOrder" xml:space="preserve">
     <value>3</value>
@@ -2028,55 +2862,64 @@
     <value>2, 254</value>
   </data>
   <data name="&gt;&gt;panelXemAnh.ZOrder" xml:space="preserve">
-    <value>1</value>
+    <value>0</value>
   </data>
-  <data name="&gt;&gt;picKhuonMat.Parent" xml:space="preserve">
-    <value>panel3</value>
+  <data name="&gt;&gt;label4.Name" xml:space="preserve">
+    <value>label4</value>
+  </data>
+  <data name="&gt;&gt;lblKeyThoiGian.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;toolStripButton2.Name" xml:space="preserve">
     <value>toolStripButton2</value>
   </data>
   <data name="&gt;&gt;label4.Parent" xml:space="preserve">
-    <value>panel2</value>
+    <value>cellSapXep</value>
   </data>
-  <data name="lblTotal.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
+  <data name="&gt;&gt;panelFilter.Name" xml:space="preserve">
+    <value>panelFilter</value>
+  </data>
+  <data name="&gt;&gt;panelFaceTop.Parent" xml:space="preserve">
+    <value>tblHeader</value>
+  </data>
+  <data name="btnDoiTuong.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>2, 3, 2, 3</value>
   </data>
   <data name="btnTracking.Visible" type="System.Boolean, mscorlib">
     <value>False</value>
   </data>
+  <data name="&gt;&gt;lblCameraKM.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
   <data name="&gt;&gt;IDEventColumn.Type" xml:space="preserve">
     <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="&gt;&gt;btnCopyAnhGoc.Parent" xml:space="preserve">
-    <value>$this</value>
+  <data name="&gt;&gt;flowFilter.Type" xml:space="preserve">
+    <value>System.Windows.Forms.FlowLayoutPanel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;cboKinh.Name" xml:space="preserve">
     <value>cboKinh</value>
   </data>
-  <metadata name="GhiChuXuLyColumn.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+  <data name="&gt;&gt;panelFilter.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <metadata name="MaKhongMoCuaColumn.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
   </metadata>
-  <metadata name="Column2.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="TimeColumn.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
+  <metadata name="contextMenuStrip1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>654, 17</value>
   </metadata>
   <metadata name="TenCameraColumn.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
   </metadata>
-  <metadata name="saveFileDialog1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
-    <value>17, 17</value>
-  </metadata>
-  <metadata name="NguoiXuLyColumn.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+  <metadata name="GhiChuXuLyColumn.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
   </metadata>
-  <metadata name="Column1.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+  <metadata name="BietDanhColumn.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
   </metadata>
-  <metadata name="toolStripPaging.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
-    <value>522, 18</value>
+  <metadata name="menuSort.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>159, 17</value>
   </metadata>
   <metadata name="$this.Localizable" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
@@ -2084,58 +2927,61 @@
   <metadata name="TrangThaiColumn.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
   </metadata>
-  <metadata name="MaKhongMoCuaColumn.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="ChonColumn.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
   <metadata name="BangEventColumn.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="IDEventColumn.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="$this.Language" type="System.Globalization.CultureInfo, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>vi</value>
-  </metadata>
-  <metadata name="IDColumn.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="timkiemWorker.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
-    <value>152, 19</value>
-  </metadata>
-  <metadata name="BietDanhColumn.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="DateColumn.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
   </metadata>
   <metadata name="VuViecColumn.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
   </metadata>
-  <metadata name="contextMenuStrip1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
-    <value>367, 18</value>
+  <metadata name="DonViCanCanhBaoColumn.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
   </metadata>
-  <metadata name="TenNhanVienColumn.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+  <metadata name="menuExport.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>265, 17</value>
+  </metadata>
+  <metadata name="TimeColumn.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <metadata name="Column2.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <metadata name="IDEventColumn.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <metadata name="DateColumn.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
   </metadata>
   <metadata name="Column3.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
   </metadata>
-  <metadata name="DonViCanCanhBaoColumn.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+  <metadata name="ChonColumn.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
   </metadata>
-  <data name="cmiGhiChu.Size" type="System.Drawing.Size, System.Drawing">
-    <value>160, 22</value>
-  </data>
-  <data name="cmiGhiChu.Text" xml:space="preserve">
-    <value>Ghi chú...</value>
-  </data>
-  <data name="&gt;&gt;cmiGhiChu.Name" xml:space="preserve">
-    <value>cmiGhiChu</value>
-  </data>
-  <data name="&gt;&gt;cmiGhiChu.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
+  <metadata name="saveFileDialog1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>383, 17</value>
+  </metadata>
+  <metadata name="timkiemWorker.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>518, 17</value>
+  </metadata>
+  <metadata name="IDColumn.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <metadata name="$this.Language" type="System.Globalization.CultureInfo, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>vi</value>
+  </metadata>
+  <metadata name="menuSaveImage.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>17, 17</value>
+  </metadata>
+  <metadata name="TenNhanVienColumn.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <metadata name="toolStripPaging.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>522, 18</value>
+  </metadata>
+  <metadata name="Column1.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <metadata name="NguoiXuLyColumn.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
 </root>

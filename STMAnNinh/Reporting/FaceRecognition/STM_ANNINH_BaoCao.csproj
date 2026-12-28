@@ -368,6 +368,12 @@
     <EmbeddedResource Include="Controls\Vms\ucVmsShare.resx">
       <DependentUpon>ucVmsShare.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Forms\Reports\Person\frmBCNguoi.resx">
+      <DependentUpon>frmBCNguoi.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\Reports\Person\frmBCNguoiAnh.resx">
+      <DependentUpon>frmBCNguoiAnh.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Forms\Setup\General\frmChiaSeDuLieu.resx">
       <DependentUpon>frmChiaSeDuLieu.cs</DependentUpon>
     </EmbeddedResource>

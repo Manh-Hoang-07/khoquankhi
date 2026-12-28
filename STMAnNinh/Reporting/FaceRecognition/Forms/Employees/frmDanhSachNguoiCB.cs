@@ -43,6 +43,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
         public frmDanhSachNguoiCB()
         {
             InitializeComponent();
+            dataGridView.EnableDoubleBuffer();   // cuộn bảng cho mượt
+            AppTheme.StyleGrid(dataGridView);
             Lang.Apply(this);
             PermissionGuard.ApplyTo(this);   // ẩn nút xuất dữ liệu / xem video nếu không có quyền
 
@@ -50,9 +52,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
             AppTheme.SetActionIcon(colEdit, IconChar.PenToSquare, AppTheme.EditIcon, en ? "Edit" : "Sửa");
             AppTheme.SetActionIcon(colDelete, IconChar.TrashCan, AppTheme.DeleteIcon, en ? "Delete" : "Xóa");
             AppTheme.EnableActionColumns(dataGridView);
-            // Danh sách chỉ hiện STT, Ảnh, Vụ việc, Tên nhóm, Ghi chú và các nút thao tác (cột khác vẫn giữ để tra cứu).
-            foreach (DataGridViewColumn c in new[] { HoTenColumn, BienSoColumn, NamSinhColumn, BietDanhColumn, DonViCanCanhBaoColumn, DienThoaiColumn, MaSoNhanVienColumn, GioiTinhColumn, ChucVuColumn, PhongBanColumn, LichMoCuaColumn, DiaChiColumn, TrangThaiColumn, ADAcountColumn }) c.Visible = false;
-            colAnh.Visible = true;
             dataGridView.CurrentCellChanged += dataGridView_CurrentCellChanged;
             AppTheme.StylePaging(toolStripPaging);
             if (en)
@@ -442,34 +441,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
                     {
                         filter.BirthYear = txtNamSinh.Text;
                     }
-                    if (txtBietDanh.Text != "")
-                    {
-                        filter.Alias = txtBietDanh.Text;
-                    }
-                    if (txtVuViec.Text != "")
-                    {
-                        filter.CaseName = txtVuViec.Text;
-                    }
-                    if (txtDonViCanCanhBao.Text != "")
-                    {
-                        filter.AlertUnit = txtDonViCanCanhBao.Text;
-                    }
-                    if (txtGhiChu.Text != "")
-                    {
-                        filter.Note = txtGhiChu.Text;
-                    }
-
-
-
-
                     filter.Status = 0;   // 0 tất cả (1 bình thường, 2 bị khóa)
-
-                    if (txtDiaChi.Text != "")
-                    {
-                        filter.Address = txtDiaChi.Text;
-                    }
-
-                    
                     #endregion
 
                     currentFilter = filter;

@@ -103,15 +103,11 @@
             // 
             this.panelLeft.BackColor = System.Drawing.Color.FromArgb(236, 242, 250);
             this.panelLeft.Controls.Add(this.lblTieuDe);
-            this.panelLeft.Controls.Add(this.txtHoTen);
-            this.panelLeft.Controls.Add(this.cbxNhom);
-            this.panelLeft.Controls.Add(this.txtNamSinh);
             this.panelLeft.Controls.Add(this.txtBietDanh);
             this.panelLeft.Controls.Add(this.txtVuViec);
             this.panelLeft.Controls.Add(this.txtDonViCanCanhBao);
             this.panelLeft.Controls.Add(this.txtDiaChi);
             this.panelLeft.Controls.Add(this.txtGhiChu);
-            this.panelLeft.Controls.Add(this.btnFind);
             this.panelLeft.Controls.Add(this.label4);
             this.panelLeft.Controls.Add(this.picAnhKM);
             this.panelLeft.Dock = System.Windows.Forms.DockStyle.Left;
@@ -134,28 +130,28 @@
             // 
             // txtHoTen
             // 
-            this.txtHoTen.Location = new System.Drawing.Point(16, 48);
+            this.txtHoTen.Location = new System.Drawing.Point(16, 12);
             this.txtHoTen.Name = "txtHoTen";
             STM_KhaiThac_AnNinh.Controls.Common.AppTheme.SetPlaceholder(this.txtHoTen, "Họ tên");
             this.txtHoTen.AutoSize = false;
-            this.txtHoTen.Size = new System.Drawing.Size(280, 25);
+            this.txtHoTen.Size = new System.Drawing.Size(230, 25);
             this.txtHoTen.TabIndex = 1;
             // 
             // cbxNhom
             // 
-            this.cbxNhom.Location = new System.Drawing.Point(16, 88);
+            this.cbxNhom.Location = new System.Drawing.Point(258, 12);
             this.cbxNhom.Name = "cbxNhom";
             this.cbxNhom.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.cbxNhom.Size = new System.Drawing.Size(280, 25);
+            this.cbxNhom.Size = new System.Drawing.Size(230, 25);
             this.cbxNhom.TabIndex = 2;
             // 
             // txtNamSinh
             // 
-            this.txtNamSinh.Location = new System.Drawing.Point(16, 128);
+            this.txtNamSinh.Location = new System.Drawing.Point(500, 12);
             this.txtNamSinh.Name = "txtNamSinh";
             STM_KhaiThac_AnNinh.Controls.Common.AppTheme.SetPlaceholder(this.txtNamSinh, "Năm sinh");
             this.txtNamSinh.AutoSize = false;
-            this.txtNamSinh.Size = new System.Drawing.Size(280, 25);
+            this.txtNamSinh.Size = new System.Drawing.Size(140, 25);
             this.txtNamSinh.TabIndex = 3;
             // 
             // txtBietDanh
@@ -208,10 +204,10 @@
             // 
             // btnFind
             // 
-            this.btnFind.Location = new System.Drawing.Point(16, 377);
+            this.btnFind.Location = new System.Drawing.Point(652, 12);
             this.btnFind.Name = "btnFind";
             this.btnFind.UseVisualStyleBackColor = true;
-            this.btnFind.Size = new System.Drawing.Size(280, 25);
+            this.btnFind.Size = new System.Drawing.Size(120, 25);
             this.btnFind.TabIndex = 9;
             this.btnFind.Text = "Tìm kiếm";
             this.btnFind.Click += new System.EventHandler(this.btnFind_Click);
@@ -244,13 +240,17 @@
             this.panelMain.Controls.Add(this.panelFooter);
             this.panelMain.Controls.Add(this.panelToolbar);
             this.panelMain.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panelMain.Location = new System.Drawing.Point(312, 0);
+            this.panelMain.Location = new System.Drawing.Point(0, 0);
             this.panelMain.Name = "panelMain";
-            this.panelMain.Size = new System.Drawing.Size(968, 720);
+            this.panelMain.Size = new System.Drawing.Size(1280, 720);
             this.panelMain.TabIndex = 0;
             // 
             // panelToolbar
             // 
+            this.panelToolbar.Controls.Add(this.txtHoTen);
+            this.panelToolbar.Controls.Add(this.cbxNhom);
+            this.panelToolbar.Controls.Add(this.txtNamSinh);
+            this.panelToolbar.Controls.Add(this.btnFind);
             this.panelToolbar.Controls.Add(this.lblChonMatThe);
             this.panelToolbar.Controls.Add(this.btnCopyAnhDangKyE);
             this.panelToolbar.Controls.Add(this.btnCopyAnhDangKyC);
@@ -258,7 +258,7 @@
             this.panelToolbar.Dock = System.Windows.Forms.DockStyle.Top;
             this.panelToolbar.Location = new System.Drawing.Point(0, 0);
             this.panelToolbar.Name = "panelToolbar";
-            this.panelToolbar.Size = new System.Drawing.Size(968, 56);
+            this.panelToolbar.Size = new System.Drawing.Size(1280, 56);
             this.panelToolbar.TabIndex = 0;
             // 
             // lblChonMatThe
@@ -301,7 +301,7 @@
             this.panelTacVu.Controls.Add(this.btnExcel);
             this.panelTacVu.Controls.Add(this.btnAdd);
             this.panelTacVu.Dock = System.Windows.Forms.DockStyle.Right;
-            this.panelTacVu.Location = new System.Drawing.Point(530, 0);
+            this.panelTacVu.Location = new System.Drawing.Point(842, 0);
             this.panelTacVu.Name = "panelTacVu";
             this.panelTacVu.Size = new System.Drawing.Size(438, 56);
             this.panelTacVu.TabIndex = 5;
@@ -362,7 +362,7 @@
             this.panelBody.Location = new System.Drawing.Point(0, 56);
             this.panelBody.Name = "panelBody";
             this.panelBody.Padding = new System.Windows.Forms.Padding(16, 0, 16, 0);
-            this.panelBody.Size = new System.Drawing.Size(968, 606);
+            this.panelBody.Size = new System.Drawing.Size(1280, 616);
             this.panelBody.TabIndex = 1;
             // 
             // dataGridView
@@ -457,6 +457,7 @@
             this.HoTenColumn.Name = "HoTenColumn";
             this.HoTenColumn.ReadOnly = true;
             this.HoTenColumn.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
+            this.HoTenColumn.Visible = false;
             this.HoTenColumn.Width = 170;
             // 
             // BienSoColumn
@@ -476,6 +477,7 @@
             this.NamSinhColumn.Name = "NamSinhColumn";
             this.NamSinhColumn.ReadOnly = true;
             this.NamSinhColumn.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
+            this.NamSinhColumn.Visible = false;
             this.NamSinhColumn.Width = 80;
             // 
             // BietDanhColumn
@@ -485,6 +487,7 @@
             this.BietDanhColumn.Name = "BietDanhColumn";
             this.BietDanhColumn.ReadOnly = true;
             this.BietDanhColumn.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
+            this.BietDanhColumn.Visible = false;
             this.BietDanhColumn.Width = 120;
             // 
             // VuViecColumn
@@ -503,6 +506,7 @@
             this.DonViCanCanhBaoColumn.Name = "DonViCanCanhBaoColumn";
             this.DonViCanCanhBaoColumn.ReadOnly = true;
             this.DonViCanCanhBaoColumn.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
+            this.DonViCanCanhBaoColumn.Visible = false;
             this.DonViCanCanhBaoColumn.Width = 140;
             // 
             // DienThoaiColumn
@@ -684,9 +688,9 @@
             this.panelFooter.Controls.Add(this.lblNumberRecord);
             this.panelFooter.Controls.Add(this.label6);
             this.panelFooter.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.panelFooter.Location = new System.Drawing.Point(0, 664);
+            this.panelFooter.Location = new System.Drawing.Point(0, 672);
             this.panelFooter.Name = "panelFooter";
-            this.panelFooter.Size = new System.Drawing.Size(968, 48);
+            this.panelFooter.Size = new System.Drawing.Size(1280, 48);
             this.panelFooter.TabIndex = 2;
             // 
             // label6
@@ -726,7 +730,7 @@
             this.toolStripButton5,
             this.btnForward,
             this.btnLast});
-            this.toolStripPaging.Location = new System.Drawing.Point(260, 12);
+            this.toolStripPaging.Location = new System.Drawing.Point(430, 12);
             this.toolStripPaging.Visible = false;
             this.toolStripPaging.Name = "toolStripPaging";
             this.toolStripPaging.Size = new System.Drawing.Size(420, 34);
@@ -807,7 +811,7 @@
             // btnClose
             // 
             this.btnClose.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnClose.Location = new System.Drawing.Point(852, 11);
+            this.btnClose.Location = new System.Drawing.Point(1164, 14);
             this.btnClose.Name = "btnClose";
             this.btnClose.UseVisualStyleBackColor = true;
             this.btnClose.Size = new System.Drawing.Size(100, 27);
@@ -833,7 +837,6 @@
             this.CancelButton = this.btnClose;
             this.ClientSize = new System.Drawing.Size(1280, 720);
             this.Controls.Add(this.panelMain);
-            this.Controls.Add(this.panelLeft);
             this.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.MaximizeBox = false;

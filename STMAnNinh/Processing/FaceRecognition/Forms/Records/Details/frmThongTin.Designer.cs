@@ -42,7 +42,6 @@
             // txtThongTin
             // 
             this.txtThongTin.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
-            this.txtThongTin.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.txtThongTin.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.txtThongTin.Location = new System.Drawing.Point(140, 20);
             this.txtThongTin.Name = "txtThongTin";

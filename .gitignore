@@ -98,6 +98,19 @@ coverage/
 # Installer projects/scripts, setup packages and release archives
 **/Installer/
 **/Setup1/
+# Nhưng các file cấu hình mặc định trong bộ cài thì cần lưu: cài đặt phải chép đúng file này,
+# và nếu không đưa lên kho thì clone mới không build bộ cài được. (Git không cho un-ignore file
+# trong thư mục cha đã bị loại, nên phải mở lại từng cấp rồi loại lại phần còn lại.)
+!STMAnNinh/Processing/Installer/
+!STMAnNinh/Reporting/Installer/
+STMAnNinh/Processing/Installer/*
+STMAnNinh/Reporting/Installer/*
+!STMAnNinh/Processing/Installer/defaults/
+!STMAnNinh/Reporting/Installer/defaults/
+STMAnNinh/Processing/Installer/defaults/*
+STMAnNinh/Reporting/Installer/defaults/*
+!STMAnNinh/Processing/Installer/defaults/*.json
+!STMAnNinh/Reporting/Installer/defaults/*.json
 **/Prerequisites/
 *.msi
 /STMAnNinh/WebAnNinh.rar

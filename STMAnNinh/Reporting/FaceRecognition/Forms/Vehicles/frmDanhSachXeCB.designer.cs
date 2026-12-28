@@ -1,4 +1,4 @@
-namespace STM_KhaiThac_AnNinh.Forms.Vehicles
+﻿namespace STM_KhaiThac_AnNinh.Forms.Vehicles
 {
     partial class frmDanhSachXeCB
     {
@@ -310,6 +310,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
             this.VehicleColor.Name = "VehicleColor";
             this.VehicleColor.ReadOnly = true;
             this.VehicleColor.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
+            this.VehicleColor.Visible = false;
             this.VehicleColor.Width = 110;
             // 
             // VehicleBrand
@@ -319,6 +320,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
             this.VehicleBrand.Name = "VehicleBrand";
             this.VehicleBrand.ReadOnly = true;
             this.VehicleBrand.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
+            this.VehicleBrand.Visible = false;
             this.VehicleBrand.Width = 140;
             // 
             // VehicleModel
@@ -328,6 +330,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
             this.VehicleModel.Name = "VehicleModel";
             this.VehicleModel.ReadOnly = true;
             this.VehicleModel.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
+            this.VehicleModel.Visible = false;
             this.VehicleModel.Width = 120;
             // 
             // VehicelGroup
@@ -337,6 +340,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
             this.VehicelGroup.Name = "VehicelGroup";
             this.VehicelGroup.ReadOnly = true;
             this.VehicelGroup.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
+            this.VehicelGroup.Visible = false;
             this.VehicelGroup.Width = 140;
             // 
             // VehicleDetailInfo
@@ -366,6 +370,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
             this.OwnerName.Name = "OwnerName";
             this.OwnerName.ReadOnly = true;
             this.OwnerName.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
+            this.OwnerName.Visible = false;
             this.OwnerName.Width = 220;
             // 
             // OwnerBirthday

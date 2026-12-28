@@ -55,8 +55,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
             AppTheme.SetActionIcon(colEdit, IconChar.PenToSquare, AppTheme.EditIcon, StaticPool.language != "en-US" ? "Sửa" : "Edit");
             AppTheme.SetActionIcon(colDelete, IconChar.TrashCan, AppTheme.DeleteIcon, StaticPool.language != "en-US" ? "Xóa" : "Delete");
             AppTheme.EnableActionColumns(dataGridView1);
-            // Danh sách chỉ hiện STT, Biển số, Loại xe, Ghi chú và các nút thao tác (ID/cột khác vẫn giữ để tra cứu).
-            foreach (DataGridViewColumn c in new[] { VehicleColor, VehicleBrand, VehicleModel, VehicelGroup, OwnerCode, OwnerName, OwnerBirthday, OwnerSex, OwnerPhone, OwnerAddress, OwnerGroup, OwnerCompany, OwnerDeapartment, OwnerDetailInfo, Nhom, NgayPhatLenhTruyTim, DonViTruyTim, LyDoTruyTim, DonViCanCanhBao, BlackList, BlackListGroupName, WhiteList, WhiteListGroupName, Status, Description }) c.Visible = false;
             if (StaticPool.language == "en-US")
             {
                 Text = "Vehicle / license plate list";
