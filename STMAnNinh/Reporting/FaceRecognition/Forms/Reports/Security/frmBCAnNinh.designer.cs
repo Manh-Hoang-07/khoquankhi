@@ -198,6 +198,7 @@
             this.dataGridView.EnableHeadersVisualStyles = false;
             this.dataGridView.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dataGridView.Location = new System.Drawing.Point(16, 0);
+            this.dataGridView.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dataGridView.Size = new System.Drawing.Size(520, 400);
             this.dataGridView.ReadOnly = true;
             this.dataGridView.RowHeadersVisible = false;
