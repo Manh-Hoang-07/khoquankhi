@@ -104,11 +104,21 @@ namespace STM_KhaiThac_AnNinh.Controls.Reports
             };
             flowTools.Controls.Add(btnSort);
             flowTools.Controls.Add(btnExport);
-            // nút công cụ cao bằng ô lọc (Processing: 25px) và sát đáy hàng
+            // nút công cụ cao bằng ô lọc (Processing: 25px) và sát đáy hàng.
+            // y designer frmBCBienSo: Padding (8,0,22,0), ImageAlign/TextAlign MiddleLeft,
+            // ImageBeforeText; thiếu Padding phải thì chữ đè lên icon (screenshot: "Mới nhất" bị che).
             btnSort.Size = new Size(btnSort.Width, 25);
             btnSort.Margin = new Padding(0);
+            btnSort.Padding = new Padding(8, 0, 22, 0);
+            btnSort.ImageAlign = ContentAlignment.MiddleLeft;
+            btnSort.TextAlign = ContentAlignment.MiddleLeft;
+            btnSort.TextImageRelation = TextImageRelation.ImageBeforeText;
             btnExport.Size = new Size(btnExport.Width, 25);
             btnExport.Margin = new Padding(6, 0, 0, 0);
+            btnExport.Padding = new Padding(8, 0, 22, 0);
+            btnExport.ImageAlign = ContentAlignment.MiddleLeft;
+            btnExport.TextAlign = ContentAlignment.MiddleLeft;
+            btnExport.TextImageRelation = TextImageRelation.ImageBeforeText;
             tblRow.Controls.Add(flowTools, 1, 0);
 
             flowRoot.Controls.Add(tblRow);
@@ -203,11 +213,14 @@ namespace STM_KhaiThac_AnNinh.Controls.Reports
             {
                 r.Key.Font = new Font("Segoe UI", 9F);
                 r.Key.ForeColor = Color.FromArgb(95, 104, 116);
-                r.Key.Margin = new Padding(0, 3, 16, 3);
+                // y designer frmBCBienSo (lblCameraKey): Margin (0,3,0,3), không thêm 16px phải
+                r.Key.Margin = new Padding(0, 3, 0, 3);
                 r.Key.AutoSize = true;
                 // y Processing: giá trị AutoSize (không Dock=Fill), font 9 bold, tối đa 290px; không ghi đè AutoSize/Margin đã đặt ở designer
                 r.Value.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
                 r.Value.ForeColor = Color.FromArgb(30, 36, 44);
+                r.Value.AutoSize = true;
+                r.Value.Margin = new Padding(0, 3, 0, 3);
                 if (r.Value.MaximumSize.Width == 0) r.Value.MaximumSize = new Size(290, 0);
             }
         }

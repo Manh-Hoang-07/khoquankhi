@@ -134,6 +134,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Person
 
             flowFilter.Controls.AddRange(new Control[] { cellCamera, cellGender, cellTop, cellBottom, cellHat, cellBag, cellSapXep });
 
+            // y designer frmBCBienSo (btnFind): ImageAlign MiddleLeft, Padding (6,0,4,0), ImageBeforeText
             btnFind = new IconButton
             {
                 Name = "btnFind",
@@ -146,6 +147,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Person
                 ForeColor = Color.White,
                 FlatStyle = FlatStyle.Flat,
                 Font = new Font("Segoe UI", 9F, FontStyle.Bold),
+                ImageAlign = ContentAlignment.MiddleLeft,
+                TextImageRelation = TextImageRelation.ImageBeforeText,
                 Padding = new Padding(6, 0, 4, 0),
             };
             btnFind.FlatAppearance.BorderSize = 0;
@@ -154,8 +157,32 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Person
             btnFind.Click += (s, e) => btnFind_Click(s, e);
             flowFilter.Controls.Add(btnFind);
 
-            btnSort = new IconButton { Name = "btnSort", Text = ReportText.T("Mới nhất", "Newest first"), Width = 124, IconFont = IconFont.Auto };
-            btnExport = new IconButton { Name = "btnExport", Text = ReportText.T("Xuất file", "Export file"), Width = 124, IconFont = IconFont.Auto };
+            // y designer frmBCBienSo: White, Flat, BorderColor (200,206,214), Icon 15 (95,104,116), font 9, (45,52,62), Padding (8,0,22,0)
+            btnSort = new IconButton
+            {
+                Name = "btnSort", Text = ReportText.T("Mới nhất", "Newest first"), Width = 124,
+                BackColor = Color.White, Cursor = Cursors.Hand, FlatStyle = FlatStyle.Flat,
+                Font = new Font("Segoe UI", 9F), ForeColor = Color.FromArgb(45, 52, 62),
+                IconColor = Color.FromArgb(95, 104, 116), IconFont = IconFont.Auto, IconSize = 15,
+                ImageAlign = ContentAlignment.MiddleLeft, TextAlign = ContentAlignment.MiddleLeft,
+                TextImageRelation = TextImageRelation.ImageBeforeText, Padding = new Padding(8, 0, 22, 0),
+                UseVisualStyleBackColor = false,
+            };
+            btnSort.FlatAppearance.BorderColor = Color.FromArgb(200, 206, 214);
+            btnSort.FlatAppearance.MouseOverBackColor = Color.FromArgb(240, 245, 251);
+            btnExport = new IconButton
+            {
+                Name = "btnExport", Text = ReportText.T("Xuất file", "Export file"), Width = 124,
+                BackColor = Color.White, Cursor = Cursors.Hand, FlatStyle = FlatStyle.Flat,
+                Font = new Font("Segoe UI", 9F), ForeColor = Color.FromArgb(45, 52, 62),
+                IconChar = IconChar.FileArrowDown, IconColor = Color.FromArgb(95, 104, 116),
+                IconFont = IconFont.Auto, IconSize = 15,
+                ImageAlign = ContentAlignment.MiddleLeft, TextAlign = ContentAlignment.MiddleLeft,
+                TextImageRelation = TextImageRelation.ImageBeforeText, Padding = new Padding(8, 0, 22, 0),
+                UseVisualStyleBackColor = false,
+            };
+            btnExport.FlatAppearance.BorderColor = Color.FromArgb(200, 206, 214);
+            btnExport.FlatAppearance.MouseOverBackColor = Color.FromArgb(240, 245, 251);
             btnExport.Click += (s, e) => menuExport.Show(btnExport, 0, btnExport.Height);
 
             menuSort = new ContextMenuStrip();
@@ -227,22 +254,27 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Person
             // y frmBCBienSo: picAnh nền (40,40,40) là mặc định của ZoomPictureBox, đừng đặt trắng
             picAnh = new ZoomPictureBox { Dock = DockStyle.Fill, Margin = new Padding(0, 0, 0, 10), TabStop = false };
 
+            // y designer frmBCBienSo (tblHeader/picBienSo): Dock=Fill, cột 0 AutoSize (không Style),
+            // cột 1 %100; picBienSo Anchor=Left, Margin (0,0,10,0)
             tblHeader = new TableLayoutPanel
             {
                 AutoSize = true,
                 AutoSizeMode = AutoSizeMode.GrowAndShrink,
                 ColumnCount = 2,
+                Dock = DockStyle.Fill,
                 Margin = new Padding(0, 0, 0, 8),
+                RowCount = 1,
             };
-            tblHeader.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+            tblHeader.ColumnStyles.Add(new ColumnStyle());
             tblHeader.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            tblHeader.RowStyles.Add(new RowStyle());
             picCrop = new PictureBox
             {
-                // y frmBCKhuonMat (picBienSo): Anchor = Top|Left, BorderStyle = FixedSingle, 120x48, Zoom
-                Anchor = AnchorStyles.Top | AnchorStyles.Left,
+                Anchor = AnchorStyles.Left,
                 BackColor = Color.FromArgb(245, 247, 250),
                 BorderStyle = BorderStyle.FixedSingle,
                 Cursor = Cursors.Hand,
+                Margin = new Padding(0, 0, 10, 0),
                 Size = new Size(120, 48),
                 SizeMode = PictureBoxSizeMode.Zoom,
                 TabStop = false,
@@ -257,24 +289,28 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Person
                 WrapContents = false,
                 Margin = new Padding(0),
             };
-            lblTieuDe = new Label { AutoSize = true, BackColor = Color.Transparent, Font = new Font("Segoe UI", 13F, FontStyle.Bold), ForeColor = Color.FromArgb(30, 36, 44), Margin = new Padding(0), Text = "—" };
-            lblNgayGio = new Label { AutoSize = true, BackColor = Color.Transparent, Font = new Font("Segoe UI", 9F), ForeColor = Color.FromArgb(95, 104, 116), Margin = new Padding(1, 1, 0, 0), Text = "—" };
+            lblTieuDe = new Label { AutoSize = true, BackColor = Color.Transparent, Font = new Font("Segoe UI", 13F, FontStyle.Bold), ForeColor = Color.FromArgb(30, 36, 44), Margin = new Padding(0), Text = "—", TextAlign = ContentAlignment.MiddleLeft };
+            lblNgayGio = new Label { AutoSize = true, BackColor = Color.Transparent, Font = new Font("Segoe UI", 9F), ForeColor = Color.FromArgb(95, 104, 116), Margin = new Padding(1, 1, 0, 0), Text = "—", TextAlign = ContentAlignment.MiddleLeft };
             flowTitle.Controls.Add(lblTieuDe);
             flowTitle.Controls.Add(lblNgayGio);
             tblHeader.Controls.Add(picCrop, 0, 0);
             tblHeader.Controls.Add(flowTitle, 1, 0);
 
+            // y designer frmBCBienSo (tblInfo): Dock=Fill, cột 0 AutoSize, cột 1 %100, 7 hàng RowStyle mặc định
             tblInfo = new TableLayoutPanel
             {
                 AutoSize = true,
                 AutoSizeMode = AutoSizeMode.GrowAndShrink,
                 BackColor = Color.FromArgb(248, 249, 251),
                 ColumnCount = 2,
+                Dock = DockStyle.Fill,
                 Padding = new Padding(10, 8, 10, 8),
                 Margin = new Padding(0, 0, 0, 10),
+                RowCount = 7,
             };
-            tblInfo.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+            tblInfo.ColumnStyles.Add(new ColumnStyle());
             tblInfo.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            for (int i = 0; i < 7; i++) tblInfo.RowStyles.Add(new RowStyle());
             lblCameraKey = InfoKey(ReportText.T("Camera", "Camera")); lblCameraVal = InfoVal("—");
             lblGenderKey = InfoKey(ReportText.T("Giới tính", "Gender")); lblGenderVal = InfoVal("—");
             lblTopKey = InfoKey(ReportText.T("Áo trên", "Top")); lblTopVal = InfoVal("—");
@@ -298,13 +334,17 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Person
                 new KeyValuePair<Label, Label>(lblBagKey, lblBagVal),
                 new KeyValuePair<Label, Label>(lblScoreKey, lblScoreVal));
 
+            // y designer frmBCBienSo (tblActions): Dock=Fill, 2 cột 50%, hàng RowStyle mặc định
             tblActions = new TableLayoutPanel
             {
                 AutoSize = true,
                 AutoSizeMode = AutoSizeMode.GrowAndShrink,
                 ColumnCount = 2,
+                Dock = DockStyle.Fill,
+                Margin = new Padding(0),
                 RowCount = 1,
             };
+            tblActions.RowStyles.Add(new RowStyle());
             tblActions.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
             tblActions.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
             btnBatZoom = new IconButton
@@ -358,14 +398,15 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Person
             Controls.Add(panelFilter);
         }
 
+        // y designer frmBCBienSo (lblCameraKey/lblCameraBS): key Margin (0,3,0,3), không thêm 16px phải
         static Label InfoKey(string text)
         {
-            return new Label { Text = text, AutoSize = true, AutoEllipsis = true, Font = new Font("Segoe UI", 9F), ForeColor = Color.FromArgb(95, 104, 116), Margin = new Padding(0, 3, 16, 3) };
+            return new Label { Text = text, AutoSize = true, AutoEllipsis = true, Font = new Font("Segoe UI", 9F), ForeColor = Color.FromArgb(95, 104, 116), Margin = new Padding(0, 3, 0, 3), TextAlign = ContentAlignment.MiddleLeft };
         }
 
         static Label InfoVal(string text)
         {
-            return new Label { Text = text, AutoSize = true, AutoEllipsis = true, Font = new Font("Segoe UI", 9F, FontStyle.Bold), ForeColor = Color.FromArgb(30, 36, 44), Margin = new Padding(0, 3, 0, 3), MaximumSize = new Size(290, 0) };
+            return new Label { Text = text, AutoSize = true, AutoEllipsis = true, Font = new Font("Segoe UI", 9F, FontStyle.Bold), ForeColor = Color.FromArgb(30, 36, 44), Margin = new Padding(0, 3, 0, 3), MaximumSize = new Size(290, 0), TextAlign = ContentAlignment.MiddleLeft };
         }
 
         void AddGridColumn(string name, string header, float weight)
