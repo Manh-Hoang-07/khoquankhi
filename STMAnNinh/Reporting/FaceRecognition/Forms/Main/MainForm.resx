@@ -661,7 +661,7 @@
     <value>4</value>
   </data>
   <data name="icbKMDoiChieu.Text" xml:space="preserve">
-    <value>    Báo cáo đối chiếu khuôn mặt</value>
+    <value>    Đối chiếu khuôn mặt</value>
   </data>
   <data name="icbKMDoiChieu.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
     <value>MiddleLeft</value>
