@@ -18,7 +18,6 @@ using SilverSea.Untilities;
 using Newtonsoft.Json;
 using System.Drawing.Imaging;
 using Nest;
-using System.Runtime.Remoting.Lifetime;
 using STM_KhaiThac_AnNinh.Core;
 using STM_KhaiThac_AnNinh.Core.Reports;
 using STM_KhaiThac_AnNinh.Data.Repository;

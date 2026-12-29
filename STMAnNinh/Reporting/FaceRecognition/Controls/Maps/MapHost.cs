@@ -2,6 +2,7 @@ using System;
 using System.ComponentModel;
 using System.Windows.Forms;
 using GMap.NET;
+using GMap.NET.Geometry;
 using GMap.NET.WindowsForms;
 using GMap.NET.WindowsForms.Markers;
 using STM_KhaiThac_AnNinh.Core.Maps;

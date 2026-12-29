@@ -6,6 +6,7 @@ using System.Drawing;
 using System.IO;
 using SilverSea.Video.Tools;
 using System.Net;
+using System.Net.Http;
 
 using System.Runtime.InteropServices;
 using System.Linq;
@@ -170,8 +171,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
         {
             if (string.IsNullOrEmpty(path)) return null;
             Bitmap image;
-            using (var client = new WebClient())
-            using (var stream = client.OpenRead(path))
+            using (var http = new HttpClient())
+            using (var stream = http.GetStreamAsync(path).GetAwaiter().GetResult())
             using (var source = Image.FromStream(stream))
                 image = new Bitmap(source);
             using (var pen = new Pen(Color.Red, 4))

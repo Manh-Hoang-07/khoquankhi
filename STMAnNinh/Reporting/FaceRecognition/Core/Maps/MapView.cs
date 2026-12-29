@@ -1,6 +1,7 @@
 using System;
 using System.Globalization;
 using GMap.NET;
+using GMap.NET.Geometry;
 using STM_KhaiThac_AnNinh.Core.Common;
 
 namespace STM_KhaiThac_AnNinh.Core.Maps

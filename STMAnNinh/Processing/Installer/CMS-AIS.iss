@@ -109,18 +109,9 @@ Source: "defaults\features{#HauTo}.json"; DestDir: "{app}\configFile"; DestName:
   Check: not FileExists(ExpandConstant('{#ThuMucCH}\features.json'))
 Source: "..\Database\*"; DestDir: "{app}\Database"; Excludes: "08_du_lieu_test_canhbao.sql"; Flags: ignoreversion
 
-; Gói Visual C++ (x86 và x64), kèm sẵn để cài được trên máy không có mạng
-Source: "..\Prerequisites\Visual C++ 2005 SP1\vcredist_x86.exe"; DestDir: "{tmp}"; DestName: "vc2005_x86.exe"; Flags: deleteafterinstall
-Source: "..\Prerequisites\Visual C++ 2005 SP1\vcredist_x64.exe"; DestDir: "{tmp}"; DestName: "vc2005_x64.exe"; Flags: deleteafterinstall
-Source: "..\Prerequisites\Visual C++ 2008 SP1\vcredist_x86.exe"; DestDir: "{tmp}"; DestName: "vc2008_x86.exe"; Flags: deleteafterinstall
-Source: "..\Prerequisites\Visual C++ 2008 SP1\vcredist_x64.exe"; DestDir: "{tmp}"; DestName: "vc2008_x64.exe"; Flags: deleteafterinstall
-Source: "..\Prerequisites\Visual C++ 2010 SP1\vcredist_x86.exe"; DestDir: "{tmp}"; DestName: "vc2010_x86.exe"; Flags: deleteafterinstall
-Source: "..\Prerequisites\Visual C++ 2010 SP1\vcredist_x64.exe"; DestDir: "{tmp}"; DestName: "vc2010_x64.exe"; Flags: deleteafterinstall
-Source: "..\Prerequisites\Visual C++ Redistributable for Visual Studio 2012\vcredist_x86.exe"; DestDir: "{tmp}"; DestName: "vc2012_x86.exe"; Flags: deleteafterinstall
-Source: "..\Prerequisites\Visual C++ Redistributable for Visual Studio 2012\vcredist_x64.exe"; DestDir: "{tmp}"; DestName: "vc2012_x64.exe"; Flags: deleteafterinstall
-Source: "..\Prerequisites\Visual C++ Redistributable for Visual Studio 2013\vcredist_2013u5_x86.exe"; DestDir: "{tmp}"; DestName: "vc2013_x86.exe"; Flags: deleteafterinstall
-Source: "..\Prerequisites\Visual C++ Redistributable for Visual Studio 2013\vcredist_2013u5_x64.exe"; DestDir: "{tmp}"; DestName: "vc2013_x64.exe"; Flags: deleteafterinstall
-Source: "..\Prerequisites\Visual C++ Redistributable for Visual Studio 2015-2019\VC_redist.x86.exe"; DestDir: "{tmp}"; DestName: "vc2019_x86.exe"; Flags: deleteafterinstall
+; Gói Visual C++ 2015-2022 (x64) duy nhất còn cần cài thêm: DLL cũ (MSVCR80/90,
+; MSVCR120) đã đóng gói sẵn trong thư mục app; còn thiếu VCRUNTIME140_1.dll
+; mà CefSharp import. Các gói 2005-2013 và bản x86 không còn dùng, đã cắt.
 Source: "..\Prerequisites\Visual C++ Redistributable for Visual Studio 2015-2022\VC_redist.x64.exe"; DestDir: "{tmp}"; DestName: "vc2022_x64.exe"; Flags: deleteafterinstall
 
 [Icons]
@@ -130,17 +121,6 @@ Name: "{group}\Gỡ cài đặt {#TenPM}"; Filename: "{uninstallexe}"
 Name: "{autodesktop}\{#TenPM}"; Filename: "{app}\{#FileChay}"; WorkingDir: "{app}"; Tasks: desktopicon
 
 [Run]
-Filename: "{tmp}\vc2005_x86.exe"; Parameters: "/q"; StatusMsg: "Đang cài Visual C++ 2005 (x86)..."; Flags: waituntilterminated
-Filename: "{tmp}\vc2005_x64.exe"; Parameters: "/q"; StatusMsg: "Đang cài Visual C++ 2005 (x64)..."; Flags: waituntilterminated
-Filename: "{tmp}\vc2008_x86.exe"; Parameters: "/q"; StatusMsg: "Đang cài Visual C++ 2008 (x86)..."; Flags: waituntilterminated
-Filename: "{tmp}\vc2008_x64.exe"; Parameters: "/q"; StatusMsg: "Đang cài Visual C++ 2008 (x64)..."; Flags: waituntilterminated
-Filename: "{tmp}\vc2010_x86.exe"; Parameters: "/q /norestart"; StatusMsg: "Đang cài Visual C++ 2010 (x86)..."; Flags: waituntilterminated
-Filename: "{tmp}\vc2010_x64.exe"; Parameters: "/q /norestart"; StatusMsg: "Đang cài Visual C++ 2010 (x64)..."; Flags: waituntilterminated
-Filename: "{tmp}\vc2012_x86.exe"; Parameters: "/install /quiet /norestart"; StatusMsg: "Đang cài Visual C++ 2012 (x86)..."; Flags: waituntilterminated
-Filename: "{tmp}\vc2012_x64.exe"; Parameters: "/install /quiet /norestart"; StatusMsg: "Đang cài Visual C++ 2012 (x64)..."; Flags: waituntilterminated
-Filename: "{tmp}\vc2013_x86.exe"; Parameters: "/install /quiet /norestart"; StatusMsg: "Đang cài Visual C++ 2013 (x86)..."; Flags: waituntilterminated
-Filename: "{tmp}\vc2013_x64.exe"; Parameters: "/install /quiet /norestart"; StatusMsg: "Đang cài Visual C++ 2013 (x64)..."; Flags: waituntilterminated
-Filename: "{tmp}\vc2019_x86.exe"; Parameters: "/install /quiet /norestart"; StatusMsg: "Đang cài Visual C++ 2015-2019 (x86)..."; Flags: waituntilterminated
 Filename: "{tmp}\vc2022_x64.exe"; Parameters: "/install /quiet /norestart"; StatusMsg: "Đang cài Visual C++ 2015-2022 (x64)..."; Flags: waituntilterminated
 
 [Code]

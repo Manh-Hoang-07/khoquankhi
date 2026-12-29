@@ -11,7 +11,6 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using System.Web.UI.WebControls;
 using System.Windows.Forms;
 using STM_KhaiThac_AnNinh.Core.Maps;
 using STM_KhaiThac_AnNinh.Core;

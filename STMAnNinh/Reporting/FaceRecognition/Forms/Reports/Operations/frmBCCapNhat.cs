@@ -13,8 +13,6 @@ using System.Globalization;
 using Nest;
 using Newtonsoft.Json;
 using System.Collections;
-using static OfficeOpenXml.FormulaParsing.EpplusExcelDataProvider;
-using static Org.BouncyCastle.Math.EC.ECCurve;
 using STM_KhaiThac_AnNinh.Core;
 using STM_KhaiThac_AnNinh.Models.AI;
 using STM_KhaiThac_AnNinh.Models.Results;

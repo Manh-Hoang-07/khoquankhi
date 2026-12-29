@@ -11,13 +11,14 @@ namespace STM_Shared.Reports
     /// <summary>Xuất báo cáo ra .xlsx bằng EPPlus (không cần cài Office). Mỗi bảng một sheet.</summary>
     public static class ExcelExporter
     {
+        public const string OrganizationName = "Silver Sea Software";
         static readonly Color HeaderColor = Color.FromArgb(0, 79, 159);
         const int ImageRowHeightPx = 68;
         const int ImageWidthPx = 110;
 
         public static void Save(IList<ReportTable> tables, string path, Action<int, int> progress = null)
         {
-            ExcelPackage.LicenseContext = LicenseContext.NonCommercial;
+            ExcelPackage.License.SetNonCommercialOrganization(OrganizationName);
             using (var package = new ExcelPackage())
             {
                 var usedNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -138,9 +139,12 @@ namespace STM_Shared.Reports
             if (t.Chart != null)
             {
                 row++;
-                var pic = ws.Drawings.AddPicture("chart", t.Chart);
-                pic.SetPosition(row - 1, 0, 0, 0);
-                pic.SetSize(t.Chart.Width, t.Chart.Height);
+                using (var chartStream = new MemoryStream(ReportHost.Png(t.Chart)))
+                {
+                    var pic = ws.Drawings.AddPicture("chart", chartStream);
+                    pic.SetPosition(row - 1, 0, 0, 0);
+                    pic.SetSize(t.Chart.Width, t.Chart.Height);
+                }
             }
 
             ws.PrinterSettings.Orientation = t.Landscape ? eOrientation.Landscape : eOrientation.Portrait;
@@ -160,9 +164,12 @@ namespace STM_Shared.Reports
                     cell.Value = ReportHost.T("(không có ảnh)", "(no image)");
                     return;
                 }
-                var pic = ws.Drawings.AddPicture(name, thumb);
-                pic.SetPosition(cell.Start.Row - 1, 3, cell.Start.Column - 1, 3);
-                pic.SetSize(thumb.Width, thumb.Height);
+                using (var thumbStream = new MemoryStream(ReportHost.Jpeg(thumb, 85)))
+                {
+                    var pic = ws.Drawings.AddPicture(name, thumbStream);
+                    pic.SetPosition(cell.Start.Row - 1, 3, cell.Start.Column - 1, 3);
+                    pic.SetSize(thumb.Width, thumb.Height);
+                }
             }
         }
 

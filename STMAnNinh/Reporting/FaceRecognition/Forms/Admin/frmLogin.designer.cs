@@ -38,9 +38,10 @@
             this.label1 = new System.Windows.Forms.Label();
             this.iconPictureBox3 = new FontAwesome.Sharp.IconPictureBox();
             this.iconPictureBox2 = new FontAwesome.Sharp.IconPictureBox();
-            this.checkRememberLogin = new RJCodeAdvance.RJControls.RJToggleButton();
+            // Designer không làm được: RJControls chỉ có bản net45, không dùng được trên net10 — thay bằng CheckBox/Button thuần.
+            this.checkRememberLogin = new System.Windows.Forms.CheckBox();
             this.txtPassword = new System.Windows.Forms.TextBox();
-            this.btnLogin = new RJCodeAdvance.RJControls.RJButton();
+            this.btnLogin = new System.Windows.Forms.Button();
             this.iconPictureBox1 = new FontAwesome.Sharp.IconPictureBox();
             this.txtLogin = new System.Windows.Forms.TextBox();
             this.btnClose = new FontAwesome.Sharp.IconButton();
@@ -145,10 +146,6 @@
             // 
             resources.ApplyResources(this.checkRememberLogin, "checkRememberLogin");
             this.checkRememberLogin.Name = "checkRememberLogin";
-            this.checkRememberLogin.OffBackColor = System.Drawing.Color.Gray;
-            this.checkRememberLogin.OffToggleColor = System.Drawing.Color.Gainsboro;
-            this.checkRememberLogin.OnBackColor = System.Drawing.Color.Orange;
-            this.checkRememberLogin.OnToggleColor = System.Drawing.Color.WhiteSmoke;
             this.checkRememberLogin.UseVisualStyleBackColor = true;
             // 
             // txtPassword
@@ -162,14 +159,9 @@
             // 
             resources.ApplyResources(this.btnLogin, "btnLogin");
             this.btnLogin.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(79)))), ((int)(((byte)(159)))));
-            this.btnLogin.BackgroundColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(79)))), ((int)(((byte)(159)))));
-            this.btnLogin.BorderColor = System.Drawing.Color.White;
-            this.btnLogin.BorderRadius = 20;
-            this.btnLogin.BorderSize = 1;
             this.btnLogin.FlatAppearance.BorderSize = 0;
             this.btnLogin.ForeColor = System.Drawing.Color.White;
             this.btnLogin.Name = "btnLogin";
-            this.btnLogin.TextColor = System.Drawing.Color.White;
             this.btnLogin.UseVisualStyleBackColor = false;
             this.btnLogin.Click += new System.EventHandler(this.btnLogin_Click);
             // 
@@ -255,9 +247,9 @@
         private FontAwesome.Sharp.IconButton btnClose;
         private System.Windows.Forms.TextBox txtLogin;
         private FontAwesome.Sharp.IconPictureBox iconPictureBox1;
-        private RJCodeAdvance.RJControls.RJButton btnLogin;
+        private System.Windows.Forms.Button btnLogin;
         private System.Windows.Forms.TextBox txtPassword;
-        private RJCodeAdvance.RJControls.RJToggleButton checkRememberLogin;
+        private System.Windows.Forms.CheckBox checkRememberLogin;
         private FontAwesome.Sharp.IconPictureBox iconPictureBox2;
         private FontAwesome.Sharp.IconPictureBox iconPictureBox3;
         private System.Windows.Forms.Label label1;

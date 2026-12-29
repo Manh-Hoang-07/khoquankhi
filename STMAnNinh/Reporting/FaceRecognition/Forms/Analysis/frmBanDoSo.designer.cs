@@ -83,7 +83,7 @@
             this.map.MaxZoom = 2;
             this.map.MinZoom = 2;
             this.map.MouseWheelZoomEnabled = true;
-            this.map.MouseWheelZoomType = GMap.NET.MouseWheelZoomType.MousePositionAndCenter;
+            this.map.MouseWheelZoomType = GMap.NET.Controls.MouseWheelZoomType.MousePositionAndCenter;
             this.map.Name = "map";
             this.map.NegativeMode = false;
             this.map.PolygonsEnabled = true;
@@ -96,7 +96,7 @@
             this.map.TabIndex = 0;
             this.map.Zoom = 0D;
             this.map.OnMarkerDoubleClick += new GMap.NET.WindowsForms.MarkerDoubleClick(this.map_OnMarkerDoubleClick);
-            this.map.OnMapDrag += new GMap.NET.MapDrag(this.map_OnMapDrag);
+            this.map.OnMapDrag += new GMap.NET.Controls.MapDrag(this.map_OnMapDrag);
             this.map.MouseDown += new System.Windows.Forms.MouseEventHandler(this.map_MouseDown);
             this.map.MouseUp += new System.Windows.Forms.MouseEventHandler(this.map_MouseUp);
             //

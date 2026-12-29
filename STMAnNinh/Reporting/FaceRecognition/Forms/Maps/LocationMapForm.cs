@@ -1,5 +1,6 @@
 using System.Windows.Forms;
 using GMap.NET;
+using GMap.NET.Geometry;
 using STM_KhaiThac_AnNinh.Core.Common;
 using STM_KhaiThac_AnNinh.Core.Maps;
 

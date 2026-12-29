@@ -17,6 +17,7 @@ using System.Threading;
 using SilverSea.Untilities;
 using Newtonsoft.Json;
 using GMap.NET;
+using GMap.NET.Geometry;
 using GMap.NET.MapProviders;
 using GMap.NET.WindowsForms;
 using GMap.NET.WindowsForms.Markers;

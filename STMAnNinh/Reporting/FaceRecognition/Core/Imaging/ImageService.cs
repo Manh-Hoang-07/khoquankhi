@@ -15,6 +15,7 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Net;
+using System.Net.Http;
 using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
@@ -485,14 +486,12 @@ namespace STM_KhaiThac_AnNinh.Core.Imaging
         {
             try
             {
-                WebClient client = new WebClient();
-                Stream stream = client.OpenRead(imgURL);
-                Image img = Image.FromStream(stream);
-
-                UiHelper.SetImagePictureBox(pic, img);
-
-                stream.Flush();
-                stream.Close();
+                using (HttpClient http = new HttpClient())
+                using (Stream stream = http.GetStreamAsync(imgURL).GetAwaiter().GetResult())
+                using (Image img = Image.FromStream(stream))
+                {
+                    UiHelper.SetImagePictureBox(pic, img);
+                }
             }
             catch (Exception ex)
             {

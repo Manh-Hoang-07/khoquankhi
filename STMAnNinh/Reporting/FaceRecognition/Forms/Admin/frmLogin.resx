@@ -307,7 +307,7 @@
     <value>iconPicKeyBoard</value>
   </data>
   <data name="&gt;&gt;btnLogin.Type" xml:space="preserve">
-    <value>RJCodeAdvance.RJControls.RJButton, RJCodeAdvance.RJControls, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;miniToolStrip.Name" xml:space="preserve">
     <value>miniToolStrip</value>
@@ -322,7 +322,7 @@
     <value>1</value>
   </data>
   <data name="&gt;&gt;checkRememberLogin.Type" xml:space="preserve">
-    <value>RJCodeAdvance.RJControls.RJToggleButton, RJCodeAdvance.RJControls, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null</value>
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="checkRememberLogin.Size" type="System.Drawing.Size, System.Drawing">
     <value>45, 22</value>

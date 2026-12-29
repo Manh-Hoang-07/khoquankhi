@@ -5,6 +5,7 @@ using System.Drawing.Drawing2D;
 using System.Drawing.Imaging;
 using System.IO;
 using System.Net;
+using System.Net.Http;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
@@ -97,7 +98,7 @@ namespace STM_KhaiThac_AnNinh.Core.Ui
         {
             if (url.StartsWith("http://", StringComparison.OrdinalIgnoreCase) || url.StartsWith("https://", StringComparison.OrdinalIgnoreCase))
             {
-                using (var client = new WebClient()) return client.DownloadData(url);
+                using (var http = new HttpClient()) return http.GetByteArrayAsync(url).GetAwaiter().GetResult();
             }
             return File.ReadAllBytes(url);
         }

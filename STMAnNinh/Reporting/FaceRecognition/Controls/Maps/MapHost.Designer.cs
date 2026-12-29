@@ -43,7 +43,7 @@ namespace STM_KhaiThac_AnNinh.Controls.Maps
             this.googleMap.MaxZoom = 20;
             this.googleMap.MinZoom = 2;
             this.googleMap.MouseWheelZoomEnabled = true;
-            this.googleMap.MouseWheelZoomType = GMap.NET.MouseWheelZoomType.MousePositionAndCenter;
+            this.googleMap.MouseWheelZoomType = GMap.NET.Controls.MouseWheelZoomType.MousePositionAndCenter;
             this.googleMap.Name = "googleMap";
             this.googleMap.NegativeMode = false;
             this.googleMap.PolygonsEnabled = true;

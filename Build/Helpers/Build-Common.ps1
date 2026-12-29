@@ -40,11 +40,19 @@ function Invoke-AppInstallerBuild($Definition, [string]$RepositoryRoot, [string]
         & $builder -Edition $Definition.Edition -MSBuild $MSBuild -NoProtect:$NoProtect | Out-Host
     }
     else {
-        if (-not (Test-Path -LiteralPath $MSBuild)) { throw "Không tìm thấy MSBuild: $MSBuild" }
         $project = Join-Path $appDir $Definition.Project
         if (-not (Test-Path -LiteralPath $project)) { throw "Không tìm thấy project: $project" }
-        & $MSBuild $project -restore:false -nologo -v:m -p:Configuration=Release "-p:Platform=$($Definition.Platform)" | Out-Host
-        if ($LASTEXITCODE -ne 0) { throw "MSBuild lỗi với $($Definition.Name)." }
+        if ($Definition.Net10) {
+            $dotnet = Join-Path $env:LOCALAPPDATA 'Codex\dotnet10\dotnet.exe'
+            if (-not (Test-Path -LiteralPath $dotnet)) { $dotnet = 'dotnet' }
+            & $dotnet build $project -c Release "-p:Platform=$($Definition.Platform)" | Out-Host
+            if ($LASTEXITCODE -ne 0) { throw "dotnet build lỗi với $($Definition.Name)." }
+        }
+        else {
+            if (-not (Test-Path -LiteralPath $MSBuild)) { throw "Không tìm thấy MSBuild: $MSBuild" }
+            & $MSBuild $project -restore:false -nologo -v:m -p:Configuration=Release "-p:Platform=$($Definition.Platform)" | Out-Host
+            if ($LASTEXITCODE -ne 0) { throw "MSBuild lỗi với $($Definition.Name)." }
+        }
 
         $builder = Join-Path $installerDir 'Build-Package.ps1'
         if (-not (Test-Path -LiteralPath $builder)) { throw "Không tìm thấy script đóng gói: $builder" }
@@ -114,7 +122,6 @@ function Invoke-AppUpdateBuild($Definition, [string]$RepositoryRoot, [string]$MS
     if ($Definition.Kind -eq 'Avigilon' -and $Definition.Directory -eq 'Processing') {
         return Invoke-ProcessingUpdateBuild $Definition $RepositoryRoot $Dist
     }
-    if (-not (Test-Path -LiteralPath $MSBuild)) { throw "Không tìm thấy MSBuild: $MSBuild" }
     $appDir = Resolve-AppDirectory $RepositoryRoot $Definition.Directory
     $installerDir = Join-Path $appDir 'Installer'
     $targetDirectory = Join-Path $Dist $Definition.UpdateFolder
@@ -132,12 +139,22 @@ function Invoke-AppUpdateBuild($Definition, [string]$RepositoryRoot, [string]$MS
     }
 
     $outputDirectory = Join-Path $appDir $Definition.UpdateOutput
-    $buildArgs = @($projectPath, '-restore:false', '-nologo', '-v:m', '-p:Configuration=Release', "-p:Platform=$($Definition.Platform)")
-    if ($Definition.Edition) {
-        $buildArgs += "-p:Edition=$($Definition.Edition)", "-p:OutputPath=$outputDirectory\"
+    if ($Definition.Net10) {
+        $dotnet = Join-Path $env:LOCALAPPDATA 'Codex\dotnet10\dotnet.exe'
+        if (-not (Test-Path -LiteralPath $dotnet)) { $dotnet = 'dotnet' }
+        $buildArgs = @('build', $projectPath, '-c', 'Release', "-p:Platform=$($Definition.Platform)")
+        & $dotnet @buildArgs | Out-Host
+        if ($LASTEXITCODE -ne 0) { throw "dotnet build lỗi với $($Definition.Name)." }
     }
-    & $MSBuild @buildArgs | Out-Host
-    if ($LASTEXITCODE -ne 0) { throw "MSBuild lỗi với $($Definition.Name)." }
+    else {
+        if (-not (Test-Path -LiteralPath $MSBuild)) { throw "Không tìm thấy MSBuild: $MSBuild" }
+        $buildArgs = @($projectPath, '-restore:false', '-nologo', '-v:m', '-p:Configuration=Release', "-p:Platform=$($Definition.Platform)")
+        if ($Definition.Edition) {
+            $buildArgs += "-p:Edition=$($Definition.Edition)", "-p:OutputPath=$outputDirectory\"
+        }
+        & $MSBuild @buildArgs | Out-Host
+        if ($LASTEXITCODE -ne 0) { throw "MSBuild lỗi với $($Definition.Name)." }
+    }
 
     if ($Definition.Edition) {
         $releaseDirectory = Join-Path $appDir 'FaceRecognition\bin\x64\Release'

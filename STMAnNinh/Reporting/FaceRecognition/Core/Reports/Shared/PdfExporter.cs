@@ -5,6 +5,7 @@ using System.Linq;
 using MigraDoc.DocumentObjectModel;
 using MigraDoc.DocumentObjectModel.Tables;
 using MigraDoc.Rendering;
+using PdfSharp;
 using Color = MigraDoc.DocumentObjectModel.Color;
 
 namespace STM_Shared.Reports
@@ -21,6 +22,8 @@ namespace STM_Shared.Reports
 
         public static void Save(IList<ReportTable> tables, string path, Action<int, int> progress = null)
         {
+            // PDFsharp 6.5.1 không có license thương mại trong gói; bản AGPL hợp lệ và không chèn watermark.
+            PdfSharpLicense.SetAgplLicense();
             var doc = new Document();
             doc.Info.Title = tables.Count > 0 ? tables[0].Title : "";
             var normal = doc.Styles["Normal"];
@@ -41,6 +44,14 @@ namespace STM_Shared.Reports
             sec.PageSetup = doc.DefaultPageSetup.Clone();
             sec.PageSetup.PageFormat = PageFormat.A4;
             sec.PageSetup.Orientation = t.Landscape ? Orientation.Landscape : Orientation.Portrait;
+            // MigraDoc chỉ coi Orientation là cờ cho layout nội bộ, không hoán đổi PageWidth/PageHeight
+            // (đã kiểm chứng bằng probe trên 6.5.1): trang PDF vẫn 21x29.7 nên bảng vẽ theo chiều
+            // ngang (29.7) tràn ra ngoài mép phải. Phải đặt kích thước trang thật theo hướng.
+            if (t.Landscape)
+            {
+                sec.PageSetup.PageWidth = Unit.FromCentimeter(29.7);
+                sec.PageSetup.PageHeight = Unit.FromCentimeter(21.0);
+            }
             sec.PageSetup.LeftMargin = sec.PageSetup.RightMargin = Unit.FromCentimeter(1.2);
             sec.PageSetup.TopMargin = sec.PageSetup.BottomMargin = Unit.FromCentimeter(1.2);
             double pageWidthCm = (t.Landscape ? 29.7 : 21.0) - 2.4;

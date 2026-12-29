@@ -223,7 +223,7 @@
             this.map.MaxZoom = 2;
             this.map.MinZoom = 2;
             this.map.MouseWheelZoomEnabled = true;
-            this.map.MouseWheelZoomType = GMap.NET.MouseWheelZoomType.MousePositionAndCenter;
+            this.map.MouseWheelZoomType = GMap.NET.Controls.MouseWheelZoomType.MousePositionAndCenter;
             this.map.Name = "map";
             this.map.Dock = System.Windows.Forms.DockStyle.Fill;
             this.map.NegativeMode = false;
