@@ -250,6 +250,7 @@
             this.btnSigLIPTest = new FontAwesome.Sharp.IconButton();
             this.txtSigLIPPath = new System.Windows.Forms.TextBox();
             this.btnBrowseSigLIPPath = new FontAwesome.Sharp.IconButton();
+            this.lblSigLIPTestResult = new System.Windows.Forms.Label();
             this.lblNoteFireSmoke = new System.Windows.Forms.Label();
             this.tabWeapon = new System.Windows.Forms.TabPage();
             this.serviceHeaderWeapon = new STM_AnNinh.Controls.Panels.ucServiceHeader();
@@ -2181,6 +2182,7 @@
             this.tabFireSmoke.Controls.Add(this.groupBoxKhoiChayVuKhi);
             this.tabFireSmoke.Controls.Add(this.serviceHeaderFireSmoke);
             this.tabFireSmoke.Controls.Add(this.rowSigLIP);
+            this.tabFireSmoke.Controls.Add(this.lblSigLIPTestResult);
             this.tabFireSmoke.Controls.Add(this.lblNoteFireSmoke);
             resources.ApplyResources(this.tabFireSmoke, "tabFireSmoke");
             this.tabFireSmoke.Name = "tabFireSmoke";
@@ -2337,6 +2339,12 @@
             this.btnBrowseSigLIPPath.Name = "btnBrowseSigLIPPath";
             this.btnBrowseSigLIPPath.Enabled = false;
             this.btnBrowseSigLIPPath.UseVisualStyleBackColor = true;
+            // 
+            // lblSigLIPTestResult
+            // 
+            this.lblSigLIPTestResult.ForeColor = System.Drawing.SystemColors.GrayText;
+            resources.ApplyResources(this.lblSigLIPTestResult, "lblSigLIPTestResult");
+            this.lblSigLIPTestResult.Name = "lblSigLIPTestResult";
             // 
             // lblNoteFireSmoke
             // 
@@ -3681,6 +3689,7 @@
         private FontAwesome.Sharp.IconButton btnSigLIPTest;
         private System.Windows.Forms.TextBox txtSigLIPPath;
         private FontAwesome.Sharp.IconButton btnBrowseSigLIPPath;
+        private System.Windows.Forms.Label lblSigLIPTestResult;
         private System.Windows.Forms.Label lblNoteCrowd;
         private System.Windows.Forms.Label lblNoteRestrictedArea;
         private System.Windows.Forms.Label lblNoteFall;

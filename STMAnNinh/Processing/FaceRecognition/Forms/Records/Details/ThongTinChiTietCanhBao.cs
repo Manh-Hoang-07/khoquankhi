@@ -187,6 +187,14 @@ namespace STM_AnNinh.Forms.Records.Details
                 if (IsDisposed || version != loadVersion) return;
                 await ShowData(table != null && table.Rows.Count > 0 ? table.Rows[0] : null, version);
                 await alertImages;
+                // Bản đồ hiện sau khi phần còn lại xong, không chặn luồng giao diện lúc form vừa mở.
+                // ShowData đã đọc được dòng thì pendingMap đã có tọa độ DB; không có dòng thì dùng tọa độ liveAlert
+                if (pendingMap != null)
+                {
+                    try { BeginInvoke(new Action(HienBanDo)); }
+                    catch (ObjectDisposedException) { pendingMap = null; }
+                    catch (InvalidOperationException) { pendingMap = null; }
+                }
             }
             catch (Exception ex)
             {
@@ -219,7 +227,9 @@ namespace STM_AnNinh.Forms.Records.Details
             }
         }
 
-        /// <summary>Đổ thông tin đi kèm cảnh báo lên form, trong lúc đọc dòng sự kiện (hoặc khi không đọc được).</summary>
+        /// <summary>Đổ thông tin đi kèm cảnh báo lên form, trong lúc đọc dòng sự kiện (hoặc khi không đọc được).
+        /// Bản đồ không hiện ở đây: ShowLocation tạo ChromiumWebBrowser / GMap trên luồng giao diện và
+        /// khóa video ô camera ~500 ms. Bản đồ chỉ hiện sau khi LoadEvent xong (HienBanDoSauDoc).</summary>
         Task ShowAlert(KetQuaObjectAI alert, int version)
         {
             ShowFields(false);
@@ -227,7 +237,7 @@ namespace STM_AnNinh.Forms.Records.Details
             lblCamera.Text = Or(tenCam);
             lblThoiGian.Text = alert.EventDateTime.ToString("dd/MM/yyyy  HH:mm:ss");
             lblGps.Text = Or(EventItem.FormatGps(alert.ViDo, alert.KinhDo));
-            if (mapCard.ShowLocation(alert.ViDo, alert.KinhDo)) GrowForMap();
+            pendingMap = (version, alert.ViDo, alert.KinhDo);
             AppendContent(alert.LoiViPham);
             imageFile = fileAnhGoc = alert.FileAnh ?? "";
             pointCode = alert.MaSoDiemGS;
@@ -273,12 +283,23 @@ namespace STM_AnNinh.Forms.Records.Details
             Image full = await Task.Run(() => ReportImages.LoadPreferLocal(path));
             // đã đóng, hoặc đã chuyển sang sự kiện khác trong lúc đọc ảnh
             if (IsDisposed || version != loadVersion) { full?.Dispose(); return; }
-            picAnhToanCanh.Image = full;
+            // picAnhToanCanh / picDoiTuong là ZoomPictureBox (Control riêng), không phải PictureBox:
+            // setter chỉ lưu Image rồi Fit(), không ném ArgumentException như PictureBox.InstallNewImage.
+            // Chỉ gán khi ảnh hợp lệ để không vẽ ảnh đã Dispose.
+            try
+            {
+                if (full != null && !ImageService.IsDisposed(full)) picAnhToanCanh.Image = full;
+            }
+            catch (Exception ex) { AppLog.Add(LogType.Warning, LogModule.UI, "Khong gan duoc anh toan canh", ex); }
 
             if (!HasCropImage) return;
             Image crop = await Task.Run(() => ReportImages.LoadPreferLocal(path + ".jpg"));
             if (IsDisposed || version != loadVersion) { crop?.Dispose(); return; }
-            picDoiTuong.Image = crop;
+            try
+            {
+                if (crop != null && !ImageService.IsDisposed(crop)) picDoiTuong.Image = crop;
+            }
+            catch (Exception ex) { AppLog.Add(LogType.Warning, LogModule.UI, "Khong gan duoc anh doi tuong", ex); }
             ShowCrop(crop != null);
         }
 
@@ -298,7 +319,8 @@ namespace STM_AnNinh.Forms.Records.Details
 
             string latitude = Text_(row, "latitude"), longitude = Text_(row, "longitude");
             lblGps.Text = Or(EventItem.FormatGps(latitude, longitude));
-            if (mapCard.ShowLocation(latitude, longitude)) GrowForMap();
+            // Bản đồ hiện sau khi LoadEvent xong, không chặn luồng giao diện lúc form vừa mở
+            pendingMap = (version, latitude, longitude);
 
             lblTrangThai.Text = EventItem.ReviewStatusName(row.Table.Columns.Contains("review_status") ? row["review_status"] : null, Text_(row, "reviewer"));
             string note = Text_(row, "review_note");
@@ -334,6 +356,18 @@ namespace STM_AnNinh.Forms.Records.Details
             int width = cardObject.Width - cardObject.Padding.Horizontal - picDoiTuong.Margin.Horizontal;
             int height = img == null || img.Width == 0 ? 180 : width * img.Height / img.Width;
             cardObject.RowStyles[0].Height = visible ? Math.Max(80, Math.Min(200, height)) + picDoiTuong.Margin.Vertical : 0;
+        }
+
+        // Tọa độ bản đồ chờ hiện sau khi LoadEvent xong (ShowLocation tạo ChromiumWebBrowser / GMap trên luồng giao diện)
+        (int version, string lat, string lng)? pendingMap;
+
+        void HienBanDo()
+        {
+            if (IsDisposed || !IsHandleCreated || pendingMap == null) return;
+            var p = pendingMap.Value;
+            pendingMap = null;
+            if (p.version != loadVersion) return;
+            if (mapCard.ShowLocation(p.lat, p.lng)) GrowForMap();
         }
 
         /// <summary>Có bản đồ thì cửa sổ cao thêm để cột bên trái không bị che (không vượt quá màn hình).</summary>

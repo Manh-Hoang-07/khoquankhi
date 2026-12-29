@@ -101,7 +101,7 @@ namespace STM_AnNinh.Forms.Vehicles
                 //provide file path
                 FileInfo existingFile = new FileInfo(urlFile);
                 //use EPPlus
-                ExcelPackage.LicenseContext = OfficeOpenXml.LicenseContext.NonCommercial;
+                ExcelPackage.License.SetNonCommercialOrganization(STM_Shared.Reports.ExcelExporter.OrganizationName);
                 using (ExcelPackage package = new ExcelPackage(existingFile))
                 {
                     //get the first worksheet in the workbook
@@ -126,7 +126,7 @@ namespace STM_AnNinh.Forms.Vehicles
                 //provide file path
                 FileInfo existingFile = new FileInfo(fileName);
                 //use EPPlus
-                ExcelPackage.LicenseContext = OfficeOpenXml.LicenseContext.NonCommercial;
+                ExcelPackage.License.SetNonCommercialOrganization(STM_Shared.Reports.ExcelExporter.OrganizationName);
                 using (ExcelPackage package = new ExcelPackage(existingFile))
                 {
                     //get the first worksheet in the workbook

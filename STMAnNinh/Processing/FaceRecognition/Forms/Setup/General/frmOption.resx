@@ -5928,8 +5928,22 @@
   <data name="&gt;&gt;serviceHeaderFireSmoke.ZOrder" xml:space="preserve">
     <value>1</value>
   </data>
-  <data name="lblNoteFireSmoke.Location" type="System.Drawing.Point, System.Drawing">
-    <value>8, 132</value>
+  <data name="lblSigLIPTestResult.Location" type="System.Drawing.Point, System.Drawing">
+    <value>8, 126</value>
+  </data>
+  <data name="lblSigLIPTestResult.Size" type="System.Drawing.Size, System.Drawing">
+    <value>930, 15</value>
+  </data>
+  <data name="lblSigLIPTestResult.TabIndex" type="System.Int32, mscorlib">
+    <value>320</value>
+  </data>
+  <data name="lblSigLIPTestResult.Text" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="lblSigLIPTestResult.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>  <data name="lblNoteFireSmoke.Location" type="System.Drawing.Point, System.Drawing">
+    <value>8, 145</value>
   </data>
   <data name="lblNoteFireSmoke.Size" type="System.Drawing.Size, System.Drawing">
     <value>930, 34</value>

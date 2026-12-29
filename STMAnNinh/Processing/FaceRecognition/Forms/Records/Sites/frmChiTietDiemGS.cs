@@ -1,4 +1,5 @@
 ﻿using GMap.NET;
+using GMap.NET.Geometry;
 using STM_AnNinh.Core.Maps;
 using System;
 using System.ComponentModel;

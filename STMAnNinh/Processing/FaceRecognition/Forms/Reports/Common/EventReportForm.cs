@@ -22,6 +22,7 @@ using STM_AnNinh.Core.Security;
 using STM_AnNinh.Core.Maps;
 using STM_AnNinh.Forms.Maps;
 using GMap.NET;
+using GMap.NET.Geometry;
 
 namespace STM_AnNinh.Forms.Reports.Common
 {

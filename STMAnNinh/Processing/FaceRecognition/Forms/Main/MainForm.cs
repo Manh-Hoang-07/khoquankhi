@@ -1,4 +1,4 @@
-#region Using 
+﻿#region Using 
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -22,7 +22,6 @@ using Serilog.Core;
 using System.ServiceProcess;
 using System.Runtime.InteropServices;
 using CefSharp.DevTools.SystemInfo;
-using OfficeOpenXml.FormulaParsing.ExpressionGraph.FunctionCompilers;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.Window;
 using FontAwesome.Sharp;
 using System.Security.AccessControl;
@@ -79,7 +78,8 @@ namespace STM_AnNinh.Forms.Main
             leftBoderBtn = new Panel();
             leftBoderBtn.Size = new System.Drawing.Size(3, icbHeThong.Height);
             panelMenu.Controls.Add(leftBoderBtn);
-            UpdateReportMenuText();
+            // UpdateReportMenuText() chạy trong MainForm_Load sau khối gán Tag theo ngôn ngữ,
+            // vì chạy ở constructor thì ngôn ngữ chưa được đọc xong.
             hideSubMenu();
 
             AppLog.Add(LogType.Info, LogModule.UI, "########################################################################################");
@@ -105,8 +105,9 @@ namespace STM_AnNinh.Forms.Main
                 this.msReport.Visible = false;
             }
 
-            this.labelWelcome.Text = StaticPool.coSystemDescription ? StaticPool.SystemDescription : "CMS-AIS";   // tên đầy đủ theo bản chỉ hiện ở About
-            this.Text = StaticPool.coMainFormTitle ? StaticPool.MainFormTitle : StaticPool.SystemName;
+            // Thanh menu + tiêu đề cửa sổ chính luôn là tên viết tắt; tên đầy đủ theo bản chỉ ở About (StaticPool.SystemDescription).
+            this.labelWelcome.Text = "CMS-AIS";
+            this.Text = "CMS-AIS";
         }
 
         private void InitializeHeaderActions()
@@ -535,11 +536,16 @@ namespace STM_AnNinh.Forms.Main
 
             if (StaticPool.language == "en-US")
             {
+                icbTrangChu.Tag = "HOME";
+                icbBaoCao.Tag = "REPORTS";
                 icbHeThong.Tag = "SYSTEM";
                 icbHT_QuantriNguoiDung.Tag = "Accounts";
                 icbHT_Roles.Tag = "Roles";
                 icbHT_DoiMatKhau.Tag = "Change Password";
                 icbHT_TuyChon.Tag = "Option";
+                icbHT_MayXuLy.Tag = "Processing machines";
+                icbHT_KetNoiCSDL.Tag = "Database configuration";
+                icbHT_Backup.Tag = "Backup & restore";
                 icbCamSetting.Tag = "Configuration camera";
                 icbDuLieu.Tag = "DATA";
                 icbDL_DuLieuHeThong.Tag = "System data";
@@ -551,14 +557,22 @@ namespace STM_AnNinh.Forms.Main
                 icbTroGiup.Tag = "SUPPORT";
                 icbTG_HDSD.Tag = "User manual";
                 icbTG_GioiThieu.Tag = "About";
+                icbBC_SuKien.Tag = "Event report";
+                icbBC_Anh.Tag = "Image report";
+                icbBC_ThongKe.Tag = "Statistics report";
             }
             else
             {
+                icbTrangChu.Tag = "TRANG CHỦ";
+                icbBaoCao.Tag = "BÁO CÁO";
                 icbHeThong.Tag = "HỆ THỐNG";
                 icbHT_QuantriNguoiDung.Tag = "Tài khoản";
                 icbHT_Roles.Tag = "Vai trò";
                 icbHT_DoiMatKhau.Tag = "Đổi mật khẩu";
                 icbHT_TuyChon.Tag = "Tùy chọn";
+                icbHT_MayXuLy.Tag = "Máy xử lý";
+                icbHT_KetNoiCSDL.Tag = "Cấu hình CSDL";
+                icbHT_Backup.Tag = "Sao lưu & phục hồi";
                 icbCamSetting.Tag = "Thiết lập camera";
                 icbDuLieu.Tag = "DỮ LIỆU";
                 icbDL_DuLieuHeThong.Tag = "Dữ liệu hệ thống";
@@ -570,7 +584,14 @@ namespace STM_AnNinh.Forms.Main
                 icbTroGiup.Tag = "TRỢ GIÚP";
                 icbTG_HDSD.Tag = "Hướng dẫn sử dụng";
                 icbTG_GioiThieu.Tag = "Giới thiệu";
+                icbBC_SuKien.Tag = "Báo cáo sự kiện";
+                icbBC_Anh.Tag = "Báo cáo ảnh";
+                icbBC_ThongKe.Tag = "Báo cáo thống kê";
             }
+
+            // UpdateReportMenuText() gán lại Tag cho ba nút báo cáo + icbHT_NhatKy theo ngôn ngữ hiện tại,
+            // phải chạy trước vòng lặp lấy Text từ Tag, nếu không các nút đó giữ chữ tiếng Việt của Designer.
+            UpdateReportMenuText();
 
             // chữ của các nút menu trái lấy theo Tag (đã đổi theo ngôn ngữ ở trên)
             foreach (Panel khung in new[] { panelMenu, panelSubMenuHeThong, panelSubMenuDuLieu, panelSubMenuBaoCao, panelSubMenuTroGiup })
@@ -621,7 +642,7 @@ namespace STM_AnNinh.Forms.Main
             // notify icon
 
             // TITLE
-            this.Text = (StaticPool.coMainFormTitle ? StaticPool.MainFormTitle : StaticPool.SystemName) + " - Version " + Application.ProductVersion + StaticPool.demoCode;
+            this.Text = "CMS-AIS - Version " + Application.ProductVersion + StaticPool.demoCode;
 
             // hiển thị tên công ty ở status bar
             if (AppState.configs.companyName != "")

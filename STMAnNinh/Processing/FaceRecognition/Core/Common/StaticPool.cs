@@ -52,7 +52,8 @@ namespace STM_AnNinh.Core.Common
         public static bool showAbout = true;
 
         // thông tin hệ thống hiển thị
-        public static string SystemName = Edition.SystemName;
+        // Tên viết tắt luôn là CMS-AIS; about.txt không đè được (nạp xong bị khóa lại).
+        public static string SystemName = "CMS-AIS";
         public static string SystemDescription = "CMS-AIS Software";
         public static string copyright = "Copyright © Silver Sea Software 2010 - 2026";
         public static string Information = "Thông báo";
@@ -156,14 +157,11 @@ namespace STM_AnNinh.Core.Common
                     string key = line.Substring(0, vt).Trim().ToLowerInvariant();
                     string value = line.Substring(vt + 1).Trim();
 
+                    // system_name bỏ qua: tên viết tắt luôn là CMS-AIS (khai báo ở trên), không để about.txt đè.
+                    if (key == "system_name") continue;
+
                     switch (key)
                     {
-                        // key chuẩn trong about.txt viết snake_case; bản tách Plate / FireSmoke
-                        // vẫn đè được cả system_name vì about.txt là file đặt riêng cho từng bản cài.
-                        case "system_name":
-                            SystemName = value;
-                            coSystemName = true;
-                            break;
                         case "system_description":
                             SystemDescription = value;
                             coSystemDescription = true;

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using GMap.NET;
+using GMap.NET.Geometry;
 using Newtonsoft.Json;
 
 namespace STM_AnNinh.Core.Maps

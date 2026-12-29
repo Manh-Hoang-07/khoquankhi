@@ -10,16 +10,18 @@ namespace STM_AnNinh.Core.Common
     /// </summary>
     public static class Edition
     {
+// Tên viết tắt dùng trên thanh menu / tiêu đề cửa sổ chính: mọi bản đều là CMS-AIS.
+// Tên đầy đủ theo bản (chỉ hiện ở About) nằm ở SystemDescription (StaticPool) và about.txt.
 #if EDITION_PLATE
         public const string Code = "Plate";
         public const string Folder = "CMS-AIS_PlateRecognition";
-        public const string SystemName = "Core phần mềm nhận diện biển số xe ô tô";
+        public const string SystemName = "CMS-AIS";
         public const bool HasPlate = true;
         public const bool HasFireSmoke = false;
 #elif EDITION_FIRESMOKE
         public const string Code = "FireSmoke";
         public const string Folder = "CMS-AIS_FireSmokeDetection";
-        public const string SystemName = "Core phần mềm phát hiện cảnh báo cháy, khói";
+        public const string SystemName = "CMS-AIS";
         public const bool HasPlate = false;
         public const bool HasFireSmoke = true;
 #else

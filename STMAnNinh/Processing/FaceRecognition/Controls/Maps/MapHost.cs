@@ -6,6 +6,7 @@ using System.Drawing.Drawing2D;
 using System.Linq;
 using System.Windows.Forms;
 using GMap.NET;
+using GMap.NET.Geometry;
 using GMap.NET.WindowsForms;
 using GMap.NET.WindowsForms.Markers;
 using STM_AnNinh.Core.Maps;

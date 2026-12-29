@@ -218,7 +218,10 @@ namespace STM_AnNinh.Core.Imaging
                 Bitmap bmpCrop = null;
                 if (img != null && cropArea != Rectangle.Empty)
                 {
-                    if (cropArea.Width <= img.Width && cropArea.Height <= img.Height)
+                    // AI trả tọa độ có thể âm hoặc vượt quá biên ảnh gốc: SaoChepVung đã giao vùng với
+                    // hình chữ nhật ảnh (phần ngoài để trong suốt), nên không chặn khi X/Y vượt biên.
+                    // Chỉ cần chiều rộng/cao dương; nếu không thì không có file ảnh cắt -> thẻ hiện chữ X.
+                    if (cropArea.Width > 0 && cropArea.Height > 0)
                         bmpCrop = SaoChepVung(img, cropArea);
                 }
 
@@ -243,10 +246,65 @@ namespace STM_AnNinh.Core.Imaging
 
         public static void ThayAnh(PictureBox pic, Image anh)
         {
+            if (pic == null || anh == null || IsDisposed(anh))
+                return;
+            // PictureBox ném ArgumentException ở InstallNewImage / OnPaint -> ImageAnimator.CanAnimate ->
+            // Image.get_FrameDimensionsList khi ảnh đã bị dispose hoặc không đọc được frame dimensions,
+            // dù Graphics.FromImage vẫn thành công. Kiểm tra đúng chỗ PictureBox sẽ đụng tới.
+            if (!CoTheHien(anh))
+            {
+                AppLog.Add(LogType.Warning, LogModule.Camera, "Bo qua anh khong hien duoc vao PictureBox");
+                return;
+            }
+            // Chỉ dispose ảnh cũ sau khi gán mới thành công (xem dưới): dispose trước khi gán khiến
+            // pic.Image trỏ tới ảnh đã hủy -> FrameDimensionsList ném ArgumentException ở OnPaint.
             Image cu = pic.Image;
-            pic.Image = anh;
-            if (cu != null && !ReferenceEquals(cu, anh))
+            try
+            {
+                pic.Image = anh;
+                // Buoc OnPaint ngay: neu anh loi, loi phat ra tai day thay vi o lan ve sau (WinForms
+                // khong bat duoc loi OnPaint -> "Loi khong duoc bat tren luong giao dien", dung UI).
+                if (!pic.IsHandleCreated) pic.CreateControl();
+                pic.Invalidate();
+                pic.Update();
+            }
+            catch (Exception ex)
+            {
+                AppLog.Add(LogType.Warning, LogModule.Camera, "Không gán được ảnh vào PictureBox", ex);
+                try { pic.Image = null; } catch { }
+                return;
+            }
+            // Chỉ dispose ảnh cũ sau khi gán mới thành công, và không dispose ảnh đang được dùng.
+            if (cu != null && !ReferenceEquals(cu, anh) && !ReferenceEquals(pic.Image, cu))
                 cu.Dispose();
+        }
+
+        static bool CoTheHien(Image anh)
+        {
+            try
+            {
+                // Đây là gọi giống ImageAnimator.CanAnimate: ảnh đã Dispose hoặc frame dimensions
+                // không đọc được thì ném ArgumentException thay vì trả về giá trị.
+                Guid[] dims = anh.FrameDimensionsList;
+                if (dims == null || dims.Length == 0) return false;
+                return true;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        public static bool IsDisposed(Image img)
+        {
+            if (img == null) return true;
+            try
+            {
+                using (var g = Graphics.FromImage(img)) { }
+                return false;
+            }
+            catch (ObjectDisposedException) { return true; }
+            catch { return false; }
         }
 
         /// <summary>Hiện ảnh lấy từ "IP máy chủ ảnh" (xem ReportImages.Locate).</summary>

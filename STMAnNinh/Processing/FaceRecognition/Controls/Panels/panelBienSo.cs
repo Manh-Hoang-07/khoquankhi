@@ -37,7 +37,7 @@ namespace STM_AnNinh.Controls.Panels
         {
             objectBS = ketQua;
             HienChu();
-            pictureBoxBSImage.Image = anh;
+            ImageService.ThayAnh(pictureBoxBSImage, anh);
         }
 
         // Gọi được trên luồng nền. Ảnh được thu nhỏ về cỡ thẻ để mỗi lần vẽ lại danh sách không phải co giãn ảnh lớn

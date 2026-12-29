@@ -97,11 +97,28 @@ namespace STM_AnNinh.Forms.Main
         #endregion
 
         #region chạy trên luồng giao diện
-        /// <summary>Invoke đồng bộ có đo thời gian: chỉ để gán control. Đọc file, gọi HTTP, truy vấn DB phải làm TRƯỚC khi gọi.</summary>
+        /// <summary>Invoke đồng bộ: chỉ để gán control. Đọc file, gọi HTTP, truy vấn DB phải làm TRƯỚC khi gọi.</summary>
         private bool ChayTrenGiaoDien(string ten, MethodInvoker viec)
         {
             if (IsDisposed || !IsHandleCreated || StaticPool.prepareToRestartOrShutdown)
                 return false;
+
+            // Popup cảnh báo đang mở thì luồng giao diện đang bị chiếm bởi LoadEvent / ShowLocation của nó:
+            // Invoke đồng bộ ở đây sẽ chen ngang và khóa tiếp, video ô camera đứng. Chuyển sang BeginInvoke
+            // để tác vụ chạy sau khi popup đã hiện xong; sự kiện vẫn ghi DB từ trước nên không mất dữ liệu.
+            if (InvokeRequired && popupDangMo)
+            {
+                try
+                {
+                    BeginInvoke((MethodInvoker)delegate
+                    {
+                        if (!IsDisposed && !StaticPool.prepareToRestartOrShutdown) viec();
+                    });
+                }
+                catch (ObjectDisposedException) { return false; }
+                catch (InvalidOperationException) { return false; }
+                return true;
+            }
 
             if (!InvokeRequired)
             {
@@ -137,6 +154,7 @@ namespace STM_AnNinh.Forms.Main
         // Chỉ truy cập trên luồng giao diện
         private readonly Queue<Func<Form>> hangDoiPopup = new Queue<Func<Form>>();
         private bool dangHienPopup;
+        private bool popupDangMo;   // popup non-modal đang hiện: ChayTrenGiaoDien chuyển sang BeginInvoke
         private int popupHolds;   // người dùng đang mở màn chi tiết: popup cảnh báo chờ
 
         internal void HoldAlertPopups() { popupHolds++; }
@@ -174,6 +192,7 @@ namespace STM_AnNinh.Forms.Main
 
         private void HienPopupTiepTheo()
         {
+            if (dangHienPopup) return;
             dangHienPopup = true;
             try
             {
@@ -182,10 +201,27 @@ namespace STM_AnNinh.Forms.Main
                     Func<Form> taoForm = hangDoiPopup.Dequeue();
                     try
                     {
-                        using (Form frm = taoForm())
+                        Form frm = taoForm();
+                        if (frm != null)
                         {
-                            if (frm != null)
-                                frm.ShowDialog(this);   // vòng lặp modal vẫn xử lý BeginInvoke khác: danh sách sự kiện vẫn cập nhật
+                            // Không ShowDialog: modal khóa luồng giao diện, video ô camera (vẽ trên luồng đó)
+                            // đứng yên trong suốt thời gian popup hiện. Hiện non-modal để luồng giao diện vẽ
+                            // tiếp, timerAutoClose của form tự đóng; popup mới sẽ thay thế qua TryUpdate /
+                            // đóng cửa sổ đang mở ở HienPopupAnNinh / HienPopupBienSo.
+                            if (!frm.TopMost) frm.TopMost = true;
+                            popupDangMo = true;
+                            frm.Show(this);
+                            frm.Activate();
+                            // Đóng xong thì hiện popup tiếp theo (nút đóng, timer, hoặc người dùng thao tác)
+                            frm.FormClosed += (s, e) =>
+                            {
+                                popupDangMo = false;
+                                try { if (!IsDisposed && IsHandleCreated) BeginInvoke(new Action(HienPopupTiepTheo)); }
+                                catch (ObjectDisposedException) { }
+                                catch (InvalidOperationException) { }
+                            };
+                            // Non-modal không khóa luồng: vòng lặp dừng, chờ FormClosed gọi lại
+                            return;
                         }
                     }
                     catch (Exception ex)

@@ -17,6 +17,17 @@ namespace STM_AnNinh.Forms.Admin
 
         private void frmLogin_Load(object sender, EventArgs e)
         {
+            // Designer giữ chữ tiếng Việt (không có file en-US): đổi theo ngôn ngữ đang chọn.
+            if (StaticPool.language == "en-US")
+            {
+                this.Text = "Sign in";
+                label1.Text = "Username";
+                label2.Text = "Password";
+                chkRememberLogin.Text = "Remember username and password";
+                btnOK.Text = "OK";
+                btnCancel.Text = "Cancel";
+            }
+
             if (AppState.configs.rememberLogin)
             {
                 this.chkRememberLogin.Checked = true;

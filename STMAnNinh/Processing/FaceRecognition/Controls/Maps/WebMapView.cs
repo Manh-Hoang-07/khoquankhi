@@ -7,6 +7,7 @@ using System.Windows.Forms;
 using CefSharp;
 using CefSharp.WinForms;
 using GMap.NET;
+using GMap.NET.Geometry;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Logging;
 using STM_AnNinh.Core.Maps;
@@ -42,15 +43,26 @@ namespace STM_AnNinh.Controls.Maps
         /// <summary>Bấm đúp vào một điểm của hành trình (tham số: TrackPoint.index).</summary>
         public event Action<int> MarkerOpened;
 
+        bool browserFailed; // Chromium không khởi tạo được: không thử lại, không khóa luồng giao diện
+
         public WebMapView()
         {
             InitializeComponent();
-            if (LicenseManager.UsageMode == LicenseUsageMode.Designtime) return;
-            // tạo ở đây chứ không trong Designer: Chromium hỏng mà tạo trình duyệt thì cả form chứa bản đồ không mở được
-            if (!MapWarmup.InitializeCef()) { ShowFailed(); return; }
+            // Không tạo ChromiumWebBrowser ở đây: tạo trình duyệt là thao tác nặng trên luồng giao diện,
+            // popup ThongTinChiTietCanhBao chứa MapHost nên mỗi cảnh báo khói cháy đều bị đứng ~500 ms.
+            // Trình duyệt được tạo chậm khi bản đồ thực sự được hỏi vẽ lần đầu (ShowPoint / ShowTrack).
+        }
+
+        /// <summary>Tạo trình duyệt nhúng lần đầu khi bản đồ được hỏi vẽ. Trả về false nếu Chromium hỏng.</summary>
+        bool DamBaoBrowser()
+        {
+            if (browser != null || browserFailed) return browser != null;
+            if (LicenseManager.UsageMode == LicenseUsageMode.Designtime) return false;
+            if (!MapWarmup.InitializeCef()) { browserFailed = true; ShowFailed(); return false; }
             browser = new ChromiumWebBrowser { ActivateBrowserOnCreation = false, Dock = DockStyle.Fill, TabIndex = 1 };
             browser.JavascriptMessageReceived += Browser_JavascriptMessageReceived;
             Controls.Add(browser);
+            return true;
         }
 
         /// <summary>Đưa bản đồ tới điểm cần xem (gọi được cả khi cửa sổ chưa hiện).</summary>
@@ -61,6 +73,7 @@ namespace STM_AnNinh.Controls.Maps
             zoom = zoomLevel;
             pin = showPin;
             hasTarget = true;
+            if (!DamBaoBrowser()) return;
             if (ready) Move();
             else LoadPage();
         }
@@ -70,6 +83,7 @@ namespace STM_AnNinh.Controls.Maps
         {
             trackScript = MapWebPage.TrackScript(points, active);
             hasTarget = true;
+            if (!DamBaoBrowser()) return;
             if (ready) Move();
             else LoadPage();
         }

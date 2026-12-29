@@ -26,7 +26,7 @@ namespace STM_AnNinh.Controls.Panels
                 {
                     ImageService.ThayAnh(pictureBoxFaceImage, napSanAnh);
                 }
-                else if (!string.IsNullOrEmpty(objectAN.PathImageAIObj))
+                else if (!daDocSanAnh && !string.IsNullOrEmpty(objectAN.PathImageAIObj))
                 {
                     ImageService.LoadAnh(objectAN.PathImageAIObj, pictureBoxFaceImage);
                 }
@@ -97,13 +97,15 @@ namespace STM_AnNinh.Controls.Panels
         public string MaUID = Ulid.NewUlid().ToString();
 
         Bitmap napSanAnh;
+        bool daDocSanAnh;   // true trong GanDuLieu: đã thử đọc ảnh trên luồng nền, null thì không đọc lại trên giao diện
 
         /// <summary>Gán dữ liệu với ảnh đã đọc sẵn trên luồng nền (ImageService.DocAnhThuNho). Chỉ gọi trên luồng giao diện.</summary>
         public void GanDuLieu(KetQuaObjectAI ketQua, Bitmap anh)
         {
             napSanAnh = anh;
+            daDocSanAnh = true;
             try { ObjectAN = ketQua; }
-            finally { napSanAnh = null; }
+            finally { napSanAnh = null; daDocSanAnh = false; }
         }
         public bool isDaLuuUIDLanDau = false;
         public Int64 countLapLai = 0;

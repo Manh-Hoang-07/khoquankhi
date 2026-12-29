@@ -1,4 +1,4 @@
-#region Using 
+﻿#region Using 
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -22,7 +22,6 @@ using Serilog.Core;
 using System.ServiceProcess;
 using System.Runtime.InteropServices;
 using CefSharp.DevTools.SystemInfo;
-using OfficeOpenXml.FormulaParsing.ExpressionGraph.FunctionCompilers;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.Window;
 using FontAwesome.Sharp;
 using System.Security.AccessControl;

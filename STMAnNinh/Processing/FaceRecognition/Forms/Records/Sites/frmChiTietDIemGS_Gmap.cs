@@ -1,5 +1,6 @@
 ﻿using GMap.NET.MapProviders;
 using GMap.NET;
+using GMap.NET.Geometry;
 using System;
 using System.Windows.Forms;
 using GMap.NET.WindowsForms.Markers;

@@ -1,5 +1,6 @@
 using System.Windows.Forms;
 using GMap.NET;
+using GMap.NET.CacheProviders;
 using GMap.NET.MapProviders;
 using GMap.NET.WindowsForms;
 using STM_AnNinh.Core.Common;

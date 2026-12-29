@@ -1098,10 +1098,12 @@ namespace STM_AnNinh.Forms.Setup.General
 
         private void btnSigLIPTest_Click(object sender, EventArgs e)
         {
+            // Kết quả hiện ở lblSigLIPTestResult, không gán Text cho btnSigLIPTest:
+            // nút là IconButton 34x25 chỉ chứa icon, gán Text dài sẽ tràn khỏi nút.
             bool en = StaticPool.language == "en-US";
             btnSigLIPTest.Enabled = false;
-            btnSigLIPTest.Text = en ? "Checking..." : "Đang kiểm tra...";
-            btnSigLIPTest.ForeColor = SystemColors.GrayText;
+            lblSigLIPTestResult.ForeColor = SystemColors.GrayText;
+            lblSigLIPTestResult.Text = en ? "Checking..." : "Đang kiểm tra...";
             bool ok = false;
             string thongTin = "";
             try
@@ -1113,8 +1115,8 @@ namespace STM_AnNinh.Forms.Setup.General
                     thongTin = ((string)j["gpu"] ?? (string)j["device"] ?? "") + (ok ? "" : " - " + (string)j["message"]);
             }
             catch (Exception ex) { thongTin = UserError.Text(ex); }
-            btnSigLIPTest.ForeColor = ok ? Color.Green : Color.Red;
-            btnSigLIPTest.Text = (ok ? (en ? "Connected" : "Kết nối OK") : (en ? "Cannot connect" : "Không kết nối được"))
+            lblSigLIPTestResult.ForeColor = ok ? Color.Green : Color.Firebrick;
+            lblSigLIPTestResult.Text = (ok ? (en ? "Connected" : "Kết nối OK") : (en ? "Cannot connect" : "Không kết nối được"))
                 + (string.IsNullOrEmpty(thongTin) ? "" : " (" + thongTin.Trim() + ")");
             btnSigLIPTest.Enabled = true;
         }

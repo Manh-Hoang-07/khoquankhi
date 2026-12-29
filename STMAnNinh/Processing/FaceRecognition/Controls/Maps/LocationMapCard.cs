@@ -1,6 +1,7 @@
 using System;
 using System.Windows.Forms;
 using GMap.NET;
+using GMap.NET.Geometry;
 using STM_AnNinh.Core;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Maps;
