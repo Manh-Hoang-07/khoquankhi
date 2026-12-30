@@ -672,13 +672,21 @@ namespace STM_AnNinh.Forms.Setup.General
             return StorageFolders.KiemTraGhiDuoc(folder, chonGocShareDuoc: true);
         }
 
-        // web trả lời bất kỳ mã nào (kể cả 403/404 ở trang gốc) là thông
+        // web trả lời bất kỳ mã nào (kể cả 403/404 ở trang gốc) là thông.
+        // Không dùng HttpGet.Send: nó trả HttpResponseMessage mà using ở đây
+        // chưa đọc body, nên exception (ví dụ cổng 85 không mở) lọt ra ngoài
+        // và được ghi thành lỗi UI thay vì trả về cho RunTestAsync.
         static string TestImageServer(string host, int port)
         {
             try
             {
-                using var response = HttpGet.Send("http://" + host + ":" + port + "/", 5000);
-                return null; // Mọi mã HTTP đều cho biết máy chủ đã trả lời.
+                using var client = new System.Net.Http.HttpClient { Timeout = TimeSpan.FromSeconds(5) };
+                using (var response = client.GetAsync("http://" + host + ":" + port + "/").GetAwaiter().GetResult())
+                {
+                    // Đọc body để hoàn tất request; mọi mã HTTP đều cho biết máy chủ đã trả lời.
+                    response.Content.ReadAsByteArrayAsync().GetAwaiter().GetResult();
+                }
+                return null;
             }
             catch (Exception ex)
             {

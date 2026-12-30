@@ -143,6 +143,12 @@ namespace STM_AnNinh.Core.Reports
         {
             try
             {
+                // File có sẵn trên máy này (kể cả UNC) thì trả thẳng, không qua Locate():
+                // Locate() đổi mọi đường dẫn thành http://{IPMayChu}:85/... nên khi cổng 85
+                // đóng, Download() trả null và form báo không đọc được ảnh dù file đang có.
+                if (!string.IsNullOrWhiteSpace(path) && !path.StartsWith("http", StringComparison.OrdinalIgnoreCase)
+                    && STM_AnNinh.Core.Storage.UncCredentials.DamBaoKetNoi(path) == null && File.Exists(path))
+                    return path;
                 string where = Locate(path);
                 if (string.IsNullOrEmpty(where)) return "";
                 if (!where.StartsWith("http", StringComparison.OrdinalIgnoreCase))
