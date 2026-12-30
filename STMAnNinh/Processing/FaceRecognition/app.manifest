@@ -21,6 +21,10 @@
     </security>
   </trustInfo>
   
+  <!-- DPI awareness: PerMonitorV2 de 100%/125%/150% scale that su dung pixel that, khong phai scaling ao cua Windows.
+       Phai khop voi Application.SetHighDpiMode(HighDpiMode.PerMonitorV2) trong Program.Main(). -->
+  <dpiAware xmlns="http://schemas.microsoft.com/SMI/2005/WindowsSettings" version="2.0" dpiAwareness="permonitorv2" />
+
   <compatibility xmlns="urn:schemas-microsoft-com:compatibility.v1">
     <application>
       <!-- A list of all Windows versions that this application is designed to work with. Windows will automatically select the most compatible environment.-->

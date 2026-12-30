@@ -1311,7 +1311,11 @@ namespace STM_AnNinh.Forms.Main
             // 
             // MainForm
             // 
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
+            // Designer không làm được: AutoScaleMode=None khiên layout khong theo DPI (125%/150% bi ep hep,
+            // o 100% thi on). Chuyen sang Font + AutoScaleDimensions theo chuan Arial 9.75pt cua form nay
+            // (nhu ucCamera/ucFaceSS) de cac TableLayoutPanel co gian theo DPI that.
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(108)))), ((int)(((byte)(182)))));
             resources.ApplyResources(this, "$this");
             this.Controls.Add(this.panelReportHost);

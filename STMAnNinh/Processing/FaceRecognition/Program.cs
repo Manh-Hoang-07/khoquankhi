@@ -80,6 +80,9 @@ namespace STM_AnNinh
 
             try
             {
+                // DPI awareness PerMonitorV2 (khop app.manifest): app lay pixel that theo tung man hinh,
+                // khong bi Windows scaling ao khi dat 125%/150%. Phai goi truoc EnableVisualStyles.
+                Application.SetHighDpiMode(HighDpiMode.PerMonitorV2);
                 Application.EnableVisualStyles();
                 Application.SetCompatibleTextRenderingDefault(false);
 

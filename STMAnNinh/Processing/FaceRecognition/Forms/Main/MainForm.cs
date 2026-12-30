@@ -119,6 +119,44 @@ namespace STM_AnNinh.Forms.Main
             UpdateHeaderAccount(AccessManager.currentUser);
         }
 
+        /// <summary>
+        /// Layout Home theo mọi DPI/kích thước cửa sổ. Chỉ sửa cột của TableLayoutPanel (không đụng
+        /// LayoutSettings trong .resx vì Designer không làm được việc này tại runtime):
+        /// - Cột header dọc (KHUÔN MẶT/BIỂN SỐ/AN NINH/DANH SÁCH ĐĂNG KÝ) từ Absolute 70 → 96:
+        ///   70px quá hẹp cho chữ 9.5–10pt Bold nên bị xuống dòng từng chữ, panel chỉ còn ~55px
+        ///   trong ảnh 125%. 96px vừa "KHUÔN MẶT" và để tiêu đề không bị wrap.
+        /// - Cột camera của tableLayoutPanelTong từ Percent 22,4% → Absolute 372 (đúng ClientSize
+        ///   thiết kế của panel6): ở 125%/150% cột này trước đây bị ép còn ~300px, phần phải
+        ///   Percent 100% vẫn giữ toàn bộ chiều rộng còn lại thay vì bị header Absolute ăn hết.
+        /// - MinimumSize cho tableLayoutPanelTong: màn hẹp (125% đã ăn 1/4 diện tích) không co
+        ///   dưới mức đọc được; cửa sổ nhỏ hơn thì hiện thanh cuộn thay vì nén layout.
+        /// </summary>
+        private void CauHinhLayoutHome()
+        {
+            if (tableLayoutPanelTong != null && tableLayoutPanelTong.ColumnStyles.Count > 0)
+            {
+                tableLayoutPanelTong.ColumnStyles[0] = new ColumnStyle(SizeType.Absolute, 372F);
+                if (tableLayoutPanelTong.ColumnStyles.Count > 1)
+                    tableLayoutPanelTong.ColumnStyles[1] = new ColumnStyle(SizeType.Percent, 100F);
+                tableLayoutPanelTong.MinimumSize = new System.Drawing.Size(760, 480);
+            }
+            if (tableLayoutPanelDanhSach != null && tableLayoutPanelDanhSach.ColumnStyles.Count >= 6)
+            {
+                tableLayoutPanelDanhSach.ColumnStyles[0] = new ColumnStyle(SizeType.Absolute, 96F);
+                tableLayoutPanelDanhSach.ColumnStyles[2] = new ColumnStyle(SizeType.Absolute, 96F);
+                tableLayoutPanelDanhSach.ColumnStyles[4] = new ColumnStyle(SizeType.Absolute, 96F);
+                // 3 cột danh sách chia đều phần còn lại; cột giữa trước đây Percent 33.34 bị tràn
+                tableLayoutPanelDanhSach.ColumnStyles[1] = new ColumnStyle(SizeType.Percent, 33.33F);
+                tableLayoutPanelDanhSach.ColumnStyles[3] = new ColumnStyle(SizeType.Percent, 33.33F);
+                tableLayoutPanelDanhSach.ColumnStyles[5] = new ColumnStyle(SizeType.Percent, 33.34F);
+            }
+            if (tableLayoutPanel1 != null && tableLayoutPanel1.ColumnStyles.Count >= 2)
+            {
+                tableLayoutPanel1.ColumnStyles[0] = new ColumnStyle(SizeType.Absolute, 96F);
+                tableLayoutPanel1.ColumnStyles[1] = new ColumnStyle(SizeType.Percent, 100F);
+            }
+        }
+
         private void PanelTilebar_Resize(object sender, EventArgs e) => PositionHeaderActions();
 
         private void PositionHeaderActions()
@@ -513,6 +551,7 @@ namespace STM_AnNinh.Forms.Main
 
         private void MainForm_Load(object sender, EventArgs e)
         {
+            CauHinhLayoutHome();
             try
             {
                 vmsShareService = new VmsShareService(AppState.configs.db, STM_AnNinh.Core.Startup.DatabaseBootstrap.Current.MachineId.Value);
