@@ -599,7 +599,7 @@ namespace STM_AnNinh.Core.Storage
             if (may == "") return null;
             TaiKhoanMang tk = LayTatCa().FirstOrDefault(c => string.Equals(c.May, may, StringComparison.OrdinalIgnoreCase));
             if (tk != null) return tk;
-            // Thư mục mặc định UNC: credential nằm ở mục "machine" của connections.json (ShareCredential),
+            // Thư mục mặc định UNC: credential nằm ở mục "imageServer" của connections.json (ShareCredential),
             // mật khẩu mã hóa bằng MasterKey như mật khẩu CSDL, không qua DbSecrets.
             try
             {

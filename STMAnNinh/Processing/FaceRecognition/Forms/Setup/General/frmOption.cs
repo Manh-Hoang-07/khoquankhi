@@ -389,11 +389,8 @@ namespace STM_AnNinh.Forms.Setup.General
                 #endregion
 
                 #region đường dẫn VLC (xem video từ máy ghi hình)
-                // đường dẫn lưu trong connections.json (mục machine); để trống thì tự tìm vlc.exe trong Program Files
-                var ccVideo = STM_AnNinh.Core.Startup.DatabaseBootstrap.Current != null
-                    ? STM_AnNinh.Core.Startup.DatabaseBootstrap.Current.Video
-                    : null;
-                txtDuongDanVlc.Text = ccVideo != null ? ccVideo.VlcPath : "";
+                // đường dẫn lưu trong configFile\appsettings.json (cài đặt riêng của máy); để trống thì tự tìm vlc.exe trong Program Files
+                txtDuongDanVlc.Text = AppState.configs != null ? AppState.configs.duongDanVlc : "";
                 #endregion
 
                 StaticPool.SetValue(numValCamera, Convert.ToDecimal(AppState.configs.rongPanelCamera));
@@ -691,23 +688,12 @@ namespace STM_AnNinh.Forms.Setup.General
             #endregion
 
             #region đường dẫn VLC
-            // chỉ đổi khi khác giá trị đang chạy: lưu xong áp dụng luôn cho lần phát video kế tiếp
-            var ccVlc = STM_AnNinh.Core.Startup.DatabaseBootstrap.Current;
-            if (ccVlc != null)
+            // ghi qua AppState.configs bên dưới (SaveAppSettingFile -> appsettings.json), không qua connections.json
+            string vlcMoi = txtDuongDanVlc.Text.Trim();
+            if (AppState.configs.duongDanVlc != vlcMoi)
             {
-                string vlcMoi = txtDuongDanVlc.Text.Trim();
-                if (ccVlc.Video == null) ccVlc.Video = new STM_AnNinh.Core.Stores.VideoPlaybackConfig();
-                if (ccVlc.Video.VlcPath != vlcMoi)
-                {
-                    ccVlc.Video.VlcPath = vlcMoi;
-                    STM_AnNinh.Core.Stores.ConnectionConfigStore.Save(ccVlc);
-                    ActivityLog.Record("config", "system.option.vlc", "Cập nhật đường dẫn VLC", permission: "system.option", detail: new { vlcPath = vlcMoi });
-                }
-            }
-            else
-            {
-                MessageBox.Show(ReportText.T("Chưa có cấu hình kết nối nên chưa lưu được đường dẫn VLC.", "There is no connection configuration yet, so the VLC path could not be saved."),
-                    StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                AppState.configs.duongDanVlc = vlcMoi;
+                ActivityLog.Record("config", "system.option.vlc", "Cập nhật đường dẫn VLC", permission: "system.option", detail: new { vlcPath = vlcMoi });
             }
             #endregion
 

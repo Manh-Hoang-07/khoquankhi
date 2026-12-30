@@ -67,6 +67,7 @@ namespace STM_AnNinh.Core
 
         void ApplyAppSettings(AppSettings s)
         {
+            duongDanVlc = s.VlcPath ?? "";
             aiMaxRequestsPerServer = s.AiMaxRequestsPerServer > 0 ? s.AiMaxRequestsPerServer : STM_AnNinh.Integration.Api.AiHttp.DefaultMaxRequestsPerServer;
             if (!STM_AnNinh.Integration.Api.AiHttp.ConfigureMaxRequests(aiMaxRequestsPerServer))
                 AppLog.Add(LogType.Warning, LogModule.App, "Thay Ä‘á»•i giá»›i háº¡n HTTP AI cÃ³ hiá»‡u lá»±c sau khi khá»Ÿi Ä‘á»™ng láº¡i");
@@ -178,7 +179,7 @@ namespace STM_AnNinh.Core
         {
             try
             {
-                AppSettingsFile.SaveLocal(appSettingsFile, ToAppSettings().RememberLogin, daNapCauHinhMay, aiMaxRequestsPerServer);
+                AppSettingsFile.SaveLocal(appSettingsFile, ToAppSettings().RememberLogin, daNapCauHinhMay, aiMaxRequestsPerServer, duongDanVlc);
             }
             catch (Exception ex)
             {

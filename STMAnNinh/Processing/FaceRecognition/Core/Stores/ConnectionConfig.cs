@@ -8,6 +8,7 @@ using Pg;
 using STM_AnNinh.Data.Repository;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Logging;
+using STM_AnNinh.Models.Settings;
 
 namespace STM_AnNinh.Core.Stores
 {
@@ -379,19 +380,10 @@ namespace STM_AnNinh.Core.Stores
                 { "uri", c.UriES ?? "" }, { "username", c.UserES ?? "" }, { "password", c.PassESProtected ?? "" },
                 { "certificateFingerprint", c.KeyES ?? "" },
             });
-            root.Add("imageServer", new JObject { { "host", c.IPMayChu ?? "" }, { "port", c.ImageServerPort } });
-            if (c.Mqtt != null) root.Add("mqtt", MqttToFile(c.Mqtt));
-            root.Add("machine", MachineToFile(c));
-            return root;
-        }
-
-        /// <summary>Mục "machine" của connections.json: thiết lập riêng của máy (máy xử lý, thư mục ảnh, tài khoản máy lưu...).</summary>
-        static JObject MachineToFile(ConnectionConfig c)
-        {
-            VideoPlaybackConfig v = c.Video;
-            return new JObject
+            root.Add("imageServer", new JObject
             {
-                { "machineId", c.MachineId.HasValue ? new JValue(c.MachineId.Value) : JValue.CreateNull() },
+                { "host", c.IPMayChu ?? "" },
+                { "port", c.ImageServerPort },
                 { "imageFolder", c.ImageFolder },
                 { "shareCredential", c.ShareCredential != null ? new JObject
                     {
@@ -399,9 +391,21 @@ namespace STM_AnNinh.Core.Stores
                         { "taiKhoan", c.ShareCredential.TaiKhoan ?? "" },
                         { "password", c.ShareCredential.PasswordProtected ?? "" },
                     } : JValue.CreateNull() },
+            });
+            if (c.Mqtt != null) root.Add("mqtt", MqttToFile(c.Mqtt));
+            root.Add("machine", MachineToFile(c));
+            return root;
+        }
+
+        /// <summary>Mục "machine" của connections.json: thiết lập riêng của máy (máy xử lý, nhận dạng, thời gian khởi động, trình phát).</summary>
+        static JObject MachineToFile(ConnectionConfig c)
+        {
+            VideoPlaybackConfig v = c.Video;
+            return new JObject
+            {
+                { "machineId", c.MachineId.HasValue ? new JValue(c.MachineId.Value) : JValue.CreateNull() },
                 { "recognizeFace", c.NhanDangKM },
                 { "startupDelaySeconds", c.TimeDemNguoc },
-                { "vlcPath", v != null ? v.VlcPath : "" },
                 { "videoSecondsBefore", v != null ? v.SecondsBefore : 7 },
                 { "videoSecondsAfter", v != null ? v.SecondsAfter : 10 },
             };
@@ -450,12 +454,37 @@ namespace STM_AnNinh.Core.Stores
             JObject image = Section(root, "imageServer");
             c.IPMayChu = Text(image, "host", c.IPMayChu);
             c.ImageServerPort = Number(image, "port", c.ImageServerPort);
+            ReadImageServerFolder(c, image);
 
             JObject mqtt = Section(root, "mqtt");
             if (mqtt != null) c.Mqtt = ReadMqtt(mqtt);
 
-            ReadMachineSection(c, Section(root, "machine"));
+            JObject machine = Section(root, "machine");
+            ReadMachineSection(c, machine);
+            ReadVlcPathTuMayCu(c, machine);
+            // Bản ghi trước (vừa chuyển lên) để imageFolder/shareCredential trong "machine":
+            // chỉ lấy từ đó khi "imageServer" chưa có, lần lưu kế tiếp sẽ nằm đúng chỗ mới.
+            if (!CoThuMucAnh(image)) ReadImageServerFolder(c, machine);
             return c;
+        }
+
+        /// <summary>Đọc "imageFolder"/"shareCredential" của nơi lưu ảnh (mục "imageServer"; bản cũ thì nằm trong "machine").</summary>
+        static void ReadImageServerFolder(ConnectionConfig c, JObject image)
+        {
+            if (image == null || !CoThuMucAnh(image)) return;
+            c.ImageFolder = Text(image, "imageFolder", c.ImageFolder);
+            JObject share = Section(image, "shareCredential");
+            c.ShareCredential = share != null ? new ShareCredentialConfig
+            {
+                May = Text(share, "may", ""),
+                TaiKhoan = Text(share, "taiKhoan", ""),
+                PasswordProtected = Text(share, "password", ""),
+            } : null;
+        }
+
+        static bool CoThuMucAnh(JObject image)
+        {
+            return image != null && Value(image, "imageFolder") != null;
         }
 
         /// <summary>Đọc một mục "machine" (từ connections.json, hoặc từ appsettings.json của bản cũ khi chuyển lên).</summary>
@@ -464,22 +493,21 @@ namespace STM_AnNinh.Core.Stores
             if (m == null) return;
             JToken id = Value(m, "machineId");
             c.MachineId = id == null ? (int?)null : (int)id;
-            c.ImageFolder = Text(m, "imageFolder", c.ImageFolder);
-            JObject share = Section(m, "shareCredential");
-            c.ShareCredential = share != null ? new ShareCredentialConfig
-            {
-                May = Text(share, "may", ""),
-                TaiKhoan = Text(share, "taiKhoan", ""),
-                PasswordProtected = Text(share, "password", ""),
-            } : null;
             c.NhanDangKM = Flag(m, "recognizeFace", c.NhanDangKM);
             c.TimeDemNguoc = Number(m, "startupDelaySeconds", c.TimeDemNguoc);
             if (c.Video != null)
             {
-                c.Video.VlcPath = Text(m, "vlcPath", c.Video.VlcPath);
                 c.Video.SecondsBefore = Number(m, "videoSecondsBefore", c.Video.SecondsBefore);
                 c.Video.SecondsAfter = Number(m, "videoSecondsAfter", c.Video.SecondsAfter);
             }
+        }
+
+        /// <summary>vlcPath cũ nằm trong mục "machine" của connections.json; giờ thuộc appsettings.json (Tùy chọn).</summary>
+        static void ReadVlcPathTuMayCu(ConnectionConfig c, JObject machine)
+        {
+            if (machine == null || c.Video == null) return;
+            string vlc = Text(machine, "vlcPath", "");
+            if (!string.IsNullOrEmpty(vlc)) c.Video.VlcPath = vlc;
         }
 
         static JObject Section(JObject o, string name)
@@ -524,7 +552,13 @@ namespace STM_AnNinh.Core.Stores
                 if (Section(JObject.Parse(File.ReadAllText(FilePath, Encoding.UTF8)), "machine") != null) return;
                 if (!File.Exists(AppSettingsPath)) return;
                 JObject m = Section(JObject.Parse(File.ReadAllText(AppSettingsPath, Encoding.UTF8)), AppSettingsFile.MachineSection);
-                if (m != null) ReadMachineSection(c, m);
+                if (m != null)
+                {
+                    ReadMachineSection(c, m);
+                    // Bản cũ: imageFolder/shareCredential cũng nằm trong mục "machine" của appsettings.json.
+                    ReadImageServerFolder(c, m);
+                    ReadVlcPathTuMayCu(c, m);
+                }
             }
             catch (Exception ex)
             {
@@ -543,6 +577,11 @@ namespace STM_AnNinh.Core.Stores
                 if (Section(JObject.Parse(File.ReadAllText(FilePath, Encoding.UTF8)), "machine") == null) return;
                 if (!File.Exists(AppSettingsPath)) return;
                 JObject root = JObject.Parse(File.ReadAllText(AppSettingsPath, Encoding.UTF8));
+                JObject machine = Section(root, AppSettingsFile.MachineSection);
+                if (machine == null) return;
+                // vlcPath trong mục cũ thuộc Tùy chọn: giữ lại thành khóa riêng của appsettings.json.
+                if (!string.IsNullOrEmpty(Text(machine, "vlcPath", "")))
+                    root["vlcPath"] = Text(machine, "vlcPath", "");
                 if (root.Remove(AppSettingsFile.MachineSection))
                     WriteAtomic(AppSettingsPath, root.ToString(Formatting.Indented));
             }
@@ -556,6 +595,17 @@ namespace STM_AnNinh.Core.Stores
         /// <summary>Đưa cấu hình vào các biến tĩnh cũ của <see cref="Configuration"/> (phần còn lại của app vẫn đọc các biến này).</summary>
         public static void ApplyToLegacyStatics(ConnectionConfig cfg)
         {
+            // vlcPath đã dời khỏi connections.json (thuộc appsettings.json, Tùy chọn): chỉ lấy từ file cũ
+            // khi file hiện tại chưa có giá trị, để không ghi đè đường dẫn đã sửa ở Tùy chọn.
+            if (cfg.Video != null && string.IsNullOrEmpty(cfg.Video.VlcPath))
+            {
+                try
+                {
+                    AppSettings s = AppSettingsFile.Load(AppSettingsPath);
+                    if (s != null && !string.IsNullOrEmpty(s.VlcPath)) cfg.Video.VlcPath = s.VlcPath;
+                }
+                catch { }
+            }
             Configuration.databaseServerName = cfg.Host + ":" + cfg.Port;
             Configuration.databaseName = cfg.Database;
             Configuration.databaseUserName = cfg.Username;

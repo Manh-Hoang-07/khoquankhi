@@ -56,6 +56,11 @@ namespace STM_AnNinh.Core.Stores
         /// </summary>
         public static void SaveLocal(string path, RememberLoginSettings remember, bool boKhoaCsdl, int aiMaxRequestsPerServer)
         {
+            SaveLocal(path, remember, boKhoaCsdl, aiMaxRequestsPerServer, null);
+        }
+
+        public static void SaveLocal(string path, RememberLoginSettings remember, bool boKhoaCsdl, int aiMaxRequestsPerServer, string vlcPath)
+        {
             JObject root = new JObject();
             if (File.Exists(path))
             {
@@ -64,12 +69,16 @@ namespace STM_AnNinh.Core.Stores
             }
             if (boKhoaCsdl)
             {
+                // vlcPath là cài đặt của máy (Tùy chọn), không thuộc CSDL: giữ lại như mục "machine" cũ.
                 JToken machine = root[MachineSection];
+                JToken vlcCu = root["vlcPath"];
                 root = new JObject();
                 if (machine != null) root[MachineSection] = machine;
+                if (vlcCu != null && vlcCu.Type != JTokenType.Null) root["vlcPath"] = vlcCu;
             }
             root["rememberLogin"] = JObject.FromObject(remember, JsonSerializer.Create(json));
             root["aiMaxRequestsPerServer"] = aiMaxRequestsPerServer;
+            if (!string.IsNullOrEmpty(vlcPath)) root["vlcPath"] = vlcPath;
 
             Directory.CreateDirectory(Path.GetDirectoryName(path));
             string tmp = path + ".tmp";

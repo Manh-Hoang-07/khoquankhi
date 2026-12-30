@@ -71,6 +71,9 @@ namespace STM_AnNinh.Core
         public static bool nhanDangKM = true;
         public static bool nhanDangNhieuKM = true;
 
+        /// <summary>Duong dan vlc.exe (Tuy chon > Thiet lap chung); luu trong configFile\appsettings.json.</summary>
+        public string duongDanVlc = "";
+
         // database config
         public static int databaseType = 0; // khÃ´ng cÃ²n dÃ¹ng (giá»¯ Ä‘á»ƒ Ä‘á»c file database.config cÅ©); CSDL luÃ´n lÃ  PostgreSQL
         public static string databaseServerName = "Microsoft.Jet.OLEDB.4.0"; // with access database, this is jet engine
