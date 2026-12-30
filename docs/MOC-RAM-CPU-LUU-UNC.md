@@ -56,6 +56,31 @@ không phải theo thời gian chạy.
    log mới. Nếu vẫn tăng theo sự kiện, thì điểm nghẽn nằm ở hàng đợi
    thẻ/gom nhóm, không phải ở UNC.
 
+## Mốc đo lại (local) — 2026-12-30 16:33–16:34
+
+Chuyển sang local bằng tay, khởi động lại app: PID 3308 từ 16:32:56.
+Cấu hình lúc đo: `machine.imageFolder = D:\DuLieuAnh`, ghi file thật
+đã thấy (Cam4/Cam5 lúc 16:34:14). CPU% tính giống mốc UNC.
+
+| Mẫu | Giờ | WorkingSet | Private | CPU% | Threads | Handles |
+|---|---|---|---|---|---|---|
+| 1 | 16:33:52 | 1.204 MB | 2.743 MB | 4,84% | 339 | 3.263 |
+| 2 | 16:34:02 | 1.245 MB | 2.797 MB | 4,27% | 339 | 3.531 |
+| 3 | 16:34:12 | 1.462 MB | 2.897 MB | 4,99% | 339 | 3.443 |
+
+So sánh với mốc UNC (16:28–16:28:58): WS 1.585–1.619 MB, Private
+3.385–3.424 MB, CPU 4,20–4,80%. Mốc local Private thấp hơn khoảng
+0,5–0,6 GB trong ba mẫu đầu, nhưng mẫu 3 đã leo 2.897 MB và
+`managedRamMb` 905 lúc 16:31:52 (task `HienThiBSLenGiaoDien`) chứng tỏ
+phần phình vẫn tăng theo sự kiện khi ở local. CPU không đổi (4,2–5,0%
+cả hai chế độ).
+
+Dòng lỗi mới duy nhất (16:32:43, file lỗi lên 331 dòng):
+`HttpRequestException: No connection could be made ... (192.168.1.117:85)`
+— đường đọc qua cổng 85 vẫn còn gọi tới máy chủ ảnh 192.168.1.117 dù
+đang ở local. Không liên quan trực tiếp tới mức RAM, nhưng nên kiểm
+tra `ReportImages.ImageServerHost` đang lấy IP từ đâu.
+
 ## Vẫn chưa kiểm chứng
 
 - Bản đo trên đã bỏ 8 lần `File.ReadAllBytes` vào `PathImageAIObjBuffer`
