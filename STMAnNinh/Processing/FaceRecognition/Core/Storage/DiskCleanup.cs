@@ -202,9 +202,13 @@ namespace STM_AnNinh.Core.Storage
                     string loiMang = UncCredentials.DamBaoKetNoi(Configuration.imageFolder);
                     if (loiMang != null)
                     {
+                        // Vẫn trả về UNC: thư mục đã lưu trong cấu hình, và các chỗ gọi Resolve
+                        // (ImageService.CreateImageFolder) tự tạo thư mục rồi ghi; trả về "" sẽ làm
+                        // tên file thành "\xxx.jpg" và ghi thẳng vào gốc ổ đĩa.
                         Warn(Configuration.imageFolder, "Không kết nối được thư mục mạng mặc định: " + loiMang, null);
-                        return Configuration.imageFolder;
                     }
+                    else
+                        Directory.CreateDirectory(Configuration.imageFolder);
                 }
                 return Configuration.imageFolder;
             }

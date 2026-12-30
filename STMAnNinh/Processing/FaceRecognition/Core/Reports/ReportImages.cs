@@ -225,6 +225,16 @@ namespace STM_AnNinh.Core.Reports
         {
             try
             {
+                // File có sẵn trên máy này (kể cả thư mục mạng UNC) thì đọc thẳng, không qua web máy chủ ảnh:
+                // Locate() đổi mọi đường dẫn thành http://{IPMayChu}:85/... nên khi máy chủ ảnh không mở
+                // cổng 85 thì thẻ hiển thị chỉ còn chữ, không có ảnh.
+                if (!string.IsNullOrWhiteSpace(path) && !path.StartsWith("http", StringComparison.OrdinalIgnoreCase)
+                    && STM_AnNinh.Core.Storage.UncCredentials.DamBaoKetNoi(path) == null && File.Exists(path))
+                {
+                    using (var fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
+                    using (var img = Image.FromStream(fs, false, false))
+                        return Resize(img, maxW, maxH);
+                }
                 path = Locate(path);
                 if (path != null && path.StartsWith("http", StringComparison.OrdinalIgnoreCase))
                 {

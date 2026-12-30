@@ -126,7 +126,7 @@ namespace STM_AnNinh.Cameras
                             #endregion
 
                             // List Ä‘á»‘i tÆ°á»£ng trong káº¿t quáº£ tráº£ vá» tá»« server AI Biá»ƒn Sá»‘
-                            TraLoiFull_AI_BS traLoiFull_AI = Json.Deserialize<TraLoiFull_AI_BS>(response.Content);
+                            TraLoiFull_AI_BS traLoiFull_AI = Json.DeserializeLenient<TraLoiFull_AI_BS>(response.Content);
                             List<BienSoAI> listBSTraloi = traLoiFull_AI.listBienSos;
 
                             if (listBSTraloi != null && listBSTraloi.Count > 0)
