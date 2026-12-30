@@ -200,15 +200,21 @@ namespace STM_AnNinh.Core.Storage
                 if (LaDuongDanMang(Configuration.imageFolder))
                 {
                     string loiMang = UncCredentials.DamBaoKetNoi(Configuration.imageFolder);
-                    if (loiMang != null)
+                    if (loiMang == null)
                     {
-                        // Vẫn trả về UNC: thư mục đã lưu trong cấu hình, và các chỗ gọi Resolve
-                        // (ImageService.CreateImageFolder) tự tạo thư mục rồi ghi; trả về "" sẽ làm
-                        // tên file thành "\xxx.jpg" và ghi thẳng vào gốc ổ đĩa.
-                        Warn(Configuration.imageFolder, "Không kết nối được thư mục mạng mặc định: " + loiMang, null);
-                    }
-                    else
                         Directory.CreateDirectory(Configuration.imageFolder);
+                        return Configuration.imageFolder;
+                    }
+                    // UNC không tới được (tài khoản/sai mật khẩu/share chưa mở) thì rơi về thư mục local
+                    // mặc định: nếu vẫn trả UNC, CreateImageFolder trả "" và tên file thành "\xxx.jpg",
+                    // ghi thẳng vào gốc ổ đĩa hoặc lỗi. Thư mục local phải nằm trong một ổ thật.
+                    string local = ThuMucMacDinhLocal();
+                    if (local != null && !Same(local, Configuration.imageFolder))
+                    {
+                        Warn(Configuration.imageFolder, "Không kết nối được thư mục mạng mặc định, đang lưu tạm vào " + local + ": " + loiMang, null);
+                        return local;
+                    }
+                    Warn(Configuration.imageFolder, "Không kết nối được thư mục mạng mặc định: " + loiMang, null);
                 }
                 return Configuration.imageFolder;
             }
@@ -223,6 +229,15 @@ namespace STM_AnNinh.Core.Storage
                         Directory.CreateDirectory(folder);
                         return folder;
                     }
+                    // Thư mục mạng đã chọn không tới được mà thư mục mặc định cũng là UNC không tới được
+                    // thì rơi về thư mục local, tránh CreateImageFolder trả "" (tên file "\xxx.jpg").
+                    string local = LaDuongDanMang(Configuration.imageFolder) && UncCredentials.DamBaoKetNoi(Configuration.imageFolder) != null
+                        ? ThuMucMacDinhLocal() : null;
+                    if (local != null)
+                    {
+                        Warn(selected, "Không kết nối được thư mục mạng, đang lưu tạm vào " + local + ": " + loiMang, null);
+                        return local;
+                    }
                     Warn(selected, "Không kết nối được thư mục mạng, đang lưu vào thư mục mặc định: " + loiMang, null);
                 }
                 Warn(selected, "Thư mục lưu của camera không còn trong danh sách, đang lưu vào thư mục mặc định", null);
@@ -232,6 +247,28 @@ namespace STM_AnNinh.Core.Storage
                 Warn(selected, "Không dùng được thư mục lưu của camera, đang lưu tạm vào thư mục mặc định", ex);
             }
             return Configuration.imageFolder;
+        }
+
+        /// <summary>
+        /// Thư mục local mặc định để ghi tạm khi thư mục mạng mặc định không tới được:
+        /// <c>D:\DuLieuAnh</c> nếu ổ D: có, ngược lại thư mục dữ liệu của chương trình.
+        /// Null khi không có nơi local nào dùng được.
+        /// </summary>
+        static string ThuMucMacDinhLocal()
+        {
+            try
+            {
+                string d = @"D:\DuLieuAnh";
+                if (Directory.Exists(@"D:\") && Directory.GetParent(d).FullName == @"D:\")
+                    return d;
+            }
+            catch { }
+            try
+            {
+                string fallback = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "DuLieuAnh");
+                return Directory.Exists(Path.GetPathRoot(fallback)) ? fallback : null;
+            }
+            catch { return null; }
         }
 
         // gọi ở mỗi lần chụp nên chỉ ghi log 10 phút một lần cho mỗi thư mục

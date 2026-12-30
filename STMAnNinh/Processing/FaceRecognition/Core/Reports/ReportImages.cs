@@ -185,6 +185,16 @@ namespace STM_AnNinh.Core.Reports
         {
             try
             {
+                // File có sẵn trên máy này (kể cả UNC) thì đọc thẳng trước: Locate() đổi mọi
+                // đường dẫn thành http://{IPMayChu}:85/... nên khi cổng 85 đóng thì báo cáo mất ảnh
+                // dù file đang nằm ngay trên share.
+                if (!string.IsNullOrWhiteSpace(path) && !path.StartsWith("http", StringComparison.OrdinalIgnoreCase)
+                    && STM_AnNinh.Core.Storage.UncCredentials.DamBaoKetNoi(path) == null && File.Exists(path))
+                {
+                    using (var ms = new MemoryStream(File.ReadAllBytes(path)))
+                    using (var img = Image.FromStream(ms))
+                        return new Bitmap(img);
+                }
                 path = Locate(path);
                 byte[] bytes;
                 if (path != null && path.StartsWith("http", StringComparison.OrdinalIgnoreCase)) bytes = Download(path);
