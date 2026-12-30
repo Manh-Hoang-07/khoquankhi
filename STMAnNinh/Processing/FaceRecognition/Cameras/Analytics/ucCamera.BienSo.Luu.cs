@@ -33,6 +33,7 @@ using STM_AnNinh.Models.Results;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Logging;
 using STM_AnNinh.Core.Plates;
+using STM_AnNinh.Core.Storage;
 using STM_AnNinh.Core.Services;
 
 namespace STM_AnNinh.Cameras
@@ -475,11 +476,16 @@ namespace STM_AnNinh.Cameras
 
                 kqBienSo.PathImageToanCanhVeHinh = biensoluu.PathImageToanCanhVeHinh;
 
-                if (File.Exists(biensoluu.PathImagePhuongTien))
+                // Kết nối lại share trước khi đọc: phiên WNet tạm bị mất khi khởi động lại máy
+                // hoặc khi session cũ hết hạn, File.Exists trên UNC không kết nối sẽ trả false
+                // (không throw) nên ảnh thẻ trống dù file đang nằm trên share.
+                if (UncCredentials.DamBaoKetNoi(biensoluu.PathImagePhuongTien) == null
+                    && File.Exists(biensoluu.PathImagePhuongTien))
                 {
                     kqBienSo.PathImageAIObjBuffer = File.ReadAllBytes(biensoluu.PathImagePhuongTien);
                 }
-                else if (File.Exists(biensoluu.PathImageBienSo))
+                else if (UncCredentials.DamBaoKetNoi(biensoluu.PathImageBienSo) == null
+                    && File.Exists(biensoluu.PathImageBienSo))
                 {
                     kqBienSo.PathImageAIObjBuffer = File.ReadAllBytes(biensoluu.PathImageBienSo);
                 }

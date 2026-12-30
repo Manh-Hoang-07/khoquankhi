@@ -621,7 +621,7 @@ namespace STM_AnNinh.Core.Storage
             if (!StorageFolders.LaDuongDanMang(folder)) return null;
             try
             {
-                if (Directory.Exists(folder)) return null;
+                if (TonTai(folder)) return null;
             }
             catch { }
             TaiKhoanMang tk = LayChoMay(folder);
@@ -634,14 +634,22 @@ namespace STM_AnNinh.Core.Storage
             if (loi != null) return loi;
             try
             {
-                if (!Directory.Exists(folder))
-                    return "Đã kết nối nhưng không thấy thư mục " + folder + ". Kiểm tra tên share/thư mục.";
+                if (!TonTai(folder))
+                    return "Đã kết nối nhưng không thấy " + folder + ". Kiểm tra tên share/thư mục.";
             }
             catch (Exception ex)
             {
                 return ex.Message;
             }
             return null;
+        }
+
+        /// <summary>Đường dẫn UNC tới được: là thư mục hoặc là file sẵn có. Chỗ đọc ảnh gọi với
+        /// đường dẫn file (\\máy\share\...\ảnh.jpg) nên <c>Directory.Exists</c> luôn trả false;
+        /// chỉ kiểm tra thư mục sẽ ép kết nối lại mỗi lần đọc và báo lỗi giả dù file đang có.</summary>
+        static bool TonTai(string path)
+        {
+            return Directory.Exists(path) || File.Exists(path);
         }
 
         /// <summary>Giải mã mật khẩu đã lưu; rỗng nếu giải không được (master.key không khớp).</summary>
