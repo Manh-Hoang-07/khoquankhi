@@ -282,10 +282,8 @@ namespace STM_AnNinh.Cameras
                         kqRoiDi.FileAnh = fileAnhViPham;
 
                         kqRoiDi.PathImageAIObj = fileAnhViPham + ".jpg";
-                        if (File.Exists(fileAnhViPham + ".jpg"))
-                        {
-                            kqRoiDi.PathImageAIObjBuffer = File.ReadAllBytes(fileAnhViPham + ".jpg");
-                        }
+                        // Không đọc buffer ở đây: PathImageAIObjBuffer không có chỗ nào đọc,
+                        // giao diện đọc lại theo PathImageAIObj. Giữ đường dẫn UNC để đọc khi cần.
 
                         kqRoiDi.PathImageToanCanh = fileAnhGoc;
                         kqRoiDi.PathImageToanCanhVeHinh = fileAnhViPham;
@@ -592,10 +590,8 @@ namespace STM_AnNinh.Cameras
                         kqVungCam.FileAnh = fileAnhViPham;
 
                         kqVungCam.PathImageAIObj = fileAnhViPham + ".jpg";
-                        if (File.Exists(fileAnhViPham + ".jpg"))
-                        {
-                            kqVungCam.PathImageAIObjBuffer = File.ReadAllBytes(fileAnhViPham + ".jpg");
-                        }
+                        // Không đọc buffer ở đây: PathImageAIObjBuffer không có chỗ nào đọc,
+                        // giao diện đọc lại theo PathImageAIObj. Giữ đường dẫn UNC để đọc khi cần.
 
                         kqVungCam.PathImageToanCanh = fileAnhGoc;
                         kqVungCam.PathImageToanCanhVeHinh = fileAnhViPham;

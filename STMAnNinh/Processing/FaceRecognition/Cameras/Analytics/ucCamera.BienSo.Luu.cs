@@ -476,19 +476,10 @@ namespace STM_AnNinh.Cameras
 
                 kqBienSo.PathImageToanCanhVeHinh = biensoluu.PathImageToanCanhVeHinh;
 
-                // Kết nối lại share trước khi đọc: phiên WNet tạm bị mất khi khởi động lại máy
-                // hoặc khi session cũ hết hạn, File.Exists trên UNC không kết nối sẽ trả false
-                // (không throw) nên ảnh thẻ trống dù file đang nằm trên share.
-                if (UncCredentials.DamBaoKetNoi(biensoluu.PathImagePhuongTien) == null
-                    && File.Exists(biensoluu.PathImagePhuongTien))
-                {
-                    kqBienSo.PathImageAIObjBuffer = File.ReadAllBytes(biensoluu.PathImagePhuongTien);
-                }
-                else if (UncCredentials.DamBaoKetNoi(biensoluu.PathImageBienSo) == null
-                    && File.Exists(biensoluu.PathImageBienSo))
-                {
-                    kqBienSo.PathImageAIObjBuffer = File.ReadAllBytes(biensoluu.PathImageBienSo);
-                }
+                // Không đọc File.ReadAllBytes vào buffer ở đây: không có chỗ nào đọc
+                // PathImageAIObjBuffer (panelBienSo/ImageService luôn đọc lại theo
+                // đường dẫn), chỉ tốn RAM và chậm hơn khi ảnh qua mạng. Giữ nguyên
+                // đường dẫn UNC để ReportImages.DamBaoKetNoi kết nối lại khi cần.
 
                 kqBienSo.ChiTietJsonBienSoAI = chiTietJsonBienSoAI;
                 kqBienSo.IsMoCua = false;// kiá»ƒm tra Ä‘á»‘i tÆ°á»£ng khÃ´ng cÃ³ trong danh sÃ¡ch cáº£nh bÃ¡o theo nhÃ³m

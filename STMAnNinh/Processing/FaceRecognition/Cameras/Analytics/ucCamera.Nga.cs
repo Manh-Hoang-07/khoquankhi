@@ -477,10 +477,8 @@ namespace STM_AnNinh.Cameras
                         kqNga.TenDoiTuong = "";
                         kqNga.FileAnhTrungKhop = "";
                         kqNga.FileAnh = fileAnhViPham;
-                        if (File.Exists(fileAnhViPham + ".jpg"))
-                        {
-                            kqNga.PathImageAIObjBuffer = File.ReadAllBytes(fileAnhViPham + ".jpg");
-                        }
+                        // Không đọc buffer ở đây: PathImageAIObjBuffer không có chỗ nào đọc,
+                        // giao diện đọc lại theo PathImageAIObj. Giữ đường dẫn UNC để đọc khi cần.
                         kqNga.PathImageAIObj = fileAnhViPham + ".jpg";
                         kqNga.PathImageToanCanh = fileAnhGoc;
                         kqNga.PathImageToanCanhVeHinh = fileAnhViPham;

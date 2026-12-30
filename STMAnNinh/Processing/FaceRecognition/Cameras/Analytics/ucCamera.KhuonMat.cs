@@ -381,10 +381,8 @@ namespace STM_AnNinh.Cameras
                                                     kqKhuonMat.FileAnh = fileAnhKM;
 
                                                     kqKhuonMat.PathImageAIObj = fileAnhKM;
-                                                    if (File.Exists(fileAnhKM))
-                                                    {
-                                                        kqKhuonMat.PathImageAIObjBuffer = File.ReadAllBytes(fileAnhKM);
-                                                    }
+                                                    // Không đọc buffer ở đây: PathImageAIObjBuffer không có chỗ nào đọc,
+                                                    // giao diện đọc lại theo PathImageAIObj. Giữ đường dẫn UNC để đọc khi cần.
 
                                                     kqKhuonMat.PathImageToanCanh = pathAnhGoc;
                                                     kqKhuonMat.PathImageToanCanhVeHinh = pathAnhVeHinh;

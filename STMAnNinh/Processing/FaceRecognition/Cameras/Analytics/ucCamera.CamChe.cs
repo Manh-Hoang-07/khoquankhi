@@ -225,8 +225,8 @@ namespace STM_AnNinh.Cameras
                         IdEvent = idEvent,
                         RecSuKien = vungGioiHan,
                     };
-                    if (File.Exists(fileAnhViPham + ".jpg"))
-                        kq.PathImageAIObjBuffer = File.ReadAllBytes(fileAnhViPham + ".jpg");
+                    // Không đọc buffer ở đây: PathImageAIObjBuffer không có chỗ nào đọc,
+                    // giao diện đọc lại theo PathImageAIObj. Giữ đường dẫn UNC để đọc khi cần.
 
                     NhanDangCamCheCompleteEvent?.Invoke(this, kq);
                 }
