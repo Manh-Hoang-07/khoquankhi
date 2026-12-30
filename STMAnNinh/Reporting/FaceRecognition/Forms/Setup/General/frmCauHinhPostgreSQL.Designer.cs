@@ -22,7 +22,8 @@
             this.grpMqtt = new System.Windows.Forms.GroupBox();
             this.btnTestVms = new System.Windows.Forms.Button();
             this.lblVmsDbPort = new System.Windows.Forms.Label();
-            this.btnTestServers = new System.Windows.Forms.Button();
+            this.btnTestLuuTruAnh = new System.Windows.Forms.Button();
+            this.btnTestElastic = new System.Windows.Forms.Button();
             this.lblImagePort = new System.Windows.Forms.Label();
             this.lblPort = new System.Windows.Forms.Label();
             this.grpDatabase = new System.Windows.Forms.GroupBox();
@@ -61,7 +62,8 @@
             this.lblVmsSeconds = new System.Windows.Forms.Label();
             this.numVmsSecondsBefore = new System.Windows.Forms.NumericUpDown();
             this.numVmsSecondsAfter = new System.Windows.Forms.NumericUpDown();
-            this.tabServers = new System.Windows.Forms.TabPage();
+            this.tabLuuTruAnh = new System.Windows.Forms.TabPage();
+            this.tabElastic = new System.Windows.Forms.TabPage();
             this.grpElastic = new System.Windows.Forms.GroupBox();
             this.lblElasticUri = new System.Windows.Forms.Label();
             this.txtElasticUri = new System.Windows.Forms.TextBox();
@@ -94,7 +96,8 @@
             this.tabVms.SuspendLayout();
             this.grpVmsDatabase.SuspendLayout();
             this.grpVmsServer.SuspendLayout();
-            this.tabServers.SuspendLayout();
+            this.tabLuuTruAnh.SuspendLayout();
+            this.tabElastic.SuspendLayout();
             this.grpElastic.SuspendLayout();
             this.grpImage.SuspendLayout();
             this.pnlFooter.SuspendLayout();
@@ -159,16 +162,23 @@
             this.lblVmsDbPort.AutoSize = true;
             this.lblVmsDbPort.Location = new System.Drawing.Point(410, 25);
             this.lblVmsDbPort.Text = "Cổng:";
-            this.tabServers.Controls.Add(this.btnTestServers);
+            this.tabLuuTruAnh.Controls.Add(this.btnTestLuuTruAnh);
             // 
             // btnTestServers
             // 
-            this.btnTestServers.Name = "btnTestServers";
-            this.btnTestServers.Location = new System.Drawing.Point(151, 240);
-            this.btnTestServers.Size = new System.Drawing.Size(160, 25);
-            this.btnTestServers.Text = "Kiểm tra kết nối";
-            this.btnTestServers.UseVisualStyleBackColor = true;
-            this.btnTestServers.Click += new System.EventHandler(this.btnTest_Click);
+            this.btnTestLuuTruAnh.Name = "btnTestLuuTruAnh";
+            this.btnTestLuuTruAnh.Location = new System.Drawing.Point(180, 72);
+            this.btnTestLuuTruAnh.Size = new System.Drawing.Size(160, 25);
+            this.btnTestLuuTruAnh.Text = "Kiểm tra kết nối";
+            this.btnTestLuuTruAnh.UseVisualStyleBackColor = true;
+            this.btnTestLuuTruAnh.Click += new System.EventHandler(this.btnTest_Click);
+            this.tabElastic.Controls.Add(this.btnTestElastic);
+            this.btnTestElastic.Name = "btnTestElastic";
+            this.btnTestElastic.Location = new System.Drawing.Point(180, 240);
+            this.btnTestElastic.Size = new System.Drawing.Size(160, 25);
+            this.btnTestElastic.Text = "Kiểm tra kết nối";
+            this.btnTestElastic.UseVisualStyleBackColor = true;
+            this.btnTestElastic.Click += new System.EventHandler(this.btnTest_Click);
             this.grpImage.Controls.Add(this.lblImagePort);
             // 
             // lblImagePort
@@ -208,7 +218,8 @@
             // tabs
             // 
             this.tabs.Controls.Add(this.tabDatabase);
-            this.tabs.Controls.Add(this.tabServers);
+            this.tabs.Controls.Add(this.tabLuuTruAnh);
+            this.tabs.Controls.Add(this.tabElastic);
             this.tabs.Controls.Add(this.tabVms);
             this.tabs.Controls.Add(this.tabMqtt);
             this.tabs.Location = new System.Drawing.Point(12, 12);
@@ -596,15 +607,22 @@
             // 
             // tabServers
             // 
-            this.tabServers.Controls.Add(this.grpElastic);
-            this.tabServers.Controls.Add(this.grpImage);
-            this.tabServers.BackColor = System.Drawing.Color.White;
-            this.tabServers.Location = new System.Drawing.Point(4, 24);
-            this.tabServers.Name = "tabServers";
-            this.tabServers.Padding = new System.Windows.Forms.Padding(3);
-            this.tabServers.Size = new System.Drawing.Size(532, 332);
-            this.tabServers.TabIndex = 32;
-            this.tabServers.Text = "Máy chủ ảnh & ElasticSearch";
+            this.tabLuuTruAnh.Controls.Add(this.grpImage);
+            this.tabLuuTruAnh.BackColor = System.Drawing.Color.White;
+            this.tabLuuTruAnh.Location = new System.Drawing.Point(4, 24);
+            this.tabLuuTruAnh.Name = "tabLuuTruAnh";
+            this.tabLuuTruAnh.Padding = new System.Windows.Forms.Padding(3);
+            this.tabLuuTruAnh.Size = new System.Drawing.Size(532, 332);
+            this.tabLuuTruAnh.TabIndex = 32;
+            this.tabLuuTruAnh.Text = "Lưu trữ ảnh";
+            this.tabElastic.Controls.Add(this.grpElastic);
+            this.tabElastic.BackColor = System.Drawing.Color.White;
+            this.tabElastic.Location = new System.Drawing.Point(4, 24);
+            this.tabElastic.Name = "tabElastic";
+            this.tabElastic.Padding = new System.Windows.Forms.Padding(3);
+            this.tabElastic.Size = new System.Drawing.Size(532, 332);
+            this.tabElastic.TabIndex = 33;
+            this.tabElastic.Text = "ElasticSearch";
             // 
             // grpElastic
             // 
@@ -616,7 +634,7 @@
             this.grpElastic.Controls.Add(this.txtElasticPassword);
             this.grpElastic.Controls.Add(this.lblElasticFingerprint);
             this.grpElastic.Controls.Add(this.txtElasticFingerprint);
-            this.grpElastic.Location = new System.Drawing.Point(11, 72);
+            this.grpElastic.Location = new System.Drawing.Point(11, 8);
             this.grpElastic.Name = "grpElastic";
             this.grpElastic.Size = new System.Drawing.Size(610, 158);
             this.grpElastic.TabIndex = 33;
@@ -879,8 +897,10 @@
             this.grpVmsDatabase.PerformLayout();
             this.grpVmsServer.ResumeLayout(false);
             this.grpVmsServer.PerformLayout();
-            this.tabServers.ResumeLayout(false);
-            this.tabServers.PerformLayout();
+            this.tabLuuTruAnh.ResumeLayout(false);
+            this.tabLuuTruAnh.PerformLayout();
+            this.tabElastic.ResumeLayout(false);
+            this.tabElastic.PerformLayout();
             this.grpElastic.ResumeLayout(false);
             this.grpElastic.PerformLayout();
             this.grpImage.ResumeLayout(false);
@@ -934,7 +954,8 @@
         private System.Windows.Forms.Label lblVmsSeconds;
         private System.Windows.Forms.NumericUpDown numVmsSecondsBefore;
         private System.Windows.Forms.NumericUpDown numVmsSecondsAfter;
-        private System.Windows.Forms.TabPage tabServers;
+        private System.Windows.Forms.TabPage tabLuuTruAnh;
+        private System.Windows.Forms.TabPage tabElastic;
         private System.Windows.Forms.GroupBox grpElastic;
         private System.Windows.Forms.Label lblElasticUri;
         private System.Windows.Forms.TextBox txtElasticUri;
@@ -965,7 +986,8 @@
         private System.Windows.Forms.GroupBox grpDatabase;
         private System.Windows.Forms.Label lblPort;
         private System.Windows.Forms.Label lblImagePort;
-        private System.Windows.Forms.Button btnTestServers;
+        private System.Windows.Forms.Button btnTestLuuTruAnh;
+        private System.Windows.Forms.Button btnTestElastic;
         private System.Windows.Forms.Label lblVmsDbPort;
         private System.Windows.Forms.Button btnTestVms;
         private System.Windows.Forms.GroupBox grpMqtt;

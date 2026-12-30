@@ -232,12 +232,15 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
                 if (d != null) tests.Add(() => TestDatabase(Lang.T("CSDL ghi hình"), d));
                 if (s.Host != "") tests.Add(() => TestVmsServer(s));
             }
-            else
+            else if (tabs.SelectedTab == tabElastic)
             {
                 ElasticsearchConnection es = ReadElasticsearch();
+                if (es != null) tests.Add(() => TestElasticsearch(es));
+            }
+            else
+            {
                 string host = txtImageHost.Text.Trim();
                 int port = (int)numImagePort.Value;
-                if (es != null) tests.Add(() => TestElasticsearch(es));
                 if (host != "") tests.Add(() => TestImageServer(host, port));
             }
             if (tests.Count == 0)
@@ -356,7 +359,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
         void SetBusy(bool busy)
         {
             Cursor = busy ? Cursors.WaitCursor : Cursors.Default;
-            btnTest.Enabled = btnTestVms.Enabled = btnTestServers.Enabled = btnTestMqtt.Enabled = btnSave.Enabled = !busy;
+            btnTest.Enabled = btnTestVms.Enabled = btnTestLuuTruAnh.Enabled = btnTestElastic.Enabled = btnTestMqtt.Enabled = btnSave.Enabled = !busy;
             if (busy) Show(Lang.T("Đang kiểm tra..."), true);
         }
 
@@ -378,14 +381,14 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
             Uri uri;
             if (txtElasticUri.Text.Trim() != "" && !Uri.TryCreate(txtElasticUri.Text.Trim(), UriKind.Absolute, out uri))
             {
-                tabs.SelectedTab = tabServers;
+                tabs.SelectedTab = tabElastic;
                 Show("ElasticSearch: " + Lang.T("Địa chỉ không hợp lệ."), false);
                 return;
             }
 
             if (txtImageHost.Text.Trim() == "")
             {
-                tabs.SelectedTab = tabServers;
+                tabs.SelectedTab = tabLuuTruAnh;
                 Show(Lang.T("Hãy nhập địa chỉ máy chủ ảnh."), false);
                 return;
             }
