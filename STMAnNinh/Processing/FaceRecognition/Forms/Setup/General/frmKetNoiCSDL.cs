@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Drawing;
@@ -9,7 +9,6 @@ using System.Windows.Forms;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using Pg;
-using RestSharp;
 using STM.Shared.Security;
 using STM_AnNinh.Core;
 using STM_AnNinh.Data.Repository;
@@ -22,9 +21,9 @@ using STM_AnNinh.Core.Common;
 namespace STM_AnNinh.Forms.Setup.General
 {
     /// <summary>
-    /// Cấu hình kết nối CSDL ngay trên phần mềm: kiểm tra kết nối, tạo / nâng cấp CSDL theo version,
-    /// chọn máy xử lý của máy tính này, thông số lưu ảnh và ElasticSearch.
-    /// Mọi thao tác CSDL chạy nền (Task); giao diện chỉ khóa nút và hiện tiến trình.
+    /// Cáº¥u hÃ¬nh káº¿t ná»‘i CSDL ngay trÃªn pháº§n má»m: kiá»ƒm tra káº¿t ná»‘i, táº¡o / nÃ¢ng cáº¥p CSDL theo version,
+    /// chá»n mÃ¡y xá»­ lÃ½ cá»§a mÃ¡y tÃ­nh nÃ y, thÃ´ng sá»‘ lÆ°u áº£nh vÃ  ElasticSearch.
+    /// Má»i thao tÃ¡c CSDL cháº¡y ná»n (Task); giao diá»‡n chá»‰ khÃ³a nÃºt vÃ  hiá»‡n tiáº¿n trÃ¬nh.
     /// </summary>
     public partial class frmKetNoiCSDL : Form
     {
@@ -37,13 +36,13 @@ namespace STM_AnNinh.Forms.Setup.General
         readonly bool isStartup;
 
         bool busy;
-        /// <summary>Kết nối được và cấu trúc CSDL đã ở phiên bản mới nhất.</summary>
+        /// <summary>Káº¿t ná»‘i Ä‘Æ°á»£c vÃ  cáº¥u trÃºc CSDL Ä‘Ã£ á»Ÿ phiÃªn báº£n má»›i nháº¥t.</summary>
         bool dbReady;
 
-        /// <summary>Cấu hình đã lưu (khi DialogResult = OK).</summary>
+        /// <summary>Cáº¥u hÃ¬nh Ä‘Ã£ lÆ°u (khi DialogResult = OK).</summary>
         public ConnectionConfig Config { get; private set; }
 
-        /// <summary>Thông số kết nối hoặc máy xử lý đã đổi so với lúc mở form (đang chạy thì phải khởi động lại).</summary>
+        /// <summary>ThÃ´ng sá»‘ káº¿t ná»‘i hoáº·c mÃ¡y xá»­ lÃ½ Ä‘Ã£ Ä‘á»•i so vá»›i lÃºc má»Ÿ form (Ä‘ang cháº¡y thÃ¬ pháº£i khá»Ÿi Ä‘á»™ng láº¡i).</summary>
         public bool ConnectionChanged { get; private set; }
 
         class MayItem
@@ -55,7 +54,7 @@ namespace STM_AnNinh.Forms.Setup.General
                 if (May.CameraCount > 0) s += "  (" + May.CameraCount + " camera)";
                 if (May.IsOnline && !string.IsNullOrEmpty(May.HostName) &&
                     !string.Equals(May.HostName, Environment.MachineName, StringComparison.OrdinalIgnoreCase))
-                    s += "  — đang chạy trên " + May.HostName;
+                    s += "  â€” Ä‘ang cháº¡y trÃªn " + May.HostName;
                 return s;
             }
         }
@@ -63,9 +62,9 @@ namespace STM_AnNinh.Forms.Setup.General
         /// <summary>Constructor cho Designer.</summary>
         public frmKetNoiCSDL() : this(new ConnectionConfig(), null, false) { }
 
-        /// <param name="cfg">Cấu hình hiện tại (không bị sửa trực tiếp).</param>
-        /// <param name="error">Lỗi lúc khởi động (hiện ở dòng trạng thái).</param>
-        /// <param name="startup">Mở lúc khởi động: nút Hủy thành Thoát.</param>
+        /// <param name="cfg">Cáº¥u hÃ¬nh hiá»‡n táº¡i (khÃ´ng bá»‹ sá»­a trá»±c tiáº¿p).</param>
+        /// <param name="error">Lá»—i lÃºc khá»Ÿi Ä‘á»™ng (hiá»‡n á»Ÿ dÃ²ng tráº¡ng thÃ¡i).</param>
+        /// <param name="startup">Má»Ÿ lÃºc khá»Ÿi Ä‘á»™ng: nÃºt Há»§y thÃ nh ThoÃ¡t.</param>
         public frmKetNoiCSDL(ConnectionConfig cfg, string error, bool startup)
         {
             InitializeComponent();
@@ -74,7 +73,7 @@ namespace STM_AnNinh.Forms.Setup.General
             isStartup = startup;
         }
 
-        #region nạp / dựng cấu hình
+        #region náº¡p / dá»±ng cáº¥u hÃ¬nh
         private async void frmKetNoiCSDL_Load(object sender, EventArgs e)
         {
             if (DesignMode) return;
@@ -101,13 +100,13 @@ namespace STM_AnNinh.Forms.Setup.General
             original.Mqtt = ConnectionConfigStore.LoadMqtt() ?? original.Mqtt;
             FillMqtt(original.Mqtt ?? new MqttEndpointConfig());
 
-            if (isStartup) btnHuy.Text = "Thoát";
+            if (isStartup) btnHuy.Text = "ThoÃ¡t";
             CapNhatNutLuu();
 
             if (!string.IsNullOrWhiteSpace(c.Host) && !string.IsNullOrWhiteSpace(c.Database))
                 await KiemTraAsync(startupError);
             else
-                HienTrangThai(startupError ?? "Nhập thông tin máy chủ rồi bấm \"Kiểm tra kết nối\".", startupError != null ? MauLoi : SystemColors.ControlText);
+                HienTrangThai(startupError ?? "Nháº­p thÃ´ng tin mÃ¡y chá»§ rá»“i báº¥m \"Kiá»ƒm tra káº¿t ná»‘i\".", startupError != null ? MauLoi : SystemColors.ControlText);
         }
 
         static decimal Clamp(int v, NumericUpDown n)
@@ -143,7 +142,7 @@ namespace STM_AnNinh.Forms.Setup.General
         }
         #endregion
 
-        #region trạng thái giao diện
+        #region tráº¡ng thÃ¡i giao diá»‡n
         void HienTrangThai(string text, Color color)
         {
             lblTrangThai.Text = text;
@@ -189,7 +188,7 @@ namespace STM_AnNinh.Forms.Setup.General
         }
         #endregion
 
-        #region kiểm tra kết nối
+        #region kiá»ƒm tra káº¿t ná»‘i
         private async void btnKiemTra_Click(object sender, EventArgs e)
         {
             await KiemTraAsync(null);
@@ -210,13 +209,13 @@ namespace STM_AnNinh.Forms.Setup.General
             ConnectionConfig cfg = BuildConfig();
             if (string.IsNullOrWhiteSpace(cfg.Host) || string.IsNullOrWhiteSpace(cfg.Database) || string.IsNullOrWhiteSpace(cfg.Username))
             {
-                HienTrangThai("Nhập đủ máy chủ, tên CSDL và tài khoản.", MauLoi);
+                HienTrangThai("Nháº­p Ä‘á»§ mÃ¡y chá»§, tÃªn CSDL vÃ  tÃ i khoáº£n.", MauLoi);
                 return;
             }
 
             int? mayDangChon = cfg.MachineId ?? original.MachineId;
             SetBusy(true);
-            HienTrangThai("Đang kết nối " + cfg.Host + ":" + cfg.Port + "...", SystemColors.ControlText);
+            HienTrangThai("Äang káº¿t ná»‘i " + cfg.Host + ":" + cfg.Port + "...", SystemColors.ControlText);
             KetQuaKiemTra kq;
             try
             {
@@ -259,29 +258,29 @@ namespace STM_AnNinh.Forms.Setup.General
 
             if (!t.ServerReachable || (t.Error != null && !t.DatabaseExists))
             {
-                XoaThongTinCsdl("Chưa kết nối.");
-                HienTrangThai(truoc + "Không kết nối được: " + t.Error, MauLoi);
+                XoaThongTinCsdl("ChÆ°a káº¿t ná»‘i.");
+                HienTrangThai(truoc + "KhÃ´ng káº¿t ná»‘i Ä‘Æ°á»£c: " + t.Error, MauLoi);
                 return;
             }
 
             string mayChu = "PostgreSQL " + t.ServerVersion + ", " + t.LatencyMs + " ms";
             if (!t.DatabaseExists)
             {
-                XoaThongTinCsdl("CSDL \"" + txtDatabase.Text.Trim() + "\" chưa tồn tại.");
-                string quyen = t.CanCreateDatabase == false ? " Tài khoản này KHÔNG có quyền tạo CSDL." : "";
-                HienTrangThai("Kết nối máy chủ được (" + mayChu + "). CSDL chưa có: bấm \"Tạo / nâng cấp CSDL\" để tạo mới đầy đủ." + quyen,
+                XoaThongTinCsdl("CSDL \"" + txtDatabase.Text.Trim() + "\" chÆ°a tá»“n táº¡i.");
+                string quyen = t.CanCreateDatabase == false ? " TÃ i khoáº£n nÃ y KHÃ”NG cÃ³ quyá»n táº¡o CSDL." : "";
+                HienTrangThai("Káº¿t ná»‘i mÃ¡y chá»§ Ä‘Æ°á»£c (" + mayChu + "). CSDL chÆ°a cÃ³: báº¥m \"Táº¡o / nÃ¢ng cáº¥p CSDL\" Ä‘á»ƒ táº¡o má»›i Ä‘áº§y Ä‘á»§." + quyen,
                               t.CanCreateDatabase == false ? MauLoi : MauCanhBao);
                 return;
             }
 
             if (t.Error != null || kq.Error != null)
             {
-                XoaThongTinCsdl("Không đọc được thông tin CSDL.");
-                HienTrangThai("Lỗi: " + (t.Error ?? kq.Error), MauLoi);
+                XoaThongTinCsdl("KhÃ´ng Ä‘á»c Ä‘Æ°á»£c thÃ´ng tin CSDL.");
+                HienTrangThai("Lá»—i: " + (t.Error ?? kq.Error), MauLoi);
                 return;
             }
 
-            // lịch sử migrate
+            // lá»‹ch sá»­ migrate
             lvLichSu.BeginUpdate();
             lvLichSu.Items.Clear();
             if (kq.History != null)
@@ -295,12 +294,12 @@ namespace STM_AnNinh.Forms.Setup.General
                 }
             }
             lvLichSu.EndUpdate();
-            lblPhienBan.Text = "Phiên bản cấu trúc: " + kq.Version + " / " + latest + "    Dung lượng: " + kq.Size;
+            lblPhienBan.Text = "PhiÃªn báº£n cáº¥u trÃºc: " + kq.Version + " / " + latest + "    Dung lÆ°á»£ng: " + kq.Size;
 
             if (kq.Version > latest)
             {
                 XoaThongTinCsdl(lblPhienBan.Text);
-                HienTrangThai("CSDL đã được phần mềm bản mới hơn nâng cấp (phiên bản " + kq.Version + "). Hãy cập nhật phần mềm.", MauLoi);
+                HienTrangThai("CSDL Ä‘Ã£ Ä‘Æ°á»£c pháº§n má»m báº£n má»›i hÆ¡n nÃ¢ng cáº¥p (phiÃªn báº£n " + kq.Version + "). HÃ£y cáº­p nháº­t pháº§n má»m.", MauLoi);
                 return;
             }
             if (kq.Version < latest)
@@ -308,33 +307,33 @@ namespace STM_AnNinh.Forms.Setup.General
                 dbReady = false;
                 cboMay.Items.Clear();
                 CapNhatNutLuu();
-                HienTrangThai("Kết nối được (" + mayChu + "). Cấu trúc CSDL cần nâng cấp lên phiên bản " + latest +
-                              ": bấm \"Tạo / nâng cấp CSDL\".", MauCanhBao);
+                HienTrangThai("Káº¿t ná»‘i Ä‘Æ°á»£c (" + mayChu + "). Cáº¥u trÃºc CSDL cáº§n nÃ¢ng cáº¥p lÃªn phiÃªn báº£n " + latest +
+                              ": báº¥m \"Táº¡o / nÃ¢ng cáº¥p CSDL\".", MauCanhBao);
                 return;
             }
 
             dbReady = true;
             NapDanhSachMay(kq.Machines, mayDangChon);
-            HienTrangThai("Kết nối thành công (" + mayChu + "). CSDL đã ở phiên bản mới nhất." +
-                          (cboMay.SelectedItem == null ? " Chọn hoặc thêm máy xử lý cho máy tính này." : ""),
+            HienTrangThai("Káº¿t ná»‘i thÃ nh cÃ´ng (" + mayChu + "). CSDL Ä‘Ã£ á»Ÿ phiÃªn báº£n má»›i nháº¥t." +
+                          (cboMay.SelectedItem == null ? " Chá»n hoáº·c thÃªm mÃ¡y xá»­ lÃ½ cho mÃ¡y tÃ­nh nÃ y." : ""),
                           cboMay.SelectedItem == null ? MauCanhBao : MauOk);
         }
         #endregion
 
-        #region tạo / nâng cấp
+        #region táº¡o / nÃ¢ng cáº¥p
         private async void btnTaoNangCap_Click(object sender, EventArgs e)
         {
             ConnectionConfig cfg = BuildConfig();
             if (string.IsNullOrWhiteSpace(cfg.Database))
             {
-                HienTrangThai("Nhập tên CSDL.", MauLoi);
+                HienTrangThai("Nháº­p tÃªn CSDL.", MauLoi);
                 txtDatabase.Focus();
                 return;
             }
             if (MessageBox.Show(this,
-                    "Tạo mới (nếu chưa có) hoặc nâng cấp cấu trúc CSDL \"" + cfg.Database + "\" trên " + cfg.Host + "?\n\n" +
-                    "Nâng cấp không xóa dữ liệu. Với CSDL lớn nên sao lưu trước.",
-                    "Tạo / nâng cấp CSDL", MessageBoxButtons.OKCancel, MessageBoxIcon.Question) != DialogResult.OK)
+                    "Táº¡o má»›i (náº¿u chÆ°a cÃ³) hoáº·c nÃ¢ng cáº¥p cáº¥u trÃºc CSDL \"" + cfg.Database + "\" trÃªn " + cfg.Host + "?\n\n" +
+                    "NÃ¢ng cáº¥p khÃ´ng xÃ³a dá»¯ liá»‡u. Vá»›i CSDL lá»›n nÃªn sao lÆ°u trÆ°á»›c.",
+                    "Táº¡o / nÃ¢ng cáº¥p CSDL", MessageBoxButtons.OKCancel, MessageBoxIcon.Question) != DialogResult.OK)
                 return;
 
             int? mayDangChon = cfg.MachineId ?? original.MachineId;
@@ -348,7 +347,7 @@ namespace STM_AnNinh.Forms.Setup.General
             catch (Exception ex)
             {
                 loi = UserError.Text(ex);
-                AppLog.Add(LogType.Error, LogModule.Db, "Tạo / nâng cấp CSDL lỗi", ex);
+                AppLog.Add(LogType.Error, LogModule.Db, "Táº¡o / nÃ¢ng cáº¥p CSDL lá»—i", ex);
             }
             finally
             {
@@ -357,18 +356,18 @@ namespace STM_AnNinh.Forms.Setup.General
 
             if (loi != null)
             {
-                HienTrangThai("Tạo / nâng cấp CSDL lỗi (không có thay đổi nào được áp dụng): " + loi, MauLoi);
+                HienTrangThai("Táº¡o / nÃ¢ng cáº¥p CSDL lá»—i (khÃ´ng cÃ³ thay Ä‘á»•i nÃ o Ä‘Æ°á»£c Ã¡p dá»¥ng): " + loi, MauLoi);
                 return;
             }
 
             string daLam = kq.Applied.Count == 0
-                ? "Cấu trúc CSDL đã mới nhất."
-                : "Đã áp dụng " + string.Join(", ", kq.Applied.Select(v => "V" + v.ToString("000"))) + ".";
+                ? "Cáº¥u trÃºc CSDL Ä‘Ã£ má»›i nháº¥t."
+                : "ÄÃ£ Ã¡p dá»¥ng " + string.Join(", ", kq.Applied.Select(v => "V" + v.ToString("000"))) + ".";
             await KiemTraAsync(daLam);
         }
         #endregion
 
-        #region máy xử lý
+        #region mÃ¡y xá»­ lÃ½
         void NapDanhSachMay(List<MachineRecord> list, int? chon)
         {
             cboMay.BeginUpdate();
@@ -383,7 +382,7 @@ namespace STM_AnNinh.Forms.Setup.General
                     if (chon.HasValue && m.Id == chon.Value)
                         selected = item;
                 }
-                // chưa chọn: gợi ý máy từng chạy trên máy tính này
+                // chÆ°a chá»n: gá»£i Ã½ mÃ¡y tá»«ng cháº¡y trÃªn mÃ¡y tÃ­nh nÃ y
                 if (selected == null && !chon.HasValue)
                     selected = cboMay.Items.Cast<MayItem>().FirstOrDefault(i =>
                         string.Equals(i.May.HostName, Environment.MachineName, StringComparison.OrdinalIgnoreCase));
@@ -407,12 +406,12 @@ namespace STM_AnNinh.Forms.Setup.General
                 !string.Equals(item.May.HostName, Environment.MachineName, StringComparison.OrdinalIgnoreCase))
             {
                 lblMayGoiY.ForeColor = MauCanhBao;
-                lblMayGoiY.Text = "Máy xử lý này đang chạy trên " + item.May.HostName + ": hai máy cùng số sẽ chạy trùng camera.";
+                lblMayGoiY.Text = "MÃ¡y xá»­ lÃ½ nÃ y Ä‘ang cháº¡y trÃªn " + item.May.HostName + ": hai mÃ¡y cÃ¹ng sá»‘ sáº½ cháº¡y trÃ¹ng camera.";
             }
             else
             {
                 lblMayGoiY.ForeColor = Color.DimGray;
-                lblMayGoiY.Text = "Camera và bố cục hiển thị được lưu trong CSDL theo máy xử lý đã chọn.";
+                lblMayGoiY.Text = "Camera vÃ  bá»‘ cá»¥c hiá»ƒn thá»‹ Ä‘Æ°á»£c lÆ°u trong CSDL theo mÃ¡y xá»­ lÃ½ Ä‘Ã£ chá»n.";
             }
         }
 
@@ -447,12 +446,12 @@ namespace STM_AnNinh.Forms.Setup.General
 
             if (loi != null)
             {
-                HienTrangThai("Thêm máy xử lý lỗi: " + loi, MauLoi);
+                HienTrangThai("ThÃªm mÃ¡y xá»­ lÃ½ lá»—i: " + loi, MauLoi);
                 return;
             }
             txtTenMayMoi.Clear();
             NapDanhSachMay(list, moi.Id);
-            HienTrangThai("Đã thêm máy xử lý số " + moi.Id + " (" + ten + ").", MauOk);
+            HienTrangThai("ÄÃ£ thÃªm mÃ¡y xá»­ lÃ½ sá»‘ " + moi.Id + " (" + ten + ").", MauOk);
         }
         #endregion
 
@@ -470,14 +469,14 @@ namespace STM_AnNinh.Forms.Setup.General
             numGiaySau.Value = Clamp(v.SecondsAfter, numGiaySau);
         }
 
-        /// <summary>Bản mới của mục "video" (không sửa cấu hình đang dùng); null nếu chưa từng cấu hình và vẫn để trống.</summary>
+        /// <summary>Báº£n má»›i cá»§a má»¥c "video" (khÃ´ng sá»­a cáº¥u hÃ¬nh Ä‘ang dÃ¹ng); null náº¿u chÆ°a tá»«ng cáº¥u hÃ¬nh vÃ  váº«n Ä‘á»ƒ trá»‘ng.</summary>
         VideoPlaybackConfig BuildVideoConfig()
         {
             if (original.Video == null && txtVmsHost.Text.Trim().Length == 0 && txtVmsDbName.Text.Trim().Length == 0 &&
                 txtVmsPass.Text.Length == 0)
                 return null;
 
-            // địa chỉ máy VMS và cổng chỉ sửa trong file; địa chỉ đang trùng máy CSDL ghi hình thì đổi theo
+            // Ä‘á»‹a chá»‰ mÃ¡y VMS vÃ  cá»•ng chá»‰ sá»­a trong file; Ä‘á»‹a chá»‰ Ä‘ang trÃ¹ng mÃ¡y CSDL ghi hÃ¬nh thÃ¬ Ä‘á»•i theo
             VideoPlaybackConfig cu = original.Video ?? new VideoPlaybackConfig();
             bool theoCsdl = string.IsNullOrWhiteSpace(cu.ServerHost) || cu.ServerHost == cu.VmsDbHost;
             return new VideoPlaybackConfig
@@ -492,7 +491,7 @@ namespace STM_AnNinh.Forms.Setup.General
                 VmsDbPassword = txtVmsDbPass.Text,
                 VmsUser = txtVmsUser.Text.Trim(),
                 VmsPassword = txtVmsPass.Text,
-                // đường dẫn VLC không sửa ở đây nữa: giữ nguyên giá trị đã lưu (Tùy chọn > Thiết lập chung)
+                // Ä‘Æ°á»ng dáº«n VLC khÃ´ng sá»­a á»Ÿ Ä‘Ã¢y ná»¯a: giá»¯ nguyÃªn giÃ¡ trá»‹ Ä‘Ã£ lÆ°u (TÃ¹y chá»n > Thiáº¿t láº­p chung)
                 VlcPath = cu.VlcPath,
                 SecondsBefore = (int)numGiayTruoc.Value,
                 SecondsAfter = (int)numGiaySau.Value,
@@ -504,12 +503,12 @@ namespace STM_AnNinh.Forms.Setup.General
             VideoPlaybackConfig v = BuildVideoConfig();
             if (v == null || !v.HasVmsDatabase || v.VmsDbUsername.Length == 0)
             {
-                HienTrangThaiVms("Nhập đủ máy chủ, tên CSDL và tài khoản.", MauLoi);
+                HienTrangThaiVms("Nháº­p Ä‘á»§ mÃ¡y chá»§, tÃªn CSDL vÃ  tÃ i khoáº£n.", MauLoi);
                 return;
             }
 
             SetBusy(true);
-            HienTrangThaiVms("Đang kết nối...", SystemColors.ControlText);
+            HienTrangThaiVms("Äang káº¿t ná»‘i...", SystemColors.ControlText);
             string loi = null;
             try
             {
@@ -529,9 +528,9 @@ namespace STM_AnNinh.Forms.Setup.General
             }
 
             if (loi != null)
-                HienTrangThaiVms("Không kết nối được: " + loi, MauLoi);
+                HienTrangThaiVms("KhÃ´ng káº¿t ná»‘i Ä‘Æ°á»£c: " + loi, MauLoi);
             else
-                HienTrangThaiVms("Kết nối thành công.", MauOk);
+                HienTrangThaiVms("Káº¿t ná»‘i thÃ nh cÃ´ng.", MauOk);
         }
 
         void HienTrangThaiVms(string text, Color color)
@@ -544,11 +543,11 @@ namespace STM_AnNinh.Forms.Setup.General
         #endregion
 
         #region connection tests (image server, ElasticSearch, VMS account)
-        /// <summary>Chạy phép thử ở luồng nền; test trả về null nếu kết nối được, ngược lại là nội dung lỗi.</summary>
+        /// <summary>Cháº¡y phÃ©p thá»­ á»Ÿ luá»“ng ná»n; test tráº£ vá» null náº¿u káº¿t ná»‘i Ä‘Æ°á»£c, ngÆ°á»£c láº¡i lÃ  ná»™i dung lá»—i.</summary>
         async Task RunTestAsync(Label status, Func<string> test)
         {
             SetBusy(true);
-            ShowTestStatus(status, "Đang kết nối...", SystemColors.ControlText);
+            ShowTestStatus(status, "Äang káº¿t ná»‘i...", SystemColors.ControlText);
             string error;
             try
             {
@@ -564,9 +563,9 @@ namespace STM_AnNinh.Forms.Setup.General
             }
 
             if (error != null)
-                ShowTestStatus(status, "Không kết nối được: " + error, MauLoi);
+                ShowTestStatus(status, "KhÃ´ng káº¿t ná»‘i Ä‘Æ°á»£c: " + error, MauLoi);
             else
-                ShowTestStatus(status, "Kết nối thành công.", MauOk);
+                ShowTestStatus(status, "Káº¿t ná»‘i thÃ nh cÃ´ng.", MauOk);
         }
 
         void ShowTestStatus(Label status, string text, Color color)
@@ -581,20 +580,20 @@ namespace STM_AnNinh.Forms.Setup.General
             string host = txtIPMayChu.Text.Trim();
             if (host.Length == 0)
             {
-                ShowTestStatus(lblImageServerStatus, "Nhập địa chỉ máy chủ ảnh.", MauLoi);
+                ShowTestStatus(lblImageServerStatus, "Nháº­p Ä‘á»‹a chá»‰ mÃ¡y chá»§ áº£nh.", MauLoi);
                 return;
             }
             int port = original.ImageServerPort > 0 ? original.ImageServerPort : 85;
             await RunTestAsync(lblImageServerStatus, () => TestImageServer(host, port));
         }
 
-        // web trả lời bất kỳ mã nào (kể cả 403/404 ở trang gốc) là thông
+        // web tráº£ lá»i báº¥t ká»³ mÃ£ nÃ o (ká»ƒ cáº£ 403/404 á»Ÿ trang gá»‘c) lÃ  thÃ´ng
         static string TestImageServer(string host, int port)
         {
             try
             {
                 using var response = HttpGet.Send("http://" + host + ":" + port + "/", 5000);
-                return null; // Mọi mã HTTP đều cho biết máy chủ đã trả lời.
+                return null; // Má»i mÃ£ HTTP Ä‘á»u cho biáº¿t mÃ¡y chá»§ Ä‘Ã£ tráº£ lá»i.
             }
             catch (Exception ex)
             {
@@ -607,13 +606,13 @@ namespace STM_AnNinh.Forms.Setup.General
             string address = txtUriES.Text.Trim(), user = txtUserES.Text.Trim(), password = txtPassES.Text, fingerprint = txtKeyES.Text.Trim();
             if (address.Length == 0)
             {
-                ShowTestStatus(lblElasticStatus, "Nhập địa chỉ ElasticSearch.", MauLoi);
+                ShowTestStatus(lblElasticStatus, "Nháº­p Ä‘á»‹a chá»‰ ElasticSearch.", MauLoi);
                 return;
             }
             Uri uri;
             if (!Uri.TryCreate(address, UriKind.Absolute, out uri) || (uri.Scheme != Uri.UriSchemeHttp && uri.Scheme != Uri.UriSchemeHttps))
             {
-                ShowTestStatus(lblElasticStatus, "Địa chỉ không hợp lệ, ví dụ: http://127.0.0.1:9200", MauLoi);
+                ShowTestStatus(lblElasticStatus, "Äá»‹a chá»‰ khÃ´ng há»£p lá»‡, vÃ­ dá»¥: http://127.0.0.1:9200", MauLoi);
                 return;
             }
             await RunTestAsync(lblElasticStatus, () => TestElastic(uri, user, password, fingerprint));
@@ -628,7 +627,7 @@ namespace STM_AnNinh.Forms.Setup.General
             if (response.IsValid) return null;
 
             int? status = response.ApiCall != null ? response.ApiCall.HttpStatusCode : null;
-            if (status == 401 || status == 403) return "sai tài khoản, mật khẩu hoặc thiếu quyền (HTTP " + status + ").";
+            if (status == 401 || status == 403) return "sai tÃ i khoáº£n, máº­t kháº©u hoáº·c thiáº¿u quyá»n (HTTP " + status + ").";
             if (response.OriginalException != null) return UserError.Text(response.OriginalException);
             return UserError.Http(status);
         }
@@ -640,34 +639,31 @@ namespace STM_AnNinh.Forms.Setup.General
             string user = txtVmsUser.Text.Trim(), password = txtVmsPass.Text;
             if (host.Length == 0)
             {
-                ShowTestStatus(lblVmsAccountStatus, "Nhập máy chủ VMS (ô Máy chủ ở nhóm CSDL ghi hình).", MauLoi);
+                ShowTestStatus(lblVmsAccountStatus, "Nháº­p mÃ¡y chá»§ VMS (Ã´ MÃ¡y chá»§ á»Ÿ nhÃ³m CSDL ghi hÃ¬nh).", MauLoi);
                 return;
             }
             if (user.Length == 0 || password.Length == 0)
             {
-                ShowTestStatus(lblVmsAccountStatus, "Nhập tài khoản và mật khẩu máy VMS.", MauLoi);
+                ShowTestStatus(lblVmsAccountStatus, "Nháº­p tÃ i khoáº£n vÃ  máº­t kháº©u mÃ¡y VMS.", MauLoi);
                 return;
             }
             int port = v.ApiPort;
             await RunTestAsync(lblVmsAccountStatus, () => TestVmsAccount(host, port, user, password));
         }
 
-        // cùng cách đăng nhập với lúc xem video: chỉ coi là được khi máy VMS trả token
+        // cÃ¹ng cÃ¡ch Ä‘Äƒng nháº­p vá»›i lÃºc xem video: chá»‰ coi lÃ  Ä‘Æ°á»£c khi mÃ¡y VMS tráº£ token
         static string TestVmsAccount(string host, int port, string user, string password)
         {
-            var client = new RestClient("http://" + host + ":" + port) { Timeout = 5000 };
-            var request = new RestRequest("/vms/get_token", Method.POST);
-            request.AddParameter("application/json", JsonConvert.SerializeObject(new { username = user, password }), ParameterType.RequestBody);
-            IRestResponse response = client.Execute(request);
-            if (response.StatusCode == 0)
-                return UserError.Text(response.ErrorException ?? new System.Net.WebException(response.ErrorMessage));
+            var response = STM_AnNinh.Integration.Api.AiHttp.PostJson("http://" + host + ":" + port, "/vms/get_token", new { username = user, password }, 5000);
+            if (response.ErrorException != null)
+                return UserError.Text(response.ErrorException);
             if (response.StatusCode != HttpStatusCode.OK || string.IsNullOrEmpty(response.Content))
                 return UserError.Http((int)response.StatusCode);
 
             JObject json = JObject.Parse(response.Content);
             var data = json["data"] as JObject;
             if (data != null && !string.IsNullOrEmpty((string)data["token"])) return null;
-            return "máy VMS từ chối đăng nhập, kiểm tra tài khoản và mật khẩu.";
+            return "mÃ¡y VMS tá»« chá»‘i Ä‘Äƒng nháº­p, kiá»ƒm tra tÃ i khoáº£n vÃ  máº­t kháº©u.";
         }
         #endregion
 
@@ -699,12 +695,12 @@ namespace STM_AnNinh.Forms.Setup.General
             string host = txtMqttHost.Text.Trim();
             if (host.Length == 0)
             {
-                ShowMqttStatus("Nhập địa chỉ máy chủ MQTT.", MauLoi);
+                ShowMqttStatus("Nháº­p Ä‘á»‹a chá»‰ mÃ¡y chá»§ MQTT.", MauLoi);
                 return;
             }
 
             SetBusy(true);
-            ShowMqttStatus("Đang kết nối...", SystemColors.ControlText);
+            ShowMqttStatus("Äang káº¿t ná»‘i...", SystemColors.ControlText);
             string error;
             try
             {
@@ -716,9 +712,9 @@ namespace STM_AnNinh.Forms.Setup.General
             }
 
             if (error != null)
-                ShowMqttStatus("Không kết nối được: " + error, MauLoi);
+                ShowMqttStatus("KhÃ´ng káº¿t ná»‘i Ä‘Æ°á»£c: " + error, MauLoi);
             else
-                ShowMqttStatus("Kết nối thành công.", MauOk);
+                ShowMqttStatus("Káº¿t ná»‘i thÃ nh cÃ´ng.", MauOk);
         }
 
         void ShowMqttStatus(string text, Color color)
@@ -729,7 +725,7 @@ namespace STM_AnNinh.Forms.Setup.General
         }
         #endregion
 
-        #region lưu / đóng
+        #region lÆ°u / Ä‘Ã³ng
         private void btnLuu_Click(object sender, EventArgs e)
         {
             if (!dbReady || cboMay.SelectedItem == null)
@@ -738,7 +734,7 @@ namespace STM_AnNinh.Forms.Setup.General
             TextBox thieu = txtIPMayChu.Text.Trim().Length == 0 ? txtIPMayChu : txtThuMucAnh.Text.Trim().Length == 0 ? txtThuMucAnh : null;
             if (thieu != null)
             {
-                MessageBox.Show(this, "Hãy nhập địa chỉ máy chủ ảnh và thư mục ảnh.", Text, MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(this, "HÃ£y nháº­p Ä‘á»‹a chá»‰ mÃ¡y chá»§ áº£nh vÃ  thÆ° má»¥c áº£nh.", Text, MessageBoxButtons.OK, MessageBoxIcon.Information);
                 for (Control c = thieu.Parent; c != null; c = c.Parent)
                 {
                     var tab = c as TabPage;
@@ -755,13 +751,13 @@ namespace STM_AnNinh.Forms.Setup.General
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.UI, "Không ghi được file kết nối", ex, new { file = ConnectionConfigStore.FilePath });
-                MessageBox.Show(this, "Không ghi được file cấu hình kết nối. Chi tiết xem trong nhật ký phần mềm.", Text,
+                AppLog.Add(LogType.Error, LogModule.UI, "KhÃ´ng ghi Ä‘Æ°á»£c file káº¿t ná»‘i", ex, new { file = ConnectionConfigStore.FilePath });
+                MessageBox.Show(this, "KhÃ´ng ghi Ä‘Æ°á»£c file cáº¥u hÃ¬nh káº¿t ná»‘i. Chi tiáº¿t xem trong nháº­t kÃ½ pháº§n má»m.", Text,
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
-            ActivityLog.Record("config", "system.connection.update", "Lưu cấu hình kết nối CSDL", permission: "system.connection", detail: new { changes = ActivityLog.Diff(original, cfg) });
+            ActivityLog.Record("config", "system.connection.update", "LÆ°u cáº¥u hÃ¬nh káº¿t ná»‘i CSDL", permission: "system.connection", detail: new { changes = ActivityLog.Diff(original, cfg) });
             ConnectionChanged = cfg.Host != original.Host || cfg.Port != original.Port || cfg.Database != original.Database ||
                                 cfg.Username != original.Username || cfg.Password != original.Password ||
                                 cfg.MachineId != original.MachineId ||
@@ -773,7 +769,7 @@ namespace STM_AnNinh.Forms.Setup.General
 
         private void frmKetNoiCSDL_FormClosing(object sender, FormClosingEventArgs e)
         {
-            // đang chạy tạo/nâng cấp: không cho đóng giữa chừng
+            // Ä‘ang cháº¡y táº¡o/nÃ¢ng cáº¥p: khÃ´ng cho Ä‘Ã³ng giá»¯a chá»«ng
             if (busy && e.CloseReason == CloseReason.UserClosing)
                 e.Cancel = true;
         }

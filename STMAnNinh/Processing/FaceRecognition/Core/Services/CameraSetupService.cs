@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Threading;
 using System.Collections.Generic;
 using System.Data;
@@ -18,7 +18,6 @@ using System.Windows.Forms;
 using System.Xml;
 using AForge.Vision.Motion;
 using Nest;
-using Newtonsoft.Json;
 using Pg;
 using Serilog;
 using SilverSea.Registration;
@@ -42,8 +41,8 @@ namespace STM_AnNinh.Core.Services
     public static class CameraSetupService
     {
         #region Camera config
-        // Cấu hình camera lưu trong PostgreSQL (tbl_cameras) theo từng máy xử lý (idMayTinh).
-        // idMayTinh = máy xử lý chọn trong form Cấu hình CSDL (connections.json), bảng do migration tạo.
+        // Cáº¥u hÃ¬nh camera lÆ°u trong PostgreSQL (tbl_cameras) theo tá»«ng mÃ¡y xá»­ lÃ½ (idMayTinh).
+        // idMayTinh = mÃ¡y xá»­ lÃ½ chá»n trong form Cáº¥u hÃ¬nh CSDL (connections.json), báº£ng do migration táº¡o.
         static string CamName(Camera c)
         {
             try { var p = c.GetType().GetProperty("Name"); return (p != null ? Convert.ToString(p.GetValue(c, null)) : "") ?? ""; } catch { return ""; }
@@ -58,12 +57,12 @@ namespace STM_AnNinh.Core.Services
 
                 var oHienThi = new Dictionary<int, int>();
                 if (!CameraRepository.LoadCameras(AppState.configs.db, AppState.configs.idMayTinh, AppState.configs.cameras, oHienThi))
-                    AppLog.Add(LogType.Error, LogModule.Camera, "Không đọc được cấu hình camera từ DB", data: new { lastDbError = AppState.Database.LastError });
+                    AppLog.Add(LogType.Error, LogModule.Camera, "KhÃ´ng Ä‘á»c Ä‘Æ°á»£c cáº¥u hÃ¬nh camera tá»« DB", data: new { lastDbError = AppState.Database.LastError });
                 else
                     AppState.configs.oHienThiCamera = oHienThi;
 
-                // Description chỉ dùng cho URL snapshot (chứa "http"). Dữ liệu cũ có thể còn sót
-                // chuỗi mô tả nguồn video (vd "D:\...\TEST.mp4 - [ VideoFile ]") -> xóa rỗng và ghi lại DB cho gọn
+                // Description chá»‰ dÃ¹ng cho URL snapshot (chá»©a "http"). Dá»¯ liá»‡u cÅ© cÃ³ thá»ƒ cÃ²n sÃ³t
+                // chuá»—i mÃ´ táº£ nguá»“n video (vd "D:\...\TEST.mp4 - [ VideoFile ]") -> xÃ³a rá»—ng vÃ  ghi láº¡i DB cho gá»n
                 bool daDonDescription = false;
                 for (int i = 0; i < AppState.configs.cameras.Count; i++)
                 {
@@ -76,22 +75,22 @@ namespace STM_AnNinh.Core.Services
                 }
                 if (daDonDescription)
                 {
-                    AppLog.Add(LogType.Info, LogModule.Camera, "Đã xóa Description không phải URL của camera và ghi lại DB");
+                    AppLog.Add(LogType.Info, LogModule.Camera, "ÄÃ£ xÃ³a Description khÃ´ng pháº£i URL cá»§a camera vÃ  ghi láº¡i DB");
                     SaveCameraConfigFile();
                 }
 
-                // ghi log nguồn của từng camera để dễ kiểm tra khi camera không chạy (không ghi mật khẩu)
+                // ghi log nguá»“n cá»§a tá»«ng camera Ä‘á»ƒ dá»… kiá»ƒm tra khi camera khÃ´ng cháº¡y (khÃ´ng ghi máº­t kháº©u)
                 for (int i = 0; i < AppState.configs.cameras.Count; i++)
-                    AppLog.Add(LogType.Info, LogModule.Camera, "Cấu hình camera", data: new { cameraNo = (i + 1), enable = AppState.configs.cameras[i].Enable, type = AppState.configs.cameras[i].CameraType.ToString(), source = AppState.configs.cameras[i].VideoSource });
+                    AppLog.Add(LogType.Info, LogModule.Camera, "Cáº¥u hÃ¬nh camera", data: new { cameraNo = (i + 1), enable = AppState.configs.cameras[i].Enable, type = AppState.configs.cameras[i].CameraType.ToString(), source = AppState.configs.cameras[i].VideoSource });
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi trong LoadCameraConfigFile", ex);
+                AppLog.Add(LogType.Error, LogModule.Camera, "Lá»—i trong LoadCameraConfigFile", ex);
             }
         }
 
-        /// <summary>Lưu xuống DB với camera thứ index được thay bằng cauHinhMoi, không đụng đối tượng camera đang chạy.
-        /// Trả về false (đã báo lỗi) nếu không lưu được.</summary>
+        /// <summary>LÆ°u xuá»‘ng DB vá»›i camera thá»© index Ä‘Æ°á»£c thay báº±ng cauHinhMoi, khÃ´ng Ä‘á»¥ng Ä‘á»‘i tÆ°á»£ng camera Ä‘ang cháº¡y.
+        /// Tráº£ vá» false (Ä‘Ã£ bÃ¡o lá»—i) náº¿u khÃ´ng lÆ°u Ä‘Æ°á»£c.</summary>
         public static bool LuuCameraThayThe(int index, Camera cauHinhMoi)
         {
             try
@@ -103,16 +102,16 @@ namespace STM_AnNinh.Core.Services
                 if (CameraRepository.SaveAll(AppState.configs.db, AppState.configs.idMayTinh, ds))
                 {
                     object old = index >= 0 && index < AppState.configs.cameras.Count ? (object)AppState.configs.cameras[index] : null;
-                    ActivityLog.Record("camera", "camera.update", "Sửa cấu hình camera " + CamName(cauHinhMoi), target: CamName(cauHinhMoi), permission: "camera.manage", detail: new { changes = ActivityLog.Diff(old, cauHinhMoi) });
+                    ActivityLog.Record("camera", "camera.update", "Sá»­a cáº¥u hÃ¬nh camera " + CamName(cauHinhMoi), target: CamName(cauHinhMoi), permission: "camera.manage", detail: new { changes = ActivityLog.Diff(old, cauHinhMoi) });
                     return true;
                 }
 
-                AppLog.Add(LogType.Error, LogModule.Camera, "Không lưu được cấu hình camera vào DB", data: new { lastDbError = AppState.Database.LastError });
-                ErrorReporter.Report("Không lưu được cấu hình camera vào CSDL.");
+                AppLog.Add(LogType.Error, LogModule.Camera, "KhÃ´ng lÆ°u Ä‘Æ°á»£c cáº¥u hÃ¬nh camera vÃ o DB", data: new { lastDbError = AppState.Database.LastError });
+                ErrorReporter.Report("KhÃ´ng lÆ°u Ä‘Æ°á»£c cáº¥u hÃ¬nh camera vÃ o CSDL.");
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi trong LuuCameraThayThe", ex);
+                AppLog.Add(LogType.Error, LogModule.Camera, "Lá»—i trong LuuCameraThayThe", ex);
                 ErrorReporter.Report(UserError.Text(ex));
             }
             return false;
@@ -124,18 +123,18 @@ namespace STM_AnNinh.Core.Services
             {
                 if (!CameraRepository.SaveAll(AppState.configs.db, AppState.configs.idMayTinh, AppState.configs.cameras))
                 {
-                    AppLog.Add(LogType.Error, LogModule.Camera, "Không lưu được cấu hình camera vào DB", data: new { lastDbError = AppState.Database.LastError });
-                    ErrorReporter.Report("Không lưu được cấu hình camera vào CSDL.");
+                    AppLog.Add(LogType.Error, LogModule.Camera, "KhÃ´ng lÆ°u Ä‘Æ°á»£c cáº¥u hÃ¬nh camera vÃ o DB", data: new { lastDbError = AppState.Database.LastError });
+                    ErrorReporter.Report("KhÃ´ng lÆ°u Ä‘Æ°á»£c cáº¥u hÃ¬nh camera vÃ o CSDL.");
                 }
-                else ActivityLog.Record("camera", "camera.save", "Lưu cấu hình " + AppState.configs.cameras.Count + " camera", permission: "camera.manage", detail: new { cameras = AppState.configs.cameras.Count });
+                else ActivityLog.Record("camera", "camera.save", "LÆ°u cáº¥u hÃ¬nh " + AppState.configs.cameras.Count + " camera", permission: "camera.manage", detail: new { cameras = AppState.configs.cameras.Count });
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi trong SaveCameraConfigFile", ex);
+                AppLog.Add(LogType.Error, LogModule.Camera, "Lá»—i trong SaveCameraConfigFile", ex);
                 ErrorReporter.Report(UserError.Text(ex));
             }
         }
-        /// <summary>Ghi ô hiển thị của camera (ID camera → ô, null = tự xếp) cho máy đang chạy và cập nhật bộ nhớ.</summary>
+        /// <summary>Ghi Ã´ hiá»ƒn thá»‹ cá»§a camera (ID camera â†’ Ã´, null = tá»± xáº¿p) cho mÃ¡y Ä‘ang cháº¡y vÃ  cáº­p nháº­t bá»™ nhá»›.</summary>
         public static bool LuuOHienThiCamera(IDictionary<int, int?> slots)
         {
             if (!CameraRepository.SaveDisplaySlots(AppState.configs.db, AppState.configs.idMayTinh, slots))
@@ -147,33 +146,33 @@ namespace STM_AnNinh.Core.Services
                 else moi.Remove(kv.Key);
             }
             AppState.configs.oHienThiCamera = moi;
-            ActivityLog.Record("camera", "camera.layout", "Đổi ô hiển thị camera", permission: "camera.manage", detail: new { slots = slots.Count });
+            ActivityLog.Record("camera", "camera.layout", "Äá»•i Ã´ hiá»ƒn thá»‹ camera", permission: "camera.manage", detail: new { slots = slots.Count });
             return true;
         }
 
         /// <summary>
-        /// Máy tính này chuyển sang chạy máy xử lý khác: chỉ ghi connections.json (camera của cả hai máy giữ nguyên trong DB).
-        /// idMayTinh đang chạy không đổi; phải khởi động lại để nạp camera của máy mới.
-        /// Chuyển camera giữa các máy làm ở danh mục máy xử lý (frmMayXuLy).
-        /// Trả về false khi không ghi được (chưa có kết nối, đang chạy đúng máy, hoặc lỗi ghi) — người gọi không được
-        /// báo thành công; lỗi ghi do ConnectionConfigStore.Save ném lên để form hiện thông báo.
+        /// MÃ¡y tÃ­nh nÃ y chuyá»ƒn sang cháº¡y mÃ¡y xá»­ lÃ½ khÃ¡c: chá»‰ ghi connections.json (camera cá»§a cáº£ hai mÃ¡y giá»¯ nguyÃªn trong DB).
+        /// idMayTinh Ä‘ang cháº¡y khÃ´ng Ä‘á»•i; pháº£i khá»Ÿi Ä‘á»™ng láº¡i Ä‘á»ƒ náº¡p camera cá»§a mÃ¡y má»›i.
+        /// Chuyá»ƒn camera giá»¯a cÃ¡c mÃ¡y lÃ m á»Ÿ danh má»¥c mÃ¡y xá»­ lÃ½ (frmMayXuLy).
+        /// Tráº£ vá» false khi khÃ´ng ghi Ä‘Æ°á»£c (chÆ°a cÃ³ káº¿t ná»‘i, Ä‘ang cháº¡y Ä‘Ãºng mÃ¡y, hoáº·c lá»—i ghi) â€” ngÆ°á»i gá»i khÃ´ng Ä‘Æ°á»£c
+        /// bÃ¡o thÃ nh cÃ´ng; lá»—i ghi do ConnectionConfigStore.Save nÃ©m lÃªn Ä‘á»ƒ form hiá»‡n thÃ´ng bÃ¡o.
         /// </summary>
         public static bool DoiMayXuLy(int machineId)
         {
             ConnectionConfig cc = DatabaseBootstrap.Current;
             if (cc == null)
             {
-                AppLog.Add(LogType.Warning, LogModule.Camera, "Đổi máy xử lý không thực hiện được: chưa có kết nối CSDL", data: new { to = machineId });
+                AppLog.Add(LogType.Warning, LogModule.Camera, "Äá»•i mÃ¡y xá»­ lÃ½ khÃ´ng thá»±c hiá»‡n Ä‘Æ°á»£c: chÆ°a cÃ³ káº¿t ná»‘i CSDL", data: new { to = machineId });
                 return false;
             }
             ConnectionConfig moi = ConnectionConfigStore.Load() ?? cc.Clone();
             if (moi.MachineId == machineId)
                 return false;
             moi.MachineId = machineId;
-            // không đổi DatabaseBootstrap.Current: phiên đang chạy vẫn là máy cũ (nạp lại camera giữa chừng không lẫn máy)
+            // khÃ´ng Ä‘á»•i DatabaseBootstrap.Current: phiÃªn Ä‘ang cháº¡y váº«n lÃ  mÃ¡y cÅ© (náº¡p láº¡i camera giá»¯a chá»«ng khÃ´ng láº«n mÃ¡y)
             ConnectionConfigStore.Save(moi);
-            ActivityLog.Record("config", "machine.change", "Đổi máy xử lý của máy tính này từ " + AppState.configs.idMayTinh + " sang " + machineId, permission: "system.connection", detail: new { from = AppState.configs.idMayTinh, to = machineId });
-            AppLog.Add(LogType.Info, LogModule.Camera, "Đổi máy xử lý của máy tính này (áp dụng sau khi khởi động lại)", data: new { from = AppState.configs.idMayTinh, to = machineId });
+            ActivityLog.Record("config", "machine.change", "Äá»•i mÃ¡y xá»­ lÃ½ cá»§a mÃ¡y tÃ­nh nÃ y tá»« " + AppState.configs.idMayTinh + " sang " + machineId, permission: "system.connection", detail: new { from = AppState.configs.idMayTinh, to = machineId });
+            AppLog.Add(LogType.Info, LogModule.Camera, "Äá»•i mÃ¡y xá»­ lÃ½ cá»§a mÃ¡y tÃ­nh nÃ y (Ã¡p dá»¥ng sau khi khá»Ÿi Ä‘á»™ng láº¡i)", data: new { from = AppState.configs.idMayTinh, to = machineId });
             return true;
         }
         #endregion

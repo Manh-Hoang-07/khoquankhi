@@ -9,7 +9,6 @@ using SilverSea.Video.Tools;
 using SilverSea.Untilities;
 using STM_Shared.Reports;
 
-using Newtonsoft.Json;
 using System.Linq;
 using System.Globalization;
 using System.IO;
@@ -1066,7 +1065,7 @@ namespace STM_AnNinh.Forms.Employees
                                     int indexThang = fileAnhKMChinhMoi.IndexOf("_Thang_");
                                     fileAnhKMChinhMoi = fileAnhKMChinhMoi.Substring(0, indexThang - 4) + "AnhDangKy" + fileAnhKMChinhMoi.Substring(indexThang - 5);
                                 }
-                                string stringUpdate = JsonConvert.SerializeObject(nhanVien.ThongTinKhuonMat, Formatting.Indented);
+                                string stringUpdate = Json.SerializeIndented(nhanVien.ThongTinKhuonMat);
                                 AppState.Database.Try(() => AppState.configs.Repo.Employees.SetFaceInfo(nhanVien.ID, stringUpdate, fileAnhKMChinhMoi));
                             }
                         }
@@ -1186,7 +1185,7 @@ namespace STM_AnNinh.Forms.Employees
                         string thongtinkhuonmat = dtr["face_info_json"].ToString();
                         if(thongtinkhuonmat != "")
                         {
-                            List<JsonAnhKhuonMat> listTTKMs = JsonConvert.DeserializeObject<List<JsonAnhKhuonMat>>(thongtinkhuonmat);
+                            List<JsonAnhKhuonMat> listTTKMs = Json.Deserialize<List<JsonAnhKhuonMat>>(thongtinkhuonmat);
                             for (int i = 0; i < listTTKMs.Count; i++)
                             {
                                 string fileanh = listTTKMs[i].fileAnh;

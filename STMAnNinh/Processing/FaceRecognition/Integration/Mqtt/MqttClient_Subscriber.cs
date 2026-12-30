@@ -5,7 +5,6 @@ using MQTTnet.Client.Options;
 using MQTTnet.Client.Receiving;
 using MQTTnet.Extensions.ManagedClient;
 using MQTTnet.Formatter;
-using Newtonsoft.Json;
 using STM_AnNinh;
 using System;
 using System.Collections.Generic;

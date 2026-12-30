@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
@@ -21,8 +21,6 @@ using CefSharp.DevTools.SystemInfo;
 using VexTile.ClipperLib;
 using Microsoft.VisualBasic.Devices;
 using Nest;
-using Newtonsoft.Json;
-using RestSharp;
 using SilverSea.Untilities;
 using SilverSea.Video.Tools;
 
@@ -65,7 +63,7 @@ namespace STM_AnNinh.Cameras
                 ttRequet.plate_h_min = currentCamera.MinPlateHeight;
                 ttRequet.plate_h_max = currentCamera.MaxPlateHeight;
                 //modexuly : 0-head + nguoi, 1-Head only, 2-Nguoi only, 3-ColorAI only
-                ttRequet.modexuly = 0; /*Sử dụng mô hình người của YOLO để nhận dạng*/
+                ttRequet.modexuly = 0; /*Sá»­ dá»¥ng mÃ´ hÃ¬nh ngÆ°á»i cá»§a YOLO Ä‘á»ƒ nháº­n dáº¡ng*/
                 ttRequet.key = AppState.configs.apiHeadKey;
 
 
@@ -79,7 +77,7 @@ namespace STM_AnNinh.Cameras
                     string retStr = response.Content;
                     if (retStr != "" && retStr.Length > 3)
                     {
-                        TraLoiFull_AI_NguoiXe traLoiFull_AI_NguoiXe = JsonConvert.DeserializeObject<TraLoiFull_AI_NguoiXe>(retStr);
+                        TraLoiFull_AI_NguoiXe traLoiFull_AI_NguoiXe = Json.Deserialize<TraLoiFull_AI_NguoiXe>(retStr);
 
                         if (traLoiFull_AI_NguoiXe.message == "ok")
                         {
@@ -109,7 +107,7 @@ namespace STM_AnNinh.Cameras
                                 }
                                 else
                                 {
-                                    // cảnh báo rời đi vẽ trên chính khung hình không có người, XuLyRoiDi bên dưới còn cần ảnh
+                                    // cáº£nh bÃ¡o rá»i Ä‘i váº½ trÃªn chÃ­nh khung hÃ¬nh khÃ´ng cÃ³ ngÆ°á»i, XuLyRoiDi bÃªn dÆ°á»›i cÃ²n cáº§n áº£nh
                                     if (canDeleteFrame && !isCoChupAnhRoiDi)
                                         XoaFileAnToan(anhChupYeuCauNDNguoi);
                                 }
@@ -142,7 +140,7 @@ namespace STM_AnNinh.Cameras
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.AI, "Lỗi nhanDangAINguoi", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
+                AppLog.Add(LogType.Error, LogModule.AI, "Lá»—i nhanDangAINguoi", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
             }
             finally
             {

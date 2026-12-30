@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Threading;
 using System.Collections.Generic;
 using System.Data;
@@ -18,7 +18,6 @@ using System.Windows.Forms;
 using System.Xml;
 using AForge.Vision.Motion;
 using Nest;
-using Newtonsoft.Json;
 using Pg;
 using Serilog;
 using SilverSea.Registration;
@@ -43,7 +42,7 @@ namespace STM_AnNinh.Core.Services
         static AppDatabase Database { get { return AppState.Database; } }
 
         #region vehicle
-        // load vehicle, danh sách đen, đặc biệt
+        // load vehicle, danh sÃ¡ch Ä‘en, Ä‘áº·c biá»‡t
         public static void LoadVehicle()
         {
             try
@@ -122,8 +121,8 @@ namespace STM_AnNinh.Core.Services
                         }
                         catch (Exception ex)
                         {
-                            ErrorReporter.Report("Lỗi truy cập CSDL/LoadVehicle(): " + UserError.Text(ex));
-                            AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong LoadVehicle", ex);
+                            ErrorReporter.Report("Lá»—i truy cáº­p CSDL/LoadVehicle(): " + UserError.Text(ex));
+                            AppLog.Add(LogType.Error, LogModule.App, "Lá»—i trong LoadVehicle", ex);
                         }
                     }
                 }
@@ -145,12 +144,12 @@ namespace STM_AnNinh.Core.Services
             {
                 if (status == 0)
                 {
-                    string mota = "thêm biển số đen " + plateNumber;
+                    string mota = "thÃªm biá»ƒn sá»‘ Ä‘en " + plateNumber;
                     ActivityLog.Record("vehicle", "vehicle.create", mota, target: plateNumber, detail: new { list = "black" });
                 }
                 else
                 {
-                    string mota = "thêm biển số đặc biệt " + plateNumber;
+                    string mota = "thÃªm biá»ƒn sá»‘ Ä‘áº·c biá»‡t " + plateNumber;
                     ActivityLog.Record("vehicle", "vehicle.create", mota, target: plateNumber, detail: new { list = "special" });
                 }
                 var vRec = RepoMap.Vehicle(0, plateNumber, vehicleType, vehicleColor, vehicleBrand, vehicleModel, vehicleGroup, vehicleDetailInfo, ownerCode, ownerName, ownerBirthday, ownerSex, ownerPhone, ownerAddress, ownerGroup, ownerCompany, ownerDepartment, ownerDetailInfo, nhom, ngayPhatLenhTruyTim, donViTruyTim, lyDoTruyTim, donViCanCanhBao, blackList, blackListGroupName, whiteList, whiteListGroupName, status, description);
@@ -162,7 +161,7 @@ namespace STM_AnNinh.Core.Services
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong AddVehicle", ex);
+                AppLog.Add(LogType.Error, LogModule.App, "Lá»—i trong AddVehicle", ex);
                 return false;
             }
         }
@@ -203,13 +202,13 @@ namespace STM_AnNinh.Core.Services
                 
                 if (status == 0)
                 {
-                    string mota = "thêm biển số đen " + plateNumber;
+                    string mota = "thÃªm biá»ƒn sá»‘ Ä‘en " + plateNumber;
                     ActivityLog.Record("vehicle", "vehicle.create", mota, target: plateNumber, detail: new { list = "black" });
 
                 }
                 else
                 {
-                    string mota = "thêm biển số đặc biệt " + plateNumber;
+                    string mota = "thÃªm biá»ƒn sá»‘ Ä‘áº·c biá»‡t " + plateNumber;
                     ActivityLog.Record("vehicle", "vehicle.create", mota, target: plateNumber, detail: new { list = "special" });
 
                 }
@@ -224,7 +223,7 @@ namespace STM_AnNinh.Core.Services
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong AddVehicle", ex);
+                AppLog.Add(LogType.Error, LogModule.App, "Lá»—i trong AddVehicle", ex);
                 return false;
             }
         }
@@ -240,13 +239,13 @@ namespace STM_AnNinh.Core.Services
             {
                 if (status == 0)
                 {
-                    string mota = "sửa biển số đen " + plateNumber;
+                    string mota = "sá»­a biá»ƒn sá»‘ Ä‘en " + plateNumber;
                     ActivityLog.Record("vehicle", "vehicle.update", mota, target: plateNumber, detail: new { list = "black" });
 
                 }
                 else
                 {
-                    string mota = "sửa biển số đặc biệt " + plateNumber;
+                    string mota = "sá»­a biá»ƒn sá»‘ Ä‘áº·c biá»‡t " + plateNumber;
                     ActivityLog.Record("vehicle", "vehicle.update", mota, target: plateNumber, detail: new { list = "special" });
 
                 }
@@ -294,7 +293,7 @@ namespace STM_AnNinh.Core.Services
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong EditVehicle", ex);
+                AppLog.Add(LogType.Error, LogModule.App, "Lá»—i trong EditVehicle", ex);
                 return false;
             }
         }
@@ -306,13 +305,13 @@ namespace STM_AnNinh.Core.Services
             {
                 if (vehicle.Status == 0)
                 {
-                    string mota = "xóa biển số đen " + vehicle.PlateNumber;
+                    string mota = "xÃ³a biá»ƒn sá»‘ Ä‘en " + vehicle.PlateNumber;
                     ActivityLog.Record("vehicle", "vehicle.delete", mota, target: vehicle.PlateNumber, detail: new { list = "black" });
 
                 }
                 else
                 {
-                    string mota = "xóa biển số đặc biệt " + vehicle.PlateNumber;
+                    string mota = "xÃ³a biá»ƒn sá»‘ Ä‘áº·c biá»‡t " + vehicle.PlateNumber;
                     ActivityLog.Record("vehicle", "vehicle.delete", mota, target: vehicle.PlateNumber, detail: new { list = "special" });
 
                 }

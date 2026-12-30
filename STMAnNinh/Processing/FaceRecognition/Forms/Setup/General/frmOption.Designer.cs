@@ -28,3574 +28,3259 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.components = new System.ComponentModel.Container();
+            components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(tblOption));
-            this.folderBrowserDialog1 = new System.Windows.Forms.FolderBrowserDialog();
-            this.openFileDialog1 = new System.Windows.Forms.OpenFileDialog();
-            this.openFileDialog = new System.Windows.Forms.OpenFileDialog();
-            this.btnSave = new System.Windows.Forms.Button();
-            this.btnClose = new System.Windows.Forms.Button();
-            this.tabPageCompany = new System.Windows.Forms.TabPage();
-            this.groupBoxCompany = new System.Windows.Forms.Panel();
-            this.label35 = new System.Windows.Forms.Label();
-            this.txtTel = new System.Windows.Forms.TextBox();
-            this.groupBox16 = new System.Windows.Forms.Panel();
-            this.label80 = new System.Windows.Forms.Label();
-            this.txtCompanyAddressReport = new System.Windows.Forms.TextBox();
-            this.txtCompanyNameReport = new System.Windows.Forms.TextBox();
-            this.label81 = new System.Windows.Forms.Label();
-            this.hdr_groupBox16 = new System.Windows.Forms.Label();
-            this.line_groupBox16 = new System.Windows.Forms.Panel();
-            this.label1 = new System.Windows.Forms.Label();
-            this.txtWebsite = new System.Windows.Forms.TextBox();
-            this.label18 = new System.Windows.Forms.Label();
-            this.label19 = new System.Windows.Forms.Label();
-            this.txtCompanyName = new System.Windows.Forms.TextBox();
-            this.txtCompanyAddress = new System.Windows.Forms.TextBox();
-            this.label20 = new System.Windows.Forms.Label();
-            this.btnOpenLogoFile = new System.Windows.Forms.Button();
-            this.picCompanyLogo = new System.Windows.Forms.PictureBox();
-            this.hdr_groupBoxCompany = new System.Windows.Forms.Label();
-            this.line_groupBoxCompany = new System.Windows.Forms.Panel();
-            this.btnTestSound = new System.Windows.Forms.Button();
-            this.txtAmThanhCanhBao = new System.Windows.Forms.TextBox();
-            this.btnChonAmThanh = new System.Windows.Forms.Button();
-            this.lblDuongDanVlc = new System.Windows.Forms.Label();
-            this.txtDuongDanVlc = new System.Windows.Forms.TextBox();
-            this.btnChonVlc = new System.Windows.Forms.Button();
-            this.toolTipOption = new System.Windows.Forms.ToolTip(this.components);
-            this.tabPageSetting1 = new System.Windows.Forms.TabPage();
-            this.groupBox13 = new System.Windows.Forms.Panel();
-            this.label32 = new System.Windows.Forms.Label();
-            this.numGioiHanTongThoiGianAi = new System.Windows.Forms.NumericUpDown();
-            this.label31 = new System.Windows.Forms.Label();
-            this.label24 = new System.Windows.Forms.Label();
-            this.label54 = new System.Windows.Forms.Label();
-            this.numNDTDKhuonMat = new System.Windows.Forms.NumericUpDown();
-            this.label3 = new System.Windows.Forms.Label();
-            this.numSoBanGhiPhanTrang = new System.Windows.Forms.NumericUpDown();
-            this.label52 = new System.Windows.Forms.Label();
-            this.numTGGomNhom = new System.Windows.Forms.NumericUpDown();
-            this.label2 = new System.Windows.Forms.Label();
-            this.hdr_groupBox13 = new System.Windows.Forms.Label();
-            this.line_groupBox13 = new System.Windows.Forms.Panel();
-            this.groupBox2 = new System.Windows.Forms.Panel();
-            this.chkAutoStartWithWindows = new System.Windows.Forms.CheckBox();
-            this.hdr_groupBox2 = new System.Windows.Forms.Label();
-            this.line_groupBox2 = new System.Windows.Forms.Panel();
-            this.grpNotify = new System.Windows.Forms.Panel();
-            this.btnZalo = new System.Windows.Forms.Button();
-            this.btnEmail = new System.Windows.Forms.Button();
-            this.btnIoModule = new System.Windows.Forms.Button();
-            this.btnSMS = new System.Windows.Forms.Button();
-            this.chkSMS = new System.Windows.Forms.CheckBox();
-            this.chkIoModule = new System.Windows.Forms.CheckBox();
-            this.chkZalo = new System.Windows.Forms.CheckBox();
-            this.chkEmail = new System.Windows.Forms.CheckBox();
-            this.chkDaySuKienLenMQTT = new System.Windows.Forms.CheckBox();
-            this.hdr_grpNotify = new System.Windows.Forms.Label();
-            this.line_grpNotify = new System.Windows.Forms.Panel();
-            this.grpMap = new System.Windows.Forms.Panel();
-            this.radMapOffline = new System.Windows.Forms.RadioButton();
-            this.radMapGoogle = new System.Windows.Forms.RadioButton();
-            this.lblGoogleApiKey = new System.Windows.Forms.Label();
-            this.txtGoogleApiKey = new System.Windows.Forms.TextBox();
-            this.txtMapServerUrl = new System.Windows.Forms.TextBox();
-            this.btnTestMapServer = new System.Windows.Forms.Button();
-            this.lblMapTestResult = new System.Windows.Forms.Label();
-            this.hdr_grpMap = new System.Windows.Forms.Label();
-            this.line_grpMap = new System.Windows.Forms.Panel();
-            this.tabStorage = new System.Windows.Forms.TabPage();
-            this.grpStorageFolders = new System.Windows.Forms.Panel();
-            this.lvStorageFolders = new System.Windows.Forms.ListView();
-            this.colStorageFolder = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.colStorageFree = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.colStorageCameras = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.colStorageDefault = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.btnAddStorageFolder = new System.Windows.Forms.Button();
-            this.btnRemoveStorageFolder = new System.Windows.Forms.Button();
-            this.btnSetDefaultStorage = new System.Windows.Forms.Button();
-            this.lblStorageHint = new System.Windows.Forms.Label();
-            this.hdr_grpStorageFolders = new System.Windows.Forms.Label();
-            this.line_grpStorageFolders = new System.Windows.Forms.Panel();
-            this.groupBox6 = new System.Windows.Forms.Panel();
-            this.radKhongXoa = new System.Windows.Forms.RadioButton();
-            this.radXoaTran = new System.Windows.Forms.RadioButton();
-            this.label10 = new System.Windows.Forms.Label();
-            this.radXoaTheoNgay = new System.Windows.Forms.RadioButton();
-            this.numDungLuongXoaTran = new System.Windows.Forms.NumericUpDown();
-            this.numSoNgayXoaDuLieuTuDong = new System.Windows.Forms.NumericUpDown();
-            this.label11 = new System.Windows.Forms.Label();
-            this.hdr_groupBox6 = new System.Windows.Forms.Label();
-            this.line_groupBox6 = new System.Windows.Forms.Panel();
-            this.groupBox11 = new System.Windows.Forms.Panel();
-            this.label4 = new System.Windows.Forms.Label();
-            this.label5 = new System.Windows.Forms.Label();
-            this.numSoKMCanhBaoHienThi = new System.Windows.Forms.NumericUpDown();
-            this.numSoKMXuLyHienThi = new System.Windows.Forms.NumericUpDown();
-            this.hdr_groupBox11 = new System.Windows.Forms.Label();
-            this.line_groupBox11 = new System.Windows.Forms.Panel();
-            this.groupBoxLuoiVideo = new System.Windows.Forms.Panel();
-            this.lblSoOLuoi = new System.Windows.Forms.Label();
-            this.numSoCotLuoi = new System.Windows.Forms.NumericUpDown();
-            this.lblSoCotLuoi = new System.Windows.Forms.Label();
-            this.numSoHangLuoi = new System.Windows.Forms.NumericUpDown();
-            this.lblSoHangLuoi = new System.Windows.Forms.Label();
-            this.hdr_groupBoxLuoiVideo = new System.Windows.Forms.Label();
-            this.line_groupBoxLuoiVideo = new System.Windows.Forms.Panel();
-            this.groupBox10 = new System.Windows.Forms.Panel();
-            this.panel1 = new System.Windows.Forms.Panel();
-            this.label75 = new System.Windows.Forms.Label();
-            this.numValDamDong = new System.Windows.Forms.NumericUpDown();
-            this.panel6 = new System.Windows.Forms.Panel();
-            this.numValCamera = new System.Windows.Forms.NumericUpDown();
-            this.label55 = new System.Windows.Forms.Label();
-            this.btnMacDinh = new System.Windows.Forms.Button();
-            this.panel7 = new System.Windows.Forms.Panel();
-            this.numValDoiTuong = new System.Windows.Forms.NumericUpDown();
-            this.label60 = new System.Windows.Forms.Label();
-            this.panel8 = new System.Windows.Forms.Panel();
-            this.numValKhuonMat = new System.Windows.Forms.NumericUpDown();
-            this.label61 = new System.Windows.Forms.Label();
-            this.hdr_groupBox10 = new System.Windows.Forms.Label();
-            this.line_groupBox10 = new System.Windows.Forms.Panel();
-            this.panelMapPlate = new System.Windows.Forms.Panel();
-            this.label62 = new System.Windows.Forms.Label();
-            this.numValBienSo = new System.Windows.Forms.NumericUpDown();
-            this.numGHSoHangDoiGuiDenAi = new System.Windows.Forms.NumericUpDown();
-            this.label30 = new System.Windows.Forms.Label();
-            this.label28 = new System.Windows.Forms.Label();
-            this.numTGDemNguocCanhBao = new System.Windows.Forms.NumericUpDown();
-            this.label29 = new System.Windows.Forms.Label();
-            this.chkPhatAmThanh = new System.Windows.Forms.CheckBox();
-            this.chkHienThiPopup = new System.Windows.Forms.CheckBox();
-            this.chkHienKemAnhDK = new System.Windows.Forms.CheckBox();
-            this.chkGomNhomDoiChieuKhac = new System.Windows.Forms.CheckBox();
-            this.chkCanhBaoFormat = new System.Windows.Forms.CheckBox();
-            this.chkGomNhomDoiChieuGiong = new System.Windows.Forms.CheckBox();
-            this.tabElasticSearch = new System.Windows.Forms.TabControl();
-            this.tabDisplay = new System.Windows.Forms.TabPage();
-            this.grpAlertDisplay = new System.Windows.Forms.Panel();
-            this.hdr_grpAlertDisplay = new System.Windows.Forms.Label();
-            this.line_grpAlertDisplay = new System.Windows.Forms.Panel();
-            this.tabPage3 = new System.Windows.Forms.TabPage();
-            this.lblServiceSection = new System.Windows.Forms.Label();
-            this.tabFeatures = new System.Windows.Forms.TabControl();
-            this.tabFace = new System.Windows.Forms.TabPage();
-            this.groupBoxKM = new System.Windows.Forms.Panel();
-            this.lblSvcKM = new System.Windows.Forms.Label();
-            this.txtAPIFaceIP = new System.Windows.Forms.TextBox();
-            this.numAPIFacePort = new System.Windows.Forms.NumericUpDown();
-            this.txtAPIFaceKey = new System.Windows.Forms.TextBox();
-            this.btnFaceKey = new FontAwesome.Sharp.IconButton();
-            this.txtFacePath = new System.Windows.Forms.TextBox();
-            this.btnBrowseFacePath = new FontAwesome.Sharp.IconButton();
-            this.groupBoxRauKinh = new System.Windows.Forms.Panel();
-            this.lblSvcEMO = new System.Windows.Forms.Label();
-            this.txtAPIFaceEmotionIP = new System.Windows.Forms.TextBox();
-            this.numAPIFaceEmotionPort = new System.Windows.Forms.NumericUpDown();
-            this.txtAPIFaceEmotionKey = new System.Windows.Forms.TextBox();
-            this.btnFaceEmotionKey = new FontAwesome.Sharp.IconButton();
-            this.txtFaceEmotionPath = new System.Windows.Forms.TextBox();
-            this.btnBrowseEmotionPath = new FontAwesome.Sharp.IconButton();
-            this.serviceHeaderFace = new STM_AnNinh.Controls.Panels.ucServiceHeader();
-            this.groupBox14 = new System.Windows.Forms.Panel();
-            this.panelGioiHan = new System.Windows.Forms.Panel();
-            this.lblScoreQuydoi = new System.Windows.Forms.Label();
-            this.btnDiemMacDinh = new System.Windows.Forms.Button();
-            this.lblNguongChinhXac = new System.Windows.Forms.Label();
-            this.trackBar1 = new System.Windows.Forms.TrackBar();
-            this.label43 = new System.Windows.Forms.Label();
-            this.panelGioiHanDiemDoiChieu = new System.Windows.Forms.Panel();
-            this.numScoreGHGomNhomNguoiLa = new System.Windows.Forms.NumericUpDown();
-            this.label8 = new System.Windows.Forms.Label();
-            this.label39 = new System.Windows.Forms.Label();
-            this.label42 = new System.Windows.Forms.Label();
-            this.numNguongScoreThapNhat = new System.Windows.Forms.NumericUpDown();
-            this.label40 = new System.Windows.Forms.Label();
-            this.numNguongScoreCaoNhat = new System.Windows.Forms.NumericUpDown();
-            this.chkTuoiGioiTinh = new System.Windows.Forms.CheckBox();
-            this.chkFaceEmotion = new System.Windows.Forms.CheckBox();
-            this.chkFaceKhauTrang = new System.Windows.Forms.CheckBox();
-            this.hdr_groupBox14 = new System.Windows.Forms.Label();
-            this.line_groupBox14 = new System.Windows.Forms.Panel();
-            this.tabPlate = new System.Windows.Forms.TabPage();
-            this.groupBoxBienSo = new System.Windows.Forms.Panel();
-            this.lblSvcPLATE = new System.Windows.Forms.Label();
-            this.txtAPIBienSoIP = new System.Windows.Forms.TextBox();
-            this.numAPIBienSoPort = new System.Windows.Forms.NumericUpDown();
-            this.txtAPIBienSoKey = new System.Windows.Forms.TextBox();
-            this.btnBienSoKey = new FontAwesome.Sharp.IconButton();
-            this.txtBienSoPath = new System.Windows.Forms.TextBox();
-            this.btnBrowseBienSoPath = new FontAwesome.Sharp.IconButton();
-            this.serviceHeaderPlate = new STM_AnNinh.Controls.Panels.ucServiceHeader();
-            this.grpPlateOptions = new System.Windows.Forms.Panel();
-            this.hdr_grpPlateOptions = new System.Windows.Forms.Label();
-            this.line_grpPlateOptions = new System.Windows.Forms.Panel();
-            this.tabFireSmoke = new System.Windows.Forms.TabPage();
-            this.groupBoxKhoiChayVuKhi = new System.Windows.Forms.Panel();
-            this.lblSvcWEAPON = new System.Windows.Forms.Label();
-            this.txtAPIVuKhiIP = new System.Windows.Forms.TextBox();
-            this.numAPIVuKhiPort = new System.Windows.Forms.NumericUpDown();
-            this.txtAPIVuKhiKey = new System.Windows.Forms.TextBox();
-            this.btnVuKhiKey = new FontAwesome.Sharp.IconButton();
-            this.txtVuKhiPath = new System.Windows.Forms.TextBox();
-            this.btnBrowseVuKhiPath = new FontAwesome.Sharp.IconButton();
-            this.serviceHeaderFireSmoke = new STM_AnNinh.Controls.Panels.ucServiceHeader();
-            this.rowSigLIP = new System.Windows.Forms.Panel();
-            this.lblSvcSigLIP = new System.Windows.Forms.Label();
-            this.txtSigLIPIP = new System.Windows.Forms.TextBox();
-            this.numSigLIPPort = new System.Windows.Forms.NumericUpDown();
-            this.txtSigLIPKey = new System.Windows.Forms.TextBox();
-            this.btnSigLIPTest = new FontAwesome.Sharp.IconButton();
-            this.txtSigLIPPath = new System.Windows.Forms.TextBox();
-            this.btnBrowseSigLIPPath = new FontAwesome.Sharp.IconButton();
-            this.lblSigLIPTestResult = new System.Windows.Forms.Label();
-            this.lblNoteFireSmoke = new System.Windows.Forms.Label();
-            this.tabWeapon = new System.Windows.Forms.TabPage();
-            this.serviceHeaderWeapon = new STM_AnNinh.Controls.Panels.ucServiceHeader();
-            this.rowWeapon = new System.Windows.Forms.Panel();
-            this.lblWeaponService = new System.Windows.Forms.Label();
-            this.txtWeaponIP = new System.Windows.Forms.TextBox();
-            this.numWeaponPort = new System.Windows.Forms.NumericUpDown();
-            this.txtWeaponKey = new System.Windows.Forms.TextBox();
-            this.btnWeaponKey = new FontAwesome.Sharp.IconButton();
-            this.txtWeaponPath = new System.Windows.Forms.TextBox();
-            this.btnWeaponBrowse = new FontAwesome.Sharp.IconButton();
-            this.lblNoteWeapon = new System.Windows.Forms.Label();
-            this.tabCrowd = new System.Windows.Forms.TabPage();
-            this.groupBoxNguoi = new System.Windows.Forms.Panel();
-            this.lblSvcHEAD = new System.Windows.Forms.Label();
-            this.txtAPIHeadIP = new System.Windows.Forms.TextBox();
-            this.numAPIHeadPort = new System.Windows.Forms.NumericUpDown();
-            this.txtAPIHeadKey = new System.Windows.Forms.TextBox();
-            this.btnHeadKey = new FontAwesome.Sharp.IconButton();
-            this.txtHeadPath = new System.Windows.Forms.TextBox();
-            this.btnBrowseHeadPath = new FontAwesome.Sharp.IconButton();
-            this.serviceHeaderCrowd = new STM_AnNinh.Controls.Panels.ucServiceHeader();
-            this.lblNoteCrowd = new System.Windows.Forms.Label();
-            this.tabRestrictedArea = new System.Windows.Forms.TabPage();
-            this.serviceHeaderRestrictedArea = new STM_AnNinh.Controls.Panels.ucServiceHeader();
-            this.rowPersonRestrictedArea = new System.Windows.Forms.Panel();
-            this.lblPersonRestrictedArea = new System.Windows.Forms.Label();
-            this.txtPersonIPRestrictedArea = new System.Windows.Forms.TextBox();
-            this.numPersonPortRestrictedArea = new System.Windows.Forms.NumericUpDown();
-            this.txtPersonKeyRestrictedArea = new System.Windows.Forms.TextBox();
-            this.btnPersonKeyRestrictedArea = new FontAwesome.Sharp.IconButton();
-            this.txtPersonPathRestrictedArea = new System.Windows.Forms.TextBox();
-            this.btnPersonBrowseRestrictedArea = new FontAwesome.Sharp.IconButton();
-            this.lblNoteRestrictedArea = new System.Windows.Forms.Label();
-            this.tabFall = new System.Windows.Forms.TabPage();
-            this.groupBoxKhungXuong = new System.Windows.Forms.Panel();
-            this.lblSvcPOSE = new System.Windows.Forms.Label();
-            this.txtAPIPoseIP = new System.Windows.Forms.TextBox();
-            this.numAPIPosePort = new System.Windows.Forms.NumericUpDown();
-            this.txtAPIPoseKey = new System.Windows.Forms.TextBox();
-            this.btnPoseKey = new FontAwesome.Sharp.IconButton();
-            this.txtPosePath = new System.Windows.Forms.TextBox();
-            this.btnBrowsePosePath = new FontAwesome.Sharp.IconButton();
-            this.serviceHeaderFall = new STM_AnNinh.Controls.Panels.ucServiceHeader();
-            this.rowPersonFall = new System.Windows.Forms.Panel();
-            this.lblPersonFall = new System.Windows.Forms.Label();
-            this.txtPersonIPFall = new System.Windows.Forms.TextBox();
-            this.numPersonPortFall = new System.Windows.Forms.NumericUpDown();
-            this.txtPersonKeyFall = new System.Windows.Forms.TextBox();
-            this.btnPersonKeyFall = new FontAwesome.Sharp.IconButton();
-            this.txtPersonPathFall = new System.Windows.Forms.TextBox();
-            this.btnPersonBrowseFall = new FontAwesome.Sharp.IconButton();
-            this.lblNoteFall = new System.Windows.Forms.Label();
-            this.tabFight = new System.Windows.Forms.TabPage();
-            this.groupBoxDanhNhau = new System.Windows.Forms.Panel();
-            this.lblSvcFIGHT = new System.Windows.Forms.Label();
-            this.txtAPIDanhNhauIP = new System.Windows.Forms.TextBox();
-            this.numAPIDanhNhauPort = new System.Windows.Forms.NumericUpDown();
-            this.txtAPIDanhNhauKey = new System.Windows.Forms.TextBox();
-            this.btnDanhNhauKey = new FontAwesome.Sharp.IconButton();
-            this.txtDanhNhauPath = new System.Windows.Forms.TextBox();
-            this.btnBrowsDanhNhauPath = new FontAwesome.Sharp.IconButton();
-            this.serviceHeaderFight = new STM_AnNinh.Controls.Panels.ucServiceHeader();
-            this.lblNoteFight = new System.Windows.Forms.Label();
-            this.tabLeftPosition = new System.Windows.Forms.TabPage();
-            this.serviceHeaderLeftPosition = new STM_AnNinh.Controls.Panels.ucServiceHeader();
-            this.rowPersonLeftPosition = new System.Windows.Forms.Panel();
-            this.lblPersonLeftPosition = new System.Windows.Forms.Label();
-            this.txtPersonIPLeftPosition = new System.Windows.Forms.TextBox();
-            this.numPersonPortLeftPosition = new System.Windows.Forms.NumericUpDown();
-            this.txtPersonKeyLeftPosition = new System.Windows.Forms.TextBox();
-            this.btnPersonKeyLeftPosition = new FontAwesome.Sharp.IconButton();
-            this.txtPersonPathLeftPosition = new System.Windows.Forms.TextBox();
-            this.btnPersonBrowseLeftPosition = new FontAwesome.Sharp.IconButton();
-            this.lblNoteLeftPosition = new System.Windows.Forms.Label();
-            this.tabCameraTamper = new System.Windows.Forms.TabPage();
-            this.lblNoteCameraTamper = new System.Windows.Forms.Label();
-            this.tabPar = new System.Windows.Forms.TabPage();
-            this.groupBoxPar = new System.Windows.Forms.Panel();
-            this.lblSvcPAR = new System.Windows.Forms.Label();
-            this.txtParIP = new System.Windows.Forms.TextBox();
-            this.numParPort = new System.Windows.Forms.NumericUpDown();
-            this.txtParKey = new System.Windows.Forms.TextBox();
-            this.btnParKey = new FontAwesome.Sharp.IconButton();
-            this.txtParPath = new System.Windows.Forms.TextBox();
-            this.btnBrowseParPath = new FontAwesome.Sharp.IconButton();
-            this.serviceHeaderPar = new STM_AnNinh.Controls.Panels.ucServiceHeader();
-            this.lblNotePar = new System.Windows.Forms.Label();
-            this.tabVmsShare = new System.Windows.Forms.TabPage();
-            this.ucVmsShare = new STM_AnNinh.Controls.Vms.ucVmsShare();
-            this.label21 = new System.Windows.Forms.Label();
-            this.label56 = new System.Windows.Forms.Label();
-            this.label76 = new System.Windows.Forms.Label();
-            this.label77 = new System.Windows.Forms.Label();
-            this.label16 = new System.Windows.Forms.Label();
-            this.label72 = new System.Windows.Forms.Label();
-            this.label73 = new System.Windows.Forms.Label();
-            this.label74 = new System.Windows.Forms.Label();
-            this.label12 = new System.Windows.Forms.Label();
-            this.label69 = new System.Windows.Forms.Label();
-            this.label70 = new System.Windows.Forms.Label();
-            this.label71 = new System.Windows.Forms.Label();
-            this.label23 = new System.Windows.Forms.Label();
-            this.label66 = new System.Windows.Forms.Label();
-            this.label67 = new System.Windows.Forms.Label();
-            this.label68 = new System.Windows.Forms.Label();
-            this.label22 = new System.Windows.Forms.Label();
-            this.label48 = new System.Windows.Forms.Label();
-            this.label49 = new System.Windows.Forms.Label();
-            this.label51 = new System.Windows.Forms.Label();
-            this.label9 = new System.Windows.Forms.Label();
-            this.label63 = new System.Windows.Forms.Label();
-            this.label64 = new System.Windows.Forms.Label();
-            this.label65 = new System.Windows.Forms.Label();
-            this.label7 = new System.Windows.Forms.Label();
-            this.label38 = new System.Windows.Forms.Label();
-            this.label41 = new System.Windows.Forms.Label();
-            this.label47 = new System.Windows.Forms.Label();
-            this.numSoThangLuuDuLieuFaceSearch = new System.Windows.Forms.NumericUpDown();
-            this.label44 = new System.Windows.Forms.Label();
-            this.numGHKetQuaTrongElasticSearch = new System.Windows.Forms.NumericUpDown();
-            this.label45 = new System.Windows.Forms.Label();
-            this.chkDatNguongRiengChoMatRoNet = new System.Windows.Forms.CheckBox();
-            this.panel2 = new System.Windows.Forms.Panel();
-            this.lblScoreQuydoi2 = new System.Windows.Forms.Label();
-            this.numCongServiceKhauTrang = new System.Windows.Forms.NumericUpDown();
-            this.label15 = new System.Windows.Forms.Label();
-            this.numDoRongKMNguong2 = new System.Windows.Forms.NumericUpDown();
-            this.label14 = new System.Windows.Forms.Label();
-            this.btnDiemMacDinh2 = new System.Windows.Forms.Button();
-            this.lblNguongChinhXac2 = new System.Windows.Forms.Label();
-            this.trackBar2 = new System.Windows.Forms.TrackBar();
-            this.label34 = new System.Windows.Forms.Label();
-            this.label53 = new System.Windows.Forms.Label();
-            this.txtIPMayTinh = new System.Windows.Forms.TextBox();
-            this.panelFooter = new System.Windows.Forms.Panel();
-            this.lineFooter = new System.Windows.Forms.Panel();
-            this.tabPageCompany.SuspendLayout();
-            this.groupBoxCompany.SuspendLayout();
-            this.groupBox16.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.picCompanyLogo)).BeginInit();
-            this.tabPageSetting1.SuspendLayout();
-            this.groupBox13.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numGioiHanTongThoiGianAi)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numNDTDKhuonMat)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numSoBanGhiPhanTrang)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numTGGomNhom)).BeginInit();
-            this.groupBox2.SuspendLayout();
-            this.grpNotify.SuspendLayout();
-            this.grpMap.SuspendLayout();
-            this.tabStorage.SuspendLayout();
-            this.grpStorageFolders.SuspendLayout();
-            this.groupBox6.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numDungLuongXoaTran)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numSoNgayXoaDuLieuTuDong)).BeginInit();
-            this.groupBox11.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numSoKMCanhBaoHienThi)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numSoKMXuLyHienThi)).BeginInit();
-            this.groupBoxLuoiVideo.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numSoCotLuoi)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numSoHangLuoi)).BeginInit();
-            this.groupBox10.SuspendLayout();
-            this.panel1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numValDamDong)).BeginInit();
-            this.panel6.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numValCamera)).BeginInit();
-            this.panel7.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numValDoiTuong)).BeginInit();
-            this.panel8.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numValKhuonMat)).BeginInit();
-            this.panelMapPlate.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numValBienSo)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numGHSoHangDoiGuiDenAi)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numTGDemNguocCanhBao)).BeginInit();
-            this.tabElasticSearch.SuspendLayout();
-            this.tabDisplay.SuspendLayout();
-            this.grpAlertDisplay.SuspendLayout();
-            this.tabPage3.SuspendLayout();
-            this.tabFeatures.SuspendLayout();
-            this.tabFace.SuspendLayout();
-            this.groupBoxKM.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numAPIFacePort)).BeginInit();
-            this.groupBoxRauKinh.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numAPIFaceEmotionPort)).BeginInit();
-            this.groupBox14.SuspendLayout();
-            this.panelGioiHan.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.trackBar1)).BeginInit();
-            this.panelGioiHanDiemDoiChieu.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numScoreGHGomNhomNguoiLa)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numNguongScoreThapNhat)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numNguongScoreCaoNhat)).BeginInit();
-            this.tabPlate.SuspendLayout();
-            this.groupBoxBienSo.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numAPIBienSoPort)).BeginInit();
-            this.grpPlateOptions.SuspendLayout();
-            this.tabFireSmoke.SuspendLayout();
-            this.groupBoxKhoiChayVuKhi.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numAPIVuKhiPort)).BeginInit();
-            this.rowSigLIP.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numSigLIPPort)).BeginInit();
-            this.tabWeapon.SuspendLayout();
-            this.rowWeapon.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numWeaponPort)).BeginInit();
-            this.tabCrowd.SuspendLayout();
-            this.groupBoxNguoi.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numAPIHeadPort)).BeginInit();
-            this.tabRestrictedArea.SuspendLayout();
-            this.rowPersonRestrictedArea.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numPersonPortRestrictedArea)).BeginInit();
-            this.tabFall.SuspendLayout();
-            this.groupBoxKhungXuong.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numAPIPosePort)).BeginInit();
-            this.rowPersonFall.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numPersonPortFall)).BeginInit();
-            this.tabFight.SuspendLayout();
-            this.groupBoxDanhNhau.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numAPIDanhNhauPort)).BeginInit();
-            this.tabLeftPosition.SuspendLayout();
-            this.rowPersonLeftPosition.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numPersonPortLeftPosition)).BeginInit();
-            this.tabCameraTamper.SuspendLayout();
-            this.tabPar.SuspendLayout();
-            this.groupBoxPar.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numParPort)).BeginInit();
-            this.tabVmsShare.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numSoThangLuuDuLieuFaceSearch)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numGHKetQuaTrongElasticSearch)).BeginInit();
-            this.panel2.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numCongServiceKhauTrang)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numDoRongKMNguong2)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.trackBar2)).BeginInit();
-            this.panelFooter.SuspendLayout();
-            this.SuspendLayout();
+            folderBrowserDialog1 = new System.Windows.Forms.FolderBrowserDialog();
+            openFileDialog1 = new System.Windows.Forms.OpenFileDialog();
+            openFileDialog = new System.Windows.Forms.OpenFileDialog();
+            btnSave = new System.Windows.Forms.Button();
+            btnClose = new System.Windows.Forms.Button();
+            tabPageCompany = new System.Windows.Forms.TabPage();
+            groupBoxCompany = new System.Windows.Forms.Panel();
+            label35 = new System.Windows.Forms.Label();
+            txtTel = new System.Windows.Forms.TextBox();
+            groupBox16 = new System.Windows.Forms.Panel();
+            label80 = new System.Windows.Forms.Label();
+            txtCompanyAddressReport = new System.Windows.Forms.TextBox();
+            txtCompanyNameReport = new System.Windows.Forms.TextBox();
+            label81 = new System.Windows.Forms.Label();
+            hdr_groupBox16 = new System.Windows.Forms.Label();
+            line_groupBox16 = new System.Windows.Forms.Panel();
+            label1 = new System.Windows.Forms.Label();
+            txtWebsite = new System.Windows.Forms.TextBox();
+            label18 = new System.Windows.Forms.Label();
+            label19 = new System.Windows.Forms.Label();
+            txtCompanyName = new System.Windows.Forms.TextBox();
+            txtCompanyAddress = new System.Windows.Forms.TextBox();
+            label20 = new System.Windows.Forms.Label();
+            btnOpenLogoFile = new System.Windows.Forms.Button();
+            picCompanyLogo = new System.Windows.Forms.PictureBox();
+            hdr_groupBoxCompany = new System.Windows.Forms.Label();
+            line_groupBoxCompany = new System.Windows.Forms.Panel();
+            btnTestSound = new System.Windows.Forms.Button();
+            txtAmThanhCanhBao = new System.Windows.Forms.TextBox();
+            btnChonAmThanh = new System.Windows.Forms.Button();
+            lblDuongDanVlc = new System.Windows.Forms.Label();
+            txtDuongDanVlc = new System.Windows.Forms.TextBox();
+            btnChonVlc = new System.Windows.Forms.Button();
+            toolTipOption = new System.Windows.Forms.ToolTip(components);
+            tabPageSetting1 = new System.Windows.Forms.TabPage();
+            groupBox13 = new System.Windows.Forms.Panel();
+            label32 = new System.Windows.Forms.Label();
+            numGioiHanTongThoiGianAi = new System.Windows.Forms.NumericUpDown();
+            label31 = new System.Windows.Forms.Label();
+            label24 = new System.Windows.Forms.Label();
+            label54 = new System.Windows.Forms.Label();
+            numNDTDKhuonMat = new System.Windows.Forms.NumericUpDown();
+            label3 = new System.Windows.Forms.Label();
+            numSoBanGhiPhanTrang = new System.Windows.Forms.NumericUpDown();
+            label52 = new System.Windows.Forms.Label();
+            numTGGomNhom = new System.Windows.Forms.NumericUpDown();
+            label2 = new System.Windows.Forms.Label();
+            hdr_groupBox13 = new System.Windows.Forms.Label();
+            line_groupBox13 = new System.Windows.Forms.Panel();
+            groupBox2 = new System.Windows.Forms.Panel();
+            chkAutoStartWithWindows = new System.Windows.Forms.CheckBox();
+            hdr_groupBox2 = new System.Windows.Forms.Label();
+            line_groupBox2 = new System.Windows.Forms.Panel();
+            grpNotify = new System.Windows.Forms.Panel();
+            btnZalo = new System.Windows.Forms.Button();
+            btnEmail = new System.Windows.Forms.Button();
+            btnIoModule = new System.Windows.Forms.Button();
+            btnSMS = new System.Windows.Forms.Button();
+            chkSMS = new System.Windows.Forms.CheckBox();
+            chkIoModule = new System.Windows.Forms.CheckBox();
+            chkZalo = new System.Windows.Forms.CheckBox();
+            chkEmail = new System.Windows.Forms.CheckBox();
+            chkDaySuKienLenMQTT = new System.Windows.Forms.CheckBox();
+            hdr_grpNotify = new System.Windows.Forms.Label();
+            line_grpNotify = new System.Windows.Forms.Panel();
+            grpMap = new System.Windows.Forms.Panel();
+            radMapOffline = new System.Windows.Forms.RadioButton();
+            radMapGoogle = new System.Windows.Forms.RadioButton();
+            lblGoogleApiKey = new System.Windows.Forms.Label();
+            txtGoogleApiKey = new System.Windows.Forms.TextBox();
+            txtMapServerUrl = new System.Windows.Forms.TextBox();
+            btnTestMapServer = new System.Windows.Forms.Button();
+            lblMapTestResult = new System.Windows.Forms.Label();
+            hdr_grpMap = new System.Windows.Forms.Label();
+            line_grpMap = new System.Windows.Forms.Panel();
+            tabStorage = new System.Windows.Forms.TabPage();
+            grpStorageFolders = new System.Windows.Forms.Panel();
+            lvStorageFolders = new System.Windows.Forms.ListView();
+            colStorageFolder = new System.Windows.Forms.ColumnHeader();
+            colStorageFree = new System.Windows.Forms.ColumnHeader();
+            colStorageCameras = new System.Windows.Forms.ColumnHeader();
+            colStorageDefault = new System.Windows.Forms.ColumnHeader();
+            btnAddStorageFolder = new System.Windows.Forms.Button();
+            btnRemoveStorageFolder = new System.Windows.Forms.Button();
+            btnSetDefaultStorage = new System.Windows.Forms.Button();
+            lblStorageHint = new System.Windows.Forms.Label();
+            hdr_grpStorageFolders = new System.Windows.Forms.Label();
+            line_grpStorageFolders = new System.Windows.Forms.Panel();
+            groupBox6 = new System.Windows.Forms.Panel();
+            radKhongXoa = new System.Windows.Forms.RadioButton();
+            radXoaTran = new System.Windows.Forms.RadioButton();
+            label10 = new System.Windows.Forms.Label();
+            radXoaTheoNgay = new System.Windows.Forms.RadioButton();
+            numDungLuongXoaTran = new System.Windows.Forms.NumericUpDown();
+            numSoNgayXoaDuLieuTuDong = new System.Windows.Forms.NumericUpDown();
+            label11 = new System.Windows.Forms.Label();
+            hdr_groupBox6 = new System.Windows.Forms.Label();
+            line_groupBox6 = new System.Windows.Forms.Panel();
+            groupBox11 = new System.Windows.Forms.Panel();
+            label4 = new System.Windows.Forms.Label();
+            label5 = new System.Windows.Forms.Label();
+            numSoKMCanhBaoHienThi = new System.Windows.Forms.NumericUpDown();
+            numSoKMXuLyHienThi = new System.Windows.Forms.NumericUpDown();
+            hdr_groupBox11 = new System.Windows.Forms.Label();
+            line_groupBox11 = new System.Windows.Forms.Panel();
+            groupBoxLuoiVideo = new System.Windows.Forms.Panel();
+            lblSoOLuoi = new System.Windows.Forms.Label();
+            numSoCotLuoi = new System.Windows.Forms.NumericUpDown();
+            lblSoCotLuoi = new System.Windows.Forms.Label();
+            numSoHangLuoi = new System.Windows.Forms.NumericUpDown();
+            lblSoHangLuoi = new System.Windows.Forms.Label();
+            hdr_groupBoxLuoiVideo = new System.Windows.Forms.Label();
+            line_groupBoxLuoiVideo = new System.Windows.Forms.Panel();
+            groupBox10 = new System.Windows.Forms.Panel();
+            panel1 = new System.Windows.Forms.Panel();
+            label75 = new System.Windows.Forms.Label();
+            numValDamDong = new System.Windows.Forms.NumericUpDown();
+            panel6 = new System.Windows.Forms.Panel();
+            numValCamera = new System.Windows.Forms.NumericUpDown();
+            label55 = new System.Windows.Forms.Label();
+            btnMacDinh = new System.Windows.Forms.Button();
+            panel7 = new System.Windows.Forms.Panel();
+            numValDoiTuong = new System.Windows.Forms.NumericUpDown();
+            label60 = new System.Windows.Forms.Label();
+            panel8 = new System.Windows.Forms.Panel();
+            numValKhuonMat = new System.Windows.Forms.NumericUpDown();
+            label61 = new System.Windows.Forms.Label();
+            hdr_groupBox10 = new System.Windows.Forms.Label();
+            line_groupBox10 = new System.Windows.Forms.Panel();
+            panelMapPlate = new System.Windows.Forms.Panel();
+            label62 = new System.Windows.Forms.Label();
+            numValBienSo = new System.Windows.Forms.NumericUpDown();
+            numGHSoHangDoiGuiDenAi = new System.Windows.Forms.NumericUpDown();
+            label30 = new System.Windows.Forms.Label();
+            label28 = new System.Windows.Forms.Label();
+            numTGDemNguocCanhBao = new System.Windows.Forms.NumericUpDown();
+            label29 = new System.Windows.Forms.Label();
+            chkPhatAmThanh = new System.Windows.Forms.CheckBox();
+            chkHienThiPopup = new System.Windows.Forms.CheckBox();
+            chkHienKemAnhDK = new System.Windows.Forms.CheckBox();
+            chkGomNhomDoiChieuKhac = new System.Windows.Forms.CheckBox();
+            chkCanhBaoFormat = new System.Windows.Forms.CheckBox();
+            chkGomNhomDoiChieuGiong = new System.Windows.Forms.CheckBox();
+            tabElasticSearch = new System.Windows.Forms.TabControl();
+            tabDisplay = new System.Windows.Forms.TabPage();
+            grpAlertDisplay = new System.Windows.Forms.Panel();
+            hdr_grpAlertDisplay = new System.Windows.Forms.Label();
+            line_grpAlertDisplay = new System.Windows.Forms.Panel();
+            tabPage3 = new System.Windows.Forms.TabPage();
+            lblServiceSection = new System.Windows.Forms.Label();
+            tabFeatures = new System.Windows.Forms.TabControl();
+            tabFace = new System.Windows.Forms.TabPage();
+            groupBoxKM = new System.Windows.Forms.Panel();
+            lblSvcKM = new System.Windows.Forms.Label();
+            txtAPIFaceIP = new System.Windows.Forms.TextBox();
+            numAPIFacePort = new System.Windows.Forms.NumericUpDown();
+            txtAPIFaceKey = new System.Windows.Forms.TextBox();
+            btnFaceKey = new FontAwesome.Sharp.IconButton();
+            txtFacePath = new System.Windows.Forms.TextBox();
+            btnBrowseFacePath = new FontAwesome.Sharp.IconButton();
+            groupBoxRauKinh = new System.Windows.Forms.Panel();
+            lblSvcEMO = new System.Windows.Forms.Label();
+            txtAPIFaceEmotionIP = new System.Windows.Forms.TextBox();
+            numAPIFaceEmotionPort = new System.Windows.Forms.NumericUpDown();
+            txtAPIFaceEmotionKey = new System.Windows.Forms.TextBox();
+            btnFaceEmotionKey = new FontAwesome.Sharp.IconButton();
+            txtFaceEmotionPath = new System.Windows.Forms.TextBox();
+            btnBrowseEmotionPath = new FontAwesome.Sharp.IconButton();
+            serviceHeaderFace = new STM_AnNinh.Controls.Panels.ucServiceHeader();
+            groupBox14 = new System.Windows.Forms.Panel();
+            panelGioiHan = new System.Windows.Forms.Panel();
+            lblScoreQuydoi = new System.Windows.Forms.Label();
+            btnDiemMacDinh = new System.Windows.Forms.Button();
+            lblNguongChinhXac = new System.Windows.Forms.Label();
+            trackBar1 = new System.Windows.Forms.TrackBar();
+            label43 = new System.Windows.Forms.Label();
+            panelGioiHanDiemDoiChieu = new System.Windows.Forms.Panel();
+            numScoreGHGomNhomNguoiLa = new System.Windows.Forms.NumericUpDown();
+            label8 = new System.Windows.Forms.Label();
+            label39 = new System.Windows.Forms.Label();
+            label42 = new System.Windows.Forms.Label();
+            numNguongScoreThapNhat = new System.Windows.Forms.NumericUpDown();
+            label40 = new System.Windows.Forms.Label();
+            numNguongScoreCaoNhat = new System.Windows.Forms.NumericUpDown();
+            chkTuoiGioiTinh = new System.Windows.Forms.CheckBox();
+            chkFaceEmotion = new System.Windows.Forms.CheckBox();
+            chkFaceKhauTrang = new System.Windows.Forms.CheckBox();
+            hdr_groupBox14 = new System.Windows.Forms.Label();
+            line_groupBox14 = new System.Windows.Forms.Panel();
+            tabPlate = new System.Windows.Forms.TabPage();
+            groupBoxBienSo = new System.Windows.Forms.Panel();
+            lblSvcPLATE = new System.Windows.Forms.Label();
+            txtAPIBienSoIP = new System.Windows.Forms.TextBox();
+            numAPIBienSoPort = new System.Windows.Forms.NumericUpDown();
+            txtAPIBienSoKey = new System.Windows.Forms.TextBox();
+            btnBienSoKey = new FontAwesome.Sharp.IconButton();
+            txtBienSoPath = new System.Windows.Forms.TextBox();
+            btnBrowseBienSoPath = new FontAwesome.Sharp.IconButton();
+            serviceHeaderPlate = new STM_AnNinh.Controls.Panels.ucServiceHeader();
+            grpPlateOptions = new System.Windows.Forms.Panel();
+            hdr_grpPlateOptions = new System.Windows.Forms.Label();
+            line_grpPlateOptions = new System.Windows.Forms.Panel();
+            tabFireSmoke = new System.Windows.Forms.TabPage();
+            groupBoxKhoiChayVuKhi = new System.Windows.Forms.Panel();
+            lblSvcWEAPON = new System.Windows.Forms.Label();
+            txtAPIVuKhiIP = new System.Windows.Forms.TextBox();
+            numAPIVuKhiPort = new System.Windows.Forms.NumericUpDown();
+            txtAPIVuKhiKey = new System.Windows.Forms.TextBox();
+            btnVuKhiKey = new FontAwesome.Sharp.IconButton();
+            txtVuKhiPath = new System.Windows.Forms.TextBox();
+            btnBrowseVuKhiPath = new FontAwesome.Sharp.IconButton();
+            serviceHeaderFireSmoke = new STM_AnNinh.Controls.Panels.ucServiceHeader();
+            rowSigLIP = new System.Windows.Forms.Panel();
+            lblSvcSigLIP = new System.Windows.Forms.Label();
+            txtSigLIPIP = new System.Windows.Forms.TextBox();
+            numSigLIPPort = new System.Windows.Forms.NumericUpDown();
+            txtSigLIPKey = new System.Windows.Forms.TextBox();
+            btnSigLIPTest = new FontAwesome.Sharp.IconButton();
+            txtSigLIPPath = new System.Windows.Forms.TextBox();
+            btnBrowseSigLIPPath = new FontAwesome.Sharp.IconButton();
+            lblSigLIPTestResult = new System.Windows.Forms.Label();
+            lblNoteFireSmoke = new System.Windows.Forms.Label();
+            tabWeapon = new System.Windows.Forms.TabPage();
+            serviceHeaderWeapon = new STM_AnNinh.Controls.Panels.ucServiceHeader();
+            rowWeapon = new System.Windows.Forms.Panel();
+            lblWeaponService = new System.Windows.Forms.Label();
+            txtWeaponIP = new System.Windows.Forms.TextBox();
+            numWeaponPort = new System.Windows.Forms.NumericUpDown();
+            txtWeaponKey = new System.Windows.Forms.TextBox();
+            btnWeaponKey = new FontAwesome.Sharp.IconButton();
+            txtWeaponPath = new System.Windows.Forms.TextBox();
+            btnWeaponBrowse = new FontAwesome.Sharp.IconButton();
+            lblNoteWeapon = new System.Windows.Forms.Label();
+            tabCrowd = new System.Windows.Forms.TabPage();
+            groupBoxNguoi = new System.Windows.Forms.Panel();
+            lblSvcHEAD = new System.Windows.Forms.Label();
+            txtAPIHeadIP = new System.Windows.Forms.TextBox();
+            numAPIHeadPort = new System.Windows.Forms.NumericUpDown();
+            txtAPIHeadKey = new System.Windows.Forms.TextBox();
+            btnHeadKey = new FontAwesome.Sharp.IconButton();
+            txtHeadPath = new System.Windows.Forms.TextBox();
+            btnBrowseHeadPath = new FontAwesome.Sharp.IconButton();
+            serviceHeaderCrowd = new STM_AnNinh.Controls.Panels.ucServiceHeader();
+            lblNoteCrowd = new System.Windows.Forms.Label();
+            tabRestrictedArea = new System.Windows.Forms.TabPage();
+            serviceHeaderRestrictedArea = new STM_AnNinh.Controls.Panels.ucServiceHeader();
+            rowPersonRestrictedArea = new System.Windows.Forms.Panel();
+            lblPersonRestrictedArea = new System.Windows.Forms.Label();
+            txtPersonIPRestrictedArea = new System.Windows.Forms.TextBox();
+            numPersonPortRestrictedArea = new System.Windows.Forms.NumericUpDown();
+            txtPersonKeyRestrictedArea = new System.Windows.Forms.TextBox();
+            btnPersonKeyRestrictedArea = new FontAwesome.Sharp.IconButton();
+            txtPersonPathRestrictedArea = new System.Windows.Forms.TextBox();
+            btnPersonBrowseRestrictedArea = new FontAwesome.Sharp.IconButton();
+            lblNoteRestrictedArea = new System.Windows.Forms.Label();
+            tabFall = new System.Windows.Forms.TabPage();
+            groupBoxKhungXuong = new System.Windows.Forms.Panel();
+            lblSvcPOSE = new System.Windows.Forms.Label();
+            txtAPIPoseIP = new System.Windows.Forms.TextBox();
+            numAPIPosePort = new System.Windows.Forms.NumericUpDown();
+            txtAPIPoseKey = new System.Windows.Forms.TextBox();
+            btnPoseKey = new FontAwesome.Sharp.IconButton();
+            txtPosePath = new System.Windows.Forms.TextBox();
+            btnBrowsePosePath = new FontAwesome.Sharp.IconButton();
+            serviceHeaderFall = new STM_AnNinh.Controls.Panels.ucServiceHeader();
+            rowPersonFall = new System.Windows.Forms.Panel();
+            lblPersonFall = new System.Windows.Forms.Label();
+            txtPersonIPFall = new System.Windows.Forms.TextBox();
+            numPersonPortFall = new System.Windows.Forms.NumericUpDown();
+            txtPersonKeyFall = new System.Windows.Forms.TextBox();
+            btnPersonKeyFall = new FontAwesome.Sharp.IconButton();
+            txtPersonPathFall = new System.Windows.Forms.TextBox();
+            btnPersonBrowseFall = new FontAwesome.Sharp.IconButton();
+            lblNoteFall = new System.Windows.Forms.Label();
+            tabFight = new System.Windows.Forms.TabPage();
+            groupBoxDanhNhau = new System.Windows.Forms.Panel();
+            lblSvcFIGHT = new System.Windows.Forms.Label();
+            txtAPIDanhNhauIP = new System.Windows.Forms.TextBox();
+            numAPIDanhNhauPort = new System.Windows.Forms.NumericUpDown();
+            txtAPIDanhNhauKey = new System.Windows.Forms.TextBox();
+            btnDanhNhauKey = new FontAwesome.Sharp.IconButton();
+            txtDanhNhauPath = new System.Windows.Forms.TextBox();
+            btnBrowsDanhNhauPath = new FontAwesome.Sharp.IconButton();
+            serviceHeaderFight = new STM_AnNinh.Controls.Panels.ucServiceHeader();
+            lblNoteFight = new System.Windows.Forms.Label();
+            tabLeftPosition = new System.Windows.Forms.TabPage();
+            serviceHeaderLeftPosition = new STM_AnNinh.Controls.Panels.ucServiceHeader();
+            rowPersonLeftPosition = new System.Windows.Forms.Panel();
+            lblPersonLeftPosition = new System.Windows.Forms.Label();
+            txtPersonIPLeftPosition = new System.Windows.Forms.TextBox();
+            numPersonPortLeftPosition = new System.Windows.Forms.NumericUpDown();
+            txtPersonKeyLeftPosition = new System.Windows.Forms.TextBox();
+            btnPersonKeyLeftPosition = new FontAwesome.Sharp.IconButton();
+            txtPersonPathLeftPosition = new System.Windows.Forms.TextBox();
+            btnPersonBrowseLeftPosition = new FontAwesome.Sharp.IconButton();
+            lblNoteLeftPosition = new System.Windows.Forms.Label();
+            tabCameraTamper = new System.Windows.Forms.TabPage();
+            lblNoteCameraTamper = new System.Windows.Forms.Label();
+            tabPar = new System.Windows.Forms.TabPage();
+            groupBoxPar = new System.Windows.Forms.Panel();
+            lblSvcPAR = new System.Windows.Forms.Label();
+            txtParIP = new System.Windows.Forms.TextBox();
+            numParPort = new System.Windows.Forms.NumericUpDown();
+            txtParKey = new System.Windows.Forms.TextBox();
+            btnParKey = new FontAwesome.Sharp.IconButton();
+            txtParPath = new System.Windows.Forms.TextBox();
+            btnBrowseParPath = new FontAwesome.Sharp.IconButton();
+            serviceHeaderPar = new STM_AnNinh.Controls.Panels.ucServiceHeader();
+            lblNotePar = new System.Windows.Forms.Label();
+            tabVmsShare = new System.Windows.Forms.TabPage();
+            ucVmsShare = new STM_AnNinh.Controls.Vms.ucVmsShare();
+            label21 = new System.Windows.Forms.Label();
+            label56 = new System.Windows.Forms.Label();
+            label76 = new System.Windows.Forms.Label();
+            label77 = new System.Windows.Forms.Label();
+            label16 = new System.Windows.Forms.Label();
+            label72 = new System.Windows.Forms.Label();
+            label73 = new System.Windows.Forms.Label();
+            label74 = new System.Windows.Forms.Label();
+            label12 = new System.Windows.Forms.Label();
+            label69 = new System.Windows.Forms.Label();
+            label70 = new System.Windows.Forms.Label();
+            label71 = new System.Windows.Forms.Label();
+            label23 = new System.Windows.Forms.Label();
+            label66 = new System.Windows.Forms.Label();
+            label67 = new System.Windows.Forms.Label();
+            label68 = new System.Windows.Forms.Label();
+            label22 = new System.Windows.Forms.Label();
+            label48 = new System.Windows.Forms.Label();
+            label49 = new System.Windows.Forms.Label();
+            label51 = new System.Windows.Forms.Label();
+            label9 = new System.Windows.Forms.Label();
+            label63 = new System.Windows.Forms.Label();
+            label64 = new System.Windows.Forms.Label();
+            label65 = new System.Windows.Forms.Label();
+            label7 = new System.Windows.Forms.Label();
+            label38 = new System.Windows.Forms.Label();
+            label41 = new System.Windows.Forms.Label();
+            label47 = new System.Windows.Forms.Label();
+            numSoThangLuuDuLieuFaceSearch = new System.Windows.Forms.NumericUpDown();
+            label44 = new System.Windows.Forms.Label();
+            numGHKetQuaTrongElasticSearch = new System.Windows.Forms.NumericUpDown();
+            label45 = new System.Windows.Forms.Label();
+            chkDatNguongRiengChoMatRoNet = new System.Windows.Forms.CheckBox();
+            panel2 = new System.Windows.Forms.Panel();
+            lblScoreQuydoi2 = new System.Windows.Forms.Label();
+            numCongServiceKhauTrang = new System.Windows.Forms.NumericUpDown();
+            label15 = new System.Windows.Forms.Label();
+            numDoRongKMNguong2 = new System.Windows.Forms.NumericUpDown();
+            label14 = new System.Windows.Forms.Label();
+            btnDiemMacDinh2 = new System.Windows.Forms.Button();
+            lblNguongChinhXac2 = new System.Windows.Forms.Label();
+            trackBar2 = new System.Windows.Forms.TrackBar();
+            label34 = new System.Windows.Forms.Label();
+            label53 = new System.Windows.Forms.Label();
+            txtIPMayTinh = new System.Windows.Forms.TextBox();
+            panelFooter = new System.Windows.Forms.Panel();
+            lineFooter = new System.Windows.Forms.Panel();
+            tabPageCompany.SuspendLayout();
+            groupBoxCompany.SuspendLayout();
+            groupBox16.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)picCompanyLogo).BeginInit();
+            tabPageSetting1.SuspendLayout();
+            groupBox13.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)numGioiHanTongThoiGianAi).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)numNDTDKhuonMat).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)numSoBanGhiPhanTrang).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)numTGGomNhom).BeginInit();
+            groupBox2.SuspendLayout();
+            grpNotify.SuspendLayout();
+            grpMap.SuspendLayout();
+            tabStorage.SuspendLayout();
+            grpStorageFolders.SuspendLayout();
+            groupBox6.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)numDungLuongXoaTran).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)numSoNgayXoaDuLieuTuDong).BeginInit();
+            groupBox11.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)numSoKMCanhBaoHienThi).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)numSoKMXuLyHienThi).BeginInit();
+            groupBoxLuoiVideo.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)numSoCotLuoi).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)numSoHangLuoi).BeginInit();
+            groupBox10.SuspendLayout();
+            panel1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)numValDamDong).BeginInit();
+            panel6.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)numValCamera).BeginInit();
+            panel7.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)numValDoiTuong).BeginInit();
+            panel8.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)numValKhuonMat).BeginInit();
+            panelMapPlate.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)numValBienSo).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)numGHSoHangDoiGuiDenAi).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)numTGDemNguocCanhBao).BeginInit();
+            tabElasticSearch.SuspendLayout();
+            tabDisplay.SuspendLayout();
+            grpAlertDisplay.SuspendLayout();
+            tabPage3.SuspendLayout();
+            tabFeatures.SuspendLayout();
+            tabFace.SuspendLayout();
+            groupBoxKM.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)numAPIFacePort).BeginInit();
+            groupBoxRauKinh.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)numAPIFaceEmotionPort).BeginInit();
+            groupBox14.SuspendLayout();
+            panelGioiHan.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)trackBar1).BeginInit();
+            panelGioiHanDiemDoiChieu.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)numScoreGHGomNhomNguoiLa).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)numNguongScoreThapNhat).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)numNguongScoreCaoNhat).BeginInit();
+            tabPlate.SuspendLayout();
+            groupBoxBienSo.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)numAPIBienSoPort).BeginInit();
+            grpPlateOptions.SuspendLayout();
+            tabFireSmoke.SuspendLayout();
+            groupBoxKhoiChayVuKhi.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)numAPIVuKhiPort).BeginInit();
+            rowSigLIP.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)numSigLIPPort).BeginInit();
+            tabWeapon.SuspendLayout();
+            rowWeapon.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)numWeaponPort).BeginInit();
+            tabCrowd.SuspendLayout();
+            groupBoxNguoi.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)numAPIHeadPort).BeginInit();
+            tabRestrictedArea.SuspendLayout();
+            rowPersonRestrictedArea.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)numPersonPortRestrictedArea).BeginInit();
+            tabFall.SuspendLayout();
+            groupBoxKhungXuong.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)numAPIPosePort).BeginInit();
+            rowPersonFall.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)numPersonPortFall).BeginInit();
+            tabFight.SuspendLayout();
+            groupBoxDanhNhau.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)numAPIDanhNhauPort).BeginInit();
+            tabLeftPosition.SuspendLayout();
+            rowPersonLeftPosition.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)numPersonPortLeftPosition).BeginInit();
+            tabCameraTamper.SuspendLayout();
+            tabPar.SuspendLayout();
+            groupBoxPar.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)numParPort).BeginInit();
+            tabVmsShare.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)numSoThangLuuDuLieuFaceSearch).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)numGHKetQuaTrongElasticSearch).BeginInit();
+            panel2.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)numCongServiceKhauTrang).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)numDoRongKMNguong2).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)trackBar2).BeginInit();
+            panelFooter.SuspendLayout();
+            SuspendLayout();
             // 
             // openFileDialog1
             // 
-            resources.ApplyResources(this.openFileDialog1, "openFileDialog1");
+            resources.ApplyResources(openFileDialog1, "openFileDialog1");
             // 
             // openFileDialog
             // 
-            this.openFileDialog.FileName = "File ảnh";
-            resources.ApplyResources(this.openFileDialog, "openFileDialog");
+            openFileDialog.FileName = "File ảnh";
+            resources.ApplyResources(openFileDialog, "openFileDialog");
             // 
             // btnSave
             // 
-            resources.ApplyResources(this.btnSave, "btnSave");
-            this.btnSave.DialogResult = System.Windows.Forms.DialogResult.OK;
-            this.btnSave.Name = "btnSave";
-            this.btnSave.UseVisualStyleBackColor = true;
-            this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
+            resources.ApplyResources(btnSave, "btnSave");
+            btnSave.DialogResult = System.Windows.Forms.DialogResult.OK;
+            btnSave.Name = "btnSave";
+            btnSave.UseVisualStyleBackColor = true;
+            btnSave.Click += btnSave_Click;
             // 
             // btnClose
             // 
-            resources.ApplyResources(this.btnClose, "btnClose");
-            this.btnClose.Name = "btnClose";
-            this.btnClose.UseVisualStyleBackColor = true;
-            this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
+            resources.ApplyResources(btnClose, "btnClose");
+            btnClose.Name = "btnClose";
+            btnClose.UseVisualStyleBackColor = true;
+            btnClose.Click += btnClose_Click;
             // 
             // tabPageCompany
             // 
-            this.tabPageCompany.BackColor = System.Drawing.Color.White;
-            this.tabPageCompany.Controls.Add(this.groupBoxCompany);
-            resources.ApplyResources(this.tabPageCompany, "tabPageCompany");
-            this.tabPageCompany.Name = "tabPageCompany";
+            tabPageCompany.BackColor = System.Drawing.Color.White;
+            tabPageCompany.Controls.Add(groupBoxCompany);
+            resources.ApplyResources(tabPageCompany, "tabPageCompany");
+            tabPageCompany.Name = "tabPageCompany";
             // 
             // groupBoxCompany
             // 
-            this.groupBoxCompany.BackColor = System.Drawing.Color.White;
-            this.groupBoxCompany.Controls.Add(this.label35);
-            this.groupBoxCompany.Controls.Add(this.txtTel);
-            this.groupBoxCompany.Controls.Add(this.groupBox16);
-            this.groupBoxCompany.Controls.Add(this.label1);
-            this.groupBoxCompany.Controls.Add(this.txtWebsite);
-            this.groupBoxCompany.Controls.Add(this.label18);
-            this.groupBoxCompany.Controls.Add(this.label19);
-            this.groupBoxCompany.Controls.Add(this.txtCompanyName);
-            this.groupBoxCompany.Controls.Add(this.txtCompanyAddress);
-            this.groupBoxCompany.Controls.Add(this.label20);
-            this.groupBoxCompany.Controls.Add(this.btnOpenLogoFile);
-            this.groupBoxCompany.Controls.Add(this.picCompanyLogo);
-            this.groupBoxCompany.Controls.Add(this.hdr_groupBoxCompany);
-            this.groupBoxCompany.Controls.Add(this.line_groupBoxCompany);
-            resources.ApplyResources(this.groupBoxCompany, "groupBoxCompany");
-            this.groupBoxCompany.Name = "groupBoxCompany";
+            groupBoxCompany.BackColor = System.Drawing.Color.White;
+            groupBoxCompany.Controls.Add(label35);
+            groupBoxCompany.Controls.Add(txtTel);
+            groupBoxCompany.Controls.Add(groupBox16);
+            groupBoxCompany.Controls.Add(label1);
+            groupBoxCompany.Controls.Add(txtWebsite);
+            groupBoxCompany.Controls.Add(label18);
+            groupBoxCompany.Controls.Add(label19);
+            groupBoxCompany.Controls.Add(txtCompanyName);
+            groupBoxCompany.Controls.Add(txtCompanyAddress);
+            groupBoxCompany.Controls.Add(label20);
+            groupBoxCompany.Controls.Add(btnOpenLogoFile);
+            groupBoxCompany.Controls.Add(picCompanyLogo);
+            groupBoxCompany.Controls.Add(hdr_groupBoxCompany);
+            groupBoxCompany.Controls.Add(line_groupBoxCompany);
+            resources.ApplyResources(groupBoxCompany, "groupBoxCompany");
+            groupBoxCompany.Name = "groupBoxCompany";
             // 
             // label35
             // 
-            resources.ApplyResources(this.label35, "label35");
-            this.label35.Name = "label35";
+            resources.ApplyResources(label35, "label35");
+            label35.Name = "label35";
             // 
             // txtTel
             // 
-            resources.ApplyResources(this.txtTel, "txtTel");
-            this.txtTel.Name = "txtTel";
+            resources.ApplyResources(txtTel, "txtTel");
+            txtTel.Name = "txtTel";
             // 
             // groupBox16
             // 
-            this.groupBox16.Controls.Add(this.label80);
-            this.groupBox16.Controls.Add(this.txtCompanyAddressReport);
-            this.groupBox16.Controls.Add(this.txtCompanyNameReport);
-            this.groupBox16.Controls.Add(this.label81);
-            this.groupBox16.Controls.Add(this.hdr_groupBox16);
-            this.groupBox16.Controls.Add(this.line_groupBox16);
-            resources.ApplyResources(this.groupBox16, "groupBox16");
-            this.groupBox16.Name = "groupBox16";
+            groupBox16.Controls.Add(label80);
+            groupBox16.Controls.Add(txtCompanyAddressReport);
+            groupBox16.Controls.Add(txtCompanyNameReport);
+            groupBox16.Controls.Add(label81);
+            groupBox16.Controls.Add(hdr_groupBox16);
+            groupBox16.Controls.Add(line_groupBox16);
+            resources.ApplyResources(groupBox16, "groupBox16");
+            groupBox16.Name = "groupBox16";
             // 
             // label80
             // 
-            resources.ApplyResources(this.label80, "label80");
-            this.label80.Name = "label80";
+            resources.ApplyResources(label80, "label80");
+            label80.Name = "label80";
             // 
             // txtCompanyAddressReport
             // 
-            resources.ApplyResources(this.txtCompanyAddressReport, "txtCompanyAddressReport");
-            this.txtCompanyAddressReport.Name = "txtCompanyAddressReport";
+            resources.ApplyResources(txtCompanyAddressReport, "txtCompanyAddressReport");
+            txtCompanyAddressReport.Name = "txtCompanyAddressReport";
             // 
             // txtCompanyNameReport
             // 
-            resources.ApplyResources(this.txtCompanyNameReport, "txtCompanyNameReport");
-            this.txtCompanyNameReport.Name = "txtCompanyNameReport";
+            resources.ApplyResources(txtCompanyNameReport, "txtCompanyNameReport");
+            txtCompanyNameReport.Name = "txtCompanyNameReport";
             // 
             // label81
             // 
-            resources.ApplyResources(this.label81, "label81");
-            this.label81.Name = "label81";
+            resources.ApplyResources(label81, "label81");
+            label81.Name = "label81";
             // 
             // hdr_groupBox16
             // 
-            resources.ApplyResources(this.hdr_groupBox16, "hdr_groupBox16");
-            this.hdr_groupBox16.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(79)))), ((int)(((byte)(159)))));
-            this.hdr_groupBox16.Name = "hdr_groupBox16";
+            resources.ApplyResources(hdr_groupBox16, "hdr_groupBox16");
+            hdr_groupBox16.ForeColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            hdr_groupBox16.Name = "hdr_groupBox16";
             // 
             // line_groupBox16
             // 
-            this.line_groupBox16.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(213)))), ((int)(((byte)(216)))), ((int)(((byte)(222)))));
-            resources.ApplyResources(this.line_groupBox16, "line_groupBox16");
-            this.line_groupBox16.Name = "line_groupBox16";
+            line_groupBox16.BackColor = System.Drawing.Color.FromArgb(213, 216, 222);
+            resources.ApplyResources(line_groupBox16, "line_groupBox16");
+            line_groupBox16.Name = "line_groupBox16";
             // 
             // label1
             // 
-            resources.ApplyResources(this.label1, "label1");
-            this.label1.Name = "label1";
+            resources.ApplyResources(label1, "label1");
+            label1.Name = "label1";
             // 
             // txtWebsite
             // 
-            resources.ApplyResources(this.txtWebsite, "txtWebsite");
-            this.txtWebsite.Name = "txtWebsite";
+            resources.ApplyResources(txtWebsite, "txtWebsite");
+            txtWebsite.Name = "txtWebsite";
             // 
             // label18
             // 
-            resources.ApplyResources(this.label18, "label18");
-            this.label18.Name = "label18";
+            resources.ApplyResources(label18, "label18");
+            label18.Name = "label18";
             // 
             // label19
             // 
-            resources.ApplyResources(this.label19, "label19");
-            this.label19.Name = "label19";
+            resources.ApplyResources(label19, "label19");
+            label19.Name = "label19";
             // 
             // txtCompanyName
             // 
-            resources.ApplyResources(this.txtCompanyName, "txtCompanyName");
-            this.txtCompanyName.Name = "txtCompanyName";
+            resources.ApplyResources(txtCompanyName, "txtCompanyName");
+            txtCompanyName.Name = "txtCompanyName";
             // 
             // txtCompanyAddress
             // 
-            resources.ApplyResources(this.txtCompanyAddress, "txtCompanyAddress");
-            this.txtCompanyAddress.Name = "txtCompanyAddress";
+            resources.ApplyResources(txtCompanyAddress, "txtCompanyAddress");
+            txtCompanyAddress.Name = "txtCompanyAddress";
             // 
             // label20
             // 
-            resources.ApplyResources(this.label20, "label20");
-            this.label20.Name = "label20";
+            resources.ApplyResources(label20, "label20");
+            label20.Name = "label20";
             // 
             // btnOpenLogoFile
             // 
-            resources.ApplyResources(this.btnOpenLogoFile, "btnOpenLogoFile");
-            this.btnOpenLogoFile.Name = "btnOpenLogoFile";
-            this.btnOpenLogoFile.UseVisualStyleBackColor = true;
-            this.btnOpenLogoFile.Click += new System.EventHandler(this.btnOpenLogoFile_Click);
+            resources.ApplyResources(btnOpenLogoFile, "btnOpenLogoFile");
+            btnOpenLogoFile.Name = "btnOpenLogoFile";
+            btnOpenLogoFile.UseVisualStyleBackColor = true;
+            btnOpenLogoFile.Click += btnOpenLogoFile_Click;
             // 
             // picCompanyLogo
             // 
-            this.picCompanyLogo.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.picCompanyLogo.Image = global::STM_AnNinh.Properties.Resources.oemlogo;
-            resources.ApplyResources(this.picCompanyLogo, "picCompanyLogo");
-            this.picCompanyLogo.Name = "picCompanyLogo";
-            this.picCompanyLogo.TabStop = false;
+            picCompanyLogo.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            picCompanyLogo.Image = Properties.Resources.oemlogo;
+            resources.ApplyResources(picCompanyLogo, "picCompanyLogo");
+            picCompanyLogo.Name = "picCompanyLogo";
+            picCompanyLogo.TabStop = false;
             // 
             // hdr_groupBoxCompany
             // 
-            resources.ApplyResources(this.hdr_groupBoxCompany, "hdr_groupBoxCompany");
-            this.hdr_groupBoxCompany.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(79)))), ((int)(((byte)(159)))));
-            this.hdr_groupBoxCompany.Name = "hdr_groupBoxCompany";
+            resources.ApplyResources(hdr_groupBoxCompany, "hdr_groupBoxCompany");
+            hdr_groupBoxCompany.ForeColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            hdr_groupBoxCompany.Name = "hdr_groupBoxCompany";
             // 
             // line_groupBoxCompany
             // 
-            this.line_groupBoxCompany.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(213)))), ((int)(((byte)(216)))), ((int)(((byte)(222)))));
-            resources.ApplyResources(this.line_groupBoxCompany, "line_groupBoxCompany");
-            this.line_groupBoxCompany.Name = "line_groupBoxCompany";
+            line_groupBoxCompany.BackColor = System.Drawing.Color.FromArgb(213, 216, 222);
+            resources.ApplyResources(line_groupBoxCompany, "line_groupBoxCompany");
+            line_groupBoxCompany.Name = "line_groupBoxCompany";
             // 
             // btnTestSound
             // 
-            resources.ApplyResources(this.btnTestSound, "btnTestSound");
-            this.btnTestSound.Name = "btnTestSound";
-            this.btnTestSound.UseVisualStyleBackColor = true;
-            this.btnTestSound.Click += new System.EventHandler(this.btnTestSound_Click);
+            resources.ApplyResources(btnTestSound, "btnTestSound");
+            btnTestSound.Name = "btnTestSound";
+            btnTestSound.UseVisualStyleBackColor = true;
+            btnTestSound.Click += btnTestSound_Click;
             // 
             // txtAmThanhCanhBao
             // 
-            resources.ApplyResources(this.txtAmThanhCanhBao, "txtAmThanhCanhBao");
-            this.txtAmThanhCanhBao.Name = "txtAmThanhCanhBao";
+            resources.ApplyResources(txtAmThanhCanhBao, "txtAmThanhCanhBao");
+            txtAmThanhCanhBao.Name = "txtAmThanhCanhBao";
             // 
             // btnChonAmThanh
             // 
-            resources.ApplyResources(this.btnChonAmThanh, "btnChonAmThanh");
-            this.btnChonAmThanh.Name = "btnChonAmThanh";
-            this.btnChonAmThanh.UseVisualStyleBackColor = true;
-            this.btnChonAmThanh.Click += new System.EventHandler(this.btnChonAmThanh_Click);
+            resources.ApplyResources(btnChonAmThanh, "btnChonAmThanh");
+            btnChonAmThanh.Name = "btnChonAmThanh";
+            btnChonAmThanh.UseVisualStyleBackColor = true;
+            btnChonAmThanh.Click += btnChonAmThanh_Click;
             // 
             // lblDuongDanVlc
             // 
-            resources.ApplyResources(this.lblDuongDanVlc, "lblDuongDanVlc");
-            this.lblDuongDanVlc.ForeColor = System.Drawing.Color.Black;
-            this.lblDuongDanVlc.Name = "lblDuongDanVlc";
+            resources.ApplyResources(lblDuongDanVlc, "lblDuongDanVlc");
+            lblDuongDanVlc.ForeColor = System.Drawing.Color.Black;
+            lblDuongDanVlc.Name = "lblDuongDanVlc";
             // 
             // txtDuongDanVlc
             // 
-            resources.ApplyResources(this.txtDuongDanVlc, "txtDuongDanVlc");
-            this.txtDuongDanVlc.Name = "txtDuongDanVlc";
-            this.toolTipOption.SetToolTip(this.txtDuongDanVlc, resources.GetString("txtDuongDanVlc.ToolTip"));
+            resources.ApplyResources(txtDuongDanVlc, "txtDuongDanVlc");
+            txtDuongDanVlc.Name = "txtDuongDanVlc";
+            toolTipOption.SetToolTip(txtDuongDanVlc, resources.GetString("txtDuongDanVlc.ToolTip"));
             // 
             // btnChonVlc
             // 
-            resources.ApplyResources(this.btnChonVlc, "btnChonVlc");
-            this.btnChonVlc.Name = "btnChonVlc";
-            this.btnChonVlc.UseVisualStyleBackColor = true;
-            this.btnChonVlc.Click += new System.EventHandler(this.btnChonVlc_Click);
+            resources.ApplyResources(btnChonVlc, "btnChonVlc");
+            btnChonVlc.Name = "btnChonVlc";
+            btnChonVlc.UseVisualStyleBackColor = true;
+            btnChonVlc.Click += btnChonVlc_Click;
             // 
             // tabPageSetting1
             // 
-            this.tabPageSetting1.BackColor = System.Drawing.Color.White;
-            this.tabPageSetting1.Controls.Add(this.groupBox13);
-            this.tabPageSetting1.Controls.Add(this.groupBox2);
-            this.tabPageSetting1.Controls.Add(this.grpNotify);
-            this.tabPageSetting1.Controls.Add(this.grpMap);
-            resources.ApplyResources(this.tabPageSetting1, "tabPageSetting1");
-            this.tabPageSetting1.Name = "tabPageSetting1";
+            tabPageSetting1.BackColor = System.Drawing.Color.White;
+            tabPageSetting1.Controls.Add(groupBox13);
+            tabPageSetting1.Controls.Add(groupBox2);
+            tabPageSetting1.Controls.Add(grpNotify);
+            tabPageSetting1.Controls.Add(grpMap);
+            resources.ApplyResources(tabPageSetting1, "tabPageSetting1");
+            tabPageSetting1.Name = "tabPageSetting1";
             // 
             // groupBox13
             // 
-            this.groupBox13.Controls.Add(this.label32);
-            this.groupBox13.Controls.Add(this.numGioiHanTongThoiGianAi);
-            this.groupBox13.Controls.Add(this.label31);
-            this.groupBox13.Controls.Add(this.label24);
-            this.groupBox13.Controls.Add(this.label54);
-            this.groupBox13.Controls.Add(this.numNDTDKhuonMat);
-            this.groupBox13.Controls.Add(this.label3);
-            this.groupBox13.Controls.Add(this.numSoBanGhiPhanTrang);
-            this.groupBox13.Controls.Add(this.label52);
-            this.groupBox13.Controls.Add(this.numTGGomNhom);
-            this.groupBox13.Controls.Add(this.label2);
-            this.groupBox13.Controls.Add(this.hdr_groupBox13);
-            this.groupBox13.Controls.Add(this.line_groupBox13);
-            resources.ApplyResources(this.groupBox13, "groupBox13");
-            this.groupBox13.Name = "groupBox13";
+            groupBox13.Controls.Add(label32);
+            groupBox13.Controls.Add(numGioiHanTongThoiGianAi);
+            groupBox13.Controls.Add(label31);
+            groupBox13.Controls.Add(label24);
+            groupBox13.Controls.Add(label54);
+            groupBox13.Controls.Add(numNDTDKhuonMat);
+            groupBox13.Controls.Add(label3);
+            groupBox13.Controls.Add(numSoBanGhiPhanTrang);
+            groupBox13.Controls.Add(label52);
+            groupBox13.Controls.Add(numTGGomNhom);
+            groupBox13.Controls.Add(label2);
+            groupBox13.Controls.Add(hdr_groupBox13);
+            groupBox13.Controls.Add(line_groupBox13);
+            resources.ApplyResources(groupBox13, "groupBox13");
+            groupBox13.Name = "groupBox13";
             // 
             // label32
             // 
-            resources.ApplyResources(this.label32, "label32");
-            this.label32.ForeColor = System.Drawing.Color.Black;
-            this.label32.Name = "label32";
+            resources.ApplyResources(label32, "label32");
+            label32.ForeColor = System.Drawing.Color.Black;
+            label32.Name = "label32";
             // 
             // numGioiHanTongThoiGianAi
             // 
-            resources.ApplyResources(this.numGioiHanTongThoiGianAi, "numGioiHanTongThoiGianAi");
-            this.numGioiHanTongThoiGianAi.ForeColor = System.Drawing.Color.Black;
-            this.numGioiHanTongThoiGianAi.Maximum = new decimal(new int[] {
-            -159383552,
-            46653770,
-            5421,
-            0});
-            this.numGioiHanTongThoiGianAi.Name = "numGioiHanTongThoiGianAi";
-            this.numGioiHanTongThoiGianAi.Value = new decimal(new int[] {
-            1,
-            0,
-            0,
-            0});
+            resources.ApplyResources(numGioiHanTongThoiGianAi, "numGioiHanTongThoiGianAi");
+            numGioiHanTongThoiGianAi.ForeColor = System.Drawing.Color.Black;
+            numGioiHanTongThoiGianAi.Maximum = new decimal(new int[] { -159383552, 46653770, 5421, 0 });
+            numGioiHanTongThoiGianAi.Name = "numGioiHanTongThoiGianAi";
+            numGioiHanTongThoiGianAi.Value = new decimal(new int[] { 1, 0, 0, 0 });
             // 
             // label31
             // 
-            resources.ApplyResources(this.label31, "label31");
-            this.label31.ForeColor = System.Drawing.Color.Black;
-            this.label31.Name = "label31";
+            resources.ApplyResources(label31, "label31");
+            label31.ForeColor = System.Drawing.Color.Black;
+            label31.Name = "label31";
             // 
             // label24
             // 
-            resources.ApplyResources(this.label24, "label24");
-            this.label24.Name = "label24";
+            resources.ApplyResources(label24, "label24");
+            label24.Name = "label24";
             // 
             // label54
             // 
-            resources.ApplyResources(this.label54, "label54");
-            this.label54.ForeColor = System.Drawing.Color.Black;
-            this.label54.Name = "label54";
+            resources.ApplyResources(label54, "label54");
+            label54.ForeColor = System.Drawing.Color.Black;
+            label54.Name = "label54";
             // 
             // numNDTDKhuonMat
             // 
-            resources.ApplyResources(this.numNDTDKhuonMat, "numNDTDKhuonMat");
-            this.numNDTDKhuonMat.ForeColor = System.Drawing.Color.Black;
-            this.numNDTDKhuonMat.Maximum = new decimal(new int[] {
-            -159383552,
-            46653770,
-            5421,
-            0});
-            this.numNDTDKhuonMat.Name = "numNDTDKhuonMat";
-            this.numNDTDKhuonMat.Value = new decimal(new int[] {
-            1,
-            0,
-            0,
-            0});
+            resources.ApplyResources(numNDTDKhuonMat, "numNDTDKhuonMat");
+            numNDTDKhuonMat.ForeColor = System.Drawing.Color.Black;
+            numNDTDKhuonMat.Maximum = new decimal(new int[] { -159383552, 46653770, 5421, 0 });
+            numNDTDKhuonMat.Name = "numNDTDKhuonMat";
+            numNDTDKhuonMat.Value = new decimal(new int[] { 1, 0, 0, 0 });
             // 
             // label3
             // 
-            resources.ApplyResources(this.label3, "label3");
-            this.label3.ForeColor = System.Drawing.Color.Black;
-            this.label3.Name = "label3";
+            resources.ApplyResources(label3, "label3");
+            label3.ForeColor = System.Drawing.Color.Black;
+            label3.Name = "label3";
             // 
             // numSoBanGhiPhanTrang
             // 
-            resources.ApplyResources(this.numSoBanGhiPhanTrang, "numSoBanGhiPhanTrang");
-            this.numSoBanGhiPhanTrang.ForeColor = System.Drawing.Color.Black;
-            this.numSoBanGhiPhanTrang.Maximum = new decimal(new int[] {
-            -159383552,
-            46653770,
-            5421,
-            0});
-            this.numSoBanGhiPhanTrang.Name = "numSoBanGhiPhanTrang";
-            this.numSoBanGhiPhanTrang.Value = new decimal(new int[] {
-            1,
-            0,
-            0,
-            0});
+            resources.ApplyResources(numSoBanGhiPhanTrang, "numSoBanGhiPhanTrang");
+            numSoBanGhiPhanTrang.ForeColor = System.Drawing.Color.Black;
+            numSoBanGhiPhanTrang.Maximum = new decimal(new int[] { -159383552, 46653770, 5421, 0 });
+            numSoBanGhiPhanTrang.Name = "numSoBanGhiPhanTrang";
+            numSoBanGhiPhanTrang.Value = new decimal(new int[] { 1, 0, 0, 0 });
             // 
             // label52
             // 
-            resources.ApplyResources(this.label52, "label52");
-            this.label52.ForeColor = System.Drawing.Color.Black;
-            this.label52.Name = "label52";
+            resources.ApplyResources(label52, "label52");
+            label52.ForeColor = System.Drawing.Color.Black;
+            label52.Name = "label52";
             // 
             // numTGGomNhom
             // 
-            resources.ApplyResources(this.numTGGomNhom, "numTGGomNhom");
-            this.numTGGomNhom.ForeColor = System.Drawing.Color.Black;
-            this.numTGGomNhom.Maximum = new decimal(new int[] {
-            -159383552,
-            46653770,
-            5421,
-            0});
-            this.numTGGomNhom.Name = "numTGGomNhom";
-            this.numTGGomNhom.Value = new decimal(new int[] {
-            60,
-            0,
-            0,
-            0});
+            resources.ApplyResources(numTGGomNhom, "numTGGomNhom");
+            numTGGomNhom.ForeColor = System.Drawing.Color.Black;
+            numTGGomNhom.Maximum = new decimal(new int[] { -159383552, 46653770, 5421, 0 });
+            numTGGomNhom.Name = "numTGGomNhom";
+            numTGGomNhom.Value = new decimal(new int[] { 60, 0, 0, 0 });
             // 
             // label2
             // 
-            resources.ApplyResources(this.label2, "label2");
-            this.label2.ForeColor = System.Drawing.Color.Black;
-            this.label2.Name = "label2";
+            resources.ApplyResources(label2, "label2");
+            label2.ForeColor = System.Drawing.Color.Black;
+            label2.Name = "label2";
             // 
             // hdr_groupBox13
             // 
-            resources.ApplyResources(this.hdr_groupBox13, "hdr_groupBox13");
-            this.hdr_groupBox13.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(79)))), ((int)(((byte)(159)))));
-            this.hdr_groupBox13.Name = "hdr_groupBox13";
+            resources.ApplyResources(hdr_groupBox13, "hdr_groupBox13");
+            hdr_groupBox13.ForeColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            hdr_groupBox13.Name = "hdr_groupBox13";
             // 
             // line_groupBox13
             // 
-            resources.ApplyResources(this.line_groupBox13, "line_groupBox13");
-            this.line_groupBox13.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(213)))), ((int)(((byte)(216)))), ((int)(((byte)(222)))));
-            this.line_groupBox13.Name = "line_groupBox13";
+            resources.ApplyResources(line_groupBox13, "line_groupBox13");
+            line_groupBox13.BackColor = System.Drawing.Color.FromArgb(213, 216, 222);
+            line_groupBox13.Name = "line_groupBox13";
             // 
             // groupBox2
             // 
-            resources.ApplyResources(this.groupBox2, "groupBox2");
-            this.groupBox2.Controls.Add(this.lblDuongDanVlc);
-            this.groupBox2.Controls.Add(this.txtDuongDanVlc);
-            this.groupBox2.Controls.Add(this.btnChonVlc);
-            this.groupBox2.Controls.Add(this.chkAutoStartWithWindows);
-            this.groupBox2.Controls.Add(this.hdr_groupBox2);
-            this.groupBox2.Controls.Add(this.line_groupBox2);
-            this.groupBox2.ForeColor = System.Drawing.Color.Green;
-            this.groupBox2.Name = "groupBox2";
+            resources.ApplyResources(groupBox2, "groupBox2");
+            groupBox2.Controls.Add(lblDuongDanVlc);
+            groupBox2.Controls.Add(txtDuongDanVlc);
+            groupBox2.Controls.Add(btnChonVlc);
+            groupBox2.Controls.Add(chkAutoStartWithWindows);
+            groupBox2.Controls.Add(hdr_groupBox2);
+            groupBox2.Controls.Add(line_groupBox2);
+            groupBox2.ForeColor = System.Drawing.Color.Green;
+            groupBox2.Name = "groupBox2";
             // 
             // chkAutoStartWithWindows
             // 
-            resources.ApplyResources(this.chkAutoStartWithWindows, "chkAutoStartWithWindows");
-            this.chkAutoStartWithWindows.ForeColor = System.Drawing.Color.Black;
-            this.chkAutoStartWithWindows.Name = "chkAutoStartWithWindows";
-            this.chkAutoStartWithWindows.UseVisualStyleBackColor = true;
+            resources.ApplyResources(chkAutoStartWithWindows, "chkAutoStartWithWindows");
+            chkAutoStartWithWindows.ForeColor = System.Drawing.Color.Black;
+            chkAutoStartWithWindows.Name = "chkAutoStartWithWindows";
+            chkAutoStartWithWindows.UseVisualStyleBackColor = true;
             // 
             // hdr_groupBox2
             // 
-            resources.ApplyResources(this.hdr_groupBox2, "hdr_groupBox2");
-            this.hdr_groupBox2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(79)))), ((int)(((byte)(159)))));
-            this.hdr_groupBox2.Name = "hdr_groupBox2";
+            resources.ApplyResources(hdr_groupBox2, "hdr_groupBox2");
+            hdr_groupBox2.ForeColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            hdr_groupBox2.Name = "hdr_groupBox2";
             // 
             // line_groupBox2
             // 
-            resources.ApplyResources(this.line_groupBox2, "line_groupBox2");
-            this.line_groupBox2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(213)))), ((int)(((byte)(216)))), ((int)(((byte)(222)))));
-            this.line_groupBox2.Name = "line_groupBox2";
+            resources.ApplyResources(line_groupBox2, "line_groupBox2");
+            line_groupBox2.BackColor = System.Drawing.Color.FromArgb(213, 216, 222);
+            line_groupBox2.Name = "line_groupBox2";
             // 
             // grpNotify
             // 
-            this.grpNotify.Controls.Add(this.btnZalo);
-            this.grpNotify.Controls.Add(this.btnEmail);
-            this.grpNotify.Controls.Add(this.btnIoModule);
-            this.grpNotify.Controls.Add(this.btnSMS);
-            this.grpNotify.Controls.Add(this.chkSMS);
-            this.grpNotify.Controls.Add(this.chkIoModule);
-            this.grpNotify.Controls.Add(this.chkZalo);
-            this.grpNotify.Controls.Add(this.chkEmail);
-            this.grpNotify.Controls.Add(this.chkDaySuKienLenMQTT);
-            this.grpNotify.Controls.Add(this.hdr_grpNotify);
-            this.grpNotify.Controls.Add(this.line_grpNotify);
-            resources.ApplyResources(this.grpNotify, "grpNotify");
-            this.grpNotify.Name = "grpNotify";
+            grpNotify.Controls.Add(btnZalo);
+            grpNotify.Controls.Add(btnEmail);
+            grpNotify.Controls.Add(btnIoModule);
+            grpNotify.Controls.Add(btnSMS);
+            grpNotify.Controls.Add(chkSMS);
+            grpNotify.Controls.Add(chkIoModule);
+            grpNotify.Controls.Add(chkZalo);
+            grpNotify.Controls.Add(chkEmail);
+            grpNotify.Controls.Add(chkDaySuKienLenMQTT);
+            grpNotify.Controls.Add(hdr_grpNotify);
+            grpNotify.Controls.Add(line_grpNotify);
+            resources.ApplyResources(grpNotify, "grpNotify");
+            grpNotify.Name = "grpNotify";
             // 
             // btnZalo
             // 
-            resources.ApplyResources(this.btnZalo, "btnZalo");
-            this.btnZalo.Name = "btnZalo";
-            this.btnZalo.UseVisualStyleBackColor = true;
-            this.btnZalo.Click += new System.EventHandler(this.btnZalo_Click);
+            resources.ApplyResources(btnZalo, "btnZalo");
+            btnZalo.Name = "btnZalo";
+            btnZalo.UseVisualStyleBackColor = true;
+            btnZalo.Click += btnZalo_Click;
             // 
             // btnEmail
             // 
-            resources.ApplyResources(this.btnEmail, "btnEmail");
-            this.btnEmail.Name = "btnEmail";
-            this.btnEmail.UseVisualStyleBackColor = true;
-            this.btnEmail.Click += new System.EventHandler(this.btnEmail_Click);
+            resources.ApplyResources(btnEmail, "btnEmail");
+            btnEmail.Name = "btnEmail";
+            btnEmail.UseVisualStyleBackColor = true;
+            btnEmail.Click += btnEmail_Click;
             // 
             // btnIoModule
             // 
-            resources.ApplyResources(this.btnIoModule, "btnIoModule");
-            this.btnIoModule.Name = "btnIoModule";
-            this.btnIoModule.UseVisualStyleBackColor = true;
-            this.btnIoModule.Click += new System.EventHandler(this.btnIoModule_Click);
+            resources.ApplyResources(btnIoModule, "btnIoModule");
+            btnIoModule.Name = "btnIoModule";
+            btnIoModule.UseVisualStyleBackColor = true;
+            btnIoModule.Click += btnIoModule_Click;
             // 
             // btnSMS
             // 
-            resources.ApplyResources(this.btnSMS, "btnSMS");
-            this.btnSMS.Name = "btnSMS";
-            this.btnSMS.UseVisualStyleBackColor = true;
-            this.btnSMS.Click += new System.EventHandler(this.btnSMS_Click);
+            resources.ApplyResources(btnSMS, "btnSMS");
+            btnSMS.Name = "btnSMS";
+            btnSMS.UseVisualStyleBackColor = true;
+            btnSMS.Click += btnSMS_Click;
             // 
             // chkSMS
             // 
-            resources.ApplyResources(this.chkSMS, "chkSMS");
-            this.chkSMS.ForeColor = System.Drawing.Color.Black;
-            this.chkSMS.Name = "chkSMS";
-            this.chkSMS.UseVisualStyleBackColor = true;
-            this.chkSMS.CheckedChanged += new System.EventHandler(this.chkSMS_CheckedChanged);
+            resources.ApplyResources(chkSMS, "chkSMS");
+            chkSMS.ForeColor = System.Drawing.Color.Black;
+            chkSMS.Name = "chkSMS";
+            chkSMS.UseVisualStyleBackColor = true;
+            chkSMS.CheckedChanged += chkSMS_CheckedChanged;
             // 
             // chkIoModule
             // 
-            resources.ApplyResources(this.chkIoModule, "chkIoModule");
-            this.chkIoModule.ForeColor = System.Drawing.Color.Black;
-            this.chkIoModule.Name = "chkIoModule";
-            this.chkIoModule.UseVisualStyleBackColor = true;
-            this.chkIoModule.CheckedChanged += new System.EventHandler(this.chkIoModule_CheckedChanged);
+            resources.ApplyResources(chkIoModule, "chkIoModule");
+            chkIoModule.ForeColor = System.Drawing.Color.Black;
+            chkIoModule.Name = "chkIoModule";
+            chkIoModule.UseVisualStyleBackColor = true;
+            chkIoModule.CheckedChanged += chkIoModule_CheckedChanged;
             // 
             // chkZalo
             // 
-            resources.ApplyResources(this.chkZalo, "chkZalo");
-            this.chkZalo.ForeColor = System.Drawing.Color.Black;
-            this.chkZalo.Name = "chkZalo";
-            this.chkZalo.UseVisualStyleBackColor = true;
-            this.chkZalo.CheckedChanged += new System.EventHandler(this.chkZalo_CheckedChanged);
+            resources.ApplyResources(chkZalo, "chkZalo");
+            chkZalo.ForeColor = System.Drawing.Color.Black;
+            chkZalo.Name = "chkZalo";
+            chkZalo.UseVisualStyleBackColor = true;
+            chkZalo.CheckedChanged += chkZalo_CheckedChanged;
             // 
             // chkEmail
             // 
-            resources.ApplyResources(this.chkEmail, "chkEmail");
-            this.chkEmail.ForeColor = System.Drawing.Color.Black;
-            this.chkEmail.Name = "chkEmail";
-            this.chkEmail.UseVisualStyleBackColor = true;
-            this.chkEmail.CheckedChanged += new System.EventHandler(this.chkEmail_CheckedChanged);
+            resources.ApplyResources(chkEmail, "chkEmail");
+            chkEmail.ForeColor = System.Drawing.Color.Black;
+            chkEmail.Name = "chkEmail";
+            chkEmail.UseVisualStyleBackColor = true;
+            chkEmail.CheckedChanged += chkEmail_CheckedChanged;
             // 
             // chkDaySuKienLenMQTT
             // 
-            resources.ApplyResources(this.chkDaySuKienLenMQTT, "chkDaySuKienLenMQTT");
-            this.chkDaySuKienLenMQTT.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(43)))), ((int)(((byte)(60)))));
-            this.chkDaySuKienLenMQTT.Name = "chkDaySuKienLenMQTT";
-            this.chkDaySuKienLenMQTT.UseVisualStyleBackColor = true;
+            resources.ApplyResources(chkDaySuKienLenMQTT, "chkDaySuKienLenMQTT");
+            chkDaySuKienLenMQTT.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
+            chkDaySuKienLenMQTT.Name = "chkDaySuKienLenMQTT";
+            chkDaySuKienLenMQTT.UseVisualStyleBackColor = true;
             // 
             // hdr_grpNotify
             // 
-            resources.ApplyResources(this.hdr_grpNotify, "hdr_grpNotify");
-            this.hdr_grpNotify.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(79)))), ((int)(((byte)(159)))));
-            this.hdr_grpNotify.Name = "hdr_grpNotify";
+            resources.ApplyResources(hdr_grpNotify, "hdr_grpNotify");
+            hdr_grpNotify.ForeColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            hdr_grpNotify.Name = "hdr_grpNotify";
             // 
             // line_grpNotify
             // 
-            resources.ApplyResources(this.line_grpNotify, "line_grpNotify");
-            this.line_grpNotify.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(213)))), ((int)(((byte)(216)))), ((int)(((byte)(222)))));
-            this.line_grpNotify.Name = "line_grpNotify";
+            resources.ApplyResources(line_grpNotify, "line_grpNotify");
+            line_grpNotify.BackColor = System.Drawing.Color.FromArgb(213, 216, 222);
+            line_grpNotify.Name = "line_grpNotify";
             // 
             // grpMap
             // 
-            resources.ApplyResources(this.grpMap, "grpMap");
-            this.grpMap.Controls.Add(this.radMapOffline);
-            this.grpMap.Controls.Add(this.radMapGoogle);
-            this.grpMap.Controls.Add(this.lblGoogleApiKey);
-            this.grpMap.Controls.Add(this.txtGoogleApiKey);
-            this.grpMap.Controls.Add(this.txtMapServerUrl);
-            this.grpMap.Controls.Add(this.btnTestMapServer);
-            this.grpMap.Controls.Add(this.lblMapTestResult);
-            this.grpMap.Controls.Add(this.hdr_grpMap);
-            this.grpMap.Controls.Add(this.line_grpMap);
-            this.grpMap.Name = "grpMap";
+            resources.ApplyResources(grpMap, "grpMap");
+            grpMap.Controls.Add(radMapOffline);
+            grpMap.Controls.Add(radMapGoogle);
+            grpMap.Controls.Add(lblGoogleApiKey);
+            grpMap.Controls.Add(txtGoogleApiKey);
+            grpMap.Controls.Add(txtMapServerUrl);
+            grpMap.Controls.Add(btnTestMapServer);
+            grpMap.Controls.Add(lblMapTestResult);
+            grpMap.Controls.Add(hdr_grpMap);
+            grpMap.Controls.Add(line_grpMap);
+            grpMap.Name = "grpMap";
             // 
             // radMapOffline
             // 
-            resources.ApplyResources(this.radMapOffline, "radMapOffline");
-            this.radMapOffline.ForeColor = System.Drawing.Color.Black;
-            this.radMapOffline.Name = "radMapOffline";
-            this.radMapOffline.UseVisualStyleBackColor = true;
-            this.radMapOffline.CheckedChanged += new System.EventHandler(this.radMap_CheckedChanged);
+            resources.ApplyResources(radMapOffline, "radMapOffline");
+            radMapOffline.ForeColor = System.Drawing.Color.Black;
+            radMapOffline.Name = "radMapOffline";
+            radMapOffline.UseVisualStyleBackColor = true;
+            radMapOffline.CheckedChanged += radMap_CheckedChanged;
             // 
             // radMapGoogle
             // 
-            resources.ApplyResources(this.radMapGoogle, "radMapGoogle");
-            this.radMapGoogle.ForeColor = System.Drawing.Color.Black;
-            this.radMapGoogle.Name = "radMapGoogle";
-            this.radMapGoogle.UseVisualStyleBackColor = true;
-            this.radMapGoogle.CheckedChanged += new System.EventHandler(this.radMap_CheckedChanged);
+            resources.ApplyResources(radMapGoogle, "radMapGoogle");
+            radMapGoogle.ForeColor = System.Drawing.Color.Black;
+            radMapGoogle.Name = "radMapGoogle";
+            radMapGoogle.UseVisualStyleBackColor = true;
+            radMapGoogle.CheckedChanged += radMap_CheckedChanged;
             // 
             // lblGoogleApiKey
             // 
-            resources.ApplyResources(this.lblGoogleApiKey, "lblGoogleApiKey");
-            this.lblGoogleApiKey.Name = "lblGoogleApiKey";
+            resources.ApplyResources(lblGoogleApiKey, "lblGoogleApiKey");
+            lblGoogleApiKey.Name = "lblGoogleApiKey";
             // 
             // txtGoogleApiKey
             // 
-            resources.ApplyResources(this.txtGoogleApiKey, "txtGoogleApiKey");
-            this.txtGoogleApiKey.Name = "txtGoogleApiKey";
-            this.txtGoogleApiKey.UseSystemPasswordChar = true;
+            resources.ApplyResources(txtGoogleApiKey, "txtGoogleApiKey");
+            txtGoogleApiKey.Name = "txtGoogleApiKey";
+            txtGoogleApiKey.UseSystemPasswordChar = true;
             // 
             // txtMapServerUrl
             // 
-            resources.ApplyResources(this.txtMapServerUrl, "txtMapServerUrl");
-            this.txtMapServerUrl.Name = "txtMapServerUrl";
+            resources.ApplyResources(txtMapServerUrl, "txtMapServerUrl");
+            txtMapServerUrl.Name = "txtMapServerUrl";
             // 
             // btnTestMapServer
             // 
-            resources.ApplyResources(this.btnTestMapServer, "btnTestMapServer");
-            this.btnTestMapServer.Name = "btnTestMapServer";
-            this.btnTestMapServer.UseVisualStyleBackColor = true;
-            this.btnTestMapServer.Click += new System.EventHandler(this.btnTestMapServer_Click);
+            resources.ApplyResources(btnTestMapServer, "btnTestMapServer");
+            btnTestMapServer.Name = "btnTestMapServer";
+            btnTestMapServer.UseVisualStyleBackColor = true;
+            btnTestMapServer.Click += btnTestMapServer_Click;
             // 
             // lblMapTestResult
             // 
-            resources.ApplyResources(this.lblMapTestResult, "lblMapTestResult");
-            this.lblMapTestResult.Name = "lblMapTestResult";
+            resources.ApplyResources(lblMapTestResult, "lblMapTestResult");
+            lblMapTestResult.Name = "lblMapTestResult";
             // 
             // hdr_grpMap
             // 
-            resources.ApplyResources(this.hdr_grpMap, "hdr_grpMap");
-            this.hdr_grpMap.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(79)))), ((int)(((byte)(159)))));
-            this.hdr_grpMap.Name = "hdr_grpMap";
+            resources.ApplyResources(hdr_grpMap, "hdr_grpMap");
+            hdr_grpMap.ForeColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            hdr_grpMap.Name = "hdr_grpMap";
             // 
             // line_grpMap
             // 
-            resources.ApplyResources(this.line_grpMap, "line_grpMap");
-            this.line_grpMap.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(213)))), ((int)(((byte)(216)))), ((int)(((byte)(222)))));
-            this.line_grpMap.Name = "line_grpMap";
+            resources.ApplyResources(line_grpMap, "line_grpMap");
+            line_grpMap.BackColor = System.Drawing.Color.FromArgb(213, 216, 222);
+            line_grpMap.Name = "line_grpMap";
             // 
             // tabStorage
             // 
-            this.tabStorage.BackColor = System.Drawing.Color.White;
-            this.tabStorage.Controls.Add(this.grpStorageFolders);
-            this.tabStorage.Controls.Add(this.groupBox6);
-            resources.ApplyResources(this.tabStorage, "tabStorage");
-            this.tabStorage.Name = "tabStorage";
+            tabStorage.BackColor = System.Drawing.Color.White;
+            tabStorage.Controls.Add(grpStorageFolders);
+            tabStorage.Controls.Add(groupBox6);
+            resources.ApplyResources(tabStorage, "tabStorage");
+            tabStorage.Name = "tabStorage";
             // 
             // grpStorageFolders
             // 
-            this.grpStorageFolders.Controls.Add(this.lvStorageFolders);
-            this.grpStorageFolders.Controls.Add(this.btnAddStorageFolder);
-            this.grpStorageFolders.Controls.Add(this.btnRemoveStorageFolder);
-            this.grpStorageFolders.Controls.Add(this.btnSetDefaultStorage);
-            this.grpStorageFolders.Controls.Add(this.lblStorageHint);
-            this.grpStorageFolders.Controls.Add(this.hdr_grpStorageFolders);
-            this.grpStorageFolders.Controls.Add(this.line_grpStorageFolders);
-            resources.ApplyResources(this.grpStorageFolders, "grpStorageFolders");
-            this.grpStorageFolders.Name = "grpStorageFolders";
+            grpStorageFolders.Controls.Add(lvStorageFolders);
+            grpStorageFolders.Controls.Add(btnAddStorageFolder);
+            grpStorageFolders.Controls.Add(btnRemoveStorageFolder);
+            grpStorageFolders.Controls.Add(btnSetDefaultStorage);
+            grpStorageFolders.Controls.Add(lblStorageHint);
+            grpStorageFolders.Controls.Add(hdr_grpStorageFolders);
+            grpStorageFolders.Controls.Add(line_grpStorageFolders);
+            resources.ApplyResources(grpStorageFolders, "grpStorageFolders");
+            grpStorageFolders.Name = "grpStorageFolders";
             // 
             // lvStorageFolders
             // 
-            this.lvStorageFolders.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
-            this.colStorageFolder,
-            this.colStorageFree,
-            this.colStorageCameras,
-            this.colStorageDefault});
-            resources.ApplyResources(this.lvStorageFolders, "lvStorageFolders");
-            this.lvStorageFolders.FullRowSelect = true;
-            this.lvStorageFolders.GridLines = true;
-            this.lvStorageFolders.HideSelection = false;
-            this.lvStorageFolders.MultiSelect = false;
-            this.lvStorageFolders.Name = "lvStorageFolders";
-            this.lvStorageFolders.UseCompatibleStateImageBehavior = false;
-            this.lvStorageFolders.View = System.Windows.Forms.View.Details;
-            this.lvStorageFolders.SelectedIndexChanged += new System.EventHandler(this.lvStorageFolders_SelectedIndexChanged);
+            lvStorageFolders.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] { colStorageFolder, colStorageFree, colStorageCameras, colStorageDefault });
+            resources.ApplyResources(lvStorageFolders, "lvStorageFolders");
+            lvStorageFolders.FullRowSelect = true;
+            lvStorageFolders.GridLines = true;
+            lvStorageFolders.MultiSelect = false;
+            lvStorageFolders.Name = "lvStorageFolders";
+            lvStorageFolders.UseCompatibleStateImageBehavior = false;
+            lvStorageFolders.View = System.Windows.Forms.View.Details;
+            lvStorageFolders.SelectedIndexChanged += lvStorageFolders_SelectedIndexChanged;
             // 
             // colStorageFolder
             // 
-            resources.ApplyResources(this.colStorageFolder, "colStorageFolder");
+            resources.ApplyResources(colStorageFolder, "colStorageFolder");
             // 
             // colStorageFree
             // 
-            resources.ApplyResources(this.colStorageFree, "colStorageFree");
+            resources.ApplyResources(colStorageFree, "colStorageFree");
             // 
             // colStorageCameras
             // 
-            resources.ApplyResources(this.colStorageCameras, "colStorageCameras");
+            resources.ApplyResources(colStorageCameras, "colStorageCameras");
             // 
             // colStorageDefault
             // 
-            resources.ApplyResources(this.colStorageDefault, "colStorageDefault");
+            resources.ApplyResources(colStorageDefault, "colStorageDefault");
             // 
             // btnAddStorageFolder
             // 
-            resources.ApplyResources(this.btnAddStorageFolder, "btnAddStorageFolder");
-            this.btnAddStorageFolder.Name = "btnAddStorageFolder";
-            this.btnAddStorageFolder.UseVisualStyleBackColor = true;
-            this.btnAddStorageFolder.Click += new System.EventHandler(this.btnAddStorageFolder_Click);
+            resources.ApplyResources(btnAddStorageFolder, "btnAddStorageFolder");
+            btnAddStorageFolder.Name = "btnAddStorageFolder";
+            btnAddStorageFolder.UseVisualStyleBackColor = true;
+            btnAddStorageFolder.Click += btnAddStorageFolder_Click;
             // 
             // btnRemoveStorageFolder
             // 
-            resources.ApplyResources(this.btnRemoveStorageFolder, "btnRemoveStorageFolder");
-            this.btnRemoveStorageFolder.Name = "btnRemoveStorageFolder";
-            this.btnRemoveStorageFolder.UseVisualStyleBackColor = true;
-            this.btnRemoveStorageFolder.Click += new System.EventHandler(this.btnRemoveStorageFolder_Click);
+            resources.ApplyResources(btnRemoveStorageFolder, "btnRemoveStorageFolder");
+            btnRemoveStorageFolder.Name = "btnRemoveStorageFolder";
+            btnRemoveStorageFolder.UseVisualStyleBackColor = true;
+            btnRemoveStorageFolder.Click += btnRemoveStorageFolder_Click;
             // 
             // btnSetDefaultStorage
             // 
-            resources.ApplyResources(this.btnSetDefaultStorage, "btnSetDefaultStorage");
-            this.btnSetDefaultStorage.Name = "btnSetDefaultStorage";
-            this.btnSetDefaultStorage.UseVisualStyleBackColor = true;
-            this.btnSetDefaultStorage.Click += new System.EventHandler(this.btnSetDefaultStorage_Click);
+            resources.ApplyResources(btnSetDefaultStorage, "btnSetDefaultStorage");
+            btnSetDefaultStorage.Name = "btnSetDefaultStorage";
+            btnSetDefaultStorage.UseVisualStyleBackColor = true;
+            btnSetDefaultStorage.Click += btnSetDefaultStorage_Click;
             // 
             // lblStorageHint
             // 
-            resources.ApplyResources(this.lblStorageHint, "lblStorageHint");
-            this.lblStorageHint.ForeColor = System.Drawing.Color.DimGray;
-            this.lblStorageHint.Name = "lblStorageHint";
+            resources.ApplyResources(lblStorageHint, "lblStorageHint");
+            lblStorageHint.ForeColor = System.Drawing.Color.DimGray;
+            lblStorageHint.Name = "lblStorageHint";
             // 
             // hdr_grpStorageFolders
             // 
-            resources.ApplyResources(this.hdr_grpStorageFolders, "hdr_grpStorageFolders");
-            this.hdr_grpStorageFolders.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(79)))), ((int)(((byte)(159)))));
-            this.hdr_grpStorageFolders.Name = "hdr_grpStorageFolders";
+            resources.ApplyResources(hdr_grpStorageFolders, "hdr_grpStorageFolders");
+            hdr_grpStorageFolders.ForeColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            hdr_grpStorageFolders.Name = "hdr_grpStorageFolders";
             // 
             // line_grpStorageFolders
             // 
-            this.line_grpStorageFolders.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(213)))), ((int)(((byte)(216)))), ((int)(((byte)(222)))));
-            resources.ApplyResources(this.line_grpStorageFolders, "line_grpStorageFolders");
-            this.line_grpStorageFolders.Name = "line_grpStorageFolders";
+            line_grpStorageFolders.BackColor = System.Drawing.Color.FromArgb(213, 216, 222);
+            resources.ApplyResources(line_grpStorageFolders, "line_grpStorageFolders");
+            line_grpStorageFolders.Name = "line_grpStorageFolders";
             // 
             // groupBox6
             // 
-            this.groupBox6.Controls.Add(this.radKhongXoa);
-            this.groupBox6.Controls.Add(this.radXoaTran);
-            this.groupBox6.Controls.Add(this.label10);
-            this.groupBox6.Controls.Add(this.radXoaTheoNgay);
-            this.groupBox6.Controls.Add(this.numDungLuongXoaTran);
-            this.groupBox6.Controls.Add(this.numSoNgayXoaDuLieuTuDong);
-            this.groupBox6.Controls.Add(this.label11);
-            this.groupBox6.Controls.Add(this.hdr_groupBox6);
-            this.groupBox6.Controls.Add(this.line_groupBox6);
-            resources.ApplyResources(this.groupBox6, "groupBox6");
-            this.groupBox6.Name = "groupBox6";
+            groupBox6.Controls.Add(radKhongXoa);
+            groupBox6.Controls.Add(radXoaTran);
+            groupBox6.Controls.Add(label10);
+            groupBox6.Controls.Add(radXoaTheoNgay);
+            groupBox6.Controls.Add(numDungLuongXoaTran);
+            groupBox6.Controls.Add(numSoNgayXoaDuLieuTuDong);
+            groupBox6.Controls.Add(label11);
+            groupBox6.Controls.Add(hdr_groupBox6);
+            groupBox6.Controls.Add(line_groupBox6);
+            resources.ApplyResources(groupBox6, "groupBox6");
+            groupBox6.Name = "groupBox6";
             // 
             // radKhongXoa
             // 
-            resources.ApplyResources(this.radKhongXoa, "radKhongXoa");
-            this.radKhongXoa.Name = "radKhongXoa";
-            this.radKhongXoa.UseVisualStyleBackColor = true;
+            resources.ApplyResources(radKhongXoa, "radKhongXoa");
+            radKhongXoa.Name = "radKhongXoa";
+            radKhongXoa.UseVisualStyleBackColor = true;
             // 
             // radXoaTran
             // 
-            resources.ApplyResources(this.radXoaTran, "radXoaTran");
-            this.radXoaTran.Checked = true;
-            this.radXoaTran.Name = "radXoaTran";
-            this.radXoaTran.TabStop = true;
-            this.radXoaTran.UseVisualStyleBackColor = true;
+            resources.ApplyResources(radXoaTran, "radXoaTran");
+            radXoaTran.Checked = true;
+            radXoaTran.Name = "radXoaTran";
+            radXoaTran.TabStop = true;
+            radXoaTran.UseVisualStyleBackColor = true;
             // 
             // label10
             // 
-            resources.ApplyResources(this.label10, "label10");
-            this.label10.Name = "label10";
+            resources.ApplyResources(label10, "label10");
+            label10.Name = "label10";
             // 
             // radXoaTheoNgay
             // 
-            resources.ApplyResources(this.radXoaTheoNgay, "radXoaTheoNgay");
-            this.radXoaTheoNgay.Name = "radXoaTheoNgay";
-            this.radXoaTheoNgay.UseVisualStyleBackColor = true;
+            resources.ApplyResources(radXoaTheoNgay, "radXoaTheoNgay");
+            radXoaTheoNgay.Name = "radXoaTheoNgay";
+            radXoaTheoNgay.UseVisualStyleBackColor = true;
             // 
             // numDungLuongXoaTran
             // 
-            resources.ApplyResources(this.numDungLuongXoaTran, "numDungLuongXoaTran");
-            this.numDungLuongXoaTran.Maximum = new decimal(new int[] {
-            -1662697472,
-            4656,
-            0,
-            0});
-            this.numDungLuongXoaTran.Minimum = new decimal(new int[] {
-            1,
-            0,
-            0,
-            0});
-            this.numDungLuongXoaTran.Name = "numDungLuongXoaTran";
-            this.numDungLuongXoaTran.Value = new decimal(new int[] {
-            5,
-            0,
-            0,
-            0});
+            resources.ApplyResources(numDungLuongXoaTran, "numDungLuongXoaTran");
+            numDungLuongXoaTran.Maximum = new decimal(new int[] { -1662697472, 4656, 0, 0 });
+            numDungLuongXoaTran.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
+            numDungLuongXoaTran.Name = "numDungLuongXoaTran";
+            numDungLuongXoaTran.Value = new decimal(new int[] { 5, 0, 0, 0 });
             // 
             // numSoNgayXoaDuLieuTuDong
             // 
-            resources.ApplyResources(this.numSoNgayXoaDuLieuTuDong, "numSoNgayXoaDuLieuTuDong");
-            this.numSoNgayXoaDuLieuTuDong.Maximum = new decimal(new int[] {
-            -1662697472,
-            4656,
-            0,
-            0});
-            this.numSoNgayXoaDuLieuTuDong.Minimum = new decimal(new int[] {
-            6,
-            0,
-            0,
-            0});
-            this.numSoNgayXoaDuLieuTuDong.Name = "numSoNgayXoaDuLieuTuDong";
-            this.numSoNgayXoaDuLieuTuDong.Value = new decimal(new int[] {
-            7,
-            0,
-            0,
-            0});
+            resources.ApplyResources(numSoNgayXoaDuLieuTuDong, "numSoNgayXoaDuLieuTuDong");
+            numSoNgayXoaDuLieuTuDong.Maximum = new decimal(new int[] { -1662697472, 4656, 0, 0 });
+            numSoNgayXoaDuLieuTuDong.Minimum = new decimal(new int[] { 6, 0, 0, 0 });
+            numSoNgayXoaDuLieuTuDong.Name = "numSoNgayXoaDuLieuTuDong";
+            numSoNgayXoaDuLieuTuDong.Value = new decimal(new int[] { 7, 0, 0, 0 });
             // 
             // label11
             // 
-            resources.ApplyResources(this.label11, "label11");
-            this.label11.Name = "label11";
+            resources.ApplyResources(label11, "label11");
+            label11.Name = "label11";
             // 
             // hdr_groupBox6
             // 
-            resources.ApplyResources(this.hdr_groupBox6, "hdr_groupBox6");
-            this.hdr_groupBox6.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(79)))), ((int)(((byte)(159)))));
-            this.hdr_groupBox6.Name = "hdr_groupBox6";
+            resources.ApplyResources(hdr_groupBox6, "hdr_groupBox6");
+            hdr_groupBox6.ForeColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            hdr_groupBox6.Name = "hdr_groupBox6";
             // 
             // line_groupBox6
             // 
-            this.line_groupBox6.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(213)))), ((int)(((byte)(216)))), ((int)(((byte)(222)))));
-            resources.ApplyResources(this.line_groupBox6, "line_groupBox6");
-            this.line_groupBox6.Name = "line_groupBox6";
+            line_groupBox6.BackColor = System.Drawing.Color.FromArgb(213, 216, 222);
+            resources.ApplyResources(line_groupBox6, "line_groupBox6");
+            line_groupBox6.Name = "line_groupBox6";
             // 
             // groupBox11
             // 
-            this.groupBox11.Controls.Add(this.label4);
-            this.groupBox11.Controls.Add(this.label5);
-            this.groupBox11.Controls.Add(this.numSoKMCanhBaoHienThi);
-            this.groupBox11.Controls.Add(this.numSoKMXuLyHienThi);
-            this.groupBox11.Controls.Add(this.hdr_groupBox11);
-            this.groupBox11.Controls.Add(this.line_groupBox11);
-            resources.ApplyResources(this.groupBox11, "groupBox11");
-            this.groupBox11.Name = "groupBox11";
+            groupBox11.Controls.Add(label4);
+            groupBox11.Controls.Add(label5);
+            groupBox11.Controls.Add(numSoKMCanhBaoHienThi);
+            groupBox11.Controls.Add(numSoKMXuLyHienThi);
+            groupBox11.Controls.Add(hdr_groupBox11);
+            groupBox11.Controls.Add(line_groupBox11);
+            resources.ApplyResources(groupBox11, "groupBox11");
+            groupBox11.Name = "groupBox11";
             // 
             // label4
             // 
-            resources.ApplyResources(this.label4, "label4");
-            this.label4.ForeColor = System.Drawing.Color.Black;
-            this.label4.Name = "label4";
+            resources.ApplyResources(label4, "label4");
+            label4.ForeColor = System.Drawing.Color.Black;
+            label4.Name = "label4";
             // 
             // label5
             // 
-            resources.ApplyResources(this.label5, "label5");
-            this.label5.ForeColor = System.Drawing.Color.Black;
-            this.label5.Name = "label5";
+            resources.ApplyResources(label5, "label5");
+            label5.ForeColor = System.Drawing.Color.Black;
+            label5.Name = "label5";
             // 
             // numSoKMCanhBaoHienThi
             // 
-            resources.ApplyResources(this.numSoKMCanhBaoHienThi, "numSoKMCanhBaoHienThi");
-            this.numSoKMCanhBaoHienThi.ForeColor = System.Drawing.Color.Black;
-            this.numSoKMCanhBaoHienThi.Maximum = new decimal(new int[] {
-            -159383552,
-            46653770,
-            5421,
-            0});
-            this.numSoKMCanhBaoHienThi.Name = "numSoKMCanhBaoHienThi";
-            this.numSoKMCanhBaoHienThi.Value = new decimal(new int[] {
-            60,
-            0,
-            0,
-            0});
+            resources.ApplyResources(numSoKMCanhBaoHienThi, "numSoKMCanhBaoHienThi");
+            numSoKMCanhBaoHienThi.ForeColor = System.Drawing.Color.Black;
+            numSoKMCanhBaoHienThi.Maximum = new decimal(new int[] { -159383552, 46653770, 5421, 0 });
+            numSoKMCanhBaoHienThi.Name = "numSoKMCanhBaoHienThi";
+            numSoKMCanhBaoHienThi.Value = new decimal(new int[] { 60, 0, 0, 0 });
             // 
             // numSoKMXuLyHienThi
             // 
-            resources.ApplyResources(this.numSoKMXuLyHienThi, "numSoKMXuLyHienThi");
-            this.numSoKMXuLyHienThi.ForeColor = System.Drawing.Color.Black;
-            this.numSoKMXuLyHienThi.Maximum = new decimal(new int[] {
-            -159383552,
-            46653770,
-            5421,
-            0});
-            this.numSoKMXuLyHienThi.Name = "numSoKMXuLyHienThi";
-            this.numSoKMXuLyHienThi.Value = new decimal(new int[] {
-            60,
-            0,
-            0,
-            0});
+            resources.ApplyResources(numSoKMXuLyHienThi, "numSoKMXuLyHienThi");
+            numSoKMXuLyHienThi.ForeColor = System.Drawing.Color.Black;
+            numSoKMXuLyHienThi.Maximum = new decimal(new int[] { -159383552, 46653770, 5421, 0 });
+            numSoKMXuLyHienThi.Name = "numSoKMXuLyHienThi";
+            numSoKMXuLyHienThi.Value = new decimal(new int[] { 60, 0, 0, 0 });
             // 
             // hdr_groupBox11
             // 
-            resources.ApplyResources(this.hdr_groupBox11, "hdr_groupBox11");
-            this.hdr_groupBox11.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(79)))), ((int)(((byte)(159)))));
-            this.hdr_groupBox11.Name = "hdr_groupBox11";
+            resources.ApplyResources(hdr_groupBox11, "hdr_groupBox11");
+            hdr_groupBox11.ForeColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            hdr_groupBox11.Name = "hdr_groupBox11";
             // 
             // line_groupBox11
             // 
-            this.line_groupBox11.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(213)))), ((int)(((byte)(216)))), ((int)(((byte)(222)))));
-            resources.ApplyResources(this.line_groupBox11, "line_groupBox11");
-            this.line_groupBox11.Name = "line_groupBox11";
+            line_groupBox11.BackColor = System.Drawing.Color.FromArgb(213, 216, 222);
+            resources.ApplyResources(line_groupBox11, "line_groupBox11");
+            line_groupBox11.Name = "line_groupBox11";
             // 
             // groupBoxLuoiVideo
             // 
-            this.groupBoxLuoiVideo.Controls.Add(this.lblSoOLuoi);
-            this.groupBoxLuoiVideo.Controls.Add(this.numSoCotLuoi);
-            this.groupBoxLuoiVideo.Controls.Add(this.lblSoCotLuoi);
-            this.groupBoxLuoiVideo.Controls.Add(this.numSoHangLuoi);
-            this.groupBoxLuoiVideo.Controls.Add(this.lblSoHangLuoi);
-            this.groupBoxLuoiVideo.Controls.Add(this.hdr_groupBoxLuoiVideo);
-            this.groupBoxLuoiVideo.Controls.Add(this.line_groupBoxLuoiVideo);
-            resources.ApplyResources(this.groupBoxLuoiVideo, "groupBoxLuoiVideo");
-            this.groupBoxLuoiVideo.Name = "groupBoxLuoiVideo";
+            groupBoxLuoiVideo.Controls.Add(lblSoOLuoi);
+            groupBoxLuoiVideo.Controls.Add(numSoCotLuoi);
+            groupBoxLuoiVideo.Controls.Add(lblSoCotLuoi);
+            groupBoxLuoiVideo.Controls.Add(numSoHangLuoi);
+            groupBoxLuoiVideo.Controls.Add(lblSoHangLuoi);
+            groupBoxLuoiVideo.Controls.Add(hdr_groupBoxLuoiVideo);
+            groupBoxLuoiVideo.Controls.Add(line_groupBoxLuoiVideo);
+            resources.ApplyResources(groupBoxLuoiVideo, "groupBoxLuoiVideo");
+            groupBoxLuoiVideo.Name = "groupBoxLuoiVideo";
             // 
             // lblSoOLuoi
             // 
-            resources.ApplyResources(this.lblSoOLuoi, "lblSoOLuoi");
-            this.lblSoOLuoi.ForeColor = System.Drawing.SystemColors.GrayText;
-            this.lblSoOLuoi.Name = "lblSoOLuoi";
+            resources.ApplyResources(lblSoOLuoi, "lblSoOLuoi");
+            lblSoOLuoi.ForeColor = System.Drawing.SystemColors.GrayText;
+            lblSoOLuoi.Name = "lblSoOLuoi";
             // 
             // numSoCotLuoi
             // 
-            resources.ApplyResources(this.numSoCotLuoi, "numSoCotLuoi");
-            this.numSoCotLuoi.Maximum = new decimal(new int[] {
-            8,
-            0,
-            0,
-            0});
-            this.numSoCotLuoi.Minimum = new decimal(new int[] {
-            1,
-            0,
-            0,
-            0});
-            this.numSoCotLuoi.Name = "numSoCotLuoi";
-            this.numSoCotLuoi.Value = new decimal(new int[] {
-            2,
-            0,
-            0,
-            0});
-            this.numSoCotLuoi.ValueChanged += new System.EventHandler(this.numLuoiVideo_ValueChanged);
+            resources.ApplyResources(numSoCotLuoi, "numSoCotLuoi");
+            numSoCotLuoi.Maximum = new decimal(new int[] { 8, 0, 0, 0 });
+            numSoCotLuoi.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
+            numSoCotLuoi.Name = "numSoCotLuoi";
+            numSoCotLuoi.Value = new decimal(new int[] { 2, 0, 0, 0 });
+            numSoCotLuoi.ValueChanged += numLuoiVideo_ValueChanged;
             // 
             // lblSoCotLuoi
             // 
-            resources.ApplyResources(this.lblSoCotLuoi, "lblSoCotLuoi");
-            this.lblSoCotLuoi.ForeColor = System.Drawing.Color.Black;
-            this.lblSoCotLuoi.Name = "lblSoCotLuoi";
+            resources.ApplyResources(lblSoCotLuoi, "lblSoCotLuoi");
+            lblSoCotLuoi.ForeColor = System.Drawing.Color.Black;
+            lblSoCotLuoi.Name = "lblSoCotLuoi";
             // 
             // numSoHangLuoi
             // 
-            resources.ApplyResources(this.numSoHangLuoi, "numSoHangLuoi");
-            this.numSoHangLuoi.Maximum = new decimal(new int[] {
-            8,
-            0,
-            0,
-            0});
-            this.numSoHangLuoi.Minimum = new decimal(new int[] {
-            1,
-            0,
-            0,
-            0});
-            this.numSoHangLuoi.Name = "numSoHangLuoi";
-            this.numSoHangLuoi.Value = new decimal(new int[] {
-            5,
-            0,
-            0,
-            0});
-            this.numSoHangLuoi.ValueChanged += new System.EventHandler(this.numLuoiVideo_ValueChanged);
+            resources.ApplyResources(numSoHangLuoi, "numSoHangLuoi");
+            numSoHangLuoi.Maximum = new decimal(new int[] { 8, 0, 0, 0 });
+            numSoHangLuoi.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
+            numSoHangLuoi.Name = "numSoHangLuoi";
+            numSoHangLuoi.Value = new decimal(new int[] { 5, 0, 0, 0 });
+            numSoHangLuoi.ValueChanged += numLuoiVideo_ValueChanged;
             // 
             // lblSoHangLuoi
             // 
-            resources.ApplyResources(this.lblSoHangLuoi, "lblSoHangLuoi");
-            this.lblSoHangLuoi.ForeColor = System.Drawing.Color.Black;
-            this.lblSoHangLuoi.Name = "lblSoHangLuoi";
+            resources.ApplyResources(lblSoHangLuoi, "lblSoHangLuoi");
+            lblSoHangLuoi.ForeColor = System.Drawing.Color.Black;
+            lblSoHangLuoi.Name = "lblSoHangLuoi";
             // 
             // hdr_groupBoxLuoiVideo
             // 
-            resources.ApplyResources(this.hdr_groupBoxLuoiVideo, "hdr_groupBoxLuoiVideo");
-            this.hdr_groupBoxLuoiVideo.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(79)))), ((int)(((byte)(159)))));
-            this.hdr_groupBoxLuoiVideo.Name = "hdr_groupBoxLuoiVideo";
+            resources.ApplyResources(hdr_groupBoxLuoiVideo, "hdr_groupBoxLuoiVideo");
+            hdr_groupBoxLuoiVideo.ForeColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            hdr_groupBoxLuoiVideo.Name = "hdr_groupBoxLuoiVideo";
             // 
             // line_groupBoxLuoiVideo
             // 
-            this.line_groupBoxLuoiVideo.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(213)))), ((int)(((byte)(216)))), ((int)(((byte)(222)))));
-            resources.ApplyResources(this.line_groupBoxLuoiVideo, "line_groupBoxLuoiVideo");
-            this.line_groupBoxLuoiVideo.Name = "line_groupBoxLuoiVideo";
+            line_groupBoxLuoiVideo.BackColor = System.Drawing.Color.FromArgb(213, 216, 222);
+            resources.ApplyResources(line_groupBoxLuoiVideo, "line_groupBoxLuoiVideo");
+            line_groupBoxLuoiVideo.Name = "line_groupBoxLuoiVideo";
             // 
             // groupBox10
             // 
-            this.groupBox10.Controls.Add(this.panel1);
-            this.groupBox10.Controls.Add(this.panel6);
-            this.groupBox10.Controls.Add(this.btnMacDinh);
-            this.groupBox10.Controls.Add(this.panel7);
-            this.groupBox10.Controls.Add(this.panel8);
-            this.groupBox10.Controls.Add(this.hdr_groupBox10);
-            this.groupBox10.Controls.Add(this.line_groupBox10);
-            this.groupBox10.Controls.Add(this.panelMapPlate);
-            resources.ApplyResources(this.groupBox10, "groupBox10");
-            this.groupBox10.Name = "groupBox10";
+            groupBox10.Controls.Add(panel1);
+            groupBox10.Controls.Add(panel6);
+            groupBox10.Controls.Add(btnMacDinh);
+            groupBox10.Controls.Add(panel7);
+            groupBox10.Controls.Add(panel8);
+            groupBox10.Controls.Add(hdr_groupBox10);
+            groupBox10.Controls.Add(line_groupBox10);
+            groupBox10.Controls.Add(panelMapPlate);
+            resources.ApplyResources(groupBox10, "groupBox10");
+            groupBox10.Name = "groupBox10";
             // 
             // panel1
             // 
-            this.panel1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panel1.Controls.Add(this.label75);
-            this.panel1.Controls.Add(this.numValDamDong);
-            resources.ApplyResources(this.panel1, "panel1");
-            this.panel1.Name = "panel1";
+            panel1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            panel1.Controls.Add(label75);
+            panel1.Controls.Add(numValDamDong);
+            resources.ApplyResources(panel1, "panel1");
+            panel1.Name = "panel1";
             // 
             // label75
             // 
-            this.label75.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(79)))), ((int)(((byte)(159)))));
-            resources.ApplyResources(this.label75, "label75");
-            this.label75.ForeColor = System.Drawing.Color.White;
-            this.label75.Name = "label75";
+            label75.BackColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            resources.ApplyResources(label75, "label75");
+            label75.ForeColor = System.Drawing.Color.White;
+            label75.Name = "label75";
             // 
             // numValDamDong
             // 
-            this.numValDamDong.DecimalPlaces = 2;
-            resources.ApplyResources(this.numValDamDong, "numValDamDong");
-            this.numValDamDong.ForeColor = System.Drawing.Color.Black;
-            this.numValDamDong.Name = "numValDamDong";
-            this.numValDamDong.Value = new decimal(new int[] {
-            45,
-            0,
-            0,
-            0});
+            numValDamDong.DecimalPlaces = 2;
+            resources.ApplyResources(numValDamDong, "numValDamDong");
+            numValDamDong.ForeColor = System.Drawing.Color.Black;
+            numValDamDong.Name = "numValDamDong";
+            numValDamDong.Value = new decimal(new int[] { 45, 0, 0, 0 });
             // 
             // panel6
             // 
-            this.panel6.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panel6.Controls.Add(this.numValCamera);
-            this.panel6.Controls.Add(this.label55);
-            resources.ApplyResources(this.panel6, "panel6");
-            this.panel6.Name = "panel6";
+            panel6.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            panel6.Controls.Add(numValCamera);
+            panel6.Controls.Add(label55);
+            resources.ApplyResources(panel6, "panel6");
+            panel6.Name = "panel6";
             // 
             // numValCamera
             // 
-            this.numValCamera.DecimalPlaces = 2;
-            resources.ApplyResources(this.numValCamera, "numValCamera");
-            this.numValCamera.ForeColor = System.Drawing.Color.Black;
-            this.numValCamera.Maximum = new decimal(new int[] {
-            10000,
-            0,
-            0,
-            0});
-            this.numValCamera.Name = "numValCamera";
-            this.numValCamera.Value = new decimal(new int[] {
-            2643,
-            0,
-            0,
-            131072});
-            this.numValCamera.ValueChanged += new System.EventHandler(this.numValCamera_ValueChanged);
+            numValCamera.DecimalPlaces = 2;
+            resources.ApplyResources(numValCamera, "numValCamera");
+            numValCamera.ForeColor = System.Drawing.Color.Black;
+            numValCamera.Maximum = new decimal(new int[] { 10000, 0, 0, 0 });
+            numValCamera.Name = "numValCamera";
+            numValCamera.Value = new decimal(new int[] { 2643, 0, 0, 131072 });
+            numValCamera.ValueChanged += numValCamera_ValueChanged;
             // 
             // label55
             // 
-            this.label55.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(79)))), ((int)(((byte)(159)))));
-            resources.ApplyResources(this.label55, "label55");
-            this.label55.ForeColor = System.Drawing.Color.White;
-            this.label55.Name = "label55";
+            label55.BackColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            resources.ApplyResources(label55, "label55");
+            label55.ForeColor = System.Drawing.Color.White;
+            label55.Name = "label55";
             // 
             // btnMacDinh
             // 
-            resources.ApplyResources(this.btnMacDinh, "btnMacDinh");
-            this.btnMacDinh.Name = "btnMacDinh";
-            this.btnMacDinh.UseVisualStyleBackColor = true;
-            this.btnMacDinh.Click += new System.EventHandler(this.btnMacDinh_Click);
+            resources.ApplyResources(btnMacDinh, "btnMacDinh");
+            btnMacDinh.Name = "btnMacDinh";
+            btnMacDinh.UseVisualStyleBackColor = true;
+            btnMacDinh.Click += btnMacDinh_Click;
             // 
             // panel7
             // 
-            this.panel7.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panel7.Controls.Add(this.numValDoiTuong);
-            this.panel7.Controls.Add(this.label60);
-            resources.ApplyResources(this.panel7, "panel7");
-            this.panel7.Name = "panel7";
+            panel7.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            panel7.Controls.Add(numValDoiTuong);
+            panel7.Controls.Add(label60);
+            resources.ApplyResources(panel7, "panel7");
+            panel7.Name = "panel7";
             // 
             // numValDoiTuong
             // 
-            this.numValDoiTuong.DecimalPlaces = 2;
-            resources.ApplyResources(this.numValDoiTuong, "numValDoiTuong");
-            this.numValDoiTuong.ForeColor = System.Drawing.Color.Black;
-            this.numValDoiTuong.Maximum = new decimal(new int[] {
-            10000,
-            0,
-            0,
-            0});
-            this.numValDoiTuong.Name = "numValDoiTuong";
-            this.numValDoiTuong.Value = new decimal(new int[] {
-            2011,
-            0,
-            0,
-            131072});
+            numValDoiTuong.DecimalPlaces = 2;
+            resources.ApplyResources(numValDoiTuong, "numValDoiTuong");
+            numValDoiTuong.ForeColor = System.Drawing.Color.Black;
+            numValDoiTuong.Maximum = new decimal(new int[] { 10000, 0, 0, 0 });
+            numValDoiTuong.Name = "numValDoiTuong";
+            numValDoiTuong.Value = new decimal(new int[] { 2011, 0, 0, 131072 });
             // 
             // label60
             // 
-            this.label60.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(79)))), ((int)(((byte)(159)))));
-            resources.ApplyResources(this.label60, "label60");
-            this.label60.ForeColor = System.Drawing.Color.White;
-            this.label60.Name = "label60";
+            label60.BackColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            resources.ApplyResources(label60, "label60");
+            label60.ForeColor = System.Drawing.Color.White;
+            label60.Name = "label60";
             // 
             // panel8
             // 
-            this.panel8.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panel8.Controls.Add(this.numValKhuonMat);
-            this.panel8.Controls.Add(this.label61);
-            resources.ApplyResources(this.panel8, "panel8");
-            this.panel8.Name = "panel8";
+            panel8.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            panel8.Controls.Add(numValKhuonMat);
+            panel8.Controls.Add(label61);
+            resources.ApplyResources(panel8, "panel8");
+            panel8.Name = "panel8";
             // 
             // numValKhuonMat
             // 
-            this.numValKhuonMat.DecimalPlaces = 2;
-            resources.ApplyResources(this.numValKhuonMat, "numValKhuonMat");
-            this.numValKhuonMat.ForeColor = System.Drawing.Color.Black;
-            this.numValKhuonMat.Name = "numValKhuonMat";
-            this.numValKhuonMat.Value = new decimal(new int[] {
-            45,
-            0,
-            0,
-            0});
+            numValKhuonMat.DecimalPlaces = 2;
+            resources.ApplyResources(numValKhuonMat, "numValKhuonMat");
+            numValKhuonMat.ForeColor = System.Drawing.Color.Black;
+            numValKhuonMat.Name = "numValKhuonMat";
+            numValKhuonMat.Value = new decimal(new int[] { 45, 0, 0, 0 });
             // 
             // label61
             // 
-            this.label61.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(79)))), ((int)(((byte)(159)))));
-            resources.ApplyResources(this.label61, "label61");
-            this.label61.ForeColor = System.Drawing.Color.White;
-            this.label61.Name = "label61";
+            label61.BackColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            resources.ApplyResources(label61, "label61");
+            label61.ForeColor = System.Drawing.Color.White;
+            label61.Name = "label61";
             // 
             // hdr_groupBox10
             // 
-            resources.ApplyResources(this.hdr_groupBox10, "hdr_groupBox10");
-            this.hdr_groupBox10.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(79)))), ((int)(((byte)(159)))));
-            this.hdr_groupBox10.Name = "hdr_groupBox10";
+            resources.ApplyResources(hdr_groupBox10, "hdr_groupBox10");
+            hdr_groupBox10.ForeColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            hdr_groupBox10.Name = "hdr_groupBox10";
             // 
             // line_groupBox10
             // 
-            this.line_groupBox10.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(213)))), ((int)(((byte)(216)))), ((int)(((byte)(222)))));
-            resources.ApplyResources(this.line_groupBox10, "line_groupBox10");
-            this.line_groupBox10.Name = "line_groupBox10";
+            line_groupBox10.BackColor = System.Drawing.Color.FromArgb(213, 216, 222);
+            resources.ApplyResources(line_groupBox10, "line_groupBox10");
+            line_groupBox10.Name = "line_groupBox10";
             // 
             // panelMapPlate
             // 
-            this.panelMapPlate.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panelMapPlate.Controls.Add(this.label62);
-            this.panelMapPlate.Controls.Add(this.numValBienSo);
-            resources.ApplyResources(this.panelMapPlate, "panelMapPlate");
-            this.panelMapPlate.Name = "panelMapPlate";
+            panelMapPlate.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            panelMapPlate.Controls.Add(label62);
+            panelMapPlate.Controls.Add(numValBienSo);
+            resources.ApplyResources(panelMapPlate, "panelMapPlate");
+            panelMapPlate.Name = "panelMapPlate";
             // 
             // label62
             // 
-            this.label62.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(79)))), ((int)(((byte)(159)))));
-            resources.ApplyResources(this.label62, "label62");
-            this.label62.ForeColor = System.Drawing.Color.White;
-            this.label62.Name = "label62";
+            label62.BackColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            resources.ApplyResources(label62, "label62");
+            label62.ForeColor = System.Drawing.Color.White;
+            label62.Name = "label62";
             // 
             // numValBienSo
             // 
-            this.numValBienSo.DecimalPlaces = 2;
-            resources.ApplyResources(this.numValBienSo, "numValBienSo");
-            this.numValBienSo.ForeColor = System.Drawing.Color.Black;
-            this.numValBienSo.Name = "numValBienSo";
-            this.numValBienSo.Value = new decimal(new int[] {
-            45,
-            0,
-            0,
-            0});
+            numValBienSo.DecimalPlaces = 2;
+            resources.ApplyResources(numValBienSo, "numValBienSo");
+            numValBienSo.ForeColor = System.Drawing.Color.Black;
+            numValBienSo.Name = "numValBienSo";
+            numValBienSo.Value = new decimal(new int[] { 45, 0, 0, 0 });
             // 
             // numGHSoHangDoiGuiDenAi
             // 
-            resources.ApplyResources(this.numGHSoHangDoiGuiDenAi, "numGHSoHangDoiGuiDenAi");
-            this.numGHSoHangDoiGuiDenAi.ForeColor = System.Drawing.Color.Black;
-            this.numGHSoHangDoiGuiDenAi.Maximum = new decimal(new int[] {
-            -159383552,
-            46653770,
-            5421,
-            0});
-            this.numGHSoHangDoiGuiDenAi.Name = "numGHSoHangDoiGuiDenAi";
-            this.numGHSoHangDoiGuiDenAi.Value = new decimal(new int[] {
-            1,
-            0,
-            0,
-            0});
+            resources.ApplyResources(numGHSoHangDoiGuiDenAi, "numGHSoHangDoiGuiDenAi");
+            numGHSoHangDoiGuiDenAi.ForeColor = System.Drawing.Color.Black;
+            numGHSoHangDoiGuiDenAi.Maximum = new decimal(new int[] { -159383552, 46653770, 5421, 0 });
+            numGHSoHangDoiGuiDenAi.Name = "numGHSoHangDoiGuiDenAi";
+            numGHSoHangDoiGuiDenAi.Value = new decimal(new int[] { 1, 0, 0, 0 });
             // 
             // label30
             // 
-            resources.ApplyResources(this.label30, "label30");
-            this.label30.ForeColor = System.Drawing.Color.Black;
-            this.label30.Name = "label30";
+            resources.ApplyResources(label30, "label30");
+            label30.ForeColor = System.Drawing.Color.Black;
+            label30.Name = "label30";
             // 
             // label28
             // 
-            resources.ApplyResources(this.label28, "label28");
-            this.label28.ForeColor = System.Drawing.Color.Black;
-            this.label28.Name = "label28";
+            resources.ApplyResources(label28, "label28");
+            label28.ForeColor = System.Drawing.Color.Black;
+            label28.Name = "label28";
             // 
             // numTGDemNguocCanhBao
             // 
-            resources.ApplyResources(this.numTGDemNguocCanhBao, "numTGDemNguocCanhBao");
-            this.numTGDemNguocCanhBao.ForeColor = System.Drawing.Color.Black;
-            this.numTGDemNguocCanhBao.Maximum = new decimal(new int[] {
-            -159383552,
-            46653770,
-            5421,
-            0});
-            this.numTGDemNguocCanhBao.Name = "numTGDemNguocCanhBao";
-            this.numTGDemNguocCanhBao.Value = new decimal(new int[] {
-            60,
-            0,
-            0,
-            0});
+            resources.ApplyResources(numTGDemNguocCanhBao, "numTGDemNguocCanhBao");
+            numTGDemNguocCanhBao.ForeColor = System.Drawing.Color.Black;
+            numTGDemNguocCanhBao.Maximum = new decimal(new int[] { -159383552, 46653770, 5421, 0 });
+            numTGDemNguocCanhBao.Name = "numTGDemNguocCanhBao";
+            numTGDemNguocCanhBao.Value = new decimal(new int[] { 60, 0, 0, 0 });
             // 
             // label29
             // 
-            resources.ApplyResources(this.label29, "label29");
-            this.label29.ForeColor = System.Drawing.Color.Black;
-            this.label29.Name = "label29";
+            resources.ApplyResources(label29, "label29");
+            label29.ForeColor = System.Drawing.Color.Black;
+            label29.Name = "label29";
             // 
             // chkPhatAmThanh
             // 
-            resources.ApplyResources(this.chkPhatAmThanh, "chkPhatAmThanh");
-            this.chkPhatAmThanh.ForeColor = System.Drawing.Color.Black;
-            this.chkPhatAmThanh.Name = "chkPhatAmThanh";
-            this.chkPhatAmThanh.UseVisualStyleBackColor = true;
+            resources.ApplyResources(chkPhatAmThanh, "chkPhatAmThanh");
+            chkPhatAmThanh.ForeColor = System.Drawing.Color.Black;
+            chkPhatAmThanh.Name = "chkPhatAmThanh";
+            chkPhatAmThanh.UseVisualStyleBackColor = true;
             // 
             // chkHienThiPopup
             // 
-            resources.ApplyResources(this.chkHienThiPopup, "chkHienThiPopup");
-            this.chkHienThiPopup.ForeColor = System.Drawing.Color.Black;
-            this.chkHienThiPopup.Name = "chkHienThiPopup";
-            this.chkHienThiPopup.UseVisualStyleBackColor = true;
+            resources.ApplyResources(chkHienThiPopup, "chkHienThiPopup");
+            chkHienThiPopup.ForeColor = System.Drawing.Color.Black;
+            chkHienThiPopup.Name = "chkHienThiPopup";
+            chkHienThiPopup.UseVisualStyleBackColor = true;
             // 
             // chkHienKemAnhDK
             // 
-            resources.ApplyResources(this.chkHienKemAnhDK, "chkHienKemAnhDK");
-            this.chkHienKemAnhDK.ForeColor = System.Drawing.Color.Black;
-            this.chkHienKemAnhDK.Name = "chkHienKemAnhDK";
-            this.chkHienKemAnhDK.UseVisualStyleBackColor = true;
+            resources.ApplyResources(chkHienKemAnhDK, "chkHienKemAnhDK");
+            chkHienKemAnhDK.ForeColor = System.Drawing.Color.Black;
+            chkHienKemAnhDK.Name = "chkHienKemAnhDK";
+            chkHienKemAnhDK.UseVisualStyleBackColor = true;
             // 
             // chkGomNhomDoiChieuKhac
             // 
-            resources.ApplyResources(this.chkGomNhomDoiChieuKhac, "chkGomNhomDoiChieuKhac");
-            this.chkGomNhomDoiChieuKhac.ForeColor = System.Drawing.Color.Black;
-            this.chkGomNhomDoiChieuKhac.Name = "chkGomNhomDoiChieuKhac";
-            this.chkGomNhomDoiChieuKhac.UseVisualStyleBackColor = true;
+            resources.ApplyResources(chkGomNhomDoiChieuKhac, "chkGomNhomDoiChieuKhac");
+            chkGomNhomDoiChieuKhac.ForeColor = System.Drawing.Color.Black;
+            chkGomNhomDoiChieuKhac.Name = "chkGomNhomDoiChieuKhac";
+            chkGomNhomDoiChieuKhac.UseVisualStyleBackColor = true;
             // 
             // chkCanhBaoFormat
             // 
-            resources.ApplyResources(this.chkCanhBaoFormat, "chkCanhBaoFormat");
-            this.chkCanhBaoFormat.ForeColor = System.Drawing.Color.Black;
-            this.chkCanhBaoFormat.Name = "chkCanhBaoFormat";
-            this.chkCanhBaoFormat.UseVisualStyleBackColor = true;
+            resources.ApplyResources(chkCanhBaoFormat, "chkCanhBaoFormat");
+            chkCanhBaoFormat.ForeColor = System.Drawing.Color.Black;
+            chkCanhBaoFormat.Name = "chkCanhBaoFormat";
+            chkCanhBaoFormat.UseVisualStyleBackColor = true;
             // 
             // chkGomNhomDoiChieuGiong
             // 
-            resources.ApplyResources(this.chkGomNhomDoiChieuGiong, "chkGomNhomDoiChieuGiong");
-            this.chkGomNhomDoiChieuGiong.ForeColor = System.Drawing.Color.Black;
-            this.chkGomNhomDoiChieuGiong.Name = "chkGomNhomDoiChieuGiong";
-            this.chkGomNhomDoiChieuGiong.UseVisualStyleBackColor = true;
+            resources.ApplyResources(chkGomNhomDoiChieuGiong, "chkGomNhomDoiChieuGiong");
+            chkGomNhomDoiChieuGiong.ForeColor = System.Drawing.Color.Black;
+            chkGomNhomDoiChieuGiong.Name = "chkGomNhomDoiChieuGiong";
+            chkGomNhomDoiChieuGiong.UseVisualStyleBackColor = true;
             // 
             // tabElasticSearch
             // 
-            this.tabElasticSearch.Controls.Add(this.tabPageSetting1);
-            this.tabElasticSearch.Controls.Add(this.tabDisplay);
-            this.tabElasticSearch.Controls.Add(this.tabStorage);
-            this.tabElasticSearch.Controls.Add(this.tabPage3);
-            this.tabElasticSearch.Controls.Add(this.tabVmsShare);
-            this.tabElasticSearch.Controls.Add(this.tabPageCompany);
-            resources.ApplyResources(this.tabElasticSearch, "tabElasticSearch");
-            this.tabElasticSearch.Name = "tabElasticSearch";
-            this.tabElasticSearch.SelectedIndex = 0;
-            this.tabElasticSearch.SelectedIndexChanged += new System.EventHandler(this.tabControl1_SelectedIndexChanged);
+            tabElasticSearch.Controls.Add(tabPageSetting1);
+            tabElasticSearch.Controls.Add(tabDisplay);
+            tabElasticSearch.Controls.Add(tabStorage);
+            tabElasticSearch.Controls.Add(tabPage3);
+            tabElasticSearch.Controls.Add(tabVmsShare);
+            tabElasticSearch.Controls.Add(tabPageCompany);
+            resources.ApplyResources(tabElasticSearch, "tabElasticSearch");
+            tabElasticSearch.Name = "tabElasticSearch";
+            tabElasticSearch.SelectedIndex = 0;
+            tabElasticSearch.SelectedIndexChanged += tabControl1_SelectedIndexChanged;
             // 
             // tabDisplay
             // 
-            this.tabDisplay.BackColor = System.Drawing.Color.White;
-            this.tabDisplay.Controls.Add(this.grpAlertDisplay);
-            this.tabDisplay.Controls.Add(this.groupBox11);
-            this.tabDisplay.Controls.Add(this.groupBoxLuoiVideo);
-            this.tabDisplay.Controls.Add(this.groupBox10);
-            resources.ApplyResources(this.tabDisplay, "tabDisplay");
-            this.tabDisplay.Name = "tabDisplay";
+            tabDisplay.BackColor = System.Drawing.Color.White;
+            tabDisplay.Controls.Add(grpAlertDisplay);
+            tabDisplay.Controls.Add(groupBox11);
+            tabDisplay.Controls.Add(groupBoxLuoiVideo);
+            tabDisplay.Controls.Add(groupBox10);
+            resources.ApplyResources(tabDisplay, "tabDisplay");
+            tabDisplay.Name = "tabDisplay";
             // 
             // grpAlertDisplay
             // 
-            this.grpAlertDisplay.Controls.Add(this.hdr_grpAlertDisplay);
-            this.grpAlertDisplay.Controls.Add(this.line_grpAlertDisplay);
-            this.grpAlertDisplay.Controls.Add(this.label28);
-            this.grpAlertDisplay.Controls.Add(this.numTGDemNguocCanhBao);
-            this.grpAlertDisplay.Controls.Add(this.label29);
-            this.grpAlertDisplay.Controls.Add(this.chkHienThiPopup);
-            this.grpAlertDisplay.Controls.Add(this.chkPhatAmThanh);
-            this.grpAlertDisplay.Controls.Add(this.btnTestSound);
-            this.grpAlertDisplay.Controls.Add(this.txtAmThanhCanhBao);
-            this.grpAlertDisplay.Controls.Add(this.btnChonAmThanh);
-            resources.ApplyResources(this.grpAlertDisplay, "grpAlertDisplay");
-            this.grpAlertDisplay.Name = "grpAlertDisplay";
+            grpAlertDisplay.Controls.Add(hdr_grpAlertDisplay);
+            grpAlertDisplay.Controls.Add(line_grpAlertDisplay);
+            grpAlertDisplay.Controls.Add(label28);
+            grpAlertDisplay.Controls.Add(numTGDemNguocCanhBao);
+            grpAlertDisplay.Controls.Add(label29);
+            grpAlertDisplay.Controls.Add(chkHienThiPopup);
+            grpAlertDisplay.Controls.Add(chkPhatAmThanh);
+            grpAlertDisplay.Controls.Add(btnTestSound);
+            grpAlertDisplay.Controls.Add(txtAmThanhCanhBao);
+            grpAlertDisplay.Controls.Add(btnChonAmThanh);
+            resources.ApplyResources(grpAlertDisplay, "grpAlertDisplay");
+            grpAlertDisplay.Name = "grpAlertDisplay";
             // 
             // hdr_grpAlertDisplay
             // 
-            resources.ApplyResources(this.hdr_grpAlertDisplay, "hdr_grpAlertDisplay");
-            this.hdr_grpAlertDisplay.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(79)))), ((int)(((byte)(159)))));
-            this.hdr_grpAlertDisplay.Name = "hdr_grpAlertDisplay";
+            resources.ApplyResources(hdr_grpAlertDisplay, "hdr_grpAlertDisplay");
+            hdr_grpAlertDisplay.ForeColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            hdr_grpAlertDisplay.Name = "hdr_grpAlertDisplay";
             // 
             // line_grpAlertDisplay
             // 
-            this.line_grpAlertDisplay.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(213)))), ((int)(((byte)(216)))), ((int)(((byte)(222)))));
-            resources.ApplyResources(this.line_grpAlertDisplay, "line_grpAlertDisplay");
-            this.line_grpAlertDisplay.Name = "line_grpAlertDisplay";
+            line_grpAlertDisplay.BackColor = System.Drawing.Color.FromArgb(213, 216, 222);
+            resources.ApplyResources(line_grpAlertDisplay, "line_grpAlertDisplay");
+            line_grpAlertDisplay.Name = "line_grpAlertDisplay";
             // 
             // tabPage3
             // 
-            this.tabPage3.BackColor = System.Drawing.Color.White;
-            this.tabPage3.Controls.Add(this.lblServiceSection);
-            this.tabPage3.Controls.Add(this.tabFeatures);
-            resources.ApplyResources(this.tabPage3, "tabPage3");
-            this.tabPage3.Name = "tabPage3";
+            tabPage3.BackColor = System.Drawing.Color.White;
+            tabPage3.Controls.Add(lblServiceSection);
+            tabPage3.Controls.Add(tabFeatures);
+            resources.ApplyResources(tabPage3, "tabPage3");
+            tabPage3.Name = "tabPage3";
             // 
             // lblServiceSection
             // 
-            resources.ApplyResources(this.lblServiceSection, "lblServiceSection");
-            this.lblServiceSection.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(79)))), ((int)(((byte)(159)))));
-            this.lblServiceSection.Name = "lblServiceSection";
+            resources.ApplyResources(lblServiceSection, "lblServiceSection");
+            lblServiceSection.ForeColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            lblServiceSection.Name = "lblServiceSection";
             // 
             // tabFeatures
             // 
-            this.tabFeatures.Controls.Add(this.tabFace);
-            this.tabFeatures.Controls.Add(this.tabPlate);
-            this.tabFeatures.Controls.Add(this.tabFireSmoke);
-            this.tabFeatures.Controls.Add(this.tabWeapon);
-            this.tabFeatures.Controls.Add(this.tabCrowd);
-            this.tabFeatures.Controls.Add(this.tabRestrictedArea);
-            this.tabFeatures.Controls.Add(this.tabFall);
-            this.tabFeatures.Controls.Add(this.tabFight);
-            this.tabFeatures.Controls.Add(this.tabLeftPosition);
-            this.tabFeatures.Controls.Add(this.tabCameraTamper);
-            this.tabFeatures.Controls.Add(this.tabPar);
-            resources.ApplyResources(this.tabFeatures, "tabFeatures");
-            this.tabFeatures.Name = "tabFeatures";
-            this.tabFeatures.SelectedIndex = 0;
+            tabFeatures.Controls.Add(tabFace);
+            tabFeatures.Controls.Add(tabPlate);
+            tabFeatures.Controls.Add(tabFireSmoke);
+            tabFeatures.Controls.Add(tabWeapon);
+            tabFeatures.Controls.Add(tabCrowd);
+            tabFeatures.Controls.Add(tabRestrictedArea);
+            tabFeatures.Controls.Add(tabFall);
+            tabFeatures.Controls.Add(tabFight);
+            tabFeatures.Controls.Add(tabLeftPosition);
+            tabFeatures.Controls.Add(tabCameraTamper);
+            tabFeatures.Controls.Add(tabPar);
+            resources.ApplyResources(tabFeatures, "tabFeatures");
+            tabFeatures.Name = "tabFeatures";
+            tabFeatures.SelectedIndex = 0;
             // 
             // tabFace
             // 
-            this.tabFace.BackColor = System.Drawing.Color.White;
-            this.tabFace.Controls.Add(this.groupBoxKM);
-            this.tabFace.Controls.Add(this.groupBoxRauKinh);
-            this.tabFace.Controls.Add(this.serviceHeaderFace);
-            this.tabFace.Controls.Add(this.groupBox14);
-            resources.ApplyResources(this.tabFace, "tabFace");
-            this.tabFace.Name = "tabFace";
+            tabFace.BackColor = System.Drawing.Color.White;
+            tabFace.Controls.Add(groupBoxKM);
+            tabFace.Controls.Add(groupBoxRauKinh);
+            tabFace.Controls.Add(serviceHeaderFace);
+            tabFace.Controls.Add(groupBox14);
+            resources.ApplyResources(tabFace, "tabFace");
+            tabFace.Name = "tabFace";
             // 
             // groupBoxKM
             // 
-            this.groupBoxKM.BackColor = System.Drawing.Color.White;
-            this.groupBoxKM.Controls.Add(this.lblSvcKM);
-            this.groupBoxKM.Controls.Add(this.txtAPIFaceIP);
-            this.groupBoxKM.Controls.Add(this.numAPIFacePort);
-            this.groupBoxKM.Controls.Add(this.txtAPIFaceKey);
-            this.groupBoxKM.Controls.Add(this.btnFaceKey);
-            this.groupBoxKM.Controls.Add(this.txtFacePath);
-            this.groupBoxKM.Controls.Add(this.btnBrowseFacePath);
-            resources.ApplyResources(this.groupBoxKM, "groupBoxKM");
-            this.groupBoxKM.Name = "groupBoxKM";
+            groupBoxKM.BackColor = System.Drawing.Color.White;
+            groupBoxKM.Controls.Add(lblSvcKM);
+            groupBoxKM.Controls.Add(txtAPIFaceIP);
+            groupBoxKM.Controls.Add(numAPIFacePort);
+            groupBoxKM.Controls.Add(txtAPIFaceKey);
+            groupBoxKM.Controls.Add(btnFaceKey);
+            groupBoxKM.Controls.Add(txtFacePath);
+            groupBoxKM.Controls.Add(btnBrowseFacePath);
+            resources.ApplyResources(groupBoxKM, "groupBoxKM");
+            groupBoxKM.Name = "groupBoxKM";
             // 
             // lblSvcKM
             // 
-            this.lblSvcKM.AutoEllipsis = true;
-            resources.ApplyResources(this.lblSvcKM, "lblSvcKM");
-            this.lblSvcKM.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(43)))), ((int)(((byte)(60)))));
-            this.lblSvcKM.Name = "lblSvcKM";
+            lblSvcKM.AutoEllipsis = true;
+            resources.ApplyResources(lblSvcKM, "lblSvcKM");
+            lblSvcKM.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
+            lblSvcKM.Name = "lblSvcKM";
             // 
             // txtAPIFaceIP
             // 
-            resources.ApplyResources(this.txtAPIFaceIP, "txtAPIFaceIP");
-            this.txtAPIFaceIP.Name = "txtAPIFaceIP";
+            resources.ApplyResources(txtAPIFaceIP, "txtAPIFaceIP");
+            txtAPIFaceIP.Name = "txtAPIFaceIP";
             // 
             // numAPIFacePort
             // 
-            resources.ApplyResources(this.numAPIFacePort, "numAPIFacePort");
-            this.numAPIFacePort.Maximum = new decimal(new int[] {
-            65535,
-            0,
-            0,
-            0});
-            this.numAPIFacePort.Name = "numAPIFacePort";
-            this.numAPIFacePort.Value = new decimal(new int[] {
-            50000,
-            0,
-            0,
-            0});
+            resources.ApplyResources(numAPIFacePort, "numAPIFacePort");
+            numAPIFacePort.Maximum = new decimal(new int[] { 65535, 0, 0, 0 });
+            numAPIFacePort.Name = "numAPIFacePort";
+            numAPIFacePort.Value = new decimal(new int[] { 50000, 0, 0, 0 });
             // 
             // txtAPIFaceKey
             // 
-            resources.ApplyResources(this.txtAPIFaceKey, "txtAPIFaceKey");
-            this.txtAPIFaceKey.Name = "txtAPIFaceKey";
-            this.txtAPIFaceKey.ReadOnly = true;
+            resources.ApplyResources(txtAPIFaceKey, "txtAPIFaceKey");
+            txtAPIFaceKey.Name = "txtAPIFaceKey";
+            txtAPIFaceKey.ReadOnly = true;
             // 
             // btnFaceKey
             // 
-            this.btnFaceKey.IconChar = FontAwesome.Sharp.IconChar.Key;
-            this.btnFaceKey.IconColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(102)))), ((int)(((byte)(204)))));
-            this.btnFaceKey.IconFont = FontAwesome.Sharp.IconFont.Auto;
-            this.btnFaceKey.IconSize = 16;
-            resources.ApplyResources(this.btnFaceKey, "btnFaceKey");
-            this.btnFaceKey.Name = "btnFaceKey";
-            this.btnFaceKey.UseVisualStyleBackColor = true;
-            this.btnFaceKey.Click += new System.EventHandler(this.btnFaceKey_Click);
+            btnFaceKey.IconChar = FontAwesome.Sharp.IconChar.Key;
+            btnFaceKey.IconColor = System.Drawing.Color.FromArgb(0, 102, 204);
+            btnFaceKey.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            btnFaceKey.IconSize = 16;
+            resources.ApplyResources(btnFaceKey, "btnFaceKey");
+            btnFaceKey.Name = "btnFaceKey";
+            btnFaceKey.UseVisualStyleBackColor = true;
+            btnFaceKey.Click += btnFaceKey_Click;
             // 
             // txtFacePath
             // 
-            resources.ApplyResources(this.txtFacePath, "txtFacePath");
-            this.txtFacePath.Name = "txtFacePath";
+            resources.ApplyResources(txtFacePath, "txtFacePath");
+            txtFacePath.Name = "txtFacePath";
             // 
             // btnBrowseFacePath
             // 
-            this.btnBrowseFacePath.IconChar = FontAwesome.Sharp.IconChar.FolderOpen;
-            this.btnBrowseFacePath.IconColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(102)))), ((int)(((byte)(204)))));
-            this.btnBrowseFacePath.IconFont = FontAwesome.Sharp.IconFont.Auto;
-            this.btnBrowseFacePath.IconSize = 16;
-            resources.ApplyResources(this.btnBrowseFacePath, "btnBrowseFacePath");
-            this.btnBrowseFacePath.Name = "btnBrowseFacePath";
-            this.btnBrowseFacePath.UseVisualStyleBackColor = true;
-            this.btnBrowseFacePath.Click += new System.EventHandler(this.btnBrowseFacePath_Click);
+            btnBrowseFacePath.IconChar = FontAwesome.Sharp.IconChar.FolderOpen;
+            btnBrowseFacePath.IconColor = System.Drawing.Color.FromArgb(0, 102, 204);
+            btnBrowseFacePath.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            btnBrowseFacePath.IconSize = 16;
+            resources.ApplyResources(btnBrowseFacePath, "btnBrowseFacePath");
+            btnBrowseFacePath.Name = "btnBrowseFacePath";
+            btnBrowseFacePath.UseVisualStyleBackColor = true;
+            btnBrowseFacePath.Click += btnBrowseFacePath_Click;
             // 
             // groupBoxRauKinh
             // 
-            this.groupBoxRauKinh.BackColor = System.Drawing.Color.White;
-            this.groupBoxRauKinh.Controls.Add(this.lblSvcEMO);
-            this.groupBoxRauKinh.Controls.Add(this.txtAPIFaceEmotionIP);
-            this.groupBoxRauKinh.Controls.Add(this.numAPIFaceEmotionPort);
-            this.groupBoxRauKinh.Controls.Add(this.txtAPIFaceEmotionKey);
-            this.groupBoxRauKinh.Controls.Add(this.btnFaceEmotionKey);
-            this.groupBoxRauKinh.Controls.Add(this.txtFaceEmotionPath);
-            this.groupBoxRauKinh.Controls.Add(this.btnBrowseEmotionPath);
-            resources.ApplyResources(this.groupBoxRauKinh, "groupBoxRauKinh");
-            this.groupBoxRauKinh.Name = "groupBoxRauKinh";
+            groupBoxRauKinh.BackColor = System.Drawing.Color.White;
+            groupBoxRauKinh.Controls.Add(lblSvcEMO);
+            groupBoxRauKinh.Controls.Add(txtAPIFaceEmotionIP);
+            groupBoxRauKinh.Controls.Add(numAPIFaceEmotionPort);
+            groupBoxRauKinh.Controls.Add(txtAPIFaceEmotionKey);
+            groupBoxRauKinh.Controls.Add(btnFaceEmotionKey);
+            groupBoxRauKinh.Controls.Add(txtFaceEmotionPath);
+            groupBoxRauKinh.Controls.Add(btnBrowseEmotionPath);
+            resources.ApplyResources(groupBoxRauKinh, "groupBoxRauKinh");
+            groupBoxRauKinh.Name = "groupBoxRauKinh";
             // 
             // lblSvcEMO
             // 
-            this.lblSvcEMO.AutoEllipsis = true;
-            resources.ApplyResources(this.lblSvcEMO, "lblSvcEMO");
-            this.lblSvcEMO.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(43)))), ((int)(((byte)(60)))));
-            this.lblSvcEMO.Name = "lblSvcEMO";
+            lblSvcEMO.AutoEllipsis = true;
+            resources.ApplyResources(lblSvcEMO, "lblSvcEMO");
+            lblSvcEMO.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
+            lblSvcEMO.Name = "lblSvcEMO";
             // 
             // txtAPIFaceEmotionIP
             // 
-            resources.ApplyResources(this.txtAPIFaceEmotionIP, "txtAPIFaceEmotionIP");
-            this.txtAPIFaceEmotionIP.Name = "txtAPIFaceEmotionIP";
+            resources.ApplyResources(txtAPIFaceEmotionIP, "txtAPIFaceEmotionIP");
+            txtAPIFaceEmotionIP.Name = "txtAPIFaceEmotionIP";
             // 
             // numAPIFaceEmotionPort
             // 
-            resources.ApplyResources(this.numAPIFaceEmotionPort, "numAPIFaceEmotionPort");
-            this.numAPIFaceEmotionPort.Maximum = new decimal(new int[] {
-            65535,
-            0,
-            0,
-            0});
-            this.numAPIFaceEmotionPort.Name = "numAPIFaceEmotionPort";
-            this.numAPIFaceEmotionPort.Value = new decimal(new int[] {
-            50000,
-            0,
-            0,
-            0});
+            resources.ApplyResources(numAPIFaceEmotionPort, "numAPIFaceEmotionPort");
+            numAPIFaceEmotionPort.Maximum = new decimal(new int[] { 65535, 0, 0, 0 });
+            numAPIFaceEmotionPort.Name = "numAPIFaceEmotionPort";
+            numAPIFaceEmotionPort.Value = new decimal(new int[] { 50000, 0, 0, 0 });
             // 
             // txtAPIFaceEmotionKey
             // 
-            resources.ApplyResources(this.txtAPIFaceEmotionKey, "txtAPIFaceEmotionKey");
-            this.txtAPIFaceEmotionKey.Name = "txtAPIFaceEmotionKey";
-            this.txtAPIFaceEmotionKey.ReadOnly = true;
+            resources.ApplyResources(txtAPIFaceEmotionKey, "txtAPIFaceEmotionKey");
+            txtAPIFaceEmotionKey.Name = "txtAPIFaceEmotionKey";
+            txtAPIFaceEmotionKey.ReadOnly = true;
             // 
             // btnFaceEmotionKey
             // 
-            this.btnFaceEmotionKey.IconChar = FontAwesome.Sharp.IconChar.Key;
-            this.btnFaceEmotionKey.IconColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(102)))), ((int)(((byte)(204)))));
-            this.btnFaceEmotionKey.IconFont = FontAwesome.Sharp.IconFont.Auto;
-            this.btnFaceEmotionKey.IconSize = 16;
-            resources.ApplyResources(this.btnFaceEmotionKey, "btnFaceEmotionKey");
-            this.btnFaceEmotionKey.Name = "btnFaceEmotionKey";
-            this.btnFaceEmotionKey.UseVisualStyleBackColor = true;
-            this.btnFaceEmotionKey.Click += new System.EventHandler(this.btnFaceEmotionKey_Click);
+            btnFaceEmotionKey.IconChar = FontAwesome.Sharp.IconChar.Key;
+            btnFaceEmotionKey.IconColor = System.Drawing.Color.FromArgb(0, 102, 204);
+            btnFaceEmotionKey.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            btnFaceEmotionKey.IconSize = 16;
+            resources.ApplyResources(btnFaceEmotionKey, "btnFaceEmotionKey");
+            btnFaceEmotionKey.Name = "btnFaceEmotionKey";
+            btnFaceEmotionKey.UseVisualStyleBackColor = true;
+            btnFaceEmotionKey.Click += btnFaceEmotionKey_Click;
             // 
             // txtFaceEmotionPath
             // 
-            resources.ApplyResources(this.txtFaceEmotionPath, "txtFaceEmotionPath");
-            this.txtFaceEmotionPath.Name = "txtFaceEmotionPath";
+            resources.ApplyResources(txtFaceEmotionPath, "txtFaceEmotionPath");
+            txtFaceEmotionPath.Name = "txtFaceEmotionPath";
             // 
             // btnBrowseEmotionPath
             // 
-            this.btnBrowseEmotionPath.IconChar = FontAwesome.Sharp.IconChar.FolderOpen;
-            this.btnBrowseEmotionPath.IconColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(102)))), ((int)(((byte)(204)))));
-            this.btnBrowseEmotionPath.IconFont = FontAwesome.Sharp.IconFont.Auto;
-            this.btnBrowseEmotionPath.IconSize = 16;
-            resources.ApplyResources(this.btnBrowseEmotionPath, "btnBrowseEmotionPath");
-            this.btnBrowseEmotionPath.Name = "btnBrowseEmotionPath";
-            this.btnBrowseEmotionPath.UseVisualStyleBackColor = true;
-            this.btnBrowseEmotionPath.Click += new System.EventHandler(this.btnBrowseEmotionPath_Click);
+            btnBrowseEmotionPath.IconChar = FontAwesome.Sharp.IconChar.FolderOpen;
+            btnBrowseEmotionPath.IconColor = System.Drawing.Color.FromArgb(0, 102, 204);
+            btnBrowseEmotionPath.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            btnBrowseEmotionPath.IconSize = 16;
+            resources.ApplyResources(btnBrowseEmotionPath, "btnBrowseEmotionPath");
+            btnBrowseEmotionPath.Name = "btnBrowseEmotionPath";
+            btnBrowseEmotionPath.UseVisualStyleBackColor = true;
+            btnBrowseEmotionPath.Click += btnBrowseEmotionPath_Click;
             // 
             // serviceHeaderFace
             // 
-            this.serviceHeaderFace.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(241)))), ((int)(((byte)(250)))));
-            resources.ApplyResources(this.serviceHeaderFace, "serviceHeaderFace");
-            this.serviceHeaderFace.Name = "serviceHeaderFace";
+            serviceHeaderFace.BackColor = System.Drawing.Color.FromArgb(235, 241, 250);
+            resources.ApplyResources(serviceHeaderFace, "serviceHeaderFace");
+            serviceHeaderFace.Name = "serviceHeaderFace";
             // 
             // groupBox14
             // 
-            this.groupBox14.Controls.Add(this.panelGioiHan);
-            this.groupBox14.Controls.Add(this.panelGioiHanDiemDoiChieu);
-            this.groupBox14.Controls.Add(this.chkTuoiGioiTinh);
-            this.groupBox14.Controls.Add(this.chkFaceEmotion);
-            this.groupBox14.Controls.Add(this.chkFaceKhauTrang);
-            this.groupBox14.Controls.Add(this.chkGomNhomDoiChieuGiong);
-            this.groupBox14.Controls.Add(this.chkGomNhomDoiChieuKhac);
-            this.groupBox14.Controls.Add(this.chkHienKemAnhDK);
-            this.groupBox14.Controls.Add(this.hdr_groupBox14);
-            this.groupBox14.Controls.Add(this.line_groupBox14);
-            resources.ApplyResources(this.groupBox14, "groupBox14");
-            this.groupBox14.Name = "groupBox14";
+            groupBox14.Controls.Add(panelGioiHan);
+            groupBox14.Controls.Add(panelGioiHanDiemDoiChieu);
+            groupBox14.Controls.Add(chkTuoiGioiTinh);
+            groupBox14.Controls.Add(chkFaceEmotion);
+            groupBox14.Controls.Add(chkFaceKhauTrang);
+            groupBox14.Controls.Add(chkGomNhomDoiChieuGiong);
+            groupBox14.Controls.Add(chkGomNhomDoiChieuKhac);
+            groupBox14.Controls.Add(chkHienKemAnhDK);
+            groupBox14.Controls.Add(hdr_groupBox14);
+            groupBox14.Controls.Add(line_groupBox14);
+            resources.ApplyResources(groupBox14, "groupBox14");
+            groupBox14.Name = "groupBox14";
             // 
             // panelGioiHan
             // 
-            this.panelGioiHan.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panelGioiHan.Controls.Add(this.lblScoreQuydoi);
-            this.panelGioiHan.Controls.Add(this.btnDiemMacDinh);
-            this.panelGioiHan.Controls.Add(this.lblNguongChinhXac);
-            this.panelGioiHan.Controls.Add(this.trackBar1);
-            this.panelGioiHan.Controls.Add(this.label43);
-            resources.ApplyResources(this.panelGioiHan, "panelGioiHan");
-            this.panelGioiHan.Name = "panelGioiHan";
+            panelGioiHan.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            panelGioiHan.Controls.Add(lblScoreQuydoi);
+            panelGioiHan.Controls.Add(btnDiemMacDinh);
+            panelGioiHan.Controls.Add(lblNguongChinhXac);
+            panelGioiHan.Controls.Add(trackBar1);
+            panelGioiHan.Controls.Add(label43);
+            resources.ApplyResources(panelGioiHan, "panelGioiHan");
+            panelGioiHan.Name = "panelGioiHan";
             // 
             // lblScoreQuydoi
             // 
-            resources.ApplyResources(this.lblScoreQuydoi, "lblScoreQuydoi");
-            this.lblScoreQuydoi.ForeColor = System.Drawing.Color.Red;
-            this.lblScoreQuydoi.Name = "lblScoreQuydoi";
+            resources.ApplyResources(lblScoreQuydoi, "lblScoreQuydoi");
+            lblScoreQuydoi.ForeColor = System.Drawing.Color.Red;
+            lblScoreQuydoi.Name = "lblScoreQuydoi";
             // 
             // btnDiemMacDinh
             // 
-            resources.ApplyResources(this.btnDiemMacDinh, "btnDiemMacDinh");
-            this.btnDiemMacDinh.Name = "btnDiemMacDinh";
-            this.btnDiemMacDinh.UseVisualStyleBackColor = true;
-            this.btnDiemMacDinh.Click += new System.EventHandler(this.btnDiemMacDinh_Click);
+            resources.ApplyResources(btnDiemMacDinh, "btnDiemMacDinh");
+            btnDiemMacDinh.Name = "btnDiemMacDinh";
+            btnDiemMacDinh.UseVisualStyleBackColor = true;
+            btnDiemMacDinh.Click += btnDiemMacDinh_Click;
             // 
             // lblNguongChinhXac
             // 
-            resources.ApplyResources(this.lblNguongChinhXac, "lblNguongChinhXac");
-            this.lblNguongChinhXac.ForeColor = System.Drawing.Color.Red;
-            this.lblNguongChinhXac.Name = "lblNguongChinhXac";
+            resources.ApplyResources(lblNguongChinhXac, "lblNguongChinhXac");
+            lblNguongChinhXac.ForeColor = System.Drawing.Color.Red;
+            lblNguongChinhXac.Name = "lblNguongChinhXac";
             // 
             // trackBar1
             // 
-            resources.ApplyResources(this.trackBar1, "trackBar1");
-            this.trackBar1.Maximum = 100;
-            this.trackBar1.Minimum = 50;
-            this.trackBar1.Name = "trackBar1";
-            this.trackBar1.Value = 55;
-            this.trackBar1.Scroll += new System.EventHandler(this.trackBar1_Scroll);
-            this.trackBar1.MouseUp += new System.Windows.Forms.MouseEventHandler(this.trackBar1_MouseUp);
+            resources.ApplyResources(trackBar1, "trackBar1");
+            trackBar1.Maximum = 100;
+            trackBar1.Minimum = 50;
+            trackBar1.Name = "trackBar1";
+            trackBar1.Value = 55;
+            trackBar1.Scroll += trackBar1_Scroll;
+            trackBar1.MouseUp += trackBar1_MouseUp;
             // 
             // label43
             // 
-            resources.ApplyResources(this.label43, "label43");
-            this.label43.Name = "label43";
+            resources.ApplyResources(label43, "label43");
+            label43.Name = "label43";
             // 
             // panelGioiHanDiemDoiChieu
             // 
-            this.panelGioiHanDiemDoiChieu.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panelGioiHanDiemDoiChieu.Controls.Add(this.numScoreGHGomNhomNguoiLa);
-            this.panelGioiHanDiemDoiChieu.Controls.Add(this.label8);
-            this.panelGioiHanDiemDoiChieu.Controls.Add(this.label39);
-            this.panelGioiHanDiemDoiChieu.Controls.Add(this.label42);
-            this.panelGioiHanDiemDoiChieu.Controls.Add(this.numNguongScoreThapNhat);
-            this.panelGioiHanDiemDoiChieu.Controls.Add(this.label40);
-            this.panelGioiHanDiemDoiChieu.Controls.Add(this.numNguongScoreCaoNhat);
-            resources.ApplyResources(this.panelGioiHanDiemDoiChieu, "panelGioiHanDiemDoiChieu");
-            this.panelGioiHanDiemDoiChieu.Name = "panelGioiHanDiemDoiChieu";
+            panelGioiHanDiemDoiChieu.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            panelGioiHanDiemDoiChieu.Controls.Add(numScoreGHGomNhomNguoiLa);
+            panelGioiHanDiemDoiChieu.Controls.Add(label8);
+            panelGioiHanDiemDoiChieu.Controls.Add(label39);
+            panelGioiHanDiemDoiChieu.Controls.Add(label42);
+            panelGioiHanDiemDoiChieu.Controls.Add(numNguongScoreThapNhat);
+            panelGioiHanDiemDoiChieu.Controls.Add(label40);
+            panelGioiHanDiemDoiChieu.Controls.Add(numNguongScoreCaoNhat);
+            resources.ApplyResources(panelGioiHanDiemDoiChieu, "panelGioiHanDiemDoiChieu");
+            panelGioiHanDiemDoiChieu.Name = "panelGioiHanDiemDoiChieu";
             // 
             // numScoreGHGomNhomNguoiLa
             // 
-            this.numScoreGHGomNhomNguoiLa.DecimalPlaces = 2;
-            resources.ApplyResources(this.numScoreGHGomNhomNguoiLa, "numScoreGHGomNhomNguoiLa");
-            this.numScoreGHGomNhomNguoiLa.ForeColor = System.Drawing.Color.Black;
-            this.numScoreGHGomNhomNguoiLa.Maximum = new decimal(new int[] {
-            80,
-            0,
-            0,
-            131072});
-            this.numScoreGHGomNhomNguoiLa.Name = "numScoreGHGomNhomNguoiLa";
-            this.numScoreGHGomNhomNguoiLa.Value = new decimal(new int[] {
-            68,
-            0,
-            0,
-            131072});
+            numScoreGHGomNhomNguoiLa.DecimalPlaces = 2;
+            resources.ApplyResources(numScoreGHGomNhomNguoiLa, "numScoreGHGomNhomNguoiLa");
+            numScoreGHGomNhomNguoiLa.ForeColor = System.Drawing.Color.Black;
+            numScoreGHGomNhomNguoiLa.Maximum = new decimal(new int[] { 80, 0, 0, 131072 });
+            numScoreGHGomNhomNguoiLa.Name = "numScoreGHGomNhomNguoiLa";
+            numScoreGHGomNhomNguoiLa.Value = new decimal(new int[] { 68, 0, 0, 131072 });
             // 
             // label8
             // 
-            resources.ApplyResources(this.label8, "label8");
-            this.label8.ForeColor = System.Drawing.Color.Black;
-            this.label8.Name = "label8";
+            resources.ApplyResources(label8, "label8");
+            label8.ForeColor = System.Drawing.Color.Black;
+            label8.Name = "label8";
             // 
             // label39
             // 
-            resources.ApplyResources(this.label39, "label39");
-            this.label39.ForeColor = System.Drawing.Color.Black;
-            this.label39.Name = "label39";
+            resources.ApplyResources(label39, "label39");
+            label39.ForeColor = System.Drawing.Color.Black;
+            label39.Name = "label39";
             // 
             // label42
             // 
-            resources.ApplyResources(this.label42, "label42");
-            this.label42.ForeColor = System.Drawing.Color.Black;
-            this.label42.Name = "label42";
+            resources.ApplyResources(label42, "label42");
+            label42.ForeColor = System.Drawing.Color.Black;
+            label42.Name = "label42";
             // 
             // numNguongScoreThapNhat
             // 
-            this.numNguongScoreThapNhat.DecimalPlaces = 2;
-            resources.ApplyResources(this.numNguongScoreThapNhat, "numNguongScoreThapNhat");
-            this.numNguongScoreThapNhat.ForeColor = System.Drawing.Color.Black;
-            this.numNguongScoreThapNhat.Maximum = new decimal(new int[] {
-            5,
-            0,
-            0,
-            65536});
-            this.numNguongScoreThapNhat.Name = "numNguongScoreThapNhat";
-            this.numNguongScoreThapNhat.Value = new decimal(new int[] {
-            45,
-            0,
-            0,
-            131072});
+            numNguongScoreThapNhat.DecimalPlaces = 2;
+            resources.ApplyResources(numNguongScoreThapNhat, "numNguongScoreThapNhat");
+            numNguongScoreThapNhat.ForeColor = System.Drawing.Color.Black;
+            numNguongScoreThapNhat.Maximum = new decimal(new int[] { 5, 0, 0, 65536 });
+            numNguongScoreThapNhat.Name = "numNguongScoreThapNhat";
+            numNguongScoreThapNhat.Value = new decimal(new int[] { 45, 0, 0, 131072 });
             // 
             // label40
             // 
-            resources.ApplyResources(this.label40, "label40");
-            this.label40.ForeColor = System.Drawing.Color.Black;
-            this.label40.Name = "label40";
+            resources.ApplyResources(label40, "label40");
+            label40.ForeColor = System.Drawing.Color.Black;
+            label40.Name = "label40";
             // 
             // numNguongScoreCaoNhat
             // 
-            this.numNguongScoreCaoNhat.DecimalPlaces = 2;
-            resources.ApplyResources(this.numNguongScoreCaoNhat, "numNguongScoreCaoNhat");
-            this.numNguongScoreCaoNhat.ForeColor = System.Drawing.Color.Black;
-            this.numNguongScoreCaoNhat.Maximum = new decimal(new int[] {
-            1,
-            0,
-            0,
-            0});
-            this.numNguongScoreCaoNhat.Minimum = new decimal(new int[] {
-            87,
-            0,
-            0,
-            131072});
-            this.numNguongScoreCaoNhat.Name = "numNguongScoreCaoNhat";
-            this.numNguongScoreCaoNhat.Value = new decimal(new int[] {
-            9,
-            0,
-            0,
-            65536});
+            numNguongScoreCaoNhat.DecimalPlaces = 2;
+            resources.ApplyResources(numNguongScoreCaoNhat, "numNguongScoreCaoNhat");
+            numNguongScoreCaoNhat.ForeColor = System.Drawing.Color.Black;
+            numNguongScoreCaoNhat.Maximum = new decimal(new int[] { 1, 0, 0, 0 });
+            numNguongScoreCaoNhat.Minimum = new decimal(new int[] { 87, 0, 0, 131072 });
+            numNguongScoreCaoNhat.Name = "numNguongScoreCaoNhat";
+            numNguongScoreCaoNhat.Value = new decimal(new int[] { 9, 0, 0, 65536 });
             // 
             // chkTuoiGioiTinh
             // 
-            resources.ApplyResources(this.chkTuoiGioiTinh, "chkTuoiGioiTinh");
-            this.chkTuoiGioiTinh.ForeColor = System.Drawing.Color.Black;
-            this.chkTuoiGioiTinh.Name = "chkTuoiGioiTinh";
-            this.chkTuoiGioiTinh.UseVisualStyleBackColor = true;
+            resources.ApplyResources(chkTuoiGioiTinh, "chkTuoiGioiTinh");
+            chkTuoiGioiTinh.ForeColor = System.Drawing.Color.Black;
+            chkTuoiGioiTinh.Name = "chkTuoiGioiTinh";
+            chkTuoiGioiTinh.UseVisualStyleBackColor = true;
             // 
             // chkFaceEmotion
             // 
-            resources.ApplyResources(this.chkFaceEmotion, "chkFaceEmotion");
-            this.chkFaceEmotion.ForeColor = System.Drawing.Color.Black;
-            this.chkFaceEmotion.Name = "chkFaceEmotion";
-            this.chkFaceEmotion.UseVisualStyleBackColor = true;
+            resources.ApplyResources(chkFaceEmotion, "chkFaceEmotion");
+            chkFaceEmotion.ForeColor = System.Drawing.Color.Black;
+            chkFaceEmotion.Name = "chkFaceEmotion";
+            chkFaceEmotion.UseVisualStyleBackColor = true;
             // 
             // chkFaceKhauTrang
             // 
-            resources.ApplyResources(this.chkFaceKhauTrang, "chkFaceKhauTrang");
-            this.chkFaceKhauTrang.ForeColor = System.Drawing.Color.Black;
-            this.chkFaceKhauTrang.Name = "chkFaceKhauTrang";
-            this.chkFaceKhauTrang.UseVisualStyleBackColor = true;
+            resources.ApplyResources(chkFaceKhauTrang, "chkFaceKhauTrang");
+            chkFaceKhauTrang.ForeColor = System.Drawing.Color.Black;
+            chkFaceKhauTrang.Name = "chkFaceKhauTrang";
+            chkFaceKhauTrang.UseVisualStyleBackColor = true;
             // 
             // hdr_groupBox14
             // 
-            resources.ApplyResources(this.hdr_groupBox14, "hdr_groupBox14");
-            this.hdr_groupBox14.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(79)))), ((int)(((byte)(159)))));
-            this.hdr_groupBox14.Name = "hdr_groupBox14";
+            resources.ApplyResources(hdr_groupBox14, "hdr_groupBox14");
+            hdr_groupBox14.ForeColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            hdr_groupBox14.Name = "hdr_groupBox14";
             // 
             // line_groupBox14
             // 
-            this.line_groupBox14.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(213)))), ((int)(((byte)(216)))), ((int)(((byte)(222)))));
-            resources.ApplyResources(this.line_groupBox14, "line_groupBox14");
-            this.line_groupBox14.Name = "line_groupBox14";
+            line_groupBox14.BackColor = System.Drawing.Color.FromArgb(213, 216, 222);
+            resources.ApplyResources(line_groupBox14, "line_groupBox14");
+            line_groupBox14.Name = "line_groupBox14";
             // 
             // tabPlate
             // 
-            this.tabPlate.BackColor = System.Drawing.Color.White;
-            this.tabPlate.Controls.Add(this.groupBoxBienSo);
-            this.tabPlate.Controls.Add(this.serviceHeaderPlate);
-            this.tabPlate.Controls.Add(this.grpPlateOptions);
-            resources.ApplyResources(this.tabPlate, "tabPlate");
-            this.tabPlate.Name = "tabPlate";
+            tabPlate.BackColor = System.Drawing.Color.White;
+            tabPlate.Controls.Add(groupBoxBienSo);
+            tabPlate.Controls.Add(serviceHeaderPlate);
+            tabPlate.Controls.Add(grpPlateOptions);
+            resources.ApplyResources(tabPlate, "tabPlate");
+            tabPlate.Name = "tabPlate";
             // 
             // groupBoxBienSo
             // 
-            this.groupBoxBienSo.BackColor = System.Drawing.Color.White;
-            this.groupBoxBienSo.Controls.Add(this.lblSvcPLATE);
-            this.groupBoxBienSo.Controls.Add(this.txtAPIBienSoIP);
-            this.groupBoxBienSo.Controls.Add(this.numAPIBienSoPort);
-            this.groupBoxBienSo.Controls.Add(this.txtAPIBienSoKey);
-            this.groupBoxBienSo.Controls.Add(this.btnBienSoKey);
-            this.groupBoxBienSo.Controls.Add(this.txtBienSoPath);
-            this.groupBoxBienSo.Controls.Add(this.btnBrowseBienSoPath);
-            resources.ApplyResources(this.groupBoxBienSo, "groupBoxBienSo");
-            this.groupBoxBienSo.Name = "groupBoxBienSo";
+            groupBoxBienSo.BackColor = System.Drawing.Color.White;
+            groupBoxBienSo.Controls.Add(lblSvcPLATE);
+            groupBoxBienSo.Controls.Add(txtAPIBienSoIP);
+            groupBoxBienSo.Controls.Add(numAPIBienSoPort);
+            groupBoxBienSo.Controls.Add(txtAPIBienSoKey);
+            groupBoxBienSo.Controls.Add(btnBienSoKey);
+            groupBoxBienSo.Controls.Add(txtBienSoPath);
+            groupBoxBienSo.Controls.Add(btnBrowseBienSoPath);
+            resources.ApplyResources(groupBoxBienSo, "groupBoxBienSo");
+            groupBoxBienSo.Name = "groupBoxBienSo";
             // 
             // lblSvcPLATE
             // 
-            this.lblSvcPLATE.AutoEllipsis = true;
-            resources.ApplyResources(this.lblSvcPLATE, "lblSvcPLATE");
-            this.lblSvcPLATE.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(43)))), ((int)(((byte)(60)))));
-            this.lblSvcPLATE.Name = "lblSvcPLATE";
+            lblSvcPLATE.AutoEllipsis = true;
+            resources.ApplyResources(lblSvcPLATE, "lblSvcPLATE");
+            lblSvcPLATE.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
+            lblSvcPLATE.Name = "lblSvcPLATE";
             // 
             // txtAPIBienSoIP
             // 
-            resources.ApplyResources(this.txtAPIBienSoIP, "txtAPIBienSoIP");
-            this.txtAPIBienSoIP.Name = "txtAPIBienSoIP";
+            resources.ApplyResources(txtAPIBienSoIP, "txtAPIBienSoIP");
+            txtAPIBienSoIP.Name = "txtAPIBienSoIP";
             // 
             // numAPIBienSoPort
             // 
-            resources.ApplyResources(this.numAPIBienSoPort, "numAPIBienSoPort");
-            this.numAPIBienSoPort.Maximum = new decimal(new int[] {
-            65535,
-            0,
-            0,
-            0});
-            this.numAPIBienSoPort.Name = "numAPIBienSoPort";
-            this.numAPIBienSoPort.Value = new decimal(new int[] {
-            50000,
-            0,
-            0,
-            0});
+            resources.ApplyResources(numAPIBienSoPort, "numAPIBienSoPort");
+            numAPIBienSoPort.Maximum = new decimal(new int[] { 65535, 0, 0, 0 });
+            numAPIBienSoPort.Name = "numAPIBienSoPort";
+            numAPIBienSoPort.Value = new decimal(new int[] { 50000, 0, 0, 0 });
             // 
             // txtAPIBienSoKey
             // 
-            resources.ApplyResources(this.txtAPIBienSoKey, "txtAPIBienSoKey");
-            this.txtAPIBienSoKey.Name = "txtAPIBienSoKey";
-            this.txtAPIBienSoKey.ReadOnly = true;
+            resources.ApplyResources(txtAPIBienSoKey, "txtAPIBienSoKey");
+            txtAPIBienSoKey.Name = "txtAPIBienSoKey";
+            txtAPIBienSoKey.ReadOnly = true;
             // 
             // btnBienSoKey
             // 
-            this.btnBienSoKey.IconChar = FontAwesome.Sharp.IconChar.Key;
-            this.btnBienSoKey.IconColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(102)))), ((int)(((byte)(204)))));
-            this.btnBienSoKey.IconFont = FontAwesome.Sharp.IconFont.Auto;
-            this.btnBienSoKey.IconSize = 16;
-            resources.ApplyResources(this.btnBienSoKey, "btnBienSoKey");
-            this.btnBienSoKey.Name = "btnBienSoKey";
-            this.btnBienSoKey.UseVisualStyleBackColor = true;
-            this.btnBienSoKey.Click += new System.EventHandler(this.btnBienSoKey_Click);
+            btnBienSoKey.IconChar = FontAwesome.Sharp.IconChar.Key;
+            btnBienSoKey.IconColor = System.Drawing.Color.FromArgb(0, 102, 204);
+            btnBienSoKey.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            btnBienSoKey.IconSize = 16;
+            resources.ApplyResources(btnBienSoKey, "btnBienSoKey");
+            btnBienSoKey.Name = "btnBienSoKey";
+            btnBienSoKey.UseVisualStyleBackColor = true;
+            btnBienSoKey.Click += btnBienSoKey_Click;
             // 
             // txtBienSoPath
             // 
-            resources.ApplyResources(this.txtBienSoPath, "txtBienSoPath");
-            this.txtBienSoPath.Name = "txtBienSoPath";
+            resources.ApplyResources(txtBienSoPath, "txtBienSoPath");
+            txtBienSoPath.Name = "txtBienSoPath";
             // 
             // btnBrowseBienSoPath
             // 
-            this.btnBrowseBienSoPath.IconChar = FontAwesome.Sharp.IconChar.FolderOpen;
-            this.btnBrowseBienSoPath.IconColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(102)))), ((int)(((byte)(204)))));
-            this.btnBrowseBienSoPath.IconFont = FontAwesome.Sharp.IconFont.Auto;
-            this.btnBrowseBienSoPath.IconSize = 16;
-            resources.ApplyResources(this.btnBrowseBienSoPath, "btnBrowseBienSoPath");
-            this.btnBrowseBienSoPath.Name = "btnBrowseBienSoPath";
-            this.btnBrowseBienSoPath.UseVisualStyleBackColor = true;
-            this.btnBrowseBienSoPath.Click += new System.EventHandler(this.btnBrowseBienSoPath_Click);
+            btnBrowseBienSoPath.IconChar = FontAwesome.Sharp.IconChar.FolderOpen;
+            btnBrowseBienSoPath.IconColor = System.Drawing.Color.FromArgb(0, 102, 204);
+            btnBrowseBienSoPath.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            btnBrowseBienSoPath.IconSize = 16;
+            resources.ApplyResources(btnBrowseBienSoPath, "btnBrowseBienSoPath");
+            btnBrowseBienSoPath.Name = "btnBrowseBienSoPath";
+            btnBrowseBienSoPath.UseVisualStyleBackColor = true;
+            btnBrowseBienSoPath.Click += btnBrowseBienSoPath_Click;
             // 
             // serviceHeaderPlate
             // 
-            this.serviceHeaderPlate.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(241)))), ((int)(((byte)(250)))));
-            resources.ApplyResources(this.serviceHeaderPlate, "serviceHeaderPlate");
-            this.serviceHeaderPlate.Name = "serviceHeaderPlate";
+            serviceHeaderPlate.BackColor = System.Drawing.Color.FromArgb(235, 241, 250);
+            resources.ApplyResources(serviceHeaderPlate, "serviceHeaderPlate");
+            serviceHeaderPlate.Name = "serviceHeaderPlate";
             // 
             // grpPlateOptions
             // 
-            this.grpPlateOptions.Controls.Add(this.hdr_grpPlateOptions);
-            this.grpPlateOptions.Controls.Add(this.line_grpPlateOptions);
-            this.grpPlateOptions.Controls.Add(this.chkCanhBaoFormat);
-            resources.ApplyResources(this.grpPlateOptions, "grpPlateOptions");
-            this.grpPlateOptions.Name = "grpPlateOptions";
+            grpPlateOptions.Controls.Add(hdr_grpPlateOptions);
+            grpPlateOptions.Controls.Add(line_grpPlateOptions);
+            grpPlateOptions.Controls.Add(chkCanhBaoFormat);
+            resources.ApplyResources(grpPlateOptions, "grpPlateOptions");
+            grpPlateOptions.Name = "grpPlateOptions";
             // 
             // hdr_grpPlateOptions
             // 
-            resources.ApplyResources(this.hdr_grpPlateOptions, "hdr_grpPlateOptions");
-            this.hdr_grpPlateOptions.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(79)))), ((int)(((byte)(159)))));
-            this.hdr_grpPlateOptions.Name = "hdr_grpPlateOptions";
+            resources.ApplyResources(hdr_grpPlateOptions, "hdr_grpPlateOptions");
+            hdr_grpPlateOptions.ForeColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            hdr_grpPlateOptions.Name = "hdr_grpPlateOptions";
             // 
             // line_grpPlateOptions
             // 
-            this.line_grpPlateOptions.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(213)))), ((int)(((byte)(216)))), ((int)(((byte)(222)))));
-            resources.ApplyResources(this.line_grpPlateOptions, "line_grpPlateOptions");
-            this.line_grpPlateOptions.Name = "line_grpPlateOptions";
+            line_grpPlateOptions.BackColor = System.Drawing.Color.FromArgb(213, 216, 222);
+            resources.ApplyResources(line_grpPlateOptions, "line_grpPlateOptions");
+            line_grpPlateOptions.Name = "line_grpPlateOptions";
             // 
             // tabFireSmoke
             // 
-            this.tabFireSmoke.BackColor = System.Drawing.Color.White;
-            this.tabFireSmoke.Controls.Add(this.groupBoxKhoiChayVuKhi);
-            this.tabFireSmoke.Controls.Add(this.serviceHeaderFireSmoke);
-            this.tabFireSmoke.Controls.Add(this.rowSigLIP);
-            this.tabFireSmoke.Controls.Add(this.lblSigLIPTestResult);
-            this.tabFireSmoke.Controls.Add(this.lblNoteFireSmoke);
-            resources.ApplyResources(this.tabFireSmoke, "tabFireSmoke");
-            this.tabFireSmoke.Name = "tabFireSmoke";
+            tabFireSmoke.BackColor = System.Drawing.Color.White;
+            tabFireSmoke.Controls.Add(groupBoxKhoiChayVuKhi);
+            tabFireSmoke.Controls.Add(serviceHeaderFireSmoke);
+            tabFireSmoke.Controls.Add(rowSigLIP);
+            tabFireSmoke.Controls.Add(lblSigLIPTestResult);
+            tabFireSmoke.Controls.Add(lblNoteFireSmoke);
+            resources.ApplyResources(tabFireSmoke, "tabFireSmoke");
+            tabFireSmoke.Name = "tabFireSmoke";
             // 
             // groupBoxKhoiChayVuKhi
             // 
-            this.groupBoxKhoiChayVuKhi.BackColor = System.Drawing.Color.White;
-            this.groupBoxKhoiChayVuKhi.Controls.Add(this.lblSvcWEAPON);
-            this.groupBoxKhoiChayVuKhi.Controls.Add(this.txtAPIVuKhiIP);
-            this.groupBoxKhoiChayVuKhi.Controls.Add(this.numAPIVuKhiPort);
-            this.groupBoxKhoiChayVuKhi.Controls.Add(this.txtAPIVuKhiKey);
-            this.groupBoxKhoiChayVuKhi.Controls.Add(this.btnVuKhiKey);
-            this.groupBoxKhoiChayVuKhi.Controls.Add(this.txtVuKhiPath);
-            this.groupBoxKhoiChayVuKhi.Controls.Add(this.btnBrowseVuKhiPath);
-            resources.ApplyResources(this.groupBoxKhoiChayVuKhi, "groupBoxKhoiChayVuKhi");
-            this.groupBoxKhoiChayVuKhi.Name = "groupBoxKhoiChayVuKhi";
+            groupBoxKhoiChayVuKhi.BackColor = System.Drawing.Color.White;
+            groupBoxKhoiChayVuKhi.Controls.Add(lblSvcWEAPON);
+            groupBoxKhoiChayVuKhi.Controls.Add(txtAPIVuKhiIP);
+            groupBoxKhoiChayVuKhi.Controls.Add(numAPIVuKhiPort);
+            groupBoxKhoiChayVuKhi.Controls.Add(txtAPIVuKhiKey);
+            groupBoxKhoiChayVuKhi.Controls.Add(btnVuKhiKey);
+            groupBoxKhoiChayVuKhi.Controls.Add(txtVuKhiPath);
+            groupBoxKhoiChayVuKhi.Controls.Add(btnBrowseVuKhiPath);
+            resources.ApplyResources(groupBoxKhoiChayVuKhi, "groupBoxKhoiChayVuKhi");
+            groupBoxKhoiChayVuKhi.Name = "groupBoxKhoiChayVuKhi";
             // 
             // lblSvcWEAPON
             // 
-            this.lblSvcWEAPON.AutoEllipsis = true;
-            resources.ApplyResources(this.lblSvcWEAPON, "lblSvcWEAPON");
-            this.lblSvcWEAPON.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(43)))), ((int)(((byte)(60)))));
-            this.lblSvcWEAPON.Name = "lblSvcWEAPON";
+            lblSvcWEAPON.AutoEllipsis = true;
+            resources.ApplyResources(lblSvcWEAPON, "lblSvcWEAPON");
+            lblSvcWEAPON.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
+            lblSvcWEAPON.Name = "lblSvcWEAPON";
             // 
             // txtAPIVuKhiIP
             // 
-            resources.ApplyResources(this.txtAPIVuKhiIP, "txtAPIVuKhiIP");
-            this.txtAPIVuKhiIP.Name = "txtAPIVuKhiIP";
+            resources.ApplyResources(txtAPIVuKhiIP, "txtAPIVuKhiIP");
+            txtAPIVuKhiIP.Name = "txtAPIVuKhiIP";
             // 
             // numAPIVuKhiPort
             // 
-            resources.ApplyResources(this.numAPIVuKhiPort, "numAPIVuKhiPort");
-            this.numAPIVuKhiPort.Maximum = new decimal(new int[] {
-            65535,
-            0,
-            0,
-            0});
-            this.numAPIVuKhiPort.Name = "numAPIVuKhiPort";
-            this.numAPIVuKhiPort.Value = new decimal(new int[] {
-            50000,
-            0,
-            0,
-            0});
+            resources.ApplyResources(numAPIVuKhiPort, "numAPIVuKhiPort");
+            numAPIVuKhiPort.Maximum = new decimal(new int[] { 65535, 0, 0, 0 });
+            numAPIVuKhiPort.Name = "numAPIVuKhiPort";
+            numAPIVuKhiPort.Value = new decimal(new int[] { 50000, 0, 0, 0 });
             // 
             // txtAPIVuKhiKey
             // 
-            resources.ApplyResources(this.txtAPIVuKhiKey, "txtAPIVuKhiKey");
-            this.txtAPIVuKhiKey.Name = "txtAPIVuKhiKey";
-            this.txtAPIVuKhiKey.ReadOnly = true;
+            resources.ApplyResources(txtAPIVuKhiKey, "txtAPIVuKhiKey");
+            txtAPIVuKhiKey.Name = "txtAPIVuKhiKey";
+            txtAPIVuKhiKey.ReadOnly = true;
             // 
             // btnVuKhiKey
             // 
-            this.btnVuKhiKey.IconChar = FontAwesome.Sharp.IconChar.Key;
-            this.btnVuKhiKey.IconColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(102)))), ((int)(((byte)(204)))));
-            this.btnVuKhiKey.IconFont = FontAwesome.Sharp.IconFont.Auto;
-            this.btnVuKhiKey.IconSize = 16;
-            resources.ApplyResources(this.btnVuKhiKey, "btnVuKhiKey");
-            this.btnVuKhiKey.Name = "btnVuKhiKey";
-            this.btnVuKhiKey.UseVisualStyleBackColor = true;
-            this.btnVuKhiKey.Click += new System.EventHandler(this.btnVuKhiKey_Click);
+            btnVuKhiKey.IconChar = FontAwesome.Sharp.IconChar.Key;
+            btnVuKhiKey.IconColor = System.Drawing.Color.FromArgb(0, 102, 204);
+            btnVuKhiKey.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            btnVuKhiKey.IconSize = 16;
+            resources.ApplyResources(btnVuKhiKey, "btnVuKhiKey");
+            btnVuKhiKey.Name = "btnVuKhiKey";
+            btnVuKhiKey.UseVisualStyleBackColor = true;
+            btnVuKhiKey.Click += btnVuKhiKey_Click;
             // 
             // txtVuKhiPath
             // 
-            resources.ApplyResources(this.txtVuKhiPath, "txtVuKhiPath");
-            this.txtVuKhiPath.Name = "txtVuKhiPath";
+            resources.ApplyResources(txtVuKhiPath, "txtVuKhiPath");
+            txtVuKhiPath.Name = "txtVuKhiPath";
             // 
             // btnBrowseVuKhiPath
             // 
-            this.btnBrowseVuKhiPath.IconChar = FontAwesome.Sharp.IconChar.FolderOpen;
-            this.btnBrowseVuKhiPath.IconColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(102)))), ((int)(((byte)(204)))));
-            this.btnBrowseVuKhiPath.IconFont = FontAwesome.Sharp.IconFont.Auto;
-            this.btnBrowseVuKhiPath.IconSize = 16;
-            resources.ApplyResources(this.btnBrowseVuKhiPath, "btnBrowseVuKhiPath");
-            this.btnBrowseVuKhiPath.Name = "btnBrowseVuKhiPath";
-            this.btnBrowseVuKhiPath.UseVisualStyleBackColor = true;
-            this.btnBrowseVuKhiPath.Click += new System.EventHandler(this.btnBrowseVuKhiPath_Click);
+            btnBrowseVuKhiPath.IconChar = FontAwesome.Sharp.IconChar.FolderOpen;
+            btnBrowseVuKhiPath.IconColor = System.Drawing.Color.FromArgb(0, 102, 204);
+            btnBrowseVuKhiPath.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            btnBrowseVuKhiPath.IconSize = 16;
+            resources.ApplyResources(btnBrowseVuKhiPath, "btnBrowseVuKhiPath");
+            btnBrowseVuKhiPath.Name = "btnBrowseVuKhiPath";
+            btnBrowseVuKhiPath.UseVisualStyleBackColor = true;
+            btnBrowseVuKhiPath.Click += btnBrowseVuKhiPath_Click;
             // 
             // serviceHeaderFireSmoke
             // 
-            this.serviceHeaderFireSmoke.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(241)))), ((int)(((byte)(250)))));
-            resources.ApplyResources(this.serviceHeaderFireSmoke, "serviceHeaderFireSmoke");
-            this.serviceHeaderFireSmoke.Name = "serviceHeaderFireSmoke";
+            serviceHeaderFireSmoke.BackColor = System.Drawing.Color.FromArgb(235, 241, 250);
+            resources.ApplyResources(serviceHeaderFireSmoke, "serviceHeaderFireSmoke");
+            serviceHeaderFireSmoke.Name = "serviceHeaderFireSmoke";
             // 
             // rowSigLIP
             // 
-            this.rowSigLIP.BackColor = System.Drawing.Color.White;
-            this.rowSigLIP.Controls.Add(this.lblSvcSigLIP);
-            this.rowSigLIP.Controls.Add(this.txtSigLIPIP);
-            this.rowSigLIP.Controls.Add(this.numSigLIPPort);
-            this.rowSigLIP.Controls.Add(this.txtSigLIPKey);
-            this.rowSigLIP.Controls.Add(this.btnSigLIPTest);
-            this.rowSigLIP.Controls.Add(this.txtSigLIPPath);
-            this.rowSigLIP.Controls.Add(this.btnBrowseSigLIPPath);
-            resources.ApplyResources(this.rowSigLIP, "rowSigLIP");
-            this.rowSigLIP.Name = "rowSigLIP";
+            rowSigLIP.BackColor = System.Drawing.Color.White;
+            rowSigLIP.Controls.Add(lblSvcSigLIP);
+            rowSigLIP.Controls.Add(txtSigLIPIP);
+            rowSigLIP.Controls.Add(numSigLIPPort);
+            rowSigLIP.Controls.Add(txtSigLIPKey);
+            rowSigLIP.Controls.Add(btnSigLIPTest);
+            rowSigLIP.Controls.Add(txtSigLIPPath);
+            rowSigLIP.Controls.Add(btnBrowseSigLIPPath);
+            resources.ApplyResources(rowSigLIP, "rowSigLIP");
+            rowSigLIP.Name = "rowSigLIP";
             // 
             // lblSvcSigLIP
             // 
-            this.lblSvcSigLIP.AutoEllipsis = true;
-            resources.ApplyResources(this.lblSvcSigLIP, "lblSvcSigLIP");
-            this.lblSvcSigLIP.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(43)))), ((int)(((byte)(60)))));
-            this.lblSvcSigLIP.Name = "lblSvcSigLIP";
+            lblSvcSigLIP.AutoEllipsis = true;
+            resources.ApplyResources(lblSvcSigLIP, "lblSvcSigLIP");
+            lblSvcSigLIP.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
+            lblSvcSigLIP.Name = "lblSvcSigLIP";
             // 
             // txtSigLIPIP
             // 
-            resources.ApplyResources(this.txtSigLIPIP, "txtSigLIPIP");
-            this.txtSigLIPIP.Name = "txtSigLIPIP";
+            resources.ApplyResources(txtSigLIPIP, "txtSigLIPIP");
+            txtSigLIPIP.Name = "txtSigLIPIP";
             // 
             // numSigLIPPort
             // 
-            resources.ApplyResources(this.numSigLIPPort, "numSigLIPPort");
-            this.numSigLIPPort.Maximum = new decimal(new int[] {
-            65535,
-            0,
-            0,
-            0});
-            this.numSigLIPPort.Name = "numSigLIPPort";
-            this.numSigLIPPort.Value = new decimal(new int[] {
-            8010,
-            0,
-            0,
-            0});
+            resources.ApplyResources(numSigLIPPort, "numSigLIPPort");
+            numSigLIPPort.Maximum = new decimal(new int[] { 65535, 0, 0, 0 });
+            numSigLIPPort.Name = "numSigLIPPort";
+            numSigLIPPort.Value = new decimal(new int[] { 8010, 0, 0, 0 });
             // 
             // txtSigLIPKey
             // 
-            resources.ApplyResources(this.txtSigLIPKey, "txtSigLIPKey");
-            this.txtSigLIPKey.Name = "txtSigLIPKey";
-            this.txtSigLIPKey.ReadOnly = true;
+            resources.ApplyResources(txtSigLIPKey, "txtSigLIPKey");
+            txtSigLIPKey.Name = "txtSigLIPKey";
+            txtSigLIPKey.ReadOnly = true;
             // 
             // btnSigLIPTest
             // 
-            this.btnSigLIPTest.IconChar = FontAwesome.Sharp.IconChar.Check;
-            this.btnSigLIPTest.IconColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(102)))), ((int)(((byte)(204)))));
-            this.btnSigLIPTest.IconFont = FontAwesome.Sharp.IconFont.Auto;
-            this.btnSigLIPTest.IconSize = 16;
-            resources.ApplyResources(this.btnSigLIPTest, "btnSigLIPTest");
-            this.btnSigLIPTest.Name = "btnSigLIPTest";
-            this.btnSigLIPTest.UseVisualStyleBackColor = true;
-            this.btnSigLIPTest.Click += new System.EventHandler(this.btnSigLIPTest_Click);
+            btnSigLIPTest.IconChar = FontAwesome.Sharp.IconChar.Check;
+            btnSigLIPTest.IconColor = System.Drawing.Color.FromArgb(0, 102, 204);
+            btnSigLIPTest.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            btnSigLIPTest.IconSize = 16;
+            resources.ApplyResources(btnSigLIPTest, "btnSigLIPTest");
+            btnSigLIPTest.Name = "btnSigLIPTest";
+            btnSigLIPTest.UseVisualStyleBackColor = true;
+            btnSigLIPTest.Click += btnSigLIPTest_Click;
             // 
             // txtSigLIPPath
             // 
-            resources.ApplyResources(this.txtSigLIPPath, "txtSigLIPPath");
-            this.txtSigLIPPath.Name = "txtSigLIPPath";
-            this.txtSigLIPPath.Enabled = false;
+            resources.ApplyResources(txtSigLIPPath, "txtSigLIPPath");
+            txtSigLIPPath.Name = "txtSigLIPPath";
             // 
             // btnBrowseSigLIPPath
             // 
-            this.btnBrowseSigLIPPath.IconChar = FontAwesome.Sharp.IconChar.FolderOpen;
-            this.btnBrowseSigLIPPath.IconColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(102)))), ((int)(((byte)(204)))));
-            this.btnBrowseSigLIPPath.IconFont = FontAwesome.Sharp.IconFont.Auto;
-            this.btnBrowseSigLIPPath.IconSize = 16;
-            resources.ApplyResources(this.btnBrowseSigLIPPath, "btnBrowseSigLIPPath");
-            this.btnBrowseSigLIPPath.Name = "btnBrowseSigLIPPath";
-            this.btnBrowseSigLIPPath.Enabled = false;
-            this.btnBrowseSigLIPPath.UseVisualStyleBackColor = true;
+            resources.ApplyResources(btnBrowseSigLIPPath, "btnBrowseSigLIPPath");
+            btnBrowseSigLIPPath.IconChar = FontAwesome.Sharp.IconChar.FolderOpen;
+            btnBrowseSigLIPPath.IconColor = System.Drawing.Color.FromArgb(0, 102, 204);
+            btnBrowseSigLIPPath.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            btnBrowseSigLIPPath.IconSize = 16;
+            btnBrowseSigLIPPath.Name = "btnBrowseSigLIPPath";
+            btnBrowseSigLIPPath.UseVisualStyleBackColor = true;
             // 
             // lblSigLIPTestResult
             // 
-            this.lblSigLIPTestResult.ForeColor = System.Drawing.SystemColors.GrayText;
-            resources.ApplyResources(this.lblSigLIPTestResult, "lblSigLIPTestResult");
-            this.lblSigLIPTestResult.Name = "lblSigLIPTestResult";
+            lblSigLIPTestResult.ForeColor = System.Drawing.SystemColors.GrayText;
+            resources.ApplyResources(lblSigLIPTestResult, "lblSigLIPTestResult");
+            lblSigLIPTestResult.Name = "lblSigLIPTestResult";
             // 
             // lblNoteFireSmoke
             // 
-            this.lblNoteFireSmoke.ForeColor = System.Drawing.SystemColors.GrayText;
-            resources.ApplyResources(this.lblNoteFireSmoke, "lblNoteFireSmoke");
-            this.lblNoteFireSmoke.Name = "lblNoteFireSmoke";
+            lblNoteFireSmoke.ForeColor = System.Drawing.SystemColors.GrayText;
+            resources.ApplyResources(lblNoteFireSmoke, "lblNoteFireSmoke");
+            lblNoteFireSmoke.Name = "lblNoteFireSmoke";
             // 
             // tabWeapon
             // 
-            this.tabWeapon.BackColor = System.Drawing.Color.White;
-            this.tabWeapon.Controls.Add(this.serviceHeaderWeapon);
-            this.tabWeapon.Controls.Add(this.rowWeapon);
-            this.tabWeapon.Controls.Add(this.lblNoteWeapon);
-            resources.ApplyResources(this.tabWeapon, "tabWeapon");
-            this.tabWeapon.Name = "tabWeapon";
+            tabWeapon.BackColor = System.Drawing.Color.White;
+            tabWeapon.Controls.Add(serviceHeaderWeapon);
+            tabWeapon.Controls.Add(rowWeapon);
+            tabWeapon.Controls.Add(lblNoteWeapon);
+            resources.ApplyResources(tabWeapon, "tabWeapon");
+            tabWeapon.Name = "tabWeapon";
             // 
             // serviceHeaderWeapon
             // 
-            this.serviceHeaderWeapon.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(241)))), ((int)(((byte)(250)))));
-            resources.ApplyResources(this.serviceHeaderWeapon, "serviceHeaderWeapon");
-            this.serviceHeaderWeapon.Name = "serviceHeaderWeapon";
+            serviceHeaderWeapon.BackColor = System.Drawing.Color.FromArgb(235, 241, 250);
+            resources.ApplyResources(serviceHeaderWeapon, "serviceHeaderWeapon");
+            serviceHeaderWeapon.Name = "serviceHeaderWeapon";
             // 
             // rowWeapon
             // 
-            this.rowWeapon.BackColor = System.Drawing.Color.White;
-            this.rowWeapon.Controls.Add(this.lblWeaponService);
-            this.rowWeapon.Controls.Add(this.txtWeaponIP);
-            this.rowWeapon.Controls.Add(this.numWeaponPort);
-            this.rowWeapon.Controls.Add(this.txtWeaponKey);
-            this.rowWeapon.Controls.Add(this.btnWeaponKey);
-            this.rowWeapon.Controls.Add(this.txtWeaponPath);
-            this.rowWeapon.Controls.Add(this.btnWeaponBrowse);
-            resources.ApplyResources(this.rowWeapon, "rowWeapon");
-            this.rowWeapon.Name = "rowWeapon";
+            rowWeapon.BackColor = System.Drawing.Color.White;
+            rowWeapon.Controls.Add(lblWeaponService);
+            rowWeapon.Controls.Add(txtWeaponIP);
+            rowWeapon.Controls.Add(numWeaponPort);
+            rowWeapon.Controls.Add(txtWeaponKey);
+            rowWeapon.Controls.Add(btnWeaponKey);
+            rowWeapon.Controls.Add(txtWeaponPath);
+            rowWeapon.Controls.Add(btnWeaponBrowse);
+            resources.ApplyResources(rowWeapon, "rowWeapon");
+            rowWeapon.Name = "rowWeapon";
             // 
             // lblWeaponService
             // 
-            this.lblWeaponService.AutoEllipsis = true;
-            resources.ApplyResources(this.lblWeaponService, "lblWeaponService");
-            this.lblWeaponService.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(43)))), ((int)(((byte)(60)))));
-            this.lblWeaponService.Name = "lblWeaponService";
+            lblWeaponService.AutoEllipsis = true;
+            resources.ApplyResources(lblWeaponService, "lblWeaponService");
+            lblWeaponService.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
+            lblWeaponService.Name = "lblWeaponService";
             // 
             // txtWeaponIP
             // 
-            resources.ApplyResources(this.txtWeaponIP, "txtWeaponIP");
-            this.txtWeaponIP.Name = "txtWeaponIP";
+            resources.ApplyResources(txtWeaponIP, "txtWeaponIP");
+            txtWeaponIP.Name = "txtWeaponIP";
             // 
             // numWeaponPort
             // 
-            resources.ApplyResources(this.numWeaponPort, "numWeaponPort");
-            this.numWeaponPort.Maximum = new decimal(new int[] {
-            65535,
-            0,
-            0,
-            0});
-            this.numWeaponPort.Name = "numWeaponPort";
-            this.numWeaponPort.Value = new decimal(new int[] {
-            50000,
-            0,
-            0,
-            0});
+            resources.ApplyResources(numWeaponPort, "numWeaponPort");
+            numWeaponPort.Maximum = new decimal(new int[] { 65535, 0, 0, 0 });
+            numWeaponPort.Name = "numWeaponPort";
+            numWeaponPort.Value = new decimal(new int[] { 50000, 0, 0, 0 });
             // 
             // txtWeaponKey
             // 
-            resources.ApplyResources(this.txtWeaponKey, "txtWeaponKey");
-            this.txtWeaponKey.Name = "txtWeaponKey";
-            this.txtWeaponKey.ReadOnly = true;
+            resources.ApplyResources(txtWeaponKey, "txtWeaponKey");
+            txtWeaponKey.Name = "txtWeaponKey";
+            txtWeaponKey.ReadOnly = true;
             // 
             // btnWeaponKey
             // 
-            this.btnWeaponKey.IconChar = FontAwesome.Sharp.IconChar.Key;
-            this.btnWeaponKey.IconColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(102)))), ((int)(((byte)(204)))));
-            this.btnWeaponKey.IconFont = FontAwesome.Sharp.IconFont.Auto;
-            this.btnWeaponKey.IconSize = 16;
-            resources.ApplyResources(this.btnWeaponKey, "btnWeaponKey");
-            this.btnWeaponKey.Name = "btnWeaponKey";
-            this.btnWeaponKey.UseVisualStyleBackColor = true;
-            this.btnWeaponKey.Click += new System.EventHandler(this.btnVuKhiKey_Click);
+            btnWeaponKey.IconChar = FontAwesome.Sharp.IconChar.Key;
+            btnWeaponKey.IconColor = System.Drawing.Color.FromArgb(0, 102, 204);
+            btnWeaponKey.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            btnWeaponKey.IconSize = 16;
+            resources.ApplyResources(btnWeaponKey, "btnWeaponKey");
+            btnWeaponKey.Name = "btnWeaponKey";
+            btnWeaponKey.UseVisualStyleBackColor = true;
+            btnWeaponKey.Click += btnVuKhiKey_Click;
             // 
             // txtWeaponPath
             // 
-            resources.ApplyResources(this.txtWeaponPath, "txtWeaponPath");
-            this.txtWeaponPath.Name = "txtWeaponPath";
+            resources.ApplyResources(txtWeaponPath, "txtWeaponPath");
+            txtWeaponPath.Name = "txtWeaponPath";
             // 
             // btnWeaponBrowse
             // 
-            this.btnWeaponBrowse.IconChar = FontAwesome.Sharp.IconChar.FolderOpen;
-            this.btnWeaponBrowse.IconColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(102)))), ((int)(((byte)(204)))));
-            this.btnWeaponBrowse.IconFont = FontAwesome.Sharp.IconFont.Auto;
-            this.btnWeaponBrowse.IconSize = 16;
-            resources.ApplyResources(this.btnWeaponBrowse, "btnWeaponBrowse");
-            this.btnWeaponBrowse.Name = "btnWeaponBrowse";
-            this.btnWeaponBrowse.UseVisualStyleBackColor = true;
-            this.btnWeaponBrowse.Click += new System.EventHandler(this.btnBrowseVuKhiPath_Click);
+            btnWeaponBrowse.IconChar = FontAwesome.Sharp.IconChar.FolderOpen;
+            btnWeaponBrowse.IconColor = System.Drawing.Color.FromArgb(0, 102, 204);
+            btnWeaponBrowse.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            btnWeaponBrowse.IconSize = 16;
+            resources.ApplyResources(btnWeaponBrowse, "btnWeaponBrowse");
+            btnWeaponBrowse.Name = "btnWeaponBrowse";
+            btnWeaponBrowse.UseVisualStyleBackColor = true;
+            btnWeaponBrowse.Click += btnBrowseVuKhiPath_Click;
             // 
             // lblNoteWeapon
             // 
-            this.lblNoteWeapon.ForeColor = System.Drawing.SystemColors.GrayText;
-            resources.ApplyResources(this.lblNoteWeapon, "lblNoteWeapon");
-            this.lblNoteWeapon.Name = "lblNoteWeapon";
+            lblNoteWeapon.ForeColor = System.Drawing.SystemColors.GrayText;
+            resources.ApplyResources(lblNoteWeapon, "lblNoteWeapon");
+            lblNoteWeapon.Name = "lblNoteWeapon";
             // 
             // tabCrowd
             // 
-            this.tabCrowd.BackColor = System.Drawing.Color.White;
-            this.tabCrowd.Controls.Add(this.groupBoxNguoi);
-            this.tabCrowd.Controls.Add(this.serviceHeaderCrowd);
-            this.tabCrowd.Controls.Add(this.lblNoteCrowd);
-            resources.ApplyResources(this.tabCrowd, "tabCrowd");
-            this.tabCrowd.Name = "tabCrowd";
+            tabCrowd.BackColor = System.Drawing.Color.White;
+            tabCrowd.Controls.Add(groupBoxNguoi);
+            tabCrowd.Controls.Add(serviceHeaderCrowd);
+            tabCrowd.Controls.Add(lblNoteCrowd);
+            resources.ApplyResources(tabCrowd, "tabCrowd");
+            tabCrowd.Name = "tabCrowd";
             // 
             // groupBoxNguoi
             // 
-            this.groupBoxNguoi.BackColor = System.Drawing.Color.White;
-            this.groupBoxNguoi.Controls.Add(this.lblSvcHEAD);
-            this.groupBoxNguoi.Controls.Add(this.txtAPIHeadIP);
-            this.groupBoxNguoi.Controls.Add(this.numAPIHeadPort);
-            this.groupBoxNguoi.Controls.Add(this.txtAPIHeadKey);
-            this.groupBoxNguoi.Controls.Add(this.btnHeadKey);
-            this.groupBoxNguoi.Controls.Add(this.txtHeadPath);
-            this.groupBoxNguoi.Controls.Add(this.btnBrowseHeadPath);
-            resources.ApplyResources(this.groupBoxNguoi, "groupBoxNguoi");
-            this.groupBoxNguoi.Name = "groupBoxNguoi";
+            groupBoxNguoi.BackColor = System.Drawing.Color.White;
+            groupBoxNguoi.Controls.Add(lblSvcHEAD);
+            groupBoxNguoi.Controls.Add(txtAPIHeadIP);
+            groupBoxNguoi.Controls.Add(numAPIHeadPort);
+            groupBoxNguoi.Controls.Add(txtAPIHeadKey);
+            groupBoxNguoi.Controls.Add(btnHeadKey);
+            groupBoxNguoi.Controls.Add(txtHeadPath);
+            groupBoxNguoi.Controls.Add(btnBrowseHeadPath);
+            resources.ApplyResources(groupBoxNguoi, "groupBoxNguoi");
+            groupBoxNguoi.Name = "groupBoxNguoi";
             // 
             // lblSvcHEAD
             // 
-            this.lblSvcHEAD.AutoEllipsis = true;
-            resources.ApplyResources(this.lblSvcHEAD, "lblSvcHEAD");
-            this.lblSvcHEAD.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(43)))), ((int)(((byte)(60)))));
-            this.lblSvcHEAD.Name = "lblSvcHEAD";
+            lblSvcHEAD.AutoEllipsis = true;
+            resources.ApplyResources(lblSvcHEAD, "lblSvcHEAD");
+            lblSvcHEAD.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
+            lblSvcHEAD.Name = "lblSvcHEAD";
             // 
             // txtAPIHeadIP
             // 
-            resources.ApplyResources(this.txtAPIHeadIP, "txtAPIHeadIP");
-            this.txtAPIHeadIP.Name = "txtAPIHeadIP";
+            resources.ApplyResources(txtAPIHeadIP, "txtAPIHeadIP");
+            txtAPIHeadIP.Name = "txtAPIHeadIP";
             // 
             // numAPIHeadPort
             // 
-            resources.ApplyResources(this.numAPIHeadPort, "numAPIHeadPort");
-            this.numAPIHeadPort.Maximum = new decimal(new int[] {
-            65535,
-            0,
-            0,
-            0});
-            this.numAPIHeadPort.Name = "numAPIHeadPort";
-            this.numAPIHeadPort.Value = new decimal(new int[] {
-            50000,
-            0,
-            0,
-            0});
+            resources.ApplyResources(numAPIHeadPort, "numAPIHeadPort");
+            numAPIHeadPort.Maximum = new decimal(new int[] { 65535, 0, 0, 0 });
+            numAPIHeadPort.Name = "numAPIHeadPort";
+            numAPIHeadPort.Value = new decimal(new int[] { 50000, 0, 0, 0 });
             // 
             // txtAPIHeadKey
             // 
-            resources.ApplyResources(this.txtAPIHeadKey, "txtAPIHeadKey");
-            this.txtAPIHeadKey.Name = "txtAPIHeadKey";
-            this.txtAPIHeadKey.ReadOnly = true;
+            resources.ApplyResources(txtAPIHeadKey, "txtAPIHeadKey");
+            txtAPIHeadKey.Name = "txtAPIHeadKey";
+            txtAPIHeadKey.ReadOnly = true;
             // 
             // btnHeadKey
             // 
-            this.btnHeadKey.IconChar = FontAwesome.Sharp.IconChar.Key;
-            this.btnHeadKey.IconColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(102)))), ((int)(((byte)(204)))));
-            this.btnHeadKey.IconFont = FontAwesome.Sharp.IconFont.Auto;
-            this.btnHeadKey.IconSize = 16;
-            resources.ApplyResources(this.btnHeadKey, "btnHeadKey");
-            this.btnHeadKey.Name = "btnHeadKey";
-            this.btnHeadKey.UseVisualStyleBackColor = true;
-            this.btnHeadKey.Click += new System.EventHandler(this.btnHeadKey_Click);
+            btnHeadKey.IconChar = FontAwesome.Sharp.IconChar.Key;
+            btnHeadKey.IconColor = System.Drawing.Color.FromArgb(0, 102, 204);
+            btnHeadKey.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            btnHeadKey.IconSize = 16;
+            resources.ApplyResources(btnHeadKey, "btnHeadKey");
+            btnHeadKey.Name = "btnHeadKey";
+            btnHeadKey.UseVisualStyleBackColor = true;
+            btnHeadKey.Click += btnHeadKey_Click;
             // 
             // txtHeadPath
             // 
-            resources.ApplyResources(this.txtHeadPath, "txtHeadPath");
-            this.txtHeadPath.Name = "txtHeadPath";
+            resources.ApplyResources(txtHeadPath, "txtHeadPath");
+            txtHeadPath.Name = "txtHeadPath";
             // 
             // btnBrowseHeadPath
             // 
-            this.btnBrowseHeadPath.IconChar = FontAwesome.Sharp.IconChar.FolderOpen;
-            this.btnBrowseHeadPath.IconColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(102)))), ((int)(((byte)(204)))));
-            this.btnBrowseHeadPath.IconFont = FontAwesome.Sharp.IconFont.Auto;
-            this.btnBrowseHeadPath.IconSize = 16;
-            resources.ApplyResources(this.btnBrowseHeadPath, "btnBrowseHeadPath");
-            this.btnBrowseHeadPath.Name = "btnBrowseHeadPath";
-            this.btnBrowseHeadPath.UseVisualStyleBackColor = true;
-            this.btnBrowseHeadPath.Click += new System.EventHandler(this.btnBrowseHeadPath_Click);
+            btnBrowseHeadPath.IconChar = FontAwesome.Sharp.IconChar.FolderOpen;
+            btnBrowseHeadPath.IconColor = System.Drawing.Color.FromArgb(0, 102, 204);
+            btnBrowseHeadPath.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            btnBrowseHeadPath.IconSize = 16;
+            resources.ApplyResources(btnBrowseHeadPath, "btnBrowseHeadPath");
+            btnBrowseHeadPath.Name = "btnBrowseHeadPath";
+            btnBrowseHeadPath.UseVisualStyleBackColor = true;
+            btnBrowseHeadPath.Click += btnBrowseHeadPath_Click;
             // 
             // serviceHeaderCrowd
             // 
-            this.serviceHeaderCrowd.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(241)))), ((int)(((byte)(250)))));
-            resources.ApplyResources(this.serviceHeaderCrowd, "serviceHeaderCrowd");
-            this.serviceHeaderCrowd.Name = "serviceHeaderCrowd";
+            serviceHeaderCrowd.BackColor = System.Drawing.Color.FromArgb(235, 241, 250);
+            resources.ApplyResources(serviceHeaderCrowd, "serviceHeaderCrowd");
+            serviceHeaderCrowd.Name = "serviceHeaderCrowd";
             // 
             // lblNoteCrowd
             // 
-            this.lblNoteCrowd.ForeColor = System.Drawing.SystemColors.GrayText;
-            resources.ApplyResources(this.lblNoteCrowd, "lblNoteCrowd");
-            this.lblNoteCrowd.Name = "lblNoteCrowd";
+            lblNoteCrowd.ForeColor = System.Drawing.SystemColors.GrayText;
+            resources.ApplyResources(lblNoteCrowd, "lblNoteCrowd");
+            lblNoteCrowd.Name = "lblNoteCrowd";
             // 
             // tabRestrictedArea
             // 
-            this.tabRestrictedArea.BackColor = System.Drawing.Color.White;
-            this.tabRestrictedArea.Controls.Add(this.serviceHeaderRestrictedArea);
-            this.tabRestrictedArea.Controls.Add(this.rowPersonRestrictedArea);
-            this.tabRestrictedArea.Controls.Add(this.lblNoteRestrictedArea);
-            resources.ApplyResources(this.tabRestrictedArea, "tabRestrictedArea");
-            this.tabRestrictedArea.Name = "tabRestrictedArea";
+            tabRestrictedArea.BackColor = System.Drawing.Color.White;
+            tabRestrictedArea.Controls.Add(serviceHeaderRestrictedArea);
+            tabRestrictedArea.Controls.Add(rowPersonRestrictedArea);
+            tabRestrictedArea.Controls.Add(lblNoteRestrictedArea);
+            resources.ApplyResources(tabRestrictedArea, "tabRestrictedArea");
+            tabRestrictedArea.Name = "tabRestrictedArea";
             // 
             // serviceHeaderRestrictedArea
             // 
-            this.serviceHeaderRestrictedArea.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(241)))), ((int)(((byte)(250)))));
-            resources.ApplyResources(this.serviceHeaderRestrictedArea, "serviceHeaderRestrictedArea");
-            this.serviceHeaderRestrictedArea.Name = "serviceHeaderRestrictedArea";
+            serviceHeaderRestrictedArea.BackColor = System.Drawing.Color.FromArgb(235, 241, 250);
+            resources.ApplyResources(serviceHeaderRestrictedArea, "serviceHeaderRestrictedArea");
+            serviceHeaderRestrictedArea.Name = "serviceHeaderRestrictedArea";
             // 
             // rowPersonRestrictedArea
             // 
-            this.rowPersonRestrictedArea.BackColor = System.Drawing.Color.White;
-            this.rowPersonRestrictedArea.Controls.Add(this.lblPersonRestrictedArea);
-            this.rowPersonRestrictedArea.Controls.Add(this.txtPersonIPRestrictedArea);
-            this.rowPersonRestrictedArea.Controls.Add(this.numPersonPortRestrictedArea);
-            this.rowPersonRestrictedArea.Controls.Add(this.txtPersonKeyRestrictedArea);
-            this.rowPersonRestrictedArea.Controls.Add(this.btnPersonKeyRestrictedArea);
-            this.rowPersonRestrictedArea.Controls.Add(this.txtPersonPathRestrictedArea);
-            this.rowPersonRestrictedArea.Controls.Add(this.btnPersonBrowseRestrictedArea);
-            resources.ApplyResources(this.rowPersonRestrictedArea, "rowPersonRestrictedArea");
-            this.rowPersonRestrictedArea.Name = "rowPersonRestrictedArea";
+            rowPersonRestrictedArea.BackColor = System.Drawing.Color.White;
+            rowPersonRestrictedArea.Controls.Add(lblPersonRestrictedArea);
+            rowPersonRestrictedArea.Controls.Add(txtPersonIPRestrictedArea);
+            rowPersonRestrictedArea.Controls.Add(numPersonPortRestrictedArea);
+            rowPersonRestrictedArea.Controls.Add(txtPersonKeyRestrictedArea);
+            rowPersonRestrictedArea.Controls.Add(btnPersonKeyRestrictedArea);
+            rowPersonRestrictedArea.Controls.Add(txtPersonPathRestrictedArea);
+            rowPersonRestrictedArea.Controls.Add(btnPersonBrowseRestrictedArea);
+            resources.ApplyResources(rowPersonRestrictedArea, "rowPersonRestrictedArea");
+            rowPersonRestrictedArea.Name = "rowPersonRestrictedArea";
             // 
             // lblPersonRestrictedArea
             // 
-            this.lblPersonRestrictedArea.AutoEllipsis = true;
-            resources.ApplyResources(this.lblPersonRestrictedArea, "lblPersonRestrictedArea");
-            this.lblPersonRestrictedArea.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(43)))), ((int)(((byte)(60)))));
-            this.lblPersonRestrictedArea.Name = "lblPersonRestrictedArea";
+            lblPersonRestrictedArea.AutoEllipsis = true;
+            resources.ApplyResources(lblPersonRestrictedArea, "lblPersonRestrictedArea");
+            lblPersonRestrictedArea.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
+            lblPersonRestrictedArea.Name = "lblPersonRestrictedArea";
             // 
             // txtPersonIPRestrictedArea
             // 
-            resources.ApplyResources(this.txtPersonIPRestrictedArea, "txtPersonIPRestrictedArea");
-            this.txtPersonIPRestrictedArea.Name = "txtPersonIPRestrictedArea";
+            resources.ApplyResources(txtPersonIPRestrictedArea, "txtPersonIPRestrictedArea");
+            txtPersonIPRestrictedArea.Name = "txtPersonIPRestrictedArea";
             // 
             // numPersonPortRestrictedArea
             // 
-            resources.ApplyResources(this.numPersonPortRestrictedArea, "numPersonPortRestrictedArea");
-            this.numPersonPortRestrictedArea.Maximum = new decimal(new int[] {
-            65535,
-            0,
-            0,
-            0});
-            this.numPersonPortRestrictedArea.Name = "numPersonPortRestrictedArea";
-            this.numPersonPortRestrictedArea.Value = new decimal(new int[] {
-            50000,
-            0,
-            0,
-            0});
+            resources.ApplyResources(numPersonPortRestrictedArea, "numPersonPortRestrictedArea");
+            numPersonPortRestrictedArea.Maximum = new decimal(new int[] { 65535, 0, 0, 0 });
+            numPersonPortRestrictedArea.Name = "numPersonPortRestrictedArea";
+            numPersonPortRestrictedArea.Value = new decimal(new int[] { 50000, 0, 0, 0 });
             // 
             // txtPersonKeyRestrictedArea
             // 
-            resources.ApplyResources(this.txtPersonKeyRestrictedArea, "txtPersonKeyRestrictedArea");
-            this.txtPersonKeyRestrictedArea.Name = "txtPersonKeyRestrictedArea";
-            this.txtPersonKeyRestrictedArea.ReadOnly = true;
+            resources.ApplyResources(txtPersonKeyRestrictedArea, "txtPersonKeyRestrictedArea");
+            txtPersonKeyRestrictedArea.Name = "txtPersonKeyRestrictedArea";
+            txtPersonKeyRestrictedArea.ReadOnly = true;
             // 
             // btnPersonKeyRestrictedArea
             // 
-            this.btnPersonKeyRestrictedArea.IconChar = FontAwesome.Sharp.IconChar.Key;
-            this.btnPersonKeyRestrictedArea.IconColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(102)))), ((int)(((byte)(204)))));
-            this.btnPersonKeyRestrictedArea.IconFont = FontAwesome.Sharp.IconFont.Auto;
-            this.btnPersonKeyRestrictedArea.IconSize = 16;
-            resources.ApplyResources(this.btnPersonKeyRestrictedArea, "btnPersonKeyRestrictedArea");
-            this.btnPersonKeyRestrictedArea.Name = "btnPersonKeyRestrictedArea";
-            this.btnPersonKeyRestrictedArea.UseVisualStyleBackColor = true;
-            this.btnPersonKeyRestrictedArea.Click += new System.EventHandler(this.btnHeadKey_Click);
+            btnPersonKeyRestrictedArea.IconChar = FontAwesome.Sharp.IconChar.Key;
+            btnPersonKeyRestrictedArea.IconColor = System.Drawing.Color.FromArgb(0, 102, 204);
+            btnPersonKeyRestrictedArea.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            btnPersonKeyRestrictedArea.IconSize = 16;
+            resources.ApplyResources(btnPersonKeyRestrictedArea, "btnPersonKeyRestrictedArea");
+            btnPersonKeyRestrictedArea.Name = "btnPersonKeyRestrictedArea";
+            btnPersonKeyRestrictedArea.UseVisualStyleBackColor = true;
+            btnPersonKeyRestrictedArea.Click += btnHeadKey_Click;
             // 
             // txtPersonPathRestrictedArea
             // 
-            resources.ApplyResources(this.txtPersonPathRestrictedArea, "txtPersonPathRestrictedArea");
-            this.txtPersonPathRestrictedArea.Name = "txtPersonPathRestrictedArea";
+            resources.ApplyResources(txtPersonPathRestrictedArea, "txtPersonPathRestrictedArea");
+            txtPersonPathRestrictedArea.Name = "txtPersonPathRestrictedArea";
             // 
             // btnPersonBrowseRestrictedArea
             // 
-            this.btnPersonBrowseRestrictedArea.IconChar = FontAwesome.Sharp.IconChar.FolderOpen;
-            this.btnPersonBrowseRestrictedArea.IconColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(102)))), ((int)(((byte)(204)))));
-            this.btnPersonBrowseRestrictedArea.IconFont = FontAwesome.Sharp.IconFont.Auto;
-            this.btnPersonBrowseRestrictedArea.IconSize = 16;
-            resources.ApplyResources(this.btnPersonBrowseRestrictedArea, "btnPersonBrowseRestrictedArea");
-            this.btnPersonBrowseRestrictedArea.Name = "btnPersonBrowseRestrictedArea";
-            this.btnPersonBrowseRestrictedArea.UseVisualStyleBackColor = true;
-            this.btnPersonBrowseRestrictedArea.Click += new System.EventHandler(this.btnBrowseHeadPath_Click);
+            btnPersonBrowseRestrictedArea.IconChar = FontAwesome.Sharp.IconChar.FolderOpen;
+            btnPersonBrowseRestrictedArea.IconColor = System.Drawing.Color.FromArgb(0, 102, 204);
+            btnPersonBrowseRestrictedArea.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            btnPersonBrowseRestrictedArea.IconSize = 16;
+            resources.ApplyResources(btnPersonBrowseRestrictedArea, "btnPersonBrowseRestrictedArea");
+            btnPersonBrowseRestrictedArea.Name = "btnPersonBrowseRestrictedArea";
+            btnPersonBrowseRestrictedArea.UseVisualStyleBackColor = true;
+            btnPersonBrowseRestrictedArea.Click += btnBrowseHeadPath_Click;
             // 
             // lblNoteRestrictedArea
             // 
-            this.lblNoteRestrictedArea.ForeColor = System.Drawing.SystemColors.GrayText;
-            resources.ApplyResources(this.lblNoteRestrictedArea, "lblNoteRestrictedArea");
-            this.lblNoteRestrictedArea.Name = "lblNoteRestrictedArea";
+            lblNoteRestrictedArea.ForeColor = System.Drawing.SystemColors.GrayText;
+            resources.ApplyResources(lblNoteRestrictedArea, "lblNoteRestrictedArea");
+            lblNoteRestrictedArea.Name = "lblNoteRestrictedArea";
             // 
             // tabFall
             // 
-            this.tabFall.BackColor = System.Drawing.Color.White;
-            this.tabFall.Controls.Add(this.groupBoxKhungXuong);
-            this.tabFall.Controls.Add(this.serviceHeaderFall);
-            this.tabFall.Controls.Add(this.rowPersonFall);
-            this.tabFall.Controls.Add(this.lblNoteFall);
-            resources.ApplyResources(this.tabFall, "tabFall");
-            this.tabFall.Name = "tabFall";
+            tabFall.BackColor = System.Drawing.Color.White;
+            tabFall.Controls.Add(groupBoxKhungXuong);
+            tabFall.Controls.Add(serviceHeaderFall);
+            tabFall.Controls.Add(rowPersonFall);
+            tabFall.Controls.Add(lblNoteFall);
+            resources.ApplyResources(tabFall, "tabFall");
+            tabFall.Name = "tabFall";
             // 
             // groupBoxKhungXuong
             // 
-            this.groupBoxKhungXuong.BackColor = System.Drawing.Color.White;
-            this.groupBoxKhungXuong.Controls.Add(this.lblSvcPOSE);
-            this.groupBoxKhungXuong.Controls.Add(this.txtAPIPoseIP);
-            this.groupBoxKhungXuong.Controls.Add(this.numAPIPosePort);
-            this.groupBoxKhungXuong.Controls.Add(this.txtAPIPoseKey);
-            this.groupBoxKhungXuong.Controls.Add(this.btnPoseKey);
-            this.groupBoxKhungXuong.Controls.Add(this.txtPosePath);
-            this.groupBoxKhungXuong.Controls.Add(this.btnBrowsePosePath);
-            resources.ApplyResources(this.groupBoxKhungXuong, "groupBoxKhungXuong");
-            this.groupBoxKhungXuong.Name = "groupBoxKhungXuong";
+            groupBoxKhungXuong.BackColor = System.Drawing.Color.White;
+            groupBoxKhungXuong.Controls.Add(lblSvcPOSE);
+            groupBoxKhungXuong.Controls.Add(txtAPIPoseIP);
+            groupBoxKhungXuong.Controls.Add(numAPIPosePort);
+            groupBoxKhungXuong.Controls.Add(txtAPIPoseKey);
+            groupBoxKhungXuong.Controls.Add(btnPoseKey);
+            groupBoxKhungXuong.Controls.Add(txtPosePath);
+            groupBoxKhungXuong.Controls.Add(btnBrowsePosePath);
+            resources.ApplyResources(groupBoxKhungXuong, "groupBoxKhungXuong");
+            groupBoxKhungXuong.Name = "groupBoxKhungXuong";
             // 
             // lblSvcPOSE
             // 
-            this.lblSvcPOSE.AutoEllipsis = true;
-            resources.ApplyResources(this.lblSvcPOSE, "lblSvcPOSE");
-            this.lblSvcPOSE.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(43)))), ((int)(((byte)(60)))));
-            this.lblSvcPOSE.Name = "lblSvcPOSE";
+            lblSvcPOSE.AutoEllipsis = true;
+            resources.ApplyResources(lblSvcPOSE, "lblSvcPOSE");
+            lblSvcPOSE.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
+            lblSvcPOSE.Name = "lblSvcPOSE";
             // 
             // txtAPIPoseIP
             // 
-            resources.ApplyResources(this.txtAPIPoseIP, "txtAPIPoseIP");
-            this.txtAPIPoseIP.Name = "txtAPIPoseIP";
+            resources.ApplyResources(txtAPIPoseIP, "txtAPIPoseIP");
+            txtAPIPoseIP.Name = "txtAPIPoseIP";
             // 
             // numAPIPosePort
             // 
-            resources.ApplyResources(this.numAPIPosePort, "numAPIPosePort");
-            this.numAPIPosePort.Maximum = new decimal(new int[] {
-            65535,
-            0,
-            0,
-            0});
-            this.numAPIPosePort.Name = "numAPIPosePort";
-            this.numAPIPosePort.Value = new decimal(new int[] {
-            50000,
-            0,
-            0,
-            0});
+            resources.ApplyResources(numAPIPosePort, "numAPIPosePort");
+            numAPIPosePort.Maximum = new decimal(new int[] { 65535, 0, 0, 0 });
+            numAPIPosePort.Name = "numAPIPosePort";
+            numAPIPosePort.Value = new decimal(new int[] { 50000, 0, 0, 0 });
             // 
             // txtAPIPoseKey
             // 
-            resources.ApplyResources(this.txtAPIPoseKey, "txtAPIPoseKey");
-            this.txtAPIPoseKey.Name = "txtAPIPoseKey";
-            this.txtAPIPoseKey.ReadOnly = true;
+            resources.ApplyResources(txtAPIPoseKey, "txtAPIPoseKey");
+            txtAPIPoseKey.Name = "txtAPIPoseKey";
+            txtAPIPoseKey.ReadOnly = true;
             // 
             // btnPoseKey
             // 
-            this.btnPoseKey.IconChar = FontAwesome.Sharp.IconChar.Key;
-            this.btnPoseKey.IconColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(102)))), ((int)(((byte)(204)))));
-            this.btnPoseKey.IconFont = FontAwesome.Sharp.IconFont.Auto;
-            this.btnPoseKey.IconSize = 16;
-            resources.ApplyResources(this.btnPoseKey, "btnPoseKey");
-            this.btnPoseKey.Name = "btnPoseKey";
-            this.btnPoseKey.UseVisualStyleBackColor = true;
-            this.btnPoseKey.Click += new System.EventHandler(this.btnPoseKey_Click);
+            btnPoseKey.IconChar = FontAwesome.Sharp.IconChar.Key;
+            btnPoseKey.IconColor = System.Drawing.Color.FromArgb(0, 102, 204);
+            btnPoseKey.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            btnPoseKey.IconSize = 16;
+            resources.ApplyResources(btnPoseKey, "btnPoseKey");
+            btnPoseKey.Name = "btnPoseKey";
+            btnPoseKey.UseVisualStyleBackColor = true;
+            btnPoseKey.Click += btnPoseKey_Click;
             // 
             // txtPosePath
             // 
-            resources.ApplyResources(this.txtPosePath, "txtPosePath");
-            this.txtPosePath.Name = "txtPosePath";
+            resources.ApplyResources(txtPosePath, "txtPosePath");
+            txtPosePath.Name = "txtPosePath";
             // 
             // btnBrowsePosePath
             // 
-            this.btnBrowsePosePath.IconChar = FontAwesome.Sharp.IconChar.FolderOpen;
-            this.btnBrowsePosePath.IconColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(102)))), ((int)(((byte)(204)))));
-            this.btnBrowsePosePath.IconFont = FontAwesome.Sharp.IconFont.Auto;
-            this.btnBrowsePosePath.IconSize = 16;
-            resources.ApplyResources(this.btnBrowsePosePath, "btnBrowsePosePath");
-            this.btnBrowsePosePath.Name = "btnBrowsePosePath";
-            this.btnBrowsePosePath.UseVisualStyleBackColor = true;
-            this.btnBrowsePosePath.Click += new System.EventHandler(this.btnBrowsePosePath_Click);
+            btnBrowsePosePath.IconChar = FontAwesome.Sharp.IconChar.FolderOpen;
+            btnBrowsePosePath.IconColor = System.Drawing.Color.FromArgb(0, 102, 204);
+            btnBrowsePosePath.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            btnBrowsePosePath.IconSize = 16;
+            resources.ApplyResources(btnBrowsePosePath, "btnBrowsePosePath");
+            btnBrowsePosePath.Name = "btnBrowsePosePath";
+            btnBrowsePosePath.UseVisualStyleBackColor = true;
+            btnBrowsePosePath.Click += btnBrowsePosePath_Click;
             // 
             // serviceHeaderFall
             // 
-            this.serviceHeaderFall.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(241)))), ((int)(((byte)(250)))));
-            resources.ApplyResources(this.serviceHeaderFall, "serviceHeaderFall");
-            this.serviceHeaderFall.Name = "serviceHeaderFall";
+            serviceHeaderFall.BackColor = System.Drawing.Color.FromArgb(235, 241, 250);
+            resources.ApplyResources(serviceHeaderFall, "serviceHeaderFall");
+            serviceHeaderFall.Name = "serviceHeaderFall";
             // 
             // rowPersonFall
             // 
-            this.rowPersonFall.BackColor = System.Drawing.Color.White;
-            this.rowPersonFall.Controls.Add(this.lblPersonFall);
-            this.rowPersonFall.Controls.Add(this.txtPersonIPFall);
-            this.rowPersonFall.Controls.Add(this.numPersonPortFall);
-            this.rowPersonFall.Controls.Add(this.txtPersonKeyFall);
-            this.rowPersonFall.Controls.Add(this.btnPersonKeyFall);
-            this.rowPersonFall.Controls.Add(this.txtPersonPathFall);
-            this.rowPersonFall.Controls.Add(this.btnPersonBrowseFall);
-            resources.ApplyResources(this.rowPersonFall, "rowPersonFall");
-            this.rowPersonFall.Name = "rowPersonFall";
+            rowPersonFall.BackColor = System.Drawing.Color.White;
+            rowPersonFall.Controls.Add(lblPersonFall);
+            rowPersonFall.Controls.Add(txtPersonIPFall);
+            rowPersonFall.Controls.Add(numPersonPortFall);
+            rowPersonFall.Controls.Add(txtPersonKeyFall);
+            rowPersonFall.Controls.Add(btnPersonKeyFall);
+            rowPersonFall.Controls.Add(txtPersonPathFall);
+            rowPersonFall.Controls.Add(btnPersonBrowseFall);
+            resources.ApplyResources(rowPersonFall, "rowPersonFall");
+            rowPersonFall.Name = "rowPersonFall";
             // 
             // lblPersonFall
             // 
-            this.lblPersonFall.AutoEllipsis = true;
-            resources.ApplyResources(this.lblPersonFall, "lblPersonFall");
-            this.lblPersonFall.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(43)))), ((int)(((byte)(60)))));
-            this.lblPersonFall.Name = "lblPersonFall";
+            lblPersonFall.AutoEllipsis = true;
+            resources.ApplyResources(lblPersonFall, "lblPersonFall");
+            lblPersonFall.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
+            lblPersonFall.Name = "lblPersonFall";
             // 
             // txtPersonIPFall
             // 
-            resources.ApplyResources(this.txtPersonIPFall, "txtPersonIPFall");
-            this.txtPersonIPFall.Name = "txtPersonIPFall";
+            resources.ApplyResources(txtPersonIPFall, "txtPersonIPFall");
+            txtPersonIPFall.Name = "txtPersonIPFall";
             // 
             // numPersonPortFall
             // 
-            resources.ApplyResources(this.numPersonPortFall, "numPersonPortFall");
-            this.numPersonPortFall.Maximum = new decimal(new int[] {
-            65535,
-            0,
-            0,
-            0});
-            this.numPersonPortFall.Name = "numPersonPortFall";
-            this.numPersonPortFall.Value = new decimal(new int[] {
-            50000,
-            0,
-            0,
-            0});
+            resources.ApplyResources(numPersonPortFall, "numPersonPortFall");
+            numPersonPortFall.Maximum = new decimal(new int[] { 65535, 0, 0, 0 });
+            numPersonPortFall.Name = "numPersonPortFall";
+            numPersonPortFall.Value = new decimal(new int[] { 50000, 0, 0, 0 });
             // 
             // txtPersonKeyFall
             // 
-            resources.ApplyResources(this.txtPersonKeyFall, "txtPersonKeyFall");
-            this.txtPersonKeyFall.Name = "txtPersonKeyFall";
-            this.txtPersonKeyFall.ReadOnly = true;
+            resources.ApplyResources(txtPersonKeyFall, "txtPersonKeyFall");
+            txtPersonKeyFall.Name = "txtPersonKeyFall";
+            txtPersonKeyFall.ReadOnly = true;
             // 
             // btnPersonKeyFall
             // 
-            this.btnPersonKeyFall.IconChar = FontAwesome.Sharp.IconChar.Key;
-            this.btnPersonKeyFall.IconColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(102)))), ((int)(((byte)(204)))));
-            this.btnPersonKeyFall.IconFont = FontAwesome.Sharp.IconFont.Auto;
-            this.btnPersonKeyFall.IconSize = 16;
-            resources.ApplyResources(this.btnPersonKeyFall, "btnPersonKeyFall");
-            this.btnPersonKeyFall.Name = "btnPersonKeyFall";
-            this.btnPersonKeyFall.UseVisualStyleBackColor = true;
-            this.btnPersonKeyFall.Click += new System.EventHandler(this.btnHeadKey_Click);
+            btnPersonKeyFall.IconChar = FontAwesome.Sharp.IconChar.Key;
+            btnPersonKeyFall.IconColor = System.Drawing.Color.FromArgb(0, 102, 204);
+            btnPersonKeyFall.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            btnPersonKeyFall.IconSize = 16;
+            resources.ApplyResources(btnPersonKeyFall, "btnPersonKeyFall");
+            btnPersonKeyFall.Name = "btnPersonKeyFall";
+            btnPersonKeyFall.UseVisualStyleBackColor = true;
+            btnPersonKeyFall.Click += btnHeadKey_Click;
             // 
             // txtPersonPathFall
             // 
-            resources.ApplyResources(this.txtPersonPathFall, "txtPersonPathFall");
-            this.txtPersonPathFall.Name = "txtPersonPathFall";
+            resources.ApplyResources(txtPersonPathFall, "txtPersonPathFall");
+            txtPersonPathFall.Name = "txtPersonPathFall";
             // 
             // btnPersonBrowseFall
             // 
-            this.btnPersonBrowseFall.IconChar = FontAwesome.Sharp.IconChar.FolderOpen;
-            this.btnPersonBrowseFall.IconColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(102)))), ((int)(((byte)(204)))));
-            this.btnPersonBrowseFall.IconFont = FontAwesome.Sharp.IconFont.Auto;
-            this.btnPersonBrowseFall.IconSize = 16;
-            resources.ApplyResources(this.btnPersonBrowseFall, "btnPersonBrowseFall");
-            this.btnPersonBrowseFall.Name = "btnPersonBrowseFall";
-            this.btnPersonBrowseFall.UseVisualStyleBackColor = true;
-            this.btnPersonBrowseFall.Click += new System.EventHandler(this.btnBrowseHeadPath_Click);
+            btnPersonBrowseFall.IconChar = FontAwesome.Sharp.IconChar.FolderOpen;
+            btnPersonBrowseFall.IconColor = System.Drawing.Color.FromArgb(0, 102, 204);
+            btnPersonBrowseFall.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            btnPersonBrowseFall.IconSize = 16;
+            resources.ApplyResources(btnPersonBrowseFall, "btnPersonBrowseFall");
+            btnPersonBrowseFall.Name = "btnPersonBrowseFall";
+            btnPersonBrowseFall.UseVisualStyleBackColor = true;
+            btnPersonBrowseFall.Click += btnBrowseHeadPath_Click;
             // 
             // lblNoteFall
             // 
-            this.lblNoteFall.ForeColor = System.Drawing.SystemColors.GrayText;
-            resources.ApplyResources(this.lblNoteFall, "lblNoteFall");
-            this.lblNoteFall.Name = "lblNoteFall";
+            lblNoteFall.ForeColor = System.Drawing.SystemColors.GrayText;
+            resources.ApplyResources(lblNoteFall, "lblNoteFall");
+            lblNoteFall.Name = "lblNoteFall";
             // 
             // tabFight
             // 
-            this.tabFight.BackColor = System.Drawing.Color.White;
-            this.tabFight.Controls.Add(this.groupBoxDanhNhau);
-            this.tabFight.Controls.Add(this.serviceHeaderFight);
-            this.tabFight.Controls.Add(this.lblNoteFight);
-            resources.ApplyResources(this.tabFight, "tabFight");
-            this.tabFight.Name = "tabFight";
+            tabFight.BackColor = System.Drawing.Color.White;
+            tabFight.Controls.Add(groupBoxDanhNhau);
+            tabFight.Controls.Add(serviceHeaderFight);
+            tabFight.Controls.Add(lblNoteFight);
+            resources.ApplyResources(tabFight, "tabFight");
+            tabFight.Name = "tabFight";
             // 
             // groupBoxDanhNhau
             // 
-            this.groupBoxDanhNhau.BackColor = System.Drawing.Color.White;
-            this.groupBoxDanhNhau.Controls.Add(this.lblSvcFIGHT);
-            this.groupBoxDanhNhau.Controls.Add(this.txtAPIDanhNhauIP);
-            this.groupBoxDanhNhau.Controls.Add(this.numAPIDanhNhauPort);
-            this.groupBoxDanhNhau.Controls.Add(this.txtAPIDanhNhauKey);
-            this.groupBoxDanhNhau.Controls.Add(this.btnDanhNhauKey);
-            this.groupBoxDanhNhau.Controls.Add(this.txtDanhNhauPath);
-            this.groupBoxDanhNhau.Controls.Add(this.btnBrowsDanhNhauPath);
-            resources.ApplyResources(this.groupBoxDanhNhau, "groupBoxDanhNhau");
-            this.groupBoxDanhNhau.Name = "groupBoxDanhNhau";
+            groupBoxDanhNhau.BackColor = System.Drawing.Color.White;
+            groupBoxDanhNhau.Controls.Add(lblSvcFIGHT);
+            groupBoxDanhNhau.Controls.Add(txtAPIDanhNhauIP);
+            groupBoxDanhNhau.Controls.Add(numAPIDanhNhauPort);
+            groupBoxDanhNhau.Controls.Add(txtAPIDanhNhauKey);
+            groupBoxDanhNhau.Controls.Add(btnDanhNhauKey);
+            groupBoxDanhNhau.Controls.Add(txtDanhNhauPath);
+            groupBoxDanhNhau.Controls.Add(btnBrowsDanhNhauPath);
+            resources.ApplyResources(groupBoxDanhNhau, "groupBoxDanhNhau");
+            groupBoxDanhNhau.Name = "groupBoxDanhNhau";
             // 
             // lblSvcFIGHT
             // 
-            this.lblSvcFIGHT.AutoEllipsis = true;
-            resources.ApplyResources(this.lblSvcFIGHT, "lblSvcFIGHT");
-            this.lblSvcFIGHT.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(43)))), ((int)(((byte)(60)))));
-            this.lblSvcFIGHT.Name = "lblSvcFIGHT";
+            lblSvcFIGHT.AutoEllipsis = true;
+            resources.ApplyResources(lblSvcFIGHT, "lblSvcFIGHT");
+            lblSvcFIGHT.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
+            lblSvcFIGHT.Name = "lblSvcFIGHT";
             // 
             // txtAPIDanhNhauIP
             // 
-            resources.ApplyResources(this.txtAPIDanhNhauIP, "txtAPIDanhNhauIP");
-            this.txtAPIDanhNhauIP.Name = "txtAPIDanhNhauIP";
+            resources.ApplyResources(txtAPIDanhNhauIP, "txtAPIDanhNhauIP");
+            txtAPIDanhNhauIP.Name = "txtAPIDanhNhauIP";
             // 
             // numAPIDanhNhauPort
             // 
-            resources.ApplyResources(this.numAPIDanhNhauPort, "numAPIDanhNhauPort");
-            this.numAPIDanhNhauPort.Maximum = new decimal(new int[] {
-            65535,
-            0,
-            0,
-            0});
-            this.numAPIDanhNhauPort.Name = "numAPIDanhNhauPort";
-            this.numAPIDanhNhauPort.Value = new decimal(new int[] {
-            50000,
-            0,
-            0,
-            0});
+            resources.ApplyResources(numAPIDanhNhauPort, "numAPIDanhNhauPort");
+            numAPIDanhNhauPort.Maximum = new decimal(new int[] { 65535, 0, 0, 0 });
+            numAPIDanhNhauPort.Name = "numAPIDanhNhauPort";
+            numAPIDanhNhauPort.Value = new decimal(new int[] { 50000, 0, 0, 0 });
             // 
             // txtAPIDanhNhauKey
             // 
-            resources.ApplyResources(this.txtAPIDanhNhauKey, "txtAPIDanhNhauKey");
-            this.txtAPIDanhNhauKey.Name = "txtAPIDanhNhauKey";
-            this.txtAPIDanhNhauKey.ReadOnly = true;
+            resources.ApplyResources(txtAPIDanhNhauKey, "txtAPIDanhNhauKey");
+            txtAPIDanhNhauKey.Name = "txtAPIDanhNhauKey";
+            txtAPIDanhNhauKey.ReadOnly = true;
             // 
             // btnDanhNhauKey
             // 
-            this.btnDanhNhauKey.IconChar = FontAwesome.Sharp.IconChar.Key;
-            this.btnDanhNhauKey.IconColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(102)))), ((int)(((byte)(204)))));
-            this.btnDanhNhauKey.IconFont = FontAwesome.Sharp.IconFont.Auto;
-            this.btnDanhNhauKey.IconSize = 16;
-            resources.ApplyResources(this.btnDanhNhauKey, "btnDanhNhauKey");
-            this.btnDanhNhauKey.Name = "btnDanhNhauKey";
-            this.btnDanhNhauKey.UseVisualStyleBackColor = true;
-            this.btnDanhNhauKey.Click += new System.EventHandler(this.btnDanhNhauKey_Click);
+            btnDanhNhauKey.IconChar = FontAwesome.Sharp.IconChar.Key;
+            btnDanhNhauKey.IconColor = System.Drawing.Color.FromArgb(0, 102, 204);
+            btnDanhNhauKey.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            btnDanhNhauKey.IconSize = 16;
+            resources.ApplyResources(btnDanhNhauKey, "btnDanhNhauKey");
+            btnDanhNhauKey.Name = "btnDanhNhauKey";
+            btnDanhNhauKey.UseVisualStyleBackColor = true;
+            btnDanhNhauKey.Click += btnDanhNhauKey_Click;
             // 
             // txtDanhNhauPath
             // 
-            resources.ApplyResources(this.txtDanhNhauPath, "txtDanhNhauPath");
-            this.txtDanhNhauPath.Name = "txtDanhNhauPath";
+            resources.ApplyResources(txtDanhNhauPath, "txtDanhNhauPath");
+            txtDanhNhauPath.Name = "txtDanhNhauPath";
             // 
             // btnBrowsDanhNhauPath
             // 
-            this.btnBrowsDanhNhauPath.IconChar = FontAwesome.Sharp.IconChar.FolderOpen;
-            this.btnBrowsDanhNhauPath.IconColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(102)))), ((int)(((byte)(204)))));
-            this.btnBrowsDanhNhauPath.IconFont = FontAwesome.Sharp.IconFont.Auto;
-            this.btnBrowsDanhNhauPath.IconSize = 16;
-            resources.ApplyResources(this.btnBrowsDanhNhauPath, "btnBrowsDanhNhauPath");
-            this.btnBrowsDanhNhauPath.Name = "btnBrowsDanhNhauPath";
-            this.btnBrowsDanhNhauPath.UseVisualStyleBackColor = true;
-            this.btnBrowsDanhNhauPath.Click += new System.EventHandler(this.btnBrowsDanhNhauPath_Click);
+            btnBrowsDanhNhauPath.IconChar = FontAwesome.Sharp.IconChar.FolderOpen;
+            btnBrowsDanhNhauPath.IconColor = System.Drawing.Color.FromArgb(0, 102, 204);
+            btnBrowsDanhNhauPath.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            btnBrowsDanhNhauPath.IconSize = 16;
+            resources.ApplyResources(btnBrowsDanhNhauPath, "btnBrowsDanhNhauPath");
+            btnBrowsDanhNhauPath.Name = "btnBrowsDanhNhauPath";
+            btnBrowsDanhNhauPath.UseVisualStyleBackColor = true;
+            btnBrowsDanhNhauPath.Click += btnBrowsDanhNhauPath_Click;
             // 
             // serviceHeaderFight
             // 
-            this.serviceHeaderFight.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(241)))), ((int)(((byte)(250)))));
-            resources.ApplyResources(this.serviceHeaderFight, "serviceHeaderFight");
-            this.serviceHeaderFight.Name = "serviceHeaderFight";
+            serviceHeaderFight.BackColor = System.Drawing.Color.FromArgb(235, 241, 250);
+            resources.ApplyResources(serviceHeaderFight, "serviceHeaderFight");
+            serviceHeaderFight.Name = "serviceHeaderFight";
             // 
             // lblNoteFight
             // 
-            this.lblNoteFight.ForeColor = System.Drawing.SystemColors.GrayText;
-            resources.ApplyResources(this.lblNoteFight, "lblNoteFight");
-            this.lblNoteFight.Name = "lblNoteFight";
+            lblNoteFight.ForeColor = System.Drawing.SystemColors.GrayText;
+            resources.ApplyResources(lblNoteFight, "lblNoteFight");
+            lblNoteFight.Name = "lblNoteFight";
             // 
             // tabLeftPosition
             // 
-            this.tabLeftPosition.BackColor = System.Drawing.Color.White;
-            this.tabLeftPosition.Controls.Add(this.serviceHeaderLeftPosition);
-            this.tabLeftPosition.Controls.Add(this.rowPersonLeftPosition);
-            this.tabLeftPosition.Controls.Add(this.lblNoteLeftPosition);
-            resources.ApplyResources(this.tabLeftPosition, "tabLeftPosition");
-            this.tabLeftPosition.Name = "tabLeftPosition";
+            tabLeftPosition.BackColor = System.Drawing.Color.White;
+            tabLeftPosition.Controls.Add(serviceHeaderLeftPosition);
+            tabLeftPosition.Controls.Add(rowPersonLeftPosition);
+            tabLeftPosition.Controls.Add(lblNoteLeftPosition);
+            resources.ApplyResources(tabLeftPosition, "tabLeftPosition");
+            tabLeftPosition.Name = "tabLeftPosition";
             // 
             // serviceHeaderLeftPosition
             // 
-            this.serviceHeaderLeftPosition.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(241)))), ((int)(((byte)(250)))));
-            resources.ApplyResources(this.serviceHeaderLeftPosition, "serviceHeaderLeftPosition");
-            this.serviceHeaderLeftPosition.Name = "serviceHeaderLeftPosition";
+            serviceHeaderLeftPosition.BackColor = System.Drawing.Color.FromArgb(235, 241, 250);
+            resources.ApplyResources(serviceHeaderLeftPosition, "serviceHeaderLeftPosition");
+            serviceHeaderLeftPosition.Name = "serviceHeaderLeftPosition";
             // 
             // rowPersonLeftPosition
             // 
-            this.rowPersonLeftPosition.BackColor = System.Drawing.Color.White;
-            this.rowPersonLeftPosition.Controls.Add(this.lblPersonLeftPosition);
-            this.rowPersonLeftPosition.Controls.Add(this.txtPersonIPLeftPosition);
-            this.rowPersonLeftPosition.Controls.Add(this.numPersonPortLeftPosition);
-            this.rowPersonLeftPosition.Controls.Add(this.txtPersonKeyLeftPosition);
-            this.rowPersonLeftPosition.Controls.Add(this.btnPersonKeyLeftPosition);
-            this.rowPersonLeftPosition.Controls.Add(this.txtPersonPathLeftPosition);
-            this.rowPersonLeftPosition.Controls.Add(this.btnPersonBrowseLeftPosition);
-            resources.ApplyResources(this.rowPersonLeftPosition, "rowPersonLeftPosition");
-            this.rowPersonLeftPosition.Name = "rowPersonLeftPosition";
+            rowPersonLeftPosition.BackColor = System.Drawing.Color.White;
+            rowPersonLeftPosition.Controls.Add(lblPersonLeftPosition);
+            rowPersonLeftPosition.Controls.Add(txtPersonIPLeftPosition);
+            rowPersonLeftPosition.Controls.Add(numPersonPortLeftPosition);
+            rowPersonLeftPosition.Controls.Add(txtPersonKeyLeftPosition);
+            rowPersonLeftPosition.Controls.Add(btnPersonKeyLeftPosition);
+            rowPersonLeftPosition.Controls.Add(txtPersonPathLeftPosition);
+            rowPersonLeftPosition.Controls.Add(btnPersonBrowseLeftPosition);
+            resources.ApplyResources(rowPersonLeftPosition, "rowPersonLeftPosition");
+            rowPersonLeftPosition.Name = "rowPersonLeftPosition";
             // 
             // lblPersonLeftPosition
             // 
-            this.lblPersonLeftPosition.AutoEllipsis = true;
-            resources.ApplyResources(this.lblPersonLeftPosition, "lblPersonLeftPosition");
-            this.lblPersonLeftPosition.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(43)))), ((int)(((byte)(60)))));
-            this.lblPersonLeftPosition.Name = "lblPersonLeftPosition";
+            lblPersonLeftPosition.AutoEllipsis = true;
+            resources.ApplyResources(lblPersonLeftPosition, "lblPersonLeftPosition");
+            lblPersonLeftPosition.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
+            lblPersonLeftPosition.Name = "lblPersonLeftPosition";
             // 
             // txtPersonIPLeftPosition
             // 
-            resources.ApplyResources(this.txtPersonIPLeftPosition, "txtPersonIPLeftPosition");
-            this.txtPersonIPLeftPosition.Name = "txtPersonIPLeftPosition";
+            resources.ApplyResources(txtPersonIPLeftPosition, "txtPersonIPLeftPosition");
+            txtPersonIPLeftPosition.Name = "txtPersonIPLeftPosition";
             // 
             // numPersonPortLeftPosition
             // 
-            resources.ApplyResources(this.numPersonPortLeftPosition, "numPersonPortLeftPosition");
-            this.numPersonPortLeftPosition.Maximum = new decimal(new int[] {
-            65535,
-            0,
-            0,
-            0});
-            this.numPersonPortLeftPosition.Name = "numPersonPortLeftPosition";
-            this.numPersonPortLeftPosition.Value = new decimal(new int[] {
-            50000,
-            0,
-            0,
-            0});
+            resources.ApplyResources(numPersonPortLeftPosition, "numPersonPortLeftPosition");
+            numPersonPortLeftPosition.Maximum = new decimal(new int[] { 65535, 0, 0, 0 });
+            numPersonPortLeftPosition.Name = "numPersonPortLeftPosition";
+            numPersonPortLeftPosition.Value = new decimal(new int[] { 50000, 0, 0, 0 });
             // 
             // txtPersonKeyLeftPosition
             // 
-            resources.ApplyResources(this.txtPersonKeyLeftPosition, "txtPersonKeyLeftPosition");
-            this.txtPersonKeyLeftPosition.Name = "txtPersonKeyLeftPosition";
-            this.txtPersonKeyLeftPosition.ReadOnly = true;
+            resources.ApplyResources(txtPersonKeyLeftPosition, "txtPersonKeyLeftPosition");
+            txtPersonKeyLeftPosition.Name = "txtPersonKeyLeftPosition";
+            txtPersonKeyLeftPosition.ReadOnly = true;
             // 
             // btnPersonKeyLeftPosition
             // 
-            this.btnPersonKeyLeftPosition.IconChar = FontAwesome.Sharp.IconChar.Key;
-            this.btnPersonKeyLeftPosition.IconColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(102)))), ((int)(((byte)(204)))));
-            this.btnPersonKeyLeftPosition.IconFont = FontAwesome.Sharp.IconFont.Auto;
-            this.btnPersonKeyLeftPosition.IconSize = 16;
-            resources.ApplyResources(this.btnPersonKeyLeftPosition, "btnPersonKeyLeftPosition");
-            this.btnPersonKeyLeftPosition.Name = "btnPersonKeyLeftPosition";
-            this.btnPersonKeyLeftPosition.UseVisualStyleBackColor = true;
-            this.btnPersonKeyLeftPosition.Click += new System.EventHandler(this.btnHeadKey_Click);
+            btnPersonKeyLeftPosition.IconChar = FontAwesome.Sharp.IconChar.Key;
+            btnPersonKeyLeftPosition.IconColor = System.Drawing.Color.FromArgb(0, 102, 204);
+            btnPersonKeyLeftPosition.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            btnPersonKeyLeftPosition.IconSize = 16;
+            resources.ApplyResources(btnPersonKeyLeftPosition, "btnPersonKeyLeftPosition");
+            btnPersonKeyLeftPosition.Name = "btnPersonKeyLeftPosition";
+            btnPersonKeyLeftPosition.UseVisualStyleBackColor = true;
+            btnPersonKeyLeftPosition.Click += btnHeadKey_Click;
             // 
             // txtPersonPathLeftPosition
             // 
-            resources.ApplyResources(this.txtPersonPathLeftPosition, "txtPersonPathLeftPosition");
-            this.txtPersonPathLeftPosition.Name = "txtPersonPathLeftPosition";
+            resources.ApplyResources(txtPersonPathLeftPosition, "txtPersonPathLeftPosition");
+            txtPersonPathLeftPosition.Name = "txtPersonPathLeftPosition";
             // 
             // btnPersonBrowseLeftPosition
             // 
-            this.btnPersonBrowseLeftPosition.IconChar = FontAwesome.Sharp.IconChar.FolderOpen;
-            this.btnPersonBrowseLeftPosition.IconColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(102)))), ((int)(((byte)(204)))));
-            this.btnPersonBrowseLeftPosition.IconFont = FontAwesome.Sharp.IconFont.Auto;
-            this.btnPersonBrowseLeftPosition.IconSize = 16;
-            resources.ApplyResources(this.btnPersonBrowseLeftPosition, "btnPersonBrowseLeftPosition");
-            this.btnPersonBrowseLeftPosition.Name = "btnPersonBrowseLeftPosition";
-            this.btnPersonBrowseLeftPosition.UseVisualStyleBackColor = true;
-            this.btnPersonBrowseLeftPosition.Click += new System.EventHandler(this.btnBrowseHeadPath_Click);
+            btnPersonBrowseLeftPosition.IconChar = FontAwesome.Sharp.IconChar.FolderOpen;
+            btnPersonBrowseLeftPosition.IconColor = System.Drawing.Color.FromArgb(0, 102, 204);
+            btnPersonBrowseLeftPosition.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            btnPersonBrowseLeftPosition.IconSize = 16;
+            resources.ApplyResources(btnPersonBrowseLeftPosition, "btnPersonBrowseLeftPosition");
+            btnPersonBrowseLeftPosition.Name = "btnPersonBrowseLeftPosition";
+            btnPersonBrowseLeftPosition.UseVisualStyleBackColor = true;
+            btnPersonBrowseLeftPosition.Click += btnBrowseHeadPath_Click;
             // 
             // lblNoteLeftPosition
             // 
-            this.lblNoteLeftPosition.ForeColor = System.Drawing.SystemColors.GrayText;
-            resources.ApplyResources(this.lblNoteLeftPosition, "lblNoteLeftPosition");
-            this.lblNoteLeftPosition.Name = "lblNoteLeftPosition";
+            lblNoteLeftPosition.ForeColor = System.Drawing.SystemColors.GrayText;
+            resources.ApplyResources(lblNoteLeftPosition, "lblNoteLeftPosition");
+            lblNoteLeftPosition.Name = "lblNoteLeftPosition";
             // 
             // tabCameraTamper
             // 
-            this.tabCameraTamper.BackColor = System.Drawing.Color.White;
-            this.tabCameraTamper.Controls.Add(this.lblNoteCameraTamper);
-            resources.ApplyResources(this.tabCameraTamper, "tabCameraTamper");
-            this.tabCameraTamper.Name = "tabCameraTamper";
+            tabCameraTamper.BackColor = System.Drawing.Color.White;
+            tabCameraTamper.Controls.Add(lblNoteCameraTamper);
+            resources.ApplyResources(tabCameraTamper, "tabCameraTamper");
+            tabCameraTamper.Name = "tabCameraTamper";
             // 
             // lblNoteCameraTamper
             // 
-            this.lblNoteCameraTamper.ForeColor = System.Drawing.SystemColors.GrayText;
-            resources.ApplyResources(this.lblNoteCameraTamper, "lblNoteCameraTamper");
-            this.lblNoteCameraTamper.Name = "lblNoteCameraTamper";
+            lblNoteCameraTamper.ForeColor = System.Drawing.SystemColors.GrayText;
+            resources.ApplyResources(lblNoteCameraTamper, "lblNoteCameraTamper");
+            lblNoteCameraTamper.Name = "lblNoteCameraTamper";
             // 
             // tabPar
             // 
-            this.tabPar.BackColor = System.Drawing.Color.White;
-            this.tabPar.Controls.Add(this.groupBoxPar);
-            this.tabPar.Controls.Add(this.serviceHeaderPar);
-            this.tabPar.Controls.Add(this.lblNotePar);
-            resources.ApplyResources(this.tabPar, "tabPar");
-            this.tabPar.Name = "tabPar";
+            tabPar.BackColor = System.Drawing.Color.White;
+            tabPar.Controls.Add(groupBoxPar);
+            tabPar.Controls.Add(serviceHeaderPar);
+            tabPar.Controls.Add(lblNotePar);
+            resources.ApplyResources(tabPar, "tabPar");
+            tabPar.Name = "tabPar";
             // 
             // groupBoxPar
             // 
-            this.groupBoxPar.BackColor = System.Drawing.Color.White;
-            this.groupBoxPar.Controls.Add(this.lblSvcPAR);
-            this.groupBoxPar.Controls.Add(this.txtParIP);
-            this.groupBoxPar.Controls.Add(this.numParPort);
-            this.groupBoxPar.Controls.Add(this.txtParKey);
-            this.groupBoxPar.Controls.Add(this.btnParKey);
-            this.groupBoxPar.Controls.Add(this.txtParPath);
-            this.groupBoxPar.Controls.Add(this.btnBrowseParPath);
-            resources.ApplyResources(this.groupBoxPar, "groupBoxPar");
-            this.groupBoxPar.Name = "groupBoxPar";
+            groupBoxPar.BackColor = System.Drawing.Color.White;
+            groupBoxPar.Controls.Add(lblSvcPAR);
+            groupBoxPar.Controls.Add(txtParIP);
+            groupBoxPar.Controls.Add(numParPort);
+            groupBoxPar.Controls.Add(txtParKey);
+            groupBoxPar.Controls.Add(btnParKey);
+            groupBoxPar.Controls.Add(txtParPath);
+            groupBoxPar.Controls.Add(btnBrowseParPath);
+            resources.ApplyResources(groupBoxPar, "groupBoxPar");
+            groupBoxPar.Name = "groupBoxPar";
             // 
             // lblSvcPAR
             // 
-            this.lblSvcPAR.AutoEllipsis = true;
-            resources.ApplyResources(this.lblSvcPAR, "lblSvcPAR");
-            this.lblSvcPAR.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(43)))), ((int)(((byte)(60)))));
-            this.lblSvcPAR.Name = "lblSvcPAR";
+            lblSvcPAR.AutoEllipsis = true;
+            resources.ApplyResources(lblSvcPAR, "lblSvcPAR");
+            lblSvcPAR.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
+            lblSvcPAR.Name = "lblSvcPAR";
             // 
             // txtParIP
             // 
-            resources.ApplyResources(this.txtParIP, "txtParIP");
-            this.txtParIP.Name = "txtParIP";
+            resources.ApplyResources(txtParIP, "txtParIP");
+            txtParIP.Name = "txtParIP";
             // 
             // numParPort
             // 
-            resources.ApplyResources(this.numParPort, "numParPort");
-            this.numParPort.Maximum = new decimal(new int[] {
-            65535,
-            0,
-            0,
-            0});
-            this.numParPort.Minimum = new decimal(new int[] {
-            1,
-            0,
-            0,
-            0});
-            this.numParPort.Name = "numParPort";
-            this.numParPort.Value = new decimal(new int[] {
-            88,
-            0,
-            0,
-            0});
+            resources.ApplyResources(numParPort, "numParPort");
+            numParPort.Maximum = new decimal(new int[] { 65535, 0, 0, 0 });
+            numParPort.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
+            numParPort.Name = "numParPort";
+            numParPort.Value = new decimal(new int[] { 88, 0, 0, 0 });
             // 
             // txtParKey
             // 
-            resources.ApplyResources(this.txtParKey, "txtParKey");
-            this.txtParKey.Name = "txtParKey";
-            this.txtParKey.ReadOnly = true;
+            resources.ApplyResources(txtParKey, "txtParKey");
+            txtParKey.Name = "txtParKey";
+            txtParKey.ReadOnly = true;
             // 
             // btnParKey
             // 
-            this.btnParKey.IconChar = FontAwesome.Sharp.IconChar.Key;
-            this.btnParKey.IconColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(102)))), ((int)(((byte)(204)))));
-            this.btnParKey.IconFont = FontAwesome.Sharp.IconFont.Auto;
-            this.btnParKey.IconSize = 16;
-            resources.ApplyResources(this.btnParKey, "btnParKey");
-            this.btnParKey.Name = "btnParKey";
-            this.btnParKey.UseVisualStyleBackColor = true;
-            this.btnParKey.Click += new System.EventHandler(this.btnParKey_Click);
+            btnParKey.IconChar = FontAwesome.Sharp.IconChar.Key;
+            btnParKey.IconColor = System.Drawing.Color.FromArgb(0, 102, 204);
+            btnParKey.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            btnParKey.IconSize = 16;
+            resources.ApplyResources(btnParKey, "btnParKey");
+            btnParKey.Name = "btnParKey";
+            btnParKey.UseVisualStyleBackColor = true;
+            btnParKey.Click += btnParKey_Click;
             // 
             // txtParPath
             // 
-            resources.ApplyResources(this.txtParPath, "txtParPath");
-            this.txtParPath.Name = "txtParPath";
+            resources.ApplyResources(txtParPath, "txtParPath");
+            txtParPath.Name = "txtParPath";
             // 
             // btnBrowseParPath
             // 
-            this.btnBrowseParPath.IconChar = FontAwesome.Sharp.IconChar.FolderOpen;
-            this.btnBrowseParPath.IconColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(102)))), ((int)(((byte)(204)))));
-            this.btnBrowseParPath.IconFont = FontAwesome.Sharp.IconFont.Auto;
-            this.btnBrowseParPath.IconSize = 16;
-            resources.ApplyResources(this.btnBrowseParPath, "btnBrowseParPath");
-            this.btnBrowseParPath.Name = "btnBrowseParPath";
-            this.btnBrowseParPath.UseVisualStyleBackColor = true;
-            this.btnBrowseParPath.Click += new System.EventHandler(this.btnBrowseParPath_Click);
+            btnBrowseParPath.IconChar = FontAwesome.Sharp.IconChar.FolderOpen;
+            btnBrowseParPath.IconColor = System.Drawing.Color.FromArgb(0, 102, 204);
+            btnBrowseParPath.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            btnBrowseParPath.IconSize = 16;
+            resources.ApplyResources(btnBrowseParPath, "btnBrowseParPath");
+            btnBrowseParPath.Name = "btnBrowseParPath";
+            btnBrowseParPath.UseVisualStyleBackColor = true;
+            btnBrowseParPath.Click += btnBrowseParPath_Click;
             // 
             // serviceHeaderPar
             // 
-            this.serviceHeaderPar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(241)))), ((int)(((byte)(250)))));
-            resources.ApplyResources(this.serviceHeaderPar, "serviceHeaderPar");
-            this.serviceHeaderPar.Name = "serviceHeaderPar";
+            serviceHeaderPar.BackColor = System.Drawing.Color.FromArgb(235, 241, 250);
+            resources.ApplyResources(serviceHeaderPar, "serviceHeaderPar");
+            serviceHeaderPar.Name = "serviceHeaderPar";
             // 
             // lblNotePar
             // 
-            this.lblNotePar.ForeColor = System.Drawing.SystemColors.GrayText;
-            resources.ApplyResources(this.lblNotePar, "lblNotePar");
-            this.lblNotePar.Name = "lblNotePar";
+            lblNotePar.ForeColor = System.Drawing.SystemColors.GrayText;
+            resources.ApplyResources(lblNotePar, "lblNotePar");
+            lblNotePar.Name = "lblNotePar";
             // 
             // tabVmsShare
             // 
-            this.tabVmsShare.BackColor = System.Drawing.Color.White;
-            this.tabVmsShare.Controls.Add(this.ucVmsShare);
-            resources.ApplyResources(this.tabVmsShare, "tabVmsShare");
-            this.tabVmsShare.Name = "tabVmsShare";
+            tabVmsShare.BackColor = System.Drawing.Color.White;
+            tabVmsShare.Controls.Add(ucVmsShare);
+            resources.ApplyResources(tabVmsShare, "tabVmsShare");
+            tabVmsShare.Name = "tabVmsShare";
             // 
             // ucVmsShare
             // 
-            this.ucVmsShare.BackColor = System.Drawing.Color.White;
-            resources.ApplyResources(this.ucVmsShare, "ucVmsShare");
-            this.ucVmsShare.Name = "ucVmsShare";
+            ucVmsShare.BackColor = System.Drawing.Color.White;
+            resources.ApplyResources(ucVmsShare, "ucVmsShare");
+            ucVmsShare.Name = "ucVmsShare";
             // 
             // label21
             // 
-            resources.ApplyResources(this.label21, "label21");
-            this.label21.ForeColor = System.Drawing.Color.Black;
-            this.label21.Name = "label21";
+            resources.ApplyResources(label21, "label21");
+            label21.ForeColor = System.Drawing.Color.Black;
+            label21.Name = "label21";
             // 
             // label56
             // 
-            resources.ApplyResources(this.label56, "label56");
-            this.label56.ForeColor = System.Drawing.Color.Black;
-            this.label56.Name = "label56";
+            resources.ApplyResources(label56, "label56");
+            label56.ForeColor = System.Drawing.Color.Black;
+            label56.Name = "label56";
             // 
             // label76
             // 
-            resources.ApplyResources(this.label76, "label76");
-            this.label76.ForeColor = System.Drawing.Color.Black;
-            this.label76.Name = "label76";
+            resources.ApplyResources(label76, "label76");
+            label76.ForeColor = System.Drawing.Color.Black;
+            label76.Name = "label76";
             // 
             // label77
             // 
-            resources.ApplyResources(this.label77, "label77");
-            this.label77.ForeColor = System.Drawing.Color.Black;
-            this.label77.Name = "label77";
+            resources.ApplyResources(label77, "label77");
+            label77.ForeColor = System.Drawing.Color.Black;
+            label77.Name = "label77";
             // 
             // label16
             // 
-            resources.ApplyResources(this.label16, "label16");
-            this.label16.ForeColor = System.Drawing.Color.Black;
-            this.label16.Name = "label16";
+            resources.ApplyResources(label16, "label16");
+            label16.ForeColor = System.Drawing.Color.Black;
+            label16.Name = "label16";
             // 
             // label72
             // 
-            resources.ApplyResources(this.label72, "label72");
-            this.label72.ForeColor = System.Drawing.Color.Black;
-            this.label72.Name = "label72";
+            resources.ApplyResources(label72, "label72");
+            label72.ForeColor = System.Drawing.Color.Black;
+            label72.Name = "label72";
             // 
             // label73
             // 
-            resources.ApplyResources(this.label73, "label73");
-            this.label73.ForeColor = System.Drawing.Color.Black;
-            this.label73.Name = "label73";
+            resources.ApplyResources(label73, "label73");
+            label73.ForeColor = System.Drawing.Color.Black;
+            label73.Name = "label73";
             // 
             // label74
             // 
-            resources.ApplyResources(this.label74, "label74");
-            this.label74.ForeColor = System.Drawing.Color.Black;
-            this.label74.Name = "label74";
+            resources.ApplyResources(label74, "label74");
+            label74.ForeColor = System.Drawing.Color.Black;
+            label74.Name = "label74";
             // 
             // label12
             // 
-            resources.ApplyResources(this.label12, "label12");
-            this.label12.ForeColor = System.Drawing.Color.Black;
-            this.label12.Name = "label12";
+            resources.ApplyResources(label12, "label12");
+            label12.ForeColor = System.Drawing.Color.Black;
+            label12.Name = "label12";
             // 
             // label69
             // 
-            resources.ApplyResources(this.label69, "label69");
-            this.label69.ForeColor = System.Drawing.Color.Black;
-            this.label69.Name = "label69";
+            resources.ApplyResources(label69, "label69");
+            label69.ForeColor = System.Drawing.Color.Black;
+            label69.Name = "label69";
             // 
             // label70
             // 
-            resources.ApplyResources(this.label70, "label70");
-            this.label70.ForeColor = System.Drawing.Color.Black;
-            this.label70.Name = "label70";
+            resources.ApplyResources(label70, "label70");
+            label70.ForeColor = System.Drawing.Color.Black;
+            label70.Name = "label70";
             // 
             // label71
             // 
-            resources.ApplyResources(this.label71, "label71");
-            this.label71.ForeColor = System.Drawing.Color.Black;
-            this.label71.Name = "label71";
+            resources.ApplyResources(label71, "label71");
+            label71.ForeColor = System.Drawing.Color.Black;
+            label71.Name = "label71";
             // 
             // label23
             // 
-            resources.ApplyResources(this.label23, "label23");
-            this.label23.ForeColor = System.Drawing.Color.Black;
-            this.label23.Name = "label23";
+            resources.ApplyResources(label23, "label23");
+            label23.ForeColor = System.Drawing.Color.Black;
+            label23.Name = "label23";
             // 
             // label66
             // 
-            resources.ApplyResources(this.label66, "label66");
-            this.label66.ForeColor = System.Drawing.Color.Black;
-            this.label66.Name = "label66";
+            resources.ApplyResources(label66, "label66");
+            label66.ForeColor = System.Drawing.Color.Black;
+            label66.Name = "label66";
             // 
             // label67
             // 
-            resources.ApplyResources(this.label67, "label67");
-            this.label67.ForeColor = System.Drawing.Color.Black;
-            this.label67.Name = "label67";
+            resources.ApplyResources(label67, "label67");
+            label67.ForeColor = System.Drawing.Color.Black;
+            label67.Name = "label67";
             // 
             // label68
             // 
-            resources.ApplyResources(this.label68, "label68");
-            this.label68.ForeColor = System.Drawing.Color.Black;
-            this.label68.Name = "label68";
+            resources.ApplyResources(label68, "label68");
+            label68.ForeColor = System.Drawing.Color.Black;
+            label68.Name = "label68";
             // 
             // label22
             // 
-            resources.ApplyResources(this.label22, "label22");
-            this.label22.ForeColor = System.Drawing.Color.Black;
-            this.label22.Name = "label22";
+            resources.ApplyResources(label22, "label22");
+            label22.ForeColor = System.Drawing.Color.Black;
+            label22.Name = "label22";
             // 
             // label48
             // 
-            resources.ApplyResources(this.label48, "label48");
-            this.label48.ForeColor = System.Drawing.Color.Black;
-            this.label48.Name = "label48";
+            resources.ApplyResources(label48, "label48");
+            label48.ForeColor = System.Drawing.Color.Black;
+            label48.Name = "label48";
             // 
             // label49
             // 
-            resources.ApplyResources(this.label49, "label49");
-            this.label49.ForeColor = System.Drawing.Color.Black;
-            this.label49.Name = "label49";
+            resources.ApplyResources(label49, "label49");
+            label49.ForeColor = System.Drawing.Color.Black;
+            label49.Name = "label49";
             // 
             // label51
             // 
-            resources.ApplyResources(this.label51, "label51");
-            this.label51.ForeColor = System.Drawing.Color.Black;
-            this.label51.Name = "label51";
+            resources.ApplyResources(label51, "label51");
+            label51.ForeColor = System.Drawing.Color.Black;
+            label51.Name = "label51";
             // 
             // label9
             // 
-            resources.ApplyResources(this.label9, "label9");
-            this.label9.ForeColor = System.Drawing.Color.Black;
-            this.label9.Name = "label9";
+            resources.ApplyResources(label9, "label9");
+            label9.ForeColor = System.Drawing.Color.Black;
+            label9.Name = "label9";
             // 
             // label63
             // 
-            resources.ApplyResources(this.label63, "label63");
-            this.label63.ForeColor = System.Drawing.Color.Black;
-            this.label63.Name = "label63";
+            resources.ApplyResources(label63, "label63");
+            label63.ForeColor = System.Drawing.Color.Black;
+            label63.Name = "label63";
             // 
             // label64
             // 
-            resources.ApplyResources(this.label64, "label64");
-            this.label64.ForeColor = System.Drawing.Color.Black;
-            this.label64.Name = "label64";
+            resources.ApplyResources(label64, "label64");
+            label64.ForeColor = System.Drawing.Color.Black;
+            label64.Name = "label64";
             // 
             // label65
             // 
-            resources.ApplyResources(this.label65, "label65");
-            this.label65.ForeColor = System.Drawing.Color.Black;
-            this.label65.Name = "label65";
+            resources.ApplyResources(label65, "label65");
+            label65.ForeColor = System.Drawing.Color.Black;
+            label65.Name = "label65";
             // 
             // label7
             // 
-            resources.ApplyResources(this.label7, "label7");
-            this.label7.ForeColor = System.Drawing.Color.Black;
-            this.label7.Name = "label7";
+            resources.ApplyResources(label7, "label7");
+            label7.ForeColor = System.Drawing.Color.Black;
+            label7.Name = "label7";
             // 
             // label38
             // 
-            resources.ApplyResources(this.label38, "label38");
-            this.label38.ForeColor = System.Drawing.Color.Black;
-            this.label38.Name = "label38";
+            resources.ApplyResources(label38, "label38");
+            label38.ForeColor = System.Drawing.Color.Black;
+            label38.Name = "label38";
             // 
             // label41
             // 
-            resources.ApplyResources(this.label41, "label41");
-            this.label41.ForeColor = System.Drawing.Color.Black;
-            this.label41.Name = "label41";
+            resources.ApplyResources(label41, "label41");
+            label41.ForeColor = System.Drawing.Color.Black;
+            label41.Name = "label41";
             // 
             // label47
             // 
-            resources.ApplyResources(this.label47, "label47");
-            this.label47.ForeColor = System.Drawing.Color.Black;
-            this.label47.Name = "label47";
+            resources.ApplyResources(label47, "label47");
+            label47.ForeColor = System.Drawing.Color.Black;
+            label47.Name = "label47";
             // 
             // numSoThangLuuDuLieuFaceSearch
             // 
-            resources.ApplyResources(this.numSoThangLuuDuLieuFaceSearch, "numSoThangLuuDuLieuFaceSearch");
-            this.numSoThangLuuDuLieuFaceSearch.ForeColor = System.Drawing.Color.Black;
-            this.numSoThangLuuDuLieuFaceSearch.Maximum = new decimal(new int[] {
-            120,
-            0,
-            0,
-            0});
-            this.numSoThangLuuDuLieuFaceSearch.Name = "numSoThangLuuDuLieuFaceSearch";
-            this.numSoThangLuuDuLieuFaceSearch.Value = new decimal(new int[] {
-            12,
-            0,
-            0,
-            0});
+            resources.ApplyResources(numSoThangLuuDuLieuFaceSearch, "numSoThangLuuDuLieuFaceSearch");
+            numSoThangLuuDuLieuFaceSearch.ForeColor = System.Drawing.Color.Black;
+            numSoThangLuuDuLieuFaceSearch.Maximum = new decimal(new int[] { 120, 0, 0, 0 });
+            numSoThangLuuDuLieuFaceSearch.Name = "numSoThangLuuDuLieuFaceSearch";
+            numSoThangLuuDuLieuFaceSearch.Value = new decimal(new int[] { 12, 0, 0, 0 });
             // 
             // label44
             // 
-            resources.ApplyResources(this.label44, "label44");
-            this.label44.ForeColor = System.Drawing.Color.Black;
-            this.label44.Name = "label44";
+            resources.ApplyResources(label44, "label44");
+            label44.ForeColor = System.Drawing.Color.Black;
+            label44.Name = "label44";
             // 
             // numGHKetQuaTrongElasticSearch
             // 
-            resources.ApplyResources(this.numGHKetQuaTrongElasticSearch, "numGHKetQuaTrongElasticSearch");
-            this.numGHKetQuaTrongElasticSearch.ForeColor = System.Drawing.Color.Black;
-            this.numGHKetQuaTrongElasticSearch.Maximum = new decimal(new int[] {
-            10000,
-            0,
-            0,
-            0});
-            this.numGHKetQuaTrongElasticSearch.Name = "numGHKetQuaTrongElasticSearch";
-            this.numGHKetQuaTrongElasticSearch.Value = new decimal(new int[] {
-            500,
-            0,
-            0,
-            0});
+            resources.ApplyResources(numGHKetQuaTrongElasticSearch, "numGHKetQuaTrongElasticSearch");
+            numGHKetQuaTrongElasticSearch.ForeColor = System.Drawing.Color.Black;
+            numGHKetQuaTrongElasticSearch.Maximum = new decimal(new int[] { 10000, 0, 0, 0 });
+            numGHKetQuaTrongElasticSearch.Name = "numGHKetQuaTrongElasticSearch";
+            numGHKetQuaTrongElasticSearch.Value = new decimal(new int[] { 500, 0, 0, 0 });
             // 
             // label45
             // 
-            resources.ApplyResources(this.label45, "label45");
-            this.label45.ForeColor = System.Drawing.Color.Black;
-            this.label45.Name = "label45";
+            resources.ApplyResources(label45, "label45");
+            label45.ForeColor = System.Drawing.Color.Black;
+            label45.Name = "label45";
             // 
             // chkDatNguongRiengChoMatRoNet
             // 
-            resources.ApplyResources(this.chkDatNguongRiengChoMatRoNet, "chkDatNguongRiengChoMatRoNet");
-            this.chkDatNguongRiengChoMatRoNet.ForeColor = System.Drawing.Color.Black;
-            this.chkDatNguongRiengChoMatRoNet.Name = "chkDatNguongRiengChoMatRoNet";
-            this.chkDatNguongRiengChoMatRoNet.UseVisualStyleBackColor = true;
-            this.chkDatNguongRiengChoMatRoNet.CheckedChanged += new System.EventHandler(this.chkDatNguongRiengChoMatRoNet_CheckedChanged);
+            resources.ApplyResources(chkDatNguongRiengChoMatRoNet, "chkDatNguongRiengChoMatRoNet");
+            chkDatNguongRiengChoMatRoNet.ForeColor = System.Drawing.Color.Black;
+            chkDatNguongRiengChoMatRoNet.Name = "chkDatNguongRiengChoMatRoNet";
+            chkDatNguongRiengChoMatRoNet.UseVisualStyleBackColor = true;
+            chkDatNguongRiengChoMatRoNet.CheckedChanged += chkDatNguongRiengChoMatRoNet_CheckedChanged;
             // 
             // panel2
             // 
-            this.panel2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panel2.Controls.Add(this.lblScoreQuydoi2);
-            this.panel2.Controls.Add(this.numCongServiceKhauTrang);
-            this.panel2.Controls.Add(this.label15);
-            this.panel2.Controls.Add(this.numDoRongKMNguong2);
-            this.panel2.Controls.Add(this.label14);
-            this.panel2.Controls.Add(this.btnDiemMacDinh2);
-            this.panel2.Controls.Add(this.lblNguongChinhXac2);
-            this.panel2.Controls.Add(this.trackBar2);
-            this.panel2.Controls.Add(this.label34);
-            resources.ApplyResources(this.panel2, "panel2");
-            this.panel2.Name = "panel2";
+            panel2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            panel2.Controls.Add(lblScoreQuydoi2);
+            panel2.Controls.Add(numCongServiceKhauTrang);
+            panel2.Controls.Add(label15);
+            panel2.Controls.Add(numDoRongKMNguong2);
+            panel2.Controls.Add(label14);
+            panel2.Controls.Add(btnDiemMacDinh2);
+            panel2.Controls.Add(lblNguongChinhXac2);
+            panel2.Controls.Add(trackBar2);
+            panel2.Controls.Add(label34);
+            resources.ApplyResources(panel2, "panel2");
+            panel2.Name = "panel2";
             // 
             // lblScoreQuydoi2
             // 
-            resources.ApplyResources(this.lblScoreQuydoi2, "lblScoreQuydoi2");
-            this.lblScoreQuydoi2.ForeColor = System.Drawing.Color.Red;
-            this.lblScoreQuydoi2.Name = "lblScoreQuydoi2";
+            resources.ApplyResources(lblScoreQuydoi2, "lblScoreQuydoi2");
+            lblScoreQuydoi2.ForeColor = System.Drawing.Color.Red;
+            lblScoreQuydoi2.Name = "lblScoreQuydoi2";
             // 
             // numCongServiceKhauTrang
             // 
-            resources.ApplyResources(this.numCongServiceKhauTrang, "numCongServiceKhauTrang");
-            this.numCongServiceKhauTrang.ForeColor = System.Drawing.Color.Black;
-            this.numCongServiceKhauTrang.Maximum = new decimal(new int[] {
-            10000,
-            0,
-            0,
-            0});
-            this.numCongServiceKhauTrang.Name = "numCongServiceKhauTrang";
-            this.numCongServiceKhauTrang.Value = new decimal(new int[] {
-            88,
-            0,
-            0,
-            0});
+            resources.ApplyResources(numCongServiceKhauTrang, "numCongServiceKhauTrang");
+            numCongServiceKhauTrang.ForeColor = System.Drawing.Color.Black;
+            numCongServiceKhauTrang.Maximum = new decimal(new int[] { 10000, 0, 0, 0 });
+            numCongServiceKhauTrang.Name = "numCongServiceKhauTrang";
+            numCongServiceKhauTrang.Value = new decimal(new int[] { 88, 0, 0, 0 });
             // 
             // label15
             // 
-            resources.ApplyResources(this.label15, "label15");
-            this.label15.ForeColor = System.Drawing.Color.Black;
-            this.label15.Name = "label15";
+            resources.ApplyResources(label15, "label15");
+            label15.ForeColor = System.Drawing.Color.Black;
+            label15.Name = "label15";
             // 
             // numDoRongKMNguong2
             // 
-            resources.ApplyResources(this.numDoRongKMNguong2, "numDoRongKMNguong2");
-            this.numDoRongKMNguong2.ForeColor = System.Drawing.Color.Black;
-            this.numDoRongKMNguong2.Maximum = new decimal(new int[] {
-            10000,
-            0,
-            0,
-            0});
-            this.numDoRongKMNguong2.Name = "numDoRongKMNguong2";
-            this.numDoRongKMNguong2.Value = new decimal(new int[] {
-            1,
-            0,
-            0,
-            0});
+            resources.ApplyResources(numDoRongKMNguong2, "numDoRongKMNguong2");
+            numDoRongKMNguong2.ForeColor = System.Drawing.Color.Black;
+            numDoRongKMNguong2.Maximum = new decimal(new int[] { 10000, 0, 0, 0 });
+            numDoRongKMNguong2.Name = "numDoRongKMNguong2";
+            numDoRongKMNguong2.Value = new decimal(new int[] { 1, 0, 0, 0 });
             // 
             // label14
             // 
-            resources.ApplyResources(this.label14, "label14");
-            this.label14.ForeColor = System.Drawing.Color.Black;
-            this.label14.Name = "label14";
+            resources.ApplyResources(label14, "label14");
+            label14.ForeColor = System.Drawing.Color.Black;
+            label14.Name = "label14";
             // 
             // btnDiemMacDinh2
             // 
-            resources.ApplyResources(this.btnDiemMacDinh2, "btnDiemMacDinh2");
-            this.btnDiemMacDinh2.Name = "btnDiemMacDinh2";
-            this.btnDiemMacDinh2.UseVisualStyleBackColor = true;
-            this.btnDiemMacDinh2.Click += new System.EventHandler(this.btnDiemMacDinh2_Click);
+            resources.ApplyResources(btnDiemMacDinh2, "btnDiemMacDinh2");
+            btnDiemMacDinh2.Name = "btnDiemMacDinh2";
+            btnDiemMacDinh2.UseVisualStyleBackColor = true;
+            btnDiemMacDinh2.Click += btnDiemMacDinh2_Click;
             // 
             // lblNguongChinhXac2
             // 
-            resources.ApplyResources(this.lblNguongChinhXac2, "lblNguongChinhXac2");
-            this.lblNguongChinhXac2.ForeColor = System.Drawing.Color.Red;
-            this.lblNguongChinhXac2.Name = "lblNguongChinhXac2";
+            resources.ApplyResources(lblNguongChinhXac2, "lblNguongChinhXac2");
+            lblNguongChinhXac2.ForeColor = System.Drawing.Color.Red;
+            lblNguongChinhXac2.Name = "lblNguongChinhXac2";
             // 
             // trackBar2
             // 
-            resources.ApplyResources(this.trackBar2, "trackBar2");
-            this.trackBar2.Maximum = 100;
-            this.trackBar2.Minimum = 50;
-            this.trackBar2.Name = "trackBar2";
-            this.trackBar2.Value = 55;
-            this.trackBar2.Scroll += new System.EventHandler(this.trackBar2_Scroll);
+            resources.ApplyResources(trackBar2, "trackBar2");
+            trackBar2.Maximum = 100;
+            trackBar2.Minimum = 50;
+            trackBar2.Name = "trackBar2";
+            trackBar2.Value = 55;
+            trackBar2.Scroll += trackBar2_Scroll;
             // 
             // label34
             // 
-            resources.ApplyResources(this.label34, "label34");
-            this.label34.Name = "label34";
+            resources.ApplyResources(label34, "label34");
+            label34.Name = "label34";
             // 
             // label53
             // 
-            resources.ApplyResources(this.label53, "label53");
-            this.label53.Name = "label53";
+            resources.ApplyResources(label53, "label53");
+            label53.Name = "label53";
             // 
             // txtIPMayTinh
             // 
-            resources.ApplyResources(this.txtIPMayTinh, "txtIPMayTinh");
-            this.txtIPMayTinh.Name = "txtIPMayTinh";
+            resources.ApplyResources(txtIPMayTinh, "txtIPMayTinh");
+            txtIPMayTinh.Name = "txtIPMayTinh";
             // 
             // panelFooter
             // 
-            this.panelFooter.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(240)))), ((int)(((byte)(240)))));
-            this.panelFooter.Controls.Add(this.lineFooter);
-            this.panelFooter.Controls.Add(this.btnSave);
-            this.panelFooter.Controls.Add(this.btnClose);
-            this.panelFooter.Controls.Add(this.txtIPMayTinh);
-            this.panelFooter.Controls.Add(this.label53);
-            resources.ApplyResources(this.panelFooter, "panelFooter");
-            this.panelFooter.Name = "panelFooter";
+            panelFooter.BackColor = System.Drawing.Color.FromArgb(240, 240, 240);
+            panelFooter.Controls.Add(lineFooter);
+            panelFooter.Controls.Add(btnSave);
+            panelFooter.Controls.Add(btnClose);
+            panelFooter.Controls.Add(txtIPMayTinh);
+            panelFooter.Controls.Add(label53);
+            resources.ApplyResources(panelFooter, "panelFooter");
+            panelFooter.Name = "panelFooter";
             // 
             // lineFooter
             // 
-            this.lineFooter.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(213)))), ((int)(((byte)(216)))), ((int)(((byte)(222)))));
-            resources.ApplyResources(this.lineFooter, "lineFooter");
-            this.lineFooter.Name = "lineFooter";
+            lineFooter.BackColor = System.Drawing.Color.FromArgb(213, 216, 222);
+            resources.ApplyResources(lineFooter, "lineFooter");
+            lineFooter.Name = "lineFooter";
             // 
             // tblOption
             // 
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
-            this.BackColor = System.Drawing.Color.White;
+            AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
+            BackColor = System.Drawing.Color.White;
             resources.ApplyResources(this, "$this");
-            this.Controls.Add(this.tabElasticSearch);
-            this.Controls.Add(this.panelFooter);
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
-            this.MaximizeBox = false;
-            this.MinimizeBox = false;
-            this.Name = "tblOption";
-            this.ShowIcon = false;
-            this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.frmOption_FormClosing);
-            this.Load += new System.EventHandler(this.frmOption_Load);
-            this.tabPageCompany.ResumeLayout(false);
-            this.groupBoxCompany.ResumeLayout(false);
-            this.groupBoxCompany.PerformLayout();
-            this.groupBox16.ResumeLayout(false);
-            this.groupBox16.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.picCompanyLogo)).EndInit();
-            this.tabPageSetting1.ResumeLayout(false);
-            this.groupBox13.ResumeLayout(false);
-            this.groupBox13.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numGioiHanTongThoiGianAi)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numNDTDKhuonMat)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numSoBanGhiPhanTrang)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numTGGomNhom)).EndInit();
-            this.groupBox2.ResumeLayout(false);
-            this.groupBox2.PerformLayout();
-            this.grpNotify.ResumeLayout(false);
-            this.grpNotify.PerformLayout();
-            this.grpMap.ResumeLayout(false);
-            this.grpMap.PerformLayout();
-            this.tabStorage.ResumeLayout(false);
-            this.grpStorageFolders.ResumeLayout(false);
-            this.grpStorageFolders.PerformLayout();
-            this.groupBox6.ResumeLayout(false);
-            this.groupBox6.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numDungLuongXoaTran)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numSoNgayXoaDuLieuTuDong)).EndInit();
-            this.groupBox11.ResumeLayout(false);
-            this.groupBox11.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numSoKMCanhBaoHienThi)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numSoKMXuLyHienThi)).EndInit();
-            this.groupBoxLuoiVideo.ResumeLayout(false);
-            this.groupBoxLuoiVideo.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numSoCotLuoi)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numSoHangLuoi)).EndInit();
-            this.groupBox10.ResumeLayout(false);
-            this.groupBox10.PerformLayout();
-            this.panel1.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.numValDamDong)).EndInit();
-            this.panel6.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.numValCamera)).EndInit();
-            this.panel7.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.numValDoiTuong)).EndInit();
-            this.panel8.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.numValKhuonMat)).EndInit();
-            this.panelMapPlate.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.numValBienSo)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numGHSoHangDoiGuiDenAi)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numTGDemNguocCanhBao)).EndInit();
-            this.tabElasticSearch.ResumeLayout(false);
-            this.tabDisplay.ResumeLayout(false);
-            this.grpAlertDisplay.ResumeLayout(false);
-            this.grpAlertDisplay.PerformLayout();
-            this.tabPage3.ResumeLayout(false);
-            this.tabPage3.PerformLayout();
-            this.tabFeatures.ResumeLayout(false);
-            this.tabFace.ResumeLayout(false);
-            this.groupBoxKM.ResumeLayout(false);
-            this.groupBoxKM.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numAPIFacePort)).EndInit();
-            this.groupBoxRauKinh.ResumeLayout(false);
-            this.groupBoxRauKinh.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numAPIFaceEmotionPort)).EndInit();
-            this.groupBox14.ResumeLayout(false);
-            this.groupBox14.PerformLayout();
-            this.panelGioiHan.ResumeLayout(false);
-            this.panelGioiHan.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.trackBar1)).EndInit();
-            this.panelGioiHanDiemDoiChieu.ResumeLayout(false);
-            this.panelGioiHanDiemDoiChieu.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numScoreGHGomNhomNguoiLa)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numNguongScoreThapNhat)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numNguongScoreCaoNhat)).EndInit();
-            this.tabPlate.ResumeLayout(false);
-            this.groupBoxBienSo.ResumeLayout(false);
-            this.groupBoxBienSo.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numAPIBienSoPort)).EndInit();
-            this.grpPlateOptions.ResumeLayout(false);
-            this.grpPlateOptions.PerformLayout();
-            this.tabFireSmoke.ResumeLayout(false);
-            this.groupBoxKhoiChayVuKhi.ResumeLayout(false);
-            this.groupBoxKhoiChayVuKhi.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numAPIVuKhiPort)).EndInit();
-            this.rowSigLIP.ResumeLayout(false);
-            this.rowSigLIP.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numSigLIPPort)).EndInit();
-            this.tabWeapon.ResumeLayout(false);
-            this.rowWeapon.ResumeLayout(false);
-            this.rowWeapon.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numWeaponPort)).EndInit();
-            this.tabCrowd.ResumeLayout(false);
-            this.groupBoxNguoi.ResumeLayout(false);
-            this.groupBoxNguoi.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numAPIHeadPort)).EndInit();
-            this.tabRestrictedArea.ResumeLayout(false);
-            this.rowPersonRestrictedArea.ResumeLayout(false);
-            this.rowPersonRestrictedArea.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numPersonPortRestrictedArea)).EndInit();
-            this.tabFall.ResumeLayout(false);
-            this.groupBoxKhungXuong.ResumeLayout(false);
-            this.groupBoxKhungXuong.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numAPIPosePort)).EndInit();
-            this.rowPersonFall.ResumeLayout(false);
-            this.rowPersonFall.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numPersonPortFall)).EndInit();
-            this.tabFight.ResumeLayout(false);
-            this.groupBoxDanhNhau.ResumeLayout(false);
-            this.groupBoxDanhNhau.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numAPIDanhNhauPort)).EndInit();
-            this.tabLeftPosition.ResumeLayout(false);
-            this.rowPersonLeftPosition.ResumeLayout(false);
-            this.rowPersonLeftPosition.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numPersonPortLeftPosition)).EndInit();
-            this.tabCameraTamper.ResumeLayout(false);
-            this.tabPar.ResumeLayout(false);
-            this.groupBoxPar.ResumeLayout(false);
-            this.groupBoxPar.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numParPort)).EndInit();
-            this.tabVmsShare.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.numSoThangLuuDuLieuFaceSearch)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numGHKetQuaTrongElasticSearch)).EndInit();
-            this.panel2.ResumeLayout(false);
-            this.panel2.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numCongServiceKhauTrang)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numDoRongKMNguong2)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.trackBar2)).EndInit();
-            this.panelFooter.ResumeLayout(false);
-            this.panelFooter.PerformLayout();
-            this.ResumeLayout(false);
+            Controls.Add(tabElasticSearch);
+            Controls.Add(panelFooter);
+            FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            MaximizeBox = false;
+            MinimizeBox = false;
+            Name = "tblOption";
+            ShowIcon = false;
+            FormClosing += frmOption_FormClosing;
+            Load += frmOption_Load;
+            tabPageCompany.ResumeLayout(false);
+            groupBoxCompany.ResumeLayout(false);
+            groupBoxCompany.PerformLayout();
+            groupBox16.ResumeLayout(false);
+            groupBox16.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)picCompanyLogo).EndInit();
+            tabPageSetting1.ResumeLayout(false);
+            groupBox13.ResumeLayout(false);
+            groupBox13.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)numGioiHanTongThoiGianAi).EndInit();
+            ((System.ComponentModel.ISupportInitialize)numNDTDKhuonMat).EndInit();
+            ((System.ComponentModel.ISupportInitialize)numSoBanGhiPhanTrang).EndInit();
+            ((System.ComponentModel.ISupportInitialize)numTGGomNhom).EndInit();
+            groupBox2.ResumeLayout(false);
+            groupBox2.PerformLayout();
+            grpNotify.ResumeLayout(false);
+            grpNotify.PerformLayout();
+            grpMap.ResumeLayout(false);
+            grpMap.PerformLayout();
+            tabStorage.ResumeLayout(false);
+            grpStorageFolders.ResumeLayout(false);
+            grpStorageFolders.PerformLayout();
+            groupBox6.ResumeLayout(false);
+            groupBox6.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)numDungLuongXoaTran).EndInit();
+            ((System.ComponentModel.ISupportInitialize)numSoNgayXoaDuLieuTuDong).EndInit();
+            groupBox11.ResumeLayout(false);
+            groupBox11.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)numSoKMCanhBaoHienThi).EndInit();
+            ((System.ComponentModel.ISupportInitialize)numSoKMXuLyHienThi).EndInit();
+            groupBoxLuoiVideo.ResumeLayout(false);
+            groupBoxLuoiVideo.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)numSoCotLuoi).EndInit();
+            ((System.ComponentModel.ISupportInitialize)numSoHangLuoi).EndInit();
+            groupBox10.ResumeLayout(false);
+            groupBox10.PerformLayout();
+            panel1.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)numValDamDong).EndInit();
+            panel6.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)numValCamera).EndInit();
+            panel7.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)numValDoiTuong).EndInit();
+            panel8.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)numValKhuonMat).EndInit();
+            panelMapPlate.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)numValBienSo).EndInit();
+            ((System.ComponentModel.ISupportInitialize)numGHSoHangDoiGuiDenAi).EndInit();
+            ((System.ComponentModel.ISupportInitialize)numTGDemNguocCanhBao).EndInit();
+            tabElasticSearch.ResumeLayout(false);
+            tabDisplay.ResumeLayout(false);
+            grpAlertDisplay.ResumeLayout(false);
+            grpAlertDisplay.PerformLayout();
+            tabPage3.ResumeLayout(false);
+            tabPage3.PerformLayout();
+            tabFeatures.ResumeLayout(false);
+            tabFace.ResumeLayout(false);
+            groupBoxKM.ResumeLayout(false);
+            groupBoxKM.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)numAPIFacePort).EndInit();
+            groupBoxRauKinh.ResumeLayout(false);
+            groupBoxRauKinh.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)numAPIFaceEmotionPort).EndInit();
+            groupBox14.ResumeLayout(false);
+            groupBox14.PerformLayout();
+            panelGioiHan.ResumeLayout(false);
+            panelGioiHan.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)trackBar1).EndInit();
+            panelGioiHanDiemDoiChieu.ResumeLayout(false);
+            panelGioiHanDiemDoiChieu.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)numScoreGHGomNhomNguoiLa).EndInit();
+            ((System.ComponentModel.ISupportInitialize)numNguongScoreThapNhat).EndInit();
+            ((System.ComponentModel.ISupportInitialize)numNguongScoreCaoNhat).EndInit();
+            tabPlate.ResumeLayout(false);
+            groupBoxBienSo.ResumeLayout(false);
+            groupBoxBienSo.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)numAPIBienSoPort).EndInit();
+            grpPlateOptions.ResumeLayout(false);
+            grpPlateOptions.PerformLayout();
+            tabFireSmoke.ResumeLayout(false);
+            groupBoxKhoiChayVuKhi.ResumeLayout(false);
+            groupBoxKhoiChayVuKhi.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)numAPIVuKhiPort).EndInit();
+            rowSigLIP.ResumeLayout(false);
+            rowSigLIP.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)numSigLIPPort).EndInit();
+            tabWeapon.ResumeLayout(false);
+            rowWeapon.ResumeLayout(false);
+            rowWeapon.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)numWeaponPort).EndInit();
+            tabCrowd.ResumeLayout(false);
+            groupBoxNguoi.ResumeLayout(false);
+            groupBoxNguoi.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)numAPIHeadPort).EndInit();
+            tabRestrictedArea.ResumeLayout(false);
+            rowPersonRestrictedArea.ResumeLayout(false);
+            rowPersonRestrictedArea.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)numPersonPortRestrictedArea).EndInit();
+            tabFall.ResumeLayout(false);
+            groupBoxKhungXuong.ResumeLayout(false);
+            groupBoxKhungXuong.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)numAPIPosePort).EndInit();
+            rowPersonFall.ResumeLayout(false);
+            rowPersonFall.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)numPersonPortFall).EndInit();
+            tabFight.ResumeLayout(false);
+            groupBoxDanhNhau.ResumeLayout(false);
+            groupBoxDanhNhau.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)numAPIDanhNhauPort).EndInit();
+            tabLeftPosition.ResumeLayout(false);
+            rowPersonLeftPosition.ResumeLayout(false);
+            rowPersonLeftPosition.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)numPersonPortLeftPosition).EndInit();
+            tabCameraTamper.ResumeLayout(false);
+            tabPar.ResumeLayout(false);
+            groupBoxPar.ResumeLayout(false);
+            groupBoxPar.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)numParPort).EndInit();
+            tabVmsShare.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)numSoThangLuuDuLieuFaceSearch).EndInit();
+            ((System.ComponentModel.ISupportInitialize)numGHKetQuaTrongElasticSearch).EndInit();
+            panel2.ResumeLayout(false);
+            panel2.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)numCongServiceKhauTrang).EndInit();
+            ((System.ComponentModel.ISupportInitialize)numDoRongKMNguong2).EndInit();
+            ((System.ComponentModel.ISupportInitialize)trackBar2).EndInit();
+            panelFooter.ResumeLayout(false);
+            panelFooter.PerformLayout();
+            ResumeLayout(false);
 
         }
 

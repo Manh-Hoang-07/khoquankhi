@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
@@ -21,8 +21,6 @@ using CefSharp.DevTools.SystemInfo;
 using VexTile.ClipperLib;
 using Microsoft.VisualBasic.Devices;
 using Nest;
-using Newtonsoft.Json;
-using RestSharp;
 using SilverSea.Untilities;
 using SilverSea.Video.Tools;
 
@@ -65,7 +63,7 @@ namespace STM_AnNinh.Cameras
                         string diaDiem = currentCamera.LaneLocation;
                         double scorelimit = AppState.configs.diemDoiChieuGH;
                         int nguongChonTrackbarDoiChieu = AppState.configs.nguongChonTrackbarDoiChieu;
-                        //Nếu có giới hạn theo camera thì tính điểm theo giới hạn thì tính toán lại socrelimit
+                        //Náº¿u cÃ³ giá»›i háº¡n theo camera thÃ¬ tÃ­nh Ä‘iá»ƒm theo giá»›i háº¡n thÃ¬ tÃ­nh toÃ¡n láº¡i socrelimit
                         if (hieuUngAIs.nguongChonTrackbarDoiChieu > 0)
                         {
                             nguongChonTrackbarDoiChieu = hieuUngAIs.nguongChonTrackbarDoiChieu;
@@ -90,25 +88,25 @@ namespace STM_AnNinh.Cameras
 
                         if (File.Exists(fileAnh))
                         {
-                            // Gửi Request tới server nhận dạng khuôn mặt
+                            // Gá»­i Request tá»›i server nháº­n dáº¡ng khuÃ´n máº·t
                             var response = await STM_AnNinh.Integration.Api.AiHttp.PostJsonAsync(diaChiAPI, "/NhanDangKhuonMatAI" + apiIndex.ToString(), ttRequet, 5000).ConfigureAwait(false);
 
                             #endregion
 
-                            #region Xử lý Response
+                            #region Xá»­ lÃ½ Response
                             if (response.StatusCode == HttpStatusCode.OK)
                             {
                                 if (response.Content != "" && response.Content.Length > 3)
                                 {
-                                    // List đối tượng trong kết quả trả về từ server AI Face
-                                    // Cắt ảnh khuôn mặt và vector đặc trưng khuôn mặt được thực hiện luôn bởi Server AI Face
-                                    List<ObjectResponseAIFace> objResponseAIFace = JsonConvert.DeserializeObject<List<ObjectResponseAIFace>>(response.Content);
+                                    // List Ä‘á»‘i tÆ°á»£ng trong káº¿t quáº£ tráº£ vá» tá»« server AI Face
+                                    // Cáº¯t áº£nh khuÃ´n máº·t vÃ  vector Ä‘áº·c trÆ°ng khuÃ´n máº·t Ä‘Æ°á»£c thá»±c hiá»‡n luÃ´n bá»Ÿi Server AI Face
+                                    List<ObjectResponseAIFace> objResponseAIFace = Json.Deserialize<List<ObjectResponseAIFace>>(response.Content);
 
                                     if (objResponseAIFace.Count > 0)
                                     {
                                         listFileCoDuLieu_KMs.TryAdd(fileAnh, fileAnh);
 
-                                        #region Get face result để tạo ra chuổi JSON
+                                        #region Get face result Ä‘á»ƒ táº¡o ra chuá»•i JSON
                                         List<Rectangle> listRecs = new List<Rectangle>();
                                         List<ObjectChiTietJson> listChiTietJson = new List<ObjectChiTietJson>();
 
@@ -142,17 +140,17 @@ namespace STM_AnNinh.Cameras
                                             listChiTietJson.Add(objectChiTietJson);
                                         }
 
-                                        // Convert các list ra chuỗi Json
+                                        // Convert cÃ¡c list ra chuá»—i Json
                                         string listRecSQL = "";
                                         string ChiTietJsonLuuSQL = "";
 
                                         if (listRecs.Count > 0)
                                         {
-                                            listRecSQL = JsonConvert.SerializeObject(listRecs, Formatting.Indented);
+                                            listRecSQL = Json.SerializeIndented(listRecs);
                                         }
                                         if (listChiTietJson.Count > 0)
                                         {
-                                            ChiTietJsonLuuSQL = JsonConvert.SerializeObject(listChiTietJson, Formatting.Indented);
+                                            ChiTietJsonLuuSQL = Json.SerializeIndented(listChiTietJson);
                                         }
 
                                         #endregion
@@ -162,13 +160,13 @@ namespace STM_AnNinh.Cameras
 
                                         if (!StaticPool.prepareToRestartOrShutdown)
                                         {
-                                            // vẽ trước khi lưu sự kiện: luồng gửi thông báo đọc sự kiện ngay và cần ảnh này để đính kèm
+                                            // váº½ trÆ°á»›c khi lÆ°u sá»± kiá»‡n: luá»“ng gá»­i thÃ´ng bÃ¡o Ä‘á»c sá»± kiá»‡n ngay vÃ  cáº§n áº£nh nÃ y Ä‘á»ƒ Ä‘Ã­nh kÃ¨m
                                             LuuAnhTCVeHinhKM(pathAnhGoc, pathAnhVeHinh, objResponseAIFace);
 
-                                            #region Đối chiếu với danh sách đối tượng và lưu vào CSDL
+                                            #region Äá»‘i chiáº¿u vá»›i danh sÃ¡ch Ä‘á»‘i tÆ°á»£ng vÃ  lÆ°u vÃ o CSDL
                                             for (int i = 0; i < objResponseAIFace.Count; i++)
                                             {
-                                                #region Lấy các thông tin để lưu vào CSDL & đồng thời đối chiếu với danh sách đối tượng
+                                                #region Láº¥y cÃ¡c thÃ´ng tin Ä‘á»ƒ lÆ°u vÃ o CSDL & Ä‘á»“ng thá»i Ä‘á»‘i chiáº¿u vá»›i danh sÃ¡ch Ä‘á»‘i tÆ°á»£ng
 
                                                 int x_ = (objResponseAIFace[i].x);
                                                 int y_ = (objResponseAIFace[i].y);
@@ -181,7 +179,7 @@ namespace STM_AnNinh.Cameras
                                                 int tuoi = objResponseAIFace[i].age;
                                                 bool isMatTrucDien = false;
 
-                                                //lưu vào SQL 
+                                                //lÆ°u vÃ o SQL 
                                                 bool isDoiChieuThanhCong = false;
                                                 double diemDoiChieu = 0;
 
@@ -208,14 +206,14 @@ namespace STM_AnNinh.Cameras
 
                                                 if (objResponseAIFace[i].identificationResults.Count > 0)
                                                 {
-                                                    // Kết quả đối chiếu
+                                                    // Káº¿t quáº£ Ä‘á»‘i chiáº¿u
                                                     IdentificationResult identificationResult = objResponseAIFace[i].identificationResults[0];
                                                     Int64.TryParse(identificationResult.face_id, out idNhanVien);
 
                                                     if (idNhanVien > -1)
                                                     {
                                                         NhanVien nhanVien = EmployeeService.nhanViens.GetNhanVienByID(idNhanVien);
-                                                        // Trường hợp khuôn mặt có trong danh sách đối tượng
+                                                        // TrÆ°á»ng há»£p khuÃ´n máº·t cÃ³ trong danh sÃ¡ch Ä‘á»‘i tÆ°á»£ng
                                                         if (nhanVien != null)
                                                         {
                                                             isDoiChieuThanhCong = true;
@@ -236,7 +234,7 @@ namespace STM_AnNinh.Cameras
                                                             dienThoai = nhanVien.DienThoai + "";
                                                             ghiChuSQL = nhanVien.GhiChu + "";
                                                         }
-                                                        // Trường hợp khuôn mặt có trong danh sách đối tượng
+                                                        // TrÆ°á»ng há»£p khuÃ´n máº·t cÃ³ trong danh sÃ¡ch Ä‘á»‘i tÆ°á»£ng
                                                         else
                                                         {
                                                             idNhanVien = -1;
@@ -261,15 +259,15 @@ namespace STM_AnNinh.Cameras
 
                                                 #endregion
 
-                                                #region Kết quả đối chiếu thành công => ghi hình hoặc mở cửa
+                                                #region Káº¿t quáº£ Ä‘á»‘i chiáº¿u thÃ nh cÃ´ng => ghi hÃ¬nh hoáº·c má»Ÿ cá»­a
                                                 if (isDoiChieuThanhCong)
                                                 {
                                                     isMoCua = true;
-                                                    //ghi hình
+                                                    //ghi hÃ¬nh
                                                     _ = Task.Run(() => GhiVideoCanhBao(anhChupYeuCauNDKM.pathAnhChup + ".mp4", anhChupYeuCauNDKM.ngayGio));
 
-                                                    //kiểm tra đối tượng không có trong danh sách cảnh báo theo nhóm
-                                                    if (hieuUngAIs.tenNhom != "" && hieuUngAIs.tenNhom != "TẤT CẢ")
+                                                    //kiá»ƒm tra Ä‘á»‘i tÆ°á»£ng khÃ´ng cÃ³ trong danh sÃ¡ch cáº£nh bÃ¡o theo nhÃ³m
+                                                    if (hieuUngAIs.tenNhom != "" && hieuUngAIs.tenNhom != "Táº¤T Cáº¢")
                                                     {
                                                         if (tenNhom_NhanVien != hieuUngAIs.tenNhom)
                                                         {
@@ -283,7 +281,7 @@ namespace STM_AnNinh.Cameras
                                                 }
                                                 #endregion
 
-                                                #region lưu vào CSDL PostgreSQL
+                                                #region lÆ°u vÃ o CSDL PostgreSQL
                                                 string tenBangEvent = "tbl_face_events";
                                                 string tableInsert_commandString = tenBangEvent;
                                                 var cols_commandString = new Dictionary<string, object>
@@ -340,7 +338,7 @@ namespace STM_AnNinh.Cameras
                                                 {
                                                     Int64 idEvent = Int64.Parse(ob.ToString());
 
-                                                    #region kiểm tra xem có cần nhận dạng thêm cảm xúc, khẩu trang, kính, râu ria
+                                                    #region kiá»ƒm tra xem cÃ³ cáº§n nháº­n dáº¡ng thÃªm cáº£m xÃºc, kháº©u trang, kÃ­nh, rÃ¢u ria
 
                                                     int modeXuLy = -1;//0-ca hai, 1-emotion, 2-khautrang, kinh, rauria
 
@@ -359,10 +357,10 @@ namespace STM_AnNinh.Cameras
 
                                                     #endregion
 
-                                                    #region Thêm khuôn mặt nhận dạng được vào List kết quả
+                                                    #region ThÃªm khuÃ´n máº·t nháº­n dáº¡ng Ä‘Æ°á»£c vÃ o List káº¿t quáº£
                                                     KetQuaObjectAI kqKhuonMat = new KetQuaObjectAI();
                                                     kqKhuonMat.IndexCam = currentCamera.ID;
-                                                    kqKhuonMat.TenCam = tenCameras;//AppState.configs.cameras[kmtd.index-1].TextOverlay;// Trừ 1 vì bắt đầu từ cam[0] nhưng textOverlay bắt đầu từ Cam1
+                                                    kqKhuonMat.TenCam = tenCameras;//AppState.configs.cameras[kmtd.index-1].TextOverlay;// Trá»« 1 vÃ¬ báº¯t Ä‘áº§u tá»« cam[0] nhÆ°ng textOverlay báº¯t Ä‘áº§u tá»« Cam1
                                                     kqKhuonMat.MaSoDiemGS = currentDiemGS.MaSoDiemGS;
 
                                                     kqKhuonMat.EventDateTime = anhChupYeuCauNDKM.ngayGio;
@@ -402,7 +400,7 @@ namespace STM_AnNinh.Cameras
                                                     kqKhuonMat.FaceRecHeight = h_;
                                                     kqKhuonMat.ListFaceRecs = listRecSQL;
 
-                                                    kqKhuonMat.IsMoCua = isMoCua;// kiểm tra đối tượng không có trong danh sách cảnh báo theo nhóm
+                                                    kqKhuonMat.IsMoCua = isMoCua;// kiá»ƒm tra Ä‘á»‘i tÆ°á»£ng khÃ´ng cÃ³ trong danh sÃ¡ch cáº£nh bÃ¡o theo nhÃ³m
 
                                                     kqKhuonMat.DiemDoiChieuHienThi = diemSoHienThi;
                                                     kqKhuonMat.NguongChonTrackbarDoiChieu = nguongChonTrackbarDoiChieu;
@@ -429,7 +427,7 @@ namespace STM_AnNinh.Cameras
                                 }
                             }
                             #endregion
-#region Nếu list kết quả khuôn mặt có giá trị thì tạo Event để đẩy ra MainForm
+#region Náº¿u list káº¿t quáº£ khuÃ´n máº·t cÃ³ giÃ¡ trá»‹ thÃ¬ táº¡o Event Ä‘á»ƒ Ä‘áº©y ra MainForm
                             if (listKQKhuonMats.Count > 0 && NhanDangKMCompleteEvent != null)
                             {
                                 NhanDangKMCompleteEvent(this, listKQKhuonMats);
@@ -443,18 +441,18 @@ namespace STM_AnNinh.Cameras
                 try { await myaction().ConfigureAwait(false); }
                 finally { Interlocked.Decrement(ref numOfFaceTask); }
 
-                //// Làm gì đó sau khi chạy Task ở đây
+                //// LÃ m gÃ¬ Ä‘Ã³ sau khi cháº¡y Task á»Ÿ Ä‘Ã¢y
 
-                // Không cần trả về vì gốc đồng bộ trả về void, đồng bộ sẽ trả về Task
+                // KhÃ´ng cáº§n tráº£ vá» vÃ¬ gá»‘c Ä‘á»“ng bá»™ tráº£ vá» void, Ä‘á»“ng bá»™ sáº½ tráº£ vá» Task
             }
             catch (Exception ex)
             {
                 Console.WriteLine(ex.ToString());
-                AppLog.Add(LogType.Error, LogModule.AI, "Lỗi NDKM", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
+                AppLog.Add(LogType.Error, LogModule.AI, "Lá»—i NDKM", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
             }
         }
 
-        /// <summary>Ảnh toàn cảnh khoanh mọi khuôn mặt AI trả về, ghi tên người có trong danh sách đối tượng.</summary>
+        /// <summary>áº¢nh toÃ n cáº£nh khoanh má»i khuÃ´n máº·t AI tráº£ vá», ghi tÃªn ngÆ°á»i cÃ³ trong danh sÃ¡ch Ä‘á»‘i tÆ°á»£ng.</summary>
         private void LuuAnhTCVeHinhKM(string pathAnhGoc, string pathAnhVeHinh, List<ObjectResponseAIFace> khuonMats)
         {
             try
@@ -487,7 +485,7 @@ namespace STM_AnNinh.Cameras
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.AI, "Lỗi VeKhuonMatLenAnh", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
+                AppLog.Add(LogType.Error, LogModule.AI, "Lá»—i VeKhuonMatLenAnh", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
             }
         }
 
@@ -514,7 +512,7 @@ namespace STM_AnNinh.Cameras
                     {
                         if (responseEmotion.Content != "" && responseEmotion.Content.Length > 3)
                         {
-                            TraLoiFull_AI_FaceEmotion traLoiFull_AI = JsonConvert.DeserializeObject<TraLoiFull_AI_FaceEmotion>(responseEmotion.Content);
+                            TraLoiFull_AI_FaceEmotion traLoiFull_AI = Json.Deserialize<TraLoiFull_AI_FaceEmotion>(responseEmotion.Content);
                             List<FaceEmotionAI> listEmotions = traLoiFull_AI.listEmotions;
                             List<FaceEmotionAI> listKinhs = traLoiFull_AI.listKinhs;
                             if (listEmotions.Count > 0)
@@ -569,7 +567,7 @@ namespace STM_AnNinh.Cameras
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.AI, "Lỗi NhanDangEmotionKT_Kinh", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
+                AppLog.Add(LogType.Error, LogModule.AI, "Lá»—i NhanDangEmotionKT_Kinh", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
             }
         }
         #endregion

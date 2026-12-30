@@ -63,7 +63,7 @@ namespace STM_AnNinh.Forms.Records.Alerts
                                 List<ObjectChiTietJson> list_ChiTietJson = new List<ObjectChiTietJson>();
                                 if (chitietJson != "" && chitietJson.Contains("[") && chitietJson.Contains("]"))
                                 {
-                                    list_ChiTietJson = JsonConvert.DeserializeObject<List<ObjectChiTietJson>>(chitietJson);
+                                    list_ChiTietJson = Json.Deserialize<List<ObjectChiTietJson>>(chitietJson);
                                 }
 
                                 picAnhDoiTuong.Image = new Bitmap(Image.FromFile(imageFile));

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
@@ -21,8 +21,6 @@ using CefSharp.DevTools.SystemInfo;
 using VexTile.ClipperLib;
 using Microsoft.VisualBasic.Devices;
 using Nest;
-using Newtonsoft.Json;
-using RestSharp;
 using SilverSea.Untilities;
 using SilverSea.Video.Tools;
 
@@ -105,11 +103,11 @@ namespace STM_AnNinh.Cameras
 
                                 //                //Rectangle rec_ankle_check = new Rectangle(x_, y_, (int)(rec_ankle.Width + 2 * deltaX / 5), (int)(rec_ankle.Height + 2 * deltaY / 5));
                             }
-                            else if (hieuUngAIs.thuatToanVungCam == 1 || hieuUngAIs.thuatToanVungCam == 2)//vùng chân (bottom rec bao quanh giao với vùng cấm)
+                            else if (hieuUngAIs.thuatToanVungCam == 1 || hieuUngAIs.thuatToanVungCam == 2)//vÃ¹ng chÃ¢n (bottom rec bao quanh giao vá»›i vÃ¹ng cáº¥m)
                             {
-                                //rectange bottom giao với poligon vùng cấm
+                                //rectange bottom giao vá»›i poligon vÃ¹ng cáº¥m
 
-                                //2 điểm đáy của recNguoi nằm trong poligon vùng cấm
+                                //2 Ä‘iá»ƒm Ä‘Ã¡y cá»§a recNguoi náº±m trong poligon vÃ¹ng cáº¥m
                                 int x_left = recNguoi.X;
                                 int x_right = recNguoi.X + recNguoi.Width;
 
@@ -126,7 +124,7 @@ namespace STM_AnNinh.Cameras
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.AI, "Lỗi nhanDangVungCam", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
+                AppLog.Add(LogType.Error, LogModule.AI, "Lá»—i nhanDangVungCam", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
             }
         }
 
@@ -178,7 +176,7 @@ namespace STM_AnNinh.Cameras
                         if (DateTime.UtcNow.Subtract(lastTimeNoPeople).TotalSeconds > 5)
                         {
                             string fileAnhViPham = fileAnh + "VHRD" + ".jpg";
-                            //Push cảnh báo
+                            //Push cáº£nh bÃ¡o
                             if (DateTime.UtcNow.Subtract(lastTimeCBRoiDi).TotalSeconds > hieuUngAIs.tgKhoaGiua2CBRoiDiLienTiep)
                             {
                                 listFileCoDuLieu_RoiDis.TryAdd(fileAnh, fileAnh);
@@ -191,7 +189,7 @@ namespace STM_AnNinh.Cameras
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.AI, "Lỗi nhanDangRoiDi", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
+                AppLog.Add(LogType.Error, LogModule.AI, "Lá»—i nhanDangRoiDi", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
             }
         }
         private void XuLyRoiDi2(string fileAnhViPham, DateTime eventDateTime, Rectangle recGioiHan, TraLoiFull_AI_NguoiXe traLoiFull_AI_AnNinh, string fileAnhGoc)
@@ -210,7 +208,7 @@ namespace STM_AnNinh.Cameras
 
                 try
                 {
-                    // Lấy vùng hình chữ nhật bao quanh các điểm
+                    // Láº¥y vÃ¹ng hÃ¬nh chá»¯ nháº­t bao quanh cÃ¡c Ä‘iá»ƒm
                     Rectangle recCanhBao = GetBoundingRectangle(hieuUngAIs.polyRoiDi);
 
                     using Bitmap bmpNew = ImageService.NapAnhBanSao(fileAnhGoc);
@@ -222,7 +220,7 @@ namespace STM_AnNinh.Cameras
                             ImageService.SaveImage(bmpCropBienSo, fileAnhViPham + ".jpg");
                     }
 
-                    //luu ảnh
+                    //luu áº£nh
                     using (var canvas = Graphics.FromImage(bmpNew))
                     {
                         canvas.DrawPolygon(penYellow, hieuUngAIs.polyVungCam.ToArray());
@@ -235,14 +233,14 @@ namespace STM_AnNinh.Cameras
                 }
                 catch (Exception ex)
                 {
-                    AppLog.Add(LogType.Error, LogModule.AI, "Lỗi trong XuLyRoiDi2", ex);
+                    AppLog.Add(LogType.Error, LogModule.AI, "Lá»—i trong XuLyRoiDi2", ex);
                 }
 
                 ViPhamAnNinh viPham = new ViPhamAnNinh();
                 viPham.EventDateTime = eventDateTime;
                 viPham.indexCamera = currentCamera.ID;
-                viPham.FileAnhGoc = fileAnhGoc;// Ảnh gốc
-                viPham.FileAnh = fileAnhViPham;// Ảnh vẽ hình vi phạm
+                viPham.FileAnhGoc = fileAnhGoc;// áº¢nh gá»‘c
+                viPham.FileAnh = fileAnhViPham;// áº¢nh váº½ hÃ¬nh vi pháº¡m
                 viPham.RecognizeTime = 0;
                 viPham.XacNhanXoa = false;
                 viPham.ThumbnailTime = "";
@@ -251,10 +249,10 @@ namespace STM_AnNinh.Cameras
                 viPham.MaSoDiemGS = hieuUngAIs.maSoDiemGS;
                 viPham.MaSoHuongGS = hieuUngAIs.maSoHuongGS;
                 viPham.NoiDungCanhBao = "roidi";
-                viPham.TraLoiFullAI = JsonConvert.SerializeObject(traLoiFull_AI_AnNinh, Formatting.Indented);
+                viPham.TraLoiFullAI = Json.SerializeIndented(traLoiFull_AI_AnNinh);
                 viPham.VungGioiHanGiamSat = recGioiHan.X + ";" + recGioiHan.Y + ";" + recGioiHan.Width + ";" + recGioiHan.Height;
 
-                //lưu SQL
+                //lÆ°u SQL
 
                 Int64 idEvent = 0;
                 {
@@ -263,7 +261,7 @@ namespace STM_AnNinh.Cameras
                     //luu thong tin vao bang temp
 
                     {
-                        #region đẩy dữ liệu về máy chủ quản lý tập trung
+                        #region Ä‘áº©y dá»¯ liá»‡u vá» mÃ¡y chá»§ quáº£n lÃ½ táº­p trung
 
                         #endregion
 
@@ -304,7 +302,7 @@ namespace STM_AnNinh.Cameras
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.AI, "Lỗi XuLyRoiDi", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
+                AppLog.Add(LogType.Error, LogModule.AI, "Lá»—i XuLyRoiDi", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
             }
         }
 
@@ -439,7 +437,7 @@ namespace STM_AnNinh.Cameras
 
                 string lyDoBoBienSo = "";
 
-                //xử lý trùng lập toa do                
+                //xá»­ lÃ½ trÃ¹ng láº­p toa do                
                 if (listDSCanhBaoVungCams.Count > 0)
                 {
                     for (int i = 0; i < listDSCanhBaoVungCams.Count; i++)
@@ -458,7 +456,7 @@ namespace STM_AnNinh.Cameras
 
                 if (!isXoaTam)
                 {
-                    //them mới vào danh sách
+                    //them má»›i vÃ o danh sÃ¡ch
                     DSRecAnNinh tainanKoBienSo = new DSRecAnNinh();
                     tainanKoBienSo.EventDateTime = eventDateTime;
                     tainanKoBienSo.RecAnNinh = recCanhBao;
@@ -482,7 +480,7 @@ namespace STM_AnNinh.Cameras
                             ImageService.SaveImage(bmpCropKM, fileAnhViPham + "KM.jpg");
                     }
 
-                    //luu ảnh
+                    //luu áº£nh
                     using (var canvas = Graphics.FromImage(bmpNew))
                     {
                         canvas.DrawPolygon(penYellow, hieuUngAIs.polyVungCam.ToArray());
@@ -497,8 +495,8 @@ namespace STM_AnNinh.Cameras
                 ViPhamAnNinh viPham = new ViPhamAnNinh();
                 viPham.EventDateTime = eventDateTime;
                 viPham.indexCamera = currentCamera.ID;
-                viPham.FileAnhGoc = fileAnhGoc;// Ảnh gốc
-                viPham.FileAnh = fileAnhViPham;// Ảnh vẽ hình vi phạm
+                viPham.FileAnhGoc = fileAnhGoc;// áº¢nh gá»‘c
+                viPham.FileAnh = fileAnhViPham;// áº¢nh váº½ hÃ¬nh vi pháº¡m
                 viPham.RecognizeTime = 0;
                 viPham.XacNhanXoa = isXoaTam;
                 viPham.ThumbnailTime = "";
@@ -509,10 +507,10 @@ namespace STM_AnNinh.Cameras
                 viPham.MaSoHuongGS = hieuUngAIs.maSoHuongGS;
                 viPham.Confidence = vuKhiChayAI.confident;
                 viPham.NoiDungCanhBao = vuKhiChayAI.tennhan;
-                viPham.TraLoiFullAI = JsonConvert.SerializeObject(traLoiFull_AI_AnNinh, Formatting.Indented);
+                viPham.TraLoiFullAI = Json.SerializeIndented(traLoiFull_AI_AnNinh);
                 viPham.VungGioiHanGiamSat = recGioiHan.X + ";" + recGioiHan.Y + ";" + recGioiHan.Width + ";" + recGioiHan.Height;
 
-                //lưu SQL
+                //lÆ°u SQL
                 var cols_commandString = new Dictionary<string, object>
                 {
                     { "event_time", viPham.EventDateTime },
@@ -573,7 +571,7 @@ namespace STM_AnNinh.Cameras
 
                     if (idEvent > 0 && !isXoaTam)
                     {
-                        #region đẩy dữ liệu về máy chủ quản lý tập trung
+                        #region Ä‘áº©y dá»¯ liá»‡u vá» mÃ¡y chá»§ quáº£n lÃ½ táº­p trung
 
                         #endregion
 
@@ -617,7 +615,7 @@ namespace STM_AnNinh.Cameras
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.AI, "Lỗi XuLyVungCam", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
+                AppLog.Add(LogType.Error, LogModule.AI, "Lá»—i XuLyVungCam", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
             }
         }
 

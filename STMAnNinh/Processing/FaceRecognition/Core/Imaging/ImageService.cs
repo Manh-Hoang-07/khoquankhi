@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Diagnostics;
@@ -17,7 +17,6 @@ using System.Windows.Forms;
 using System.Xml;
 using AForge.Vision.Motion;
 using Nest;
-using Newtonsoft.Json;
 using Pg;
 using Serilog;
 using SilverSea.Registration;
@@ -57,21 +56,21 @@ namespace STM_AnNinh.Core.Imaging
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi trong SaveImage", ex);
+                AppLog.Add(LogType.Error, LogModule.Camera, "Lá»—i trong SaveImage", ex);
             }
             return false;
         }
         #endregion
 
-        #region tạo thư mục lưu trữ ảnh theo các làn
+        #region táº¡o thÆ° má»¥c lÆ°u trá»¯ áº£nh theo cÃ¡c lÃ n
         public static string CreateImageFolder(string tenCam, string storageFolder)
         {
             try
             {
                 string imageFolder_save = STM_AnNinh.Core.Storage.StorageFolders.Resolve(storageFolder);
 
-                // thư mục gốc chưa có thì tự tạo (CreateDirectory tạo cả các cấp cha); nếu không, hàm trả "" và
-                // tên file ảnh bị ghép thành "\xxx.jpg" tức là ghi thẳng vào gốc ổ đĩa -> UnauthorizedAccessException
+                // thÆ° má»¥c gá»‘c chÆ°a cÃ³ thÃ¬ tá»± táº¡o (CreateDirectory táº¡o cáº£ cÃ¡c cáº¥p cha); náº¿u khÃ´ng, hÃ m tráº£ "" vÃ 
+                // tÃªn file áº£nh bá»‹ ghÃ©p thÃ nh "\xxx.jpg" tá»©c lÃ  ghi tháº³ng vÃ o gá»‘c á»• Ä‘Ä©a -> UnauthorizedAccessException
                 if (!string.IsNullOrEmpty(imageFolder_save) && (Directory.Exists(imageFolder_save) || CreateDirectory(imageFolder_save)))
                 {
                     DateTime now = DateTime.Now;
@@ -89,7 +88,7 @@ namespace STM_AnNinh.Core.Imaging
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi trong CreateImageFolder", ex);
+                AppLog.Add(LogType.Error, LogModule.Camera, "Lá»—i trong CreateImageFolder", ex);
             }
 
             return "";
@@ -117,7 +116,7 @@ namespace STM_AnNinh.Core.Imaging
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi trong CreateImageFolder_DKXeThang", ex);
+                AppLog.Add(LogType.Error, LogModule.Camera, "Lá»—i trong CreateImageFolder_DKXeThang", ex);
             }
 
             return "";
@@ -131,7 +130,7 @@ namespace STM_AnNinh.Core.Imaging
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi sendGet", ex);
+                AppLog.Add(LogType.Error, LogModule.Camera, "Lá»—i sendGet", ex);
                 return "";
             }
         }
@@ -152,24 +151,24 @@ namespace STM_AnNinh.Core.Imaging
             }
             catch (Exception ex)
             {
-                ErrorReporter.Report("Không tạo được thư mục dữ liệu. " + UserError.Text(ex));
-                AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi trong CreateDirectory", ex);
+                ErrorReporter.Report("KhÃ´ng táº¡o Ä‘Æ°á»£c thÆ° má»¥c dá»¯ liá»‡u. " + UserError.Text(ex));
+                AppLog.Add(LogType.Error, LogModule.Camera, "Lá»—i trong CreateDirectory", ex);
             }
             return false;
         }
         #endregion
         #endregion
 
-        // new Bitmap(Image.FromFile(file)) để lại ảnh đọc từ file chưa giải phóng (tốn bộ nhớ, giữ khóa file)
+        // new Bitmap(Image.FromFile(file)) Ä‘á»ƒ láº¡i áº£nh Ä‘á»c tá»« file chÆ°a giáº£i phÃ³ng (tá»‘n bá»™ nhá»›, giá»¯ khÃ³a file)
         public static Bitmap NapAnhBanSao(string file)
         {
             using (Bitmap anh = new Bitmap(file))
                 return SaoChepVung(anh, new Rectangle(0, 0, anh.Width, anh.Height));
         }
 
-        // Trả về ảnh 32bpp chứa vùng cần lấy, phần nằm ngoài ảnh gốc để trong suốt.
-        // Chép thẳng bộ nhớ thay vì new Bitmap(anh)/DrawImage: GDI+ khóa chung cả tiến trình trong lúc vẽ,
-        // sao chép ảnh 3K/4K kiểu đó ở luồng nền làm luồng giao diện đứng theo khi vẽ video
+        // Tráº£ vá» áº£nh 32bpp chá»©a vÃ¹ng cáº§n láº¥y, pháº§n náº±m ngoÃ i áº£nh gá»‘c Ä‘á»ƒ trong suá»‘t.
+        // ChÃ©p tháº³ng bá»™ nhá»› thay vÃ¬ new Bitmap(anh)/DrawImage: GDI+ khÃ³a chung cáº£ tiáº¿n trÃ¬nh trong lÃºc váº½,
+        // sao chÃ©p áº£nh 3K/4K kiá»ƒu Ä‘Ã³ á»Ÿ luá»“ng ná»n lÃ m luá»“ng giao diá»‡n Ä‘á»©ng theo khi váº½ video
         public static Bitmap SaoChepVung(Bitmap nguon, Rectangle vung)
         {
             Bitmap dich = new Bitmap(vung.Width, vung.Height, PixelFormat.Format32bppArgb);
@@ -218,9 +217,9 @@ namespace STM_AnNinh.Core.Imaging
                 Bitmap bmpCrop = null;
                 if (img != null && cropArea != Rectangle.Empty)
                 {
-                    // AI trả tọa độ có thể âm hoặc vượt quá biên ảnh gốc: SaoChepVung đã giao vùng với
-                    // hình chữ nhật ảnh (phần ngoài để trong suốt), nên không chặn khi X/Y vượt biên.
-                    // Chỉ cần chiều rộng/cao dương; nếu không thì không có file ảnh cắt -> thẻ hiện chữ X.
+                    // AI tráº£ tá»a Ä‘á»™ cÃ³ thá»ƒ Ã¢m hoáº·c vÆ°á»£t quÃ¡ biÃªn áº£nh gá»‘c: SaoChepVung Ä‘Ã£ giao vÃ¹ng vá»›i
+                    // hÃ¬nh chá»¯ nháº­t áº£nh (pháº§n ngoÃ i Ä‘á»ƒ trong suá»‘t), nÃªn khÃ´ng cháº·n khi X/Y vÆ°á»£t biÃªn.
+                    // Chá»‰ cáº§n chiá»u rá»™ng/cao dÆ°Æ¡ng; náº¿u khÃ´ng thÃ¬ khÃ´ng cÃ³ file áº£nh cáº¯t -> tháº» hiá»‡n chá»¯ X.
                     if (cropArea.Width > 0 && cropArea.Height > 0)
                         bmpCrop = SaoChepVung(img, cropArea);
                 }
@@ -229,15 +228,15 @@ namespace STM_AnNinh.Core.Imaging
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi trong CropImage", ex);
+                AppLog.Add(LogType.Error, LogModule.Camera, "Lá»—i trong CropImage", ex);
                 return img;
             }
         }
 
 
         /// <summary>
-        /// Đọc ảnh và thu nhỏ về cỡ thẻ hiển thị (giữ tỷ lệ, 32bppPArgb vẽ nhanh). Gọi trên luồng NỀN trước khi đưa lên giao diện,
-        /// để luồng giao diện không phải đọc file / giải mã / co giãn ảnh lớn. null nếu không có file hoặc lỗi.
+        /// Äá»c áº£nh vÃ  thu nhá» vá» cá»¡ tháº» hiá»ƒn thá»‹ (giá»¯ tá»· lá»‡, 32bppPArgb váº½ nhanh). Gá»i trÃªn luá»“ng Ná»€N trÆ°á»›c khi Ä‘Æ°a lÃªn giao diá»‡n,
+        /// Ä‘á»ƒ luá»“ng giao diá»‡n khÃ´ng pháº£i Ä‘á»c file / giáº£i mÃ£ / co giÃ£n áº£nh lá»›n. null náº¿u khÃ´ng cÃ³ file hoáº·c lá»—i.
         /// </summary>
         public static Bitmap DocAnhThuNho(string path, int maxW = 320, int maxH = 240)
         {
@@ -248,16 +247,16 @@ namespace STM_AnNinh.Core.Imaging
         {
             if (pic == null || anh == null || IsDisposed(anh))
                 return;
-            // PictureBox ném ArgumentException ở InstallNewImage / OnPaint -> ImageAnimator.CanAnimate ->
-            // Image.get_FrameDimensionsList khi ảnh đã bị dispose hoặc không đọc được frame dimensions,
-            // dù Graphics.FromImage vẫn thành công. Kiểm tra đúng chỗ PictureBox sẽ đụng tới.
+            // PictureBox nÃ©m ArgumentException á»Ÿ InstallNewImage / OnPaint -> ImageAnimator.CanAnimate ->
+            // Image.get_FrameDimensionsList khi áº£nh Ä‘Ã£ bá»‹ dispose hoáº·c khÃ´ng Ä‘á»c Ä‘Æ°á»£c frame dimensions,
+            // dÃ¹ Graphics.FromImage váº«n thÃ nh cÃ´ng. Kiá»ƒm tra Ä‘Ãºng chá»— PictureBox sáº½ Ä‘á»¥ng tá»›i.
             if (!CoTheHien(anh))
             {
                 AppLog.Add(LogType.Warning, LogModule.Camera, "Bo qua anh khong hien duoc vao PictureBox");
                 return;
             }
-            // Chỉ dispose ảnh cũ sau khi gán mới thành công (xem dưới): dispose trước khi gán khiến
-            // pic.Image trỏ tới ảnh đã hủy -> FrameDimensionsList ném ArgumentException ở OnPaint.
+            // Chá»‰ dispose áº£nh cÅ© sau khi gÃ¡n má»›i thÃ nh cÃ´ng (xem dÆ°á»›i): dispose trÆ°á»›c khi gÃ¡n khiáº¿n
+            // pic.Image trá» tá»›i áº£nh Ä‘Ã£ há»§y -> FrameDimensionsList nÃ©m ArgumentException á»Ÿ OnPaint.
             Image cu = pic.Image;
             try
             {
@@ -270,11 +269,11 @@ namespace STM_AnNinh.Core.Imaging
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Warning, LogModule.Camera, "Không gán được ảnh vào PictureBox", ex);
+                AppLog.Add(LogType.Warning, LogModule.Camera, "KhÃ´ng gÃ¡n Ä‘Æ°á»£c áº£nh vÃ o PictureBox", ex);
                 try { pic.Image = null; } catch { }
                 return;
             }
-            // Chỉ dispose ảnh cũ sau khi gán mới thành công, và không dispose ảnh đang được dùng.
+            // Chá»‰ dispose áº£nh cÅ© sau khi gÃ¡n má»›i thÃ nh cÃ´ng, vÃ  khÃ´ng dispose áº£nh Ä‘ang Ä‘Æ°á»£c dÃ¹ng.
             if (cu != null && !ReferenceEquals(cu, anh) && !ReferenceEquals(pic.Image, cu))
                 cu.Dispose();
         }
@@ -283,8 +282,8 @@ namespace STM_AnNinh.Core.Imaging
         {
             try
             {
-                // Đây là gọi giống ImageAnimator.CanAnimate: ảnh đã Dispose hoặc frame dimensions
-                // không đọc được thì ném ArgumentException thay vì trả về giá trị.
+                // ÄÃ¢y lÃ  gá»i giá»‘ng ImageAnimator.CanAnimate: áº£nh Ä‘Ã£ Dispose hoáº·c frame dimensions
+                // khÃ´ng Ä‘á»c Ä‘Æ°á»£c thÃ¬ nÃ©m ArgumentException thay vÃ¬ tráº£ vá» giÃ¡ trá»‹.
                 Guid[] dims = anh.FrameDimensionsList;
                 if (dims == null || dims.Length == 0) return false;
                 return true;
@@ -307,7 +306,7 @@ namespace STM_AnNinh.Core.Imaging
             catch { return false; }
         }
 
-        /// <summary>Hiện ảnh lấy từ "IP máy chủ ảnh" (xem ReportImages.Locate).</summary>
+        /// <summary>Hiá»‡n áº£nh láº¥y tá»« "IP mÃ¡y chá»§ áº£nh" (xem ReportImages.Locate).</summary>
         public static void LoadAnh(string imgURL, PictureBox pic)
         {
             try
@@ -316,7 +315,7 @@ namespace STM_AnNinh.Core.Imaging
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi trong LoadAnh", ex);
+                AppLog.Add(LogType.Error, LogModule.Camera, "Lá»—i trong LoadAnh", ex);
             }
         }
 
@@ -339,7 +338,7 @@ namespace STM_AnNinh.Core.Imaging
                 }
                 catch (Exception ex)
                 {
-                    AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi trong DownloadFileAsync", ex);
+                    AppLog.Add(LogType.Error, LogModule.Camera, "Lá»—i trong DownloadFileAsync", ex);
                 }
             };
             Task task = new Task(myaction);
@@ -360,7 +359,7 @@ namespace STM_AnNinh.Core.Imaging
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi trong layDacDiem", ex);
+                AppLog.Add(LogType.Error, LogModule.Camera, "Lá»—i trong layDacDiem", ex);
             }
         }   
 
@@ -393,7 +392,7 @@ namespace STM_AnNinh.Core.Imaging
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi trong DownloadImage", ex);
+                AppLog.Add(LogType.Error, LogModule.Camera, "Lá»—i trong DownloadImage", ex);
             }
             return null;
         }
@@ -409,7 +408,7 @@ namespace STM_AnNinh.Core.Imaging
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi trong DownloadImageRotate", ex);
+                AppLog.Add(LogType.Error, LogModule.Camera, "Lá»—i trong DownloadImageRotate", ex);
             }
             return null;
         }
@@ -442,27 +441,27 @@ namespace STM_AnNinh.Core.Imaging
         }
 
         /// <summary>
-        /// Ghi một đoạn video từ luồng camera (link ghi hình, thường rtsp://...) ra file mp4, dài <paramref name="seconds"/> giây (5..120, mặc định 25).
-        /// Chạy ffmpeg.exe cạnh phần mềm; không ghi được (chưa có link, thiếu ffmpeg, ffmpeg lỗi) thì ghi log để biết lý do.
+        /// Ghi má»™t Ä‘oáº¡n video tá»« luá»“ng camera (link ghi hÃ¬nh, thÆ°á»ng rtsp://...) ra file mp4, dÃ i <paramref name="seconds"/> giÃ¢y (5..120, máº·c Ä‘á»‹nh 25).
+        /// Cháº¡y ffmpeg.exe cáº¡nh pháº§n má»m; khÃ´ng ghi Ä‘Æ°á»£c (chÆ°a cÃ³ link, thiáº¿u ffmpeg, ffmpeg lá»—i) thÃ¬ ghi log Ä‘á»ƒ biáº¿t lÃ½ do.
         /// </summary>
         /// <param name="fileOffsetSeconds">
-        /// Chỉ dùng khi <paramref name="input"/> là file video (camera nguồn là file): số giây đã phát tính từ lúc camera bắt đầu phát
-        /// tới thời điểm phát hiện. Quay vòng theo độ dài file (file phát lặp) rồi cắt từ vị trí đó; luồng rtsp/http thì bỏ qua.
+        /// Chá»‰ dÃ¹ng khi <paramref name="input"/> lÃ  file video (camera nguá»“n lÃ  file): sá»‘ giÃ¢y Ä‘Ã£ phÃ¡t tÃ­nh tá»« lÃºc camera báº¯t Ä‘áº§u phÃ¡t
+        /// tá»›i thá»i Ä‘iá»ƒm phÃ¡t hiá»‡n. Quay vÃ²ng theo Ä‘á»™ dÃ i file (file phÃ¡t láº·p) rá»“i cáº¯t tá»« vá»‹ trÃ­ Ä‘Ã³; luá»“ng rtsp/http thÃ¬ bá» qua.
         /// </param>
-        /// <returns>null nếu ghi xong (hoặc file đã có); ngược lại là lý do lỗi để báo cho người xem.</returns>
+        /// <returns>null náº¿u ghi xong (hoáº·c file Ä‘Ã£ cÃ³); ngÆ°á»£c láº¡i lÃ  lÃ½ do lá»—i Ä‘á»ƒ bÃ¡o cho ngÆ°á»i xem.</returns>
         public static string ghiHinhFileMp4(string input, string output, int seconds = 25, double? fileOffsetSeconds = null)
         {
             string tmp = output + ".part.mp4";
             try
             {
                 if (string.IsNullOrWhiteSpace(input))
-                    return "Camera chưa nhập \"Link ghi hình\".";
+                    return "Camera chÆ°a nháº­p \"Link ghi hÃ¬nh\".";
                 if (File.Exists(output)) return null;
                 string ffmpeg = Path.Combine(Application.StartupPath, "ffmpeg.exe");
                 if (!File.Exists(ffmpeg))
                 {
-                    AppLog.Add(LogType.Error, LogModule.Camera, "Không ghi video: thiếu ffmpeg", data: new { path = ffmpeg });
-                    return "Thiếu ffmpeg.exe trong thư mục phần mềm.";
+                    AppLog.Add(LogType.Error, LogModule.Camera, "KhÃ´ng ghi video: thiáº¿u ffmpeg", data: new { path = ffmpeg });
+                    return "Thiáº¿u ffmpeg.exe trong thÆ° má»¥c pháº§n má»m.";
                 }
                 if (seconds <= 0) seconds = 25;
                 seconds = Math.Max(5, Math.Min(120, seconds));
@@ -470,15 +469,15 @@ namespace STM_AnNinh.Core.Imaging
                 string dir = Path.GetDirectoryName(output);
                 if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
 
-                // Ghi vào file tạm rồi mới đổi tên: +faststart chỉ ghi phần đầu mp4 khi xong, file đang ghi dở không phát được.
+                // Ghi vÃ o file táº¡m rá»“i má»›i Ä‘á»•i tÃªn: +faststart chá»‰ ghi pháº§n Ä‘áº§u mp4 khi xong, file Ä‘ang ghi dá»Ÿ khÃ´ng phÃ¡t Ä‘Æ°á»£c.
                 string tail = " -t " + seconds + " -c copy -movflags +faststart \"" + tmp + "\"";
                 string loi;
                 bool ok;
                 if (File.Exists(input))
                 {
-                    // nguồn là file (camera giả lập): cắt đoạn đang phát lúc phát hiện. -ss đặt SAU -i: file .h264/.h265 thô
-                    // không có mốc thời gian, -ss trước -i cho ra video rỗng. File thô không đọc được độ dài nên vị trí có thể
-                    // vượt cuối file (file phát lặp) -> video rỗng -> cắt lại từ đầu file.
+                    // nguá»“n lÃ  file (camera giáº£ láº­p): cáº¯t Ä‘oáº¡n Ä‘ang phÃ¡t lÃºc phÃ¡t hiá»‡n. -ss Ä‘áº·t SAU -i: file .h264/.h265 thÃ´
+                    // khÃ´ng cÃ³ má»‘c thá»i gian, -ss trÆ°á»›c -i cho ra video rá»—ng. File thÃ´ khÃ´ng Ä‘á»c Ä‘Æ°á»£c Ä‘á»™ dÃ i nÃªn vá»‹ trÃ­ cÃ³ thá»ƒ
+                    // vÆ°á»£t cuá»‘i file (file phÃ¡t láº·p) -> video rá»—ng -> cáº¯t láº¡i tá»« Ä‘áº§u file.
                     string seek = "";
                     if (fileOffsetSeconds.HasValue && fileOffsetSeconds.Value > 0)
                     {
@@ -493,8 +492,8 @@ namespace STM_AnNinh.Core.Imaging
                 }
                 else
                 {
-                    // rtsp: TCP cho đỡ mất gói; -stimeout (micro giây, bản ffmpeg 2018) để camera mất kết nối thì thoát sau 10 giây
-                    // thay vì treo (KHÔNG dùng -timeout: ở bản này là chế độ chờ kết nối đến).
+                    // rtsp: TCP cho Ä‘á»¡ máº¥t gÃ³i; -stimeout (micro giÃ¢y, báº£n ffmpeg 2018) Ä‘á»ƒ camera máº¥t káº¿t ná»‘i thÃ¬ thoÃ¡t sau 10 giÃ¢y
+                    // thay vÃ¬ treo (KHÃ”NG dÃ¹ng -timeout: á»Ÿ báº£n nÃ y lÃ  cháº¿ Ä‘á»™ chá» káº¿t ná»‘i Ä‘áº¿n).
                     bool rtsp = input.StartsWith("rtsp", StringComparison.OrdinalIgnoreCase);
                     ok = ChayFfmpeg(ffmpeg, (rtsp ? "-rtsp_transport tcp -stimeout 10000000 " : "") + "-y -i \"" + input + "\"" + tail,
                                     tmp, seconds, out loi);
@@ -506,13 +505,13 @@ namespace STM_AnNinh.Core.Imaging
                     else File.Move(tmp, output);
                     return null;
                 }
-                AppLog.Add(LogType.Error, LogModule.Camera, "Không ghi được video cảnh báo", data: new { output = output, error = loi });
-                return "Không ghi được video từ camera. Kiểm tra camera còn hoạt động không.";
+                AppLog.Add(LogType.Error, LogModule.Camera, "KhÃ´ng ghi Ä‘Æ°á»£c video cáº£nh bÃ¡o", data: new { output = output, error = loi });
+                return "KhÃ´ng ghi Ä‘Æ°á»£c video tá»« camera. Kiá»ƒm tra camera cÃ²n hoáº¡t Ä‘á»™ng khÃ´ng.";
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi trong ghiHinhFileMp4", ex);
-                return "Lỗi ghi video: " + AnTaiKhoan(UserError.Text(ex));
+                AppLog.Add(LogType.Error, LogModule.Camera, "Lá»—i trong ghiHinhFileMp4", ex);
+                return "Lá»—i ghi video: " + AnTaiKhoan(UserError.Text(ex));
             }
             finally
             {
@@ -520,10 +519,10 @@ namespace STM_AnNinh.Core.Imaging
             }
         }
 
-        // file mp4 chỉ có phần đầu, không có hình, nhỏ hơn mức này (đo được: 258 byte)
+        // file mp4 chá»‰ cÃ³ pháº§n Ä‘áº§u, khÃ´ng cÃ³ hÃ¬nh, nhá» hÆ¡n má»©c nÃ y (Ä‘o Ä‘Æ°á»£c: 258 byte)
         private const long VideoRongToiDa = 4096;
 
-        /// <summary>Chạy ffmpeg ghi ra <paramref name="tmp"/>; true nếu thoát bình thường và file có hình. Lỗi trả về đã che mật khẩu.</summary>
+        /// <summary>Cháº¡y ffmpeg ghi ra <paramref name="tmp"/>; true náº¿u thoÃ¡t bÃ¬nh thÆ°á»ng vÃ  file cÃ³ hÃ¬nh. Lá»—i tráº£ vá» Ä‘Ã£ che máº­t kháº©u.</summary>
         private static bool ChayFfmpeg(string ffmpeg, string args, string tmp, int seconds, out string loi)
         {
             loi = null;
@@ -537,7 +536,7 @@ namespace STM_AnNinh.Core.Imaging
             };
             using (var p = Process.Start(psi))
             {
-                // đọc stderr song song (không đọc thì ffmpeg treo khi đầy bộ đệm; đọc chặn thì không tới được lệnh Kill)
+                // Ä‘á»c stderr song song (khÃ´ng Ä‘á»c thÃ¬ ffmpeg treo khi Ä‘áº§y bá»™ Ä‘á»‡m; Ä‘á»c cháº·n thÃ¬ khÃ´ng tá»›i Ä‘Æ°á»£c lá»‡nh Kill)
                 var err = new StringBuilder();
                 p.ErrorDataReceived += (s, a) =>
                 {
@@ -547,7 +546,7 @@ namespace STM_AnNinh.Core.Imaging
                 p.BeginErrorReadLine();
                 bool xong = p.WaitForExit((seconds + 40) * 1000);
                 if (!xong) { try { p.Kill(); p.WaitForExit(5000); } catch { } }
-                else p.WaitForExit();   // chờ đọc hết stderr
+                else p.WaitForExit();   // chá» Ä‘á»c háº¿t stderr
 
                 string stderr;
                 lock (err) stderr = AnTaiKhoan(err.ToString().Trim());
@@ -555,26 +554,26 @@ namespace STM_AnNinh.Core.Imaging
                     return true;
 
                 if (!xong)
-                    loi = "Quá thời gian ghi, luồng camera không trả hình.";
+                    loi = "QuÃ¡ thá»i gian ghi, luá»“ng camera khÃ´ng tráº£ hÃ¬nh.";
                 else if (p.ExitCode == 0)
-                    loi = "Đoạn video ghi được không có hình.";
+                    loi = "Äoáº¡n video ghi Ä‘Æ°á»£c khÃ´ng cÃ³ hÃ¬nh.";
                 else
                 {
                     string dong = stderr.Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries).LastOrDefault();
-                    loi = "Không đọc được luồng camera" + (string.IsNullOrEmpty(dong) ? "." : ": " + dong);
+                    loi = "KhÃ´ng Ä‘á»c Ä‘Æ°á»£c luá»“ng camera" + (string.IsNullOrEmpty(dong) ? "." : ": " + dong);
                 }
                 try { if (File.Exists(tmp)) File.Delete(tmp); } catch { }
                 return false;
             }
         }
 
-        /// <summary>Che tài khoản/mật khẩu trong link (rtsp://user:pass@ip -> rtsp://***@ip) trước khi hiện hay ghi log.</summary>
+        /// <summary>Che tÃ i khoáº£n/máº­t kháº©u trong link (rtsp://user:pass@ip -> rtsp://***@ip) trÆ°á»›c khi hiá»‡n hay ghi log.</summary>
         public static string AnTaiKhoan(string s)
         {
             return string.IsNullOrEmpty(s) ? s : Regex.Replace(s, @"(\w+://)[^/@\s""]+@", "$1***@");
         }
 
-        /// <summary>Độ dài file video (giây) đọc từ dòng "Duration:" ffmpeg in ra; 0 nếu không đọc được.</summary>
+        /// <summary>Äá»™ dÃ i file video (giÃ¢y) Ä‘á»c tá»« dÃ²ng "Duration:" ffmpeg in ra; 0 náº¿u khÃ´ng Ä‘á»c Ä‘Æ°á»£c.</summary>
         private static double DoDoDaiVideo(string ffmpeg, string file)
         {
             try
@@ -599,7 +598,7 @@ namespace STM_AnNinh.Core.Imaging
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Warning, LogModule.Camera, "Không đọc được độ dài video nguồn", ex);
+                AppLog.Add(LogType.Warning, LogModule.Camera, "KhÃ´ng Ä‘á»c Ä‘Æ°á»£c Ä‘á»™ dÃ i video nguá»“n", ex);
                 return 0;
             }
         }
@@ -611,7 +610,7 @@ namespace STM_AnNinh.Core.Imaging
                 {
                     if (path != "" && path.Length > 15)
                     {
-                        // ảnh không có ở máy này: lấy qua web của máy chủ ảnh (cổng 85) như phần mềm Khai Thác
+                        // áº£nh khÃ´ng cÃ³ á»Ÿ mÃ¡y nÃ y: láº¥y qua web cá»§a mÃ¡y chá»§ áº£nh (cá»•ng 85) nhÆ° pháº§n má»m Khai ThÃ¡c
                         string path2 = STM_AnNinh.Core.Reports.ReportImages.ToLocalFile(path);
                         if (path2 == "") path2 = path;
 
@@ -625,7 +624,7 @@ namespace STM_AnNinh.Core.Imaging
                 }
                 catch (Exception ex)
                 {
-                    AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi hienAnh", ex);
+                    AppLog.Add(LogType.Error, LogModule.Camera, "Lá»—i hienAnh", ex);
                 }
             };
             Task task = new Task(myaction);

@@ -16,7 +16,6 @@ using System.Collections;
 using System.Threading;
 using System.Drawing.Imaging;
 using SilverSea.Untilities;
-using Newtonsoft.Json;
 using System.Net;
 using System.Text.RegularExpressions;
 using STM_AnNinh.Core;

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
@@ -21,8 +21,6 @@ using CefSharp.DevTools.SystemInfo;
 using VexTile.ClipperLib;
 using Microsoft.VisualBasic.Devices;
 using Nest;
-using Newtonsoft.Json;
-using RestSharp;
 using SilverSea.Untilities;
 using SilverSea.Video.Tools;
 
@@ -44,14 +42,14 @@ namespace STM_AnNinh.Cameras
         ConcurrentQueue<ObjectBS_ElasticSearch> hangDoiLuuES = new ConcurrentQueue<ObjectBS_ElasticSearch>();
         ConcurrentDictionary<string, DateTime> DanhSachBienSoOkGanNhat = new ConcurrentDictionary<string, DateTime>();
         private int numOfANPRTask = 0;
-        // ảnh đang chờ AI biển số: worker chưa được dọn. Chỉ ảnh đọc ra biển số mới vào listFileCoDuLieu_BSs
+        // áº£nh Ä‘ang chá» AI biá»ƒn sá»‘: worker chÆ°a Ä‘Æ°á»£c dá»n. Chá»‰ áº£nh Ä‘á»c ra biá»ƒn sá»‘ má»›i vÃ o listFileCoDuLieu_BSs
         private readonly ConcurrentDictionary<string, string> platePendingFrames = new ConcurrentDictionary<string, string>();
 
         private async Task NhanDangBienSo(AnhChupNhanDang anhChupYeuCauNDBS, Rectangle recGioiHan, bool canDeleteFrame)
         {
             try
             {
-                // đánh dấu ngay từ đầu để worker dọn file (xóa ảnh sau 10s) không xóa mất ảnh khi AI phản hồi chậm
+                // Ä‘Ã¡nh dáº¥u ngay tá»« Ä‘áº§u Ä‘á»ƒ worker dá»n file (xÃ³a áº£nh sau 10s) khÃ´ng xÃ³a máº¥t áº£nh khi AI pháº£n há»“i cháº­m
                 platePendingFrames.TryAdd(anhChupYeuCauNDBS.pathAnhChup, anhChupYeuCauNDBS.pathAnhChup);
 
                 Func<Task> myaction = async () =>
@@ -64,7 +62,7 @@ namespace STM_AnNinh.Cameras
 
                     if (!File.Exists(anhChupYeuCauNDBS.pathAnhChup))
                     {
-                        AppLog.Add(LogType.Debug, LogModule.AI, "NDBS bỏ qua, ảnh đã bị xóa", data: new { cameraId = currentCamera.ID, cameraName = currentCamera.Name, pathAnhChup = anhChupYeuCauNDBS.pathAnhChup });
+                        AppLog.Add(LogType.Debug, LogModule.AI, "NDBS bá» qua, áº£nh Ä‘Ã£ bá»‹ xÃ³a", data: new { cameraId = currentCamera.ID, cameraName = currentCamera.Name, pathAnhChup = anhChupYeuCauNDBS.pathAnhChup });
                         return;
                     }
 
@@ -91,23 +89,23 @@ namespace STM_AnNinh.Cameras
 
 
 
-                    // Gửi Request tới server nhận dạng Biển số
+                    // Gá»­i Request tá»›i server nháº­n dáº¡ng Biá»ƒn sá»‘
                     var response = await STM_AnNinh.Integration.Api.AiHttp.PostJsonAsync(diaChiAPI, "/NhanDangBienSoAI" + apiIndex.ToString(), ttRequet, 60000).ConfigureAwait(false);
                     #endregion
 
                     stopwatch.Stop();
 
-                    #region Xử lý Response & đẩy kết quả vào hàng đợi để xử lý lưu vào CSDL thông qua BackGroundWoker
+                    #region Xá»­ lÃ½ Response & Ä‘áº©y káº¿t quáº£ vÃ o hÃ ng Ä‘á»£i Ä‘á»ƒ xá»­ lÃ½ lÆ°u vÃ o CSDL thÃ´ng qua BackGroundWoker
                     if (response.StatusCode == System.Net.HttpStatusCode.OK)
                     {
                         if (response.Content != "" && response.Content.Length > 3)
                         {
-                            #region Loại bỏ danh sách biển số gần nhất cách hiện tại 60 giây
+                            #region Loáº¡i bá» danh sÃ¡ch biá»ƒn sá»‘ gáº§n nháº¥t cÃ¡ch hiá»‡n táº¡i 60 giÃ¢y
                             if (DanhSachBienSoOkGanNhat.Count > 0)
                             {
                                 List<string> listKeyBSLoaiBos = new List<string>();
 
-                                // Các biển số cách thời điểm hiện tại trên 60s sẽ được đưa vào loại bỏ
+                                // CÃ¡c biá»ƒn sá»‘ cÃ¡ch thá»i Ä‘iá»ƒm hiá»‡n táº¡i trÃªn 60s sáº½ Ä‘Æ°á»£c Ä‘Æ°a vÃ o loáº¡i bá»
 
                                 foreach (KeyValuePair<string, DateTime> bsOKGanNhat in DanhSachBienSoOkGanNhat)
                                 {
@@ -116,7 +114,7 @@ namespace STM_AnNinh.Cameras
                                         listKeyBSLoaiBos.Add(bsOKGanNhat.Key);
                                     }
                                 }
-                                // Duyệt trong danh sách các biển số gần đây, biển số nào thuộc danh sách loại bỏ sẽ được remove khỏi "DanhSachBienSoOkGanNhat"
+                                // Duyá»‡t trong danh sÃ¡ch cÃ¡c biá»ƒn sá»‘ gáº§n Ä‘Ã¢y, biá»ƒn sá»‘ nÃ o thuá»™c danh sÃ¡ch loáº¡i bá» sáº½ Ä‘Æ°á»£c remove khá»i "DanhSachBienSoOkGanNhat"
                                 if (listKeyBSLoaiBos.Count > 0)
                                 {
                                     for (int k = 0; k < listKeyBSLoaiBos.Count; k++)
@@ -127,8 +125,8 @@ namespace STM_AnNinh.Cameras
                             }
                             #endregion
 
-                            // List đối tượng trong kết quả trả về từ server AI Biển Số
-                            TraLoiFull_AI_BS traLoiFull_AI = JsonConvert.DeserializeObject<TraLoiFull_AI_BS>(response.Content);
+                            // List Ä‘á»‘i tÆ°á»£ng trong káº¿t quáº£ tráº£ vá» tá»« server AI Biá»ƒn Sá»‘
+                            TraLoiFull_AI_BS traLoiFull_AI = Json.Deserialize<TraLoiFull_AI_BS>(response.Content);
                             List<BienSoAI> listBSTraloi = traLoiFull_AI.listBienSos;
 
                             if (listBSTraloi != null && listBSTraloi.Count > 0)
@@ -197,7 +195,7 @@ namespace STM_AnNinh.Cameras
                                 string pathAnhVeHinh = pathAnhGoc + string.Format(".VeHinhBS.jpg");
                                 if (!File.Exists(pathAnhGoc))
                                 {
-                                    AppLog.Add(LogType.Debug, LogModule.AI, "NDBS bỏ qua, ảnh gốc đã bị xóa trước khi xử lý kết quả", data: new { cameraId = currentCamera.ID, cameraName = currentCamera.Name, pathAnhGoc = pathAnhGoc });
+                                    AppLog.Add(LogType.Debug, LogModule.AI, "NDBS bá» qua, áº£nh gá»‘c Ä‘Ã£ bá»‹ xÃ³a trÆ°á»›c khi xá»­ lÃ½ káº¿t quáº£", data: new { cameraId = currentCamera.ID, cameraName = currentCamera.Name, pathAnhGoc = pathAnhGoc });
                                     return;
                                 }
                                 using Bitmap bmpAnhGoc = ImageService.NapAnhBanSao(pathAnhGoc);
@@ -209,13 +207,13 @@ namespace STM_AnNinh.Cameras
                                     LuuAnhTCVeHinhBS(bmpAnhGoc, pathAnhVeHinh, listBSTraloi);
                                 }
 
-                                #region Duyệt từng biển số trong kết quả server AI Biển số trả về
+                                #region Duyá»‡t tá»«ng biá»ƒn sá»‘ trong káº¿t quáº£ server AI Biá»ƒn sá»‘ tráº£ vá»
                                 for (int i = 0; i < listBSTraloi.Count; i++)
                                 {
-                                    #region thông tin đọc được từ [listBienSos] trong response AI
+                                    #region thÃ´ng tin Ä‘á»c Ä‘Æ°á»£c tá»« [listBienSos] trong response AI
                                     string bienSo = listBSTraloi[i].bienso;   //= "";
                                     int loaiXe = listBSTraloi[i].loaixe;      //(-1)- xe may dien, 0-xe gan may, 1-xe moto, 2-xe oto
-                                    int maubien_int = listBSTraloi[i].maubien;//0-biển trắng 1-biển xanh 2-biển đỏ 3-biển vàng
+                                    int maubien_int = listBSTraloi[i].maubien;//0-biá»ƒn tráº¯ng 1-biá»ƒn xanh 2-biá»ƒn Ä‘á» 3-biá»ƒn vÃ ng
                                     double gocnghieng = listBSTraloi[i].gocnghieng;// = 0;
 
                                     int rec_x = listBSTraloi[i].rec_x;
@@ -224,7 +222,7 @@ namespace STM_AnNinh.Cameras
                                     int rec_h = listBSTraloi[i].rec_h;
                                     Rectangle rectBienSo = new Rectangle(rec_x, rec_y, rec_w, rec_h);
 
-                                    float confidence = listBSTraloi[i].confident; // confident biển số 
+                                    float confidence = listBSTraloi[i].confident; // confident biá»ƒn sá»‘ 
                                     int idNhanVien = listBSTraloi[i].idNhanVien; // = -1;
                                     string tenNhanVien = listBSTraloi[i].tenNhanvien; // = "";
 
@@ -237,10 +235,10 @@ namespace STM_AnNinh.Cameras
                                         string pathAnhCropBienSo = pathAnhGoc + string.Format("{0}.jpgBS.jpg", (i + 1).ToString());
                                         string pathAnhCropPhuongTien = pathAnhGoc + string.Format("{0}.jpgPT.jpg", (i + 1).ToString());
 
-                                        #region Sử dụng C# để lưu ảnh cropt Biển số & Phương tiện
+                                        #region Sá»­ dá»¥ng C# Ä‘á»ƒ lÆ°u áº£nh cropt Biá»ƒn sá»‘ & PhÆ°Æ¡ng tiá»‡n
 
                                         LuuAnhCropBienSo(bmpAnhGoc, pathAnhCropBienSo, rectBienSo);
-                                        //tìm loại xe trùng khớp
+                                        //tÃ¬m loáº¡i xe trÃ¹ng khá»›p
                                         Rectangle recLoaiXeTrungKhop = Rectangle.Empty;
                                         string VehicleTypeByAI = "";
                                         TimLoaiXeTrungKhop(rectBienSo, XeMayRecs, XeConRecs, XeTaiRecs, XeKhachRecs, ref recLoaiXeTrungKhop, ref VehicleTypeByAI);
@@ -265,10 +263,10 @@ namespace STM_AnNinh.Cameras
 
                                         #endregion
 
-                                        #region Sử dụng AI python để lưu ảnh cropt Biển số & Phương tiện
-                                        //// Ảnh cropt biển số & phương tiện từ Base64String của AI trả về
+                                        #region Sá»­ dá»¥ng AI python Ä‘á»ƒ lÆ°u áº£nh cropt Biá»ƒn sá»‘ & PhÆ°Æ¡ng tiá»‡n
+                                        //// áº¢nh cropt biá»ƒn sá»‘ & phÆ°Æ¡ng tiá»‡n tá»« Base64String cá»§a AI tráº£ vá»
 
-                                        // Lưu ảnh cropt biển số & phương tiện từ Base64String của AI trả về
+                                        // LÆ°u áº£nh cropt biá»ƒn sá»‘ & phÆ°Æ¡ng tiá»‡n tá»« Base64String cá»§a AI tráº£ vá»
                                         #endregion
 
                                         bool isBlackOnWhite = true;
@@ -278,7 +276,7 @@ namespace STM_AnNinh.Cameras
                                         objectLuuES.fileAnhGoc = anhChupYeuCauNDBS.pathAnhChup;
                                         objectLuuES.ngayGio = anhChupYeuCauNDBS.ngayGio;
                                         objectLuuES.CamID = anhChupYeuCauNDBS.CamID;
-                                        objectLuuES.recGioiHan = recGioiHan;// vùng giới hạn nhân dạng biển số được đưa vào khi request tới AI NDBS
+                                        objectLuuES.recGioiHan = recGioiHan;// vÃ¹ng giá»›i háº¡n nhÃ¢n dáº¡ng biá»ƒn sá»‘ Ä‘Æ°á»£c Ä‘Æ°a vÃ o khi request tá»›i AI NDBS
 
                                         objectLuuES.plateNumber = bienSo;
 
@@ -304,11 +302,11 @@ namespace STM_AnNinh.Cameras
 
                                         objectLuuES.chiTietJsonBienSoAI = traLoiFull_AI.listBienSos;
                                         objectLuuES.chiTietJsonLoaiXeAI = traLoiFull_AI.listLoaiXes;
-                                        objectLuuES.traLoiFull_AI = JsonConvert.SerializeObject(traLoiFull_AI, Formatting.Indented);
+                                        objectLuuES.traLoiFull_AI = Json.SerializeIndented(traLoiFull_AI);
 
                                         objectLuuES.countViPham = i + 1;
 
-                                        // Đẩy thông tin biển số vào hàng đợi ConcurrentQueue và sử dụng backgroundworker để lưu vào CSDL
+                                        // Äáº©y thÃ´ng tin biá»ƒn sá»‘ vÃ o hÃ ng Ä‘á»£i ConcurrentQueue vÃ  sá»­ dá»¥ng backgroundworker Ä‘á»ƒ lÆ°u vÃ o CSDL
                                         hangDoiLuuES.Enqueue(objectLuuES);
                                         KichHoatLuuBienSo();
                                     }
@@ -338,13 +336,13 @@ namespace STM_AnNinh.Cameras
                 };
                 await myaction().ConfigureAwait(false);
 
-                //// Làm gì đó sau khi chạy Task ở đây
+                //// LÃ m gÃ¬ Ä‘Ã³ sau khi cháº¡y Task á»Ÿ Ä‘Ã¢y
 
-                // Không cần trả về vì gốc đồng bộ trả về void, đồng bộ sẽ trả về Task
+                // KhÃ´ng cáº§n tráº£ vá» vÃ¬ gá»‘c Ä‘á»“ng bá»™ tráº£ vá» void, Ä‘á»“ng bá»™ sáº½ tráº£ vá» Task
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.AI, "Lỗi NDBS", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
+                AppLog.Add(LogType.Error, LogModule.AI, "Lá»—i NDBS", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
             }
             finally
             {
@@ -378,7 +376,7 @@ namespace STM_AnNinh.Cameras
                     if (bmpBienSo != null)
                     {
                         ImageService.SaveImage(bmpBienSo, pathAnhCropBienSo);
-                        // CropImage gặp lỗi thì trả lại chính ảnh gốc, ảnh đó còn dùng tiếp
+                        // CropImage gáº·p lá»—i thÃ¬ tráº£ láº¡i chÃ­nh áº£nh gá»‘c, áº£nh Ä‘Ã³ cÃ²n dÃ¹ng tiáº¿p
                         if (bmpBienSo != bmpAnhGoc)
                             bmpBienSo.Dispose();
                     }
@@ -386,7 +384,7 @@ namespace STM_AnNinh.Cameras
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.AI, "Lỗi LuuAnhCropBienSo", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
+                AppLog.Add(LogType.Error, LogModule.AI, "Lá»—i LuuAnhCropBienSo", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
             }
         }
         private void TimLoaiXeTrungKhop(Rectangle recBS, List<RecAI> XeMayRecs, List<RecAI> XeConRecs, List<RecAI> XeTaiRecs, List<RecAI> XeKhachRecs, ref Rectangle recLoaiXe, ref string LoaiXeOto)
@@ -480,7 +478,7 @@ namespace STM_AnNinh.Cameras
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.AI, "Lỗi TimLoaiXeTrungKhop", ex);
+                AppLog.Add(LogType.Error, LogModule.AI, "Lá»—i TimLoaiXeTrungKhop", ex);
             }
         }
         private void LuuAnhTCVeHinhBS(Bitmap bmpAnhGoc, string pathAnhVeHinh, List<BienSoAI> listBienSos)
@@ -489,7 +487,7 @@ namespace STM_AnNinh.Cameras
             {
                 Font arialFont = new Font("Arial", 20);
                 Pen penRed = new Pen(Color.Red, 2);
-                Pen penYelloư = new Pen(Color.Yellow, 2);
+                Pen penYelloÆ° = new Pen(Color.Yellow, 2);
 
                 List<Rectangle> listRecs = new List<Rectangle>();
 
@@ -514,7 +512,7 @@ namespace STM_AnNinh.Cameras
                             if (listRecs.Count > 0)
                             {
                                 Rectangle[] recs = listRecs.ToArray();
-                                g.DrawRectangles(penYelloư, recs);
+                                g.DrawRectangles(penYelloÆ°, recs);
                             }
                             g.Dispose();
                         }
@@ -526,7 +524,7 @@ namespace STM_AnNinh.Cameras
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.AI, "Lỗi VeBienSoLenAnh", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
+                AppLog.Add(LogType.Error, LogModule.AI, "Lá»—i VeBienSoLenAnh", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
             }
         }
 

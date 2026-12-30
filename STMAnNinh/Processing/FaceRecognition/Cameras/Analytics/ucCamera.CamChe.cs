@@ -1,10 +1,9 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Imaging;
 using System.IO;
 using System.Threading.Tasks;
-using Newtonsoft.Json;
 using STM_AnNinh.Core;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Imaging;
@@ -17,24 +16,24 @@ namespace STM_AnNinh.Cameras
 {
     public partial class ucCamera
     {
-        #region Cảnh báo camera bị che — kiểm tra cục bộ, không qua AI
+        #region Cáº£nh bÃ¡o camera bá»‹ che â€” kiá»ƒm tra cá»¥c bá»™, khÃ´ng qua AI
 
-        // Ngưỡng (nguon: HieuUngAI + form cấu hình panelCoveredConfig):
-        //  nguongCamCheDongMau (%): tỷ lệ pixel có RGB gần đồng đều (tấm chắn một màu)
-        //  nguongCamCheRed: mức Red tối thiểu để coi là "đồng màu" (tránh nhầm tối/đen)
-        // Xác nhận bằng soFrameHinhLienTiepXacNhanBiChe khung liên tiếp; thoát che khi
-        // có soFrameHinhLienTiepXacNhanKoChe khung liên tiếp không bị che.
+        // NgÆ°á»¡ng (nguon: HieuUngAI + form cáº¥u hÃ¬nh panelCoveredConfig):
+        //  nguongCamCheDongMau (%): tá»· lá»‡ pixel cÃ³ RGB gáº§n Ä‘á»“ng Ä‘á»u (táº¥m cháº¯n má»™t mÃ u)
+        //  nguongCamCheRed: má»©c Red tá»‘i thiá»ƒu Ä‘á»ƒ coi lÃ  "Ä‘á»“ng mÃ u" (trÃ¡nh nháº§m tá»‘i/Ä‘en)
+        // XÃ¡c nháº­n báº±ng soFrameHinhLienTiepXacNhanBiChe khung liÃªn tiáº¿p; thoÃ¡t che khi
+        // cÃ³ soFrameHinhLienTiepXacNhanKoChe khung liÃªn tiáº¿p khÃ´ng bá»‹ che.
         public event EventHandler<KetQuaObjectAI> NhanDangCamCheCompleteEvent;
 
-        // Đếm liên tiếp: bị che / không bị che (reset về 0 khi đổi trạng thái). Chỉ chạm từ một lượt chụp.
+        // Äáº¿m liÃªn tiáº¿p: bá»‹ che / khÃ´ng bá»‹ che (reset vá» 0 khi Ä‘á»•i tráº¡ng thÃ¡i). Chá»‰ cháº¡m tá»« má»™t lÆ°á»£t chá»¥p.
         private int camCheLienTiep;
         private int camCheKhongLienTiep;
         private bool dangBiChe;
         private DateTime camCheLanCanhBaoCuoi = DateTime.MinValue;
 
         /// <summary>
-        /// Kiểm tra 1 khung ảnh đã lưu: lấy vùng kiểm tra (nếu giới hạn vùng), đếm pixel đồng màu.
-        /// Trả về true nếu tỷ lệ đồng màu đạt ngưỡng. Lỗi đọc ảnh thì coi như không bị che (không báo nhầm).
+        /// Kiá»ƒm tra 1 khung áº£nh Ä‘Ã£ lÆ°u: láº¥y vÃ¹ng kiá»ƒm tra (náº¿u giá»›i háº¡n vÃ¹ng), Ä‘áº¿m pixel Ä‘á»“ng mÃ u.
+        /// Tráº£ vá» true náº¿u tá»· lá»‡ Ä‘á»“ng mÃ u Ä‘áº¡t ngÆ°á»¡ng. Lá»—i Ä‘á»c áº£nh thÃ¬ coi nhÆ° khÃ´ng bá»‹ che (khÃ´ng bÃ¡o nháº§m).
         /// </summary>
         private bool KiemTraAnhBiChe(string anhChup, out Rectangle vungKiemTra)
         {
@@ -103,14 +102,14 @@ namespace STM_AnNinh.Cameras
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Warning, LogModule.AI, "Lỗi kiểm tra camera bị che", ex);
+                AppLog.Add(LogType.Warning, LogModule.AI, "Lá»—i kiá»ƒm tra camera bá»‹ che", ex);
                 return false;
             }
         }
 
         /// <summary>
-        /// Một lượt chụp: kiểm tra che, tích lũy số khung liên tiếp, qua khóa tgKhoaGiua2CBCamCheLienTiep
-        /// thì ghi sự kiện CameraTamper vào tbl_events (chung với các cảnh báo AI khác) và bắn event.
+        /// Má»™t lÆ°á»£t chá»¥p: kiá»ƒm tra che, tÃ­ch lÅ©y sá»‘ khung liÃªn tiáº¿p, qua khÃ³a tgKhoaGiua2CBCamCheLienTiep
+        /// thÃ¬ ghi sá»± kiá»‡n CameraTamper vÃ o tbl_events (chung vá»›i cÃ¡c cáº£nh bÃ¡o AI khÃ¡c) vÃ  báº¯n event.
         /// </summary>
         private Task KiemTraCamChe(string anhChup, DateTime ngayGio)
         {
@@ -139,7 +138,7 @@ namespace STM_AnNinh.Cameras
                 if (dangBiChe)
                     return Task.CompletedTask;
 
-                // Khóa giữa 2 lần cảnh báo liên tiếp (giây)
+                // KhÃ³a giá»¯a 2 láº§n cáº£nh bÃ¡o liÃªn tiáº¿p (giÃ¢y)
                 int khoa = hieuUngAIs.tgKhoaGiua2CBCamCheLienTiep;
                 if (khoa > 0 && ngayGio < camCheLanCanhBaoCuoi.AddSeconds(khoa))
                     return Task.CompletedTask;
@@ -167,7 +166,7 @@ namespace STM_AnNinh.Cameras
                 }
                 catch (Exception ex)
                 {
-                    AppLog.Add(LogType.Warning, LogModule.AI, "Không vẽ được ảnh camera bị che", ex);
+                    AppLog.Add(LogType.Warning, LogModule.AI, "KhÃ´ng váº½ Ä‘Æ°á»£c áº£nh camera bá»‹ che", ex);
                 }
 
                 Rectangle vungGioiHan = vungKiemTra.IsEmpty ? Rectangle.Empty : vungKiemTra;
@@ -187,7 +186,7 @@ namespace STM_AnNinh.Cameras
                     { "point_code", hieuUngAIs.maSoDiemGS },
                     { "direction_code", hieuUngAIs.maSoHuongGS },
                     { "detect_confidence", 0 },
-                    { "ai_response_json", JsonConvert.SerializeObject(new { check = "local", sameColorThreshold = hieuUngAIs.nguongCamCheDongMau, redThreshold = hieuUngAIs.nguongCamCheRed, region = vungGioiHan.IsEmpty ? "full" : vungGioiHan.ToString(), consecutiveFrames = camCheLienTiep }) },
+                    { "ai_response_json", Json.Serialize(new { check = "local", sameColorThreshold = hieuUngAIs.nguongCamCheDongMau, redThreshold = hieuUngAIs.nguongCamCheRed, region = vungGioiHan.IsEmpty ? "full" : vungGioiHan.ToString(), consecutiveFrames = camCheLienTiep }) },
                     { "monitoring_limit_area", vungGioiHan.X + ";" + vungGioiHan.Y + ";" + vungGioiHan.Width + ";" + vungGioiHan.Height },
                     { "rec_list_json", "" },
                     { "camera_name", tenCameras },
@@ -234,7 +233,7 @@ namespace STM_AnNinh.Cameras
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.AI, "Lỗi trong KiemTraCamChe", ex);
+                AppLog.Add(LogType.Error, LogModule.AI, "Lá»—i trong KiemTraCamChe", ex);
             }
             return Task.CompletedTask;
         }

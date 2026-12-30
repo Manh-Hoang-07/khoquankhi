@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Threading;
 using System.Collections.Generic;
 using System.Data;
@@ -18,7 +18,6 @@ using System.Windows.Forms;
 using System.Xml;
 using AForge.Vision.Motion;
 using Nest;
-using Newtonsoft.Json;
 using Pg;
 using Serilog;
 using SilverSea.Registration;
@@ -37,8 +36,8 @@ namespace STM_AnNinh.Core
     {
         public void LoadOEMinfo()
         {
-            // Chỉ còn mục đích nhận diện OEM (ẩn menu báo cáo ở MainForm, giao diện báo cáo bản BTLTĐ);
-            // tên / mô tả / copyright hiển thị giờ do about.txt quyết định qua StaticPool.LoadAbout().
+            // Chá»‰ cÃ²n má»¥c Ä‘Ã­ch nháº­n diá»‡n OEM (áº©n menu bÃ¡o cÃ¡o á»Ÿ MainForm, giao diá»‡n bÃ¡o cÃ¡o báº£n BTLTÄ);
+            // tÃªn / mÃ´ táº£ / copyright hiá»ƒn thá»‹ giá» do about.txt quyáº¿t Ä‘á»‹nh qua StaticPool.LoadAbout().
             oemInfo = "";
             if (File.Exists(oemInfoFilePath))
             {
@@ -58,18 +57,18 @@ namespace STM_AnNinh.Core
                     soBanGhiPhanTrang = Convert.ToInt32(dtr["page_record_count"].ToString());
                     soKhuonMatPhanTrang = Convert.ToInt32(dtr["page_face_count"].ToString());
                     string list_SQL = dtr["departments_json"].ToString();
-                    dsPhongBan = JsonConvert.DeserializeObject<List<string>>(list_SQL) ?? new List<string>();
+                    dsPhongBan = Json.Deserialize<List<string>>(list_SQL) ?? new List<string>();
                     list_SQL = dtr["positions_json"].ToString();
-                    dsChucVu = JsonConvert.DeserializeObject<List<string>>(list_SQL) ?? new List<string>();
+                    dsChucVu = Json.Deserialize<List<string>>(list_SQL) ?? new List<string>();
                     list_SQL = dtr["groups_json"].ToString();
-                    dsNhom = JsonConvert.DeserializeObject<List<string>>(list_SQL) ?? new List<string>();
+                    dsNhom = Json.Deserialize<List<string>>(list_SQL) ?? new List<string>();
                     list_SQL = dtr["locations_json"].ToString();
-                    dsDiaDiem = JsonConvert.DeserializeObject<List<string>>(list_SQL) ?? new List<string>();
+                    dsDiaDiem = Json.Deserialize<List<string>>(list_SQL) ?? new List<string>();
 
                     list_SQL = dtr["alert_handling_notes_json"].ToString();
-                    dsGhiChuXuLyCanhBao = JsonConvert.DeserializeObject<List<string>>(list_SQL) ?? new List<string>();
+                    dsGhiChuXuLyCanhBao = Json.Deserialize<List<string>>(list_SQL) ?? new List<string>();
 
-                    thongTinMQTTServer = JsonConvert.DeserializeObject<MQTTCauHinh>(dtr["mqtt_server_json"].ToString());
+                    thongTinMQTTServer = Json.Deserialize<MQTTCauHinh>(dtr["mqtt_server_json"].ToString());
 
                     gioiHanLicenseCam = Convert.ToInt32(dtr["camera_license_limit"].ToString());
              
@@ -81,7 +80,7 @@ namespace STM_AnNinh.Core
 
                     string gioiHanEmotion = dtr["emotion_confidence_threshold_json"].ToString();
                     if (gioiHanEmotion != "")
-                        nguongConfidenceEmotion = JsonConvert.DeserializeObject<NguongConfidenceEmotion>(gioiHanEmotion);
+                        nguongConfidenceEmotion = Json.Deserialize<NguongConfidenceEmotion>(gioiHanEmotion);
                                              
                     tgGomNhom = Convert.ToInt32(dtr["group_merge_seconds"].ToString());
                     isLuuKMKhongCoDacTrung = Convert.ToBoolean(dtr["is_save_face_without_feature"].ToString());
@@ -112,8 +111,8 @@ namespace STM_AnNinh.Core
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Không đọc được thiết lập hệ thống. " + UserError.Text(ex), "Message", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong LoadOptions", ex);
+                MessageBox.Show("KhÃ´ng Ä‘á»c Ä‘Æ°á»£c thiáº¿t láº­p há»‡ thá»‘ng. " + UserError.Text(ex), "Message", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                AppLog.Add(LogType.Error, LogModule.App, "Lá»—i trong LoadOptions", ex);
             }
         }
         public void DeleteImage(string path)
@@ -128,21 +127,21 @@ namespace STM_AnNinh.Core
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong DeleteImage", ex);
+                AppLog.Add(LogType.Error, LogModule.App, "Lá»—i trong DeleteImage", ex);
             }
         }
 
-        // cập nhật các tùy chọn
+        // cáº­p nháº­t cÃ¡c tÃ¹y chá»n
         public void UpdateOption()
         {
             try
             {
-                string luuDSPhongBan = JsonConvert.SerializeObject(dsPhongBan, Newtonsoft.Json.Formatting.Indented);
-                string luuDSChucVu = JsonConvert.SerializeObject(dsChucVu, Newtonsoft.Json.Formatting.Indented);
-                string luuDSNhom = JsonConvert.SerializeObject(dsNhom, Newtonsoft.Json.Formatting.Indented);
-                string luuDSDiaDiem = JsonConvert.SerializeObject(dsDiaDiem, Newtonsoft.Json.Formatting.Indented);
-                string luuDSGhiChuXuLyCanhBao = JsonConvert.SerializeObject(dsGhiChuXuLyCanhBao, Newtonsoft.Json.Formatting.Indented);
-                string ttMQTTServer = JsonConvert.SerializeObject(thongTinMQTTServer, Newtonsoft.Json.Formatting.Indented);
+                string luuDSPhongBan = Json.SerializeIndented(dsPhongBan);
+                string luuDSChucVu = Json.SerializeIndented(dsChucVu);
+                string luuDSNhom = Json.SerializeIndented(dsNhom);
+                string luuDSDiaDiem = Json.SerializeIndented(dsDiaDiem);
+                string luuDSGhiChuXuLyCanhBao = Json.SerializeIndented(dsGhiChuXuLyCanhBao);
+                string ttMQTTServer = Json.SerializeIndented(thongTinMQTTServer);
 
                 var cols = new Dictionary<string, object>
                 {
@@ -179,13 +178,13 @@ namespace STM_AnNinh.Core
                 };
                 if (!Database.Try(() => { Repo.Options.Update(cols); return true; }))
                 {
-                    MessageBox.Show("Có lỗi lưu dữ liệu");
+                    MessageBox.Show("CÃ³ lá»—i lÆ°u dá»¯ liá»‡u");
                 }
 
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong UpdateOption", ex);
+                AppLog.Add(LogType.Error, LogModule.App, "Lá»—i trong UpdateOption", ex);
             }
         }
 
@@ -195,12 +194,12 @@ namespace STM_AnNinh.Core
             {
                 if (!Database.Try(() => { Repo.Options.Touch(DateTime.Now, true); return true; }))
                 {
-                    MessageBox.Show("Có lỗi lưu dữ liệu");
+                    MessageBox.Show("CÃ³ lá»—i lÆ°u dá»¯ liá»‡u");
                 }
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong UpdateCapNhapThongTin", ex);
+                AppLog.Add(LogType.Error, LogModule.App, "Lá»—i trong UpdateCapNhapThongTin", ex);
             }
         }
 
@@ -210,12 +209,12 @@ namespace STM_AnNinh.Core
             {
                 if (!Database.Try(() => { Repo.Options.Touch(DateTime.Now, false); return true; }))
                 {
-                    MessageBox.Show("Có lỗi lưu dữ liệu");
+                    MessageBox.Show("CÃ³ lá»—i lÆ°u dá»¯ liá»‡u");
                 }
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong UpdateCapNhapThongTinCamera", ex);
+                AppLog.Add(LogType.Error, LogModule.App, "Lá»—i trong UpdateCapNhapThongTinCamera", ex);
             }
         }
         #endregion
@@ -248,8 +247,8 @@ namespace STM_AnNinh.Core
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Không đọc được thông tin đơn vị. " + UserError.Text(ex), "Message", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong LoadCompanyInfo", ex);
+                MessageBox.Show("KhÃ´ng Ä‘á»c Ä‘Æ°á»£c thÃ´ng tin Ä‘Æ¡n vá»‹. " + UserError.Text(ex), "Message", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                AppLog.Add(LogType.Error, LogModule.App, "Lá»—i trong LoadCompanyInfo", ex);
             }
         }
         public byte[] imageToByteArray(System.Drawing.Image imageIn)
@@ -265,7 +264,7 @@ namespace STM_AnNinh.Core
             return returnImage;
         }
 
-        // cập nhật thông tin về đơn vị sử dụng
+        // cáº­p nháº­t thÃ´ng tin vá» Ä‘Æ¡n vá»‹ sá»­ dá»¥ng
         public void UpdateCompanyInfo(string companyName, string companyAddress, string tel, string website, Image logoImage, string companyNameReport, string companyAddressReport)
         {
             #region company info
@@ -285,7 +284,7 @@ namespace STM_AnNinh.Core
             }
             else
             {
-                MessageBox.Show("Đã xảy ra lỗi khi cập nhật thông tin về Đơn vị sử dụng");
+                MessageBox.Show("ÄÃ£ xáº£y ra lá»—i khi cáº­p nháº­t thÃ´ng tin vá» ÄÆ¡n vá»‹ sá»­ dá»¥ng");
             }
         }
 
@@ -311,7 +310,7 @@ namespace STM_AnNinh.Core
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong LayThongTinKhaiBao", ex);
+                AppLog.Add(LogType.Error, LogModule.App, "Lá»—i trong LayThongTinKhaiBao", ex);
             }
         }
     }

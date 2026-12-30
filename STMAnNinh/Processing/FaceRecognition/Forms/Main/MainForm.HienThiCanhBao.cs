@@ -9,13 +9,11 @@ using System.Text;
 using System.Windows.Forms;
 using System.Diagnostics;
 using System.IO;
-using Newtonsoft.Json;
 using System.Threading.Tasks;
 using System.Linq;
 using System.Drawing.Imaging;
 using System.Threading;
 using SilverSea.Video.Tools;
-using RestSharp;
 using VexTile.ClipperLib;
 using System.Timers;
 using Serilog.Core;
@@ -392,27 +390,13 @@ namespace STM_AnNinh.Forms.Main
         {
             try
             {
-                string diaChi = "http://" + AppState.configs.apiFaceIP + ":" + AppState.configs.apiFacePort.ToString();
-
-                var client = new RestSharp.RestClient(diaChi);
-
-                client.Timeout = 300;
-
-                var request = new RestSharp.RestRequest
-                {
-                    Resource = "/faceVerify0",
-                    Method = RestSharp.Method.POST
-                };
-
                 ObjectRequestFaceVerify ttRequet = new ObjectRequestFaceVerify();
                 ttRequet.face_vector1 = fileDacDiemAI1;
                 ttRequet.face_vector2 = fileDacDiemAI2;
 
                 if (File.Exists(fileDacDiemAI1) && File.Exists(fileDacDiemAI2))
                 {
-                    request.AddJsonBody(ttRequet);
-
-                    var response = client.Execute(request);
+                    var response = STM_AnNinh.Integration.Api.AiHttp.PostJson("http://" + AppState.configs.apiFaceIP + ":" + AppState.configs.apiFacePort.ToString(), "/faceVerify0", ttRequet, 300);
 
                     if (response.StatusCode == System.Net.HttpStatusCode.OK && response.Content != "")
                     {
@@ -709,23 +693,12 @@ namespace STM_AnNinh.Forms.Main
 
             try
             {
-                var client = new RestSharp.RestClient("http://" + reportServerIP + ":" + reportServerPort + "/view100");
-                client.Timeout = 5000;
-                var request = new RestSharp.RestRequest
-                {
-                    Resource = "/anpr",
-                    Method = RestSharp.Method.POST
-                };
-                request.JsonSerializer.ContentType = "application/json; charset=utf-8";
-
-                request.AddJsonBody(aNPRObject);
-                var response = client.Execute(request);
+                var response = STM_AnNinh.Integration.Api.AiHttp.PostJson("http://" + reportServerIP + ":" + reportServerPort + "/view100", "/anpr", aNPRObject, 5000);
                 if (response.StatusCode != System.Net.HttpStatusCode.OK) // nếu gửi không thành công
                 {
                 }
 
-
-                if (response.ResponseStatus != RestSharp.ResponseStatus.Completed)
+                if (response.ErrorException != null)
                 {
                     AppLog.Add(LogType.Warning, LogModule.UI, "Không gửi được biển số sang", data: new { reportServerIP = reportServerIP, reportServerPort = reportServerPort, errorMessage = response.ErrorMessage });
                     return false;

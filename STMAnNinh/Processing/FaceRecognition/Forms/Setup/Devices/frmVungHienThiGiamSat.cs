@@ -10,7 +10,6 @@ using System.Windows.Forms;
 using System.Collections;
 using System.IO;
 using SilverSea.Video.Tools;
-using Newtonsoft.Json;
 using System.Runtime.InteropServices;
 using STM_AnNinh.Core.Common;
 

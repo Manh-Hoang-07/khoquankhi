@@ -1,14 +1,15 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
 using System.Text.RegularExpressions;
-using Newtonsoft.Json;
 using Pg;
+
+using STM_AnNinh.Core.Common;
 
 namespace STM_AnNinh.Data.Repository
 {
-    /// <summary>Mã loại sự kiện cảnh báo AI (cột event_type của tbl_events; khớp bảng tbl_event_types). Mã không đổi, không tái sử dụng.</summary>
+    /// <summary>MÃ£ loáº¡i sá»± kiá»‡n cáº£nh bÃ¡o AI (cá»™t event_type cá»§a tbl_events; khá»›p báº£ng tbl_event_types). MÃ£ khÃ´ng Ä‘á»•i, khÃ´ng tÃ¡i sá»­ dá»¥ng.</summary>
     public static class EventTypes
     {
         public const int FireSmoke = 1;
@@ -20,7 +21,7 @@ namespace STM_AnNinh.Data.Repository
         public const int CameraTamper = 7;
     }
 
-    /// <summary>Tên bảng sự kiện. Cảnh báo AI (mọi loại) dùng chung tbl_events / tbl_temp_events, phân biệt bằng event_type; khuôn mặt riêng.</summary>
+    /// <summary>TÃªn báº£ng sá»± kiá»‡n. Cáº£nh bÃ¡o AI (má»i loáº¡i) dÃ¹ng chung tbl_events / tbl_temp_events, phÃ¢n biá»‡t báº±ng event_type; khuÃ´n máº·t riÃªng.</summary>
     public static class EventTables
     {
         public const string Face = "tbl_face_events";
@@ -29,8 +30,8 @@ namespace STM_AnNinh.Data.Repository
     }
 
     /// <summary>
-    /// Các bảng sự kiện: tbl_face_events (khuôn mặt) và tbl_events / tbl_temp_events (cảnh báo AI gộp theo event_type).
-    /// Tên bảng/cột là định danh được kiểm tra chặt; mọi giá trị đều là tham số. Lỗi DB được ném lên.
+    /// CÃ¡c báº£ng sá»± kiá»‡n: tbl_face_events (khuÃ´n máº·t) vÃ  tbl_events / tbl_temp_events (cáº£nh bÃ¡o AI gá»™p theo event_type).
+    /// TÃªn báº£ng/cá»™t lÃ  Ä‘á»‹nh danh Ä‘Æ°á»£c kiá»ƒm tra cháº·t; má»i giÃ¡ trá»‹ Ä‘á»u lÃ  tham sá»‘. Lá»—i DB Ä‘Æ°á»£c nÃ©m lÃªn.
     /// </summary>
     public class EventRepository
     {
@@ -45,11 +46,11 @@ namespace STM_AnNinh.Data.Repository
 
         static string Table(string table)
         {
-            if (table == null || !Tables.Contains(table)) throw new ArgumentException("Tên bảng sự kiện không hợp lệ: " + table);
+            if (table == null || !Tables.Contains(table)) throw new ArgumentException("TÃªn báº£ng sá»± kiá»‡n khÃ´ng há»£p lá»‡: " + table);
             return table;
         }
 
-        // Cột chung của tbl_events / tbl_temp_events (không gồm id, event_type, extra, legacy_id).
+        // Cá»™t chung cá»§a tbl_events / tbl_temp_events (khÃ´ng gá»“m id, event_type, extra, legacy_id).
         static readonly HashSet<string> CommonColumns = new HashSet<string>
         {
             "event_time", "camera_id", "camera_index", "camera_name", "original_image_file", "image_file", "recognize_time", "is_confirmed_delete",
@@ -57,7 +58,7 @@ namespace STM_AnNinh.Data.Repository
             "monitoring_limit_area", "processing_ip", "longitude", "latitude", "review_status", "reviewer", "review_note", "ai_response_json", "rec_list_json"
         };
 
-        // Cột riêng của từng loại: lưu trong cột extra (jsonb), không phải cột thật.
+        // Cá»™t riÃªng cá»§a tá»«ng loáº¡i: lÆ°u trong cá»™t extra (jsonb), khÃ´ng pháº£i cá»™t tháº­t.
         static readonly Dictionary<int, HashSet<string>> ExtraColumns = new Dictionary<int, HashSet<string>>
         {
             { EventTypes.FireSmoke, new HashSet<string>() },
@@ -69,16 +70,16 @@ namespace STM_AnNinh.Data.Repository
             { EventTypes.CameraTamper, new HashSet<string>() },
         };
 
-        /// <summary>Thêm 1 sự kiện cảnh báo AI vào tbl_events (cột riêng của loại tự vào extra). Trả id mới. Giá trị null của cột chung ghi thành chuỗi rỗng như quy ước cũ.</summary>
+        /// <summary>ThÃªm 1 sá»± kiá»‡n cáº£nh bÃ¡o AI vÃ o tbl_events (cá»™t riÃªng cá»§a loáº¡i tá»± vÃ o extra). Tráº£ id má»›i. GiÃ¡ trá»‹ null cá»§a cá»™t chung ghi thÃ nh chuá»—i rá»—ng nhÆ° quy Æ°á»›c cÅ©.</summary>
         public long InsertEvent(int eventType, IDictionary<string, object> columns)
         {
             return InsertAi(EventTables.Events, eventType, columns, true);
         }
 
-        /// <summary>Thêm vào bảng tạm tbl_temp_events; columns phải có "id" (= id trả về của InsertEvent).</summary>
+        /// <summary>ThÃªm vÃ o báº£ng táº¡m tbl_temp_events; columns pháº£i cÃ³ "id" (= id tráº£ vá» cá»§a InsertEvent).</summary>
         public void InsertTemp(int eventType, IDictionary<string, object> columns)
         {
-            if (!columns.ContainsKey("id")) throw new ArgumentException("Bảng tạm cần cột id.");
+            if (!columns.ContainsKey("id")) throw new ArgumentException("Báº£ng táº¡m cáº§n cá»™t id.");
             InsertAi(EventTables.TempEvents, eventType, columns, false);
         }
 
@@ -86,7 +87,7 @@ namespace STM_AnNinh.Data.Repository
         {
             Table(table);
             HashSet<string> extraCols;
-            if (!ExtraColumns.TryGetValue(eventType, out extraCols)) throw new ArgumentException("Loại sự kiện không hợp lệ: " + eventType);
+            if (!ExtraColumns.TryGetValue(eventType, out extraCols)) throw new ArgumentException("Loáº¡i sá»± kiá»‡n khÃ´ng há»£p lá»‡: " + eventType);
 
             var prm = new Dictionary<string, object> { { "event_type", eventType } };
             var extra = new Dictionary<string, object>();
@@ -100,14 +101,14 @@ namespace STM_AnNinh.Data.Repository
                     if (kv.Value != null) extra[c] = kv.Value;
                     continue;
                 }
-                if (c != "id" && !CommonColumns.Contains(c)) throw new ArgumentException("Cột không hợp lệ cho sự kiện loại " + eventType + ": " + c);
+                if (c != "id" && !CommonColumns.Contains(c)) throw new ArgumentException("Cá»™t khÃ´ng há»£p lá»‡ cho sá»± kiá»‡n loáº¡i " + eventType + ": " + c);
                 prm[c] = Value(table, c, kv.Value);
                 cols.Add(c);
                 vals.Add("@" + c);
             }
             if (extra.Count > 0)
             {
-                prm["extra"] = JsonConvert.SerializeObject(extra);
+                prm["extra"] = Json.Serialize(extra);
                 cols.Add("extra");
                 vals.Add("cast(@extra as jsonb)");
             }
@@ -119,11 +120,11 @@ namespace STM_AnNinh.Data.Repository
 
         static string Column(string column)
         {
-            if (column == null || !ColumnName.IsMatch(column)) throw new ArgumentException("Tên cột không hợp lệ: " + column);
+            if (column == null || !ColumnName.IsMatch(column)) throw new ArgumentException("TÃªn cá»™t khÃ´ng há»£p lá»‡: " + column);
             return column;
         }
 
-        // Cột kiểu chữ của từng bảng (đọc 1 lần từ information_schema): null ở cột chữ ghi thành "" như quy ước cũ, null ở cột kiểu khác ghi NULL.
+        // Cá»™t kiá»ƒu chá»¯ cá»§a tá»«ng báº£ng (Ä‘á»c 1 láº§n tá»« information_schema): null á»Ÿ cá»™t chá»¯ ghi thÃ nh "" nhÆ° quy Æ°á»›c cÅ©, null á»Ÿ cá»™t kiá»ƒu khÃ¡c ghi NULL.
         readonly Dictionary<string, HashSet<string>> textColumns = new Dictionary<string, HashSet<string>>();
 
         object Value(string table, string column, object value)
@@ -140,10 +141,10 @@ namespace STM_AnNinh.Data.Repository
                     textColumns[table] = text;
                 }
             }
-            return text.Contains(column) ? "" : null;   // null thật: Dapper không nhận DBNull.Value trong từ điển tham số
+            return text.Contains(column) ? "" : null;   // null tháº­t: Dapper khÃ´ng nháº­n DBNull.Value trong tá»« Ä‘iá»ƒn tham sá»‘
         }
 
-        /// <summary>Thêm 1 sự kiện (khóa = tên cột). Giá trị null được ghi thành chuỗi rỗng như quy ước cũ của ứng dụng. Trả id mới (bảng tạm: tự đưa "id" vào columns).</summary>
+        /// <summary>ThÃªm 1 sá»± kiá»‡n (khÃ³a = tÃªn cá»™t). GiÃ¡ trá»‹ null Ä‘Æ°á»£c ghi thÃ nh chuá»—i rá»—ng nhÆ° quy Æ°á»›c cÅ© cá»§a á»©ng dá»¥ng. Tráº£ id má»›i (báº£ng táº¡m: tá»± Ä‘Æ°a "id" vÃ o columns).</summary>
         public long Insert(string table, IDictionary<string, object> columns)
         {
             Table(table);
@@ -155,7 +156,7 @@ namespace STM_AnNinh.Data.Repository
             return db.Scalar<long>("insert into " + Table(table) + " (" + cols + ") values (" + vals + ") returning id", prm);
         }
 
-        /// <summary>Ghi các cột của 1 sự kiện theo id.</summary>
+        /// <summary>Ghi cÃ¡c cá»™t cá»§a 1 sá»± kiá»‡n theo id.</summary>
         public void Update(string table, long id, IDictionary<string, object> columns)
         {
             Table(table);
@@ -167,13 +168,13 @@ namespace STM_AnNinh.Data.Repository
             db.Execute("update " + Table(table) + " set " + sets + " where id = @id", prm);
         }
 
-        /// <summary>Toàn bộ cột của 1 sự kiện (0 hoặc 1 dòng).</summary>
+        /// <summary>ToÃ n bá»™ cá»™t cá»§a 1 sá»± kiá»‡n (0 hoáº·c 1 dÃ²ng).</summary>
         public DataTable GetTableById(string table, long id)
         {
             return db.GetTable("select * from " + Table(table) + " where id = @id limit 1", new { id });
         }
 
-        /// <summary>Kiểm duyệt: status 1 = có xử lý (kèm ghi chú), 2 = bỏ qua (note = null).</summary>
+        /// <summary>Kiá»ƒm duyá»‡t: status 1 = cÃ³ xá»­ lÃ½ (kÃ¨m ghi chÃº), 2 = bá» qua (note = null).</summary>
         public void SetReview(string table, long id, int status, string reviewer, string note)
         {
             if (note == null)
@@ -182,7 +183,7 @@ namespace STM_AnNinh.Data.Repository
                 db.Execute("update " + Table(table) + " set review_status = @s, reviewer = @r, review_note = @n where id = @id", new { s = status, r = reviewer, n = note, id });
         }
 
-        /// <summary>Xóa tạm (deleted = true) hoặc khôi phục: sự kiện khuôn mặt dùng is_temp_deleted, cảnh báo AI dùng is_confirmed_delete.</summary>
+        /// <summary>XÃ³a táº¡m (deleted = true) hoáº·c khÃ´i phá»¥c: sá»± kiá»‡n khuÃ´n máº·t dÃ¹ng is_temp_deleted, cáº£nh bÃ¡o AI dÃ¹ng is_confirmed_delete.</summary>
         public void SetDeleted(string table, long id, bool deleted)
         {
             string name = Table(table);
@@ -190,39 +191,39 @@ namespace STM_AnNinh.Data.Repository
             db.Execute("update " + name + " set " + column + " = @d where id = @id", new { d = deleted, id });
         }
 
-        /// <summary>Chỉ ghi chú, không đổi trạng thái xử lý.</summary>
+        /// <summary>Chá»‰ ghi chÃº, khÃ´ng Ä‘á»•i tráº¡ng thÃ¡i xá»­ lÃ½.</summary>
         public void SetReviewNote(string table, long id, string note)
         {
             db.Execute("update " + Table(table) + " set review_note = @n where id = @id", new { n = note, id });
         }
 
-        /// <summary>Gắn mã nhóm UID và số lần lặp lại cho 1 sự kiện (gom nhóm khuôn mặt).</summary>
+        /// <summary>Gáº¯n mÃ£ nhÃ³m UID vÃ  sá»‘ láº§n láº·p láº¡i cho 1 sá»± kiá»‡n (gom nhÃ³m khuÃ´n máº·t).</summary>
         public void SetUid(string table, long id, string uid, long repeatCount)
         {
             db.Execute("update " + Table(table) + " set uid_code = @uid, repeat_count = @cnt where id = @id", new { uid, cnt = repeatCount, id });
         }
 
-        /// <summary>Xóa dữ liệu bảng tạm tbl_temp_events có event_time trước mốc cho trước (mọi loại sự kiện).</summary>
+        /// <summary>XÃ³a dá»¯ liá»‡u báº£ng táº¡m tbl_temp_events cÃ³ event_time trÆ°á»›c má»‘c cho trÆ°á»›c (má»i loáº¡i sá»± kiá»‡n).</summary>
         public void CleanTempBefore(DateTime before)
         {
             db.Execute("delete from " + EventTables.TempEvents + " where event_time < @t", new { t = before });
         }
 
-        /// <summary>Tạo trước partition theo tháng cho tbl_face_events và tbl_events (hàm fn_create_all_event_partitions trong Database\V001__initial_schema.sql).</summary>
+        /// <summary>Táº¡o trÆ°á»›c partition theo thÃ¡ng cho tbl_face_events vÃ  tbl_events (hÃ m fn_create_all_event_partitions trong Database\V001__initial_schema.sql).</summary>
         public void CreatePartitions(int months)
         {
             db.Scalar<object>("select fn_create_all_event_partitions(@m)", new { m = months });
         }
 
-        /// <summary>Xóa partition tháng đã quá tbl_options.event_retention_months (NULL/0 = giữ mãi). Trả về số partition đã xóa.</summary>
+        /// <summary>XÃ³a partition thÃ¡ng Ä‘Ã£ quÃ¡ tbl_options.event_retention_months (NULL/0 = giá»¯ mÃ£i). Tráº£ vá» sá»‘ partition Ä‘Ã£ xÃ³a.</summary>
         public int DropExpiredPartitions()
         {
             return db.Scalar<int>("select fn_drop_old_event_partitions((select event_retention_months from tbl_options where id = 0))");
         }
 
-        #region Khuôn mặt (tbl_face_events)
+        #region KhuÃ´n máº·t (tbl_face_events)
 
-        /// <summary>Các sự kiện cùng nhóm UID trong khoảng id lân cận; uid rỗng thì chỉ lấy đúng idMin.</summary>
+        /// <summary>CÃ¡c sá»± kiá»‡n cÃ¹ng nhÃ³m UID trong khoáº£ng id lÃ¢n cáº­n; uid rá»—ng thÃ¬ chá»‰ láº¥y Ä‘Ãºng idMin.</summary>
         public DataTable GetFaceGroup(long idMin, long range, string uid)
         {
             if ((uid ?? "").Trim() == "")
@@ -231,15 +232,15 @@ namespace STM_AnNinh.Data.Repository
                 new { lo = idMin - range, hi = idMin + range, uid });
         }
 
-        /// <summary>Sự kiện mới nhất của camera có chi tiết nhận dạng.</summary>
+        /// <summary>Sá»± kiá»‡n má»›i nháº¥t cá»§a camera cÃ³ chi tiáº¿t nháº­n dáº¡ng.</summary>
         public DataTable GetLatestFaceWithDetail(int cameraIndex)
         {
             return db.GetTable("select event_time, original_image_file, rec_list_json, detail_json from tbl_face_events " +
-                               // sắp theo event_time để dùng index (camera_index, event_time DESC) trên từng partition (Merge Append, dừng sớm)
+                               // sáº¯p theo event_time Ä‘á»ƒ dÃ¹ng index (camera_index, event_time DESC) trÃªn tá»«ng partition (Merge Append, dá»«ng sá»›m)
                                "where camera_index = @cam and detail_json is not null order by event_time desc, id desc limit 1", new { cam = cameraIndex });
         }
 
-        /// <summary>Các khuôn mặt cùng khung hình (cùng rec_list_json) quanh 1 sự kiện.</summary>
+        /// <summary>CÃ¡c khuÃ´n máº·t cÃ¹ng khung hÃ¬nh (cÃ¹ng rec_list_json) quanh 1 sá»± kiá»‡n.</summary>
         public DataTable GetFacesInSameFrame(long idEvent, bool withAgeGender, string recListJson)
         {
             string cols = withAgeGender ? "employee_name, face_rec_x, face_rec_y, face_rec_height, gender, age"

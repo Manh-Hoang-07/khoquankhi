@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
@@ -22,7 +22,6 @@ using VexTile.ClipperLib;
 using Microsoft.VisualBasic.Devices;
 using Nest;
 using Newtonsoft.Json;
-using RestSharp;
 using SilverSea.Untilities;
 using SilverSea.Video.Tools;
 
@@ -39,21 +38,21 @@ namespace STM_AnNinh.Cameras
 {
     public partial class ucCamera
     {
-        #region Task nhan dang AI khói cháy, vũ khí
+        #region Task nhan dang AI khÃ³i chÃ¡y, vÅ© khÃ­
         private int numOfFireSmokeTask = 0;
 
         private const int FireAiTimeoutMs = 10000;
 
-        // Máy chủ AI khói cháy dùng chung cho mọi camera: gửi tối đa 2 lệnh cùng lúc để không dồn quá sức máy chủ.
-        // Xếp hàng ở đây, tới lượt mới gửi và tính giờ, nên thời gian chờ lượt không bị tính vào timeout.
+        // MÃ¡y chá»§ AI khÃ³i chÃ¡y dÃ¹ng chung cho má»i camera: gá»­i tá»‘i Ä‘a 2 lá»‡nh cÃ¹ng lÃºc Ä‘á»ƒ khÃ´ng dá»“n quÃ¡ sá»©c mÃ¡y chá»§.
+        // Xáº¿p hÃ ng á»Ÿ Ä‘Ã¢y, tá»›i lÆ°á»£t má»›i gá»­i vÃ  tÃ­nh giá», nÃªn thá»i gian chá» lÆ°á»£t khÃ´ng bá»‹ tÃ­nh vÃ o timeout.
         private static readonly SemaphoreSlim FireAiSlots = new SemaphoreSlim(2);
 
-        private volatile string pendingFireFrame;   // ảnh đang chờ AI khói cháy: worker chưa được dọn
+        private volatile string pendingFireFrame;   // áº£nh Ä‘ang chá» AI khÃ³i chÃ¡y: worker chÆ°a Ä‘Æ°á»£c dá»n
 
-        // Mỗi camera chỉ có một lượt khói cháy đang chờ AI. AI trả lời chậm hơn tốc độ chụp thì lệnh dồn lại,
-        // phần lớn hết giờ chờ mà không có kết quả, lại giữ luồng của thread pool mà việc khác đang cần.
-        // Một lượt gồm 1 vùng (cả khung hình) hoặc 4 vùng chia nhỏ gửi cùng lúc trên cùng một ảnh.
-        // Khói cháy và vũ khí dùng chung một service: một lượt phục vụ cả hai, timChay / timVuKhi cho biết lượt này lấy nhãn nào.
+        // Má»—i camera chá»‰ cÃ³ má»™t lÆ°á»£t khÃ³i chÃ¡y Ä‘ang chá» AI. AI tráº£ lá»i cháº­m hÆ¡n tá»‘c Ä‘á»™ chá»¥p thÃ¬ lá»‡nh dá»“n láº¡i,
+        // pháº§n lá»›n háº¿t giá» chá» mÃ  khÃ´ng cÃ³ káº¿t quáº£, láº¡i giá»¯ luá»“ng cá»§a thread pool mÃ  viá»‡c khÃ¡c Ä‘ang cáº§n.
+        // Má»™t lÆ°á»£t gá»“m 1 vÃ¹ng (cáº£ khung hÃ¬nh) hoáº·c 4 vÃ¹ng chia nhá» gá»­i cÃ¹ng lÃºc trÃªn cÃ¹ng má»™t áº£nh.
+        // KhÃ³i chÃ¡y vÃ  vÅ© khÃ­ dÃ¹ng chung má»™t service: má»™t lÆ°á»£t phá»¥c vá»¥ cáº£ hai, timChay / timVuKhi cho biáº¿t lÆ°á»£t nÃ y láº¥y nhÃ£n nÃ o.
         private void GuiNhanDangKhoiChay(string anh, DateTime ngayGio, Rectangle[] cacVung, bool reCheck, bool gioiHan, bool duocXoaAnh, bool timChay, bool timVuKhi)
         {
             if (Interlocked.CompareExchange(ref khoiChayDangCho, 1, 0) != 0)
@@ -77,16 +76,16 @@ namespace STM_AnNinh.Cameras
                             FireAiSlots.Release();
                         }
                     }));
-                    // xử lý sau khi đủ các vùng: box của cả lượt gửi SigLIP một lần
+                    // xá»­ lÃ½ sau khi Ä‘á»§ cÃ¡c vÃ¹ng: box cá»§a cáº£ lÆ°á»£t gá»­i SigLIP má»™t láº§n
                     bool coPhatHien = XuLyKetQuaKhoiChay(anh, ngayGio, gioiHan, kqs);
-                    pendingFireFrame = null;    // đã đọc xong ảnh, bỏ cờ trước khi tự xóa
-                    // các vùng dùng chung một ảnh: chỉ xóa khi tất cả đã xong, không vùng nào lỗi và không phát hiện gì
+                    pendingFireFrame = null;    // Ä‘Ã£ Ä‘á»c xong áº£nh, bá» cá» trÆ°á»›c khi tá»± xÃ³a
+                    // cÃ¡c vÃ¹ng dÃ¹ng chung má»™t áº£nh: chá»‰ xÃ³a khi táº¥t cáº£ Ä‘Ã£ xong, khÃ´ng vÃ¹ng nÃ o lá»—i vÃ  khÃ´ng phÃ¡t hiá»‡n gÃ¬
                     if (duocXoaAnh && !coPhatHien && kqs.All(k => !k.Loi))
                         XoaFileAnToan(anh);
                 }
                 catch (Exception ex)
                 {
-                    AppLog.Add(LogType.Error, LogModule.AI, "Lỗi GuiNhanDangKhoiChay", ex, new { cameraId = currentCamera.ID });
+                    AppLog.Add(LogType.Error, LogModule.AI, "Lá»—i GuiNhanDangKhoiChay", ex, new { cameraId = currentCamera.ID });
                 }
                 finally
                 {
@@ -96,26 +95,26 @@ namespace STM_AnNinh.Cameras
             });
         }
 
-        /// <summary>Kết quả AI của một vùng trong lượt khói cháy.</summary>
+        /// <summary>Káº¿t quáº£ AI cá»§a má»™t vÃ¹ng trong lÆ°á»£t khÃ³i chÃ¡y.</summary>
         private class KetQuaVungKhoiChay
         {
             public Rectangle Vung;
             public TraLoiFull_AI_KhoiChay TraLoi;
             public List<VuKhiChayAI> Chays = new List<VuKhiChayAI>();
             public List<VuKhiChayAI> VuKhis = new List<VuKhiChayAI>();
-            public bool Loi;            // lỗi giữa chừng: giữ ảnh để worker dọn sau
+            public bool Loi;            // lá»—i giá»¯a chá»«ng: giá»¯ áº£nh Ä‘á»ƒ worker dá»n sau
         }
 
         /// <summary>
-        /// Xử lý kết quả của cả lượt: lọc vùng giới hạn, gửi SigLIP một lần cho mọi box khói cháy trong vùng,
-        /// khóa cảnh báo chỉ khi có box được xác nhận. Trả về true nếu có phát hiện (giữ ảnh).
+        /// Xá»­ lÃ½ káº¿t quáº£ cá»§a cáº£ lÆ°á»£t: lá»c vÃ¹ng giá»›i háº¡n, gá»­i SigLIP má»™t láº§n cho má»i box khÃ³i chÃ¡y trong vÃ¹ng,
+        /// khÃ³a cáº£nh bÃ¡o chá»‰ khi cÃ³ box Ä‘Æ°á»£c xÃ¡c nháº­n. Tráº£ vá» true náº¿u cÃ³ phÃ¡t hiá»‡n (giá»¯ áº£nh).
         /// </summary>
         private bool XuLyKetQuaKhoiChay(string anh, DateTime ngayGio, bool gioiHan, KetQuaVungKhoiChay[] kqs)
         {
-            // box ngoài vùng giới hạn bị bỏ ở XuLyPhatHien: không gửi SigLIP, không khóa cảnh báo
+            // box ngoÃ i vÃ¹ng giá»›i háº¡n bá»‹ bá» á»Ÿ XuLyPhatHien: khÃ´ng gá»­i SigLIP, khÃ´ng khÃ³a cáº£nh bÃ¡o
             List<VuKhiChayAI> chaysTrongVung = kqs.SelectMany(k => k.Chays)
                 .Where(o => !gioiHan || check2Polygon(hieuUngAIs.polyVungChay, new Rectangle(o.rec_x, o.rec_y, o.rec_w, o.rec_h))).ToList();
-            // SigLIP loại (báo nhầm): vẫn lưu nhưng xóa tạm, không khóa cảnh báo tiếp theo
+            // SigLIP loáº¡i (bÃ¡o nháº§m): váº«n lÆ°u nhÆ°ng xÃ³a táº¡m, khÃ´ng khÃ³a cáº£nh bÃ¡o tiáº¿p theo
             Dictionary<VuKhiChayAI, string> loaiBo = hieuUngAIs.siglipRecheck && chaysTrongVung.Count > 0
                 ? XacNhanSigLIP(anh, chaysTrongVung) : null;
             if (chaysTrongVung.Any(o => loaiBo == null || !loaiBo.ContainsKey(o)))
@@ -123,11 +122,11 @@ namespace STM_AnNinh.Cameras
             if (kqs.Any(k => k.VuKhis.Count > 0))
                 lastTimeCoVuKhi = DateTime.UtcNow;
 
-            // đánh số chung cho mọi vùng: các vùng dùng chung một ảnh gốc, đánh số riêng thì ảnh khoanh của vùng sau đè vùng trước
+            // Ä‘Ã¡nh sá»‘ chung cho má»i vÃ¹ng: cÃ¡c vÃ¹ng dÃ¹ng chung má»™t áº£nh gá»‘c, Ä‘Ã¡nh sá»‘ riÃªng thÃ¬ áº£nh khoanh cá»§a vÃ¹ng sau Ä‘Ã¨ vÃ¹ng trÆ°á»›c
             int soChay = 0, soVuKhi = 0;
             foreach (KetQuaVungKhoiChay k in kqs)
             {
-                // vùng giới hạn chỉ cài cho khói cháy; vũ khí xét cả khung hình
+                // vÃ¹ng giá»›i háº¡n chá»‰ cÃ i cho khÃ³i chÃ¡y; vÅ© khÃ­ xÃ©t cáº£ khung hÃ¬nh
                 if (k.Chays.Count > 0)
                     XuLyPhatHien(EventTypes.FireSmoke, k.Chays, gioiHan, ngayGio, k.Vung, k.TraLoi, anh, ref soChay, loaiBo);
                 if (k.VuKhis.Count > 0)
@@ -150,15 +149,6 @@ namespace STM_AnNinh.Cameras
 
                 #region send request to AI SERVER
                 string diaChiAPI = "http://" + AppState.configs.apiVuKhiIP + ":" + AppState.configs.apiVuKhiPort.ToString();
-                var client = new RestSharp.RestClient(diaChiAPI);
-                client.Timeout = FireAiTimeoutMs;
-
-                var request = new RestSharp.RestRequest
-                {
-                    Resource = "/NhanDangKhoiChayAI",
-                    Method = RestSharp.Method.POST
-                };
-
                 ThongTinRequestKhoiChay ttRequet = new ThongTinRequestKhoiChay();
 
                 ttRequet.fileanh = STM_AnNinh.Integration.Api.AiImage.ForServer(AppState.configs.apiVuKhiIP, anhChupYeuCauNDKhoiChay);
@@ -174,8 +164,7 @@ namespace STM_AnNinh.Cameras
                 ttRequet.re_check = reCheck;
                 ttRequet.key = AppState.configs.apiVuKhiKey;
 
-                request.AddJsonBody(ttRequet);
-                var response = client.Execute(request);
+                var response = STM_AnNinh.Integration.Api.AiHttp.PostJson(diaChiAPI, "/NhanDangKhoiChayAI", ttRequet, FireAiTimeoutMs);
                 #endregion
 
                 stopwatch.Stop();
@@ -185,17 +174,17 @@ namespace STM_AnNinh.Cameras
                     string retStr = response.Content;
                     if (retStr != "" && retStr.Length > 3)
                     {
-                        TraLoiFull_AI_KhoiChay traLoiFull_AI_AnNinh = JsonConvert.DeserializeObject<TraLoiFull_AI_KhoiChay>(retStr);
+                        TraLoiFull_AI_KhoiChay traLoiFull_AI_AnNinh = Json.Deserialize<TraLoiFull_AI_KhoiChay>(retStr);
                         if (traLoiFull_AI_AnNinh == null || traLoiFull_AI_AnNinh.message != "ok")
                         {
-                            AppLog.Add(LogType.Error, LogModule.AI, "AI khói cháy trả message không phải ok", data: new { cameraId = currentCamera.ID, api = diaChiAPI, response = retStr });
+                            AppLog.Add(LogType.Error, LogModule.AI, "AI khÃ³i chÃ¡y tráº£ message khÃ´ng pháº£i ok", data: new { cameraId = currentCamera.ID, api = diaChiAPI, response = retStr });
                         }
                         else
                         {
                             List<VuKhiChayAI> listKhoiChays = traLoiFull_AI_AnNinh.ketquaNDKhoiChay;
                             if (listKhoiChays != null && listKhoiChays.Count > 0)
                             {
-                                // lọc ngưỡng trước khi ghi lastTimeCoChay: kết quả bị loại không được khóa cảnh báo tiếp theo
+                                // lá»c ngÆ°á»¡ng trÆ°á»›c khi ghi lastTimeCoChay: káº¿t quáº£ bá»‹ loáº¡i khÃ´ng Ä‘Æ°á»£c khÃ³a cáº£nh bÃ¡o tiáº¿p theo
                                 kq.TraLoi = traLoiFull_AI_AnNinh;
                                 kq.Chays = listKhoiChays.Where(o => timChay && (o.tennhan == "fire" || o.tennhan == "smoke") && PassesMinConfidence(o)).ToList();
                                 kq.VuKhis = listKhoiChays.Where(o => timVuKhi && (o.tennhan == "sung" || o.tennhan == "dao")).ToList();
@@ -205,14 +194,14 @@ namespace STM_AnNinh.Cameras
                 }
                 else
                 {
-                    AppLog.Add(LogType.Error, LogModule.AI, "Gọi AI khói cháy thất bại", data: new { cameraId = currentCamera.ID, api = diaChiAPI + "/NhanDangKhoiChayAI", status = response.StatusCode.ToString(), error = response.ErrorMessage, elapsedMs = stopwatch.ElapsedMilliseconds, waitedMs });
+                    AppLog.Add(LogType.Error, LogModule.AI, "Gá»i AI khÃ³i chÃ¡y tháº¥t báº¡i", data: new { cameraId = currentCamera.ID, api = diaChiAPI + "/NhanDangKhoiChayAI", status = response.StatusCode.ToString(), error = response.ErrorMessage, elapsedMs = stopwatch.ElapsedMilliseconds, waitedMs });
                 }
 
                 AppLog.Add(LogType.Debug, LogModule.AI, "end NDNGUOI", data: new { cameraId = currentCamera.ID, cameraName = currentCamera.Name, ngayGio = ngayGio.ToString("dd/MM/yyyy HH:mm:ss.fff") });
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.AI, "Lỗi nhanDangAINguoi", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
+                AppLog.Add(LogType.Error, LogModule.AI, "Lá»—i nhanDangAINguoi", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
                 kq.Loi = true;
             }
             finally
@@ -222,40 +211,42 @@ namespace STM_AnNinh.Cameras
             return kq;
         }
 
-        /// <summary>Lửa / khói có đạt độ tin cậy tối thiểu cấu hình cho camera không.</summary>
+        /// <summary>Lá»­a / khÃ³i cÃ³ Ä‘áº¡t Ä‘á»™ tin cáº­y tá»‘i thiá»ƒu cáº¥u hÃ¬nh cho camera khÃ´ng.</summary>
         private bool PassesMinConfidence(VuKhiChayAI detection)
         {
             int minPercent = detection.tennhan == "fire" ? hieuUngAIs.fireMinConfidence : hieuUngAIs.smokeMinConfidence;
             if (minPercent <= 0)
                 return true;
-            // AI có thể trả thang 0-1 hoặc 0-100
+            // AI cÃ³ thá»ƒ tráº£ thang 0-1 hoáº·c 0-100
             double percent = Math.Round(detection.confident <= 1 ? detection.confident * 100.0 : detection.confident, 2);
             if (percent >= minPercent)
                 return true;
-            AppLog.Add(LogType.Debug, LogModule.AI, "Bỏ qua khói cháy dưới ngưỡng", data: new { cameraId = currentCamera.ID, label = detection.tennhan, confident = detection.confident, minPercent });
+            AppLog.Add(LogType.Debug, LogModule.AI, "Bá» qua khÃ³i chÃ¡y dÆ°á»›i ngÆ°á»¡ng", data: new { cameraId = currentCamera.ID, label = detection.tennhan, confident = detection.confident, minPercent });
             return false;
         }
 
         /// <summary>
-        /// Gửi ảnh + các box khói cháy sang máy chủ SigLIP (AppSigLIP) để xác nhận lại.
-        /// Trả về các box bị loại kèm lý do; lỗi/timeout trả null = coi như cháy thật (không bỏ sót cảnh báo).
+        /// Gá»­i áº£nh + cÃ¡c box khÃ³i chÃ¡y sang mÃ¡y chá»§ SigLIP (AppSigLIP) Ä‘á»ƒ xÃ¡c nháº­n láº¡i.
+        /// Tráº£ vá» cÃ¡c box bá»‹ loáº¡i kÃ¨m lÃ½ do; lá»—i/timeout tráº£ null = coi nhÆ° chÃ¡y tháº­t (khÃ´ng bá» sÃ³t cáº£nh bÃ¡o).
         /// </summary>
         private Dictionary<VuKhiChayAI, string> XacNhanSigLIP(string anh, List<VuKhiChayAI> chays)
         {
             string api = "http://" + AppState.configs.apiSigLIPIP + ":" + AppState.configs.apiSigLIPPort;
             try
             {
-                var client = new RestSharp.RestClient(api) { Timeout = AppState.configs.siglipTimeoutMs > 0 ? AppState.configs.siglipTimeoutMs : 2000 };
-                var request = new RestSharp.RestRequest("/verify", RestSharp.Method.POST);
-                request.AddFile("image", anh);
-                request.AddParameter("boxes", JsonConvert.SerializeObject(chays.Select(o => new { x = o.rec_x, y = o.rec_y, w = o.rec_w, h = o.rec_h, label = o.tennhan })));
+                var fields = new List<KeyValuePair<string, string>>
+                {
+                    new KeyValuePair<string, string>("boxes", JsonConvert.SerializeObject(chays.Select(o => new { x = o.rec_x, y = o.rec_y, w = o.rec_w, h = o.rec_h, label = o.tennhan })))
+                };
                 if (hieuUngAIs.siglipMinScore > 0)
-                    request.AddParameter("threshold", hieuUngAIs.siglipMinScore.ToString(CultureInfo.InvariantCulture));
-                request.AddParameter("key", AppState.configs.apiSigLIPKey ?? "");
-                var response = client.Execute(request);
+                    fields.Add(new KeyValuePair<string, string>("threshold", hieuUngAIs.siglipMinScore.ToString(CultureInfo.InvariantCulture)));
+                fields.Add(new KeyValuePair<string, string>("key", AppState.configs.apiSigLIPKey ?? ""));
+
+                var response = STM_AnNinh.Integration.Api.AiHttp.PostMultipart(api, "/verify", "image", anh, fields,
+                    AppState.configs.siglipTimeoutMs > 0 ? AppState.configs.siglipTimeoutMs : 2000);
                 if (response.StatusCode != HttpStatusCode.OK)
                 {
-                    AppLog.Add(LogType.Error, LogModule.AI, "Gọi SigLIP thất bại, giữ cảnh báo", data: new { cameraId = currentCamera.ID, api, status = response.StatusCode.ToString(), error = response.ErrorMessage });
+                    AppLog.Add(LogType.Error, LogModule.AI, "Gá»i SigLIP tháº¥t báº¡i, giá»¯ cáº£nh bÃ¡o", data: new { cameraId = currentCamera.ID, api, status = response.StatusCode.ToString(), error = response.ErrorMessage });
                     return null;
                 }
                 var loaiBo = new Dictionary<VuKhiChayAI, string>();
@@ -265,17 +256,17 @@ namespace STM_AnNinh.Cameras
                     if (i >= 0 && i < chays.Count && !(bool)r["is_fire"])
                         loaiBo[chays[i]] = string.Format(CultureInfo.InvariantCulture, "SigLIP: score={0:0.00} ({1})", (double)r["score"], (string)r["top_prompt"]);
                 }
-                AppLog.Add(LogType.Debug, LogModule.AI, "SigLIP xác nhận khói cháy", data: new { cameraId = currentCamera.ID, total = chays.Count, rejected = loaiBo.Count, response = response.Content });
+                AppLog.Add(LogType.Debug, LogModule.AI, "SigLIP xÃ¡c nháº­n khÃ³i chÃ¡y", data: new { cameraId = currentCamera.ID, total = chays.Count, rejected = loaiBo.Count, response = response.Content });
                 return loaiBo;
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.AI, "Lỗi XacNhanSigLIP, giữ cảnh báo", ex, new { cameraId = currentCamera.ID, api });
+                AppLog.Add(LogType.Error, LogModule.AI, "Lá»—i XacNhanSigLIP, giá»¯ cáº£nh bÃ¡o", ex, new { cameraId = currentCamera.ID, api });
                 return null;
             }
         }
 
-        /// <summary>Mỗi đối tượng AI trả về thành một sự kiện loại loaiSuKien. loaiBo: box SigLIP loại -> lưu ở dạng xóa tạm.</summary>
+        /// <summary>Má»—i Ä‘á»‘i tÆ°á»£ng AI tráº£ vá» thÃ nh má»™t sá»± kiá»‡n loáº¡i loaiSuKien. loaiBo: box SigLIP loáº¡i -> lÆ°u á»Ÿ dáº¡ng xÃ³a táº¡m.</summary>
         private void XuLyPhatHien(int loaiSuKien, List<VuKhiChayAI> doiTuongs, bool gioiHan, DateTime ngayGio, Rectangle recGioiHan, TraLoiFull_AI_KhoiChay traLoi, string anhGoc, ref int soThuTu, Dictionary<VuKhiChayAI, string> loaiBo = null)
         {
             List<Rectangle> recs = doiTuongs.Select(o => new Rectangle(o.rec_x, o.rec_y, o.rec_w, o.rec_h)).ToList();
@@ -310,13 +301,13 @@ namespace STM_AnNinh.Cameras
                 Pen penRed = new Pen(Color.Red, 5);
                 Pen penYellow = new Pen(Color.Yellow, 5);
 
-                bool isXoaTam = lyDoLoai != null;      // SigLIP cho là báo nhầm
+                bool isXoaTam = lyDoLoai != null;      // SigLIP cho lÃ  bÃ¡o nháº§m
                 string lyDoBoBienSo = lyDoLoai ?? "";
-                //xử lý trùng lập toa do                
+                //xá»­ lÃ½ trÃ¹ng láº­p toa do                
 
                 if (!isXoaTam)
                 {
-                    //them mới vào danh sách
+                    //them má»›i vÃ o danh sÃ¡ch
                 }
 
                 bool laVuKhi = loaiSuKien == EventTypes.Weapon;
@@ -327,7 +318,7 @@ namespace STM_AnNinh.Cameras
                 if (bmpCropBienSo != null)
                     ImageService.SaveImage(bmpCropBienSo, fileAnhViPham + ".jpg");
 
-                //luu ảnh
+                //luu áº£nh
                 using (var canvas = Graphics.FromImage(bmpNew))
                 {
                     canvas.DrawRectangles(penYellow, listRecTaiNans.ToArray());
@@ -353,11 +344,11 @@ namespace STM_AnNinh.Cameras
                 viPham.MaSoHuongGS = hieuUngAIs.maSoHuongGS;
                 viPham.Confidence = vuKhiChayAI.confident;
                 viPham.NoiDungCanhBao = vuKhiChayAI.tennhan;
-                viPham.TraLoiFullAI = JsonConvert.SerializeObject(traLoiFull_AI_AnNinh, Formatting.Indented);
+                viPham.TraLoiFullAI = Json.SerializeIndented(traLoiFull_AI_AnNinh);
                 viPham.VungGioiHanGiamSat = recGioiHan.X + ";" + recGioiHan.Y + ";" + recGioiHan.Width + ";" + recGioiHan.Height;
-                viPham.ListRecCanhBao = JsonConvert.SerializeObject(listRecTaiNans, Formatting.Indented);
+                viPham.ListRecCanhBao = Json.SerializeIndented(listRecTaiNans);
 
-                //lưu SQL
+                //lÆ°u SQL
                 var cols_commandString = new Dictionary<string, object>
                 {
                     { "event_time", viPham.EventDateTime },
@@ -391,7 +382,7 @@ namespace STM_AnNinh.Cameras
                 if (ob != null)
                 {
                     idEvent = Int64.Parse(ob.ToString());
-                    // đánh dấu khi pendingFireFrame còn giữ ảnh, worker dọn file sẽ thấy trước khi xét xóa
+                    // Ä‘Ã¡nh dáº¥u khi pendingFireFrame cÃ²n giá»¯ áº£nh, worker dá»n file sáº½ tháº¥y trÆ°á»›c khi xÃ©t xÃ³a
                     fireWeaponEventFrames.TryAdd(fileAnhGoc, fileAnhGoc);
 
                     //luu thong tin vao bang temp
@@ -421,12 +412,12 @@ namespace STM_AnNinh.Cameras
 
                     AppState.Database.Try(() => { AppState.configs.Repo.Events.InsertTemp(loaiSuKien, cols_commandTemp); return true; });
 
-                    //ghi hình
+                    //ghi hÃ¬nh
                     Task.Run(() => GhiVideoCanhBao(viPham.FileAnh + ".mp4", eventDateTime));
 
                     if (idEvent > 0)
                     {
-                        #region đẩy dữ liệu về máy chủ quản lý tập trung
+                        #region Ä‘áº©y dá»¯ liá»‡u vá» mÃ¡y chá»§ quáº£n lÃ½ táº­p trung
 
                         #endregion
 
@@ -465,8 +456,8 @@ namespace STM_AnNinh.Cameras
             }
             catch (Exception ex)
             {
-                // trước đây nuốt lỗi im lặng -> AI báo có cháy nhưng không hiện lên giao diện mà không biết lý do
-                AppLog.Add(LogType.Error, LogModule.AI, "Lỗi XuLyKhoiChay", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
+                // trÆ°á»›c Ä‘Ã¢y nuá»‘t lá»—i im láº·ng -> AI bÃ¡o cÃ³ chÃ¡y nhÆ°ng khÃ´ng hiá»‡n lÃªn giao diá»‡n mÃ  khÃ´ng biáº¿t lÃ½ do
+                AppLog.Add(LogType.Error, LogModule.AI, "Lá»—i XuLyKhoiChay", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
             }
         }
         #endregion

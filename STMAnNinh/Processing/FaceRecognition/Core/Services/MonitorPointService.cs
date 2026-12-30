@@ -19,7 +19,6 @@ using System.Windows.Forms;
 using System.Xml;
 using AForge.Vision.Motion;
 using Nest;
-using Newtonsoft.Json;
 using Pg;
 using Serilog;
 using SilverSea.Registration;

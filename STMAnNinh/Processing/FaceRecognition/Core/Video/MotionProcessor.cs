@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Threading;
 using System.Collections.Generic;
 using System.Data;
@@ -18,7 +18,6 @@ using System.Windows.Forms;
 using System.Xml;
 using AForge.Vision.Motion;
 using Nest;
-using Newtonsoft.Json;
 using Pg;
 using Serilog;
 using SilverSea.Registration;
@@ -52,16 +51,16 @@ namespace STM_AnNinh.Core.Video
                     // get current frame
                     float alarmLevel = (float)camera.MotionAlarmLevel / 1000f;
 
-                    // ảnh gốc và ảnh thu nhỏ đều là bộ nhớ GDI+: phải giải phóng cả hai, kể cả khi lỗi giữa chừng
+                    // áº£nh gá»‘c vÃ  áº£nh thu nhá» Ä‘á»u lÃ  bá»™ nhá»› GDI+: pháº£i giáº£i phÃ³ng cáº£ hai, ká»ƒ cáº£ khi lá»—i giá»¯a chá»«ng
                     using (Bitmap sourceFrame = camera.GetCurrentVideoFrame())
                     {
                         if (sourceFrame != null)
                         {
-                            // bằng chứng "camera đang hoạt động": có khung hình thật từ stream (cả chế độ chụp và chuyển động đi qua đây)
+                            // báº±ng chá»©ng "camera Ä‘ang hoáº¡t Ä‘á»™ng": cÃ³ khung hÃ¬nh tháº­t tá»« stream (cáº£ cháº¿ Ä‘á»™ chá»¥p vÃ  chuyá»ƒn Ä‘á»™ng Ä‘i qua Ä‘Ã¢y)
                             try { STM_AnNinh.Core.Monitoring.MachineHealthTracker.FrameReceived(camera.ID); } catch { }
-                            bool needResize = sourceFrame.Width > 400; // nếu cỡ ảnh > 320x240 mới cần resize
+                            bool needResize = sourceFrame.Width > 400; // náº¿u cá»¡ áº£nh > 320x240 má»›i cáº§n resize
 
-                            // resize lại motion zone theo cỡ ảnh mới
+                            // resize láº¡i motion zone theo cá»¡ áº£nh má»›i
                             if (needResize && !isSettingMotionZone)
                             {
                                 isSettingMotionZone = true;
@@ -115,7 +114,7 @@ namespace STM_AnNinh.Core.Video
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi trong ProcessMotionDetection", ex);
+                AppLog.Add(LogType.Error, LogModule.Camera, "Lá»—i trong ProcessMotionDetection", ex);
             }
             return ret;
         }

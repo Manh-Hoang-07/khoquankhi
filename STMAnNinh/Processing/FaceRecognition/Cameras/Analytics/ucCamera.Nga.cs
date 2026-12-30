@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
@@ -21,8 +21,6 @@ using CefSharp.DevTools.SystemInfo;
 using VexTile.ClipperLib;
 using Microsoft.VisualBasic.Devices;
 using Nest;
-using Newtonsoft.Json;
-using RestSharp;
 using SilverSea.Untilities;
 using SilverSea.Video.Tools;
 
@@ -42,7 +40,7 @@ namespace STM_AnNinh.Cameras
     {
         #region xuly Nga
         List<DSRecAnNinh>[] listDSCanhBaoNgas = new List<DSRecAnNinh>[] { new List<DSRecAnNinh>(), new List<DSRecAnNinh>(), new List<DSRecAnNinh>(), new List<DSRecAnNinh>(), new List<DSRecAnNinh>(), new List<DSRecAnNinh>(), new List<DSRecAnNinh>(), new List<DSRecAnNinh>(), new List<DSRecAnNinh>(), new List<DSRecAnNinh>() };
-        // ảnh đang chờ AI ngã (tới 60s): worker chưa được dọn. Chỉ ảnh có người ngã mới vào listFileCoDuLieu_Ngas
+        // áº£nh Ä‘ang chá» AI ngÃ£ (tá»›i 60s): worker chÆ°a Ä‘Æ°á»£c dá»n. Chá»‰ áº£nh cÃ³ ngÆ°á»i ngÃ£ má»›i vÃ o listFileCoDuLieu_Ngas
         private readonly ConcurrentDictionary<string, string> fallPendingFrames = new ConcurrentDictionary<string, string>();
 
         private async Task nhanDangNga(string anhChupYeuCauNDNga, DateTime ngayGio, Rectangle recGioiHan)
@@ -63,7 +61,7 @@ namespace STM_AnNinh.Cameras
                 ThongTinRequestPose ttRequet = new ThongTinRequestPose();
                 ttRequet.fileanh = STM_AnNinh.Integration.Api.AiImage.ForServer(AppState.configs.apiPoseIP, fileAnh);
                 ttRequet.fileanhluu = fileAnh;
-                //modexuly : 0 - pose dung cho vung cam, 1 - phat hien nguoi nga/nam (trên ảnh lớn), 2- phát hiện ngã/nằm sử dụng ảnh người only đã crop
+                //modexuly : 0 - pose dung cho vung cam, 1 - phat hien nguoi nga/nam (trÃªn áº£nh lá»›n), 2- phÃ¡t hiá»‡n ngÃ£/náº±m sá»­ dá»¥ng áº£nh ngÆ°á»i only Ä‘Ã£ crop
                 ttRequet.modexuly = 1;
                 ttRequet.key = AppState.configs.apiPoseKey;
 
@@ -76,7 +74,7 @@ namespace STM_AnNinh.Cameras
                     string retStr = response.Content;
                     if (retStr != "" && retStr.Length > 3)
                     {
-                        TraLoiFull_AI_Pose_Nga traLoiFull_AI_AnNinh = JsonConvert.DeserializeObject<TraLoiFull_AI_Pose_Nga>(retStr);
+                        TraLoiFull_AI_Pose_Nga traLoiFull_AI_AnNinh = Json.Deserialize<TraLoiFull_AI_Pose_Nga>(retStr);
                         List<PoseAI_Nga> listNgas = traLoiFull_AI_AnNinh.listPoses;
                         if (listNgas != null && listNgas.Count > 0)
                         {
@@ -125,7 +123,7 @@ namespace STM_AnNinh.Cameras
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.AI, "Lỗi trong nhanDangNga", ex);
+                AppLog.Add(LogType.Error, LogModule.AI, "Lá»—i trong nhanDangNga", ex);
             }
             finally
             {
@@ -167,13 +165,13 @@ namespace STM_AnNinh.Cameras
                     string retStr = response.Content;
                     if (retStr != "" && retStr.Length > 3)
                     {
-                        TraLoiFull_AI_HeadNguoiColor traLoiFull_AI_AnNinh = JsonConvert.DeserializeObject<TraLoiFull_AI_HeadNguoiColor>(retStr);
+                        TraLoiFull_AI_HeadNguoiColor traLoiFull_AI_AnNinh = Json.Deserialize<TraLoiFull_AI_HeadNguoiColor>(retStr);
                         List<VuKhiChayAI> listNguois = traLoiFull_AI_AnNinh.listNguois;
                         if (listNguois != null && listNguois.Count > 0)
                         {
                             using Bitmap anhGoc = ImageService.NapAnhBanSao(fileAnh);
                             int countanhluu = 1;
-                            //loai bỏ các trường hợp người đứng tỷ lệ height > 2*width
+                            //loai bá» cÃ¡c trÆ°á»ng há»£p ngÆ°á»i Ä‘á»©ng tá»· lá»‡ height > 2*width
                             for (int j = 0; j < listNguois.Count; j++)
                             {
                                 if (listNguois[j].rec_h > 2 * listNguois[j].rec_w)
@@ -185,10 +183,10 @@ namespace STM_AnNinh.Cameras
                                     double delta_h = listNguois[j].rec_h * 0.15;
 
                                     Rectangle rec = new Rectangle((int)(listNguois[j].rec_x - delta_w), (int)(listNguois[j].rec_y - delta_h), (int)(listNguois[j].rec_w + 2 * delta_w), (int)(listNguois[j].rec_h + 2 * delta_h));
-                                    //loai bo các trường hợp sát khung ảnh                              
+                                    //loai bo cÃ¡c trÆ°á»ng há»£p sÃ¡t khung áº£nh                              
                                     if (rec.X > 0 && rec.Y > 0 && (rec.X + rec.Width < anhGoc.Width) && (rec.Y + rec.Height < anhGoc.Height))
                                     {
-                                        //đưa vào nhận dạng ngã
+                                        //Ä‘Æ°a vÃ o nháº­n dáº¡ng ngÃ£
                                         Bitmap anhNguoiOnly = ImageService.CropImage(anhGoc, rec);
                                         using Bitmap cropOwner = ReferenceEquals(anhNguoiOnly, anhGoc) ? null : anhNguoiOnly;
 
@@ -204,7 +202,7 @@ namespace STM_AnNinh.Cameras
                                             ttRequet_KT.fileanhluu = fileAnh + "Nga" + countanhluu.ToString() + ".jpg.jpg";
                                             ttRequet_KT.fileanh = Convert.ToBase64String(ByteUntils.GetByteArray(anhNguoiOnly)); // Get Base64
 
-                                            //modexuly : 0 - pose dung cho vung cam, 1 - phat hien nguoi nga/nam (trên ảnh lớn), 2- phát hiện ngã/nằm sử dụng ảnh người only đã crop
+                                            //modexuly : 0 - pose dung cho vung cam, 1 - phat hien nguoi nga/nam (trÃªn áº£nh lá»›n), 2- phÃ¡t hiá»‡n ngÃ£/náº±m sá»­ dá»¥ng áº£nh ngÆ°á»i only Ä‘Ã£ crop
                                             ttRequet_KT.modexuly = 2;
                                             ttRequet_KT.key = AppState.configs.apiPoseKey;
 
@@ -216,7 +214,7 @@ namespace STM_AnNinh.Cameras
                                                 string retStr_KT = response_KT.Content;
                                                 if (retStr_KT != "" && retStr_KT.Length > 3)
                                                 {
-                                                    TraLoiFull_AI_Pose_Nga traLoiFull_AI_AnNinh_KT = JsonConvert.DeserializeObject<TraLoiFull_AI_Pose_Nga>(retStr_KT);
+                                                    TraLoiFull_AI_Pose_Nga traLoiFull_AI_AnNinh_KT = Json.Deserialize<TraLoiFull_AI_Pose_Nga>(retStr_KT);
                                                     List<PoseAI_Nga> listNgas = traLoiFull_AI_AnNinh_KT.listPoses;
                                                     if (listNgas != null && listNgas.Count > 0)
                                                     {
@@ -265,7 +263,7 @@ namespace STM_AnNinh.Cameras
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.AI, "Lỗi trong nhanDangNga_Nguoi_Only", ex);
+                AppLog.Add(LogType.Error, LogModule.AI, "Lá»—i trong nhanDangNga_Nguoi_Only", ex);
             }
             finally
             {
@@ -296,7 +294,7 @@ namespace STM_AnNinh.Cameras
                 List<KetQuaKhuonMat> listKQViPhams = new List<KetQuaKhuonMat>();
                 bool isXoaTam = false;
                 string lyDoBoBienSo = "";
-                //xử lý trùng lập toa do                
+                //xá»­ lÃ½ trÃ¹ng láº­p toa do                
                 if (listDSCanhBaoNgas[index].Count > 0)
                 {
                     for (int i = 0; i < listDSCanhBaoNgas[index].Count; i++)
@@ -329,11 +327,11 @@ namespace STM_AnNinh.Cameras
                     if (poseChayAI.countdoituong > 1)
                     {
                         isXoaTam = true;
-                        lyDoBoBienSo += "thuật toán ngã = 1 và Count đối tượng > 1";
+                        lyDoBoBienSo += "thuáº­t toÃ¡n ngÃ£ = 1 vÃ  Count Ä‘á»‘i tÆ°á»£ng > 1";
                     }
                     else
                     {
-                        //kiểm tra theo toa do x_min_max y_min_max
+                        //kiá»ƒm tra theo toa do x_min_max y_min_max
                         if (2 * poseChayAI.min_toado_x < recCanhBao.Width && recCanhBao.Width < 2 * poseChayAI.max_toado_x && 2 * poseChayAI.min_toado_y < recCanhBao.Height && recCanhBao.Height < 2 * poseChayAI.max_toado_y)
                         {
                             //ok
@@ -341,14 +339,14 @@ namespace STM_AnNinh.Cameras
                         else
                         {
                             isXoaTam = true;
-                            lyDoBoBienSo += "lọc theo toa do x_min_max y_min_max";
+                            lyDoBoBienSo += "lá»c theo toa do x_min_max y_min_max";
                         }
                     }
                 }
 
                 if (!isXoaTam)
                 {
-                    //them mới vào danh sách
+                    //them má»›i vÃ o danh sÃ¡ch
                     DSRecAnNinh tainanKoBienSo = new DSRecAnNinh();
                     tainanKoBienSo.EventDateTime = eventDateTime;
                     tainanKoBienSo.RecAnNinh = recCanhBao;
@@ -360,7 +358,7 @@ namespace STM_AnNinh.Cameras
 
                 Bitmap bmpNew = ImageService.NapAnhBanSao(fileAnhGoc);
 
-                //luu ảnh
+                //luu áº£nh
                 using (var canvas = Graphics.FromImage(bmpNew))
                 {
                     canvas.DrawRectangles(penYellow, listRecNgas.ToArray());
@@ -385,14 +383,14 @@ namespace STM_AnNinh.Cameras
                 viPham.MaSoDiemGS = hieuUngAIs.maSoDiemGS;
                 viPham.MaSoHuongGS = hieuUngAIs.maSoHuongGS;
                 viPham.NoiDungCanhBao = "Nga";
-                viPham.TraLoiFullAI = JsonConvert.SerializeObject(traLoiFull_AI_AnNinh, Formatting.Indented);
+                viPham.TraLoiFullAI = Json.SerializeIndented(traLoiFull_AI_AnNinh);
                 viPham.VungGioiHanGiamSat = recGioiHan.X + ";" + recGioiHan.Y + ";" + recGioiHan.Width + ";" + recGioiHan.Height;
-                viPham.ListRecCanhBao = JsonConvert.SerializeObject(listRecNgas, Formatting.Indented);
+                viPham.ListRecCanhBao = Json.SerializeIndented(listRecNgas);
                 viPham.GocTrai = poseChayAI.goctrai;
                 viPham.GocPhai = poseChayAI.gocphai;
                 viPham.GocGioiHan = poseChayAI.gocgioihan;
 
-                //lưu SQL
+                //lÆ°u SQL
                 var cols_commandString = new Dictionary<string, object>
                 {
                     { "event_time", viPham.EventDateTime },
@@ -455,14 +453,14 @@ namespace STM_AnNinh.Cameras
 
                     AppState.Database.Try(() => { AppState.configs.Repo.Events.InsertTemp(EventTypes.Fall, cols_commandTemp); return true; });
 
-                    //ghi hình: chạy nền có chủ đích, không chặn việc đẩy sự kiện
-#pragma warning disable CS4014 // Task.Run chạy nền có chủ đích, không chờ kết quả
+                    //ghi hÃ¬nh: cháº¡y ná»n cÃ³ chá»§ Ä‘Ã­ch, khÃ´ng cháº·n viá»‡c Ä‘áº©y sá»± kiá»‡n
+#pragma warning disable CS4014 // Task.Run cháº¡y ná»n cÃ³ chá»§ Ä‘Ã­ch, khÃ´ng chá» káº¿t quáº£
                     Task.Run(() => GhiVideoCanhBao(viPham.FileAnh + ".mp4", eventDateTime));
 #pragma warning restore CS4014
 
                     if (idEvent > 0 && !isXoaTam)
                     {
-                        #region đẩy dữ liệu về máy chủ quản lý tập trung
+                        #region Ä‘áº©y dá»¯ liá»‡u vá» mÃ¡y chá»§ quáº£n lÃ½ táº­p trung
 
                         #endregion
 
@@ -499,7 +497,7 @@ namespace STM_AnNinh.Cameras
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.AI, "Lỗi trong XuLyNga", ex);
+                AppLog.Add(LogType.Error, LogModule.AI, "Lá»—i trong XuLyNga", ex);
             }
         }
 

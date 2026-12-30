@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Threading;
 using System.Collections.Generic;
 using System.Data;
@@ -18,7 +18,6 @@ using System.Windows.Forms;
 using System.Xml;
 using AForge.Vision.Motion;
 using Nest;
-using Newtonsoft.Json;
 using Pg;
 using Serilog;
 using SilverSea.Registration;
@@ -47,22 +46,22 @@ namespace STM_AnNinh.Core.Plates
                     return "motor";
 
                 // 3. car LD
-                format = "^[0-9]{2}LD-[0-9]{4,5}$"; // 30LD-1234, 30LD-12345 Xe của các doanh nghiệp có vốn nước ngoài, xe thuê của nước ngoài, xe của Công ty nước ngoài trúng thầu có ký hiệu "LD";
+                format = "^[0-9]{2}LD-[0-9]{4,5}$"; // 30LD-1234, 30LD-12345 Xe cá»§a cÃ¡c doanh nghiá»‡p cÃ³ vá»‘n nÆ°á»›c ngoÃ i, xe thuÃª cá»§a nÆ°á»›c ngoÃ i, xe cá»§a CÃ´ng ty nÆ°á»›c ngoÃ i trÃºng tháº§u cÃ³ kÃ½ hiá»‡u "LD";
                 regex = new Regex(format);
                 if (regex.IsMatch(plateNumber))
                     return "car LD";
 
-                // 4. car QĐ
+                // 4. car QÄ
                 format = "^[A-Z]{2}-[0-9]{2}-[0-9]{2}$"; // KP-34-56
                 regex = new Regex(format);
                 if (regex.IsMatch(plateNumber))
-                    return "car QĐ";
+                    return "car QÄ";
 
-                // 5. motor MĐ
-                format = "^[0-9]{2}-MD[1-9]{1}-[0-9]{4,5}$"; // 30-MD1-12345 Xe máy điện có ký hiệu "MĐ";
+                // 5. motor MÄ
+                format = "^[0-9]{2}-MD[1-9]{1}-[0-9]{4,5}$"; // 30-MD1-12345 Xe mÃ¡y Ä‘iá»‡n cÃ³ kÃ½ hiá»‡u "MÄ";
                 regex = new Regex(format);
                 if (regex.IsMatch(plateNumber))
-                    return "motor MĐ";
+                    return "motor MÄ";
 
                 // 6. motor 50cc
                 format = "^[0-9]{2}-[A-Z]{2}-[0-9]{4,5}$"; // 30-AB-1234, 30-AB-12345
@@ -113,7 +112,7 @@ namespace STM_AnNinh.Core.Plates
                     return "car CV";
 
                 // 14. KT
-                format = "^[0-9]{2}KT-[0-9]{4,5}$"; // 30KT-12345 Xe Quân đội làm kinh tế có ký hiệu "KT";
+                format = "^[0-9]{2}KT-[0-9]{4,5}$"; // 30KT-12345 Xe QuÃ¢n Ä‘á»™i lÃ m kinh táº¿ cÃ³ kÃ½ hiá»‡u "KT";
                 regex = new Regex(format);
                 if (regex.IsMatch(plateNumber))
                     return "car KT";
@@ -131,31 +130,31 @@ namespace STM_AnNinh.Core.Plates
                     return "car LB";
 
                 // 17. DA
-                format = "^[0-9]{2}DA-[0-9]{4,5}$"; // 30DA-12345 Xe của các Ban quản lý dự án do nước ngoài đầu tư có ký hiệu "DA";
+                format = "^[0-9]{2}DA-[0-9]{4,5}$"; // 30DA-12345 Xe cá»§a cÃ¡c Ban quáº£n lÃ½ dá»± Ã¡n do nÆ°á»›c ngoÃ i Ä‘áº§u tÆ° cÃ³ kÃ½ hiá»‡u "DA";
                 regex = new Regex(format);
                 if (regex.IsMatch(plateNumber))
                     return "car DA";
 
                 // 18. HC
-                format = "^[0-9]{2}HC-[0-9]{4,5}$"; // 30HC-12345 - Ô tô phạm vi hoạt động hạn chế có ký hiệu "HC".
+                format = "^[0-9]{2}HC-[0-9]{4,5}$"; // 30HC-12345 - Ã” tÃ´ pháº¡m vi hoáº¡t Ä‘á»™ng háº¡n cháº¿ cÃ³ kÃ½ hiá»‡u "HC".
                 regex = new Regex(format);
                 if (regex.IsMatch(plateNumber))
                     return "car HC";
 
                 // 19. TD
-                format = "^[0-9]{2}TD-[0-9]{4,5}$"; // 30TD-12345 - Xe cơ giới sản xuất, lắp ráp trong nước, được Thủ tướng Chính phủ cho phép triển khai thí điểm có ký hiệu "TĐ"
+                format = "^[0-9]{2}TD-[0-9]{4,5}$"; // 30TD-12345 - Xe cÆ¡ giá»›i sáº£n xuáº¥t, láº¯p rÃ¡p trong nÆ°á»›c, Ä‘Æ°á»£c Thá»§ tÆ°á»›ng ChÃ­nh phá»§ cho phÃ©p triá»ƒn khai thÃ­ Ä‘iá»ƒm cÃ³ kÃ½ hiá»‡u "TÄ"
                 regex = new Regex(format);
                 if (regex.IsMatch(plateNumber))
                     return "car TD";
 
                 // 20. MK
-                format = "^[0-9]{2}MK-[0-9]{4,5}$"; // 30MK-12345 Máy kéo có ký hiệu "MK";
+                format = "^[0-9]{2}MK-[0-9]{4,5}$"; // 30MK-12345 MÃ¡y kÃ©o cÃ³ kÃ½ hiá»‡u "MK";
                 regex = new Regex(format);
                 if (regex.IsMatch(plateNumber))
                     return "car MK";
 
                 // 21. CD
-                format = "^[0-9]{2}CD-[0-9]{4,5}$"; // 30CD-12345 - Xe chuyên dùng của lực lượng Công an nhân dân sử dụng vào mục đích an ninh: Biển số nền màu xanh, chữ và số màu trắng có ký hiệu "CD".
+                format = "^[0-9]{2}CD-[0-9]{4,5}$"; // 30CD-12345 - Xe chuyÃªn dÃ¹ng cá»§a lá»±c lÆ°á»£ng CÃ´ng an nhÃ¢n dÃ¢n sá»­ dá»¥ng vÃ o má»¥c Ä‘Ã­ch an ninh: Biá»ƒn sá»‘ ná»n mÃ u xanh, chá»¯ vÃ  sá»‘ mÃ u tráº¯ng cÃ³ kÃ½ hiá»‡u "CD".
                 regex = new Regex(format);
                 if (regex.IsMatch(plateNumber))
                     return "car CD";

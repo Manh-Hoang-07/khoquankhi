@@ -1,28 +1,27 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
 using GMap.NET;
 using GMap.NET.Geometry;
-using Newtonsoft.Json;
 
 namespace STM_AnNinh.Core.Maps
 {
     /// <summary>
-    /// Trang bản đồ của máy chủ trong mạng LAN (MapLibre vẽ từ dữ liệu vector, có tên đường và địa điểm),
-    /// mở trong trình duyệt nhúng (xem WebMapView). Trang đó khai báo biến toàn cục "map" và khung bên trái "#sidebar".
+    /// Trang báº£n Ä‘á»“ cá»§a mÃ¡y chá»§ trong máº¡ng LAN (MapLibre váº½ tá»« dá»¯ liá»‡u vector, cÃ³ tÃªn Ä‘Æ°á»ng vÃ  Ä‘á»‹a Ä‘iá»ƒm),
+    /// má»Ÿ trong trÃ¬nh duyá»‡t nhÃºng (xem WebMapView). Trang Ä‘Ã³ khai bÃ¡o biáº¿n toÃ n cá»¥c "map" vÃ  khung bÃªn trÃ¡i "#sidebar".
     /// </summary>
     public static class MapWebPage
     {
-        /// <summary>Tin nhắn trang gửi về khi bấm Esc trên bản đồ.</summary>
+        /// <summary>Tin nháº¯n trang gá»­i vá» khi báº¥m Esc trÃªn báº£n Ä‘á»“.</summary>
         public const string CloseMessage = "close";
 
-        /// <summary>Đầu tin nhắn trang gửi về khi bấm chuột phải chọn điểm: "pick:vĩ độ,kinh độ".</summary>
+        /// <summary>Äáº§u tin nháº¯n trang gá»­i vá» khi báº¥m chuá»™t pháº£i chá»n Ä‘iá»ƒm: "pick:vÄ© Ä‘á»™,kinh Ä‘á»™".</summary>
         public const string PickPrefix = "pick:";
 
-        /// <summary>Đầu tin nhắn trang gửi về khi bấm đúp vào một điểm hành trình: "open:index".</summary>
+        /// <summary>Äáº§u tin nháº¯n trang gá»­i vá» khi báº¥m Ä‘Ãºp vÃ o má»™t Ä‘iá»ƒm hÃ nh trÃ¬nh: "open:index".</summary>
         public const string OpenPrefix = "open:";
 
-        /// <summary>Địa chỉ trang bản đồ (gốc của máy chủ); chuỗi rỗng khi chưa cấu hình.</summary>
+        /// <summary>Äá»‹a chá»‰ trang báº£n Ä‘á»“ (gá»‘c cá»§a mÃ¡y chá»§); chuá»—i rá»—ng khi chÆ°a cáº¥u hÃ¬nh.</summary>
         public static string Url(string address)
         {
             string template = MapServer.TileTemplate(address);
@@ -31,9 +30,9 @@ namespace STM_AnNinh.Core.Maps
         }
 
         /// <summary>
-        /// Script chạy sau khi trang tải xong: chỉ để lại bản đồ, bỏ các camera minh họa có sẵn trên trang
-        /// để không nhầm với camera thật. Kết quả là true khi bản đồ vẽ được.
-        /// compact: ô nhỏ, ẩn cả nút phóng to thu nhỏ. pickable: bấm chuột phải để chọn điểm.
+        /// Script cháº¡y sau khi trang táº£i xong: chá»‰ Ä‘á»ƒ láº¡i báº£n Ä‘á»“, bá» cÃ¡c camera minh há»a cÃ³ sáºµn trÃªn trang
+        /// Ä‘á»ƒ khÃ´ng nháº§m vá»›i camera tháº­t. Káº¿t quáº£ lÃ  true khi báº£n Ä‘á»“ váº½ Ä‘Æ°á»£c.
+        /// compact: Ã´ nhá», áº©n cáº£ nÃºt phÃ³ng to thu nhá». pickable: báº¥m chuá»™t pháº£i Ä‘á»ƒ chá»n Ä‘iá»ƒm.
         /// </summary>
         public static string PrepareScript(bool compact, bool pickable)
         {
@@ -41,13 +40,13 @@ namespace STM_AnNinh.Core.Maps
                 .Replace("$close", CloseMessage).Replace("$pick", PickPrefix).Replace("$open", OpenPrefix);
         }
 
-        /// <summary>Vẽ hành trình lên bản đồ (thay hành trình đang có).</summary>
+        /// <summary>Váº½ hÃ nh trÃ¬nh lÃªn báº£n Ä‘á»“ (thay hÃ nh trÃ¬nh Ä‘ang cÃ³).</summary>
         public static string TrackScript(IList<TrackPoint> points, int active)
         {
-            return "return window.appTrack(" + JsonConvert.SerializeObject(points) + ", " + active.ToString(CultureInfo.InvariantCulture) + ");";
+            return "return window.appTrack(" + STM_AnNinh.Core.Common.Json.Serialize(points) + ", " + active.ToString(CultureInfo.InvariantCulture) + ");";
         }
 
-        /// <summary>Đưa bản đồ tới điểm (pin: cắm ghim tại đó); xong khi bản đồ ở chỗ mới đã vẽ.</summary>
+        /// <summary>ÄÆ°a báº£n Ä‘á»“ tá»›i Ä‘iá»ƒm (pin: cáº¯m ghim táº¡i Ä‘Ã³); xong khi báº£n Ä‘á»“ á»Ÿ chá»— má»›i Ä‘Ã£ váº½.</summary>
         public static string MoveScript(PointLatLng point, int zoom, bool pin)
         {
             return string.Format(CultureInfo.InvariantCulture,
@@ -81,7 +80,7 @@ return new Promise(function (resolve) {
                 }, 50);
             });
         };
-        // ----- hành trình -----
+        // ----- hÃ nh trÃ¬nh -----
         var trackMarkers = [], trackKey = '';
         window.appTrack = function (points, active) {
             m.resize();
@@ -104,7 +103,7 @@ return new Promise(function (resolve) {
                     paint: { 'line-color': '#00008b', 'line-width': 4 } });
             }
 
-            // mũi tên chỉ hướng ở giữa mỗi đoạn
+            // mÅ©i tÃªn chá»‰ hÆ°á»›ng á»Ÿ giá»¯a má»—i Ä‘oáº¡n
             for (var i = 1; i < points.length; i++) {
                 var a = maplibregl.MercatorCoordinate.fromLngLat([points[i - 1].lng, points[i - 1].lat]);
                 var b = maplibregl.MercatorCoordinate.fromLngLat([points[i].lng, points[i].lat]);
@@ -115,7 +114,7 @@ return new Promise(function (resolve) {
                     rotation: Math.atan2(b.x - a.x, a.y - b.y) * 180 / Math.PI }).setLngLat(middle));
             }
 
-            // các sự kiện cùng tọa độ gộp vào một điểm
+            // cÃ¡c sá»± kiá»‡n cÃ¹ng tá»a Ä‘á»™ gá»™p vÃ o má»™t Ä‘iá»ƒm
             var places = {}, order = [];
             points.forEach(function (p) {
                 var key = p.lat + ',' + p.lng;
@@ -125,7 +124,7 @@ return new Promise(function (resolve) {
             order.forEach(function (key) {
                 var list = places[key], chosen = list.filter(function (p) { return p.index === active; })[0];
                 var label = list.map(function (p) { return p.number; });
-                if (label.length > 4) label = label.slice(0, 3).concat('…');
+                if (label.length > 4) label = label.slice(0, 3).concat('â€¦');
                 var badge = el('div', 'min-width:26px;height:26px;padding:0 5px;border-radius:13px;box-sizing:border-box;cursor:pointer;'
                     + 'border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.5);color:#fff;font:bold 12px/22px Segoe UI,sans-serif;text-align:center;'
                     + 'background:' + (chosen ? '#e53935' : '#1565c0'), label.join(', '));
@@ -152,7 +151,7 @@ return new Promise(function (resolve) {
                 if (chosen) { marker.getElement().style.zIndex = 2; open(); }
             });
 
-            // hành trình mới thì thu phóng cho vừa; chỉ đổi điểm đang chọn thì đưa nó ra giữa
+            // hÃ nh trÃ¬nh má»›i thÃ¬ thu phÃ³ng cho vá»«a; chá»‰ Ä‘á»•i Ä‘iá»ƒm Ä‘ang chá»n thÃ¬ Ä‘Æ°a nÃ³ ra giá»¯a
             var newKey = JSON.stringify(points.map(function (p) { return [p.lat, p.lng, p.number]; }));
             var activePoint = points.filter(function (p) { return p.index === active; })[0];
             if (activePoint) m.jumpTo({ center: [activePoint.lng, activePoint.lat], zoom: newKey === trackKey ? m.getZoom() : 16 });
@@ -175,7 +174,7 @@ return new Promise(function (resolve) {
             CefSharp.PostMessage('$pick' + e.lngLat.lat.toFixed(6) + ',' + e.lngLat.lng.toFixed(6));
         });
     }
-    // Chỉ cần kiểu bản đồ đã nạp là đưa tới điểm cần xem ngay, không chờ vẽ xong vị trí mặc định của trang.
+    // Chá»‰ cáº§n kiá»ƒu báº£n Ä‘á»“ Ä‘Ã£ náº¡p lÃ  Ä‘Æ°a tá»›i Ä‘iá»ƒm cáº§n xem ngay, khÃ´ng chá» váº½ xong vá»‹ trÃ­ máº·c Ä‘á»‹nh cá»§a trang.
     var timer = setInterval(function () {
         var m = typeof map !== 'undefined' && map && map.jumpTo ? map : null;
         var styled = false;
@@ -183,10 +182,10 @@ return new Promise(function (resolve) {
         if (styled) {
             clearInterval(timer);
             prepare(m);
-            // camera minh họa có thể được trang thêm sau: gỡ ngay khi xuất hiện
+            // camera minh há»a cÃ³ thá»ƒ Ä‘Æ°á»£c trang thÃªm sau: gá»¡ ngay khi xuáº¥t hiá»‡n
             function removeDemo() {
                 document.querySelectorAll('.maplibregl-marker').forEach(function (e) {
-                    if (e.textContent.indexOf('📹') >= 0) e.remove();
+                    if (e.textContent.indexOf('ðŸ“¹') >= 0) e.remove();
                 });
             }
             removeDemo();

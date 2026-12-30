@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Threading;
 using System.Collections.Generic;
 using System.Data;
@@ -18,7 +18,6 @@ using System.Windows.Forms;
 using System.Xml;
 using AForge.Vision.Motion;
 using Nest;
-using Newtonsoft.Json;
 using Pg;
 using Serilog;
 using SilverSea.Registration;
@@ -42,7 +41,7 @@ namespace STM_AnNinh.Core.Services
         static Repositories Repo { get { return AppState.configs.Repo; } }
         static AppDatabase Database { get { return AppState.Database; } }
 
-        #region Lịch mở cửa
+        #region Lá»‹ch má»Ÿ cá»­a
 
         public static void LoadLichMoCuas()
         {
@@ -63,53 +62,53 @@ namespace STM_AnNinh.Core.Services
                         lichMoCua.IsActive = Convert.ToBoolean(dtr["is_active"].ToString());
                         lichMoCua.GhiChu = dtr["note"].ToString();
 
-                        #region lịch thứ 2
+                        #region lá»‹ch thá»© 2
                         string thu2SQL = dtr["monday_schedule"].ToString();
                         if (thu2SQL != "" && thu2SQL.Contains("[") && thu2SQL.Contains("]"))
                         {
-                            lichMoCua.ListLichThu2 = JsonConvert.DeserializeObject<List<JsonLichMoCua>>(thu2SQL);
+                            lichMoCua.ListLichThu2 = Json.Deserialize<List<JsonLichMoCua>>(thu2SQL);
                         }
                         #endregion
-                        #region lịch thứ 3
+                        #region lá»‹ch thá»© 3
                         string thu3SQL = dtr["tuesday_schedule"].ToString();
                         if (thu3SQL != "" && thu3SQL.Contains("[") && thu3SQL.Contains("]"))
                         {
-                            lichMoCua.ListLichThu3 = JsonConvert.DeserializeObject<List<JsonLichMoCua>>(thu3SQL);
+                            lichMoCua.ListLichThu3 = Json.Deserialize<List<JsonLichMoCua>>(thu3SQL);
                         }
                         #endregion
-                        #region lịch thứ 4
+                        #region lá»‹ch thá»© 4
                         string thu4SQL = dtr["wednesday_schedule"].ToString();
                         if (thu4SQL != "" && thu4SQL.Contains("[") && thu4SQL.Contains("]"))
                         {
-                            lichMoCua.ListLichThu4 = JsonConvert.DeserializeObject<List<JsonLichMoCua>>(thu4SQL);
+                            lichMoCua.ListLichThu4 = Json.Deserialize<List<JsonLichMoCua>>(thu4SQL);
                         }
                         #endregion
-                        #region lịch thứ 5
+                        #region lá»‹ch thá»© 5
                         string thu5SQL = dtr["thursday_schedule"].ToString();
                         if (thu5SQL != "" && thu5SQL.Contains("[") && thu5SQL.Contains("]"))
                         {
-                            lichMoCua.ListLichThu5 = JsonConvert.DeserializeObject<List<JsonLichMoCua>>(thu5SQL);
+                            lichMoCua.ListLichThu5 = Json.Deserialize<List<JsonLichMoCua>>(thu5SQL);
                         }
                         #endregion
-                        #region lịch thứ 6
+                        #region lá»‹ch thá»© 6
                         string thu6SQL = dtr["friday_schedule"].ToString();
                         if (thu6SQL != "" && thu6SQL.Contains("[") && thu6SQL.Contains("]"))
                         {
-                            lichMoCua.ListLichThu6 = JsonConvert.DeserializeObject<List<JsonLichMoCua>>(thu6SQL);
+                            lichMoCua.ListLichThu6 = Json.Deserialize<List<JsonLichMoCua>>(thu6SQL);
                         }
                         #endregion
-                        #region lịch thứ 7
+                        #region lá»‹ch thá»© 7
                         string thu7SQL = dtr["saturday_schedule"].ToString();
                         if (thu7SQL != "" && thu7SQL.Contains("[") && thu7SQL.Contains("]"))
                         {
-                            lichMoCua.ListLichThu7 = JsonConvert.DeserializeObject<List<JsonLichMoCua>>(thu7SQL);
+                            lichMoCua.ListLichThu7 = Json.Deserialize<List<JsonLichMoCua>>(thu7SQL);
                         }
                         #endregion
-                        #region lịch chủ nhật
+                        #region lá»‹ch chá»§ nháº­t
                         string chuNhatSQL = dtr["sunday_schedule"].ToString();
                         if (chuNhatSQL != "" && chuNhatSQL.Contains("[") && chuNhatSQL.Contains("]"))
                         {
-                            lichMoCua.ListLichChuNhat = JsonConvert.DeserializeObject<List<JsonLichMoCua>>(chuNhatSQL);
+                            lichMoCua.ListLichChuNhat = Json.Deserialize<List<JsonLichMoCua>>(chuNhatSQL);
                         }
                         #endregion
 
@@ -117,47 +116,47 @@ namespace STM_AnNinh.Core.Services
 
                         if (lichMoCua.IsActive)
                         {
-                            #region lịch Active
-                            #region lịch thứ 2
+                            #region lá»‹ch Active
+                            #region lá»‹ch thá»© 2
                             if (thu2SQL != "" && thu2SQL.Contains("[") && thu2SQL.Contains("]"))
                             {
-                                AppState.configs.listLichThu2 = JsonConvert.DeserializeObject<List<JsonLichMoCua>>(thu2SQL);
+                                AppState.configs.listLichThu2 = Json.Deserialize<List<JsonLichMoCua>>(thu2SQL);
                             }
                             #endregion
-                            #region lịch thứ 3
+                            #region lá»‹ch thá»© 3
                             if (thu3SQL != "" && thu3SQL.Contains("[") && thu3SQL.Contains("]"))
                             {
-                                AppState.configs.listLichThu3 = JsonConvert.DeserializeObject<List<JsonLichMoCua>>(thu3SQL);
+                                AppState.configs.listLichThu3 = Json.Deserialize<List<JsonLichMoCua>>(thu3SQL);
                             }
                             #endregion
-                            #region lịch thứ 4
+                            #region lá»‹ch thá»© 4
                             if (thu4SQL != "" && thu4SQL.Contains("[") && thu4SQL.Contains("]"))
                             {
-                                AppState.configs.listLichThu4 = JsonConvert.DeserializeObject<List<JsonLichMoCua>>(thu4SQL);
+                                AppState.configs.listLichThu4 = Json.Deserialize<List<JsonLichMoCua>>(thu4SQL);
                             }
                             #endregion
-                            #region lịch thứ 5
+                            #region lá»‹ch thá»© 5
                             if (thu5SQL != "" && thu5SQL.Contains("[") && thu5SQL.Contains("]"))
                             {
-                                AppState.configs.listLichThu5 = JsonConvert.DeserializeObject<List<JsonLichMoCua>>(thu5SQL);
+                                AppState.configs.listLichThu5 = Json.Deserialize<List<JsonLichMoCua>>(thu5SQL);
                             }
                             #endregion
-                            #region lịch thứ 6
+                            #region lá»‹ch thá»© 6
                             if (thu6SQL != "" && thu6SQL.Contains("[") && thu6SQL.Contains("]"))
                             {
-                                AppState.configs.listLichThu6 = JsonConvert.DeserializeObject<List<JsonLichMoCua>>(thu6SQL);
+                                AppState.configs.listLichThu6 = Json.Deserialize<List<JsonLichMoCua>>(thu6SQL);
                             }
                             #endregion
-                            #region lịch thứ 7
+                            #region lá»‹ch thá»© 7
                             if (thu7SQL != "" && thu7SQL.Contains("[") && thu7SQL.Contains("]"))
                             {
-                                AppState.configs.listLichThu7 = JsonConvert.DeserializeObject<List<JsonLichMoCua>>(thu7SQL);
+                                AppState.configs.listLichThu7 = Json.Deserialize<List<JsonLichMoCua>>(thu7SQL);
                             }
                             #endregion
-                            #region lịch chủ nhật
+                            #region lá»‹ch chá»§ nháº­t
                             if (chuNhatSQL != "" && chuNhatSQL.Contains("[") && chuNhatSQL.Contains("]"))
                             {
-                                AppState.configs.listLichCN = JsonConvert.DeserializeObject<List<JsonLichMoCua>>(chuNhatSQL);
+                                AppState.configs.listLichCN = Json.Deserialize<List<JsonLichMoCua>>(chuNhatSQL);
                             }
                             #endregion
                             #endregion
@@ -169,7 +168,7 @@ namespace STM_AnNinh.Core.Services
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong LoadLichMoCuas", ex);
+                AppLog.Add(LogType.Error, LogModule.App, "Lá»—i trong LoadLichMoCuas", ex);
             }
         }
         #endregion

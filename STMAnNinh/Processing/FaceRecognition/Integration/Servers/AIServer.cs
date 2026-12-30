@@ -136,16 +136,7 @@ namespace STM_AnNinh.Integration.Servers
 
                 try
                 {
-                    string requestUrl = "http://" + serverIP + ":" + serverPort;
-                    var client = new RestSharp.RestClient(requestUrl);
-                    client.Timeout = 5000;
-                    var request = new RestSharp.RestRequest
-                    {
-                        Resource = "/",
-                        Method = RestSharp.Method.GET
-                    };
-
-                    var response = client.Execute(request);
+                    var response = STM_AnNinh.Integration.Api.AiHttp.Get("http://" + serverIP + ":" + serverPort, "/", 5000);
                     if (response.StatusCode == System.Net.HttpStatusCode.OK)
                     {
                         if (!string.IsNullOrEmpty(response.Content))

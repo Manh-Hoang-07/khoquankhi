@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Threading;
 using System.Collections.Generic;
 using System.Data;
@@ -18,7 +18,6 @@ using System.Windows.Forms;
 using System.Xml;
 using AForge.Vision.Motion;
 using Nest;
-using Newtonsoft.Json;
 using Pg;
 using Serilog;
 using SilverSea.Registration;
@@ -71,7 +70,7 @@ namespace STM_AnNinh.Core.Services
                         string thongTinKhuonMat = dtr["face_info_json"].ToString();
                         if (thongTinKhuonMat != "" && thongTinKhuonMat.Contains('[') && thongTinKhuonMat.Contains(']'))
                         {
-                            nhanVien.ThongTinKhuonMat = JsonConvert.DeserializeObject<List<JsonAnhKhuonMat>>(thongTinKhuonMat);
+                            nhanVien.ThongTinKhuonMat = Json.Deserialize<List<JsonAnhKhuonMat>>(thongTinKhuonMat);
 
                             for (int i = 0; i < nhanVien.ThongTinKhuonMat.Count; i++)
                             {
@@ -151,7 +150,7 @@ namespace STM_AnNinh.Core.Services
                     nhanVien.ID = (Int32)idTable;
                     nhanViens.Add(nhanVien);      
 
-                    string mota = "Thêm mới thông tin nhân viên, họ tên " + nhanVien.HoTen + ", điện thoại: " + nhanVien.DienThoai + ", phòng ban: " + nhanVien.PhongBan;
+                    string mota = "ThÃªm má»›i thÃ´ng tin nhÃ¢n viÃªn, há» tÃªn " + nhanVien.HoTen + ", Ä‘iá»‡n thoáº¡i: " + nhanVien.DienThoai + ", phÃ²ng ban: " + nhanVien.PhongBan;
                     ActivityLog.Record("employee", "employee.create", mota, target: nhanVien.HoTen);
 
                     //luu vao ElasticSearch
@@ -188,42 +187,31 @@ namespace STM_AnNinh.Core.Services
             {
                 Stopwatch st = new Stopwatch();
                 st.Start();
-                string diaChi = "http://" + AppState.configs.apiFaceIP + ":" + AppState.configs.apiFacePort.ToString();
-                var client = new RestSharp.RestClient(diaChi);
-
-                client.Timeout = 60000;
-                var request = new RestSharp.RestRequest
-                {
-                    Resource = "/DangKyKhuonMatAI0",
-                    Method = RestSharp.Method.POST
-                };
-
                 ObjectRequestRegAIFace ttRequet = new ObjectRequestRegAIFace();
                 ttRequet.reg_img_path = fileanh;
                 ttRequet.face_id = iddoituong;
                 ttRequet.face_name = tendoituong;
                 ttRequet.reg_mode = 0;
-                request.AddJsonBody(ttRequet);
 
-                var response = client.Execute(request);
+                var response = STM_AnNinh.Integration.Api.AiHttp.PostJson("http://" + AppState.configs.apiFaceIP + ":" + AppState.configs.apiFacePort.ToString(), "/DangKyKhuonMatAI0", ttRequet, 60000);
 
                 if (response.StatusCode == System.Net.HttpStatusCode.OK && response.Content.Trim('"') == "ok")
                 {
                     st.Stop();
-                    AppLog.Add(LogType.Info, LogModule.App, "Đã thêm đối tượng vào Elastic", data: new { elapsedMs = st.ElapsedMilliseconds });
+                    AppLog.Add(LogType.Info, LogModule.App, "ÄÃ£ thÃªm Ä‘á»‘i tÆ°á»£ng vÃ o Elastic", data: new { elapsedMs = st.ElapsedMilliseconds });
                     return true;
                 }
                 else
                 {
                     st.Stop();
-                    AppLog.Add(LogType.Error, LogModule.App, "Lỗi thêm đối tượng vào Elastic", data: new { elapsedMs = st.ElapsedMilliseconds });
-                    ErrorReporter.Report("có lỗi kết nối service AI");
+                    AppLog.Add(LogType.Error, LogModule.App, "Lá»—i thÃªm Ä‘á»‘i tÆ°á»£ng vÃ o Elastic", data: new { elapsedMs = st.ElapsedMilliseconds });
+                    ErrorReporter.Report("cÃ³ lá»—i káº¿t ná»‘i service AI");
                     return false;
                 }               
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong ThemDuLieuDoiTuongVaoElastic", ex);
+                AppLog.Add(LogType.Error, LogModule.App, "Lá»—i trong ThemDuLieuDoiTuongVaoElastic", ex);
                 return false;
             }
         }
@@ -232,24 +220,12 @@ namespace STM_AnNinh.Core.Services
         {
             try
             {
-                string diaChi = "http://" + AppState.configs.apiFaceIP + ":" + AppState.configs.apiFacePort.ToString();         
-                var client = new RestSharp.RestClient(diaChi);
-
-                client.Timeout = 60000;
-                var request = new RestSharp.RestRequest
-                {
-                    Resource = "/DangKyKhuonMatAI0",
-                    Method = RestSharp.Method.POST
-                };
-
                 ObjectRequestRegAIFace ttRequet = new ObjectRequestRegAIFace();
                 ttRequet.face_id = iddoituong;
                 ttRequet.face_name = "";
                 ttRequet.reg_mode = 2;
 
-                request.AddJsonBody(ttRequet);
-
-                var response = client.Execute(request);
+                var response = STM_AnNinh.Integration.Api.AiHttp.PostJson("http://" + AppState.configs.apiFaceIP + ":" + AppState.configs.apiFacePort.ToString(), "/DangKyKhuonMatAI0", ttRequet, 60000);
 
                 if (response.StatusCode == System.Net.HttpStatusCode.OK && response.Content.Trim('"') == "ok")
                 {
@@ -257,13 +233,13 @@ namespace STM_AnNinh.Core.Services
                 }
                 else
                 {
-                    ErrorReporter.Report("có lỗi kết nối service AI");
+                    ErrorReporter.Report("cÃ³ lá»—i káº¿t ná»‘i service AI");
                     return false;
                 }
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong XoaFaceDangKyElastic", ex);
+                AppLog.Add(LogType.Error, LogModule.App, "Lá»—i trong XoaFaceDangKyElastic", ex);
 
                 return false;
             }
@@ -273,22 +249,10 @@ namespace STM_AnNinh.Core.Services
         {
             try
             {
-                string diaChi = "http://" + AppState.configs.apiFaceIP + ":" + AppState.configs.apiFacePort.ToString();
-                var client = new RestSharp.RestClient(diaChi);
-
-                client.Timeout = 60000;
-                var request = new RestSharp.RestRequest
-                {
-                    Resource = "/DangKyKhuonMatAI0",
-                    Method = RestSharp.Method.POST
-                };
-
                 ObjectRequestRegAIFace ttRequet = new ObjectRequestRegAIFace();
                 ttRequet.reg_mode = 3;
 
-                request.AddJsonBody(ttRequet);
-
-                var response = client.Execute(request);
+                var response = STM_AnNinh.Integration.Api.AiHttp.PostJson("http://" + AppState.configs.apiFaceIP + ":" + AppState.configs.apiFacePort.ToString(), "/DangKyKhuonMatAI0", ttRequet, 60000);
 
                 if (response.StatusCode == System.Net.HttpStatusCode.OK && response.Content.Trim('"') == "ok")
                 {
@@ -296,13 +260,13 @@ namespace STM_AnNinh.Core.Services
                 }
                 else
                 {
-                    ErrorReporter.Report("có lỗi kết nối service AI");
+                    ErrorReporter.Report("cÃ³ lá»—i káº¿t ná»‘i service AI");
                     return false;
                 }
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong XoaAllFaceDangKyElastic", ex);
+                AppLog.Add(LogType.Error, LogModule.App, "Lá»—i trong XoaAllFaceDangKyElastic", ex);
 
                 return false;
             }
@@ -315,7 +279,7 @@ namespace STM_AnNinh.Core.Services
                 if (Database.Try(() => Repo.Employees.SetGroup(nhanVien_Moi.ID, nhanVien_Moi.Nhom)))
                 {
                     //Log
-                    string mota = "Sửa thông tin nhóm, họ tên " + nhanVien_Moi.HoTen;
+                    string mota = "Sá»­a thÃ´ng tin nhÃ³m, há» tÃªn " + nhanVien_Moi.HoTen;
                     ActivityLog.Record("employee", "employee.update", mota, target: nhanVien_Moi.HoTen, detail: new { change = "group" });
                     return true;
                 }
@@ -334,11 +298,11 @@ namespace STM_AnNinh.Core.Services
         {
             try
             {
-                string thongTinKhuonMat = JsonConvert.SerializeObject(nhanVien_Moi.ThongTinKhuonMat, Newtonsoft.Json.Formatting.Indented);
+                string thongTinKhuonMat = Json.SerializeIndented(nhanVien_Moi.ThongTinKhuonMat);
                 if (Database.Try(() => Repo.Employees.Update(RepoMap.ToRecord(nhanVien_Moi))))
                 {
                     //Log
-                    string mota = "Sửa thông tin nhân viên, họ tên " + nhanVien_Moi.HoTen;
+                    string mota = "Sá»­a thÃ´ng tin nhÃ¢n viÃªn, há» tÃªn " + nhanVien_Moi.HoTen;
                     ActivityLog.Record("employee", "employee.update", mota, target: nhanVien_Moi.HoTen);
                     //luu vao ElasticSearch
                     if (nhanVien_Moi.ThongTinKhuonMat != null && nhanVien_Moi.ThongTinKhuonMat.Count > 0)
@@ -375,7 +339,7 @@ namespace STM_AnNinh.Core.Services
 
                 nhanViens.Remove(nhanVien);
 
-                string mota = "Xoá thông tin nhân viên, họ tên " + nhanVien.HoTen;
+                string mota = "XoÃ¡ thÃ´ng tin nhÃ¢n viÃªn, há» tÃªn " + nhanVien.HoTen;
                 ActivityLog.Record("employee", "employee.delete", mota, target: nhanVien.HoTen);
 
                 XoaFaceDangKyElastic(nhanVien.ID.ToString());

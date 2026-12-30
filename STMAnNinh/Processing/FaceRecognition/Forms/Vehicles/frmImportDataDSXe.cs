@@ -14,7 +14,6 @@ using OfficeOpenXml;
 using System.IO;
 using SilverSea.Video.Tools;
 using System.Drawing.Imaging;
-using Newtonsoft.Json;
 using System.Runtime.InteropServices;
 using STM_AnNinh.Forms.Main;
 using STM_AnNinh.Models.AI;
@@ -377,31 +376,20 @@ namespace STM_AnNinh.Forms.Vehicles
             {
                 fileAnhMoi = "";
                 #region su dung Post
-                string diaChi = "http://" + AppState.configs.apiFaceIP + ":" + AppState.configs.apiFacePort.ToString();
-                var client = new RestSharp.RestClient(diaChi);
-
-                client.Timeout = 60000;
-                var request = new RestSharp.RestRequest
-                {
-                    Resource = "/NhanDangKhuonMatAI0",
-                    Method = RestSharp.Method.POST
-                };
-
                 ObjectRequestAIFace ttRequet = new ObjectRequestAIFace();
                 ttRequet.input_img_path = fileAnh;
                 ttRequet.output_img_path = fileAnh;
                 ttRequet.faceAI_mode = 0;
                 ttRequet.save_database = 0;
-                request.AddJsonBody(ttRequet);
 
-                var response = client.Execute(request);
+                var response = STM_AnNinh.Integration.Api.AiHttp.PostJson("http://" + AppState.configs.apiFaceIP + ":" + AppState.configs.apiFacePort.ToString(), "/NhanDangKhuonMatAI0", ttRequet, 60000);
 
                 if (response.StatusCode == System.Net.HttpStatusCode.OK)
                 {
                     List<Bitmap> listAnhDoiTuongCrops = new List<Bitmap>();
                     List<string> listFileVectors = new List<string>();
 
-                    List<ObjectResponseAIFace> ob = JsonConvert.DeserializeObject<List<ObjectResponseAIFace>>(response.Content);
+                    List<ObjectResponseAIFace> ob = STM_AnNinh.Core.Common.Json.Deserialize<List<ObjectResponseAIFace>>(response.Content);
                     if (ob.Count > 0)
                     {
                        fileAnhMoi = ob[0].face_img_path;

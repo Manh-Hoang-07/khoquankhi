@@ -1,21 +1,20 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
-using Newtonsoft.Json;
 using STM_AnNinh.Models.AI;
 
 namespace STM_AnNinh.Forms.Setup.Devices
 {
     /// <summary>
-    /// Cấu hình Người (PAR) theo camera: bật/tắt timer, kích thước min/max và
-    /// danh sách vùng PARRegions. Dữ liệu lưu trong HieuUngAI (JSON của camera),
-    /// không thêm bảng PostgreSQL. Form tự chứa — không phụ thuộc DarkForm /
-    /// frmVungHienThiGiamSat của app khai thác.
+    /// Cáº¥u hÃ¬nh NgÆ°á»i (PAR) theo camera: báº­t/táº¯t timer, kÃ­ch thÆ°á»›c min/max vÃ 
+    /// danh sÃ¡ch vÃ¹ng PARRegions. Dá»¯ liá»‡u lÆ°u trong HieuUngAI (JSON cá»§a camera),
+    /// khÃ´ng thÃªm báº£ng PostgreSQL. Form tá»± chá»©a â€” khÃ´ng phá»¥ thuá»™c DarkForm /
+    /// frmVungHienThiGiamSat cá»§a app khai thÃ¡c.
     ///
-    /// Vùng PAR hiện lưu dưới dạng bounding box (x;y;w;h) của một khung chữ
-    /// nhật; phần vẽ polygon trên ảnh sẽ mở rộng sau khi luồng PAR ổn định.
+    /// VÃ¹ng PAR hiá»‡n lÆ°u dÆ°á»›i dáº¡ng bounding box (x;y;w;h) cá»§a má»™t khung chá»¯
+    /// nháº­t; pháº§n váº½ polygon trÃªn áº£nh sáº½ má»Ÿ rá»™ng sau khi luá»“ng PAR á»•n Ä‘á»‹nh.
     /// </summary>
     public partial class frmCauHinhDacTrungNguoi : Form
     {
@@ -48,23 +47,23 @@ namespace STM_AnNinh.Forms.Setup.Devices
 
         private void BuildUI()
         {
-            Text = "Cấu hình đặc trưng người (PAR)";
+            Text = "Cáº¥u hÃ¬nh Ä‘áº·c trÆ°ng ngÆ°á»i (PAR)";
             Size = new Size(620, 460);
             StartPosition = FormStartPosition.CenterParent;
 
-            Label lblTimer = new Label { Text = "Chu kỳ gọi AI (ms):", Location = new Point(12, 14), AutoSize = true };
+            Label lblTimer = new Label { Text = "Chu ká»³ gá»i AI (ms):", Location = new Point(12, 14), AutoSize = true };
             numTimerPar = new NumericUpDown { Location = new Point(150, 11), Width = 110, Minimum = 0, Maximum = 60000, Value = 500 };
 
-            Label lblMinR = new Label { Text = "Rộng min:", Location = new Point(12, 46), AutoSize = true };
+            Label lblMinR = new Label { Text = "Rá»™ng min:", Location = new Point(12, 46), AutoSize = true };
             numMinPARRong = new NumericUpDown { Location = new Point(150, 43), Width = 110, Minimum = 0, Maximum = 10000, Value = 10 };
-            Label lblMaxR = new Label { Text = "Rộng max:", Location = new Point(280, 46), AutoSize = true };
+            Label lblMaxR = new Label { Text = "Rá»™ng max:", Location = new Point(280, 46), AutoSize = true };
             numMaxPARRong = new NumericUpDown { Location = new Point(380, 43), Width = 110, Minimum = 0, Maximum = 10000, Value = 10000 };
             Label lblMinC = new Label { Text = "Cao min:", Location = new Point(12, 78), AutoSize = true };
             numMinPARCao = new NumericUpDown { Location = new Point(150, 75), Width = 110, Minimum = 0, Maximum = 10000, Value = 10 };
             Label lblMaxC = new Label { Text = "Cao max:", Location = new Point(280, 78), AutoSize = true };
             numMaxPARCao = new NumericUpDown { Location = new Point(380, 75), Width = 110, Minimum = 0, Maximum = 10000, Value = 10000 };
 
-            Label lblVung = new Label { Text = "Vùng PAR (tên — bounding box x;y;w;h):", Location = new Point(12, 112), AutoSize = true };
+            Label lblVung = new Label { Text = "VÃ¹ng PAR (tÃªn â€” bounding box x;y;w;h):", Location = new Point(12, 112), AutoSize = true };
             lstVung = new ListView
             {
                 Location = new Point(12, 134),
@@ -73,17 +72,17 @@ namespace STM_AnNinh.Forms.Setup.Devices
                 FullRowSelect = true,
                 GridLines = true
             };
-            lstVung.Columns.Add("Tên vùng", 140);
+            lstVung.Columns.Add("TÃªn vÃ¹ng", 140);
             lstVung.Columns.Add("Bounding box (x;y;w;h)", 300);
 
             txtTenVung = new TextBox { Location = new Point(12, 314), Width = 170 };
             txtBoundingBox = new TextBox { Location = new Point(190, 314), Width = 170 };
-            btnThemVung = new Button { Text = "Thêm vùng", Location = new Point(370, 312), Width = 100 };
-            btnXoaVung = new Button { Text = "Xóa vùng đã chọn", Location = new Point(480, 312), Width = 110 };
+            btnThemVung = new Button { Text = "ThÃªm vÃ¹ng", Location = new Point(370, 312), Width = 100 };
+            btnXoaVung = new Button { Text = "XÃ³a vÃ¹ng Ä‘Ã£ chá»n", Location = new Point(480, 312), Width = 110 };
             btnThemVung.Click += (s, e) => ThemVung();
             btnXoaVung.Click += (s, e) => XoaVung();
 
-            Button btnDong = new Button { Text = "Đóng", Location = new Point(480, 372), Width = 110 };
+            Button btnDong = new Button { Text = "ÄÃ³ng", Location = new Point(480, 372), Width = 110 };
             btnDong.Click += (s, e) => { Luu(); DialogResult = DialogResult.OK; Close(); };
 
             Controls.AddRange(new Control[] { lblTimer, numTimerPar, lblMinR, numMinPARRong, lblMaxR, numMaxPARRong,
@@ -110,8 +109,8 @@ namespace STM_AnNinh.Forms.Setup.Devices
             hieuUngAI.maxPARRong = (int)numMaxPARRong.Value;
             hieuUngAI.minPARCao = (int)numMinPARCao.Value;
             hieuUngAI.maxPARCao = (int)numMaxPARCao.Value;
-            // PARRegions lấy lại từ ListView: vùng thêm/xóa ở đây phải được ghi,
-            // nếu không thì vùng vừa thêm sẽ mất khi đóng form.
+            // PARRegions láº¥y láº¡i tá»« ListView: vÃ¹ng thÃªm/xÃ³a á»Ÿ Ä‘Ã¢y pháº£i Ä‘Æ°á»£c ghi,
+            // náº¿u khÃ´ng thÃ¬ vÃ¹ng vá»«a thÃªm sáº½ máº¥t khi Ä‘Ã³ng form.
             var regions = new List<ObjectPolygon>();
             foreach (ListViewItem it in lstVung.Items)
             {
@@ -121,7 +120,7 @@ namespace STM_AnNinh.Forms.Setup.Devices
             hieuUngAI.PARRegions = regions;
         }
 
-        /// <summary>Phân tích "x;y;w;h" thành 4 góc của một khung chữ nhật.</summary>
+        /// <summary>PhÃ¢n tÃ­ch "x;y;w;h" thÃ nh 4 gÃ³c cá»§a má»™t khung chá»¯ nháº­t.</summary>
         private static List<Point_xy> ParseBoundingBox(string s)
         {
             if (string.IsNullOrWhiteSpace(s)) return null;

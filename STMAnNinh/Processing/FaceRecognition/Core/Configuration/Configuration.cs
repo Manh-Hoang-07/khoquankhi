@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Threading;
 using System.Collections.Generic;
 using System.Data;
@@ -18,7 +18,6 @@ using System.Windows.Forms;
 using System.Xml;
 using AForge.Vision.Motion;
 using Nest;
-using Newtonsoft.Json;
 using Pg;
 using Serilog;
 using SilverSea.Registration;
@@ -58,11 +57,11 @@ namespace STM_AnNinh.Core
         #region database connection info
         // database connection
         public ElasticClient clientES = null;
-        /// <summary>Kết nối CSDL chính và các thao tác trên nó.</summary>
+        /// <summary>Káº¿t ná»‘i CSDL chÃ­nh vÃ  cÃ¡c thao tÃ¡c trÃªn nÃ³.</summary>
         public AppDatabase Database;
         public Db db { get { return Database != null ? Database.Connection : null; } }
         Repositories repo;
-        /// <summary>CÃ¡c repository (nhÃ¢n viÃªn, xe, Ä‘iá»ƒm giÃ¡m sÃ¡t, nháº­t kÃ½, ngÆ°á»i dÃ¹ng/vai trÃ²) dÃ¹ng chung káº¿t ná»‘i chÃ­nh.</summary>
+        /// <summary>CÃƒÂ¡c repository (nhÃƒÂ¢n viÃƒÂªn, xe, Ã„â€˜iÃ¡Â»Æ’m giÃƒÂ¡m sÃƒÂ¡t, nhÃ¡ÂºÂ­t kÃƒÂ½, ngÃ†Â°Ã¡Â»Âi dÃƒÂ¹ng/vai trÃƒÂ²) dÃƒÂ¹ng chung kÃ¡ÂºÂ¿t nÃ¡Â»â€˜i chÃƒÂ­nh.</summary>
         public Repositories Repo { get { return repo ?? (repo = new Repositories(db)); } }
         // ip server computer
         public static string IPMayChu = "192.168.1.1";
@@ -73,7 +72,7 @@ namespace STM_AnNinh.Core
         public static bool nhanDangNhieuKM = true;
 
         // database config
-        public static int databaseType = 0; // không còn dùng (giữ để đọc file database.config cũ); CSDL luôn là PostgreSQL
+        public static int databaseType = 0; // khÃ´ng cÃ²n dÃ¹ng (giá»¯ Ä‘á»ƒ Ä‘á»c file database.config cÅ©); CSDL luÃ´n lÃ  PostgreSQL
         public static string databaseServerName = "Microsoft.Jet.OLEDB.4.0"; // with access database, this is jet engine
         public static string databaseName = Application.StartupPath + "\\RedLightViolation.mdb"; // with access database, this is database path
         public static int databaseAuthentication = 0;
@@ -82,7 +81,7 @@ namespace STM_AnNinh.Core
         public static bool databaseEnableMARS = false;
         //hien thi bang dem nguoc khi khoi dong phan mem
         public static int timeDemNguoc = 20;
-        /// <summary>Cổng web chia sẻ ảnh trên máy chủ ảnh (imageServer.port trong connections.json).</summary>
+        /// <summary>Cá»•ng web chia sáº» áº£nh trÃªn mÃ¡y chá»§ áº£nh (imageServer.port trong connections.json).</summary>
         public static int imageServerPort = 85;
         public static string uriES = "http://127.0.0.1:9200";
         public static string keyES = "";
@@ -147,7 +146,7 @@ namespace STM_AnNinh.Core
         public string apiVuKhiKey = "";
         public string apiVuKhiPath = "";
 
-        // máy chủ SigLIP xác nhận lại khói cháy (AppSigLIP)
+        // mÃ¡y chá»§ SigLIP xÃ¡c nháº­n láº¡i khÃ³i chÃ¡y (AppSigLIP)
         public string apiSigLIPIP = "127.0.0.1";
         public int apiSigLIPPort = 8010;
         public string apiSigLIPKey = "";
@@ -158,21 +157,21 @@ namespace STM_AnNinh.Core
         public string apiBienSoKey = "";
         public string apiBienSoPath = "";
 
-        // AI Người (PAR) — nhận diện toàn thân + đặc trưng, riêng với khuôn mặt và biển số.
-        // AI chỉ trả kết quả JSON về app; app tự ghi Elasticsearch tblpar_yyyy_MM.
+        // AI NgÆ°á»i (PAR) â€” nháº­n diá»‡n toÃ n thÃ¢n + Ä‘áº·c trÆ°ng, riÃªng vá»›i khuÃ´n máº·t vÃ  biá»ƒn sá»‘.
+        // AI chá»‰ tráº£ káº¿t quáº£ JSON vá» app; app tá»± ghi Elasticsearch tblpar_yyyy_MM.
         public string apiParIP = "127.0.0.1";
         public int apiParPort = 88;
         public string apiParKey = "";
         public string apiParPath = "";
 
-        public string ipMayTinh = "127.0.0.1";//mục đích dùng cho 1 số dự án lưu ảnh ở các máy xử lý và chia sẻ hình ảnh qua http
+        public string ipMayTinh = "127.0.0.1";//má»¥c Ä‘Ã­ch dÃ¹ng cho 1 sá»‘ dá»± Ã¡n lÆ°u áº£nh á»Ÿ cÃ¡c mÃ¡y xá»­ lÃ½ vÃ  chia sáº» hÃ¬nh áº£nh qua http
         public bool isSuDungTimerChinhXac = false;
         public bool isTestKhongXoaAnh = false;
-        public int postRestService = 5501;//cổng 5500 đã có chuong trinh khac sử dụng
+        public int postRestService = 5501;//cá»•ng 5500 Ä‘Ã£ cÃ³ chuong trinh khac sá»­ dá»¥ng
         public int gioiHanSoHangDoiGuiDenAi = 3;
         public int gioiHanTongThoiGianNhanDang = 5000;//miligiay
 
-        #region giá trị lưu trong tblOption
+        #region giÃ¡ trá»‹ lÆ°u trong tblOption
 
         public int soBanGhiPhanTrang = 1000;
         public int soKhuonMatPhanTrang = 1000;
@@ -209,13 +208,13 @@ namespace STM_AnNinh.Core
         public int thoiGianHienCanhBaoPopup = 7;//giay
         public bool hienThiPopup = true;
         public bool phatAmThanh = true;
-        public string amThanhCanhBao = ""; // đường dẫn file .wav tự chọn; rỗng = dùng file mặc định trong thư mục sound
+        public string amThanhCanhBao = ""; // Ä‘Æ°á»ng dáº«n file .wav tá»± chá»n; rá»—ng = dÃ¹ng file máº·c Ä‘á»‹nh trong thÆ° má»¥c sound
 
         public double diemDoiChieuGH = 0.50;
         public double diemDoiChieuGH2 = 0.50;
 
         public int ghKetQuaTrongElasticSearch = 500;
-        public int soThangLuuDuLieuFaceSearch = 12;//thông số này liên quan tới dung lượng file database elasticsearch
+        public int soThangLuuDuLieuFaceSearch = 12;//thÃ´ng sá»‘ nÃ y liÃªn quan tá»›i dung lÆ°á»£ng file database elasticsearch
 
         public bool isGomNhomDoiChieuGiong = true;
         public bool isGomNhomDoiChieuKhac = true;
@@ -245,25 +244,25 @@ namespace STM_AnNinh.Core
         #region remember login
         public bool rememberLogin = true;
         public string login = "";
-        public string password = "";   // mật khẩu ghi nhớ: dạng rõ chỉ trong bộ nhớ, trong file được mã hóa DPAPI (LocalSecret)
+        public string password = "";   // máº­t kháº©u ghi nhá»›: dáº¡ng rÃµ chá»‰ trong bá»™ nhá»›, trong file Ä‘Æ°á»£c mÃ£ hÃ³a DPAPI (LocalSecret)
         #endregion
 
-        #region layout hiển thị đơn vị %
+        #region layout hiá»ƒn thá»‹ Ä‘Æ¡n vá»‹ %
         public double rongPanelCamera = 26.43;
         public double caoPanelDoiTuong = 20.11;
         public double rongPanelKhuonMat = 30;
         public double rongPanelBienSo = 30;
         #endregion
 
-        #region thông tin về đơn vị sử dụng
-        public string companyName = "CÔNG TY CỔ PHẦN BIỂN BẠC";
-        public string companyAddress = "15 B19 NGHĨA TÂN, CẦU GIẤY, HÀ NỘI";
+        #region thÃ´ng tin vá» Ä‘Æ¡n vá»‹ sá»­ dá»¥ng
+        public string companyName = "CÃ”NG TY Cá»” PHáº¦N BIá»‚N Báº C";
+        public string companyAddress = "15 B19 NGHÄ¨A TÃ‚N, Cáº¦U GIáº¤Y, HÃ€ Ná»˜I";
         public string companyTel = "";
         public string companyWebsite = "www.bienbacsecurity.com.vn";
         public Image logoCompanyImage = null;
-        // thông tin in trên hóa đơn
-        public string companyNameReport = "CÔNG TY CỔ PHẦN BIỂN BẠC";
-        public string companyAddressReport = "15 B19 NGHĨA TÂN, CẦU GIẤY, HÀ NỘI";
+        // thÃ´ng tin in trÃªn hÃ³a Ä‘Æ¡n
+        public string companyNameReport = "CÃ”NG TY Cá»” PHáº¦N BIá»‚N Báº C";
+        public string companyAddressReport = "15 B19 NGHÄ¨A TÃ‚N, Cáº¦U GIáº¤Y, HÃ€ Ná»˜I";
         #endregion
 
         #region lane setting
@@ -276,14 +275,14 @@ namespace STM_AnNinh.Core
         public string MaDuyNhat_DongCanhBao = "";
         public Int64 IDEvent_DongCanhBao = -1;
 
-        public int bienDoID_GomNhom = 100;//Biên độ ID gom nhóm
+        public int bienDoID_GomNhom = 100;//BiÃªn Ä‘á»™ ID gom nhÃ³m
 
         //phuong trinh duong thang ap dung cho thanh truong phan tram chinh xac
         //thanh truot 50-100 tuong ung nguong 45-90
         public double ptdt_a = 0;
         public double ptdt_b = 0;
 
-        // các AI được bật theo cấu hình camera
+        // cÃ¡c AI Ä‘Æ°á»£c báº­t theo cáº¥u hÃ¬nh camera
         public bool isCoKM = false;
         public bool isCoBS = false;
         public bool isCoDD = false;
@@ -292,7 +291,7 @@ namespace STM_AnNinh.Core
         #endregion
 
         #region Constructor
-        // Designer của Visual Studio cũng chạy hàm khởi tạo này (ngay trong tiến trình của Visual Studio)
+        // Designer cá»§a Visual Studio cÅ©ng cháº¡y hÃ m khá»Ÿi táº¡o nÃ y (ngay trong tiáº¿n trÃ¬nh cá»§a Visual Studio)
         private static bool IsDesignTime
         {
             get
@@ -311,14 +310,14 @@ namespace STM_AnNinh.Core
         {
             if (IsDesignTime)
             {
-                // chỉ tạo đối tượng để form dựng được: không đọc/ghi file cấu hình, không kết nối, không thoát ứng dụng
+                // chá»‰ táº¡o Ä‘á»‘i tÆ°á»£ng Ä‘á»ƒ form dá»±ng Ä‘Æ°á»£c: khÃ´ng Ä‘á»c/ghi file cáº¥u hÃ¬nh, khÃ´ng káº¿t ná»‘i, khÃ´ng thoÃ¡t á»©ng dá»¥ng
                 Database = new AppDatabase(new Db(new PgOptions { Host = databaseServerName, Database = databaseName, Username = databaseUserName, Password = databasePassword }));
                 return;
             }
 
             LoadAppSettingFile();
 
-            // create database connection (cấu hình đã được DatabaseBootstrap kiểm tra trong Program.Main)
+            // create database connection (cáº¥u hÃ¬nh Ä‘Ã£ Ä‘Æ°á»£c DatabaseBootstrap kiá»ƒm tra trong Program.Main)
             ConnectionConfig cc = DatabaseBootstrap.Current;
             Database = new AppDatabase(cc != null
                 ? new Db(cc.ToPgOptions(DatabaseBootstrap.AppName(null)))
@@ -326,15 +325,15 @@ namespace STM_AnNinh.Core
 
             if (!Database.CheckConnection())
             {
-                AppLog.Add(LogType.Error, LogModule.App, "Không kết nối được CSDL PostgreSQL", data: new { dbError = Database.LastError });
+                AppLog.Add(LogType.Error, LogModule.App, "KhÃ´ng káº¿t ná»‘i Ä‘Æ°á»£c CSDL PostgreSQL", data: new { dbError = Database.LastError });
                 frmMessage frm = new frmMessage();
-                frm.Message = "Lỗi kết nối tới CSDL PostgreSQL";
+                frm.Message = "Lá»—i káº¿t ná»‘i tá»›i CSDL PostgreSQL";
                 frm.ShowDialog();
 
                 Application.Exit();
             }
             else
-                NapCauHinhMay();   // trước mọi lần lưu (vd màn đăng nhập), vì file không còn giữ các giá trị này
+                NapCauHinhMay();   // trÆ°á»›c má»i láº§n lÆ°u (vd mÃ n Ä‘Äƒng nháº­p), vÃ¬ file khÃ´ng cÃ²n giá»¯ cÃ¡c giÃ¡ trá»‹ nÃ y
 
             LoadOEMinfo();
 

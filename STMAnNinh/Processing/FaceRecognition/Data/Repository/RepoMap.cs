@@ -1,7 +1,7 @@
 ﻿using System;
-using Newtonsoft.Json;
 using Pg;
 using STM_AnNinh.Models.Domain;
+using STM_AnNinh.Core.Common;
 
 namespace STM_AnNinh.Data.Repository
 {
@@ -57,7 +57,7 @@ namespace STM_AnNinh.Data.Repository
                 IdentityCode = S(n.MaDinhDanh), FullName = S(n.HoTen), BirthYear = S(n.NamSinh), Gender = n.GioiTinh,
                 Phone = S(n.DienThoai), Address = S(n.DiaChi), EmployeeCode = S(n.MaSoNhanVien), Position = S(n.ChucVu),
                 Department = S(n.PhongBan), Unit = S(n.DonVi), Note = S(n.GhiChu), MainFaceImageFile = S(n.FileAnhKhuonMatChinh),
-                FaceInfoJson = JsonConvert.SerializeObject(n.ThongTinKhuonMat, Formatting.Indented),
+                FaceInfoJson = Json.SerializeIndented(n.ThongTinKhuonMat),
                 MatchTrackbarThreshold = n.NguongChonTrackbarDoiChieu, MatchScoreLimit = n.GioiHanDiemDoiChieu,
                 RepeatRecognitionCount = n.SoLanNhanDangLapLai, IsSkipDeviationCompare = n.KhongSoSanhSaiLech,
                 IsLocked = n.IsKhoaNhanVien, IsDoorLimited = n.IsGioiHanMoCua, DoorCameraIndexes = S(n.ListIndexCameraMoCua),

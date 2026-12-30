@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
@@ -21,8 +21,6 @@ using CefSharp.DevTools.SystemInfo;
 using VexTile.ClipperLib;
 using Microsoft.VisualBasic.Devices;
 using Nest;
-using Newtonsoft.Json;
-using RestSharp;
 using SilverSea.Untilities;
 using SilverSea.Video.Tools;
 
@@ -41,13 +39,13 @@ namespace STM_AnNinh.Cameras
 {
     public partial class ucCamera
     {
-        #region Lưu biển số (hàng đợi, màu xe, ElasticSearch, sự kiện)
-        // Cờ 0/1: 1 nghĩa là SaveBSDatabaseWorker đang chạy (hoặc đã claim lượt chạy). Thay cho timer 50 ms
-        // cũ: worker chỉ được kích hoạt khi có item enqueue, và được kích hoạt lại ở RunWorkerCompleted
-        // nếu hàng đợi còn item. Cờ claim đóng khe race giữa IsBusy chuyển trạng thái và enqueue mới tới.
+        #region LÆ°u biá»ƒn sá»‘ (hÃ ng Ä‘á»£i, mÃ u xe, ElasticSearch, sá»± kiá»‡n)
+        // Cá» 0/1: 1 nghÄ©a lÃ  SaveBSDatabaseWorker Ä‘ang cháº¡y (hoáº·c Ä‘Ã£ claim lÆ°á»£t cháº¡y). Thay cho timer 50 ms
+        // cÅ©: worker chá»‰ Ä‘Æ°á»£c kÃ­ch hoáº¡t khi cÃ³ item enqueue, vÃ  Ä‘Æ°á»£c kÃ­ch hoáº¡t láº¡i á»Ÿ RunWorkerCompleted
+        // náº¿u hÃ ng Ä‘á»£i cÃ²n item. Cá» claim Ä‘Ã³ng khe race giá»¯a IsBusy chuyá»ƒn tráº¡ng thÃ¡i vÃ  enqueue má»›i tá»›i.
         private int saveBSWorkerDangChay;
 
-        /// <summary>Khởi động SaveBSDatabaseWorker nếu hàng đợi không rỗng và worker chưa chạy. An toàn gọi từ nhiều luồng.</summary>
+        /// <summary>Khá»Ÿi Ä‘á»™ng SaveBSDatabaseWorker náº¿u hÃ ng Ä‘á»£i khÃ´ng rá»—ng vÃ  worker chÆ°a cháº¡y. An toÃ n gá»i tá»« nhiá»u luá»“ng.</summary>
         private void KichHoatLuuBienSo()
         {
             if (hangDoiLuuES.IsEmpty) return;
@@ -62,10 +60,10 @@ namespace STM_AnNinh.Cameras
             }
             catch (InvalidOperationException)
             {
-                // Worker vừa kết thúc và RunWorkerCompleted chưa kịp reset cờ; handler đó sẽ kích hoạt lại.
+                // Worker vá»«a káº¿t thÃºc vÃ  RunWorkerCompleted chÆ°a ká»‹p reset cá»; handler Ä‘Ã³ sáº½ kÃ­ch hoáº¡t láº¡i.
             }
-            // IsBusy còn true: worker đang chạy, nó sẽ đọc hết hàng đợi trong một lượt; hoặc
-            // RunWorkerCompleted đang đến, nó sẽ kích hoạt lại. Thả cờ để lần enqueue sau thử lại.
+            // IsBusy cÃ²n true: worker Ä‘ang cháº¡y, nÃ³ sáº½ Ä‘á»c háº¿t hÃ ng Ä‘á»£i trong má»™t lÆ°á»£t; hoáº·c
+            // RunWorkerCompleted Ä‘ang Ä‘áº¿n, nÃ³ sáº½ kÃ­ch hoáº¡t láº¡i. Tháº£ cá» Ä‘á»ƒ láº§n enqueue sau thá»­ láº¡i.
             Interlocked.Exchange(ref saveBSWorkerDangChay, 0);
         }
 
@@ -79,7 +77,7 @@ namespace STM_AnNinh.Cameras
         private void SaveBSDatabaseWorker_DoWork(object sender, DoWorkEventArgs e)
         {
             BackgroundWorker worker = sender as BackgroundWorker;
-            // xử lý hết hàng đợi trong một lượt, dừng giữa chừng nếu camera đang tắt
+            // xá»­ lÃ½ háº¿t hÃ ng Ä‘á»£i trong má»™t lÆ°á»£t, dá»«ng giá»¯a chá»«ng náº¿u camera Ä‘ang táº¯t
             ObjectBS_ElasticSearch objectLuuES = null;
             while (!worker.CancellationPending && !prepareToStop && hangDoiLuuES.TryDequeue(out objectLuuES))
             {
@@ -89,7 +87,7 @@ namespace STM_AnNinh.Cameras
                 }
                 catch (Exception ex)
                 {
-                    AppLog.Add(LogType.Error, LogModule.AI, "Lỗi SaveBSDatabaseWorker", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
+                    AppLog.Add(LogType.Error, LogModule.AI, "Lá»—i SaveBSDatabaseWorker", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
                 }
             }
         }
@@ -102,7 +100,7 @@ namespace STM_AnNinh.Cameras
                 {
                     DateTime ngayGio = objectLuuES.ngayGio;
 
-                    #region Đọc các giá trị từ Object ra
+                    #region Äá»c cÃ¡c giÃ¡ trá»‹ tá»« Object ra
                     BienSoLuuES bsLuuES = new BienSoLuuES();
                     bsLuuES.CamID = objectLuuES.CamID;
                     bsLuuES.EventDateTime = ngayGio.ToString("yyyy-MM-dd") + "T" + ngayGio.ToString("HH:mm:ss.fffffff") + "+07:00";
@@ -115,8 +113,8 @@ namespace STM_AnNinh.Cameras
                     bsLuuES.MauXe = objectLuuES.mauXe;
                     bsLuuES.DauXeDuoiXe = objectLuuES.dauduoi;
 
-                    bsLuuES.LogoXe = 0;     // chưa có
-                    bsLuuES.TocDoXe = 0;    // chưa có
+                    bsLuuES.LogoXe = 0;     // chÆ°a cÃ³
+                    bsLuuES.TocDoXe = 0;    // chÆ°a cÃ³
 
                     bsLuuES.PathImageBienSo = objectLuuES.pathImageBienSo;
                     bsLuuES.PathImagePhuongTien = objectLuuES.pathImagePhuongTien;
@@ -130,7 +128,7 @@ namespace STM_AnNinh.Cameras
                     bsLuuES.IsDungDinhDangBS = false;
                     bsLuuES.XacNhanXoa = false;
                     bsLuuES.LyDoBoBienSo = "";
-                    bsLuuES.IsDoiChieuThanhCong = false; // Kiểm tra có trong danh sách ĐEN / VIP
+                    bsLuuES.IsDoiChieuThanhCong = false; // Kiá»ƒm tra cÃ³ trong danh sÃ¡ch ÄEN / VIP
 
                     bsLuuES.IDDoiTuong = 0;
                     bsLuuES.HoTenDoiTuong = "";
@@ -168,7 +166,7 @@ namespace STM_AnNinh.Cameras
 
                     #endregion
 
-                    #region Kiểm tra biển số đen, biển số đặc biệt
+                    #region Kiá»ƒm tra biá»ƒn sá»‘ Ä‘en, biá»ƒn sá»‘ Ä‘áº·c biá»‡t
                     if (bsLuuES.PlateNumber != "" && VehicleService.vehicles.Count > 0)
                     {
                         foreach (Vehicle vehicleCheck in VehicleService.vehicles)
@@ -224,12 +222,12 @@ namespace STM_AnNinh.Cameras
                     }
                     #endregion
 
-                    #region Check biển số lưu
+                    #region Check biá»ƒn sá»‘ lÆ°u
                     bool isLuuBienSo = false;
 
                     if (bsLuuES.PlateNumber == "")
                     {
-                        // Không lưu biển số rỗng
+                        // KhÃ´ng lÆ°u biá»ƒn sá»‘ rá»—ng
                         isLuuBienSo = true;
                         bsLuuES.XacNhanXoa = false;
                         bsLuuES.LyDoBoBienSo = "bien so khong co";
@@ -237,7 +235,7 @@ namespace STM_AnNinh.Cameras
                     }
                     else if (bsLuuES.PlateNumber.Length < 3)
                     {
-                        // Không lưu biển số chỉ có 1, 2 ký tự
+                        // KhÃ´ng lÆ°u biá»ƒn sá»‘ chá»‰ cÃ³ 1, 2 kÃ½ tá»±
                         isLuuBienSo = true;
                         bsLuuES.XacNhanXoa = false;
                         bsLuuES.LyDoBoBienSo = "bien so co do dai < 3";
@@ -250,24 +248,24 @@ namespace STM_AnNinh.Cameras
 
                         if ((DanhSachBienSoOkGanNhat.Count > 0) && (DanhSachBienSoOkGanNhat.ContainsKey(bsLuuES.PlateNumber)))
                         {
-                            // Xe có trong danh sách xe gần nhất => lưu xóa tạm
+                            // Xe cÃ³ trong danh sÃ¡ch xe gáº§n nháº¥t => lÆ°u xÃ³a táº¡m
                             isLuuBienSo = true;
                             bsLuuES.XacNhanXoa = true;
-                            bsLuuES.LyDoBoBienSo = "biển xe lập lại";
-                            //cap nhat ngay giờ mới vào biển số
+                            bsLuuES.LyDoBoBienSo = "biá»ƒn xe láº­p láº¡i";
+                            //cap nhat ngay giá» má»›i vÃ o biá»ƒn sá»‘
                             DanhSachBienSoOkGanNhat[bsLuuES.PlateNumber] = DateTime.Now;
                         }
                         else
                         {
-                            // Danh sách xe gần nhất chưa có gì hoặc xe không có trong danh sách xe gần nhất thì thêm xe vào danh sách
+                            // Danh sÃ¡ch xe gáº§n nháº¥t chÆ°a cÃ³ gÃ¬ hoáº·c xe khÃ´ng cÃ³ trong danh sÃ¡ch xe gáº§n nháº¥t thÃ¬ thÃªm xe vÃ o danh sÃ¡ch
                             DanhSachBienSoOkGanNhat.TryAdd(bsLuuES.PlateNumber, DateTime.Now);
 
                             if (vehicleCheckByFormatLicensePlate == "")
                             {
-                                // nếu không đúng format biển số => lưu xóa tạm
+                                // náº¿u khÃ´ng Ä‘Ãºng format biá»ƒn sá»‘ => lÆ°u xÃ³a táº¡m
                                 isLuuBienSo = true;
                                 bsLuuES.XacNhanXoa = false;
-                                bsLuuES.LyDoBoBienSo = "sai định dạng biển số";
+                                bsLuuES.LyDoBoBienSo = "sai Ä‘á»‹nh dáº¡ng biá»ƒn sá»‘";
                                 isDungFormat_BienSo = false;
                             }
                             else
@@ -284,8 +282,8 @@ namespace STM_AnNinh.Cameras
                                 {
                                     if (bsLuuES.VehicleTypeByAI == "")
                                     {
-                                        // nếu AI không xác định được loại xe thì 
-                                        // coi là đúng format biển số => lưu chính thức
+                                        // náº¿u AI khÃ´ng xÃ¡c Ä‘á»‹nh Ä‘Æ°á»£c loáº¡i xe thÃ¬ 
+                                        // coi lÃ  Ä‘Ãºng format biá»ƒn sá»‘ => lÆ°u chÃ­nh thá»©c
                                         isLuuBienSo = true;
                                         bsLuuES.XacNhanXoa = false;
                                         bsLuuES.LyDoBoBienSo = "";
@@ -293,8 +291,8 @@ namespace STM_AnNinh.Cameras
                                     }
                                     else if (bsLuuES.VehicleTypeByAI == "motor" && vehicleCheckByFormatLicensePlate.Contains("motor"))
                                     {
-                                        // nếu AI xác định là motor và check định dạng biển số có chứa 'motor'
-                                        // thì đúng định dạng xe máy
+                                        // náº¿u AI xÃ¡c Ä‘á»‹nh lÃ  motor vÃ  check Ä‘á»‹nh dáº¡ng biá»ƒn sá»‘ cÃ³ chá»©a 'motor'
+                                        // thÃ¬ Ä‘Ãºng Ä‘á»‹nh dáº¡ng xe mÃ¡y
                                         isLuuBienSo = true;
                                         bsLuuES.XacNhanXoa = false;
                                         bsLuuES.LyDoBoBienSo = "";
@@ -303,8 +301,8 @@ namespace STM_AnNinh.Cameras
                                     else if ((bsLuuES.VehicleTypeByAI == "car" || bsLuuES.VehicleTypeByAI == "truck" || bsLuuES.VehicleTypeByAI == "bus")
                                               && vehicleCheckByFormatLicensePlate.Contains("car"))
                                     {
-                                        // nếu AI xác định là car, truck,  bus và check định dạng biển số có chứa 'car'
-                                        // thì đúng định dạng ô tô
+                                        // náº¿u AI xÃ¡c Ä‘á»‹nh lÃ  car, truck,  bus vÃ  check Ä‘á»‹nh dáº¡ng biá»ƒn sá»‘ cÃ³ chá»©a 'car'
+                                        // thÃ¬ Ä‘Ãºng Ä‘á»‹nh dáº¡ng Ã´ tÃ´
                                         isLuuBienSo = true;
                                         bsLuuES.XacNhanXoa = false;
                                         bsLuuES.LyDoBoBienSo = "";
@@ -312,10 +310,10 @@ namespace STM_AnNinh.Cameras
                                     }
                                     else
                                     {
-                                        // nếu đúng format biển số => lưu chính thức
+                                        // náº¿u Ä‘Ãºng format biá»ƒn sá»‘ => lÆ°u chÃ­nh thá»©c
                                         isLuuBienSo = true;
                                         bsLuuES.XacNhanXoa = false;
-                                        bsLuuES.LyDoBoBienSo = "đúng định dạng biển số, nhưng không khớp với loại phương tiện";
+                                        bsLuuES.LyDoBoBienSo = "Ä‘Ãºng Ä‘á»‹nh dáº¡ng biá»ƒn sá»‘, nhÆ°ng khÃ´ng khá»›p vá»›i loáº¡i phÆ°Æ¡ng tiá»‡n";
                                         isDungFormat_BienSo = true;
                                     }
                                 }
@@ -341,7 +339,7 @@ namespace STM_AnNinh.Cameras
                         LuuBienSoVaoElasticSearch(bsLuuES, ref idElasticBienSo, ngayGio);
 
                         if (string.IsNullOrWhiteSpace(idElasticBienSo))
-                            AppLog.Add(LogType.Error, LogModule.AI, "Chưa có ID ES cho sự kiện biển số", data: new { cameraId = currentCamera.ID });
+                            AppLog.Add(LogType.Error, LogModule.AI, "ChÆ°a cÃ³ ID ES cho sá»± kiá»‡n biá»ƒn sá»‘", data: new { cameraId = currentCamera.ID });
                         else
                             TaoEventRaMainForm(objectLuuES.chiTietJsonBienSoAI, bsLuuES, idElasticBienSo, ngayGio);
                         XepThongBaoBienSo(bsLuuES, ngayGio);
@@ -354,7 +352,7 @@ namespace STM_AnNinh.Cameras
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.AI, "Lỗi LuuThongTinBS", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
+                AppLog.Add(LogType.Error, LogModule.AI, "Lá»—i LuuThongTinBS", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
             }
         }
         private void NhanDangMauXe_DauDuoi(string pathAnhLoaiXe, ref string MauXe, ref string DauXeDuoiXe)
@@ -365,23 +363,12 @@ namespace STM_AnNinh.Cameras
                 DauXeDuoiXe = "";
                 if (pathAnhLoaiXe != "" && File.Exists(pathAnhLoaiXe))
                 {
-                    string diaChiAPI = "http://" + AppState.configs.apiBienSoIP + ":" + AppState.configs.apiBienSoPort.ToString();
-                    var client = new RestSharp.RestClient(diaChiAPI);
-
-                    client.Timeout = 60000;
-                    var request = new RestSharp.RestRequest
-                    {
-                        Resource = "/NhanDangBienSoAI" + (apiIndex + 10).ToString(),
-                        Method = RestSharp.Method.POST
-                    };
                     ThongTinRequestBS ttRequet = new ThongTinRequestBS();
                     ttRequet.fileanh = STM_AnNinh.Integration.Api.AiImage.ForServer(AppState.configs.apiBienSoIP, pathAnhLoaiXe);
 
                     ttRequet.modexuly = 4;
 
-                    request.AddJsonBody(ttRequet);
-
-                    var responseMauXe = client.Execute(request);
+                    var responseMauXe = STM_AnNinh.Integration.Api.AiHttp.PostJson("http://" + AppState.configs.apiBienSoIP + ":" + AppState.configs.apiBienSoPort.ToString(), "/NhanDangBienSoAI" + (apiIndex + 10).ToString(), ttRequet, 60000);
 
                     if (responseMauXe.StatusCode == System.Net.HttpStatusCode.OK)
                     {
@@ -389,12 +376,12 @@ namespace STM_AnNinh.Cameras
 
                         if (retStr != "" && retStr.Length > 3)
                         {
-                            TraLoiFull_AI_BS traLoiFull_AI = JsonConvert.DeserializeObject<TraLoiFull_AI_BS>(retStr);
+                            TraLoiFull_AI_BS traLoiFull_AI = Json.Deserialize<TraLoiFull_AI_BS>(retStr);
                             List<LoaiXeAI> listLoaiXe = traLoiFull_AI.listLoaiXes;
 
                             if (listLoaiXe != null && listLoaiXe.Count > 0)
                             {
-                                // chỉ dùng phần tử đầu tiên
+                                // chá»‰ dÃ¹ng pháº§n tá»­ Ä‘áº§u tiÃªn
                                 MauXe = listLoaiXe[0].mauxe;
                                 DauXeDuoiXe = listLoaiXe[0].dauduoi;
                             }
@@ -404,28 +391,28 @@ namespace STM_AnNinh.Cameras
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.AI, "Lỗi trong NhanDangMauXe_DauDuoi", ex);
+                AppLog.Add(LogType.Error, LogModule.AI, "Lá»—i trong NhanDangMauXe_DauDuoi", ex);
             }
         }
-        /// <summary>Biển số đối chiếu thành công với danh sách biển số cảnh báo: xếp vào hàng đợi gửi thông báo (Email / Zalo / SMS). Không làm chậm luồng lưu biển số.
-        /// Bản đọc lặp (XacNhanXoa) không gửi, giống như không hiện lên màn hình.</summary>
+        /// <summary>Biá»ƒn sá»‘ Ä‘á»‘i chiáº¿u thÃ nh cÃ´ng vá»›i danh sÃ¡ch biá»ƒn sá»‘ cáº£nh bÃ¡o: xáº¿p vÃ o hÃ ng Ä‘á»£i gá»­i thÃ´ng bÃ¡o (Email / Zalo / SMS). KhÃ´ng lÃ m cháº­m luá»“ng lÆ°u biá»ƒn sá»‘.
+        /// Báº£n Ä‘á»c láº·p (XacNhanXoa) khÃ´ng gá»­i, giá»‘ng nhÆ° khÃ´ng hiá»‡n lÃªn mÃ n hÃ¬nh.</summary>
         private void XepThongBaoBienSo(BienSoLuuES biensoluu, DateTime ngayGio)
         {
             if (biensoluu.XacNhanXoa) return;
             if (!biensoluu.IsDoiChieuThanhCong)
             {
-                // popup này giống popup biển số cảnh báo nên ghi rõ vì sao không gửi
+                // popup nÃ y giá»‘ng popup biá»ƒn sá»‘ cáº£nh bÃ¡o nÃªn ghi rÃµ vÃ¬ sao khÃ´ng gá»­i
                 if (!biensoluu.IsDungDinhDangBS && AppState.configs.isCanhBaoFormat)
-                    AppLog.Add(LogType.Info, LogModule.Notify, "Không gửi thông báo: biển số không có trong danh sách cảnh báo (chỉ cảnh báo sai định dạng)", data: new { plate = biensoluu.PlateNumber });
+                    AppLog.Add(LogType.Info, LogModule.Notify, "KhÃ´ng gá»­i thÃ´ng bÃ¡o: biá»ƒn sá»‘ khÃ´ng cÃ³ trong danh sÃ¡ch cáº£nh bÃ¡o (chá»‰ cáº£nh bÃ¡o sai Ä‘á»‹nh dáº¡ng)", data: new { plate = biensoluu.PlateNumber });
                 return;
             }
             if (!StaticPool.isCoBienSo)
             {
-                AppLog.Add(LogType.Warning, LogModule.Notify, "Không gửi thông báo: chức năng biển số đang tắt", data: new { plate = biensoluu.PlateNumber });
+                AppLog.Add(LogType.Warning, LogModule.Notify, "KhÃ´ng gá»­i thÃ´ng bÃ¡o: chá»©c nÄƒng biá»ƒn sá»‘ Ä‘ang táº¯t", data: new { plate = biensoluu.PlateNumber });
                 return;
             }
             string bienSo = biensoluu.PlateNumber, viTri = biensoluu.ViTri, tenDoiTuong = biensoluu.HoTenDoiTuong, donVi = biensoluu.RegDonViCanCanhBao;
-            // gửi ảnh toàn cảnh đã khoanh biển số (như cảnh báo camera AI); chưa vẽ được thì gửi ảnh toàn cảnh gốc
+            // gá»­i áº£nh toÃ n cáº£nh Ä‘Ã£ khoanh biá»ƒn sá»‘ (nhÆ° cáº£nh bÃ¡o camera AI); chÆ°a váº½ Ä‘Æ°á»£c thÃ¬ gá»­i áº£nh toÃ n cáº£nh gá»‘c
             string anh = File.Exists(biensoluu.PathImageToanCanhVeHinh) ? biensoluu.PathImageToanCanhVeHinh : biensoluu.PathImageToanCanh;
             int camId = biensoluu.CamID;
             System.Threading.Tasks.Task.Run(() =>
@@ -442,7 +429,7 @@ namespace STM_AnNinh.Cameras
                 }
                 catch (Exception ex)
                 {
-                    AppLog.Add(LogType.Error, LogModule.AI, "Xếp thông báo biển số", ex);
+                    AppLog.Add(LogType.Error, LogModule.AI, "Xáº¿p thÃ´ng bÃ¡o biá»ƒn sá»‘", ex);
                 }
             });
         }
@@ -498,7 +485,7 @@ namespace STM_AnNinh.Cameras
                 }
 
                 kqBienSo.ChiTietJsonBienSoAI = chiTietJsonBienSoAI;
-                kqBienSo.IsMoCua = false;// kiểm tra đối tượng không có trong danh sách cảnh báo theo nhóm
+                kqBienSo.IsMoCua = false;// kiá»ƒm tra Ä‘á»‘i tÆ°á»£ng khÃ´ng cÃ³ trong danh sÃ¡ch cáº£nh bÃ¡o theo nhÃ³m
                 kqBienSo.DonViTruyTim = biensoluu.DonVi;
                 kqBienSo.GhiChuBienSoDen = biensoluu.GhiChuDoiTuong;
 
@@ -533,15 +520,15 @@ namespace STM_AnNinh.Cameras
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.AI, "Lỗi LuuBienSoLienTuc", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
+                AppLog.Add(LogType.Error, LogModule.AI, "Lá»—i LuuBienSoLienTuc", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
             }
         }
 
-        // Index tháng đã kiểm tra tồn tại: nhớ 10 phút để không hỏi Elasticsearch thêm một lần cho MỖI biển số.
-        // Index bị xóa ngoài phần mềm thì tối đa 10 phút sau sẽ được kiểm tra và tạo lại.
+        // Index thÃ¡ng Ä‘Ã£ kiá»ƒm tra tá»“n táº¡i: nhá»› 10 phÃºt Ä‘á»ƒ khÃ´ng há»i Elasticsearch thÃªm má»™t láº§n cho Má»–I biá»ƒn sá»‘.
+        // Index bá»‹ xÃ³a ngoÃ i pháº§n má»m thÃ¬ tá»‘i Ä‘a 10 phÃºt sau sáº½ Ä‘Æ°á»£c kiá»ƒm tra vÃ  táº¡o láº¡i.
         private static readonly ConcurrentDictionary<string, DateTime> indexESDaKiemTra = new ConcurrentDictionary<string, DateTime>();
 
-        /// <summary>true nếu index đã có (hoặc đã được tạo); false nếu còn chưa có và cần tạo.</summary>
+        /// <summary>true náº¿u index Ä‘Ã£ cÃ³ (hoáº·c Ä‘Ã£ Ä‘Æ°á»£c táº¡o); false náº¿u cÃ²n chÆ°a cÃ³ vÃ  cáº§n táº¡o.</summary>
         private static bool DaKiemTraIndexES(string tenIndex)
         {
             DateTime lanKiemTra;
@@ -567,7 +554,7 @@ namespace STM_AnNinh.Cameras
                     var created = AppState.configs.clientES.Indices.Create(tenBangHangThang, c => c
                          .Map<BienSoLuuES2>(m => m.AutoMap()));
                     if (!created.IsValid && !DaKiemTraIndexES(tenBangHangThang))
-                        throw new InvalidOperationException("Không tạo được index biển số: " + created.DebugInformation);
+                        throw new InvalidOperationException("KhÃ´ng táº¡o Ä‘Æ°á»£c index biá»ƒn sá»‘: " + created.DebugInformation);
                     indexESDaKiemTra[tenBangHangThang] = DateTime.UtcNow;
                 }
 
@@ -577,14 +564,14 @@ namespace STM_AnNinh.Cameras
                 if (!response.IsValid || string.IsNullOrWhiteSpace(response.Id))
                 {
                     indexESDaKiemTra.TryRemove(tenBangHangThang, out _);
-                    throw new InvalidOperationException("Không lưu được biển số vào ES: " + response.DebugInformation);
+                    throw new InvalidOperationException("KhÃ´ng lÆ°u Ä‘Æ°á»£c biá»ƒn sá»‘ vÃ o ES: " + response.DebugInformation);
                 }
                 idElasticBienSo = response.Id;
                 #endregion
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.AI, "Lỗi LuuBienSoLienTuc", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
+                AppLog.Add(LogType.Error, LogModule.AI, "Lá»—i LuuBienSoLienTuc", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
             }
         }
 

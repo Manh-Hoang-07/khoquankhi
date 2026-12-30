@@ -15,7 +15,6 @@ using System.Linq;
 using System.Drawing.Imaging;
 using System.Threading;
 using SilverSea.Video.Tools;
-using RestSharp;
 using VexTile.ClipperLib;
 using System.Timers;
 using Serilog.Core;

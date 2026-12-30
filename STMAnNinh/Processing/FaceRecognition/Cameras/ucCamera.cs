@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
@@ -22,7 +22,6 @@ using VexTile.ClipperLib;
 using Microsoft.VisualBasic.Devices;
 using Nest;
 using Newtonsoft.Json;
-using RestSharp;
 using SilverSea.Untilities;
 using SilverSea.Video.Tools;
 
@@ -50,7 +49,7 @@ namespace STM_AnNinh.Cameras
     public delegate void NhanDangKMCompleteEventHandler(object sender, List<KetQuaObjectAI> listKQKhuonMats);
     public delegate void NhanDangDamDongCompleteEventHandler(object sender, KetQuaObjectAI kqDamDong);
     public delegate void NhanDangVungCamCompleteEventHandler(object sender, KetQuaObjectAI kqVungCam);
-    // Event NhanDangDanhNhauCompleteEvent đã bỏ: không ai subscribe, không ai raise (kiểu dáng nhau chưa có kênh đẩy về MainForm).
+    // Event NhanDangDanhNhauCompleteEvent Ä‘Ã£ bá»: khÃ´ng ai subscribe, khÃ´ng ai raise (kiá»ƒu dÃ¡ng nhau chÆ°a cÃ³ kÃªnh Ä‘áº©y vá» MainForm).
     public delegate void NhanDangKhoiChayCompleteEventHandler(object sender, KetQuaObjectAI kqKhoiChay);
     public delegate void NhanDangKhauTrangKinhRamCompleteEventHandler(object sender, KetQuaObjectAI kqAnNinh);
     public delegate void NhanDangNgaCompleteEventHandler(object sender, KetQuaObjectAI kqNga);
@@ -67,7 +66,7 @@ namespace STM_AnNinh.Cameras
         private string selected_ai = "";
         private HieuUngAI hieuUngAIs = new HieuUngAI();
 
-        /// <summary>Đọc cấu hình AI từ JSON; GPS rỗng/null/sai định dạng thì trả về cấu hình mặc định (không bao giờ null).</summary>
+        /// <summary>Äá»c cáº¥u hÃ¬nh AI tá»« JSON; GPS rá»—ng/null/sai Ä‘á»‹nh dáº¡ng thÃ¬ tráº£ vá» cáº¥u hÃ¬nh máº·c Ä‘á»‹nh (khÃ´ng bao giá» null).</summary>
         private static HieuUngAI DocHieuUngAI(string json)
         {
             try
@@ -84,10 +83,10 @@ namespace STM_AnNinh.Cameras
             return new HieuUngAI();
         }
 
-        private string tenCameras = "Chưa thiết lập";
+        private string tenCameras = "ChÆ°a thiáº¿t láº­p";
         private DiemGS currentDiemGS = new DiemGS();
 
-        /// <summary>Mã điểm giám sát ghi vào sự kiện (point_code) lấy từ điểm giám sát đã gán cho camera; ô "mã điểm GS" trong cài đặt ảnh đã ẩn nên giá trị lưu ở đó thường là 0/-1.</summary>
+        /// <summary>MÃ£ Ä‘iá»ƒm giÃ¡m sÃ¡t ghi vÃ o sá»± kiá»‡n (point_code) láº¥y tá»« Ä‘iá»ƒm giÃ¡m sÃ¡t Ä‘Ã£ gÃ¡n cho camera; Ã´ "mÃ£ Ä‘iá»ƒm GS" trong cÃ i Ä‘áº·t áº£nh Ä‘Ã£ áº©n nÃªn giÃ¡ trá»‹ lÆ°u á»Ÿ Ä‘Ã³ thÆ°á»ng lÃ  0/-1.</summary>
         void DongBoMaDiemGS()
         {
             if (currentDiemGS != null && currentDiemGS.MaSoDiemGS > 0) hieuUngAIs.maSoDiemGS = currentDiemGS.MaSoDiemGS;
@@ -103,7 +102,7 @@ namespace STM_AnNinh.Cameras
         public ConcurrentDictionary<string, string> listFileCoDuLieu_Ngas = new ConcurrentDictionary<string, string>();
         public ConcurrentDictionary<string, string> listFileCoDuLieu_RoiDis = new ConcurrentDictionary<string, string>();
         public ConcurrentDictionary<string, string> listFileCoDuLieu_CamChe = new ConcurrentDictionary<string, string>();
-        // ảnh gốc đã lưu sự kiện khói cháy / vũ khí (original_image_file trỏ tới)
+        // áº£nh gá»‘c Ä‘Ã£ lÆ°u sá»± kiá»‡n khÃ³i chÃ¡y / vÅ© khÃ­ (original_image_file trá» tá»›i)
         private readonly ConcurrentDictionary<string, string> fireWeaponEventFrames = new ConcurrentDictionary<string, string>();
 
         public int indexCamera = -1;
@@ -138,12 +137,12 @@ namespace STM_AnNinh.Cameras
         public ucCamera()
         {
             InitializeComponent();
-            // camera chạy lại sau khi đã đăng nhập, hoặc không mở được, vẫn phải hiện đúng nút
+            // camera cháº¡y láº¡i sau khi Ä‘Ã£ Ä‘Äƒng nháº­p, hoáº·c khÃ´ng má»Ÿ Ä‘Æ°á»£c, váº«n pháº£i hiá»‡n Ä‘Ãºng nÃºt
             UpdateTileButtons(AccessManager.currentUser != null);
         }
 
-        // Vùng PAR là polygon (List<Point_xy>); MotionPolygonPoints cần List<Point>.
-        // Không có vùng hoặc chưa đủ 2 điểm thì trả null để VeNhanhOCamera không vẽ.
+        // VÃ¹ng PAR lÃ  polygon (List<Point_xy>); MotionPolygonPoints cáº§n List<Point>.
+        // KhÃ´ng cÃ³ vÃ¹ng hoáº·c chÆ°a Ä‘á»§ 2 Ä‘iá»ƒm thÃ¬ tráº£ null Ä‘á»ƒ VeNhanhOCamera khÃ´ng váº½.
         private static List<Point> ParPolygonPoints(HieuUngAI hieuUngAI)
         {
             var dau = (hieuUngAI?.PARRegions ?? new List<ObjectPolygon>()).FirstOrDefault();
@@ -155,7 +154,7 @@ namespace STM_AnNinh.Cameras
         }
 
         #region start/stop camera
-        /// <summary>Mô tả lỗi của lần Start() gần nhất, null nếu không có lỗi.</summary>
+        /// <summary>MÃ´ táº£ lá»—i cá»§a láº§n Start() gáº§n nháº¥t, null náº¿u khÃ´ng cÃ³ lá»—i.</summary>
         public string LoiKhoiDong { get; private set; }
         private Label lblLoiKhoiDong;
 
@@ -163,7 +162,7 @@ namespace STM_AnNinh.Cameras
         {
             var com = ex as System.Runtime.InteropServices.COMException;
             if (com != null && com.ErrorCode == unchecked((int)0x80040154)) // REGDB_E_CLASSNOTREG
-                return "Máy chưa cài thư viện phát video (ActiveX) cho kiểu luồng này. Hãy chọn kiểu luồng khác hoặc cài SDK của camera.";
+                return "MÃ¡y chÆ°a cÃ i thÆ° viá»‡n phÃ¡t video (ActiveX) cho kiá»ƒu luá»“ng nÃ y. HÃ£y chá»n kiá»ƒu luá»“ng khÃ¡c hoáº·c cÃ i SDK cá»§a camera.";
             return UserError.Text(ex);
         }
 
@@ -182,31 +181,31 @@ namespace STM_AnNinh.Cameras
             lblLoiKhoiDong.TextAlign = ContentAlignment.MiddleCenter;
             lblLoiKhoiDong.BackColor = Color.Black;
             lblLoiKhoiDong.ForeColor = Color.OrangeRed;
-            lblLoiKhoiDong.Text = "Không mở được camera\n" + LoiKhoiDong;
+            lblLoiKhoiDong.Text = "KhÃ´ng má»Ÿ Ä‘Æ°á»£c camera\n" + LoiKhoiDong;
             panelCamera.Controls.Add(lblLoiKhoiDong);
             lblLoiKhoiDong.BringToFront();
         }
 
-        // Lúc camera bắt đầu phát; nguồn là file video thì dùng để biết lúc phát hiện file đang phát tới giây nào
+        // LÃºc camera báº¯t Ä‘áº§u phÃ¡t; nguá»“n lÃ  file video thÃ¬ dÃ¹ng Ä‘á»ƒ biáº¿t lÃºc phÃ¡t hiá»‡n file Ä‘ang phÃ¡t tá»›i giÃ¢y nÃ o
         private DateTime thoiDiemBatDauPhat = DateTime.Now;
 
         /// <summary>
-        /// Ghi video cảnh báo ra <paramref name="output"/> (không chặn). Camera thật: ghi luồng "Link ghi hình" từ lúc này.
-        /// Camera nguồn là file video: cắt đoạn file đang phát tại <paramref name="eventTime"/>.
-        /// "Link ghi hình" để trống thì lấy theo nguồn camera (<see cref="DefaultRecordingLink"/>).
-        /// Cảnh báo dồn dập, camera mất kết nối...: xem <see cref="STM_AnNinh.Core.Video.AlertVideoRecorder"/>.
+        /// Ghi video cáº£nh bÃ¡o ra <paramref name="output"/> (khÃ´ng cháº·n). Camera tháº­t: ghi luá»“ng "Link ghi hÃ¬nh" tá»« lÃºc nÃ y.
+        /// Camera nguá»“n lÃ  file video: cáº¯t Ä‘oáº¡n file Ä‘ang phÃ¡t táº¡i <paramref name="eventTime"/>.
+        /// "Link ghi hÃ¬nh" Ä‘á»ƒ trá»‘ng thÃ¬ láº¥y theo nguá»“n camera (<see cref="DefaultRecordingLink"/>).
+        /// Cáº£nh bÃ¡o dá»“n dáº­p, camera máº¥t káº¿t ná»‘i...: xem <see cref="STM_AnNinh.Core.Video.AlertVideoRecorder"/>.
         /// </summary>
         private readonly object videoLock = new object();
-        private DateTime videoEventTime = DateTime.MinValue;    // mốc của lần ghi video gần nhất
-        private string videoOutput;                             // file video của lần ghi đó
+        private DateTime videoEventTime = DateTime.MinValue;    // má»‘c cá»§a láº§n ghi video gáº§n nháº¥t
+        private string videoOutput;                             // file video cá»§a láº§n ghi Ä‘Ã³
 
         private void GhiVideoCanhBao(string output, DateTime eventTime)
         {
-            // Tắt ghi video thì dừng ngay, không gọi ffmpeg / không chờ chép file
+            // Táº¯t ghi video thÃ¬ dá»«ng ngay, khÃ´ng gá»i ffmpeg / khÃ´ng chá» chÃ©p file
             if (hieuUngAIs == null || !hieuUngAIs.isGhiVideo)
                 return;
-            // Một khung hình có nhiều đối tượng thì ra nhiều sự kiện cùng mốc thời gian: ghi video một lần rồi chép cho các sự kiện còn lại,
-            // thay vì ghi lại nhiều lần ra các file giống hệt nhau (mỗi lần với luồng thật là một kết nối ffmpeg riêng)
+            // Má»™t khung hÃ¬nh cÃ³ nhiá»u Ä‘á»‘i tÆ°á»£ng thÃ¬ ra nhiá»u sá»± kiá»‡n cÃ¹ng má»‘c thá»i gian: ghi video má»™t láº§n rá»“i chÃ©p cho cÃ¡c sá»± kiá»‡n cÃ²n láº¡i,
+            // thay vÃ¬ ghi láº¡i nhiá»u láº§n ra cÃ¡c file giá»‘ng há»‡t nhau (má»—i láº§n vá»›i luá»“ng tháº­t lÃ  má»™t káº¿t ná»‘i ffmpeg riÃªng)
             string nguon = null;
             lock (videoLock)
             {
@@ -222,12 +221,12 @@ namespace STM_AnNinh.Cameras
             {
                 if (ChepVideoDaGhi(nguon, output))
                     return;
-                // lần ghi đầu không ra file (lỗi / quá hạn): tự ghi
+                // láº§n ghi Ä‘áº§u khÃ´ng ra file (lá»—i / quÃ¡ háº¡n): tá»± ghi
             }
             GhiVideoCanhBaoMoi(output, eventTime);
         }
 
-        /// <summary>Chờ file video của sự kiện cùng khung hình ghi xong rồi chép sang <paramref name="output"/>; false nếu chờ quá hạn.</summary>
+        /// <summary>Chá» file video cá»§a sá»± kiá»‡n cÃ¹ng khung hÃ¬nh ghi xong rá»“i chÃ©p sang <paramref name="output"/>; false náº¿u chá» quÃ¡ háº¡n.</summary>
         private bool ChepVideoDaGhi(string nguon, string output)
         {
             try
@@ -237,7 +236,7 @@ namespace STM_AnNinh.Cameras
                 DateTime hetHan = DateTime.UtcNow.AddSeconds(Math.Max(5, Math.Min(120, hieuUngAIs.recordSeconds)) + 90);
                 while (DateTime.UtcNow < hetHan)
                 {
-                    if (File.Exists(nguon))     // file thật chỉ xuất hiện khi ffmpeg đã ghi xong (đổi tên từ .tmp)
+                    if (File.Exists(nguon))     // file tháº­t chá»‰ xuáº¥t hiá»‡n khi ffmpeg Ä‘Ã£ ghi xong (Ä‘á»•i tÃªn tá»« .tmp)
                     {
                         File.Copy(nguon, output, false);
                         return true;
@@ -247,7 +246,7 @@ namespace STM_AnNinh.Cameras
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Warning, LogModule.Camera, "Không chép được video cảnh báo cùng khung hình", ex);
+                AppLog.Add(LogType.Warning, LogModule.Camera, "KhÃ´ng chÃ©p Ä‘Æ°á»£c video cáº£nh bÃ¡o cÃ¹ng khung hÃ¬nh", ex);
             }
             return false;
         }
@@ -264,8 +263,8 @@ namespace STM_AnNinh.Cameras
         }
 
         /// <summary>
-        /// Link dùng khi camera để trống "Link ghi hình": nguồn là file video thì chính file đó; camera thật thì luồng đang xem trực tiếp,
-        /// không đọc được thì nguồn rtsp đã khai hoặc đường dẫn rtsp mặc định của hãng. "" nếu không suy ra được.
+        /// Link dÃ¹ng khi camera Ä‘á»ƒ trá»‘ng "Link ghi hÃ¬nh": nguá»“n lÃ  file video thÃ¬ chÃ­nh file Ä‘Ã³; camera tháº­t thÃ¬ luá»“ng Ä‘ang xem trá»±c tiáº¿p,
+        /// khÃ´ng Ä‘á»c Ä‘Æ°á»£c thÃ¬ nguá»“n rtsp Ä‘Ã£ khai hoáº·c Ä‘Æ°á»ng dáº«n rtsp máº·c Ä‘á»‹nh cá»§a hÃ£ng. "" náº¿u khÃ´ng suy ra Ä‘Æ°á»£c.
         /// </summary>
         private string DefaultRecordingLink()
         {
@@ -280,7 +279,7 @@ namespace STM_AnNinh.Cameras
                 if (url.StartsWith("rtsp://", StringComparison.OrdinalIgnoreCase) || url.StartsWith("http://", StringComparison.OrdinalIgnoreCase))
                     return WithAccount(url);
 
-            // nguồn chỉ khai IP / tên máy
+            // nguá»“n chá»‰ khai IP / tÃªn mÃ¡y
             if (source.Length == 0 || source.IndexOfAny(new[] { '/', '\\', ' ' }) >= 0) return "";
             string path = DefaultRtspPath(currentCamera.CameraType);
             return path == null ? "" : WithAccount("rtsp://" + source.Split(':')[0] + ":554/" + path);
@@ -302,7 +301,7 @@ namespace STM_AnNinh.Cameras
             }
         }
 
-        // thêm tài khoản của camera vào link nếu link chưa có
+        // thÃªm tÃ i khoáº£n cá»§a camera vÃ o link náº¿u link chÆ°a cÃ³
         private string WithAccount(string url)
         {
             string user = currentCamera.Login ?? "", pass = currentCamera.Password ?? "";
@@ -334,7 +333,7 @@ namespace STM_AnNinh.Cameras
                 {
                     prepareToStop = false;
 
-                    // lấy các setting AI của camera
+                    // láº¥y cÃ¡c setting AI cá»§a camera
                     hieuUngAIs = DocHieuUngAI(currentCamera.GPS);
                     UpdateTileButtons(AccessManager.currentUser != null);
 
@@ -345,7 +344,7 @@ namespace STM_AnNinh.Cameras
                     if (hieuUngAIs.isNDBienSo)
                         AppState.configs.isCoBS = true;
 
-                    // hiển thị vùng cấm
+                    // hiá»ƒn thá»‹ vÃ¹ng cáº¥m
                     if (hieuUngAIs.isVungCam && StaticPool.isCoVungCam)
                     {
                         AppState.configs.isCoDD = true;
@@ -363,8 +362,8 @@ namespace STM_AnNinh.Cameras
                     }
                     else if (hieuUngAIs.isDacTrungNguoi && StaticPool.isCoNguoiPar)
                     {
-                        // Vùng PAR (người toàn thân): ưu tiên thấp nhất, chỉ vẽ khi
-                        // không có vùng cấm / lửa / rời vị trí và đã vẽ vùng PAR.
+                        // VÃ¹ng PAR (ngÆ°á»i toÃ n thÃ¢n): Æ°u tiÃªn tháº¥p nháº¥t, chá»‰ váº½ khi
+                        // khÃ´ng cÃ³ vÃ¹ng cáº¥m / lá»­a / rá»i vá»‹ trÃ­ vÃ  Ä‘Ã£ váº½ vÃ¹ng PAR.
                         currentCamera.MotionPolygonPoints = ParPolygonPoints(hieuUngAIs);
                     }
                     else
@@ -374,19 +373,19 @@ namespace STM_AnNinh.Cameras
                     // start camera
                     currentCamera.CameraError += new CameraErrorEventHandler(camera_CameraError);
                     currentCamera.ShowOverlayFrameRate = true;
-                    // ô nhỏ ở danh sách: vẽ nhanh (nội suy thấp), chỉ ảnh hưởng hình hiển thị, không ảnh hưởng ảnh chụp cho AI
+                    // Ã´ nhá» á»Ÿ danh sÃ¡ch: váº½ nhanh (ná»™i suy tháº¥p), chá»‰ áº£nh hÆ°á»Ÿng hÃ¬nh hiá»ƒn thá»‹, khÃ´ng áº£nh hÆ°á»Ÿng áº£nh chá»¥p cho AI
                     currentCamera.FastRendering = true;
 
                     if (currentCamera.LaneLocation != "")
                         tenCameras = currentCamera.LaneLocation;
 
                     // lay cac thong tin ve diem giam sat
-                    // camera chưa gán điểm giám sát -> GetDiemGiamSatByTenDiemGS trả null, các chỗ dùng currentDiemGS.* sẽ lỗi và bị nuốt (không hiện cảnh báo)
+                    // camera chÆ°a gÃ¡n Ä‘iá»ƒm giÃ¡m sÃ¡t -> GetDiemGiamSatByTenDiemGS tráº£ null, cÃ¡c chá»— dÃ¹ng currentDiemGS.* sáº½ lá»—i vÃ  bá»‹ nuá»‘t (khÃ´ng hiá»‡n cáº£nh bÃ¡o)
                     currentDiemGS = MonitorPointService.diemGSs.GetDiemGiamSatByTenDiemGS(tenCameras) ?? new DiemGS();
                     DongBoMaDiemGS();
 
                     {
-                        // chỉ khi checkbox qua web được tích thì đi qua relay; không tích thì Start() trực tiếp như cũ
+                        // chá»‰ khi checkbox qua web Ä‘Æ°á»£c tÃ­ch thÃ¬ Ä‘i qua relay; khÃ´ng tÃ­ch thÃ¬ Start() trá»±c tiáº¿p nhÆ° cÅ©
                         KhoiDongCamera.Chay(currentCamera, hieuUngAIs != null && hieuUngAIs.isQuaWeb);
                         thoiDiemBatDauPhat = DateTime.Now;
                         if (currentCamera.videoSourcePlayer != null)
@@ -416,7 +415,7 @@ namespace STM_AnNinh.Cameras
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi khởi động camera", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
+                AppLog.Add(LogType.Error, LogModule.Camera, "Lá»—i khá»Ÿi Ä‘á»™ng camera", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
                 LoiKhoiDong = MoTaLoiCamera(ex);
                 HienThiLoiKhoiDong();
             }
@@ -442,16 +441,16 @@ namespace STM_AnNinh.Cameras
                     {
                         if (hieuUngAIs.isVungCam)
                         {
-                            selected_ai += "ĐN,ĐĐ,VC(" + numOfHeadTask + "),";
+                            selected_ai += "ÄN,ÄÄ,VC(" + numOfHeadTask + "),";
                         }
                         else
                         {
-                            selected_ai += "ĐN,ĐĐ(" + numOfHeadTask + "),";
+                            selected_ai += "ÄN,ÄÄ(" + numOfHeadTask + "),";
                         }
                     }
                     if (hieuUngAIs.isVungCam)
                     {
-                        selected_ai += "ĐN,VC(" + numOfHeadTask + "),";
+                        selected_ai += "ÄN,VC(" + numOfHeadTask + "),";
                     }
                 }
                 else
@@ -460,11 +459,11 @@ namespace STM_AnNinh.Cameras
                     {
                         if (hieuUngAIs.isVungCam)
                         {
-                            selected_ai += "ĐĐ,VC(" + numOfHeadTask + "),";
+                            selected_ai += "ÄÄ,VC(" + numOfHeadTask + "),";
                         }
                         else
                         {
-                            selected_ai += "ĐĐ(" + numOfHeadTask + "),";
+                            selected_ai += "ÄÄ(" + numOfHeadTask + "),";
                         }
                     }
                     if (hieuUngAIs.isVungCam)
@@ -478,7 +477,7 @@ namespace STM_AnNinh.Cameras
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi trong get_selected_ai_description", ex);
+                AppLog.Add(LogType.Error, LogModule.Camera, "Lá»—i trong get_selected_ai_description", ex);
             }
             return selected_ai;
         }
@@ -490,15 +489,15 @@ namespace STM_AnNinh.Cameras
             {
                 if (currentCamera != null)
                 {
-                    // đóng phiên chuyển tiếp trước, để trình phát không treo chờ dữ liệu từ camera
+                    // Ä‘Ã³ng phiÃªn chuyá»ƒn tiáº¿p trÆ°á»›c, Ä‘á»ƒ trÃ¬nh phÃ¡t khÃ´ng treo chá» dá»¯ liá»‡u tá»« camera
                     KhoiDongCamera.ChuanBiNgat(currentCamera);
                     currentCamera.SignalToStop();
                 }
             }
             catch (Exception ex)
             {
-                // camera lỗi không được làm đứt chuỗi ngắt / lưu / chạy lại của bên gọi
-                AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi gửi tín hiệu dừng camera", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
+                // camera lá»—i khÃ´ng Ä‘Æ°á»£c lÃ m Ä‘á»©t chuá»—i ngáº¯t / lÆ°u / cháº¡y láº¡i cá»§a bÃªn gá»i
+                AppLog.Add(LogType.Error, LogModule.Camera, "Lá»—i gá»­i tÃ­n hiá»‡u dá»«ng camera", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
             }
         }
 
@@ -517,7 +516,7 @@ namespace STM_AnNinh.Cameras
                         ((Control)currentCamera.videoSourcePlayer).DoubleClick -= new EventHandler(videoSourcePlayer_DoubleClick);
                         this.panelCamera.Controls.Remove((Control)currentCamera.videoSourcePlayer);
                     }
-                    // đóng phiên chuyển tiếp trước khi ngắt luồng
+                    // Ä‘Ã³ng phiÃªn chuyá»ƒn tiáº¿p trÆ°á»›c khi ngáº¯t luá»“ng
                     KhoiDongCamera.ChuanBiNgat(currentCamera);
                     currentCamera.SignalToStop();
                     currentCamera.Stop();
@@ -527,20 +526,20 @@ namespace STM_AnNinh.Cameras
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi dừng camera", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
+                AppLog.Add(LogType.Error, LogModule.Camera, "Lá»—i dá»«ng camera", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
             }
         }
         #endregion
 
-        #region xóa file ảnh an toàn
-        // Ảnh gốc có thể đang được luồng khác giữ/đã ở trạng thái chờ xóa -> Windows trả "Access denied".
-        // Bỏ qua lỗi này (file còn sót sẽ được dọn theo cơ chế xóa dữ liệu định kỳ), không làm hỏng luồng nhận dạng.
+        #region xÃ³a file áº£nh an toÃ n
+        // áº¢nh gá»‘c cÃ³ thá»ƒ Ä‘ang Ä‘Æ°á»£c luá»“ng khÃ¡c giá»¯/Ä‘Ã£ á»Ÿ tráº¡ng thÃ¡i chá» xÃ³a -> Windows tráº£ "Access denied".
+        // Bá» qua lá»—i nÃ y (file cÃ²n sÃ³t sáº½ Ä‘Æ°á»£c dá»n theo cÆ¡ cháº¿ xÃ³a dá»¯ liá»‡u Ä‘á»‹nh ká»³), khÃ´ng lÃ m há»ng luá»“ng nháº­n dáº¡ng.
         private void XoaFileAnToan(string path)
         {
             try
             {
-                // ảnh dùng chung nhiều AI: AI khác không thấy gì cũng không được xóa ảnh mà khói cháy / vũ khí còn chờ AI
-                // hoặc đã có sự kiện. Xét pendingFireFrame trước: lượt khói cháy đánh dấu sự kiện xong mới bỏ cờ chờ
+                // áº£nh dÃ¹ng chung nhiá»u AI: AI khÃ¡c khÃ´ng tháº¥y gÃ¬ cÅ©ng khÃ´ng Ä‘Æ°á»£c xÃ³a áº£nh mÃ  khÃ³i chÃ¡y / vÅ© khÃ­ cÃ²n chá» AI
+                // hoáº·c Ä‘Ã£ cÃ³ sá»± kiá»‡n. XÃ©t pendingFireFrame trÆ°á»›c: lÆ°á»£t khÃ³i chÃ¡y Ä‘Ã¡nh dáº¥u sá»± kiá»‡n xong má»›i bá» cá» chá»
                 if (!string.IsNullOrEmpty(path) && path != pendingFireFrame && !fireWeaponEventFrames.ContainsKey(path) && File.Exists(path))
                     File.Delete(path);
             }
@@ -549,16 +548,16 @@ namespace STM_AnNinh.Cameras
         }
         #endregion
 
-        #region lưu khung hình
-        // SaveCurrentVideoFrame của thư viện nén JPEG ngay trong khóa của trình phát; hàm vẽ (trên luồng giao diện)
-        // cũng chờ khóa đó nên cả giao diện đứng theo. Ở đây chỉ chép khung hình trong khóa (vài ms), nén ở ngoài.
+        #region lÆ°u khung hÃ¬nh
+        // SaveCurrentVideoFrame cá»§a thÆ° viá»‡n nÃ©n JPEG ngay trong khÃ³a cá»§a trÃ¬nh phÃ¡t; hÃ m váº½ (trÃªn luá»“ng giao diá»‡n)
+        // cÅ©ng chá» khÃ³a Ä‘Ã³ nÃªn cáº£ giao diá»‡n Ä‘á»©ng theo. á»ž Ä‘Ã¢y chá»‰ chÃ©p khung hÃ¬nh trong khÃ³a (vÃ i ms), nÃ©n á»Ÿ ngoÃ i.
         private static bool LuuKhungHinh(Camera camera, string duongDan)
         {
             if (!(camera.videoSourcePlayer is SilverSea.Video.Tools.VideoSourcePlayer))
-                return camera.SaveCurrentVideoFrame(duongDan);  // trình phát SDK: giữ cách chụp của thư viện
+                return camera.SaveCurrentVideoFrame(duongDan);  // trÃ¬nh phÃ¡t SDK: giá»¯ cÃ¡ch chá»¥p cá»§a thÆ° viá»‡n
 
-            // GetCurrentVideoFrame2 chép nguyên định dạng điểm ảnh; GetCurrentVideoFrame đổi sang 32 bit ngay trong khóa,
-            // với ảnh 3K/4K mất 55-90 ms và luồng giải mã của camera phải chờ
+            // GetCurrentVideoFrame2 chÃ©p nguyÃªn Ä‘á»‹nh dáº¡ng Ä‘iá»ƒm áº£nh; GetCurrentVideoFrame Ä‘á»•i sang 32 bit ngay trong khÃ³a,
+            // vá»›i áº£nh 3K/4K máº¥t 55-90 ms vÃ  luá»“ng giáº£i mÃ£ cá»§a camera pháº£i chá»
             using (Bitmap khung = camera.GetCurrentVideoFrame2())
             {
                 if (khung == null)
@@ -569,8 +568,8 @@ namespace STM_AnNinh.Cameras
         }
 
         /// <summary>
-        /// Dọn các ảnh chụp đã đủ tuổi: ảnh có dữ liệu nhận dạng thì giữ lại (chỉ bỏ cờ), ảnh không có thì đưa vào hàng đợi xóa.
-        /// Mỗi mục được "nhận" bằng TryRemove trước khi xử lý nên gọi từ nhiều luồng cũng không xử lý trùng.
+        /// Dá»n cÃ¡c áº£nh chá»¥p Ä‘Ã£ Ä‘á»§ tuá»•i: áº£nh cÃ³ dá»¯ liá»‡u nháº­n dáº¡ng thÃ¬ giá»¯ láº¡i (chá»‰ bá» cá»), áº£nh khÃ´ng cÃ³ thÃ¬ Ä‘Æ°a vÃ o hÃ ng Ä‘á»£i xÃ³a.
+        /// Má»—i má»¥c Ä‘Æ°á»£c "nháº­n" báº±ng TryRemove trÆ°á»›c khi xá»­ lÃ½ nÃªn gá»i tá»« nhiá»u luá»“ng cÅ©ng khÃ´ng xá»­ lÃ½ trÃ¹ng.
         /// </summary>
         public void DonFileChoXoa(double tuoiToiThieuGiay)
         {
@@ -584,7 +583,7 @@ namespace STM_AnNinh.Cameras
 
             foreach (FileChoXoa fileChoXoa in listFileChoXoas.Keys)
             {
-                // khói cháy / biển số / ngã còn chờ AI thì chưa xét, để lượt dọn sau
+                // khÃ³i chÃ¡y / biá»ƒn sá»‘ / ngÃ£ cÃ²n chá» AI thÃ¬ chÆ°a xÃ©t, Ä‘á»ƒ lÆ°á»£t dá»n sau
                 if (fileChoXoa.ngaygio > gioiHan || fileChoXoa.fileanh == pendingFireFrame
                     || platePendingFrames.ContainsKey(fileChoXoa.fileanh) || fallPendingFrames.ContainsKey(fileChoXoa.fileanh)
                     || parPendingFrames.ContainsKey(fileChoXoa.fileanh))
@@ -611,7 +610,7 @@ namespace STM_AnNinh.Cameras
             }
         }
 
-        // Mỗi camera chỉ một lượt lưu khung hình cùng lúc: đĩa chậm thì bỏ lượt, không dồn tác vụ giữ ảnh lớn trong RAM
+        // Má»—i camera chá»‰ má»™t lÆ°á»£t lÆ°u khung hÃ¬nh cÃ¹ng lÃºc: Ä‘Ä©a cháº­m thÃ¬ bá» lÆ°á»£t, khÃ´ng dá»“n tÃ¡c vá»¥ giá»¯ áº£nh lá»›n trong RAM
         private int dangLuuKhungHinh = 0;
         private bool LuuKhungHinhCuaCamera(string duongDan)
         {
@@ -631,7 +630,7 @@ namespace STM_AnNinh.Cameras
         #region camera event
         private void camera_CameraError(object sender, string errorString)
         {
-            AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi camera", data: new { cameraId = currentCamera.ID, cameraName = currentCamera.Name, error = errorString });
+            AppLog.Add(LogType.Error, LogModule.Camera, "Lá»—i camera", data: new { cameraId = currentCamera.ID, cameraName = currentCamera.Name, error = errorString });
             try { STM_AnNinh.Core.Monitoring.MachineHealthTracker.CameraError(currentCamera.ID, errorString); } catch { }
         }
 
@@ -699,7 +698,7 @@ namespace STM_AnNinh.Cameras
             {
                 if (hieuUngAIs.BatDauVungCam != hieuUngAIs.KetThucVungCam)
                 {
-                    if (hieuUngAIs.BatDauVungCam > hieuUngAIs.KetThucVungCam) //Từ đêm tới sáng
+                    if (hieuUngAIs.BatDauVungCam > hieuUngAIs.KetThucVungCam) //Tá»« Ä‘Ãªm tá»›i sÃ¡ng
                     {
                         RangeTime range = new RangeTime();
                         range.From = hieuUngAIs.BatDauVungCam;
@@ -770,15 +769,15 @@ namespace STM_AnNinh.Cameras
         {
             if (currentCamera != null && !prepareToStop && !StaticPool.prepareToRestartOrShutdown)
             {
-                // bằng chứng "camera đang hoạt động": có lượt chụp theo nhịp timer = còn nhận được hình
+                // báº±ng chá»©ng "camera Ä‘ang hoáº¡t Ä‘á»™ng": cÃ³ lÆ°á»£t chá»¥p theo nhá»‹p timer = cÃ²n nháº­n Ä‘Æ°á»£c hÃ¬nh
                 try { STM_AnNinh.Core.Monitoring.MachineHealthTracker.FrameReceived(currentCamera.ID); } catch { }
 
-                // chụp + nén ảnh chạy nền: chạy trên luồng giao diện thì chặn việc vẽ mọi ô camera (giật hình ở danh sách).
-                // Chế độ chụp theo chuyển động (laneAnalyze) cũng gọi ChupAnhAsync qua Task.Run như vậy.
-                // Timer không chờ lượt trước xong; giới hạn số lượt đang chạy (ChayLuotChup) để AI chậm không làm dồn hàng nghìn task
+                // chá»¥p + nÃ©n áº£nh cháº¡y ná»n: cháº¡y trÃªn luá»“ng giao diá»‡n thÃ¬ cháº·n viá»‡c váº½ má»i Ã´ camera (giáº­t hÃ¬nh á»Ÿ danh sÃ¡ch).
+                // Cháº¿ Ä‘á»™ chá»¥p theo chuyá»ƒn Ä‘á»™ng (laneAnalyze) cÅ©ng gá»i ChupAnhAsync qua Task.Run nhÆ° váº­y.
+                // Timer khÃ´ng chá» lÆ°á»£t trÆ°á»›c xong; giá»›i háº¡n sá»‘ lÆ°á»£t Ä‘ang cháº¡y (ChayLuotChup) Ä‘á»ƒ AI cháº­m khÃ´ng lÃ m dá»“n hÃ ng nghÃ¬n task
                 ChayLuotChup();
 
-                // cập nhật số task đang xử lý
+                // cáº­p nháº­t sá»‘ task Ä‘ang xá»­ lÃ½
                 if (DateTime.UtcNow.Subtract(lastTimeUpdateAITask).TotalMilliseconds > 1000)
                 {
                     lastTimeUpdateAITask = DateTime.UtcNow;
@@ -861,7 +860,7 @@ namespace STM_AnNinh.Cameras
                 }
                 catch (Exception ex)
                 {
-                    AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi trong backgroundWorkerMotion1_DoWork", ex);
+                    AppLog.Add(LogType.Error, LogModule.Camera, "Lá»—i trong backgroundWorkerMotion1_DoWork", ex);
                 }
                 finally
                 {
@@ -892,7 +891,7 @@ namespace STM_AnNinh.Cameras
         private DateTime lastTimeXuLyVungCam = DateTime.UtcNow;
         private DateTime lastTimeXuLyDanhNhau = DateTime.UtcNow;
         private DateTime lastTimeXuLyChay = DateTime.UtcNow;
-        private int khoiChayDangCho;    // 1 = camera đang có một lượt khói cháy chờ AI trả lời
+        private int khoiChayDangCho;    // 1 = camera Ä‘ang cÃ³ má»™t lÆ°á»£t khÃ³i chÃ¡y chá» AI tráº£ lá»i
         private DateTime lastTimeCoChay = DateTime.UtcNow.AddDays(-1);
         private DateTime lastTimeXuLyVuKhi = DateTime.UtcNow;
         private DateTime lastTimeCoVuKhi = DateTime.UtcNow.AddDays(-1);
@@ -902,12 +901,12 @@ namespace STM_AnNinh.Cameras
         private DateTime lastTimeXuLyPar = DateTime.UtcNow;
         private DateTime lastTimeXuLyCamChe = DateTime.UtcNow;
 
-        /// <summary>Số lượt chụp + nhận dạng tối đa đang chạy cùng lúc của một camera (giống SoTaskAIToiDa bản tham khảo).</summary>
+        /// <summary>Sá»‘ lÆ°á»£t chá»¥p + nháº­n dáº¡ng tá»‘i Ä‘a Ä‘ang cháº¡y cÃ¹ng lÃºc cá»§a má»™t camera (giá»‘ng SoTaskAIToiDa báº£n tham kháº£o).</summary>
         private const int SoLuotChupToiDa = 4;
         private int soLuotChupDangChay;
         private long soLuotChupBoQua;
 
-        /// <summary>Chạy một lượt chụp trên luồng nền; đã đủ SoLuotChupToiDa lượt chưa xong (AI phản hồi chậm) thì bỏ lượt này.</summary>
+        /// <summary>Cháº¡y má»™t lÆ°á»£t chá»¥p trÃªn luá»“ng ná»n; Ä‘Ã£ Ä‘á»§ SoLuotChupToiDa lÆ°á»£t chÆ°a xong (AI pháº£n há»“i cháº­m) thÃ¬ bá» lÆ°á»£t nÃ y.</summary>
         private void ChayLuotChup()
         {
             if (Interlocked.Increment(ref soLuotChupDangChay) > SoLuotChupToiDa)
@@ -915,7 +914,7 @@ namespace STM_AnNinh.Cameras
                 Interlocked.Decrement(ref soLuotChupDangChay);
                 long n = Interlocked.Increment(ref soLuotChupBoQua);
                 if (n == 1 || n % 200 == 0)
-                    AppLog.Add(LogType.Debug, LogModule.Camera, "Bỏ lượt chụp vì các lượt trước chưa xử lý xong", data: new { cameraId = currentCamera.ID, skipped = n, limit = SoLuotChupToiDa });
+                    AppLog.Add(LogType.Debug, LogModule.Camera, "Bá» lÆ°á»£t chá»¥p vÃ¬ cÃ¡c lÆ°á»£t trÆ°á»›c chÆ°a xá»­ lÃ½ xong", data: new { cameraId = currentCamera.ID, skipped = n, limit = SoLuotChupToiDa });
                 return;
             }
             Task.Run(async () =>
@@ -942,7 +941,7 @@ namespace STM_AnNinh.Cameras
                     {
                         if (currentCamera.GPS != "" && !AppState.configs.isKichHienThongTinBS && !AppState.configs.isTamDungXuLyDoMoDSKhuonMatCanhBao)
                         {
-                            #region Kiểm tra xem camera đang được chọn sử dụng AI nào và check thời gian chụp gần nhất
+                            #region Kiá»ƒm tra xem camera Ä‘ang Ä‘Æ°á»£c chá»n sá»­ dá»¥ng AI nÃ o vÃ  check thá»i gian chá»¥p gáº§n nháº¥t
                             bool isCoChupAnhKM = false;
                             bool isCoChupAnhDD = false;
                             bool isCoChupAnhKC = false;
@@ -973,8 +972,8 @@ namespace STM_AnNinh.Cameras
                                 }
                             }
 
-                            // PAR (người toàn thân): AI riêng, riêng với khuôn mặt và biển số.
-                            // PersonDetection=false trong features.json thì tắt cả máy.
+                            // PAR (ngÆ°á»i toÃ n thÃ¢n): AI riÃªng, riÃªng vá»›i khuÃ´n máº·t vÃ  biá»ƒn sá»‘.
+                            // PersonDetection=false trong features.json thÃ¬ táº¯t cáº£ mÃ¡y.
                             if (hieuUngAIs.isDacTrungNguoi && StaticPool.isCoNguoiPar)
                             {
                                 if (hieuUngAIs.timerDacTrungNguoi == 0 || DateTime.UtcNow.Subtract(lastTimeXuLyPar).TotalMilliseconds >= hieuUngAIs.timerDacTrungNguoi)
@@ -1031,7 +1030,7 @@ namespace STM_AnNinh.Cameras
                             {
                                 if (DateTime.UtcNow.Subtract(lastTimeXuLyChay).TotalMilliseconds >= hieuUngAIs.timerKhoiChay && DateTime.UtcNow.Subtract(lastTimeCoChay).TotalSeconds >= hieuUngAIs.tgKhoaGiua2CBKhoiChayLienTiep)
                                 {
-                                    // camera đang có lượt khói cháy chờ AI thì bỏ lượt này
+                                    // camera Ä‘ang cÃ³ lÆ°á»£t khÃ³i chÃ¡y chá» AI thÃ¬ bá» lÆ°á»£t nÃ y
                                     if (Volatile.Read(ref khoiChayDangCho) == 0)
                                     {
                                         lastTimeXuLyChay = DateTime.UtcNow;
@@ -1043,7 +1042,7 @@ namespace STM_AnNinh.Cameras
                             {
                                 if (DateTime.UtcNow.Subtract(lastTimeXuLyVuKhi).TotalMilliseconds >= hieuUngAIs.timerVuKhi && DateTime.UtcNow.Subtract(lastTimeCoVuKhi).TotalSeconds >= hieuUngAIs.tgKhoaGiua2CBVuKhiLienTiep)
                                 {
-                                    // dùng chung service với khói cháy: đang có lượt chờ AI thì để lượt sau
+                                    // dÃ¹ng chung service vá»›i khÃ³i chÃ¡y: Ä‘ang cÃ³ lÆ°á»£t chá» AI thÃ¬ Ä‘á»ƒ lÆ°á»£t sau
                                     if (Volatile.Read(ref khoiChayDangCho) == 0)
                                     {
                                         lastTimeXuLyVuKhi = DateTime.UtcNow;
@@ -1067,8 +1066,8 @@ namespace STM_AnNinh.Cameras
                                     isCoChupAnhRoiDi = true;
                                 }
                             }
-                            // Camera bị che: kiểm tra cục bộ trên khung ảnh, không qua AI; cần đủ
-                            // soFrameHinhLienTiepXacNhanBiChe khung liên tiếp mới báo.
+                            // Camera bá»‹ che: kiá»ƒm tra cá»¥c bá»™ trÃªn khung áº£nh, khÃ´ng qua AI; cáº§n Ä‘á»§
+                            // soFrameHinhLienTiepXacNhanBiChe khung liÃªn tiáº¿p má»›i bÃ¡o.
                             if (hieuUngAIs.isCameraBiChe && StaticPool.isCoCamChe)
                             {
                                 if (hieuUngAIs.timerCameraBiChe == 0 || DateTime.UtcNow.Subtract(lastTimeXuLyCamChe).TotalMilliseconds >= hieuUngAIs.timerCameraBiChe)
@@ -1079,7 +1078,7 @@ namespace STM_AnNinh.Cameras
                             }
                             #endregion
 
-                            // Nếu thỏa mãn điều kiện check có sử dụng AI và thời gian chụp sẽ thực hiện chụp ảnh để đưa vào xử lý AI
+                            // Náº¿u thá»a mÃ£n Ä‘iá»u kiá»‡n check cÃ³ sá»­ dá»¥ng AI vÃ  thá»i gian chá»¥p sáº½ thá»±c hiá»‡n chá»¥p áº£nh Ä‘á»ƒ Ä‘Æ°a vÃ o xá»­ lÃ½ AI
                             if (isCoChupAnhKM || isCoChupAnhDD || isCoChupAnhKC || isCoChupAnhBS || isCoChupAnhVungCam || isCoChupAnhDanhNhau || isCoChupAnhNga || isCoChupAnhRoiDi || isCoChupAnhVK || isCoChupAnhPar || isCoChupAnhCamChe)
                             {
                                 // create image folder
@@ -1090,7 +1089,7 @@ namespace STM_AnNinh.Cameras
                                     anhGoc = imageFolder + "\\" + ngayGio.ToString("HHmmss_fff") + "_KM_Cam" + currentCamera.ID.ToString() + "_View100ID_" + currentCamera.Chanel.ToString() + "_" + hieuUngAIs.maSoDiemGS.ToString() + "_" + hieuUngAIs.maSoHuongGS.ToString() + "BBAI.jpg";
                                 }
 
-                                // Capture ảnh từ video để chờ nhận dạng AI
+                                // Capture áº£nh tá»« video Ä‘á»ƒ chá» nháº­n dáº¡ng AI
                                 bool checkLuuAnhGoc = false;
                                 if (currentCamera.FPS >= 1)
                                     checkLuuAnhGoc = LuuKhungHinhCuaCamera(anhGoc);
@@ -1100,7 +1099,7 @@ namespace STM_AnNinh.Cameras
                                     FileChoXoa fileChoXoa = new FileChoXoa();
                                     fileChoXoa.fileanh = anhGoc;
                                     string anhTC = "";
-                                    //Kiểm tra có camera toàn cảnh thì chụp thêm camera toàn cảnh
+                                    //Kiá»ƒm tra cÃ³ camera toÃ n cáº£nh thÃ¬ chá»¥p thÃªm camera toÃ n cáº£nh
                                     if (hieuUngAIs.indexCamToanCanh >= 0)
                                     {
                                         anhTC = anhGoc + "TC.jpg";
@@ -1131,8 +1130,8 @@ namespace STM_AnNinh.Cameras
                                     }
                                     #endregion
 
-                                    #region khói cháy, vũ khí
-                                    // gửi trước AI biển số / người: đánh dấu pendingFireFrame rồi thì hai AI đó không xóa được ảnh
+                                    #region khÃ³i chÃ¡y, vÅ© khÃ­
+                                    // gá»­i trÆ°á»›c AI biá»ƒn sá»‘ / ngÆ°á»i: Ä‘Ã¡nh dáº¥u pendingFireFrame rá»“i thÃ¬ hai AI Ä‘Ã³ khÃ´ng xÃ³a Ä‘Æ°á»£c áº£nh
                                     if (isCoChupAnhKC || isCoChupAnhVK)
                                     {
                                         fileChoXoa.isCoNDChay = true;
@@ -1141,11 +1140,11 @@ namespace STM_AnNinh.Cameras
                                         Rectangle[] cacVung;
                                         if (isCoChupAnhKC && hieuUngAIs.chiaNhoKhungHinh)
                                         {
-                                            // chỉ đọc phần đầu file lấy kích thước, không giải mã cả ảnh
+                                            // chá»‰ Ä‘á»c pháº§n Ä‘áº§u file láº¥y kÃ­ch thÆ°á»›c, khÃ´ng giáº£i mÃ£ cáº£ áº£nh
                                             using (var luong = new FileStream(anhGoc, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
                                             using (Image image = Image.FromStream(luong, false, false))
                                             {
-                                                // Lấy thông số width và height
+                                                // Láº¥y thÃ´ng sá»‘ width vÃ  height
                                                 int width = image.Width;
                                                 int height = image.Height;
                                                 cacVung = new Rectangle[]
@@ -1161,7 +1160,7 @@ namespace STM_AnNinh.Cameras
                                         {
                                             cacVung = new Rectangle[] { recGioiHan };
                                         }
-                                        // ảnh gốc dùng chung với AI khác thì không xóa sớm (AI kia còn đọc), để worker dọn file xử lý sau
+                                        // áº£nh gá»‘c dÃ¹ng chung vá»›i AI khÃ¡c thÃ¬ khÃ´ng xÃ³a sá»›m (AI kia cÃ²n Ä‘á»c), Ä‘á»ƒ worker dá»n file xá»­ lÃ½ sau
                                         bool chiCoKhoiChay = !(isCoChupAnhKM || isCoChupAnhBS || isCoChupAnhVungCam || isCoChupAnhDD
                                             || isCoChupAnhRoiDi || isCoChupAnhNga || isCoChupAnhDanhNhau || isCoChupAnhPar || isCoChupAnhCamChe);
                                         GuiNhanDangKhoiChay(anhGoc, ngayGio, cacVung, isCoChupAnhKC && hieuUngAIs.reCheck, hieuUngAIs.gioiHan, chiCoKhoiChay, isCoChupAnhKC, isCoChupAnhVK);
@@ -1189,10 +1188,10 @@ namespace STM_AnNinh.Cameras
                                             }
                                         }
 
-                                        // như khói cháy: ảnh dùng chung với AI khác thì không xóa sớm, để worker dọn file (chừa ảnh có sự kiện)
+                                        // nhÆ° khÃ³i chÃ¡y: áº£nh dÃ¹ng chung vá»›i AI khÃ¡c thÃ¬ khÃ´ng xÃ³a sá»›m, Ä‘á»ƒ worker dá»n file (chá»«a áº£nh cÃ³ sá»± kiá»‡n)
                                         bool plateOnly = !(isCoChupAnhKM || isCoChupAnhKC || isCoChupAnhVK || isCoChupAnhVungCam || isCoChupAnhDD
                                             || isCoChupAnhRoiDi || isCoChupAnhNga || isCoChupAnhDanhNhau || isCoChupAnhPar || isCoChupAnhCamChe);
-#pragma warning disable CS4014 // AI chạy nền có chủ đích: chụp tiếp lượt sau, không chờ kết quả
+#pragma warning disable CS4014 // AI cháº¡y ná»n cÃ³ chá»§ Ä‘Ã­ch: chá»¥p tiáº¿p lÆ°á»£t sau, khÃ´ng chá» káº¿t quáº£
                                         _ = RunAiIfIdleAsync("plate", () => NhanDangBienSo(anhChupYeuCauNDBS, recGioiHan, plateOnly));
 #pragma warning restore CS4014
                                     }
@@ -1214,21 +1213,21 @@ namespace STM_AnNinh.Cameras
 
                                         bool personOnly = !(isCoChupAnhKM || isCoChupAnhBS || isCoChupAnhKC || isCoChupAnhVK
                                             || isCoChupAnhNga || isCoChupAnhDanhNhau || isCoChupAnhPar || isCoChupAnhCamChe);
-#pragma warning disable CS4014 // AI chạy nền có chủ đích: chụp tiếp lượt sau, không chờ kết quả
+#pragma warning disable CS4014 // AI cháº¡y ná»n cÃ³ chá»§ Ä‘Ã­ch: chá»¥p tiáº¿p lÆ°á»£t sau, khÃ´ng chá» káº¿t quáº£
                                         _ = RunAiIfIdleAsync("person", () => NhanDangAINguoi(isCoChupAnhVungCam, isCoChupAnhDD, isCoChupAnhRoiDi, anhGoc, ngayGio, recGioiHan, personOnly));
 #pragma warning restore CS4014
                                     }
                                     #endregion
 
-                                    #region nhận dạng người (PAR)
+                                    #region nháº­n dáº¡ng ngÆ°á»i (PAR)
                                     if (isCoChupAnhPar)
                                     {
                                         Rectangle recGioiHanPar = new Rectangle(0, 0, 0, 0);
                                         if (hieuUngAIs.PARRegions != null && hieuUngAIs.PARRegions.Count > 0
                                             && hieuUngAIs.PARRegions[0].regions != null && hieuUngAIs.PARRegions[0].regions.Count > 0)
                                         {
-                                            // Vùng PAR là polygon: lấy bounding box của vùng đầu tiên làm rec_gh
-                                            // để AI giới hạn vùng quét (giống recGioiHan của biển số).
+                                            // VÃ¹ng PAR lÃ  polygon: láº¥y bounding box cá»§a vÃ¹ng Ä‘áº§u tiÃªn lÃ m rec_gh
+                                            // Ä‘á»ƒ AI giá»›i háº¡n vÃ¹ng quÃ©t (giá»‘ng recGioiHan cá»§a biá»ƒn sá»‘).
                                             var pts = hieuUngAIs.PARRegions[0].regions;
                                             int minX = pts.Min(p => p.x), minY = pts.Min(p => p.y);
                                             recGioiHanPar = new Rectangle(minX, minY,
@@ -1237,41 +1236,41 @@ namespace STM_AnNinh.Cameras
                                         bool parOnly = !(isCoChupAnhKM || isCoChupAnhBS || isCoChupAnhKC || isCoChupAnhVK
                                             || isCoChupAnhVungCam || isCoChupAnhDD || isCoChupAnhRoiDi
                                             || isCoChupAnhNga || isCoChupAnhDanhNhau || isCoChupAnhCamChe);
-#pragma warning disable CS4014 // AI chạy nền có chủ đích: chụp tiếp lượt sau, không chờ kết quả
+#pragma warning disable CS4014 // AI cháº¡y ná»n cÃ³ chá»§ Ä‘Ã­ch: chá»¥p tiáº¿p lÆ°á»£t sau, khÃ´ng chá» káº¿t quáº£
                                         _ = RunAiIfIdleAsync("par", () => NhanDangPar(anhGoc, ngayGio, recGioiHanPar, parOnly));
 #pragma warning restore CS4014
                                     }
                                     #endregion
 
-                                    #region cảnh báo camera bị che (kiểm tra cục bộ)
+                                    #region cáº£nh bÃ¡o camera bá»‹ che (kiá»ƒm tra cá»¥c bá»™)
                                     if (isCoChupAnhCamChe)
                                         await KiemTraCamChe(anhGoc, ngayGio);
                                     #endregion
 
-                                    #region nhận dạng ngã
+                                    #region nháº­n dáº¡ng ngÃ£
                                     if (isCoChupAnhNga)
                                     {
                                         fileChoXoa.isCoNDNga = true;
                                         Rectangle recGioiHan = new Rectangle(0, 0, 0, 0);
 
                                         if (hieuUngAIs.thuatToanNga == 0)
-#pragma warning disable CS4014 // AI chạy nền có chủ đích: chụp tiếp lượt sau, không chờ kết quả
+#pragma warning disable CS4014 // AI cháº¡y ná»n cÃ³ chá»§ Ä‘Ã­ch: chá»¥p tiáº¿p lÆ°á»£t sau, khÃ´ng chá» káº¿t quáº£
                                             _ = RunAiIfIdleAsync("fall", () => nhanDangNga(anhGoc, ngayGio, recGioiHan));
 #pragma warning restore CS4014
                                         else if (hieuUngAIs.thuatToanNga == 1)
-#pragma warning disable CS4014 // AI chạy nền có chủ đích: chụp tiếp lượt sau, không chờ kết quả
+#pragma warning disable CS4014 // AI cháº¡y ná»n cÃ³ chá»§ Ä‘Ã­ch: chá»¥p tiáº¿p lÆ°á»£t sau, khÃ´ng chá» káº¿t quáº£
                                             _ = RunAiIfIdleAsync("fall", () => nhanDangNga_Nguoi_Only(anhGoc, ngayGio, recGioiHan));
 #pragma warning restore CS4014
                                     }
                                     #endregion
 
-                                    // Ở chế độ bình thường, mặc định file ảnh chụp sẽ được xóa đi
-                                    // Ở chế độ test, sẽ không xóa ảnh file ảnh chụp sẽ được lưu lại
-                                    // isTestKhongXoaAnh = false  ===> nghĩa là có thêm ảnh vào hàng đợi để xóa
-                                    // isTestKhongXoaAnh =  true  ===> nghĩa là ko thêm ảnh vào để xóa
+                                    // á»ž cháº¿ Ä‘á»™ bÃ¬nh thÆ°á»ng, máº·c Ä‘á»‹nh file áº£nh chá»¥p sáº½ Ä‘Æ°á»£c xÃ³a Ä‘i
+                                    // á»ž cháº¿ Ä‘á»™ test, sáº½ khÃ´ng xÃ³a áº£nh file áº£nh chá»¥p sáº½ Ä‘Æ°á»£c lÆ°u láº¡i
+                                    // isTestKhongXoaAnh = false  ===> nghÄ©a lÃ  cÃ³ thÃªm áº£nh vÃ o hÃ ng Ä‘á»£i Ä‘á»ƒ xÃ³a
+                                    // isTestKhongXoaAnh =  true  ===> nghÄ©a lÃ  ko thÃªm áº£nh vÃ o Ä‘á»ƒ xÃ³a
                                     if (!AppState.configs.isTestKhongXoaAnh)
                                     {
-                                        // danh sách quá dài (worker dọn bị chậm): dọn bớt các ảnh đã đủ tuổi thay vì bỏ rơi cả danh sách
+                                        // danh sÃ¡ch quÃ¡ dÃ i (worker dá»n bá»‹ cháº­m): dá»n bá»›t cÃ¡c áº£nh Ä‘Ã£ Ä‘á»§ tuá»•i thay vÃ¬ bá» rÆ¡i cáº£ danh sÃ¡ch
                                         if (listFileChoXoas.Count > 1000)
                                         {
                                             DonFileChoXoa(10);
@@ -1281,9 +1280,9 @@ namespace STM_AnNinh.Cameras
                                 }
                                 else
                                 {
-                                    // Lưu ảnh không thành công
+                                    // LÆ°u áº£nh khÃ´ng thÃ nh cÃ´ng
                                     st.Stop();
-                                    AppLog.Add(LogType.Debug, LogModule.Camera, "Chụp ảnh thất bại", data: new { cameraId = currentCamera.ID, cameraName = currentCamera.Name, elapsedMs = st.ElapsedMilliseconds, capturedAt = ngayGio.ToString("dd/MM/yyyy HH:mm:ss.fff") });
+                                    AppLog.Add(LogType.Debug, LogModule.Camera, "Chá»¥p áº£nh tháº¥t báº¡i", data: new { cameraId = currentCamera.ID, cameraName = currentCamera.Name, elapsedMs = st.ElapsedMilliseconds, capturedAt = ngayGio.ToString("dd/MM/yyyy HH:mm:ss.fff") });
                                     st.Restart();
                                 }
                             }
@@ -1295,21 +1294,21 @@ namespace STM_AnNinh.Cameras
                     {
                         ////StaticPool.prepareToRestartOrShutdown = true;
                         ////StaticPool.isRestartAppByError = true;
-                        AppLog.Add(LogType.Info, LogModule.Camera, "Khởi động lại camera vì tổng thời gian nhận dạng vượt giới hạn", data: new { cameraId = currentCamera.ID, cameraName = currentCamera.Name, elapsedMs = st.ElapsedMilliseconds, limit = AppState.configs.gioiHanTongThoiGianNhanDang });
+                        AppLog.Add(LogType.Info, LogModule.Camera, "Khá»Ÿi Ä‘á»™ng láº¡i camera vÃ¬ tá»•ng thá»i gian nháº­n dáº¡ng vÆ°á»£t giá»›i háº¡n", data: new { cameraId = currentCamera.ID, cameraName = currentCamera.Name, elapsedMs = st.ElapsedMilliseconds, limit = AppState.configs.gioiHanTongThoiGianNhanDang });
                         AppState.configs.thoigianTamHoanXuLy = DateTime.Now.AddSeconds(10);
                     }
                     else
-                        AppLog.Add(LogType.Debug, LogModule.Camera, "Xử lý xong lượt chụp", data: new { cameraId = currentCamera.ID, cameraName = currentCamera.Name, elapsedMs = st.ElapsedMilliseconds });
+                        AppLog.Add(LogType.Debug, LogModule.Camera, "Xá»­ lÃ½ xong lÆ°á»£t chá»¥p", data: new { cameraId = currentCamera.ID, cameraName = currentCamera.Name, elapsedMs = st.ElapsedMilliseconds });
                 }
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi ChupAnh", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
+                AppLog.Add(LogType.Error, LogModule.Camera, "Lá»—i ChupAnh", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
             }
         }
         #endregion
 
-        #region thông tin chuyển động ở chân ô camera
+        #region thÃ´ng tin chuyá»ƒn Ä‘á»™ng á»Ÿ chÃ¢n Ã´ camera
         private bool showMotionInfo = true;
         private bool arrangingInfoLabels;
 
@@ -1329,7 +1328,7 @@ namespace STM_AnNinh.Cameras
             ArrangeInfoLabels();
         }
 
-        // DT và M nằm trong pnlInfoText nên không đè lên các nút; thiếu chỗ thì ẩn DT trước để còn thấy M
+        // DT vÃ  M náº±m trong pnlInfoText nÃªn khÃ´ng Ä‘Ã¨ lÃªn cÃ¡c nÃºt; thiáº¿u chá»— thÃ¬ áº©n DT trÆ°á»›c Ä‘á»ƒ cÃ²n tháº¥y M
         private void ArrangeInfoLabels()
         {
             if (arrangingInfoLabels) return;
@@ -1368,12 +1367,12 @@ namespace STM_AnNinh.Cameras
                     {
                         StopAnalyze();
 
-                        // lấy các setting AI của camera
+                        // láº¥y cÃ¡c setting AI cá»§a camera
                         hieuUngAIs = DocHieuUngAI(currentCamera.GPS);
-                        // tích/bỏ tích "lấy luồng qua web" chỉ có tác dụng khi khởi động lại luồng,
-                        // nên khởi động lại ngay thay vì chờ lần bật camera tiếp theo.
-                        // Dựa vào Enable chứ không phải IsRunning: camera lỗi/mất kết nối thì IsRunning
-                        // có thể đang false, nếu kiểm tra như vậy thì Lưu xong vẫn không lên video.
+                        // tÃ­ch/bá» tÃ­ch "láº¥y luá»“ng qua web" chá»‰ cÃ³ tÃ¡c dá»¥ng khi khá»Ÿi Ä‘á»™ng láº¡i luá»“ng,
+                        // nÃªn khá»Ÿi Ä‘á»™ng láº¡i ngay thay vÃ¬ chá» láº§n báº­t camera tiáº¿p theo.
+                        // Dá»±a vÃ o Enable chá»© khÃ´ng pháº£i IsRunning: camera lá»—i/máº¥t káº¿t ná»‘i thÃ¬ IsRunning
+                        // cÃ³ thá»ƒ Ä‘ang false, náº¿u kiá»ƒm tra nhÆ° váº­y thÃ¬ LÆ°u xong váº«n khÃ´ng lÃªn video.
                         if (currentCamera.Enable)
                         {
                             try
@@ -1383,7 +1382,7 @@ namespace STM_AnNinh.Cameras
                             }
                             catch (Exception ex)
                             {
-                                AppLog.Add(LogType.Error, LogModule.Camera, "Khởi động lại camera sau khi đổi cấu hình lỗi", ex, new { cameraId = currentCamera.ID });
+                                AppLog.Add(LogType.Error, LogModule.Camera, "Khá»Ÿi Ä‘á»™ng láº¡i camera sau khi Ä‘á»•i cáº¥u hÃ¬nh lá»—i", ex, new { cameraId = currentCamera.ID });
                             }
                         }
                         UpdateTileButtons(AccessManager.currentUser != null);
@@ -1447,20 +1446,20 @@ namespace STM_AnNinh.Cameras
             }
         }
 
-        #region thêm nhanh biển số / khuôn mặt
-        // camera chưa thiết lập AI (GPS trống) thì không xử lý gì, dù giá trị mặc định của HieuUngAI là bật
+        #region thÃªm nhanh biá»ƒn sá»‘ / khuÃ´n máº·t
+        // camera chÆ°a thiáº¿t láº­p AI (GPS trá»‘ng) thÃ¬ khÃ´ng xá»­ lÃ½ gÃ¬, dÃ¹ giÃ¡ trá»‹ máº·c Ä‘á»‹nh cá»§a HieuUngAI lÃ  báº­t
         private bool CoThemNhanhBienSo { get { return Edition.HasPlate && currentCamera != null && !string.IsNullOrEmpty(currentCamera.GPS) && hieuUngAIs.isNDBienSo; } }
         private bool CoThemNhanhKhuonMat { get { return currentCamera != null && !string.IsNullOrEmpty(currentCamera.GPS) && hieuUngAIs.isNDKhuonMat; } }
 
-        /// <summary>Hai nút ở chân ô camera chỉ hiện khi đã đăng nhập; nút thêm nhanh còn cần camera bật chức năng thêm được.</summary>
+        /// <summary>Hai nÃºt á»Ÿ chÃ¢n Ã´ camera chá»‰ hiá»‡n khi Ä‘Ã£ Ä‘Äƒng nháº­p; nÃºt thÃªm nhanh cÃ²n cáº§n camera báº­t chá»©c nÄƒng thÃªm Ä‘Æ°á»£c.</summary>
         public void UpdateTileButtons(bool loggedIn)
         {
             btnImageSetting.Visible = loggedIn;
             btnQuickAdd.Visible = pnlButtonGap.Visible = loggedIn && (CoThemNhanhBienSo || CoThemNhanhKhuonMat);
-            tipInfo.SetToolTip(btnQuickAdd, StaticPool.language != "en-US" ? "Thêm nhanh từ camera" : "Quick add from camera");
+            tipInfo.SetToolTip(btnQuickAdd, StaticPool.language != "en-US" ? "ThÃªm nhanh tá»« camera" : "Quick add from camera");
         }
 
-        // cùng thông số với NhanDangBienSo (lúc camera tự nhận dạng) để kết quả giống nhau
+        // cÃ¹ng thÃ´ng sá»‘ vá»›i NhanDangBienSo (lÃºc camera tá»± nháº­n dáº¡ng) Ä‘á»ƒ káº¿t quáº£ giá»‘ng nhau
         private PlateRequestOptions ThongSoNhanDangBienSo()
         {
             Rectangle[] vung = currentCamera.GetLPRRectangles();
@@ -1484,13 +1483,13 @@ namespace STM_AnNinh.Cameras
                 {
                     bool en = StaticPool.language == "en-US";
                     MessageBox.Show(AccessManager.currentUser == null
-                        ? (en ? "You are not logged in yet" : "Bạn chưa đăng nhập")
-                        : (en ? "Your account is not authorized to do this" : "Tài khoản của bạn không được quyền thao tác này"),
+                        ? (en ? "You are not logged in yet" : "Báº¡n chÆ°a Ä‘Äƒng nháº­p")
+                        : (en ? "Your account is not authorized to do this" : "TÃ i khoáº£n cá»§a báº¡n khÃ´ng Ä‘Æ°á»£c quyá»n thao tÃ¡c nÃ y"),
                         StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
 
-                // cấu hình có thể được nạp lại (camera dựng lại) khi cửa sổ đang mở: lúc đó chụp trả false
+                // cáº¥u hÃ¬nh cÃ³ thá»ƒ Ä‘Æ°á»£c náº¡p láº¡i (camera dá»±ng láº¡i) khi cá»­a sá»• Ä‘ang má»Ÿ: lÃºc Ä‘Ã³ chá»¥p tráº£ false
                 Func<string, bool> chup = duongDan => !IsDisposed && !prepareToStop && currentCamera.videoSourcePlayer != null
                     && LuuKhungHinh(currentCamera, duongDan);
                 using (var frm = new QuickAddForm("CAM" + (indexCamera + 1), chup, CoThemNhanhBienSo, CoThemNhanhKhuonMat, ThongSoNhanDangBienSo()))
@@ -1498,7 +1497,7 @@ namespace STM_AnNinh.Cameras
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi thêm nhanh từ camera", ex, new { cameraId = currentCamera.ID });
+                AppLog.Add(LogType.Error, LogModule.UI, "Lá»—i thÃªm nhanh tá»« camera", ex, new { cameraId = currentCamera.ID });
             }
         }
         #endregion

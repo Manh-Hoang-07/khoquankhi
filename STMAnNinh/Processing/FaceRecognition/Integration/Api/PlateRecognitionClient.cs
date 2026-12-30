@@ -1,10 +1,9 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Imaging;
 using System.IO;
 using System.Linq;
-using Newtonsoft.Json;
 using STM_AnNinh.Core.Reports;
 using STM_AnNinh.Models.AI;
 using STM_AnNinh.Core.Common;
@@ -13,13 +12,13 @@ using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Integration.Api
 {
-    /// <summary>Một biển số nhận dạng được trong ảnh.</summary>
+    /// <summary>Má»™t biá»ƒn sá»‘ nháº­n dáº¡ng Ä‘Æ°á»£c trong áº£nh.</summary>
     public sealed class RecognizedPlate
     {
         public string Plate = "";
-        /// <summary>0 trắng, 1 xanh, 2 đỏ, 3 vàng.</summary>
+        /// <summary>0 tráº¯ng, 1 xanh, 2 Ä‘á», 3 vÃ ng.</summary>
         public int PlateColor;
-        /// <summary>Loại xe theo AI: motor / car / bus / truck (có thể rỗng).</summary>
+        /// <summary>Loáº¡i xe theo AI: motor / car / bus / truck (cÃ³ thá»ƒ rá»—ng).</summary>
         public string VehicleTypeByAi = "";
         public string VehicleColorByAi = "";
         public float Confidence;
@@ -31,8 +30,8 @@ namespace STM_AnNinh.Integration.Api
     }
 
     /// <summary>
-    /// Thông số gửi server ANPR giống lúc camera tự nhận dạng (vùng, cỡ biển, cổng / luồng AI của camera đó).
-    /// Ảnh không đến từ camera thì không truyền: nhận dạng trên cả ảnh.
+    /// ThÃ´ng sá»‘ gá»­i server ANPR giá»‘ng lÃºc camera tá»± nháº­n dáº¡ng (vÃ¹ng, cá»¡ biá»ƒn, cá»•ng / luá»“ng AI cá»§a camera Ä‘Ã³).
+    /// áº¢nh khÃ´ng Ä‘áº¿n tá»« camera thÃ¬ khÃ´ng truyá»n: nháº­n dáº¡ng trÃªn cáº£ áº£nh.
     /// </summary>
     public sealed class PlateRequestOptions
     {
@@ -43,28 +42,28 @@ namespace STM_AnNinh.Integration.Api
     }
 
     /// <summary>
-    /// Nhận dạng biển số từ một file ảnh bất kỳ bằng server ANPR đang dùng cho camera (POST /NhanDangBienSoAI).
-    /// Ảnh được chép (dạng JPEG) vào thư mục ảnh đăng ký rồi gửi đường dẫn; không ra biển thì gửi lại nội dung ảnh (server ở máy khác).
+    /// Nháº­n dáº¡ng biá»ƒn sá»‘ tá»« má»™t file áº£nh báº¥t ká»³ báº±ng server ANPR Ä‘ang dÃ¹ng cho camera (POST /NhanDangBienSoAI).
+    /// áº¢nh Ä‘Æ°á»£c chÃ©p (dáº¡ng JPEG) vÃ o thÆ° má»¥c áº£nh Ä‘Äƒng kÃ½ rá»“i gá»­i Ä‘Æ°á»ng dáº«n; khÃ´ng ra biá»ƒn thÃ¬ gá»­i láº¡i ná»™i dung áº£nh (server á»Ÿ mÃ¡y khÃ¡c).
     /// </summary>
     public static class PlateRecognitionClient
     {
         public static List<RecognizedPlate> Recognize(string imagePath, PlateRequestOptions options = null)
         {
             if (string.IsNullOrEmpty(AppState.configs.apiBienSoIP))
-                throw new UserMessageException(ReportText.T("Chưa cấu hình địa chỉ server nhận dạng biển số.", "The plate recognition server is not configured."));
+                throw new UserMessageException(ReportText.T("ChÆ°a cáº¥u hÃ¬nh Ä‘á»‹a chá»‰ server nháº­n dáº¡ng biá»ƒn sá»‘.", "The plate recognition server is not configured."));
 
             string sent = PrepareImage(imagePath);
             Size size;
             using (var img = ReportImages.LoadPreferLocal(sent))
             {
-                if (img == null) throw new UserMessageException(ReportText.T("Không đọc được ảnh.", "The image could not be read."));
+                if (img == null) throw new UserMessageException(ReportText.T("KhÃ´ng Ä‘á»c Ä‘Æ°á»£c áº£nh.", "The image could not be read."));
                 size = img.Size;
             }
 
             var body = new ThongTinRequestBS
             {
                 fileanh = sent,
-                // không có thông số camera: cả ảnh là vùng nhận dạng, biển số từ rất nhỏ đến cỡ ảnh
+                // khÃ´ng cÃ³ thÃ´ng sá»‘ camera: cáº£ áº£nh lÃ  vÃ¹ng nháº­n dáº¡ng, biá»ƒn sá»‘ tá»« ráº¥t nhá» Ä‘áº¿n cá»¡ áº£nh
                 rec_gh_x = options == null ? 0 : options.Region.X,
                 rec_gh_y = options == null ? 0 : options.Region.Y,
                 rec_gh_w = options == null ? size.Width : options.Region.Width,
@@ -80,23 +79,19 @@ namespace STM_AnNinh.Integration.Api
             List<RecognizedPlate> found = Send(options, body, sent, size);
             if (found.Count > 0) return found;
 
-            // server nhận dạng ở máy khác thì không đọc được đường dẫn: gửi lại bằng nội dung ảnh
+            // server nháº­n dáº¡ng á»Ÿ mÃ¡y khÃ¡c thÃ¬ khÃ´ng Ä‘á»c Ä‘Æ°á»£c Ä‘Æ°á»ng dáº«n: gá»­i láº¡i báº±ng ná»™i dung áº£nh
             body.fileanh = Convert.ToBase64String(File.ReadAllBytes(sent));
             return Send(options, body, sent, size);
         }
 
-        /// <summary>Một lượt gọi server; body.fileanh là đường dẫn ảnh hoặc nội dung ảnh (base64).</summary>
+        /// <summary>Má»™t lÆ°á»£t gá»i server; body.fileanh lÃ  Ä‘Æ°á»ng dáº«n áº£nh hoáº·c ná»™i dung áº£nh (base64).</summary>
         static List<RecognizedPlate> Send(PlateRequestOptions options, ThongTinRequestBS body, string file, Size size)
         {
             string url = "http://" + AppState.configs.apiBienSoIP + ":" + (AppState.configs.apiBienSoPort + (options == null ? 0 : options.PortOffset));
             string resource = "/NhanDangBienSoAI" + (options == null ? 0 : options.ApiIndex);
-            var client = new RestSharp.RestClient(url);
-            client.Timeout = 60000;
-            var request = new RestSharp.RestRequest { Resource = resource, Method = RestSharp.Method.POST };
-            request.AddJsonBody(body);
-            var response = client.Execute(request);
+            var response = AiHttp.PostJson(url, resource, body, 60000);
             string content = response.Content ?? "";
-            AppLog.Add(LogType.Info, LogModule.AI, "Nhận dạng biển số từ ảnh: server trả lời", data: new
+            AppLog.Add(LogType.Info, LogModule.AI, "Nháº­n dáº¡ng biá»ƒn sá»‘ tá»« áº£nh: server tráº£ lá»i", data: new
             {
                 url = url + resource,
                 file = file,
@@ -108,20 +103,20 @@ namespace STM_AnNinh.Integration.Api
                 response = content.Length > 800 ? content.Substring(0, 800) : content,
             });
             if (response.ErrorException != null)
-                throw new UserMessageException(ReportText.T("Không kết nối được máy chủ nhận dạng biển số. Vui lòng thử lại hoặc báo quản trị viên.", "Cannot reach the plate recognition server. Please try again or contact the administrator."), response.ErrorException);
+                throw new UserMessageException(ReportText.T("KhÃ´ng káº¿t ná»‘i Ä‘Æ°á»£c mÃ¡y chá»§ nháº­n dáº¡ng biá»ƒn sá»‘. Vui lÃ²ng thá»­ láº¡i hoáº·c bÃ¡o quáº£n trá»‹ viÃªn.", "Cannot reach the plate recognition server. Please try again or contact the administrator."), response.ErrorException);
             if (response.StatusCode != System.Net.HttpStatusCode.OK)
-                throw new UserMessageException(ReportText.T("Máy chủ nhận dạng biển số báo lỗi. Vui lòng thử lại hoặc báo quản trị viên.", "The plate recognition server returned an error. Please try again or contact the administrator."),
+                throw new UserMessageException(ReportText.T("MÃ¡y chá»§ nháº­n dáº¡ng biá»ƒn sá»‘ bÃ¡o lá»—i. Vui lÃ²ng thá»­ láº¡i hoáº·c bÃ¡o quáº£n trá»‹ viÃªn.", "The plate recognition server returned an error. Please try again or contact the administrator."),
                     new Exception("HTTP " + (int)response.StatusCode + " " + response.StatusDescription));
 
             return Parse(response.Content);
         }
 
-        /// <summary>Đọc kết quả JSON của server ANPR; biển số trong vùng trước, ngoài vùng sau, bỏ trùng.</summary>
+        /// <summary>Äá»c káº¿t quáº£ JSON cá»§a server ANPR; biá»ƒn sá»‘ trong vÃ¹ng trÆ°á»›c, ngoÃ i vÃ¹ng sau, bá» trÃ¹ng.</summary>
         public static List<RecognizedPlate> Parse(string json)
         {
             var result = new List<RecognizedPlate>();
             if (string.IsNullOrWhiteSpace(json) || json.Length <= 3) return result;
-            var full = JsonConvert.DeserializeObject<TraLoiFull_AI_BS>(json);
+            var full = STM_AnNinh.Core.Common.Json.Deserialize<TraLoiFull_AI_BS>(json);
             if (full == null) return result;
             var vehicles = (full.listLoaiXes ?? new List<LoaiXeAI>()).Concat(full.listLoaiXeNgoaiVungs ?? new List<LoaiXeAI>()).ToList();
             foreach (var bs in (full.listBienSos ?? new List<BienSoAI>()).Concat(full.listBienSoNgoaiVungs ?? new List<BienSoAI>()))
@@ -144,7 +139,7 @@ namespace STM_AnNinh.Integration.Api
             return result;
         }
 
-        /// <summary>Xe chứa tâm biển số (xe nhỏ nhất nếu nhiều xe chồng nhau).</summary>
+        /// <summary>Xe chá»©a tÃ¢m biá»ƒn sá»‘ (xe nhá» nháº¥t náº¿u nhiá»u xe chá»“ng nhau).</summary>
         static LoaiXeAI VehicleOf(Rectangle plate, List<LoaiXeAI> vehicles)
         {
             var c = new Point(plate.X + plate.Width / 2, plate.Y + plate.Height / 2);
@@ -152,7 +147,7 @@ namespace STM_AnNinh.Integration.Api
                            .OrderBy(v => (long)v.rec_w * v.rec_h).FirstOrDefault();
         }
 
-        /// <summary>Chép ảnh (đổi sang JPEG) vào thư mục ảnh đăng ký của hệ thống để server ANPR đọc được.</summary>
+        /// <summary>ChÃ©p áº£nh (Ä‘á»•i sang JPEG) vÃ o thÆ° má»¥c áº£nh Ä‘Äƒng kÃ½ cá»§a há»‡ thá»‘ng Ä‘á»ƒ server ANPR Ä‘á»c Ä‘Æ°á»£c.</summary>
         static string PrepareImage(string imagePath)
         {
             string folder = ImageService.CreateImageFolder_DKXeThang();
@@ -161,7 +156,7 @@ namespace STM_AnNinh.Integration.Api
             string target = Path.Combine(folder, DateTime.Now.ToString("HHmmss_fff") + "_DangKyBienSo.jpg");
             using (var img = ReportImages.LoadPreferLocal(imagePath))
             {
-                if (img == null) throw new UserMessageException(ReportText.T("Không đọc được ảnh: ", "The image could not be read: ") + System.IO.Path.GetFileName(imagePath));
+                if (img == null) throw new UserMessageException(ReportText.T("KhÃ´ng Ä‘á»c Ä‘Æ°á»£c áº£nh: ", "The image could not be read: ") + System.IO.Path.GetFileName(imagePath));
                 using (var bmp = new Bitmap(img.Width, img.Height, PixelFormat.Format24bppRgb))
                 {
                     using (var g = Graphics.FromImage(bmp))

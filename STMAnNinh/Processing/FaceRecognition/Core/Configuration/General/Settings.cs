@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Threading;
 using System.Collections.Generic;
 using System.Data;
@@ -18,7 +18,6 @@ using System.Windows.Forms;
 using System.Xml;
 using AForge.Vision.Motion;
 using Nest;
-using Newtonsoft.Json;
 using Pg;
 using Serilog;
 using SilverSea.Registration;
@@ -35,7 +34,7 @@ namespace STM_AnNinh.Core
     public partial class Configuration
     {
         #region app setting
-        // Đọc appsettings.json (RememberLogin + bản dự phòng) rồi đọc cấu hình của máy xử lý từ CSDL (ưu tiên CSDL).
+        // Äá»c appsettings.json (RememberLogin + báº£n dá»± phÃ²ng) rá»“i Ä‘á»c cáº¥u hÃ¬nh cá»§a mÃ¡y xá»­ lÃ½ tá»« CSDL (Æ°u tiÃªn CSDL).
         public void LoadAppSettingFile()
         {
             DocFileCauHinh();
@@ -44,7 +43,7 @@ namespace STM_AnNinh.Core
 
         void DocFileCauHinh()
         {
-            // luôn bật, không cấu hình được
+            // luÃ´n báº­t, khÃ´ng cáº¥u hÃ¬nh Ä‘Æ°á»£c
             isLockMaxMinProgram = true;
             isKhoiDongLaiPMLuc0Gio = true;
 
@@ -55,14 +54,14 @@ namespace STM_AnNinh.Core
                     ApplyAppSettings(s);
                 else
                 {
-                    AppLog.Add(LogType.Warning, LogModule.App, "Không có file cài đặt, tạo mới (cấu hình máy lấy từ CSDL)", data: new { file = appSettingsFile });
+                    AppLog.Add(LogType.Warning, LogModule.App, "KhÃ´ng cÃ³ file cÃ i Ä‘áº·t, táº¡o má»›i (cáº¥u hÃ¬nh mÃ¡y láº¥y tá»« CSDL)", data: new { file = appSettingsFile });
                     GhiFileCauHinh();
                 }
             }
             catch (Exception ex)
             {
-                // giữ nguyên file để còn sửa tay được; cấu hình máy lấy từ CSDL
-                AppLog.Add(LogType.Error, LogModule.App, "Đọc file cài đặt lỗi", ex, new { file = appSettingsFile });
+                // giá»¯ nguyÃªn file Ä‘á»ƒ cÃ²n sá»­a tay Ä‘Æ°á»£c; cáº¥u hÃ¬nh mÃ¡y láº¥y tá»« CSDL
+                AppLog.Add(LogType.Error, LogModule.App, "Äá»c file cÃ i Ä‘áº·t lá»—i", ex, new { file = appSettingsFile });
             }
         }
 
@@ -70,7 +69,7 @@ namespace STM_AnNinh.Core
         {
             aiMaxRequestsPerServer = s.AiMaxRequestsPerServer > 0 ? s.AiMaxRequestsPerServer : STM_AnNinh.Integration.Api.AiHttp.DefaultMaxRequestsPerServer;
             if (!STM_AnNinh.Integration.Api.AiHttp.ConfigureMaxRequests(aiMaxRequestsPerServer))
-                AppLog.Add(LogType.Warning, LogModule.App, "Thay đổi giới hạn HTTP AI có hiệu lực sau khi khởi động lại");
+                AppLog.Add(LogType.Warning, LogModule.App, "Thay Ä‘á»•i giá»›i háº¡n HTTP AI cÃ³ hiá»‡u lá»±c sau khi khá»Ÿi Ä‘á»™ng láº¡i");
             timerNDKM = s.FaceRecognitionTimer > 0 ? s.FaceRecognitionTimer : 500;
             isNhanDangNhieuKM = s.MultiFaceRecognition;
             hienThiPopup = s.ShowPopup;
@@ -121,7 +120,7 @@ namespace STM_AnNinh.Core
             return new ApiEndpointSettings { Ip = ip ?? "", Port = port, Key = key ?? "", Path = path ?? "" };
         }
 
-        /// <summary>Bản chụp thiết lập hiện tại (để so sánh trước và sau khi sửa, ghi nhật ký).</summary>
+        /// <summary>Báº£n chá»¥p thiáº¿t láº­p hiá»‡n táº¡i (Ä‘á»ƒ so sÃ¡nh trÆ°á»›c vÃ  sau khi sá»­a, ghi nháº­t kÃ½).</summary>
         public AppSettings SnapshotSettings() { return ToAppSettings(); }
 
         AppSettings ToAppSettings()
@@ -168,7 +167,7 @@ namespace STM_AnNinh.Core
             };
         }
 
-        // Ghi appsettings.json và cấu hình / bố cục của máy xử lý lên CSDL
+        // Ghi appsettings.json vÃ  cáº¥u hÃ¬nh / bá»‘ cá»¥c cá»§a mÃ¡y xá»­ lÃ½ lÃªn CSDL
         public void SaveAppSettingFile()
         {
             LuuCauHinhMay();
@@ -184,7 +183,7 @@ namespace STM_AnNinh.Core
             catch (Exception ex)
             {
                 MessageBox.Show(UserError.Text(ex));
-                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong GhiFileCauHinh", ex);
+                AppLog.Add(LogType.Error, LogModule.App, "Lá»—i trong GhiFileCauHinh", ex);
             }
         }
         #endregion

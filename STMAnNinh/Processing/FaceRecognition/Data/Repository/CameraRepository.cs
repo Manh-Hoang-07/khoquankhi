@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Data;
@@ -23,9 +23,9 @@ using STM_AnNinh.Core.Common;
 namespace STM_AnNinh.Data.Repository
 {
     /// <summary>
-    /// Danh sách camera động. Chỉ chứa các camera thật sự được cấu hình (lưu trong DB).
-    /// Chỉ số vượt quá Count trả về camera "trống" (Enable = false, không được lưu) để code cũ
-    /// vốn duyệt cố định 10 camera (cameras[i], i = 0..9) không bị lỗi ngoài phạm vi.
+    /// Danh sÃ¡ch camera Ä‘á»™ng. Chá»‰ chá»©a cÃ¡c camera tháº­t sá»± Ä‘Æ°á»£c cáº¥u hÃ¬nh (lÆ°u trong DB).
+    /// Chá»‰ sá»‘ vÆ°á»£t quÃ¡ Count tráº£ vá» camera "trá»‘ng" (Enable = false, khÃ´ng Ä‘Æ°á»£c lÆ°u) Ä‘á»ƒ code cÅ©
+    /// vá»‘n duyá»‡t cá»‘ Ä‘á»‹nh 10 camera (cameras[i], i = 0..9) khÃ´ng bá»‹ lá»—i ngoÃ i pháº¡m vi.
     /// </summary>
     public class CameraList : IEnumerable<Camera>
     {
@@ -82,16 +82,16 @@ namespace STM_AnNinh.Data.Repository
     }
 
     /// <summary>
-    /// Đọc/ghi cấu hình camera vào PostgreSQL (tbl_cameras),
-    /// theo từng máy (machine_id = idMayTinh). idMayTinh lưu cục bộ trong configFile\machine.config
-    /// (vì phải biết trước khi truy vấn DB).
+    /// Äá»c/ghi cáº¥u hÃ¬nh camera vÃ o PostgreSQL (tbl_cameras),
+    /// theo tá»«ng mÃ¡y (machine_id = idMayTinh). idMayTinh lÆ°u cá»¥c bá»™ trong configFile\machine.config
+    /// (vÃ¬ pháº£i biáº¿t trÆ°á»›c khi truy váº¥n DB).
     /// </summary>
     public static class CameraRepository
     {
 
-        // camera trong bộ nhớ được nạp lúc chưa có key: mật khẩu đang rỗng, lưu lại sẽ xóa mật khẩu trong CSDL
+        // camera trong bá»™ nhá»› Ä‘Æ°á»£c náº¡p lÃºc chÆ°a cÃ³ key: máº­t kháº©u Ä‘ang rá»—ng, lÆ°u láº¡i sáº½ xÃ³a máº­t kháº©u trong CSDL
 
-        // [tên thuộc tính trong XML cũ / json, tên property của Camera]
+        // [tÃªn thuá»™c tÃ­nh trong XML cÅ© / json, tÃªn property cá»§a Camera]
         private static readonly string[][] CameraMap = new string[][]
         {
             new[] {"enable", "Enable"}, new[] {"id", "ID"}, new[] {"name", "Name"},
@@ -134,9 +134,9 @@ namespace STM_AnNinh.Data.Repository
         };
 
 
-        // Bảng tbl_cameras do Database\V001__initial_schema.sql tạo.
+        // Báº£ng tbl_cameras do Database\V001__initial_schema.sql táº¡o.
 
-        #region machine id (lưu cục bộ)
+        #region machine id (lÆ°u cá»¥c bá»™)
         private static string MachineFile(string configDir)
         {
             return Path.Combine(configDir, "machine.config");
@@ -156,7 +156,7 @@ namespace STM_AnNinh.Data.Repository
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.Db, "Lỗi trong LoadMachineId", ex);
+                AppLog.Add(LogType.Error, LogModule.Db, "Lá»—i trong LoadMachineId", ex);
             }
             return 0;
         }
@@ -169,15 +169,15 @@ namespace STM_AnNinh.Data.Repository
         }
         #endregion
 
-        #region đọc
+        #region Ä‘á»c
         static DataTable TryGetTable(Db db, string sql, object param)
         {
             try { return db.GetTable(sql, param); }
             catch { return null; }
         }
 
-        /// <summary>Nạp camera từ DB vào danh sách. Camera đã có trong danh sách được cập nhật tại chỗ (giữ nguyên đối tượng).</summary>
-        /// <param name="displaySlots">Nếu khác null: nhận ô hiển thị cố định (ID camera → display_slot) của các camera có đặt ô.</param>
+        /// <summary>Náº¡p camera tá»« DB vÃ o danh sÃ¡ch. Camera Ä‘Ã£ cÃ³ trong danh sÃ¡ch Ä‘Æ°á»£c cáº­p nháº­t táº¡i chá»— (giá»¯ nguyÃªn Ä‘á»‘i tÆ°á»£ng).</summary>
+        /// <param name="displaySlots">Náº¿u khÃ¡c null: nháº­n Ã´ hiá»ƒn thá»‹ cá»‘ Ä‘á»‹nh (ID camera â†’ display_slot) cá»§a cÃ¡c camera cÃ³ Ä‘áº·t Ã´.</param>
         public static bool LoadCameras(Db db, int machineId, CameraList list, Dictionary<int, int> displaySlots = null)
         {
             DataTable dt = TryGetTable(db, "select * from tbl_cameras where machine_id = @m order by camera_no", new { m = machineId });
@@ -190,7 +190,7 @@ namespace STM_AnNinh.Data.Repository
                 Dictionary<string, string> values = ParseJson(row["settings_json"]);
                 RevealSecrets(db, values, row["id"]);
 
-                // các cột riêng được ưu tiên hơn json
+                // cÃ¡c cá»™t riÃªng Ä‘Æ°á»£c Æ°u tiÃªn hÆ¡n json
                 values["enable"] = Convert.ToBoolean(row["enable"]).ToString();
                 SetIfNotNull(values, "id", row["id"]);
                 SetIfNotNull(values, "name", row["name"]);
@@ -213,14 +213,14 @@ namespace STM_AnNinh.Data.Repository
                 i++;
             }
 
-            // DB có ít camera hơn danh sách trong bộ nhớ
+            // DB cÃ³ Ã­t camera hÆ¡n danh sÃ¡ch trong bá»™ nhá»›
             while (list.Count > i)
                 list.RemoveAt(list.Count - 1);
 
             return true;
         }
 
-        /// <summary>Ghi ô hiển thị của các camera (ID camera → ô, null = tự xếp). Camera không có trong danh sách giữ nguyên.</summary>
+        /// <summary>Ghi Ã´ hiá»ƒn thá»‹ cá»§a cÃ¡c camera (ID camera â†’ Ã´, null = tá»± xáº¿p). Camera khÃ´ng cÃ³ trong danh sÃ¡ch giá»¯ nguyÃªn.</summary>
         public static bool SaveDisplaySlots(Db db, int machineId, IDictionary<int, int?> slots)
         {
             try
@@ -242,8 +242,8 @@ namespace STM_AnNinh.Data.Repository
 #endregion
 #region ghi
         /// <summary>
-        /// Ghi camera của máy này trong một transaction. Camera được cập nhật theo id (Camera.ID) nên id giữ nguyên
-        /// khi lưu lại; camera mới (ID = 0) được DB cấp id và gán lại vào Camera.ID; camera không còn trong danh sách bị xóa.
+        /// Ghi camera cá»§a mÃ¡y nÃ y trong má»™t transaction. Camera Ä‘Æ°á»£c cáº­p nháº­t theo id (Camera.ID) nÃªn id giá»¯ nguyÃªn
+        /// khi lÆ°u láº¡i; camera má»›i (ID = 0) Ä‘Æ°á»£c DB cáº¥p id vÃ  gÃ¡n láº¡i vÃ o Camera.ID; camera khÃ´ng cÃ²n trong danh sÃ¡ch bá»‹ xÃ³a.
         /// </summary>
         public static bool SaveAll(Db db, int machineId, CameraList cameras)
         {
@@ -251,7 +251,7 @@ namespace STM_AnNinh.Data.Repository
             List<int> giu = list.Where(c => c.ID > 0).Select(c => c.ID).ToList();
             if (giu.Count != giu.Distinct().Count())
             {
-                AppLog.Add(LogType.Error, LogModule.Db, "CameraRepository.SaveAll: có nhiều camera cùng ID, không lưu");
+                AppLog.Add(LogType.Error, LogModule.Db, "CameraRepository.SaveAll: cÃ³ nhiá»u camera cÃ¹ng ID, khÃ´ng lÆ°u");
                 return false;
             }
             var idMoi = new int[list.Count];
@@ -260,7 +260,7 @@ namespace STM_AnNinh.Data.Repository
             {
                 db.InTransaction(tx =>
                 {
-                    // giu chỉ gồm số nguyên nên ghép thẳng vào câu lệnh
+                    // giu chá»‰ gá»“m sá»‘ nguyÃªn nÃªn ghÃ©p tháº³ng vÃ o cÃ¢u lá»‡nh
                     tx.Execute("delete from tbl_cameras where machine_id = @m" +
                                (giu.Count > 0 ? " and id not in (" + string.Join(",", giu) + ")" : ""), new { m = machineId });
 
@@ -268,7 +268,7 @@ namespace STM_AnNinh.Data.Repository
                     {
                         Camera cam = list[i];
                         var values = ReadValues(cam, CameraMap);
-                        values.Remove("id"); // id chỉ lưu ở cột
+                        values.Remove("id"); // id chá»‰ lÆ°u á»Ÿ cá»™t
                         ProtectSecrets(db, values);
                         var p = new
                         {
@@ -287,14 +287,14 @@ namespace STM_AnNinh.Data.Repository
                         idMoi[i] = cam.ID;
                         if (cam.ID > 0)
                         {
-                            // đổi mã máy: camera chuyển sang máy mới và giữ id
+                            // Ä‘á»•i mÃ£ mÃ¡y: camera chuyá»ƒn sang mÃ¡y má»›i vÃ  giá»¯ id
                             int n = tx.Execute("update tbl_cameras set machine_id = @m, camera_no = @no, enable = @enable, name = @name, video_source = @src, " +
                                                "camera_type = @ctype, lane_id = @lane, gate_id = @gate, settings_json = @json, updated_at = now() where id = @id", p);
                             if (n == 0)
                             {
                                 tx.Execute("insert into tbl_cameras (id, machine_id, camera_no, enable, name, video_source, camera_type, lane_id, gate_id, settings_json, updated_at) " +
                                            "values (@id, @m, @no, @enable, @name, @src, @ctype, @lane, @gate, @json, now())", p);
-                                // đẩy bộ đếm qua id vừa ghi tay để lần cấp sau không trùng
+                                // Ä‘áº©y bá»™ Ä‘áº¿m qua id vá»«a ghi tay Ä‘á»ƒ láº§n cáº¥p sau khÃ´ng trÃ¹ng
                                 tx.Execute("select setval(s, greatest(@id, pg_sequence_last_value(s::regclass))) from (select pg_get_serial_sequence('tbl_cameras', 'id') as s) t", p);
                             }
                         }
@@ -309,7 +309,7 @@ namespace STM_AnNinh.Data.Repository
             catch (SecretKeyException ex)
             {
                 AppLog.Add(LogType.Error, LogModule.Db, "CameraRepository.SaveAll", ex);
-                STM_AnNinh.Core.Common.ErrorReporter.Show("Chưa lưu được camera. " + UserError.Text(ex));
+                STM_AnNinh.Core.Common.ErrorReporter.Show("ChÆ°a lÆ°u Ä‘Æ°á»£c camera. " + UserError.Text(ex));
                 return false;
             }
             catch (Exception ex)
@@ -318,15 +318,15 @@ namespace STM_AnNinh.Data.Repository
                 return false;
             }
 
-            // chỉ gán sau khi giao dịch thành công
+            // chá»‰ gÃ¡n sau khi giao dá»‹ch thÃ nh cÃ´ng
             for (int i = 0; i < list.Count; i++)
                 list[i].ID = idMoi[i];
             return true;
         }
         #endregion
 
-        #region giá trị mật
-        // Trong settings_json: "password" và "linkGhiHinh" (rtsp://user:pass@...) nằm trong chuỗi JSON của khóa "gps".
+        #region giÃ¡ trá»‹ máº­t
+        // Trong settings_json: "password" vÃ  "linkGhiHinh" (rtsp://user:pass@...) náº±m trong chuá»—i JSON cá»§a khÃ³a "gps".
         const string PasswordKey = "password", AiSettingsKey = "gps", RecordingLinkKey = "linkGhiHinh";
 
         static void ProtectSecrets(Db db, Dictionary<string, string> values)
@@ -341,8 +341,8 @@ namespace STM_AnNinh.Data.Repository
         {
             string password = Get(values, PasswordKey);
             if (!string.IsNullOrEmpty(password))
-                values[PasswordKey] = DbSecrets.RevealOrEmpty(password, "mật khẩu camera " + cameraId);
-            MapRecordingLink(values, link => DbSecrets.RevealOrEmpty(link, "link ghi hình camera " + cameraId));
+                values[PasswordKey] = DbSecrets.RevealOrEmpty(password, "máº­t kháº©u camera " + cameraId);
+            MapRecordingLink(values, link => DbSecrets.RevealOrEmpty(link, "link ghi hÃ¬nh camera " + cameraId));
         }
 
         static void MapRecordingLink(Dictionary<string, string> values, Func<string, string> map)
@@ -353,7 +353,7 @@ namespace STM_AnNinh.Data.Repository
             try { ai = JObject.Parse(json); }
             catch (JsonReaderException)
             {
-                // không đọc được thì không biết có link hay không
+                // khÃ´ng Ä‘á»c Ä‘Æ°á»£c thÃ¬ khÃ´ng biáº¿t cÃ³ link hay khÃ´ng
                 if (json.IndexOf(RecordingLinkKey, StringComparison.OrdinalIgnoreCase) >= 0) values[AiSettingsKey] = "";
                 return;
             }
@@ -364,8 +364,8 @@ namespace STM_AnNinh.Data.Repository
         }
         #endregion
 
-        #region bản sao cấu hình
-        /// <summary>Tạo camera mới (chưa kết nối) mang cấu hình của camera nguồn, để sửa mà không đụng camera đang chạy.</summary>
+        #region báº£n sao cáº¥u hÃ¬nh
+        /// <summary>Táº¡o camera má»›i (chÆ°a káº¿t ná»‘i) mang cáº¥u hÃ¬nh cá»§a camera nguá»“n, Ä‘á»ƒ sá»­a mÃ  khÃ´ng Ä‘á»¥ng camera Ä‘ang cháº¡y.</summary>
         public static Camera TaoBanSao(Camera nguon)
         {
             var banSao = new Camera();
@@ -373,14 +373,14 @@ namespace STM_AnNinh.Data.Repository
             return banSao;
         }
 
-        /// <summary>Chép các thuộc tính được lưu trong DB (CameraMap) từ nguon sang dich.</summary>
+        /// <summary>ChÃ©p cÃ¡c thuá»™c tÃ­nh Ä‘Æ°á»£c lÆ°u trong DB (CameraMap) tá»« nguon sang dich.</summary>
         public static void ChepCauHinh(Camera nguon, Camera dich)
         {
             ApplyValues(dich, CameraMap, ReadValues(nguon, CameraMap));
         }
         #endregion
 
-        #region chuyển đổi giá trị
+        #region chuyá»ƒn Ä‘á»•i giÃ¡ trá»‹
         private static Dictionary<string, string> ReadValues(object obj, string[][] map)
         {
             var d = new Dictionary<string, string>();
@@ -398,7 +398,7 @@ namespace STM_AnNinh.Data.Repository
                 }
                 catch (Exception ex)
                 {
-                    AppLog.Add(LogType.Error, LogModule.Db, "Đọc thuộc tính camera lỗi", ex, new { property = m[1] });
+                    AppLog.Add(LogType.Error, LogModule.Db, "Äá»c thuá»™c tÃ­nh camera lá»—i", ex, new { property = m[1] });
                 }
             }
             return d;
@@ -423,7 +423,7 @@ namespace STM_AnNinh.Data.Repository
                 }
                 catch (Exception ex)
                 {
-                    AppLog.Add(LogType.Error, LogModule.Db, "Gán thuộc tính camera lỗi", ex, new { property = m[1], value = s });
+                    AppLog.Add(LogType.Error, LogModule.Db, "GÃ¡n thuá»™c tÃ­nh camera lá»—i", ex, new { property = m[1], value = s });
                 }
             }
         }
@@ -473,7 +473,7 @@ namespace STM_AnNinh.Data.Repository
             }
             catch (FormatException)
             {
-                // file XML cũ có thể ghi số thực theo culture của máy (vd "0,5")
+                // file XML cÅ© cÃ³ thá»ƒ ghi sá»‘ thá»±c theo culture cá»§a mÃ¡y (vd "0,5")
                 return Convert.ChangeType(s, t, CultureInfo.CurrentCulture);
             }
         }
@@ -483,7 +483,7 @@ namespace STM_AnNinh.Data.Repository
             string s = (json == null || json is DBNull) ? null : json.ToString();
             if (string.IsNullOrWhiteSpace(s))
                 return new Dictionary<string, string>();
-            return JsonConvert.DeserializeObject<Dictionary<string, string>>(s) ?? new Dictionary<string, string>();
+            return Json.Deserialize<Dictionary<string, string>>(s) ?? new Dictionary<string, string>();
         }
 
         private static void SetIfNotNull(Dictionary<string, string> d, string key, object v)

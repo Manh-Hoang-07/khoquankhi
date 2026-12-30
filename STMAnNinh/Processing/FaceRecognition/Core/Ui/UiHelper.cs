@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Threading;
 using System.Collections.Generic;
 using System.Data;
@@ -18,7 +18,6 @@ using System.Windows.Forms;
 using System.Xml;
 using AForge.Vision.Motion;
 using Nest;
-using Newtonsoft.Json;
 using Pg;
 using Serilog;
 using SilverSea.Registration;
@@ -32,7 +31,7 @@ namespace STM_AnNinh.Core.Ui
     public static class UiHelper
     {
         #region play sound file
-        /// <summary>File tự chọn trong cấu hình (nếu còn tồn tại) áp dụng cho mọi loại cảnh báo; không thì dùng file mặc định trong thư mục sound.</summary>
+        /// <summary>File tá»± chá»n trong cáº¥u hÃ¬nh (náº¿u cÃ²n tá»“n táº¡i) Ã¡p dá»¥ng cho má»i loáº¡i cáº£nh bÃ¡o; khÃ´ng thÃ¬ dÃ¹ng file máº·c Ä‘á»‹nh trong thÆ° má»¥c sound.</summary>
         public static string DuongDanAmThanh(string tenFileMacDinh)
         {
             string tuChon = AppState.configs.amThanhCanhBao;
@@ -53,13 +52,13 @@ namespace STM_AnNinh.Core.Ui
                     System.IO.FileInfo fileInfo = new System.IO.FileInfo(alarmFileName);
                     if (fileInfo.Exists && string.Equals(fileInfo.Extension, ".wav", StringComparison.OrdinalIgnoreCase))
                     {
-                        // System.Media.SoundPlayer tự phát ở luồng riêng nên gọi từ luồng nền (Task.Run) vẫn nghe được; giữ tham chiếu để không bị thu dọn khi đang phát
+                        // System.Media.SoundPlayer tá»± phÃ¡t á»Ÿ luá»“ng riÃªng nÃªn gá»i tá»« luá»“ng ná»n (Task.Run) váº«n nghe Ä‘Æ°á»£c; giá»¯ tham chiáº¿u Ä‘á»ƒ khÃ´ng bá»‹ thu dá»n khi Ä‘ang phÃ¡t
                         var player = new System.Media.SoundPlayer(alarmFileName);
                         lock (soundLock) { dangPhat?.Stop(); dangPhat = player; }
                         player.Play();
                     }
                     else
-                        AppLog.Add(LogType.Warning, LogModule.App, "Không phát được âm thanh cảnh báo: thiếu file hoặc không phải .wav", null, new { file = alarmFileName });
+                        AppLog.Add(LogType.Warning, LogModule.App, "KhÃ´ng phÃ¡t Ä‘Æ°á»£c Ã¢m thanh cáº£nh bÃ¡o: thiáº¿u file hoáº·c khÃ´ng pháº£i .wav", null, new { file = alarmFileName });
                 }
             }
             catch (Exception ex)
@@ -82,7 +81,7 @@ namespace STM_AnNinh.Core.Ui
                 }
                 else
                 {
-                    // trước đây duyệt toàn bộ thuộc tính của control mỗi lần gán (hàng trăm thuộc tính) -> nhớ sẵn theo (kiểu, tên)
+                    // trÆ°á»›c Ä‘Ã¢y duyá»‡t toÃ n bá»™ thuá»™c tÃ­nh cá»§a control má»—i láº§n gÃ¡n (hÃ ng trÄƒm thuá»™c tÃ­nh) -> nhá»› sáºµn theo (kiá»ƒu, tÃªn)
                     PropertyInfo p = thuocTinhControl.GetOrAdd(control.GetType().FullName + "|" + propertyName.ToUpperInvariant(),
                         k => control.GetType().GetProperties().FirstOrDefault(x => string.Equals(x.Name, propertyName, StringComparison.OrdinalIgnoreCase)));
                     if (p != null)

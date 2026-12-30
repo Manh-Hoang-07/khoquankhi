@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
@@ -21,8 +21,6 @@ using CefSharp.DevTools.SystemInfo;
 using VexTile.ClipperLib;
 using Microsoft.VisualBasic.Devices;
 using Nest;
-using Newtonsoft.Json;
-using RestSharp;
 using SilverSea.Untilities;
 using SilverSea.Video.Tools;
 
@@ -52,7 +50,7 @@ namespace STM_AnNinh.Cameras
                 List<Rectangle> listRecNguois = new List<Rectangle>();
                 for (int i = 0; i < listObjectNguois.Count; i++)
                 {
-                    // Mở rộng kích thước so với thực tế người detect
+                    // Má»Ÿ rá»™ng kÃ­ch thÆ°á»›c so vá»›i thá»±c táº¿ ngÆ°á»i detect
                     int rec_x = listObjectNguois[i].rec_x - listObjectNguois[i].rec_w / 3;
                     if (rec_x < 0)
                     {
@@ -191,11 +189,11 @@ namespace STM_AnNinh.Cameras
                     viPham.MaSoHuongGS = hieuUngAIs.maSoHuongGS;
                     viPham.Confidence = 0;
                     viPham.NoiDungCanhBao = "DamDong";
-                    viPham.TraLoiFullAI = JsonConvert.SerializeObject(listObjectNguois, Formatting.Indented);
+                    viPham.TraLoiFullAI = Json.SerializeIndented(listObjectNguois);
                     viPham.VungGioiHanGiamSat = recVungGiamSat.X + ";" + recVungGiamSat.Y + ";" + recVungGiamSat.Width + ";" + recVungGiamSat.Height;
                     viPham.SoNguoi = listObjectNguois.Count.ToString() + "/" + hieuUngAIs.soNguoiDamDong;
 
-                    //lưu SQL
+                    //lÆ°u SQL
                     var cols_commandString = new Dictionary<string, object>
                     {
                         { "event_time", viPham.EventDateTime },
@@ -256,12 +254,12 @@ namespace STM_AnNinh.Cameras
 
                         AppState.Database.Try(() => { AppState.configs.Repo.Events.InsertTemp(EventTypes.Crowd, cols_commandTemp); return true; });
 
-                        //ghi hình
+                        //ghi hÃ¬nh
                         Task.Run(() => GhiVideoCanhBao(viPham.FileAnh + ".mp4", eventDateTime));
 
                         if (idEvent > 0)
                         {
-                            #region đẩy dữ liệu về máy chủ quản lý tập trung
+                            #region Ä‘áº©y dá»¯ liá»‡u vá» mÃ¡y chá»§ quáº£n lÃ½ táº­p trung
 
                             #endregion
 
@@ -299,7 +297,7 @@ namespace STM_AnNinh.Cameras
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.AI, "Lỗi XuLyDamDong", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
+                AppLog.Add(LogType.Error, LogModule.AI, "Lá»—i XuLyDamDong", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
             }
         }
         
@@ -362,7 +360,7 @@ namespace STM_AnNinh.Cameras
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.AI, "Lỗi KiemTraGiaoNhau", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
+                AppLog.Add(LogType.Error, LogModule.AI, "Lá»—i KiemTraGiaoNhau", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
             }
         }
         
@@ -389,7 +387,7 @@ namespace STM_AnNinh.Cameras
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.AI, "Lỗi xuLyGiaoNhau", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
+                AppLog.Add(LogType.Error, LogModule.AI, "Lá»—i xuLyGiaoNhau", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
             }
         }
         
@@ -430,7 +428,7 @@ namespace STM_AnNinh.Cameras
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.AI, "Lỗi check2Polygon", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
+                AppLog.Add(LogType.Error, LogModule.AI, "Lá»—i check2Polygon", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
             }
         }
 
@@ -466,7 +464,7 @@ namespace STM_AnNinh.Cameras
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.AI, "Lỗi layListUnion", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
+                AppLog.Add(LogType.Error, LogModule.AI, "Lá»—i layListUnion", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
             }
         }
 
@@ -479,7 +477,7 @@ namespace STM_AnNinh.Cameras
 
                 using (var canvas = Graphics.FromImage(image))
                 {
-                    //vẽ vùng cấm
+                    //váº½ vÃ¹ng cáº¥m
                     canvas.DrawRectangle(penRed, recVungCam);
                     canvas.DrawRectangles(penYellow, listRecs);
                     canvas.Flush();
@@ -489,7 +487,7 @@ namespace STM_AnNinh.Cameras
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.AI, "Lỗi VeHinh", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
+                AppLog.Add(LogType.Error, LogModule.AI, "Lá»—i VeHinh", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
             }
         }
        
@@ -502,7 +500,7 @@ namespace STM_AnNinh.Cameras
 
                 using (var canvas = Graphics.FromImage(image))
                 {
-                    // như các cảnh báo khác: vùng giám sát màu vàng, đối tượng bị cảnh báo khoanh đỏ (ảnh này gửi kèm thông báo)
+                    // nhÆ° cÃ¡c cáº£nh bÃ¡o khÃ¡c: vÃ¹ng giÃ¡m sÃ¡t mÃ u vÃ ng, Ä‘á»‘i tÆ°á»£ng bá»‹ cáº£nh bÃ¡o khoanh Ä‘á» (áº£nh nÃ y gá»­i kÃ¨m thÃ´ng bÃ¡o)
                     canvas.DrawRectangle(penYellow, recVungCam);
                     canvas.DrawPolygon(penRed, listPoints);
                     canvas.Flush();
@@ -512,7 +510,7 @@ namespace STM_AnNinh.Cameras
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.AI, "Lỗi VeHinh2", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
+                AppLog.Add(LogType.Error, LogModule.AI, "Lá»—i VeHinh2", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
             }
         }
 
