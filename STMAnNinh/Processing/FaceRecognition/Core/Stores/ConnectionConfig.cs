@@ -13,8 +13,9 @@ namespace STM_AnNinh.Core.Stores
 {
     /// <summary>
     /// Cấu hình kết nối CSDL và các thông số cục bộ của máy.
-    /// Kết nối lưu ở %ProgramData%\Silver Sea Software\<tên thư mục cài>\connections.json (cùng cấu trúc connections.json của app khai thác);
-    /// thiết lập riêng của máy (máy xử lý, thư mục ảnh, nhận dạng, VLC...) ở mục "machine" của configFile\appsettings.json.
+    /// Các kết nối và thiết lập riêng của máy lưu ở %ProgramData%\Silver Sea Software\<tên thư mục cài>\connections.json
+    /// (cùng cấu trúc connections.json của app khai thác): các kết nối ở các mục riêng, mục "machine" chứa máy xử lý,
+    /// thư mục ảnh, tài khoản máy lưu, nhận dạng, VLC...
     /// Mật khẩu mã hóa bằng key\master.key (chép file sang máy khác phải kèm master.key). Đọc/ghi qua <see cref="ConnectionConfigStore"/>.
     /// </summary>
     public class ConnectionConfig
@@ -237,14 +238,10 @@ namespace STM_AnNinh.Core.Stores
 
         const int FileVersion = 1;
 
-        static string AppConfigDir
-        {
-            get { return Path.Combine(System.Windows.Forms.Application.StartupPath, "configFile"); }
-        }
-
+        /// <summary>configFile\appsettings.json của bản cũ (mục "machine" đã dời vào connections.json); chỉ đọc một lần khi chuyển máy lên.</summary>
         static string AppSettingsPath
         {
-            get { return Path.Combine(AppConfigDir, AppSettingsFile.FileName); }
+            get { return Path.Combine(System.Windows.Forms.Application.StartupPath, "configFile", AppSettingsFile.FileName); }
         }
 
         /// <summary>null nếu chưa có file (lần chạy đầu) hoặc file hỏng.</summary>
@@ -259,7 +256,7 @@ namespace STM_AnNinh.Core.Stores
                     throw new UserMessageException("File có cấu trúc cũ, phần mềm không còn đọc được. Hãy cấu hình lại kết nối.");
 
                 ConnectionConfig cfg = FromFile(root);
-                ReadMachine(cfg);
+                ReadMachineLegacyIfMissing(cfg);
                 return cfg;
             }
             catch (Exception ex)
@@ -311,10 +308,11 @@ namespace STM_AnNinh.Core.Stores
         {
             // cấu hình trong bộ nhớ không có mục "mqtt": giữ mục đang có trong file
             if (cfg.Mqtt == null) cfg.Mqtt = LoadMqtt();
-            // ghi phần riêng của máy trước: lỗi thì giữ nguyên connections.json đang có
-            WriteMachine(cfg);
+            // mục "machine" đã nằm trong connections.json nên ghi nguyên tử một lần;
+            // lần lưu đầu sau khi chuyển từ appsettings.json, mục "machine" cũ ở đó sẽ bị xóa (xem XoaMachineCu).
             JObject file = ToFile(cfg);
             WriteAtomic(FilePath, file.ToString(Formatting.Indented));
+            XoaMachineCu();
         }
 
         static void WriteAtomic(string path, string text)
@@ -323,7 +321,20 @@ namespace STM_AnNinh.Core.Stores
             string tmp = path + ".tmp";
             File.WriteAllText(tmp, text, new UTF8Encoding(false));
             if (File.Exists(path))
+            {
+                // Ghi thẳng đè lên file (giữ nguyên ACL) trước: File.Replace cần quyền "đổi tên file"
+                // (DELETE) trên chính file đích, mà C:\ProgramData mặc định chỉ cấp SYSTEM/Administrators.
+                // Chỉ khi không ghi đè được (vd. file đang mở) mới thử File.Replace.
+                try
+                {
+                    File.WriteAllText(path, text, new UTF8Encoding(false));
+                    File.Delete(tmp);
+                    return;
+                }
+                catch (IOException) { }
+                catch (UnauthorizedAccessException) { }
                 File.Replace(tmp, path, null);
+            }
             else
                 File.Move(tmp, path);
         }
@@ -370,7 +381,30 @@ namespace STM_AnNinh.Core.Stores
             });
             root.Add("imageServer", new JObject { { "host", c.IPMayChu ?? "" }, { "port", c.ImageServerPort } });
             if (c.Mqtt != null) root.Add("mqtt", MqttToFile(c.Mqtt));
+            root.Add("machine", MachineToFile(c));
             return root;
+        }
+
+        /// <summary>Mục "machine" của connections.json: thiết lập riêng của máy (máy xử lý, thư mục ảnh, tài khoản máy lưu...).</summary>
+        static JObject MachineToFile(ConnectionConfig c)
+        {
+            VideoPlaybackConfig v = c.Video;
+            return new JObject
+            {
+                { "machineId", c.MachineId.HasValue ? new JValue(c.MachineId.Value) : JValue.CreateNull() },
+                { "imageFolder", c.ImageFolder },
+                { "shareCredential", c.ShareCredential != null ? new JObject
+                    {
+                        { "may", c.ShareCredential.May ?? "" },
+                        { "taiKhoan", c.ShareCredential.TaiKhoan ?? "" },
+                        { "password", c.ShareCredential.PasswordProtected ?? "" },
+                    } : JValue.CreateNull() },
+                { "recognizeFace", c.NhanDangKM },
+                { "startupDelaySeconds", c.TimeDemNguoc },
+                { "vlcPath", v != null ? v.VlcPath : "" },
+                { "videoSecondsBefore", v != null ? v.SecondsBefore : 7 },
+                { "videoSecondsAfter", v != null ? v.SecondsAfter : 10 },
+            };
         }
 
         // khóa thiếu thì giữ mặc định của lớp
@@ -419,7 +453,33 @@ namespace STM_AnNinh.Core.Stores
 
             JObject mqtt = Section(root, "mqtt");
             if (mqtt != null) c.Mqtt = ReadMqtt(mqtt);
+
+            ReadMachineSection(c, Section(root, "machine"));
             return c;
+        }
+
+        /// <summary>Đọc một mục "machine" (từ connections.json, hoặc từ appsettings.json của bản cũ khi chuyển lên).</summary>
+        static void ReadMachineSection(ConnectionConfig c, JObject m)
+        {
+            if (m == null) return;
+            JToken id = Value(m, "machineId");
+            c.MachineId = id == null ? (int?)null : (int)id;
+            c.ImageFolder = Text(m, "imageFolder", c.ImageFolder);
+            JObject share = Section(m, "shareCredential");
+            c.ShareCredential = share != null ? new ShareCredentialConfig
+            {
+                May = Text(share, "may", ""),
+                TaiKhoan = Text(share, "taiKhoan", ""),
+                PasswordProtected = Text(share, "password", ""),
+            } : null;
+            c.NhanDangKM = Flag(m, "recognizeFace", c.NhanDangKM);
+            c.TimeDemNguoc = Number(m, "startupDelaySeconds", c.TimeDemNguoc);
+            if (c.Video != null)
+            {
+                c.Video.VlcPath = Text(m, "vlcPath", c.Video.VlcPath);
+                c.Video.SecondsBefore = Number(m, "videoSecondsBefore", c.Video.SecondsBefore);
+                c.Video.SecondsAfter = Number(m, "videoSecondsAfter", c.Video.SecondsAfter);
+            }
         }
 
         static JObject Section(JObject o, string name)
@@ -452,62 +512,44 @@ namespace STM_AnNinh.Core.Stores
         }
         #endregion
 
-        #region thiết lập riêng của máy (appsettings.json, mục "machine")
-        static void ReadMachine(ConnectionConfig c)
+        #region chuyển máy cũ: mục "machine" đã dời từ appsettings.json vào connections.json
+        /// <summary>Chỉ đọc appsettings.json khi connections.json chưa có mục "machine" (máy cài bản cũ, hoặc file vừa được tạo lại).</summary>
+        static void ReadMachineLegacyIfMissing(ConnectionConfig c)
         {
             try
             {
+                // mặc định của lớp là ImageFolder = D:\DuLieuAnh nên phải đọc máy cũ bất cứ khi nào connections.json chưa có mục "machine",
+                // không dùng giá trị mặc định để suy ra là đã có sẵn.
+                if (!File.Exists(FilePath)) return;
+                if (Section(JObject.Parse(File.ReadAllText(FilePath, Encoding.UTF8)), "machine") != null) return;
                 if (!File.Exists(AppSettingsPath)) return;
                 JObject m = Section(JObject.Parse(File.ReadAllText(AppSettingsPath, Encoding.UTF8)), AppSettingsFile.MachineSection);
-                if (m == null) return;
-                JToken id = Value(m, "machineId");
-                c.MachineId = id == null ? (int?)null : (int)id;
-                c.ImageFolder = Text(m, "imageFolder", c.ImageFolder);
-                JObject share = Section(m, "shareCredential");
-                c.ShareCredential = share != null ? new ShareCredentialConfig
-                {
-                    May = Text(share, "may", ""),
-                    TaiKhoan = Text(share, "taiKhoan", ""),
-                    PasswordProtected = Text(share, "password", ""),
-                } : null;
-                c.NhanDangKM = Flag(m, "recognizeFace", c.NhanDangKM);
-                c.TimeDemNguoc = Number(m, "startupDelaySeconds", c.TimeDemNguoc);
-                if (c.Video != null)
-                {
-                    c.Video.VlcPath = Text(m, "vlcPath", c.Video.VlcPath);
-                    c.Video.SecondsBefore = Number(m, "videoSecondsBefore", c.Video.SecondsBefore);
-                    c.Video.SecondsAfter = Number(m, "videoSecondsAfter", c.Video.SecondsAfter);
-                }
+                if (m != null) ReadMachineSection(c, m);
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.Db, "Đọc mục machine trong lỗi", ex, new { appSettingsPath = AppSettingsPath });
+                AppLog.Add(LogType.Error, LogModule.Db, "Đọc mục machine cũ trong appsettings.json lỗi", ex, new { appSettingsPath = AppSettingsPath });
             }
         }
 
-        static void WriteMachine(ConnectionConfig c)
+        /// <summary>Sau khi connections.json đã chứa "machine", xóa mục cũ trong appsettings.json để không còn hai bản.</summary>
+        static void XoaMachineCu()
         {
-            JObject root = File.Exists(AppSettingsPath) ? JObject.Parse(File.ReadAllText(AppSettingsPath, Encoding.UTF8)) : new JObject();
-            JObject old = Section(root, AppSettingsFile.MachineSection);
-            VideoPlaybackConfig v = c.Video;
-            var m = new JObject
+            try
             {
-                { "machineId", c.MachineId.HasValue ? new JValue(c.MachineId.Value) : JValue.CreateNull() },
-                { "imageFolder", c.ImageFolder },
-                { "shareCredential", c.ShareCredential != null ? new JObject
-                    {
-                        { "may", c.ShareCredential.May ?? "" },
-                        { "taiKhoan", c.ShareCredential.TaiKhoan ?? "" },
-                        { "password", c.ShareCredential.PasswordProtected ?? "" },
-                    } : JValue.CreateNull() },
-                { "recognizeFace", c.NhanDangKM },
-                { "startupDelaySeconds", c.TimeDemNguoc },
-                { "vlcPath", v != null ? v.VlcPath : Text(old, "vlcPath", "") },
-                { "videoSecondsBefore", v != null ? v.SecondsBefore : Number(old, "videoSecondsBefore", 7) },
-                { "videoSecondsAfter", v != null ? v.SecondsAfter : Number(old, "videoSecondsAfter", 10) },
-            };
-            root[AppSettingsFile.MachineSection] = m;
-            WriteAtomic(AppSettingsPath, root.ToString(Formatting.Indented));
+                // Chỉ xóa khi connections.json đã thực sự ghi được "machine"; nếu lần Save đó thất bại
+                // (vd. không có quyền ghi vào C:\ProgramData) thì mục cũ vẫn là nguồn duy nhất, không được xóa.
+                if (!File.Exists(FilePath)) return;
+                if (Section(JObject.Parse(File.ReadAllText(FilePath, Encoding.UTF8)), "machine") == null) return;
+                if (!File.Exists(AppSettingsPath)) return;
+                JObject root = JObject.Parse(File.ReadAllText(AppSettingsPath, Encoding.UTF8));
+                if (root.Remove(AppSettingsFile.MachineSection))
+                    WriteAtomic(AppSettingsPath, root.ToString(Formatting.Indented));
+            }
+            catch (Exception ex)
+            {
+                AppLog.Add(LogType.Warning, LogModule.Db, "Không xóa được mục machine cũ trong appsettings.json", ex, new { appSettingsPath = AppSettingsPath });
+            }
         }
         #endregion
 

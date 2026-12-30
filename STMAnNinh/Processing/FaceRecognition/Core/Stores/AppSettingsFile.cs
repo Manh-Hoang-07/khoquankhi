@@ -11,7 +11,7 @@ namespace STM_AnNinh.Core.Stores
     public static class AppSettingsFile
     {
         public const string FileName = "appsettings.json";
-        /// <summary>Mục thiết lập riêng của máy do ConnectionConfigStore đọc/ghi.</summary>
+        /// <summary>Mục "machine" của bản cũ (đã dời vào connections.json); chỉ còn đọc một lần khi chuyển máy và xóa sau khi ghi.</summary>
         public const string MachineSection = "machine";
 
         static readonly JsonSerializerSettings json = new JsonSerializerSettings
