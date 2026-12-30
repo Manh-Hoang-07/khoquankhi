@@ -17,6 +17,7 @@ using STM_AnNinh.Core.Stores;
 using STM_AnNinh.Core.Logging;
 using STM_AnNinh.Data.Connection;
 using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Storage;
 
 namespace STM_AnNinh.Forms.Setup.General
 {
@@ -38,6 +39,10 @@ namespace STM_AnNinh.Forms.Setup.General
         bool busy;
         /// <summary>Káº¿t ná»‘i Ä‘Æ°á»£c vÃ  cáº¥u trÃºc CSDL Ä‘Ã£ á»Ÿ phiÃªn báº£n má»›i nháº¥t.</summary>
         bool dbReady;
+
+        /// <summary>0 = Máy hiện tại (ổ local + cổng web 85), 1 = Máy khác (đường dẫn mạng \\IP\\Share + tài khoản).</summary>
+        const int CheDoMayHienTai = 0;
+        const int CheDoMayKhac = 1;
 
         /// <summary>Cáº¥u hÃ¬nh Ä‘Ã£ lÆ°u (khi DialogResult = OK).</summary>
         public ConnectionConfig Config { get; private set; }
@@ -87,9 +92,19 @@ namespace STM_AnNinh.Forms.Setup.General
             numPoolMax.Value = Clamp(c.PoolMax, numPoolMax);
             numTimeout.Value = Clamp(c.ConnectTimeout, numTimeout);
 
+            cbvNoiLuuAnh.Items.Clear();
+            cbvNoiLuuAnh.Items.Add("Máy hiện tại");
+            cbvNoiLuuAnh.Items.Add("Máy khác");
             txtIPMayChu.Text = c.IPMayChu;
             txtThuMucAnh.Text = c.ImageFolder;
-            chkNhanDangKM.Checked = c.NhanDangKM;
+            numPortImageServer.Value = Clamp(c.ImageServerPort > 0 ? c.ImageServerPort : 85, numPortImageServer);
+            if (c.ShareCredential != null)
+            {
+                txtShareUser.Text = c.ShareCredential.TaiKhoan ?? "";
+                txtSharePassword.Text = "";
+            }
+            cbvNoiLuuAnh.SelectedIndex = StorageFolders.LaDuongDanMang(c.ImageFolder) ? CheDoMayKhac : CheDoMayHienTai;
+            CapNhatCheDoNoiLuuAnh();
             numTimeDemNguoc.Value = Clamp(c.TimeDemNguoc, numTimeDemNguoc);
             txtUriES.Text = c.UriES;
             txtUserES.Text = c.UserES;
@@ -130,7 +145,28 @@ namespace STM_AnNinh.Forms.Setup.General
 
             c.IPMayChu = txtIPMayChu.Text.Trim();
             c.ImageFolder = txtThuMucAnh.Text.Trim();
-            c.NhanDangKM = chkNhanDangKM.Checked;
+            c.ImageServerPort = (int)numPortImageServer.Value;
+            string mayShare, share;
+            if (StorageFolders.ChiaUNC(c.ImageFolder, out mayShare, out share) &&
+                !string.IsNullOrWhiteSpace(txtShareUser.Text))
+            {
+                c.ShareCredential = new ShareCredentialConfig
+                {
+                    May = mayShare,
+                    TaiKhoan = txtShareUser.Text.Trim(),
+                    Password = txtSharePassword.Text
+                };
+            }
+            else if (StorageFolders.ChiaUNC(c.ImageFolder, out mayShare, out share) &&
+                     original.ShareCredential != null &&
+                     string.Equals(original.ShareCredential.May, mayShare, StringComparison.OrdinalIgnoreCase))
+            {
+                c.ShareCredential = original.ShareCredential;
+            }
+            else
+            {
+                c.ShareCredential = null;
+            }
             c.TimeDemNguoc = (int)numTimeDemNguoc.Value;
             c.UriES = txtUriES.Text.Trim();
             c.UserES = txtUserES.Text.Trim();
@@ -155,7 +191,8 @@ namespace STM_AnNinh.Forms.Setup.General
             busy = value;
             grpKetNoi.Enabled = !value;
             grpMay.Enabled = !value;
-            tabKhac.Enabled = !value;
+            tabLuuTru.Enabled = !value;
+            tabElastic.Enabled = !value;
             tabVms.Enabled = !value;
             tabMqtt.Enabled = !value;
             btnHuy.Enabled = !value;
@@ -170,6 +207,23 @@ namespace STM_AnNinh.Forms.Setup.General
             btnThemMay.Enabled = !busy && dbReady;
             txtTenMayMoi.Enabled = dbReady;
             cboMay.Enabled = dbReady;
+        }
+
+        /// <summary>Chế độ "Máy hiện tại" chỉ dùng cổng web; "Máy khác" chỉ dùng tài khoản/mật khẩu.</summary>
+        void CapNhatCheDoNoiLuuAnh()
+        {
+            bool mayKhac = cbvNoiLuuAnh.SelectedIndex == CheDoMayKhac;
+            numPortImageServer.Enabled = !mayKhac;
+            lblPortImageServer.Enabled = !mayKhac;
+            txtShareUser.Enabled = mayKhac;
+            lblShareUser.Enabled = mayKhac;
+            txtSharePassword.Enabled = mayKhac;
+            lblSharePassword.Enabled = mayKhac;
+        }
+
+        private void cbvNoiLuuAnh_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            CapNhatCheDoNoiLuuAnh();
         }
 
         void XoaThongTinCsdl(string phienBan)
@@ -577,14 +631,44 @@ namespace STM_AnNinh.Forms.Setup.General
 
         private async void btnTestImageServer_Click(object sender, EventArgs e)
         {
+            if (cbvNoiLuuAnh.SelectedIndex == CheDoMayKhac)
+            {
+                string folder = txtThuMucAnh.Text.Trim();
+                string mayShare, share;
+                if (!StorageFolders.ChiaUNC(folder, out mayShare, out share))
+                {
+                    ShowTestStatus(lblImageServerStatus,
+                        "Máy khác cần thư mục dạng \\\\MáyLưu\\Share (ví dụ \\\\192.168.1.106\\Share).", MauLoi);
+                    txtThuMucAnh.Focus();
+                    return;
+                }
+                string taiKhoan = txtShareUser.Text.Trim();
+                if (string.IsNullOrWhiteSpace(taiKhoan))
+                {
+                    ShowTestStatus(lblImageServerStatus, "Nhập tài khoản máy lưu.", MauLoi);
+                    txtShareUser.Focus();
+                    return;
+                }
+                string matKhau = txtSharePassword.Text;
+                await RunTestAsync(lblImageServerStatus, () => TestThuMucMang(folder, mayShare, share, taiKhoan, matKhau));
+                return;
+            }
             string host = txtIPMayChu.Text.Trim();
             if (host.Length == 0)
             {
                 ShowTestStatus(lblImageServerStatus, "Nháº­p Ä‘á»‹a chá»‰ mÃ¡y chá»§ áº£nh.", MauLoi);
                 return;
             }
-            int port = original.ImageServerPort > 0 ? original.ImageServerPort : 85;
+            int port = (int)numPortImageServer.Value;
             await RunTestAsync(lblImageServerStatus, () => TestImageServer(host, port));
+        }
+
+        static string TestThuMucMang(string folder, string may, string share, string taiKhoan, string matKhau)
+        {
+            // KetNoi tự ngắt session cũ (1219) rồi thử lại nên không cần xử lý riêng ở đây.
+            string loi = UncCredentials.KetNoi(may, share, taiKhoan, matKhau);
+            if (loi != null) return loi;
+            return StorageFolders.KiemTraGhiDuoc(folder, chonGocShareDuoc: true);
         }
 
         // web tráº£ lá»i báº¥t ká»³ mÃ£ nÃ o (ká»ƒ cáº£ 403/404 á»Ÿ trang gá»‘c) lÃ  thÃ´ng
@@ -745,6 +829,18 @@ namespace STM_AnNinh.Forms.Setup.General
             }
 
             ConnectionConfig cfg = BuildConfig();
+            if (cfg.ShareCredential != null)
+            {
+                string mayShare, share;
+                if (StorageFolders.ChiaUNC(cfg.ImageFolder, out mayShare, out share) &&
+                    UncCredentials.KetNoi(mayShare, share, cfg.ShareCredential.TaiKhoan, cfg.ShareCredential.Password) != null)
+                {
+                    MessageBox.Show(this, "Không kết nối được thư mục mạng:\n" + cfg.ImageFolder +
+                        "\nHãy kiểm tra tài khoản/mật khẩu máy lưu rồi bấm \"Kiểm tra kết nối\".",
+                        Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+            }
             try
             {
                 ConnectionConfigStore.Save(cfg);

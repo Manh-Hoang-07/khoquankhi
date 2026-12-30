@@ -62,7 +62,8 @@ namespace STM_AnNinh.Forms.Setup.General
             this.lblPort = new System.Windows.Forms.Label();
             this.txtHost = new System.Windows.Forms.TextBox();
             this.lblHost = new System.Windows.Forms.Label();
-            this.tabKhac = new System.Windows.Forms.TabPage();
+            this.tabLuuTru = new System.Windows.Forms.TabPage();
+            this.tabElastic = new System.Windows.Forms.TabPage();
             this.grpES = new System.Windows.Forms.GroupBox();
             this.txtKeyES = new System.Windows.Forms.TextBox();
             this.lblKeyES = new System.Windows.Forms.Label();
@@ -75,11 +76,18 @@ namespace STM_AnNinh.Forms.Setup.General
             this.grpLuuTru = new System.Windows.Forms.GroupBox();
             this.numTimeDemNguoc = new System.Windows.Forms.NumericUpDown();
             this.lblTimeDemNguoc = new System.Windows.Forms.Label();
-            this.chkNhanDangKM = new System.Windows.Forms.CheckBox();
+            this.txtShareUser = new System.Windows.Forms.TextBox();
+            this.lblShareUser = new System.Windows.Forms.Label();
+            this.txtSharePassword = new System.Windows.Forms.TextBox();
+            this.lblSharePassword = new System.Windows.Forms.Label();
             this.txtThuMucAnh = new System.Windows.Forms.TextBox();
             this.lblThuMucAnh = new System.Windows.Forms.Label();
             this.txtIPMayChu = new System.Windows.Forms.TextBox();
             this.lblIPMayChu = new System.Windows.Forms.Label();
+            this.cbvNoiLuuAnh = new System.Windows.Forms.ComboBox();
+            this.lblNoiLuuAnh = new System.Windows.Forms.Label();
+            this.numPortImageServer = new System.Windows.Forms.NumericUpDown();
+            this.lblPortImageServer = new System.Windows.Forms.Label();
             this.tabVms = new System.Windows.Forms.TabPage();
             this.grpVmsDb = new System.Windows.Forms.GroupBox();
             this.lblVmsHost = new System.Windows.Forms.Label();
@@ -139,10 +147,12 @@ namespace STM_AnNinh.Forms.Setup.General
             ((System.ComponentModel.ISupportInitialize)(this.numTimeout)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numPoolMax)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numPort)).BeginInit();
-            this.tabKhac.SuspendLayout();
+            this.tabLuuTru.SuspendLayout();
+            this.tabElastic.SuspendLayout();
             this.grpES.SuspendLayout();
             this.grpLuuTru.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numTimeDemNguoc)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numPortImageServer)).BeginInit();
             this.tabVms.SuspendLayout();
             this.grpVmsDb.SuspendLayout();
             this.grpVmsTaiKhoan.SuspendLayout();
@@ -160,7 +170,8 @@ namespace STM_AnNinh.Forms.Setup.General
             | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.tabMain.Controls.Add(this.tabKetNoi);
-            this.tabMain.Controls.Add(this.tabKhac);
+            this.tabMain.Controls.Add(this.tabLuuTru);
+            this.tabMain.Controls.Add(this.tabElastic);
             this.tabMain.Controls.Add(this.tabVms);
             this.tabMain.Controls.Add(this.tabMqtt);
             this.tabMain.Location = new System.Drawing.Point(12, 12);
@@ -550,17 +561,27 @@ namespace STM_AnNinh.Forms.Setup.General
             this.lblHost.TabIndex = 0;
             this.lblHost.Text = "Máy chủ:";
             //
-            // tabKhac
+            // tabLuuTru
             //
-            this.tabKhac.Controls.Add(this.grpES);
-            this.tabKhac.Controls.Add(this.grpLuuTru);
-            this.tabKhac.Location = new System.Drawing.Point(4, 26);
-            this.tabKhac.Name = "tabKhac";
-            this.tabKhac.Padding = new System.Windows.Forms.Padding(8);
-            this.tabKhac.Size = new System.Drawing.Size(632, 518);
-            this.tabKhac.TabIndex = 1;
-            this.tabKhac.Text = "Lưu trữ ảnh && ElasticSearch";
-            this.tabKhac.BackColor = System.Drawing.Color.White;
+            this.tabLuuTru.Controls.Add(this.grpLuuTru);
+            this.tabLuuTru.Location = new System.Drawing.Point(4, 26);
+            this.tabLuuTru.Name = "tabLuuTru";
+            this.tabLuuTru.Padding = new System.Windows.Forms.Padding(8);
+            this.tabLuuTru.Size = new System.Drawing.Size(632, 518);
+            this.tabLuuTru.TabIndex = 1;
+            this.tabLuuTru.Text = "Lưu trữ ảnh";
+            this.tabLuuTru.BackColor = System.Drawing.Color.White;
+            //
+            // tabElastic
+            //
+            this.tabElastic.Controls.Add(this.grpES);
+            this.tabElastic.Location = new System.Drawing.Point(4, 26);
+            this.tabElastic.Name = "tabElastic";
+            this.tabElastic.Padding = new System.Windows.Forms.Padding(8);
+            this.tabElastic.Size = new System.Drawing.Size(632, 518);
+            this.tabElastic.TabIndex = 2;
+            this.tabElastic.Text = "ElasticSearch";
+            this.tabElastic.BackColor = System.Drawing.Color.White;
             //
             // grpES
             //
@@ -576,7 +597,7 @@ namespace STM_AnNinh.Forms.Setup.General
             this.grpES.Controls.Add(this.lblUserES);
             this.grpES.Controls.Add(this.txtUriES);
             this.grpES.Controls.Add(this.lblUriES);
-            this.grpES.Location = new System.Drawing.Point(11, 206);
+            this.grpES.Location = new System.Drawing.Point(11, 8);
             this.grpES.Name = "grpES";
             this.grpES.Size = new System.Drawing.Size(610, 196);
             this.grpES.TabIndex = 1;
@@ -684,21 +705,28 @@ namespace STM_AnNinh.Forms.Setup.General
             this.grpLuuTru.Controls.Add(this.lblImageServerStatus);
             this.grpLuuTru.Controls.Add(this.numTimeDemNguoc);
             this.grpLuuTru.Controls.Add(this.lblTimeDemNguoc);
-            this.grpLuuTru.Controls.Add(this.chkNhanDangKM);
+            this.grpLuuTru.Controls.Add(this.txtSharePassword);
+            this.grpLuuTru.Controls.Add(this.lblSharePassword);
+            this.grpLuuTru.Controls.Add(this.txtShareUser);
+            this.grpLuuTru.Controls.Add(this.lblShareUser);
             this.grpLuuTru.Controls.Add(this.txtThuMucAnh);
             this.grpLuuTru.Controls.Add(this.lblThuMucAnh);
             this.grpLuuTru.Controls.Add(this.txtIPMayChu);
             this.grpLuuTru.Controls.Add(this.lblIPMayChu);
+            this.grpLuuTru.Controls.Add(this.cbvNoiLuuAnh);
+            this.grpLuuTru.Controls.Add(this.lblNoiLuuAnh);
+            this.grpLuuTru.Controls.Add(this.numPortImageServer);
+            this.grpLuuTru.Controls.Add(this.lblPortImageServer);
             this.grpLuuTru.Location = new System.Drawing.Point(11, 8);
             this.grpLuuTru.Name = "grpLuuTru";
-            this.grpLuuTru.Size = new System.Drawing.Size(610, 192);
+            this.grpLuuTru.Size = new System.Drawing.Size(610, 322);
             this.grpLuuTru.TabIndex = 0;
             this.grpLuuTru.TabStop = false;
-            this.grpLuuTru.Text = "Lưu trữ ảnh và nhận dạng";
+            this.grpLuuTru.Text = "Lưu trữ ảnh";
             //
             // numTimeDemNguoc
             //
-            this.numTimeDemNguoc.Location = new System.Drawing.Point(180, 119);
+            this.numTimeDemNguoc.Location = new System.Drawing.Point(180, 211);
             this.numTimeDemNguoc.Maximum = new decimal(new int[] {
             300,
             0,
@@ -707,7 +735,7 @@ namespace STM_AnNinh.Forms.Setup.General
             this.numTimeDemNguoc.Name = "numTimeDemNguoc";
             this.numTimeDemNguoc.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.numTimeDemNguoc.Size = new System.Drawing.Size(80, 24);
-            this.numTimeDemNguoc.TabIndex = 7;
+            this.numTimeDemNguoc.TabIndex = 9;
             this.numTimeDemNguoc.Value = new decimal(new int[] {
             20,
             0,
@@ -717,36 +745,65 @@ namespace STM_AnNinh.Forms.Setup.General
             // lblTimeDemNguoc
             //
             this.lblTimeDemNguoc.AutoSize = true;
-            this.lblTimeDemNguoc.Location = new System.Drawing.Point(16, 121);
+            this.lblTimeDemNguoc.Location = new System.Drawing.Point(16, 213);
             this.lblTimeDemNguoc.Name = "lblTimeDemNguoc";
             this.lblTimeDemNguoc.Size = new System.Drawing.Size(148, 15);
-            this.lblTimeDemNguoc.TabIndex = 6;
+            this.lblTimeDemNguoc.TabIndex = 8;
             this.lblTimeDemNguoc.Text = "Đếm ngược khởi động (s):";
             //
-            // chkNhanDangKM
+            // txtShareUser
             //
-            this.chkNhanDangKM.AutoSize = true;
-            this.chkNhanDangKM.Location = new System.Drawing.Point(180, 91);
-            this.chkNhanDangKM.Name = "chkNhanDangKM";
-            this.chkNhanDangKM.Size = new System.Drawing.Size(145, 19);
-            this.chkNhanDangKM.TabIndex = 4;
-            this.chkNhanDangKM.Text = "Nhận dạng khuôn mặt";
-            this.chkNhanDangKM.UseVisualStyleBackColor = true;
+            this.txtShareUser.Location = new System.Drawing.Point(180, 151);
+            this.txtShareUser.Name = "txtShareUser";
+            this.txtShareUser.AutoSize = false;
+            this.txtShareUser.Size = new System.Drawing.Size(416, 25);
+            this.txtShareUser.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtShareUser.TabIndex = 7;
+            this.toolTip.SetToolTip(this.txtShareUser, "Tài khoản trên máy lưu, dạng TÊN_MÁY\\user (ví dụ DESKTOP-9UA4627\\ADMIN), nhập một lần, lưu mã hóa");
+            //
+            // lblShareUser
+            //
+            this.lblShareUser.AutoSize = true;
+            this.lblShareUser.Location = new System.Drawing.Point(16, 153);
+            this.lblShareUser.Name = "lblShareUser";
+            this.lblShareUser.Size = new System.Drawing.Size(128, 15);
+            this.lblShareUser.TabIndex = 6;
+            this.lblShareUser.Text = "Tài khoản máy lưu:";
+            //
+            // txtSharePassword
+            //
+            this.txtSharePassword.Location = new System.Drawing.Point(180, 183);
+            this.txtSharePassword.Name = "txtSharePassword";
+            this.txtSharePassword.AutoSize = false;
+            this.txtSharePassword.PasswordChar = '*';
+            this.txtSharePassword.Size = new System.Drawing.Size(416, 25);
+            this.txtSharePassword.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtSharePassword.TabIndex = 8;
+            this.toolTip.SetToolTip(this.txtSharePassword, "Mật khẩu của tài khoản trên máy lưu ảnh");
+            //
+            // lblSharePassword
+            //
+            this.lblSharePassword.AutoSize = true;
+            this.lblSharePassword.Location = new System.Drawing.Point(16, 185);
+            this.lblSharePassword.Name = "lblSharePassword";
+            this.lblSharePassword.Size = new System.Drawing.Size(110, 15);
+            this.lblSharePassword.TabIndex = 7;
+            this.lblSharePassword.Text = "Mật khẩu máy lưu:";
             //
             // txtThuMucAnh
             //
-            this.txtThuMucAnh.Location = new System.Drawing.Point(180, 55);
+            this.txtThuMucAnh.Location = new System.Drawing.Point(180, 87);
             this.txtThuMucAnh.Name = "txtThuMucAnh";
             this.txtThuMucAnh.AutoSize = false;
             this.txtThuMucAnh.Size = new System.Drawing.Size(416, 25);
             this.txtThuMucAnh.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.txtThuMucAnh.TabIndex = 3;
-            this.toolTip.SetToolTip(this.txtThuMucAnh, "Tên thư mục lưu ảnh sự kiện (tương đối theo thư mục phần mềm hoặc đường dẫn đầy đủ)");
+            this.toolTip.SetToolTip(this.txtThuMucAnh, "Máy hiện tại: đường dẫn ổ local (ví dụ D:\\DuLieuAnh). Máy khác: đường dẫn mạng \\\\IP\\Share (ví dụ \\\\192.168.1.106\\Share)");
             //
             // lblThuMucAnh
             //
             this.lblThuMucAnh.AutoSize = true;
-            this.lblThuMucAnh.Location = new System.Drawing.Point(16, 57);
+            this.lblThuMucAnh.Location = new System.Drawing.Point(16, 89);
             this.lblThuMucAnh.Name = "lblThuMucAnh";
             this.lblThuMucAnh.Size = new System.Drawing.Size(80, 15);
             this.lblThuMucAnh.TabIndex = 2;
@@ -754,29 +811,80 @@ namespace STM_AnNinh.Forms.Setup.General
             //
             // txtIPMayChu
             //
-            this.txtIPMayChu.Location = new System.Drawing.Point(180, 22);
+            this.txtIPMayChu.Location = new System.Drawing.Point(180, 54);
             this.txtIPMayChu.Name = "txtIPMayChu";
             this.txtIPMayChu.AutoSize = false;
             this.txtIPMayChu.Size = new System.Drawing.Size(220, 25);
             this.txtIPMayChu.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.txtIPMayChu.TabIndex = 1;
-            this.toolTip.SetToolTip(this.txtIPMayChu, "IP máy chủ dùng chung ảnh (máy khác tải ảnh qua địa chỉ này)");
+            this.toolTip.SetToolTip(this.txtIPMayChu, "Máy hiện tại: địa chỉ máy chủ dùng chung ảnh. Máy khác: IP của máy lưu (đã nằm trong đường dẫn \\\\IP\\Share)");
             //
             // lblIPMayChu
             //
             this.lblIPMayChu.AutoSize = true;
-            this.lblIPMayChu.Location = new System.Drawing.Point(16, 24);
+            this.lblIPMayChu.Location = new System.Drawing.Point(16, 56);
             this.lblIPMayChu.Name = "lblIPMayChu";
             this.lblIPMayChu.Size = new System.Drawing.Size(94, 15);
             this.lblIPMayChu.TabIndex = 0;
             this.lblIPMayChu.Text = "IP máy chủ ảnh:";
             //
+            // cbvNoiLuuAnh
+            //
+            this.cbvNoiLuuAnh.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cbvNoiLuuAnh.FormattingEnabled = true;
+            this.cbvNoiLuuAnh.Location = new System.Drawing.Point(180, 22);
+            this.cbvNoiLuuAnh.Name = "cbvNoiLuuAnh";
+            this.cbvNoiLuuAnh.Size = new System.Drawing.Size(220, 25);
+            this.cbvNoiLuuAnh.TabIndex = 0;
+            this.cbvNoiLuuAnh.SelectedIndexChanged += new System.EventHandler(this.cbvNoiLuuAnh_SelectedIndexChanged);
+            //
+            // lblNoiLuuAnh
+            //
+            this.lblNoiLuuAnh.AutoSize = true;
+            this.lblNoiLuuAnh.Location = new System.Drawing.Point(16, 24);
+            this.lblNoiLuuAnh.Name = "lblNoiLuuAnh";
+            this.lblNoiLuuAnh.Size = new System.Drawing.Size(80, 15);
+            this.lblNoiLuuAnh.TabIndex = 0;
+            this.lblNoiLuuAnh.Text = "Nơi lưu ảnh:";
+            //
+            // numPortImageServer
+            //
+            this.numPortImageServer.Location = new System.Drawing.Point(410, 54);
+            this.numPortImageServer.Maximum = new decimal(new int[] {
+            65535,
+            0,
+            0,
+            0});
+            this.numPortImageServer.Minimum = new decimal(new int[] {
+            1,
+            0,
+            0,
+            0});
+            this.numPortImageServer.Name = "numPortImageServer";
+            this.numPortImageServer.Size = new System.Drawing.Size(80, 24);
+            this.numPortImageServer.TabIndex = 2;
+            this.numPortImageServer.Value = new decimal(new int[] {
+            85,
+            0,
+            0,
+            0});
+            this.toolTip.SetToolTip(this.numPortImageServer, "Cổng web phục vụ ảnh trên máy hiện tại (mặc định 85)");
+            //
+            // lblPortImageServer
+            //
+            this.lblPortImageServer.AutoSize = true;
+            this.lblPortImageServer.Location = new System.Drawing.Point(362, 57);
+            this.lblPortImageServer.Name = "lblPortImageServer";
+            this.lblPortImageServer.Size = new System.Drawing.Size(36, 15);
+            this.lblPortImageServer.TabIndex = 2;
+            this.lblPortImageServer.Text = "Cổng:";
+            //
             // btnTestImageServer
             //
-            this.btnTestImageServer.Location = new System.Drawing.Point(180, 153);
+            this.btnTestImageServer.Location = new System.Drawing.Point(180, 245);
             this.btnTestImageServer.Name = "btnTestImageServer";
             this.btnTestImageServer.Size = new System.Drawing.Size(160, 25);
-            this.btnTestImageServer.TabIndex = 8;
+            this.btnTestImageServer.TabIndex = 10;
             this.btnTestImageServer.Text = "Kiểm tra kết nối";
             this.btnTestImageServer.UseVisualStyleBackColor = true;
             this.btnTestImageServer.Click += new System.EventHandler(this.btnTestImageServer_Click);
@@ -784,10 +892,10 @@ namespace STM_AnNinh.Forms.Setup.General
             // lblImageServerStatus
             //
             this.lblImageServerStatus.AutoEllipsis = true;
-            this.lblImageServerStatus.Location = new System.Drawing.Point(350, 150);
+            this.lblImageServerStatus.Location = new System.Drawing.Point(350, 242);
             this.lblImageServerStatus.Name = "lblImageServerStatus";
             this.lblImageServerStatus.Size = new System.Drawing.Size(246, 36);
-            this.lblImageServerStatus.TabIndex = 9;
+            this.lblImageServerStatus.TabIndex = 11;
             //
             // tabVms
             //
@@ -1292,12 +1400,14 @@ namespace STM_AnNinh.Forms.Setup.General
             ((System.ComponentModel.ISupportInitialize)(this.numTimeout)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numPoolMax)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numPort)).EndInit();
-            this.tabKhac.ResumeLayout(false);
+            this.tabLuuTru.ResumeLayout(false);
+            this.tabElastic.ResumeLayout(false);
             this.grpES.ResumeLayout(false);
             this.grpES.PerformLayout();
             this.grpLuuTru.ResumeLayout(false);
             this.grpLuuTru.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numTimeDemNguoc)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numPortImageServer)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -1337,13 +1447,21 @@ namespace STM_AnNinh.Forms.Setup.General
         private System.Windows.Forms.TextBox txtTenMayMoi;
         private System.Windows.Forms.Button btnThemMay;
         private System.Windows.Forms.Label lblMayGoiY;
-        private System.Windows.Forms.TabPage tabKhac;
+        private System.Windows.Forms.TabPage tabLuuTru;
+        private System.Windows.Forms.TabPage tabElastic;
         private System.Windows.Forms.GroupBox grpLuuTru;
+        private System.Windows.Forms.ComboBox cbvNoiLuuAnh;
+        private System.Windows.Forms.Label lblNoiLuuAnh;
         private System.Windows.Forms.Label lblIPMayChu;
         private System.Windows.Forms.TextBox txtIPMayChu;
+        private System.Windows.Forms.NumericUpDown numPortImageServer;
+        private System.Windows.Forms.Label lblPortImageServer;
         private System.Windows.Forms.Label lblThuMucAnh;
         private System.Windows.Forms.TextBox txtThuMucAnh;
-        private System.Windows.Forms.CheckBox chkNhanDangKM;
+        private System.Windows.Forms.TextBox txtShareUser;
+        private System.Windows.Forms.Label lblShareUser;
+        private System.Windows.Forms.TextBox txtSharePassword;
+        private System.Windows.Forms.Label lblSharePassword;
         private System.Windows.Forms.Label lblTimeDemNguoc;
         private System.Windows.Forms.NumericUpDown numTimeDemNguoc;
         private System.Windows.Forms.GroupBox grpES;
