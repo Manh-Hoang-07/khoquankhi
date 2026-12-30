@@ -487,7 +487,7 @@ namespace STM_AnNinh.Cameras
             {
                 Font arialFont = new Font("Arial", 20);
                 Pen penRed = new Pen(Color.Red, 2);
-                Pen penYelloÆ° = new Pen(Color.Yellow, 2);
+                Pen penYellow = new Pen(Color.Yellow, 2);
 
                 List<Rectangle> listRecs = new List<Rectangle>();
 
@@ -512,7 +512,7 @@ namespace STM_AnNinh.Cameras
                             if (listRecs.Count > 0)
                             {
                                 Rectangle[] recs = listRecs.ToArray();
-                                g.DrawRectangles(penYelloÆ°, recs);
+                                g.DrawRectangles(penYellow, recs);
                             }
                             g.Dispose();
                         }

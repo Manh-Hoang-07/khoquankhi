@@ -23,6 +23,7 @@ using STM_AnNinh.Core.Stores;
 using STM_AnNinh.Core.Ui;
 using STM_AnNinh.Core.Security;
 using STM_AnNinh.Core.Storage;
+using STM.Shared.Security;
 using STM_AnNinh.Core.Imaging;
 using STM_AnNinh.Core.Startup;
 using STM_AnNinh.Core.Reports;
@@ -312,6 +313,13 @@ namespace STM_AnNinh.Forms.Setup.General
                     case 2:
                         radXoaTran.Checked = true;
                         break;
+                }
+                // Có thư mục mạng thì không xóa theo dung lượng (DriveInfo không đọc được UNC)
+                radXoaTran.Enabled = !StorageFolders.CoThuMucMang(StorageFolders.All());
+                if (!radXoaTran.Enabled && AppState.configs.CheDoXoaDuLieu == 2)
+                {
+                    AppState.configs.CheDoXoaDuLieu = 1;
+                    radXoaTheoNgay.Checked = true;
                 }
 
                 StaticPool.SetValue(numSoNgayXoaDuLieuTuDong, AppState.configs.soNgayTuDongXoaDuLieu);
@@ -705,6 +713,16 @@ namespace STM_AnNinh.Forms.Setup.General
 
             if (!ApplyStorageFolders()) return;
 
+            // Có thư mục mạng thì không xóa theo dung lượng: DriveInfo không đọc được UNC,
+            // buộc về xóa theo ngày (luôn làm được trên mạng) để tránh mất/kẹt cấu hình.
+            if (AppState.configs.CheDoXoaDuLieu == 2 && StorageFolders.CoThuMucMang(StorageFolders.All()))
+            {
+                AppState.configs.CheDoXoaDuLieu = 1;
+                radXoaTran.Checked = false;
+                radXoaTheoNgay.Checked = true;
+                MessageBox.Show(StaticPool.language == "en-US" ? "A network storage folder is used, so capacity-based cleanup is disabled and daily cleanup is used instead." : "Đang dùng thư mục lưu qua mạng nên chế độ xóa theo dung lượng đã tắt, chuyển sang xóa theo ngày.", Text, MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+
             // update database
             AppState.configs.SaveAppSettingFile();            
             AppState.configs.UpdateOption();
@@ -736,7 +754,11 @@ namespace STM_AnNinh.Forms.Setup.General
                 string folder = storageFolders[i];
                 int cameras = selections.Count(s => s == "" ? i == 0 : StorageFolders.Same(s, folder));
                 var item = new ListViewItem(StorageFolders.Normalize(folder));
-                item.SubItems.Add(FreeSpaceText(folder));
+                string may = StorageFolders.MayCua(folder);
+                if (may != "" && !UncCredentials.CoChoMay(may))
+                    item.SubItems.Add("(chưa có tài khoản máy lưu)");
+                else
+                    item.SubItems.Add(FreeSpaceText(folder));
                 item.SubItems.Add(cameras.ToString());
                 item.SubItems.Add(i == 0 ? "✓" : "");
                 lvStorageFolders.Items.Add(item);
@@ -747,6 +769,8 @@ namespace STM_AnNinh.Forms.Setup.General
 
         static string FreeSpaceText(string folder)
         {
+            if (StorageFolders.LaDuongDanMang(folder))
+                return StaticPool.language == "en-US" ? "Network folder" : "Thư mục mạng";
             double free = 0;
             if (!DiskCleanup.CheckDungLuongFreeOCung(DiskCleanup.DriveRootOf(folder), ref free))
                 return StaticPool.language == "en-US" ? "Drive not available" : "Không thấy ổ đĩa";
@@ -763,28 +787,98 @@ namespace STM_AnNinh.Forms.Setup.General
         {
             bool en = StaticPool.language == "en-US";
             string folder;
-            using (var dialog = new FolderBrowserDialog())
+            // Designer không làm được: đường dẫn UNC nhập tay dạng \\IP\Share\DuLieuAnh thì FolderBrowserDialog
+            // không chọn được; chỉ thêm đường chọn tay, đường chọn trong Explorer vẫn giữ nguyên.
+            if (MessageBox.Show(en ? "Choose a folder on this computer, or enter a network path (\\\\IP\\\\Share\\\\Folder)?" : "Chọn thư mục trên máy này, hoặc nhập đường dẫn mạng (\\\\IP\\\\Share\\\\Thư mục)?",
+                Text, MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button1) == DialogResult.No)
             {
-                dialog.Description = en ? "Choose a folder to store images and videos" : "Chọn thư mục để lưu ảnh, video";
-                dialog.ShowNewFolderButton = true;
-                if (dialog.ShowDialog(this) != DialogResult.OK) return;
-                folder = StorageFolders.Normalize(dialog.SelectedPath);
+                folder = NhapDuongDanMang(en);
+                if (folder == null) return;
+            }
+            else
+            {
+                using (var dialog = new FolderBrowserDialog())
+                {
+                    dialog.Description = en ? "Choose a folder to store images and videos" : "Chọn thư mục để lưu ảnh, video";
+                    dialog.ShowNewFolderButton = true;
+                    if (dialog.ShowDialog(this) != DialogResult.OK) return;
+                    folder = dialog.SelectedPath;
+                }
             }
 
+            folder = StorageFolders.Normalize(folder);
             string problem = StorageFolderProblem(folder, en);
             if (problem != null) { MessageBox.Show(problem); return; }
+
+            // Thư mục mạng cần tài khoản của máy lưu: nhập một lần, lưu mã hóa; kết nối lại tự động sau đó.
+            if (StorageFolders.LaDuongDanMang(folder))
+            {
+                TaiKhoanMang tkMang;
+                if (!LuuTaiKhoanMayLuu(folder, en, out tkMang)) return;
+            }
+
             storageFolders.Add(folder);
             ShowStorageFolders();
+        }
+
+        /// <summary>Nhập tay đường dẫn UNC \\IP\Share\Thư mục (ví dụ \\192.168.1.20\DuLieuAnh\Cam1).</summary>
+        string NhapDuongDanMang(bool en)
+        {
+            using (var form = new Form { Text = en ? "Network folder" : "Thư mục mạng", FormBorderStyle = FormBorderStyle.FixedDialog, MinimizeBox = false, MaximizeBox = false, StartPosition = FormStartPosition.CenterParent, ClientSize = new Size(460, 120) })
+            {
+                var lbl = new Label { Text = en ? "Path (\\\\IP\\\\Share\\\\Folder):" : "Đường dẫn (\\\\IP\\\\Share\\\\Thư mục):", AutoSize = true, Location = new Point(12, 12) };
+                var txt = new TextBox { Location = new Point(12, 34), Size = new Size(430, 24), Anchor = AnchorStyles.Left | AnchorStyles.Right | AnchorStyles.Top };
+                var btnOk = new Button { Text = "OK", Location = new Point(300, 72), Size = new Size(80, 30), DialogResult = DialogResult.OK };
+                var btnCancel = new Button { Text = en ? "Cancel" : "Hủy", Location = new Point(388, 72), Size = new Size(80, 30), DialogResult = DialogResult.Cancel };
+                form.Controls.AddRange(new Control[] { lbl, txt, btnOk, btnCancel });
+                form.AcceptButton = btnOk; form.CancelButton = btnCancel;
+                if (form.ShowDialog(this) != DialogResult.OK || string.IsNullOrWhiteSpace(txt.Text)) return null;
+                string value = StorageFolders.Normalize(txt.Text.Trim());
+                if (!StorageFolders.LaDuongDanMang(value)) { MessageBox.Show(en ? "Enter a network path like \\\\192.168.1.20\\\\DuLieuAnh\\\\Cam1." : "Hãy nhập đường dẫn mạng dạng \\\\192.168.1.20\\\\DuLieuAnh\\\\Cam1."); return null; }
+                return value;
+            }
+        }
+
+        /// <summary>
+        /// Nhập và lưu tài khoản cho máy của thư mục mạng. Trả về false nếu hủy hoặc kiểm tra kết nối thất bại.
+        /// Mật khẩu chỉ lưu mã hóa (DbSecrets qua TaiKhoanMang); form không hiện lại mật khẩu cũ.
+        /// </summary>
+        bool LuuTaiKhoanMayLuu(string folder, bool en, out TaiKhoanMang tkMang)
+        {
+            tkMang = null;
+            string may, share;
+            if (!StorageFolders.ChiaUNC(folder, out may, out share)) return true;
+            TaiKhoanMang hienTai = UncCredentials.LayChoMay(folder);
+            using (var form = new Form { Text = en ? "Storage machine account" : "Tài khoản máy lưu " + may, FormBorderStyle = FormBorderStyle.FixedDialog, MinimizeBox = false, MaximizeBox = false, StartPosition = FormStartPosition.CenterParent, ClientSize = new Size(460, 170) })
+            {
+                var lblGhiChu = new Label { Text = en ? "Enter the account on the storage machine for \\\\" + may + "\\" + share + ". It is saved once (encrypted) and used to reconnect automatically." : "Nhập tài khoản trên máy lưu \\\\" + may + "\\" + share + ". Chỉ nhập một lần, lưu mã hóa và tự kết nối lại sau đó.", AutoSize = true, Location = new Point(12, 12), MaximumSize = new Size(430, 0) };
+                var lblTk = new Label { Text = en ? "Username:" : "Tài khoản:", AutoSize = true, Location = new Point(12, 54) };
+                var txtTk = new TextBox { Location = new Point(150, 52), Size = new Size(280, 24), Text = hienTai != null ? hienTai.TaiKhoan : "" };
+                var lblMk = new Label { Text = en ? "Password:" : "Mật khẩu:", AutoSize = true, Location = new Point(12, 88) };
+                var txtMk = new TextBox { Location = new Point(150, 86), Size = new Size(280, 24), PasswordChar = '*' };
+                var btnOk = new Button { Text = en ? "Save and test" : "Lưu và kiểm tra", Location = new Point(230, 122), Size = new Size(110, 30), DialogResult = DialogResult.OK };
+                var btnCancel = new Button { Text = en ? "Cancel" : "Hủy", Location = new Point(348, 122), Size = new Size(80, 30), DialogResult = DialogResult.Cancel };
+                form.Controls.AddRange(new Control[] { lblGhiChu, lblTk, txtTk, lblMk, txtMk, btnOk, btnCancel });
+                form.AcceptButton = btnOk; form.CancelButton = btnCancel;
+                if (form.ShowDialog(this) != DialogResult.OK) return false;
+                if (string.IsNullOrWhiteSpace(txtTk.Text)) { MessageBox.Show(en ? "Enter the storage machine account." : "Hãy nhập tài khoản máy lưu."); return false; }
+                string loi = UncCredentials.KetNoi(may, share, txtTk.Text.Trim(), txtMk.Text);
+                if (loi != null) { MessageBox.Show((en ? "Could not connect: " : "Không kết nối được: ") + loi, Text, MessageBoxButtons.OK, MessageBoxIcon.Warning); return false; }
+                string loiGhi = StorageFolders.KiemTraGhiDuoc(folder);
+                if (loiGhi != null) { MessageBox.Show((en ? "Connected but cannot write to the folder: " : "Đã kết nối nhưng không ghi được vào thư mục: ") + loiGhi, Text, MessageBoxButtons.OK, MessageBoxIcon.Warning); return false; }
+                tkMang = new TaiKhoanMang { May = may, TaiKhoan = txtTk.Text.Trim(), MatKhauMaHoa = DbSecrets.Protect(txtMk.Text), MatKhauRo = txtMk.Text };
+                UncCredentials.DatChoMay(tkMang);
+                return true;
+            }
         }
 
         /// <summary>Lý do không thêm được thư mục này; null là thêm được.</summary>
         string StorageFolderProblem(string folder, bool en)
         {
-            string root = Path.GetPathRoot(folder) ?? "";
-            if (root.Length != 3 || root[1] != ':')
-                return en ? "Choose a folder on a drive of this computer." : "Hãy chọn thư mục nằm trên ổ đĩa của máy này.";
-            if (folder.Length <= root.Length)
-                return en ? "Choose a folder inside the drive, not the drive itself." : "Hãy chọn một thư mục trong ổ, không chọn cả ổ đĩa.";
+            if (!StorageFolders.LaThuMucTrongShare(folder))
+                return StorageFolders.LaDuongDanMang(folder)
+                    ? (en ? "Enter a folder inside a share, e.g. \\\\IP\\\\Share\\\\DuLieuAnh." : "Hãy chọn thư mục nằm trong share, ví dụ \\\\IP\\\\Share\\\\DuLieuAnh.")
+                    : (en ? "Choose a folder inside the drive, not the drive itself." : "Hãy chọn một thư mục trong ổ, không chọn cả ổ đĩa.");
             foreach (string existing in storageFolders.Select(StorageFolders.Normalize))
             {
                 if (StorageFolders.Same(existing, folder))
@@ -844,10 +938,28 @@ namespace STM_AnNinh.Forms.Setup.General
                 string newDefault = storageFolders[0];
                 if (!StorageFolders.Same(newDefault, Configuration.imageFolder))
                 {
-                    Directory.CreateDirectory(newDefault);
                     var onDisk = STM_AnNinh.Core.Stores.ConnectionConfigStore.Load();
                     if (onDisk == null) throw new InvalidOperationException("appsettings.json");
-                    onDisk.ImageFolder = newDefault;
+                    // Thư mục mặc định UNC cần tài khoản của máy lưu; nhập một lần rồi lưu vào mục machine của appsettings.json
+                    if (StorageFolders.LaDuongDanMang(newDefault))
+                    {
+                        TaiKhoanMang tkMang;
+                        if (!LuuTaiKhoanMayLuu(newDefault, StaticPool.language == "en-US", out tkMang))
+                            return false;
+                        onDisk.ImageFolder = newDefault;
+                        onDisk.ShareCredential = tkMang != null ? new STM_AnNinh.Core.Stores.ShareCredentialConfig
+                        {
+                            May = tkMang.May,
+                            TaiKhoan = tkMang.TaiKhoan,
+                            PasswordProtected = STM.Shared.Security.MasterKey.Protect(tkMang.MatKhauRo, STM_AnNinh.Core.Stores.ConnectionConfigStore.FilePath),
+                        } : null;
+                    }
+                    else
+                    {
+                        Directory.CreateDirectory(newDefault);
+                        onDisk.ImageFolder = newDefault;
+                        onDisk.ShareCredential = null;
+                    }
                     STM_AnNinh.Core.Stores.ConnectionConfigStore.Save(onDisk);
                     Configuration.imageFolder = newDefault;
                 }

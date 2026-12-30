@@ -40,6 +40,8 @@ namespace STM_AnNinh.Core
         public string googleMapsApiKey = "";
         /// <summary>Thư mục lưu ảnh thêm ngoài thư mục mặc định, cách nhau bởi dấu |. Xem Core.Storage.StorageFolders.</summary>
         public string storageFolders = "";
+        /// <summary>Tài khoản các máy lưu ảnh qua mạng (UNC), JSON [{may, taiKhoan, passwordProtected}] — mật khẩu đã mã hóa, một cặp cho mỗi máy.</summary>
+        public string shareCredentials = "";
 
         #region bảng khóa cấu hình máy
         sealed class MucCauHinh
@@ -86,6 +88,8 @@ namespace STM_AnNinh.Core
             I("soNgayTuDongXoaDuLieu", c => c.soNgayTuDongXoaDuLieu, (c, v) => c.soNgayTuDongXoaDuLieu = Math.Max(6, v)),
             I("dungLuongXoaTran", c => c.dungLuongXoaTran, (c, v) => c.dungLuongXoaTran = v),
             S("storageFolders", c => c.storageFolders, (c, v) => c.storageFolders = v),
+            // mật khẩu trong JSON đã mã hóa sẵn (DbSecrets) nên không qua nhánh *Key của SaveMachineSettings
+            S("shareCredentials", c => c.shareCredentials, (c, v) => c.shareCredentials = v),
             B("isNhanDangNhieuKM", c => c.isNhanDangNhieuKM, (c, v) => c.isNhanDangNhieuKM = v),
             I("thoiGianGiuMoCua", c => c.thoiGianGiuMoCua, (c, v) => c.thoiGianGiuMoCua = v),
             I("soKMXuLyHienThi", c => c.soKMXuLyHienThi, (c, v) => c.soKMXuLyHienThi = v),

@@ -383,7 +383,7 @@ namespace STM_AnNinh.Forms.Main
             this.icbHT_KetNoiCSDL.IconFont = FontAwesome.Sharp.IconFont.Auto;
             this.icbHT_KetNoiCSDL.IconSize = 20;
             this.icbHT_KetNoiCSDL.Name = "icbHT_KetNoiCSDL";
-            this.icbHT_KetNoiCSDL.Tag = "Cấu hình CSDL";
+            this.icbHT_KetNoiCSDL.Tag = "Cấu hình kết nối";
             this.icbHT_KetNoiCSDL.UseVisualStyleBackColor = false;
             this.icbHT_KetNoiCSDL.Click += new System.EventHandler(this.icbHT_KetNoiCSDL_Click);
             // 

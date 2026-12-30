@@ -61,6 +61,9 @@ namespace STM_AnNinh.Core.Stores
         /// <summary>Máy chủ sự kiện MQTT (mục "mqtt"); null = chưa cấu hình.</summary>
         public MqttEndpointConfig Mqtt { get; set; }
 
+        /// <summary>Tài khoản của máy lưu khi thư mục ảnh mặc định là đường dẫn mạng (UNC); null = thư mục local hoặc chưa lưu.</summary>
+        public ShareCredentialConfig ShareCredential { get; set; }
+
         [JsonIgnore]
         public string Password
         {
@@ -201,6 +204,27 @@ namespace STM_AnNinh.Core.Stores
         {
             if (o == null) return string.IsNullOrEmpty(Host);
             return Host == o.Host && Port == o.Port && Username == o.Username && Password == o.Password && UseTls == o.UseTls;
+        }
+    }
+
+    /// <summary>
+    /// Tài khoản của máy lưu khi thư mục ảnh mặc định là đường dẫn mạng (UNC), ví dụ \\192.168.1.20\DuLieuAnh.
+    /// Mật khẩu mã hóa bằng MasterKey như mật khẩu CSDL; form chỉ hiện "đã lưu", không hiện lại dạng rõ.
+    /// </summary>
+    public class ShareCredentialConfig
+    {
+        /// <summary>IP hoặc tên máy (phần sau \\ trong đường dẫn UNC).</summary>
+        public string May { get; set; } = "";
+        /// <summary>Tài khoản trên máy lưu: user hoặc MÁY_LƯU\user.</summary>
+        public string TaiKhoan { get; set; } = "";
+        [JsonProperty("password")]
+        public string PasswordProtected { get; set; }
+
+        [JsonIgnore]
+        public string Password
+        {
+            get { return ConnectionConfig.Unprotect(PasswordProtected); }
+            set { PasswordProtected = ConnectionConfig.Protect(value); }
         }
     }
 
@@ -439,6 +463,13 @@ namespace STM_AnNinh.Core.Stores
                 JToken id = Value(m, "machineId");
                 c.MachineId = id == null ? (int?)null : (int)id;
                 c.ImageFolder = Text(m, "imageFolder", c.ImageFolder);
+                JObject share = Section(m, "shareCredential");
+                c.ShareCredential = share != null ? new ShareCredentialConfig
+                {
+                    May = Text(share, "may", ""),
+                    TaiKhoan = Text(share, "taiKhoan", ""),
+                    PasswordProtected = Text(share, "password", ""),
+                } : null;
                 c.NhanDangKM = Flag(m, "recognizeFace", c.NhanDangKM);
                 c.TimeDemNguoc = Number(m, "startupDelaySeconds", c.TimeDemNguoc);
                 if (c.Video != null)
@@ -463,6 +494,12 @@ namespace STM_AnNinh.Core.Stores
             {
                 { "machineId", c.MachineId.HasValue ? new JValue(c.MachineId.Value) : JValue.CreateNull() },
                 { "imageFolder", c.ImageFolder },
+                { "shareCredential", c.ShareCredential != null ? new JObject
+                    {
+                        { "may", c.ShareCredential.May ?? "" },
+                        { "taiKhoan", c.ShareCredential.TaiKhoan ?? "" },
+                        { "password", c.ShareCredential.PasswordProtected ?? "" },
+                    } : JValue.CreateNull() },
                 { "recognizeFace", c.NhanDangKM },
                 { "startupDelaySeconds", c.TimeDemNguoc },
                 { "vlcPath", v != null ? v.VlcPath : Text(old, "vlcPath", "") },

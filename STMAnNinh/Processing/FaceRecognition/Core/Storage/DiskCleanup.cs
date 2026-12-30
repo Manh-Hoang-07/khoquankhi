@@ -9,6 +9,7 @@ using System.IO;
 using System.Linq;
 using System.Net;
 using System.Reflection;
+using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.ServiceProcess;
 using System.Text;
@@ -34,6 +35,7 @@ using STM_AnNinh.Data.Repository;
 using STM_AnNinh.Models.Domain;
 using STM_AnNinh.Models.Users;
 using STM_AnNinh.Models.Settings;
+using STM.Shared.Security;
 
 namespace STM_AnNinh.Core.Storage
 {
@@ -67,6 +69,102 @@ namespace STM_AnNinh.Core.Storage
             return string.Join(Separator.ToString(), folders);
         }
 
+        /// <summary>Đường dẫn UNC (\\máy\share\...) thay vì ổ local. Rỗng / không phải đường dẫn đầy đủ thì false.</summary>
+        public static bool LaDuongDanMang(string folder)
+        {
+            try
+            {
+                string root = Path.GetPathRoot(Normalize(folder));
+                return !string.IsNullOrEmpty(root) && root.StartsWith(@"\\", StringComparison.Ordinal);
+            }
+            catch { return false; }
+        }
+
+        /// <summary>Có bất kỳ thư mục nào trong danh sách là đường dẫn mạng không.</summary>
+        public static bool CoThuMucMang(IEnumerable<string> folders)
+        {
+            return folders != null && folders.Any(LaDuongDanMang);
+        }
+
+        /// <summary>
+        /// Thư mục nằm <em>bên trong</em> một share: UNC phải sâu hơn \\máy\share, ổ local phải sâu hơn X:\.
+        /// Chọn đúng gốc share hoặc cả ổ đĩa thì bị chặn để tránh xóa/đổi cấu hình ngoài ý muốn.
+        /// <paramref name="chonGocShareDuoc"/> cho phép chọn đúng gốc share (\\máy\share) khi dùng
+        /// thư mục gốc của share làm thư mục lưu mặc định, thay vì bắt phải thêm một cấp con.
+        /// </summary>
+        public static bool LaThuMucTrongShare(string folder, bool chonGocShareDuoc = false)
+        {
+            if (string.IsNullOrWhiteSpace(folder)) return false;
+            try
+            {
+                string full = Normalize(folder);
+                string root = Path.GetPathRoot(full);
+                if (string.IsNullOrEmpty(root)) return false;
+                if (root.StartsWith(@"\\", StringComparison.Ordinal))
+                {
+                    // \\máy\share: GetPathRoot trả về chính \\máy\share, nên chọn đúng gốc
+                    // share thì full == root (rest rỗng). Cho phép khi chonGocShareDuoc,
+                    // ngược lại phải sâu hơn một cấp nữa (rest có dấu \) sau share.
+                    string rest = full.Substring(root.Length);
+                    return chonGocShareDuoc ? string.IsNullOrEmpty(rest)
+                                            : rest.Length > 0 && rest.Contains("\\");
+                }
+                return full.Length > root.Length;
+            }
+            catch { return false; }
+        }
+
+        /// <summary>Tách \\192.168.1.20\DuLieuAnh\Cam1 → may = 192.168.1.20, share = DuLieuAnh. Đường dẫn không phải UNC thì trả false.</summary>
+        public static bool ChiaUNC(string folder, out string may, out string share)
+        {
+            may = ""; share = "";
+            if (string.IsNullOrWhiteSpace(folder)) return false;
+            try
+            {
+                string full = Normalize(folder);
+                if (!full.StartsWith(@"\\", StringComparison.Ordinal)) return false;
+                string[] parts = full.TrimStart('\\').Split(new[] { '\\' }, StringSplitOptions.RemoveEmptyEntries);
+                if (parts.Length < 2) return false;
+                may = parts[0];
+                share = parts[1];
+                return true;
+            }
+            catch { return false; }
+        }
+
+        /// <summary>Tên máy của đường dẫn UNC (\\IP\Share → IP); rỗng nếu không phải UNC.</summary>
+        public static string MayCua(string folder)
+        {
+            string may, share;
+            return ChiaUNC(folder, out may, out share) ? may : "";
+        }
+
+        /// <summary>Thử tạo thư mục rồi ghi + đọc lại + xóa một file probe. Trả về lỗi rõ ràng; null = ghi được.</summary>
+        public static string KiemTraGhiDuoc(string folder, bool chonGocShareDuoc = false)
+        {
+            if (!LaThuMucTrongShare(folder, chonGocShareDuoc))
+                return "Thư mục phải nằm trong một share (ví dụ \\\\MáyLưu\\Share\\DuLieuAnh) hoặc trong một ổ đĩa.";
+            try
+            {
+                Directory.CreateDirectory(folder);
+                string probe = Path.Combine(folder, ".stm_write_test_" + Guid.NewGuid().ToString("N") + ".tmp");
+                try
+                {
+                    File.WriteAllText(probe, "ok");
+                    if (File.ReadAllText(probe) != "ok") return "Ghi được nhưng đọc lại nội dung không khớp.";
+                }
+                finally
+                {
+                    try { if (File.Exists(probe)) File.Delete(probe); } catch { }
+                }
+                return null;
+            }
+            catch (Exception ex)
+            {
+                return ex.Message;
+            }
+        }
+
         /// <summary>Thư mục mặc định đứng đầu, sau đó là các thư mục thêm; không trùng.</summary>
         public static List<string> All()
         {
@@ -97,14 +195,31 @@ namespace STM_AnNinh.Core.Storage
         /// <summary>Thư mục gốc để lưu ảnh lúc này. Thư mục đã chọn không còn trong danh sách hoặc ổ đang mất thì trả về mặc định.</summary>
         public static string Resolve(string selected)
         {
-            if (string.IsNullOrWhiteSpace(selected)) return Configuration.imageFolder;
+            if (string.IsNullOrWhiteSpace(selected))
+            {
+                if (LaDuongDanMang(Configuration.imageFolder))
+                {
+                    string loiMang = UncCredentials.DamBaoKetNoi(Configuration.imageFolder);
+                    if (loiMang != null)
+                    {
+                        Warn(Configuration.imageFolder, "Không kết nối được thư mục mạng mặc định: " + loiMang, null);
+                        return Configuration.imageFolder;
+                    }
+                }
+                return Configuration.imageFolder;
+            }
             try
             {
                 string folder = All().FirstOrDefault(f => Same(f, selected));
                 if (folder != null)
                 {
-                    Directory.CreateDirectory(folder);
-                    return folder;
+                    string loiMang = UncCredentials.DamBaoKetNoi(folder);
+                    if (loiMang == null)
+                    {
+                        Directory.CreateDirectory(folder);
+                        return folder;
+                    }
+                    Warn(selected, "Không kết nối được thư mục mạng, đang lưu vào thư mục mặc định: " + loiMang, null);
                 }
                 Warn(selected, "Thư mục lưu của camera không còn trong danh sách, đang lưu vào thư mục mặc định", null);
             }
@@ -184,6 +299,14 @@ namespace STM_AnNinh.Core.Storage
         {
             try
             {
+                if (StorageFolders.LaDuongDanMang(tenOCung)) return false;
+                if (!string.IsNullOrEmpty(tenOCung) && tenOCung.Length > 3)
+                {
+                    string root = Path.GetPathRoot(tenOCung);
+                    if (!string.IsNullOrEmpty(root) && !root.StartsWith(@"\\", StringComparison.Ordinal))
+                        tenOCung = root;
+                    else return false;
+                }
                 DriveInfo di = new DriveInfo(tenOCung);
 
                 if (di.IsReady)
@@ -216,7 +339,15 @@ namespace STM_AnNinh.Core.Storage
         /// <summary>Xét riêng từng ổ: ổ nào còn trống dưới ngưỡng thì xóa dữ liệu cũ nhất trong các thư mục lưu trên ổ đó.</summary>
         public static void DeleteOldestOnFullDrives(int limitGb)
         {
-            foreach (var drive in GroupByDrive(StorageFolders.All()))
+            // Có thư mục mạng thì không xóa theo dung lượng: DriveInfo không đọc được UNC.
+            // Lớp chặn cuối, kể cả khi CheDoXoaDuLieu bị set lại từ nguồn khác.
+            var folders = StorageFolders.All();
+            if (StorageFolders.CoThuMucMang(folders))
+            {
+                AppLog.Add(LogType.Warning, LogModule.Storage, "Bỏ qua xóa theo dung lượng vì có thư mục lưu qua mạng.");
+                return;
+            }
+            foreach (var drive in GroupByDrive(folders))
             {
                 double free = 0;
                 if (CheckDungLuongFreeOCung(drive.Key, ref free) && free <= limitGb)
@@ -329,6 +460,207 @@ namespace STM_AnNinh.Core.Storage
             {
                 AppLog.Add(LogType.Error, LogModule.Storage, "Lỗi trong xoaFileTheoDungLuong", ex);
             }
+        }
+    }
+
+    /// <summary>
+    /// Tài khoản của một máy lưu ảnh qua mạng (share UNC). Nhập một lần, lưu mã hóa; phần mềm tự kết nối lại
+    /// bằng WNetAddConnection2 khi cần nên người dùng không phải nhập lại sau khi khởi động lại máy.
+    /// </summary>
+    public sealed class TaiKhoanMang
+    {
+        /// <summary>IP hoặc tên máy (phần sau \\ trong đường dẫn UNC).</summary>
+        public string May { get; set; } = "";
+        /// <summary>Tài khoản trên máy lưu: user hoặc MÁY_LƯU\user.</summary>
+        public string TaiKhoan { get; set; } = "";
+        /// <summary>Mật khẩu đã mã hóa (DbSecrets qua tbl_machine_settings). Không hiển thị lại dạng rõ.</summary>
+        [JsonProperty("passwordProtected")]
+        public string MatKhauMaHoa { get; set; } = "";
+        /// <summary>Mật khẩu bản rõ, chỉ dùng tạm lúc tra từ appsettings.json (ShareCredential); không được lưu.</summary>
+        [JsonIgnore]
+        public string MatKhauRo { get; set; } = "";
+    }
+
+    /// <summary>
+    /// Kết nối share UNC bằng tài khoản đã lưu. Kết nối là tạm (CONNECT_TEMPORARY) nên chỉ sống trong tiến trình:
+    /// mỗi lần mở app / lần ghi đầu / khi mất kết nối phải gọi lại DamBaoKetNoi.
+    /// </summary>
+    public static class UncCredentials
+    {
+        const int ResourceGlobalNet = 0x1;
+        const int ConnectTemporary = 1;
+        const int ErrorAlreadyConnected = 1219;   // ERROR_ALREADY_CONNECTED: máy đã kết nối bằng tài khoản khác
+
+        [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+        struct NetResource
+        {
+            public int Scope;
+            public int Type;
+            public int DisplayType;
+            public int Usage;
+            [MarshalAs(UnmanagedType.LPWStr)] public string LocalName;
+            [MarshalAs(UnmanagedType.LPWStr)] public string RemoteName;
+            [MarshalAs(UnmanagedType.LPWStr)] public string Comment;
+            [MarshalAs(UnmanagedType.LPWStr)] public string Provider;
+        }
+
+        [DllImport("mpr.dll", EntryPoint = "WNetAddConnection2", CharSet = CharSet.Unicode, SetLastError = true)]
+        static extern int WNetAddConnection2(ref NetResource resource, string password, string userName, int flags);
+
+        [DllImport("mpr.dll", EntryPoint = "WNetCancelConnection2", CharSet = CharSet.Unicode, SetLastError = true)]
+        static extern int WNetCancelConnection2(string remoteName, int force, bool interactive);
+
+        /// <summary>
+        /// Kết nối \\may\share bằng tài khoản cho trước. Trả về lỗi rõ ràng; null = đã kết nối.
+        /// </summary>
+        public static string KetNoi(string may, string share, string taiKhoan, string matKhau)
+        {
+            if (string.IsNullOrWhiteSpace(may) || string.IsNullOrWhiteSpace(share))
+                return "Thiếu tên máy hoặc tên share.";
+            string remote = @"\\" + may.Trim() + @"\" + share.Trim();
+            var resource = new NetResource { RemoteName = remote, Type = 0 };
+            int result = WNetAddConnection2(ref resource, matKhau ?? "", taiKhoan ?? "", ConnectTemporary);
+            if (result == 0) return null;
+            if (result == ErrorAlreadyConnected)
+            {
+                // Máy đã có session tới \\may bằng tài khoản khác (Explorer mở sẵn share):
+                // ngắt hẳn share rồi toàn bộ máy, chờ session cũ đóng, thử lại một lần.
+                NgatKetNoi(may, share);
+                System.Threading.Thread.Sleep(700);
+                result = WNetAddConnection2(ref resource, matKhau ?? "", taiKhoan ?? "", ConnectTemporary);
+                if (result == 0) return null;
+                return "Máy " + may + " đã kết nối bằng tài khoản khác. Hãy đóng Explorer/ứng dụng đang mở share đó rồi thử lại."
+                    + " (Mã lần thử lại: " + result + ".)";
+            }
+            return "Kết nối " + remote + " lỗi (" + result + "): " + new System.ComponentModel.Win32Exception(result).Message;
+        }
+
+        /// <summary>
+        /// Ngắt kết nối tới máy (mọi share trên máy) để kết nối lại bằng tài khoản khác.
+        /// <paramref name="share"/> có thì ngắt đúng \\may\share trước, rồi mới ngắt cả máy.
+        /// </summary>
+        public static void NgatKetNoi(string may, string share = null)
+        {
+            if (string.IsNullOrWhiteSpace(may)) return;
+            try
+            {
+                if (!string.IsNullOrWhiteSpace(share))
+                    WNetCancelConnection2(@"\\" + may.Trim() + @"\" + share.Trim(), 1, false);
+            }
+            catch { }
+            try { WNetCancelConnection2(@"\\" + may.Trim(), 1, false); } catch { }
+        }
+
+        /// <summary>Tra credential đã lưu cho máy của thư mục UNC; null nếu chưa lưu.</summary>
+        public static TaiKhoanMang LayChoMay(string folder)
+        {
+            string may = StorageFolders.MayCua(folder);
+            if (may == "") return null;
+            TaiKhoanMang tk = LayTatCa().FirstOrDefault(c => string.Equals(c.May, may, StringComparison.OrdinalIgnoreCase));
+            if (tk != null) return tk;
+            // Thư mục mặc định UNC: credential nằm ở mục machine của appsettings.json (ShareCredential),
+            // mật khẩu mã hóa bằng MasterKey như mật khẩu CSDL, không qua DbSecrets.
+            try
+            {
+                var onDisk = STM_AnNinh.Core.Stores.ConnectionConfigStore.Load();
+                var sc = onDisk != null ? onDisk.ShareCredential : null;
+                if (sc != null && string.Equals(sc.May, may, StringComparison.OrdinalIgnoreCase))
+                    return new TaiKhoanMang { May = sc.May, TaiKhoan = sc.TaiKhoan, MatKhauRo = MasterKey.Unprotect(sc.PasswordProtected, ex => AppLog.Add(LogType.Error, LogModule.Storage, "Không giải mã được mật khẩu máy lưu (appsettings)", ex, new { may = sc.May })) };
+            }
+            catch { }
+            return null;
+        }
+
+        /// <summary>
+        /// Đảm bảo thư mục UNC tới được. Thử đường dẫn trước (phiên hiện tại có thể đã mở sẵn);
+        /// không tới được thì kết nối bằng credential đã lưu. Trả về lỗi rõ ràng; null = tới được.
+        /// </summary>
+        public static string DamBaoKetNoi(string folder)
+        {
+            if (!StorageFolders.LaDuongDanMang(folder)) return null;
+            try
+            {
+                if (Directory.Exists(folder)) return null;
+            }
+            catch { }
+            TaiKhoanMang tk = LayChoMay(folder);
+            if (tk == null || string.IsNullOrWhiteSpace(tk.TaiKhoan))
+                return "Chưa có tài khoản lưu cho máy " + StorageFolders.MayCua(folder) + ". Hãy nhập tài khoản/mật khẩu của máy lưu trong cấu hình.";
+            string may, share;
+            if (!StorageFolders.ChiaUNC(folder, out may, out share))
+                return "Đường dẫn mạng không hợp lệ: " + folder;
+            string loi = KetNoi(may, share, tk.TaiKhoan, GiaiMa(tk));
+            if (loi != null) return loi;
+            try
+            {
+                if (!Directory.Exists(folder))
+                    return "Đã kết nối nhưng không thấy thư mục " + folder + ". Kiểm tra tên share/thư mục.";
+            }
+            catch (Exception ex)
+            {
+                return ex.Message;
+            }
+            return null;
+        }
+
+        /// <summary>Giải mã mật khẩu đã lưu; rỗng nếu giải không được (master.key không khớp).</summary>
+        static string GiaiMa(TaiKhoanMang tk)
+        {
+            if (!string.IsNullOrEmpty(tk.MatKhauRo)) return tk.MatKhauRo;
+            if (string.IsNullOrEmpty(tk.MatKhauMaHoa)) return "";
+            try { return DbSecrets.Reveal(tk.MatKhauMaHoa); }
+            catch (SecretKeyException ex)
+            {
+                AppLog.Add(LogType.Error, LogModule.Storage, "Không giải mã được mật khẩu share mạng", ex, new { may = tk.May });
+                return "";
+            }
+        }
+
+        /// <summary>Tất cả credential của thư mục thêm (khóa shareCredentials trong tbl_machine_settings).</summary>
+        public static List<TaiKhoanMang> LayTatCa()
+        {
+            try
+            {
+                string json = AppState.configs != null ? AppState.configs.shareCredentials : "";
+                if (string.IsNullOrWhiteSpace(json)) return new List<TaiKhoanMang>();
+                var list = JsonConvert.DeserializeObject<List<TaiKhoanMang>>(json);
+                return list ?? new List<TaiKhoanMang>();
+            }
+            catch (Exception ex)
+            {
+                AppLog.Add(LogType.Warning, LogModule.Storage, "Đọc danh sách tài khoản máy lưu lỗi", ex);
+                return new List<TaiKhoanMang>();
+            }
+        }
+
+        /// <summary>Ghi lại danh sách credential (mật khẩu đã mã hóa sẵn trong MatKhauMaHoa).</summary>
+        public static void LuuTatCa(IEnumerable<TaiKhoanMang> danhSach)
+        {
+            AppState.configs.shareCredentials = JsonConvert.SerializeObject(danhSach?.ToList() ?? new List<TaiKhoanMang>());
+        }
+
+        /// <summary>Thêm hoặc thay credential cho một máy.</summary>
+        public static void DatChoMay(TaiKhoanMang tk)
+        {
+            if (tk == null || string.IsNullOrWhiteSpace(tk.May)) return;
+            var list = LayTatCa();
+            int i = list.FindIndex(c => string.Equals(c.May, tk.May, StringComparison.OrdinalIgnoreCase));
+            if (i >= 0) list[i] = tk; else list.Add(tk);
+            LuuTatCa(list);
+        }
+
+        /// <summary>Đã lưu tài khoản cho máy này chưa (danh sách thư mục thêm hoặc mục machine trong appsettings.json).</summary>
+        public static bool CoChoMay(string may)
+        {
+            if (string.IsNullOrWhiteSpace(may)) return false;
+            if (LayTatCa().Any(c => string.Equals(c.May, may, StringComparison.OrdinalIgnoreCase))) return true;
+            try
+            {
+                var onDisk = STM_AnNinh.Core.Stores.ConnectionConfigStore.Load();
+                var sc = onDisk != null ? onDisk.ShareCredential : null;
+                return sc != null && string.Equals(sc.May, may, StringComparison.OrdinalIgnoreCase);
+            }
+            catch { return false; }
         }
     }
 }

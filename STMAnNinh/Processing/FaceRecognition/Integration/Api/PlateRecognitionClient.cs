@@ -106,7 +106,7 @@ namespace STM_AnNinh.Integration.Api
                 throw new UserMessageException(ReportText.T("KhÃ´ng káº¿t ná»‘i Ä‘Æ°á»£c mÃ¡y chá»§ nháº­n dáº¡ng biá»ƒn sá»‘. Vui lÃ²ng thá»­ láº¡i hoáº·c bÃ¡o quáº£n trá»‹ viÃªn.", "Cannot reach the plate recognition server. Please try again or contact the administrator."), response.ErrorException);
             if (response.StatusCode != System.Net.HttpStatusCode.OK)
                 throw new UserMessageException(ReportText.T("MÃ¡y chá»§ nháº­n dáº¡ng biá»ƒn sá»‘ bÃ¡o lá»—i. Vui lÃ²ng thá»­ láº¡i hoáº·c bÃ¡o quáº£n trá»‹ viÃªn.", "The plate recognition server returned an error. Please try again or contact the administrator."),
-                    new Exception("HTTP " + (int)response.StatusCode + " " + response.StatusDescription));
+                    new Exception("HTTP " + (int)response.StatusCode + " " + response.StatusCode));
 
             return Parse(response.Content);
         }

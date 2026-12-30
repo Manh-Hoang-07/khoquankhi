@@ -466,7 +466,7 @@
     <value>15</value>
   </data>
   <data name="icbHT_KetNoiCSDL.Text" xml:space="preserve">
-    <value>   Cấu hình CSDL</value>
+    <value>   Cấu hình ket nổiec</value>
   </data>
   <data name="icbHT_KetNoiCSDL.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
     <value>MiddleLeft</value>
@@ -2029,7 +2029,7 @@
     <value>219, 22</value>
   </data>
   <data name="miKetNoiCSDL.Text" xml:space="preserve">
-    <value>Cấu hình CSDL</value>
+    <value>Cấu hình ket nổiec</value>
   </data>
   <data name="miBackup.Size" type="System.Drawing.Size, System.Drawing">
     <value>219, 22</value>

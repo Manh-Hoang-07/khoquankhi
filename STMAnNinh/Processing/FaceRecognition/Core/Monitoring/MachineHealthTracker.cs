@@ -205,7 +205,7 @@ namespace STM_AnNinh.Core.Monitoring
             if (DateTime.UtcNow - diskFreeChecked < TimeSpan.FromSeconds(55)) return diskFreeMbCache;
             try
             {
-                string dir = STM_AnNinh.Core.Storage.StorageFolders.All().FirstOrDefault();
+                string dir = STM_AnNinh.Core.Storage.StorageFolders.All().FirstOrDefault(f => !STM_AnNinh.Core.Storage.StorageFolders.LaDuongDanMang(f));
                 if (!string.IsNullOrEmpty(dir) && Directory.Exists(dir))
                     diskFreeMbCache = new DriveInfo(Path.GetPathRoot(dir)).AvailableFreeSpace / (1024 * 1024);
             }

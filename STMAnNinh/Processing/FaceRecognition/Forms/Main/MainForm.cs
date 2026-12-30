@@ -608,7 +608,7 @@ namespace STM_AnNinh.Forms.Main
                 icbHT_DoiMatKhau.Tag = "Đổi mật khẩu";
                 icbHT_TuyChon.Tag = "Tùy chọn";
                 icbHT_MayXuLy.Tag = "Máy xử lý";
-                icbHT_KetNoiCSDL.Tag = "Cấu hình CSDL";
+                icbHT_KetNoiCSDL.Tag = "Cấu hình kết nối";
                 icbHT_Backup.Tag = "Sao lưu & phục hồi";
                 icbCamSetting.Tag = "Thiết lập camera";
                 icbDuLieu.Tag = "DỮ LIỆU";
@@ -773,13 +773,17 @@ namespace STM_AnNinh.Forms.Main
                 //chia theo cột, gồm cột camera và phần còn lại
                 TableLayoutColumnStyleCollection styles1 = tableLayoutPanelTong.ColumnStyles;
                 ColumnStyle style11 = styles1[0];
+                // CauHinhLayoutHome đã đổi cột này sang Absolute 372; gán Width (giá trị %) lên
+                // cột Absolute sẽ thành 26,43 pixel thay vì 26,43% nên phải trả về Percent trước.
+                style11.SizeType = SizeType.Percent;
                 //label camera
                 style11.Width = (float)AppState.configs.rongPanelCamera;
                 ColumnStyle style12 = styles1[1];
+                style12.SizeType = SizeType.Percent;
                 //label camera
                 style12.Width = 100 - (float)AppState.configs.rongPanelCamera;
 
-                //chia theo hàng
+                //chia theo hàng (RowStyles vẫn là Percent từ resx nên gán Height theo % là đúng)
                 TableLayoutRowStyleCollection styles2 = tableLayoutPanelTong.RowStyles;
                 //hàng cảnh báo                
                 RowStyle style21 = styles2[0];

@@ -53,6 +53,7 @@ namespace STM_AnNinh.Core.Reports
                 foreach (string root in STM_AnNinh.Core.Storage.StorageFolders.All())
                 {
                     if (string.IsNullOrEmpty(root)) continue;
+                    STM_AnNinh.Core.Storage.UncCredentials.DamBaoKetNoi(root);
                     string file = Path.Combine(root, rel);
                     if (File.Exists(file)) return file;
                 }
@@ -144,7 +145,11 @@ namespace STM_AnNinh.Core.Reports
             {
                 string where = Locate(path);
                 if (string.IsNullOrEmpty(where)) return "";
-                if (!where.StartsWith("http", StringComparison.OrdinalIgnoreCase)) return File.Exists(where) ? where : "";
+                if (!where.StartsWith("http", StringComparison.OrdinalIgnoreCase))
+                {
+                    STM_AnNinh.Core.Storage.UncCredentials.DamBaoKetNoi(where);
+                    return File.Exists(where) ? where : "";
+                }
                 string dir = Path.Combine(Path.GetTempPath(), "STM_ReportImages");
                 Directory.CreateDirectory(dir);
                 string name = (uint)where.ToLowerInvariant().GetHashCode() + "_" + Uri.UnescapeDataString(Path.GetFileName(new Uri(where).AbsolutePath));
@@ -183,7 +188,7 @@ namespace STM_AnNinh.Core.Reports
                 path = Locate(path);
                 byte[] bytes;
                 if (path != null && path.StartsWith("http", StringComparison.OrdinalIgnoreCase)) bytes = Download(path);
-                else if (File.Exists(path)) bytes = File.ReadAllBytes(path);
+                else if (path != null && STM_AnNinh.Core.Storage.UncCredentials.DamBaoKetNoi(path) == null && File.Exists(path)) bytes = File.ReadAllBytes(path);
                 else return null;
                 if (bytes == null) return null;
                 using (var ms = new MemoryStream(bytes))
@@ -204,7 +209,7 @@ namespace STM_AnNinh.Core.Reports
         {
             try
             {
-                if (!File.Exists(path)) return Load(path);
+                if (STM_AnNinh.Core.Storage.UncCredentials.DamBaoKetNoi(path) != null || !File.Exists(path)) return Load(path);
                 using (var ms = new MemoryStream(File.ReadAllBytes(path)))
                 using (var img = Image.FromStream(ms))
                     return new Bitmap(img);
@@ -229,7 +234,7 @@ namespace STM_AnNinh.Core.Reports
                     using (var img = Image.FromStream(ms, false, false))
                         return Resize(img, maxW, maxH);
                 }
-                if (!File.Exists(path)) return null;
+                if (STM_AnNinh.Core.Storage.UncCredentials.DamBaoKetNoi(path) != null || !File.Exists(path)) return null;
                 using (var fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
                 using (var img = Image.FromStream(fs, false, false))
                     return Resize(img, maxW, maxH);

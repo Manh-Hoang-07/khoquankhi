@@ -370,6 +370,12 @@ namespace STM_AnNinh.Forms.Main
                         {
                             try
                             {
+                                string loiMang = UncCredentials.DamBaoKetNoi(root);
+                                if (loiMang != null)
+                                {
+                                    AppLog.Add(LogType.Warning, LogModule.UI, "Bỏ qua dọn theo ngày thư mục mạng, không kết nối được: " + loiMang, data: new { root });
+                                    continue;
+                                }
                                 foreach (string imageFolder in DiskCleanup.FindExpiredDayFolders(root, deleteTo))
                                 {
                                     AppState.recycleController.AddFolder(imageFolder);
@@ -389,7 +395,28 @@ namespace STM_AnNinh.Forms.Main
                     {
                         try
                         {
-                            DiskCleanup.DeleteOldestOnFullDrives(AppState.configs.dungLuongXoaTran);
+                            // Có thư mục mạng thì không xóa theo dung lượng (DriveInfo không đọc được UNC);
+                            // chỉ dọn thư mục local theo ngày để không bị kẹt ảnh.
+                            if (StorageFolders.CoThuMucMang(StorageFolders.All()))
+                            {
+                                AppLog.Add(LogType.Warning, LogModule.UI, "Chặn xóa theo dung lượng vì có thư mục lưu qua mạng; dọn theo ngày thay thế.", data: new { days = AppState.configs.soNgayTuDongXoaDuLieu });
+                                DateTime deleteTo = DateTime.Now.AddDays(-AppState.configs.soNgayTuDongXoaDuLieu);
+                                foreach (string root in StorageFolders.All())
+                                {
+                                    if (StorageFolders.LaDuongDanMang(root)) continue;
+                                    try
+                                    {
+                                        foreach (string imageFolder in DiskCleanup.FindExpiredDayFolders(root, deleteTo))
+                                            AppState.recycleController.AddFolder(imageFolder);
+                                    }
+                                    catch (Exception ex)
+                                    {
+                                        AppLog.Add(LogType.Error, LogModule.UI, "Lỗi dọn theo ngày thay thế cho thư mục local", ex, new { root });
+                                    }
+                                }
+                            }
+                            else
+                                DiskCleanup.DeleteOldestOnFullDrives(AppState.configs.dungLuongXoaTran);
                         }
                         catch (Exception ex)
                         {
