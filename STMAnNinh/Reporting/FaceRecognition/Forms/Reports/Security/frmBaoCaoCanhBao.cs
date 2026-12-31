@@ -71,7 +71,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
             PrintDGV_Direct_ThongKe.HeaderHeight = 45;
             PrintDGV_Direct_ThongKe.DisplayPrintOption = false;
             PrintDGV_Direct_ThongKe.PrintDateTime = true;
-            PrintDGV_Direct_ThongKe.Print(dataGridViewTuKyThuat, false);
+            // true: mở Print Preview để xem trước; trước đây truyền false
+            // nên bấm "Xem trước" lại nhảy thẳng tới hộp thoại in.
+            PrintDGV_Direct_ThongKe.Print(dataGridViewTuKyThuat, true);
         }
 
         private void btnExport_Click(object sender, EventArgs e)
@@ -115,15 +117,10 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
         {
             try
             {
-                SaveFileDialog saveDialog = new SaveFileDialog();
-                saveDialog.Filter = "PDF files (*.pdf)|*.pdf";
-                saveDialog.FileName = "BaoCaoCanhBao_" + DateTime.Now.ToString("yyyyMMdd_HHmmss") + ".pdf";
-                
-                if (saveDialog.ShowDialog() == DialogResult.OK)
-                {
-                    ExportToPDF(saveDialog.FileName);
-                    MessageBox.Show("Xuất PDF thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
+                // Không còn SaveFileDialog: ExportToPDF bỏ qua fileName và in
+                // qua hộp thoại in, nên hộp thoại chọn file chỉ tạo ra ảo
+                // giác "đã lưu thành công" trong khi file chưa hề tồn tại.
+                ExportToPDF();
             }
             catch (Exception ex)
             {
@@ -199,15 +196,15 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
             }
         }
 
-        private void ExportToPDF(string fileName)
+        private void ExportToPDF()
         {
-            // For PDF export, we'll use the existing print functionality
-            // Save as PDF requires additional libraries, so we'll create a simple text-based approach
-            // or use the print to PDF feature
-            
+            // "Xuất PDF" hiện tại không dùng thư viện PDF: in qua hộp thoại
+            // in, người dùng tự chọn máy in "Microsoft Print to PDF".
+            // Chỉ in grid nào đang được chọn và có dữ liệu (khớp với
+            // ExportToExcel); trước đây in cả 2 grid bất kể checkbox và
+            // dữ liệu rỗng, nên in ra trang trắng/thừa.
             try
             {
-                // Use PrintDGV_Direct_ThongKe to print, then user can save as PDF
                 PrintDGV_Direct_ThongKe.PrintTitle = "THỐNG KÊ SỰ KIỆN CẢNH BÁO";
                 PrintDGV_Direct_ThongKe.PrintTitleDetail1 = printTitle1;
                 PrintDGV_Direct_ThongKe.PrintTitleDetail2 = printTitle2;
@@ -217,13 +214,27 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
                 PrintDGV_Direct_ThongKe.HeaderHeight = 45;
                 PrintDGV_Direct_ThongKe.DisplayPrintOption = false;
                 PrintDGV_Direct_ThongKe.PrintDateTime = true;
-                
-                // Show print dialog and let user save as PDF
-                MessageBox.Show("Vui lòng chọn 'Microsoft Print to PDF' trong hộp thoại in để xuất file PDF.", 
+
+                if (!chkBaoCaoTuKyThuat.Checked && !chkBaoCaoMayTinhGiamSat.Checked)
+                {
+                    MessageBox.Show("Chưa chọn báo cáo nào để xuất.", "Thông báo",
+                        MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
+                }
+                if (allTuKyThuatData.Count == 0 && allMayTinhData.Count == 0)
+                {
+                    MessageBox.Show("Không có dữ liệu để xuất.", "Thông báo",
+                        MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
+                }
+
+                MessageBox.Show("Vui lòng chọn 'Microsoft Print to PDF' trong hộp thoại in để xuất file PDF.",
                     "Hướng dẫn", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                
-                PrintDGV_Direct_ThongKe.Print(dataGridViewTuKyThuat, false);
-                PrintDGV_Direct_ThongKe.Print(dataGridViewMayTinh, false);
+
+                if (chkBaoCaoTuKyThuat.Checked && allTuKyThuatData.Count > 0)
+                    PrintDGV_Direct_ThongKe.Print(dataGridViewTuKyThuat, false);
+                if (chkBaoCaoMayTinhGiamSat.Checked && allMayTinhData.Count > 0)
+                    PrintDGV_Direct_ThongKe.Print(dataGridViewMayTinh, false);
             }
             catch (Exception ex)
             {

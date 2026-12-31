@@ -494,6 +494,10 @@
       <Link>Database\V002__initial_data.sql</Link>
       <LogicalName>Migrations.V002__initial_data.sql</LogicalName>
     </EmbeddedResource>
+    <EmbeddedResource Include="..\Database\V003__rbac_menu_moi.sql">
+      <Link>Database\V003__rbac_menu_moi.sql</Link>
+      <LogicalName>Migrations.V003__rbac_menu_moi.sql</LogicalName>
+    </EmbeddedResource>
     <Content Include="Sound\redalert.wav">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>

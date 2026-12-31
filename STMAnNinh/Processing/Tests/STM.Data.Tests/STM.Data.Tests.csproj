@@ -30,6 +30,8 @@
     <Compile Include="..\..\FaceRecognition\Core\Security\Shared\*.cs" Link="App\Security\%(Filename)%(Extension)" />
     <!-- Db, DbBootstrapper đổi lỗi thành câu cho người dùng qua UserError; AppLog và ReportText mà nó gọi nằm ở Stubs.cs -->
     <Compile Include="..\..\FaceRecognition\Core\Common\UserError.cs" Link="App\Common\UserError.cs" />
+    <!-- RepoMap.cs và EventRepository.cs dùng Json.Serialize của helper nội bộ này -->
+    <Compile Include="..\..\FaceRecognition\Core\Common\Json.cs" Link="App\Common\Json.cs" />
     <Compile Include="..\..\FaceRecognition\Data\Pg\**\*.cs" Link="App\Pg\%(RecursiveDir)%(Filename)%(Extension)" />
     <Compile Include="..\..\FaceRecognition\Data\Repository\*.cs" Exclude="..\..\FaceRecognition\Data\Repository\ParEventSearch.cs;..\..\FaceRecognition\Data\Repository\ParReportRepository.cs;..\..\FaceRecognition\Data\Repository\CameraRepository.cs;..\..\FaceRecognition\Data\Repository\IoModuleRepository.cs;..\..\FaceRecognition\Data\Repository\EventReportRepository.cs;..\..\FaceRecognition\Data\Repository\PlateReportRepository.cs;..\..\FaceRecognition\Data\Repository\PlateEventSearch.cs" Link="App\Repository\%(Filename)%(Extension)" />
   </ItemGroup>

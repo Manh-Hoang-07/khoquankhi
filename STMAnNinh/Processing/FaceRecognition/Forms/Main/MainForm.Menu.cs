@@ -340,7 +340,9 @@ namespace STM_AnNinh.Forms.Main
                 // Du lieu
                 ShowIf(msData, emp || sd);
                 ShowIf(miDuLieuHeThong, sd);
-                ShowIf(miNguoiNhanCB, nm);
+                ShowIf(miNguoiNhanCB, emp && nm);   // cung dieu kien voi nut sidebar icbDL_NguoiNhanCB
+                ShowIf(miDSKhuonMatCanhBao, emp && km);
+                ShowIf(miDSBienSoCanhBao, emp && bs);
 
                 // Bao cao: từng báo cáo theo quyền (MainForm.Reports.cs)
                 ApplyReportPermissions(user);
@@ -417,12 +419,14 @@ namespace STM_AnNinh.Forms.Main
 
         private void miDSKhuonMatCanhBao_Click(object sender, EventArgs e)
         {
+            if (!PermissionGuard.Demand(PermissionGuard.EmployeeView)) return;
             frmDanhSachNguoiCB frm = new frmDanhSachNguoiCB();
             frm.ShowDialog(this);
         }
 
         private void miDSBienSoCanhBao_Click(object sender, EventArgs e)
         {
+            if (!PermissionGuard.Demand(PermissionGuard.EmployeeView)) return;
             frmDanhSachXeCB frm = new frmDanhSachXeCB();
             frm.ShowDialog(this);
             if (frm.isCoThayDoi)
@@ -628,6 +632,7 @@ namespace STM_AnNinh.Forms.Main
 
         private void icbDL_DSKhuonMatCB_Click(object sender, EventArgs e)
         {
+            if (!PermissionGuard.Demand(PermissionGuard.EmployeeView)) return;
             AppState.configs.isTamDungXuLyDoMoDSKhuonMatCanhBao = true;
             ActivateSubMenuButton(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);
 
@@ -643,16 +648,19 @@ namespace STM_AnNinh.Forms.Main
 
         private void icbDL_NguoiNhanCB_Click(object sender, EventArgs e)
         {
+            if (!PermissionGuard.Demand(PermissionGuard.EmployeeView) || !PermissionGuard.Demand(PermissionGuard.NotifyManage)) return;
             ActivateSubMenuButton(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);
             using (var frm = new STM_AnNinh.Forms.Setup.Notifications.frmNotifyRecipients()) frm.ShowDialog(this);
         }
 
         private void miNguoiNhanCB_Click(object sender, EventArgs e)
         {
+            if (!PermissionGuard.Demand(PermissionGuard.EmployeeView) || !PermissionGuard.Demand(PermissionGuard.NotifyManage)) return;
             using (var frm = new STM_AnNinh.Forms.Setup.Notifications.frmNotifyRecipients()) frm.ShowDialog(this);
         }
 
         private void icbDL_DSBienSoCB_Click(object sender, EventArgs e)        {
+            if (!PermissionGuard.Demand(PermissionGuard.EmployeeView)) return;
             ActivateSubMenuButton(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);
 
             frmDanhSachXeCB frm = new frmDanhSachXeCB();

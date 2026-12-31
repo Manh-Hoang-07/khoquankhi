@@ -257,6 +257,22 @@ namespace STM_AnNinh.Controls.Common
                     label = En ? "Video & camera" : "Video, camera";
                     tip = other;
                     break;
+                case "summary_report":
+                    label = En ? "Summary report" : "Báo cáo tổng hợp";
+                    tip = En ? "Opens: Report > Summary report (exploitation application)." : "Mở: Báo cáo > Báo cáo tổng hợp (phần mềm Khai Thác).";
+                    break;
+                case "video_analysis":
+                    label = En ? "Video analysis" : "Phân tích video";
+                    tip = En ? "Opens: Report > Video analysis (exploitation application)." : "Mở: Báo cáo > Phân tích video (phần mềm Khai Thác).";
+                    break;
+                case "contact_search":
+                    label = En ? "Contact search" : "Tìm người tiếp xúc";
+                    tip = En ? "Opens: Report > Contact search (exploitation application)." : "Mở: Báo cáo > Tìm người tiếp xúc (phần mềm Khai Thác).";
+                    break;
+                case "device_status":
+                    label = En ? "Device status" : "Trạng thái thiết bị";
+                    tip = En ? "Opens: Report > Device status (exploitation application)." : "Mở: Báo cáo > Trạng thái thiết bị (phần mềm Khai Thác).";
+                    break;
                 default:
                     group = "other";
                     label = resource;

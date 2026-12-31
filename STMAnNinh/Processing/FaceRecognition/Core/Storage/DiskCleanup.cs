@@ -600,13 +600,14 @@ namespace STM_AnNinh.Core.Storage
             TaiKhoanMang tk = LayTatCa().FirstOrDefault(c => string.Equals(c.May, may, StringComparison.OrdinalIgnoreCase));
             if (tk != null) return tk;
             // Thư mục mặc định UNC: credential nằm ở mục "imageServer" của connections.json (ShareCredential),
-            // mật khẩu mã hóa bằng MasterKey như mật khẩu CSDL, không qua DbSecrets.
+            // mật khẩu mã hóa bằng MasterKey như mật khẩu CSDL, không qua DbSecrets. Máy lấy từ imageFolder, không còn
+            // trường "may" trong credential nữa.
             try
             {
                 var onDisk = STM_AnNinh.Core.Stores.ConnectionConfigStore.Load();
                 var sc = onDisk != null ? onDisk.ShareCredential : null;
-                if (sc != null && string.Equals(sc.May, may, StringComparison.OrdinalIgnoreCase))
-                    return new TaiKhoanMang { May = sc.May, TaiKhoan = sc.TaiKhoan, MatKhauRo = MasterKey.Unprotect(sc.PasswordProtected, ex => AppLog.Add(LogType.Error, LogModule.Storage, "Không giải mã được mật khẩu máy lưu (connections.json)", ex, new { may = sc.May })) };
+                if (sc != null && string.Equals(StorageFolders.MayCua(onDisk.ImageFolder ?? ""), may, StringComparison.OrdinalIgnoreCase))
+                    return new TaiKhoanMang { May = may, TaiKhoan = sc.TaiKhoan, MatKhauRo = MasterKey.Unprotect(sc.PasswordProtected, ex => AppLog.Add(LogType.Error, LogModule.Storage, "Không giải mã được mật khẩu máy lưu (connections.json)", ex, new { may = may })) };
             }
             catch { }
             return null;
@@ -698,7 +699,7 @@ namespace STM_AnNinh.Core.Storage
             LuuTatCa(list);
         }
 
-        /// <summary>Đã lưu tài khoản cho máy này chưa (danh sách thư mục thêm hoặc mục "machine" trong connections.json).</summary>
+        /// <summary>Đã lưu tài khoản cho máy này chưa (danh sách thư mục thêm hoặc mục "imageServer" trong connections.json).</summary>
         public static bool CoChoMay(string may)
         {
             if (string.IsNullOrWhiteSpace(may)) return false;
@@ -707,7 +708,7 @@ namespace STM_AnNinh.Core.Storage
             {
                 var onDisk = STM_AnNinh.Core.Stores.ConnectionConfigStore.Load();
                 var sc = onDisk != null ? onDisk.ShareCredential : null;
-                return sc != null && string.Equals(sc.May, may, StringComparison.OrdinalIgnoreCase);
+                return sc != null && string.Equals(StorageFolders.MayCua(onDisk.ImageFolder ?? ""), may, StringComparison.OrdinalIgnoreCase);
             }
             catch { return false; }
         }

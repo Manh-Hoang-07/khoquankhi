@@ -39,6 +39,8 @@ namespace STM_AnNinh.Data.Repository
         public string Login { get; set; }
         /// <summary>Mật khẩu đã băm PBKDF2 (xem PasswordHasher). Rỗng khi sửa người dùng = giữ mật khẩu hiện tại.</summary>
         public string PasswordHash { get; set; }
+        /// <summary>Tài khoản còn hoạt động (tbl_users.is_active); false = không đăng nhập được.</summary>
+        public bool IsActive { get; set; }
         public string Description { get; set; }
         /// <summary>Vai trò của người dùng; -1 nếu chưa có.</summary>
         public int RoleId { get; set; } = -1;
@@ -186,12 +188,12 @@ namespace STM_AnNinh.Data.Repository
         class UserRow
         {
             public int Id { get; set; } public string Name { get; set; } public string Login { get; set; } public string PasswordHash { get; set; }
-            public string Description { get; set; }
+            public bool IsActive { get; set; } public string Description { get; set; }
             public int? RoleId { get; set; } public string Perms { get; set; }
         }
 
         const string UserSelect =
-            "select u.id as Id, u.name as Name, u.login as Login, u.password as PasswordHash, u.description as Description, " +
+            "select u.id as Id, u.name as Name, u.login as Login, u.password as PasswordHash, u.is_active as IsActive, u.description as Description, " +
             "g.role_id as RoleId, g.perms as Perms " +
             "from tbl_users u left join lateral (" +
             "select r.id as role_id, " +
@@ -202,7 +204,7 @@ namespace STM_AnNinh.Data.Repository
         {
             return new UserRecord
             {
-                Id = r.Id, Name = r.Name, Login = r.Login, PasswordHash = r.PasswordHash, Description = r.Description,
+                Id = r.Id, Name = r.Name, Login = r.Login, PasswordHash = r.PasswordHash, IsActive = r.IsActive, Description = r.Description,
                 RoleId = r.RoleId ?? -1, Permissions = SplitCodes(r.Perms)
             };
         }

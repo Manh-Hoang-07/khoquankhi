@@ -35,6 +35,14 @@ namespace STM_KhaiThac_AnNinh.Core.Security
         public const string ReportExport = "report.export";
         /// <summary>Xem video ghi hình và camera trực tiếp.</summary>
         public const string VideoView = "video.view";
+        /// <summary>Bao cao tong hop (Forms/Analysis/frmBaoCaoTongHop).</summary>
+        public const string SummaryReportView = "summary_report.view";
+        /// <summary>Phan tich video (Forms/Analysis/frmPhanTichVideo2).</summary>
+        public const string VideoAnalysisView = "video_analysis.view";
+        /// <summary>Tim nguoi tiep xuc (Forms/Analysis/frmTimNguoiTiepXuc).</summary>
+        public const string ContactSearchView = "contact_search.view";
+        /// <summary>Trang thai thiet bi (Forms/Reports/Operations/frmTrangThaiThietBi).</summary>
+        public const string DeviceStatusView = "device_status.view";
 
         // nút xuất dữ liệu / xem video / truy vết theo tên control (giống nhau ở các form); ẩn khi người dùng không có quyền
         static readonly Dictionary<string, string> ButtonPermissions = new Dictionary<string, string>
@@ -93,6 +101,10 @@ namespace STM_KhaiThac_AnNinh.Core.Security
                 case AlertView: return En ? "Receive live alerts" : "Nhận cảnh báo trực tiếp";
                 case ReportExport: return En ? "Export data (Excel, PDF, print)" : "Xuất dữ liệu (Excel, PDF, in)";
                 case VideoView: return En ? "View video / camera" : "Xem video, camera";
+                case SummaryReportView: return En ? "Summary report" : "Bao cao tong hop";
+                case VideoAnalysisView: return En ? "Video analysis" : "Phan tich video";
+                case ContactSearchView: return En ? "Contact search" : "Tim nguoi tiep xuc";
+                case DeviceStatusView: return En ? "Device status" : "Trang thai thiet bi";
                 case SystemOption: return En ? "System options" : "Tùy chọn hệ thống";
                 case SystemConnection: return En ? "Database settings" : "Cấu hình CSDL";
                 case NotifyManage: return En ? "Notifications & recipients" : "Thông báo, người nhận";

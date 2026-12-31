@@ -39000,4 +39000,195 @@
   <data name="&gt;&gt;$this.Type" xml:space="preserve">
     <value>System.Windows.Forms.Form, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-</root>
+  <data name="icbBCTongHop.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="icbBCTongHop.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
+  </data>
+  <data name="icbBCTongHop.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Arial, 10pt, style=Bold</value>
+  </data>
+  <data name="icbBCTongHop.ImageAlign" type="System.Drawing.ContentAlignment, System.Windows.Forms">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="icbBCTongHop.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 480</value>
+  </data>
+  <data name="icbBCTongHop.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>15, 0, 0, 0</value>
+  </data>
+  <data name="icbBCTongHop.Size" type="System.Drawing.Size, System.Drawing">
+    <value>238, 40</value>
+  </data>
+  <data name="icbBCTongHop.TabIndex" type="System.Int32, mscorlib">
+    <value>1</value>
+  </data>
+  <data name="icbBCTongHop.Text" xml:space="preserve">
+    <value>    Báo cáo tổng hợp</value>
+  </data>
+  <data name="icbBCTongHop.TextAlign" type="System.Drawing.ContentAlignment, System.Windows.Forms">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="icbBCTongHop.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
+    <value>ImageBeforeText</value>
+  </data>
+  <data name="icbBCTongHop.Visible" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="icbBCPhanTichVideo.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="icbBCPhanTichVideo.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
+  </data>
+  <data name="icbBCPhanTichVideo.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Arial, 10pt, style=Bold</value>
+  </data>
+  <data name="icbBCPhanTichVideo.ImageAlign" type="System.Drawing.ContentAlignment, System.Windows.Forms">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="icbBCPhanTichVideo.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 520</value>
+  </data>
+  <data name="icbBCPhanTichVideo.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>15, 0, 0, 0</value>
+  </data>
+  <data name="icbBCPhanTichVideo.Size" type="System.Drawing.Size, System.Drawing">
+    <value>238, 40</value>
+  </data>
+  <data name="icbBCPhanTichVideo.TabIndex" type="System.Int32, mscorlib">
+    <value>2</value>
+  </data>
+  <data name="icbBCPhanTichVideo.Text" xml:space="preserve">
+    <value>    Phân tích video</value>
+  </data>
+  <data name="icbBCPhanTichVideo.TextAlign" type="System.Drawing.ContentAlignment, System.Windows.Forms">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="icbBCPhanTichVideo.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
+    <value>ImageBeforeText</value>
+  </data>
+  <data name="icbBCPhanTichVideo.Visible" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="icbBCTimNguoi.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="icbBCTimNguoi.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
+  </data>
+  <data name="icbBCTimNguoi.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Arial, 10pt, style=Bold</value>
+  </data>
+  <data name="icbBCTimNguoi.ImageAlign" type="System.Drawing.ContentAlignment, System.Windows.Forms">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="icbBCTimNguoi.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 560</value>
+  </data>
+  <data name="icbBCTimNguoi.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>15, 0, 0, 0</value>
+  </data>
+  <data name="icbBCTimNguoi.Size" type="System.Drawing.Size, System.Drawing">
+    <value>238, 40</value>
+  </data>
+  <data name="icbBCTimNguoi.TabIndex" type="System.Int32, mscorlib">
+    <value>3</value>
+  </data>
+  <data name="icbBCTimNguoi.Text" xml:space="preserve">
+    <value>    Tìm người tiếp xúc</value>
+  </data>
+  <data name="icbBCTimNguoi.TextAlign" type="System.Drawing.ContentAlignment, System.Windows.Forms">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="icbBCTimNguoi.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
+    <value>ImageBeforeText</value>
+  </data>
+  <data name="icbBCTimNguoi.Visible" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="icbHT_TrangThaiThietBi.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="icbHT_TrangThaiThietBi.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
+  </data>
+  <data name="icbHT_TrangThaiThietBi.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Arial, 10pt, style=Bold</value>
+  </data>
+  <data name="icbHT_TrangThaiThietBi.ImageAlign" type="System.Drawing.ContentAlignment, System.Windows.Forms">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="icbHT_TrangThaiThietBi.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 160</value>
+  </data>
+  <data name="icbHT_TrangThaiThietBi.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>15, 0, 0, 0</value>
+  </data>
+  <data name="icbHT_TrangThaiThietBi.Size" type="System.Drawing.Size, System.Drawing">
+    <value>238, 40</value>
+  </data>
+  <data name="icbHT_TrangThaiThietBi.TabIndex" type="System.Int32, mscorlib">
+    <value>13</value>
+  </data>
+  <data name="icbHT_TrangThaiThietBi.Text" xml:space="preserve">
+    <value>    Trạng thái thiết bị</value>
+  </data>
+  <data name="icbHT_TrangThaiThietBi.TextAlign" type="System.Drawing.ContentAlignment, System.Windows.Forms">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="icbHT_TrangThaiThietBi.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
+    <value>ImageBeforeText</value>
+  </data>
+  <data name="icbHT_TrangThaiThietBi.Visible" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="&gt;&gt;icbBCTongHop.Name" xml:space="preserve">
+    <value>icbBCTongHop</value>
+  </data>
+  <data name="&gt;&gt;icbBCTongHop.Type" xml:space="preserve">
+    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
+  </data>
+  <data name="&gt;&gt;icbBCTongHop.Parent" xml:space="preserve">
+    <value>panelSubMenuBaoCao</value>
+  </data>
+  <data name="&gt;&gt;icbBCTongHop.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="&gt;&gt;icbBCPhanTichVideo.Name" xml:space="preserve">
+    <value>icbBCPhanTichVideo</value>
+  </data>
+  <data name="&gt;&gt;icbBCPhanTichVideo.Type" xml:space="preserve">
+    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
+  </data>
+  <data name="&gt;&gt;icbBCPhanTichVideo.Parent" xml:space="preserve">
+    <value>panelSubMenuBaoCao</value>
+  </data>
+  <data name="&gt;&gt;icbBCPhanTichVideo.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="&gt;&gt;icbBCTimNguoi.Name" xml:space="preserve">
+    <value>icbBCTimNguoi</value>
+  </data>
+  <data name="&gt;&gt;icbBCTimNguoi.Type" xml:space="preserve">
+    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
+  </data>
+  <data name="&gt;&gt;icbBCTimNguoi.Parent" xml:space="preserve">
+    <value>panelSubMenuBaoCao</value>
+  </data>
+  <data name="&gt;&gt;icbBCTimNguoi.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <data name="&gt;&gt;icbHT_TrangThaiThietBi.Name" xml:space="preserve">
+    <value>icbHT_TrangThaiThietBi</value>
+  </data>
+  <data name="&gt;&gt;icbHT_TrangThaiThietBi.Type" xml:space="preserve">
+    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
+  </data>
+  <data name="&gt;&gt;icbHT_TrangThaiThietBi.Parent" xml:space="preserve">
+    <value>panelSubMenuHeThong</value>
+  </data>
+  <data name="&gt;&gt;icbHT_TrangThaiThietBi.ZOrder" xml:space="preserve">
+    <value>8</value>
+  </data></root>

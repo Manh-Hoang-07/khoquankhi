@@ -70,6 +70,7 @@ namespace STM_KhaiThac_AnNinh.Core.Reports
             {
                 // Getting DataGridView object to print
                 dgv = dataGridView;
+                if (dataGridView == null) return;
 
                 // Lấy tất cả các cột của dataGridView
                 // chỉ lấy các cột được hiển thị
@@ -107,20 +108,26 @@ namespace STM_KhaiThac_AnNinh.Core.Reports
                 // Showing the Print Preview Page
                 printDoc.BeginPrint += new System.Drawing.Printing.PrintEventHandler(PrintDoc_BeginPrint);
                 printDoc.PrintPage += new System.Drawing.Printing.PrintPageEventHandler(PrintDoc_PrintPage);
-                if (isPrintPreview)
+                try
                 {
-                    if (printPreview.ShowDialog() != DialogResult.OK)
+                    if (isPrintPreview)
                     {
-                        printDoc.BeginPrint -= new System.Drawing.Printing.PrintEventHandler(PrintDoc_BeginPrint);
-                        printDoc.PrintPage -= new System.Drawing.Printing.PrintPageEventHandler(PrintDoc_PrintPage);
-                        return;
+                        if (printPreview.ShowDialog() != DialogResult.OK)
+                            return;
                     }
-                }
 
-                // Printing the Documnet
-                printDoc.Print();
-                printDoc.BeginPrint -= new System.Drawing.Printing.PrintEventHandler(PrintDoc_BeginPrint);
-                printDoc.PrintPage -= new System.Drawing.Printing.PrintPageEventHandler(PrintDoc_PrintPage);
+                    // Printing the Documnet
+                    printDoc.Print();
+                }
+                finally
+                {
+                    // Gỡ handler ngay cả khi hủy preview hoặc Print() ném lỗi.
+                    // Trước đây gỡ ngoài try/catch: một lần hủy preview hoặc lỗi
+                    // in khiến handler tích lũy trên printDoc static, lần in
+                    // sau PrintPage chạy 2..n lần -> text đè lên nhau.
+                    printDoc.BeginPrint -= new System.Drawing.Printing.PrintEventHandler(PrintDoc_BeginPrint);
+                    printDoc.PrintPage -= new System.Drawing.Printing.PrintPageEventHandler(PrintDoc_PrintPage);
+                }
             }
             catch (Exception ex)
             {
@@ -231,8 +238,31 @@ namespace STM_KhaiThac_AnNinh.Core.Reports
                         continue;
                     }
 
-                    // chiều cao của cell
+                    // Chiều cao hàng: không tin GridRow.Height. Khi grid dùng
+                    // AutoSizeRowsMode, chiều cao chỉ đúng nếu layout đã hoàn
+                    // thành; nếu chưa, GridRow.Height vẫn là RowTemplate.Height
+                    // (26px) trong khi text đã wrap 2-3 dòng -> text tràn và
+                    // đè lên hàng tiếp theo. Tính lại từ nội dung thật, tối
+                    // thiểu vẫn là GridRow.Height.
                     CellHeight = GridRow.Height;
+                    {
+                        int idx = 0;
+                        foreach (DataGridViewCell cel in GridRow.Cells)
+                        {
+                            if (!cel.OwningColumn.Visible) continue;
+                            if (!SelectedColumns.Contains(cel.OwningColumn.HeaderText.Replace('\n', ' '))) continue;
+                            string text = Convert.ToString(cel.Value);
+                            if (!string.IsNullOrEmpty(text) && idx < ColumnWidths.Count)
+                            {
+                                int needHeight = (int)Math.Ceiling(e.Graphics.MeasureString(
+                                    text, cel.InheritedStyle.Font,
+                                    new SizeF((float)ColumnWidths[idx], 1000f)).Height) + 6;
+                                if (needHeight > CellHeight)
+                                    CellHeight = needHeight;
+                            }
+                            idx++;
+                        }
+                    }
 
                     // nếu như là cuối trang
                     if (tmpTop + CellHeight >= e.MarginBounds.Height + e.MarginBounds.Top)
@@ -291,7 +321,26 @@ namespace STM_KhaiThac_AnNinh.Core.Reports
                                 currentY += e.Graphics.MeasureString(PrintTongXe, font, e.MarginBounds.Width).Height;
                                 e.Graphics.DrawString(PrintTongXe, font, Brushes.Black, e.MarginBounds.Left, currentY);
                             }
-                            // Tên cột
+                            // Tên cột: HeaderHeight là chiều cao tối thiểu; nếu nội dung
+                            // header (WrapMode) cao hơn thì phải mở rộng, không được
+                            // giữ cứng 45px vì text sẽ tràn ra khỏi ô và đè hàng dưới.
+                            int headerRowHeight = HeaderHeight;
+                            i = 0;
+                            foreach (DataGridViewColumn GridCol in dgv.Columns)
+                            {
+                                // Bỏ qua các cột bị ẩn và các cột không được chọn
+                                if (!GridCol.Visible) continue;
+                                if (!PrintDGV_Direct_ThongKe.SelectedColumns.Contains(GridCol.HeaderText.Replace('\n', ' '))) continue;
+
+                                Font headerFont = new Font(GridCol.InheritedStyle.Font, FontStyle.Bold);
+                                int needHeight = (int)Math.Ceiling(e.Graphics.MeasureString(
+                                    GridCol.HeaderText, headerFont,
+                                    new SizeF((float)ColumnWidths[i], 1000f)).Height) + 6;
+                                if (needHeight > headerRowHeight)
+                                    headerRowHeight = needHeight;
+                                i++;
+                            }
+
                             tmpTop = e.MarginBounds.Top + (int)currentY;
                             i = 0;
                             foreach (DataGridViewColumn GridCol in dgv.Columns)
@@ -302,20 +351,20 @@ namespace STM_KhaiThac_AnNinh.Core.Reports
 
                                 e.Graphics.FillRectangle(new SolidBrush(Color.LightGray),
                                     new Rectangle((int)ColumnLefts[i], tmpTop,
-                                    (int)ColumnWidths[i], HeaderHeight));
+                                    (int)ColumnWidths[i], headerRowHeight));
 
                                 e.Graphics.DrawRectangle(Pens.Black,
                                     new Rectangle((int)ColumnLefts[i], tmpTop,
-                                    (int)ColumnWidths[i], HeaderHeight));
+                                    (int)ColumnWidths[i], headerRowHeight));
 
                                 e.Graphics.DrawString(GridCol.HeaderText, new Font(GridCol.InheritedStyle.Font, FontStyle.Bold),
                                     new SolidBrush(GridCol.InheritedStyle.ForeColor),
                                     new RectangleF((int)ColumnLefts[i], tmpTop,
-                                    (int)ColumnWidths[i], HeaderHeight), StrColumnHeaderFormat);
+                                    (int)ColumnWidths[i], headerRowHeight), StrColumnHeaderFormat);
                                 i++;
                             }
                             NewPage = false;
-                            tmpTop += HeaderHeight;
+                            tmpTop += headerRowHeight;
                         }
 
                         // in các cell
@@ -337,7 +386,7 @@ namespace STM_KhaiThac_AnNinh.Core.Reports
                                                                            new Rectangle((int)ColumnLefts[i], tmpTop,
                                                                            (int)ColumnWidths[i], CellHeight));
                                 // check for blank row
-                                if (i == 0 && Cel.Value.ToString() == "")
+                                if (i == 0 && string.IsNullOrEmpty(Convert.ToString(Cel.Value)))
                                 {
                                     isBlankRow = true;
                                 }
@@ -348,7 +397,7 @@ namespace STM_KhaiThac_AnNinh.Core.Reports
                                                                            (int)ColumnWidths[i], CellHeight));
                                 }
                                 //
-                                e.Graphics.DrawString(Cel.Value.ToString(), Cel.InheritedStyle.Font,
+                                e.Graphics.DrawString(Convert.ToString(Cel.Value), Cel.InheritedStyle.Font,
                                         new SolidBrush(Cel.InheritedStyle.ForeColor),
                                         new RectangleF((int)ColumnLefts[i], (float)tmpTop,
                                         (int)ColumnWidths[i], (float)CellHeight), StrFormat);
@@ -356,7 +405,7 @@ namespace STM_KhaiThac_AnNinh.Core.Reports
                             // For the Button Column
                             else if (((Type)ColumnTypes[i]).Name == "DataGridViewButtonColumn")
                             {
-                                CellButton.Text = Cel.Value.ToString();
+                                CellButton.Text = Convert.ToString(Cel.Value);
                                 CellButton.Size = new Size((int)ColumnWidths[i], CellHeight);
                                 Bitmap bmp = new Bitmap(CellButton.Width, CellButton.Height);
                                 CellButton.DrawToBitmap(bmp, new Rectangle(0, 0,
@@ -367,7 +416,7 @@ namespace STM_KhaiThac_AnNinh.Core.Reports
                             else if (((Type)ColumnTypes[i]).Name == "DataGridViewCheckBoxColumn")
                             {
                                 CellCheckBox.Size = new Size(14, 14);
-                                CellCheckBox.Checked = Convert.ToBoolean(Cel.Value.ToString());
+                                CellCheckBox.Checked = Convert.ToBoolean(Cel.Value);
                                 Bitmap bmp = new Bitmap((int)ColumnWidths[i], CellHeight);
                                 Graphics tmpGraphics = Graphics.FromImage(bmp);
                                 tmpGraphics.FillRectangle(Brushes.White, new Rectangle(0, 0,
@@ -386,7 +435,7 @@ namespace STM_KhaiThac_AnNinh.Core.Reports
                                 CellComboBox.DrawToBitmap(bmp, new Rectangle(0, 0,
                                         bmp.Width, bmp.Height));
                                 e.Graphics.DrawImage(bmp, new Point((int)ColumnLefts[i], tmpTop));
-                                e.Graphics.DrawString(Cel.Value.ToString(), Cel.InheritedStyle.Font,
+                                e.Graphics.DrawString(Convert.ToString(Cel.Value), Cel.InheritedStyle.Font,
                                         new SolidBrush(Cel.InheritedStyle.ForeColor),
                                         new RectangleF((int)ColumnLefts[i] + 1, tmpTop, (int)ColumnWidths[i]
                                         - 16, CellHeight), StrFormatComboBox);

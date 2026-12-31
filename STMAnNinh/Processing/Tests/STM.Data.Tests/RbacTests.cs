@@ -22,9 +22,11 @@ namespace STM.Data.Tests
         {
             fx.RequireDb();
             var codes = new RbacRepository(fx.Strict).GetAllPermissionCodes();
-            Assert.Equal(28, codes.Count); // bộ quyền mặc định ở Database/V002__initial_data.sql
+            Assert.Equal(32, codes.Count); // 28 quyền ở Database/V002__initial_data.sql + 4 quyền menu mới ở V003__rbac_menu_moi.sql
             Assert.Contains("user.manage", codes);
             Assert.Contains("employee.delete", codes);
+            Assert.Contains("summary_report.view", codes);
+            Assert.Contains("device_status.view", codes);
         }
 
         [SkippableFact]
@@ -39,7 +41,7 @@ namespace STM.Data.Tests
 
             Assert.True(owner.IsSystem);
             Assert.True(all.OrderBy(x => x).SequenceEqual(owner.Permissions.OrderBy(x => x)));
-            Assert.Equal(new[] { "machine.manage", "role.manage", "system.backup", "system.connection", "system.restore", "system_data.manage" }, all.Except(admin.Permissions).OrderBy(x => x, StringComparer.Ordinal).ToArray()); // sắp theo mã ký tự: sắp theo văn hóa thì "system_data" đứng trước "system."
+            Assert.Equal(new[] { "device_status.view", "machine.manage", "role.manage", "system.backup", "system.connection", "system.restore", "system_data.manage" }, all.Except(admin.Permissions).OrderBy(x => x, StringComparer.Ordinal).ToArray()); // V003: admin không nhận device_status.view; sắp theo mã ký tự: sắp theo văn hóa thì "system_data" đứng trước "system."
             // mỗi vai trò mặc định có một tài khoản trùng tên với mã vai trò (test khác có thể thêm vai trò "role_...")
             foreach (var r in roles.Where(x => !x.Code.StartsWith("role_")))
                 Assert.Contains(repo.GetUsersOfRole(r.Id), u => u.Login == r.Code);

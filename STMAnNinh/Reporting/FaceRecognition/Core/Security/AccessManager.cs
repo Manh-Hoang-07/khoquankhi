@@ -210,6 +210,7 @@ namespace STM_KhaiThac_AnNinh.Core.Security
                     user.Login = r.Login;
                     user.PasswordHash = r.PasswordHash;   // chỉ giữ chuỗi băm, không có mật khẩu dạng rõ trong bộ nhớ
                     user.RoleId = r.RoleId;
+                    user.IsActive = r.IsActive;
                     user.Description = r.Description ?? "";
                     user.Permissions = new HashSet<string>(r.Permissions);
 
@@ -312,11 +313,11 @@ namespace STM_KhaiThac_AnNinh.Core.Security
             return PasswordHasher.IsHash(user.PasswordHash) && PasswordHasher.Verify(password, user.PasswordHash);
         }
 
-        /// <summary>Đăng nhập: trả người dùng nếu đúng tên đăng nhập và mật khẩu, ngược lại null.</summary>
+        /// <summary>Đăng nhập: trả người dùng nếu đúng tên đăng nhập và mật khẩu, ngược lại null. Tài khoản bị vô hiệu hóa (is_active = false) không đăng nhập được.</summary>
         public static User Authenticate(string login, string password)
         {
             User u = users.GetUserByLogin(login);
-            return CheckPassword(u, password) ? u : null;
+            return CheckPassword(u, password) && u.IsActive ? u : null;
         }
         #endregion
 

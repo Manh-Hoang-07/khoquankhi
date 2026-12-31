@@ -389,7 +389,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                 bool km = StaticPool.isCoKhuonMat, bs = StaticPool.isCoBienSo, an = StaticPool.isCoAnNinh, ng = StaticPool.isCoNguoi;
 
                 // Bao cao (nhóm Báo cáo hiện khi có ít nhất 1 quyền xem báo cáo hoặc nhận cảnh báo)
-                ShowIf(icbBaoCao, ev || th || ma || al || map);
+                ShowIf(icbBaoCao, ev || th || ma || al || map || user.Has(PermissionGuard.SummaryReportView) || user.Has(PermissionGuard.VideoAnalysisView) || user.Has(PermissionGuard.ContactSearchView));
                 ShowIf(icbBCCapNhat, al);            // Báo cáo cập nhật = màn cảnh báo trực tiếp
                 ShowIf(icbBCBanDoSo, map);
                 ShowIf(icbKMSuKien, ev && km);
@@ -401,6 +401,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                 ShowIf(icbNguoiAnh, th && ng);
                 ShowIf(icbANAnh, th && an);
                 ShowIf(icbKMDoiChieu, ma && km);
+                ShowIf(icbBCTongHop, user.Has(PermissionGuard.SummaryReportView));
+                ShowIf(icbBCPhanTichVideo, user.Has(PermissionGuard.VideoAnalysisView));
+                ShowIf(icbBCTimNguoi, user.Has(PermissionGuard.ContactSearchView));
 
                 // He thong
                 ShowIf(icbHeThong, true);   // luôn hiện vì có mục Tài liệu API
@@ -409,7 +412,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                 ShowIf(icbHT_TuyChon, so);
                 ShowIf(icbHT_DoiMatKhau, true);
                 ShowIf(icbHT_ApiDocs, true);   // tài liệu công khai, ai đăng nhập Khai thác cũng xem được
-                // Bộ IO đang ẩn (nút đặt Visible = False); khi dùng thì bỏ chú thích: ShowIf(icbHT_BoIO, user.Has("device.manage"));
+                ShowIf(icbHT_BoIO, user.Has("device.manage"));
+                ShowIf(icbHT_TrangThaiThietBi, user.Has(PermissionGuard.DeviceStatusView));
                 ShowIf(icbHT_ConnectionSettings, sc);
                 ShowIf(icbHT_ChiaSeDuLieu, so);
 
@@ -1562,12 +1566,49 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
         // Danh sách bộ IO dùng chung (tbl_io_modules), giống menu Khai báo > Bộ IO của CMS-AIS_TT_ThietBi
         private void icbHT_BoIO_Click(object sender, EventArgs e)
         {
+            if (!PermissionGuard.Demand("device.manage")) return;
             ActivateSubMenuButton(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);
             foreach (Form f in panelBaoCao.Controls) { f.Hide(); }
 
             using (var frm = new STM_KhaiThac_AnNinh.Forms.Setup.Devices.frmBoIO())
                 frm.ShowDialog(this);
 
+            icbHome_Click(this.icbTrangChu, null);
+        }
+
+        private void icbBCTongHop_Click(object sender, EventArgs e)
+        {
+            if (!PermissionGuard.Demand(PermissionGuard.SummaryReportView)) return;
+            ActivateSubMenuButton(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);
+            foreach (Form f in panelBaoCao.Controls) { f.Hide(); }
+            using (var frm = new frmBaoCaoTongHop()) frm.ShowDialog(this);
+            icbHome_Click(this.icbTrangChu, null);
+        }
+
+        private void icbBCPhanTichVideo_Click(object sender, EventArgs e)
+        {
+            if (!PermissionGuard.Demand(PermissionGuard.VideoAnalysisView)) return;
+            ActivateSubMenuButton(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);
+            foreach (Form f in panelBaoCao.Controls) { f.Hide(); }
+            using (var frm = new frmPhanTichVideo2()) frm.ShowDialog(this);
+            icbHome_Click(this.icbTrangChu, null);
+        }
+
+        private void icbBCTimNguoi_Click(object sender, EventArgs e)
+        {
+            if (!PermissionGuard.Demand(PermissionGuard.ContactSearchView)) return;
+            ActivateSubMenuButton(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);
+            foreach (Form f in panelBaoCao.Controls) { f.Hide(); }
+            using (var frm = new frmTimNguoiTiepXuc()) frm.ShowDialog(this);
+            icbHome_Click(this.icbTrangChu, null);
+        }
+
+        private void icbHT_TrangThaiThietBi_Click(object sender, EventArgs e)
+        {
+            if (!PermissionGuard.Demand(PermissionGuard.DeviceStatusView)) return;
+            ActivateSubMenuButton(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);
+            foreach (Form f in panelBaoCao.Controls) { f.Hide(); }
+            using (var frm = new frmTrangThaiThietBi()) frm.ShowDialog(this);
             icbHome_Click(this.icbTrangChu, null);
         }
 

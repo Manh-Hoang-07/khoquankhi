@@ -152,15 +152,15 @@ namespace STM_AnNinh.Forms.Setup.General
             {
                 c.ShareCredential = new ShareCredentialConfig
                 {
-                    May = mayShare,
                     TaiKhoan = txtShareUser.Text.Trim(),
                     Password = txtSharePassword.Text
                 };
             }
             else if (StorageFolders.ChiaUNC(c.ImageFolder, out mayShare, out share) &&
                      original.ShareCredential != null &&
-                     string.Equals(original.ShareCredential.May, mayShare, StringComparison.OrdinalIgnoreCase))
+                     string.Equals(original.ImageFolder != null ? StorageFolders.MayCua(original.ImageFolder) : "", mayShare, StringComparison.OrdinalIgnoreCase))
             {
+                // Tài khoản chưa đổi (trường mật khẩu trống), đường dẫn UNC vẫn trỏ cùng máy.
                 c.ShareCredential = original.ShareCredential;
             }
             else

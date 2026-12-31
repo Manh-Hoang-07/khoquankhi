@@ -41,6 +41,10 @@
             this.icbTroGiup = new FontAwesome.Sharp.IconButton();
             this.panelSubMenuBaoCao = new System.Windows.Forms.Panel();
             this.icbBCThongKe = new FontAwesome.Sharp.IconButton();
+            this.icbBCTongHop = new FontAwesome.Sharp.IconButton();
+            this.icbBCPhanTichVideo = new FontAwesome.Sharp.IconButton();
+            this.icbBCTimNguoi = new FontAwesome.Sharp.IconButton();
+            this.icbHT_TrangThaiThietBi = new FontAwesome.Sharp.IconButton();
             this.icbANAnh = new FontAwesome.Sharp.IconButton();
             this.icbANSuKien = new FontAwesome.Sharp.IconButton();
             this.icbBSAnh = new FontAwesome.Sharp.IconButton();
@@ -197,6 +201,9 @@
             // 
             resources.ApplyResources(this.panelSubMenuBaoCao, "panelSubMenuBaoCao");
             this.panelSubMenuBaoCao.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
+            this.panelSubMenuBaoCao.Controls.Add(this.icbBCPhanTichVideo);
+            this.panelSubMenuBaoCao.Controls.Add(this.icbBCTongHop);
+            this.panelSubMenuBaoCao.Controls.Add(this.icbBCTimNguoi);
             this.panelSubMenuBaoCao.Controls.Add(this.icbBCThongKe);
             this.panelSubMenuBaoCao.Controls.Add(this.icbANAnh);
             this.panelSubMenuBaoCao.Controls.Add(this.icbANSuKien);
@@ -224,6 +231,62 @@
             this.icbBCThongKe.Name = "icbBCThongKe";
             this.icbBCThongKe.UseVisualStyleBackColor = false;
             this.icbBCThongKe.Click += new System.EventHandler(this.icbBCThongKe_Click);
+            //
+            // icbBCTongHop
+            //
+            this.icbBCTongHop.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
+            resources.ApplyResources(this.icbBCTongHop, "icbBCTongHop");
+            this.icbBCTongHop.FlatAppearance.BorderSize = 0;
+            this.icbBCTongHop.ForeColor = System.Drawing.Color.White;
+            this.icbBCTongHop.IconChar = FontAwesome.Sharp.IconChar.TableList;
+            this.icbBCTongHop.IconColor = System.Drawing.Color.White;
+            this.icbBCTongHop.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            this.icbBCTongHop.IconSize = 20;
+            this.icbBCTongHop.Name = "icbBCTongHop";
+            this.icbBCTongHop.UseVisualStyleBackColor = false;
+            this.icbBCTongHop.Click += new System.EventHandler(this.icbBCTongHop_Click);
+            //
+            // icbBCPhanTichVideo
+            //
+            this.icbBCPhanTichVideo.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
+            resources.ApplyResources(this.icbBCPhanTichVideo, "icbBCPhanTichVideo");
+            this.icbBCPhanTichVideo.FlatAppearance.BorderSize = 0;
+            this.icbBCPhanTichVideo.ForeColor = System.Drawing.Color.White;
+            this.icbBCPhanTichVideo.IconChar = FontAwesome.Sharp.IconChar.Video;
+            this.icbBCPhanTichVideo.IconColor = System.Drawing.Color.White;
+            this.icbBCPhanTichVideo.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            this.icbBCPhanTichVideo.IconSize = 20;
+            this.icbBCPhanTichVideo.Name = "icbBCPhanTichVideo";
+            this.icbBCPhanTichVideo.UseVisualStyleBackColor = false;
+            this.icbBCPhanTichVideo.Click += new System.EventHandler(this.icbBCPhanTichVideo_Click);
+            //
+            // icbBCTimNguoi
+            //
+            this.icbBCTimNguoi.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
+            resources.ApplyResources(this.icbBCTimNguoi, "icbBCTimNguoi");
+            this.icbBCTimNguoi.FlatAppearance.BorderSize = 0;
+            this.icbBCTimNguoi.ForeColor = System.Drawing.Color.White;
+            this.icbBCTimNguoi.IconChar = FontAwesome.Sharp.IconChar.UserLarge;
+            this.icbBCTimNguoi.IconColor = System.Drawing.Color.White;
+            this.icbBCTimNguoi.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            this.icbBCTimNguoi.IconSize = 20;
+            this.icbBCTimNguoi.Name = "icbBCTimNguoi";
+            this.icbBCTimNguoi.UseVisualStyleBackColor = false;
+            this.icbBCTimNguoi.Click += new System.EventHandler(this.icbBCTimNguoi_Click);
+            //
+            // icbHT_TrangThaiThietBi
+            //
+            this.icbHT_TrangThaiThietBi.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
+            resources.ApplyResources(this.icbHT_TrangThaiThietBi, "icbHT_TrangThaiThietBi");
+            this.icbHT_TrangThaiThietBi.FlatAppearance.BorderSize = 0;
+            this.icbHT_TrangThaiThietBi.ForeColor = System.Drawing.Color.White;
+            this.icbHT_TrangThaiThietBi.IconChar = FontAwesome.Sharp.IconChar.Desktop;
+            this.icbHT_TrangThaiThietBi.IconColor = System.Drawing.Color.White;
+            this.icbHT_TrangThaiThietBi.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            this.icbHT_TrangThaiThietBi.IconSize = 20;
+            this.icbHT_TrangThaiThietBi.Name = "icbHT_TrangThaiThietBi";
+            this.icbHT_TrangThaiThietBi.UseVisualStyleBackColor = false;
+            this.icbHT_TrangThaiThietBi.Click += new System.EventHandler(this.icbHT_TrangThaiThietBi_Click);
             // 
             // icbANAnh
             // 
@@ -521,6 +584,7 @@
             // 
             resources.ApplyResources(this.panelSubMenuHeThong, "panelSubMenuHeThong");
             this.panelSubMenuHeThong.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
+            this.panelSubMenuHeThong.Controls.Add(this.icbHT_TrangThaiThietBi);
             this.panelSubMenuHeThong.Controls.Add(this.icbHT_ApiDocs);
             this.panelSubMenuHeThong.Controls.Add(this.icbBCLog);
             this.panelSubMenuHeThong.Controls.Add(this.icbHT_ChiaSeDuLieu);
@@ -973,6 +1037,10 @@
         private FontAwesome.Sharp.IconButton icbBCLog;
         private FontAwesome.Sharp.IconButton icbBCCapNhat;
         private FontAwesome.Sharp.IconButton icbBCBanDoSo;
+        private FontAwesome.Sharp.IconButton icbBCTongHop;
+        private FontAwesome.Sharp.IconButton icbBCPhanTichVideo;
+        private FontAwesome.Sharp.IconButton icbBCTimNguoi;
+        private FontAwesome.Sharp.IconButton icbHT_TrangThaiThietBi;
     }
 }
 

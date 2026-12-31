@@ -205,6 +205,7 @@ namespace STM_AnNinh.Core.Security
                     user.Login = r.Login;
                     user.PasswordHash = r.PasswordHash;   // chá»‰ giá»¯ chuá»—i bÄƒm, khÃ´ng cÃ³ máº­t kháº©u dáº¡ng rÃµ trong bá»™ nhá»›
                     user.IdNhomUser = r.RoleId;
+                    user.IsActive = r.IsActive;
                     user.Description = r.Description ?? "";
                     user.Permissions = new HashSet<string>(r.Permissions);
 
@@ -305,7 +306,7 @@ namespace STM_AnNinh.Core.Security
         public static User Authenticate(string login, string password)
         {
             User u = users.GetUserByLogin(login);
-            return CheckPassword(u, password) ? u : null;
+            return CheckPassword(u, password) && u.IsActive ? u : null;
         }
         #endregion
 

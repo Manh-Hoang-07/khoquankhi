@@ -27,6 +27,8 @@ namespace STM_KhaiThac_AnNinh.Models.Users
         /// <summary>Mật khẩu đã băm PBKDF2 đúng như lưu trong DB (xem PasswordHasher).</summary>
         public string PasswordHash { get; set; }
         public int RoleId { get; set; }
+        /// <summary>Tài khoản còn hoạt động (tbl_users.is_active); false = không đăng nhập được.</summary>
+        public bool IsActive { get; set; }
         public string Description { get; set; }
         /// <summary>Mã quyền hiệu lực của người dùng (lấy từ vai trò).</summary>
         public HashSet<string> Permissions { get; set; }

@@ -464,7 +464,7 @@ namespace STM_AnNinh.Forms.Setup.Devices
                         StaticPool.SetValue(trackBar1, AppState.configs.nguongChonTrackbarDoiChieu);
                         lblNguongChinhXac.Text = trackBar1.Value.ToString() + "%";
                         double tempNguongChinhXac = (trackBar1.Value * AppState.configs.ptdt_a + AppState.configs.ptdt_b) * 0.01;
-                        lblScoreQuydoi.Text = StaticPool.language != "en-US" ? "[Score quy đổi: " : "[Score: "+ tempNguongChinhXac.ToString() + "] ";
+                        lblScoreQuydoi.Text = StaticPool.language != "en-US" ? "[Score quy đổi: " : "[Score: " + tempNguongChinhXac.ToString("0.000") + "] ";
                     }
 
                     LoadAlertSettings(hieuUngAI_current);
@@ -967,7 +967,7 @@ namespace STM_AnNinh.Forms.Setup.Devices
         {
             lblNguongChinhXac.Text = trackBar1.Value.ToString() + "%";
             double tempNguongChinhXac = (trackBar1.Value * AppState.configs.ptdt_a + AppState.configs.ptdt_b) * 0.01;
-            lblScoreQuydoi.Text = "[Score: " + tempNguongChinhXac.ToString() + " ] ";
+            lblScoreQuydoi.Text = "[Score: " + tempNguongChinhXac.ToString("0.000") + " ] ";
 
             btnSaveImageSetting.Enabled = true;
         }
@@ -977,7 +977,7 @@ namespace STM_AnNinh.Forms.Setup.Devices
             StaticPool.SetValue(trackBar1, 55);
             lblNguongChinhXac.Text = trackBar1.Value.ToString() + "%";
             double tempNguongChinhXac = (trackBar1.Value * AppState.configs.ptdt_a + AppState.configs.ptdt_b) * 0.01;
-            lblScoreQuydoi.Text = "[Score: " + tempNguongChinhXac.ToString() + " ] ";
+            lblScoreQuydoi.Text = "[Score: " + tempNguongChinhXac.ToString("0.000") + " ] ";
             btnSaveImageSetting.Enabled = true;
         }
 

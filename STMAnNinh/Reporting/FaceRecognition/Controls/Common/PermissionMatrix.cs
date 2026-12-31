@@ -235,6 +235,26 @@ namespace STM_KhaiThac_AnNinh.Controls.Common
                         ? "View: \"VMS video\", \"Alert video\" (recordings) and \"View camera\" (live) buttons."
                         : "Xem: nút \"Video VMS\", \"Video cảnh báo\" (video ghi hình) và \"Xem camera\" (camera trực tiếp).";
                     break;
+                case "statistics_report":
+                    label = En ? "Statistics report" : "Báo cáo thống kê";
+                    tip = En ? "View: opens the Statistics report." : "Xem: mở Báo cáo thống kê.";
+                    break;
+                case "summary_report":
+                    label = En ? "Summary report" : "Báo cáo tổng hợp";
+                    tip = En ? "View: opens Report > Summary report." : "Xem: mở Báo cáo > Báo cáo tổng hợp.";
+                    break;
+                case "video_analysis":
+                    label = En ? "Video analysis" : "Phân tích video";
+                    tip = En ? "View: opens Report > Video analysis." : "Xem: mở Báo cáo > Phân tích video.";
+                    break;
+                case "contact_search":
+                    label = En ? "Contact search" : "Tìm người tiếp xúc";
+                    tip = En ? "View: opens Report > Contact search." : "Xem: mở Báo cáo > Tìm người tiếp xúc.";
+                    break;
+                case "device_status":
+                    label = En ? "Device status" : "Trạng thái thiết bị";
+                    tip = En ? "View: opens Report > Device status." : "Xem: mở Báo cáo > Trạng thái thiết bị.";
+                    break;
                 case "thumbnail_report":
                     label = En ? "Image reports (face, plate, security)" : "Báo cáo ảnh (khuôn mặt, biển số, an ninh)";
                     tip = En ? "View: opens the Image reports." : "Xem: mở các báo cáo Ảnh (khuôn mặt, biển số, an ninh).";

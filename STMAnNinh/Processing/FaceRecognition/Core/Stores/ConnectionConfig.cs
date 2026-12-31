@@ -215,8 +215,6 @@ namespace STM_AnNinh.Core.Stores
     /// </summary>
     public class ShareCredentialConfig
     {
-        /// <summary>IP hoặc tên máy (phần sau \\ trong đường dẫn UNC).</summary>
-        public string May { get; set; } = "";
         /// <summary>Tài khoản trên máy lưu: user hoặc MÁY_LƯU\user.</summary>
         public string TaiKhoan { get; set; } = "";
         [JsonProperty("password")]
@@ -385,12 +383,9 @@ namespace STM_AnNinh.Core.Stores
                 { "host", c.IPMayChu ?? "" },
                 { "port", c.ImageServerPort },
                 { "imageFolder", c.ImageFolder },
-                { "shareCredential", c.ShareCredential != null ? new JObject
-                    {
-                        { "may", c.ShareCredential.May ?? "" },
-                        { "taiKhoan", c.ShareCredential.TaiKhoan ?? "" },
-                        { "password", c.ShareCredential.PasswordProtected ?? "" },
-                    } : JValue.CreateNull() },
+                // Tài khoản share nằm cùng cấp với host/port/imageFolder; máy suy ra từ imageFolder (UNC), không lặp lại ở đây.
+                { "shareUser", c.ShareCredential != null ? c.ShareCredential.TaiKhoan ?? "" : "" },
+                { "sharePassword", c.ShareCredential != null ? c.ShareCredential.PasswordProtected ?? "" : "" },
             });
             if (c.Mqtt != null) root.Add("mqtt", MqttToFile(c.Mqtt));
             root.Add("machine", MachineToFile(c));
@@ -468,18 +463,30 @@ namespace STM_AnNinh.Core.Stores
             return c;
         }
 
-        /// <summary>Đọc "imageFolder"/"shareCredential" của nơi lưu ảnh (mục "imageServer"; bản cũ thì nằm trong "machine").</summary>
+        /// <summary>Đọc "imageFolder" và tài khoản share của nơi lưu ảnh. Bản hiện tại: shareUser/sharePassword nằm cùng cấp
+        /// với imageFolder (máy suy ra từ đường dẫn UNC); bản cũ: mục lồng "shareCredential" (có "may") trong "imageServer" hoặc "machine".</summary>
         static void ReadImageServerFolder(ConnectionConfig c, JObject image)
         {
             if (image == null || !CoThuMucAnh(image)) return;
             c.ImageFolder = Text(image, "imageFolder", c.ImageFolder);
-            JObject share = Section(image, "shareCredential");
-            c.ShareCredential = share != null ? new ShareCredentialConfig
+            if (Value(image, "shareUser") != null || Value(image, "sharePassword") != null)
             {
-                May = Text(share, "may", ""),
-                TaiKhoan = Text(share, "taiKhoan", ""),
-                PasswordProtected = Text(share, "password", ""),
-            } : null;
+                string taiKhoan = Text(image, "shareUser", "");
+                string password = Text(image, "sharePassword", "");
+                c.ShareCredential = (string.IsNullOrWhiteSpace(taiKhoan) && string.IsNullOrWhiteSpace(password))
+                    ? null
+                    : new ShareCredentialConfig { TaiKhoan = taiKhoan, PasswordProtected = password };
+                return;
+            }
+            JObject share = Section(image, "shareCredential");
+            if (share != null)
+            {
+                c.ShareCredential = new ShareCredentialConfig
+                {
+                    TaiKhoan = Text(share, "taiKhoan", ""),
+                    PasswordProtected = Text(share, "password", ""),
+                };
+            }
         }
 
         static bool CoThuMucAnh(JObject image)

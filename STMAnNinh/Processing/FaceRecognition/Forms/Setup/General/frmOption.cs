@@ -926,7 +926,7 @@ namespace STM_AnNinh.Forms.Setup.General
                 {
                     var onDisk = STM_AnNinh.Core.Stores.ConnectionConfigStore.Load();
                     if (onDisk == null) throw new InvalidOperationException("appsettings.json");
-                    // Thư mục mặc định UNC cần tài khoản của máy lưu; nhập một lần rồi lưu vào mục machine của appsettings.json
+                    // Thư mục mặc định UNC cần tài khoản của máy lưu; nhập một lần rồi lưu vào mục imageServer của connections.json
                     if (StorageFolders.LaDuongDanMang(newDefault))
                     {
                         TaiKhoanMang tkMang;
@@ -935,7 +935,6 @@ namespace STM_AnNinh.Forms.Setup.General
                         onDisk.ImageFolder = newDefault;
                         onDisk.ShareCredential = tkMang != null ? new STM_AnNinh.Core.Stores.ShareCredentialConfig
                         {
-                            May = tkMang.May,
                             TaiKhoan = tkMang.TaiKhoan,
                             PasswordProtected = STM.Shared.Security.MasterKey.Protect(tkMang.MatKhauRo, STM_AnNinh.Core.Stores.ConnectionConfigStore.FilePath),
                         } : null;
@@ -1012,7 +1011,7 @@ namespace STM_AnNinh.Forms.Setup.General
         {
             lblNguongChinhXac.Text = trackBar1.Value.ToString() + "%";
             double tempNguongChinhXac= (trackBar1.Value * AppState.configs.ptdt_a + AppState.configs.ptdt_b) * 0.01;
-            lblScoreQuydoi.Text = "[Score: " + tempNguongChinhXac.ToString() + " ] ";
+            lblScoreQuydoi.Text = "[Score: " + tempNguongChinhXac.ToString("0.000") + " ] ";
         }
 
         private void btnDiemMacDinh_Click(object sender, EventArgs e)
@@ -1020,7 +1019,7 @@ namespace STM_AnNinh.Forms.Setup.General
             StaticPool.SetValue(trackBar1, 53);
             lblNguongChinhXac.Text = trackBar1.Value.ToString() + "%";
             double tempNguongChinhXac = (trackBar1.Value * AppState.configs.ptdt_a + AppState.configs.ptdt_b) * 0.01;
-            lblScoreQuydoi.Text = "[Score: " + tempNguongChinhXac.ToString() + " ] ";
+            lblScoreQuydoi.Text = "[Score: " + tempNguongChinhXac.ToString("0.000") + " ] ";
         }
 
         private void btnDiemMacDinh2_Click(object sender, EventArgs e)
@@ -1028,7 +1027,7 @@ namespace STM_AnNinh.Forms.Setup.General
             StaticPool.SetValue(trackBar2, 57);
             lblNguongChinhXac2.Text = trackBar2.Value.ToString() + "%";
             double tempNguongChinhXac = (trackBar2.Value * AppState.configs.ptdt_a + AppState.configs.ptdt_b) * 0.01;
-            lblScoreQuydoi2.Text = "[Score: " + tempNguongChinhXac.ToString() + " ] ";
+            lblScoreQuydoi2.Text = "[Score: " + tempNguongChinhXac.ToString("0.000") + " ] ";
         }
 
         private void chkDatNguongRiengChoMatRoNet_CheckedChanged(object sender, EventArgs e)
@@ -1040,7 +1039,7 @@ namespace STM_AnNinh.Forms.Setup.General
         {
             lblNguongChinhXac2.Text = trackBar2.Value.ToString() + "%";
             double tempNguongChinhXac = (trackBar2.Value * AppState.configs.ptdt_a + AppState.configs.ptdt_b) * 0.01;
-            lblScoreQuydoi2.Text = "[Score: " + tempNguongChinhXac.ToString() + " ] "; 
+            lblScoreQuydoi2.Text = "[Score: " + tempNguongChinhXac.ToString("0.000") + " ] ";
         }
 
         private void btnFaceKey_Click(object sender, EventArgs e)
